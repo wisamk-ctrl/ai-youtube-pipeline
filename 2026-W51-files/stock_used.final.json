@@ -1,192 +1,122 @@
 [
   {
-    "shot": 13,
-    "start": 67.8,
-    "end": 73.2,
-    "search": "circuit board macro with moving light pulses",
-    "id": "pixabay_60574",
-    "url": "https://pixabay.com/videos/id-60574/",
-    "final_start": 72.8,
-    "final_end": 78.2
-  },
-  {
-    "shot": 14,
-    "start": 73.2,
-    "end": 78.5,
+    "shot": 11,
+    "start": 52.0,
+    "end": 57.4,
     "search": "circuit board macro with moving light pulses",
     "id": "pixabay_47217",
     "url": "https://pixabay.com/videos/id-47217/",
-    "final_start": 78.2,
-    "final_end": 83.5
+    "final_start": 57.0,
+    "final_end": 62.4
   },
   {
-    "shot": 17,
-    "start": 86.8,
-    "end": 94.2,
-    "search": "automated software pipeline animation, glowing nodes",
-    "id": "pixabay_47713",
-    "url": "https://pixabay.com/videos/id-47713/",
-    "final_start": 91.8,
-    "final_end": 99.2
+    "shot": 12,
+    "start": 57.4,
+    "end": 62.7,
+    "search": "circuit board macro with moving light pulses",
+    "id": "pixabay_47218",
+    "url": "https://pixabay.com/videos/id-47218/",
+    "final_start": 62.4,
+    "final_end": 67.7
   },
   {
-    "shot": 18,
-    "start": 94.2,
-    "end": 101.7,
+    "shot": 15,
+    "start": 71.0,
+    "end": 78.5,
     "search": "automated software pipeline animation, glowing nodes",
     "id": "pixabay_88117",
     "url": "https://pixabay.com/videos/id-88117/",
-    "final_start": 99.2,
-    "final_end": 106.7
+    "final_start": 76.0,
+    "final_end": 83.5
   },
   {
-    "shot": 34,
-    "start": 187.3,
-    "end": 194.4,
-    "search": "professional working on a laptop in an office, soft light",
-    "id": "pixabay_87592",
-    "url": "https://pixabay.com/videos/id-87592/",
-    "final_start": 192.3,
-    "final_end": 199.4
-  },
-  {
-    "shot": 41,
-    "start": 231.6,
-    "end": 237.2,
-    "search": "abstract blue network nodes pulsing",
-    "id": "pixabay_201735",
-    "url": "https://pixabay.com/videos/id-201735/",
-    "final_start": 236.6,
-    "final_end": 242.2
+    "shot": 16,
+    "start": 78.5,
+    "end": 85.9,
+    "search": "automated software pipeline animation, glowing nodes",
+    "id": "pixabay_144586",
+    "url": "https://pixabay.com/videos/id-144586/",
+    "final_start": 83.5,
+    "final_end": 90.9
   },
   {
     "shot": 42,
-    "start": 237.2,
-    "end": 242.9,
+    "start": 255.5,
+    "end": 261.2,
     "search": "abstract blue network nodes pulsing",
-    "id": "pixabay_113367",
-    "url": "https://pixabay.com/videos/id-113367/",
-    "final_start": 242.2,
-    "final_end": 247.9
+    "id": "pixabay_138422",
+    "url": "https://pixabay.com/videos/id-138422/",
+    "final_start": 260.5,
+    "final_end": 266.2
   },
   {
-    "shot": 44,
-    "start": 251.7,
-    "end": 256.5,
-    "search": "business executives meeting in a glass-walled office",
-    "id": "pixabay_137251",
-    "url": "https://pixabay.com/videos/id-137251/",
-    "final_start": 256.7,
-    "final_end": 261.5
+    "shot": 43,
+    "start": 261.2,
+    "end": 266.8,
+    "search": "abstract blue network nodes pulsing",
+    "id": "pixabay_113380",
+    "url": "https://pixabay.com/videos/id-113380/",
+    "final_start": 266.2,
+    "final_end": 271.8
   },
   {
     "shot": 45,
-    "start": 256.5,
-    "end": 260.9,
+    "start": 275.7,
+    "end": 280.4,
     "search": "business executives meeting in a glass-walled office",
-    "id": "pixabay_137258",
-    "url": "https://pixabay.com/videos/id-137258/",
-    "final_start": 261.5,
-    "final_end": 265.9
-  },
-  {
-    "shot": 51,
-    "start": 296.2,
-    "end": 303.1,
-    "search": "glowing circuit board animation with signals",
-    "id": "pixabay_177175",
-    "url": "https://pixabay.com/videos/id-177175/",
-    "final_start": 301.2,
-    "final_end": 308.1
+    "id": "pixabay_137262",
+    "url": "https://pixabay.com/videos/id-137262/",
+    "final_start": 280.7,
+    "final_end": 285.4
   },
   {
     "shot": 52,
-    "start": 303.1,
-    "end": 309.9,
+    "start": 320.2,
+    "end": 327.0,
+    "search": "glowing circuit board animation with signals",
+    "id": "pixabay_177175",
+    "url": "https://pixabay.com/videos/id-177175/",
+    "final_start": 325.2,
+    "final_end": 332.0
+  },
+  {
+    "shot": 53,
+    "start": 327.0,
+    "end": 333.8,
     "search": "glowing circuit board animation with signals",
     "id": "pixabay_182597",
     "url": "https://pixabay.com/videos/id-182597/",
-    "final_start": 308.1,
-    "final_end": 314.9
+    "final_start": 332.0,
+    "final_end": 338.8
   },
   {
-    "shot": 64,
-    "start": 390.5,
-    "end": 398.2,
+    "shot": 74,
+    "start": 475.8,
+    "end": 484.2,
     "search": "employees using laptops at a modern office",
-    "id": "pixabay_273921",
-    "url": "https://pixabay.com/videos/id-273921/",
-    "final_start": 395.5,
-    "final_end": 403.2
-  },
-  {
-    "shot": 65,
-    "start": 398.2,
-    "end": 405.9,
-    "search": "employees using laptops at a modern office",
-    "id": "pixabay_42305",
-    "url": "https://pixabay.com/videos/id-42305/",
-    "final_start": 403.2,
-    "final_end": 410.9
-  },
-  {
-    "shot": 68,
-    "start": 417.0,
-    "end": 421.7,
-    "search": "Miami Beach waterfront skyline, aerial at sunset",
-    "id": "pixabay_42435",
-    "url": "https://pixabay.com/videos/id-42435/",
-    "final_start": 422.0,
-    "final_end": 426.7
-  },
-  {
-    "shot": 69,
-    "start": 421.7,
-    "end": 426.3,
-    "search": "Miami Beach waterfront skyline, aerial at sunset",
-    "id": "pixabay_264535",
-    "url": "https://pixabay.com/videos/id-264535/",
-    "final_start": 426.7,
-    "final_end": 431.3
-  },
-  {
-    "shot": 89,
-    "start": 544.6,
-    "end": 553.1,
-    "search": "audio waveform and video frames animation",
-    "id": "pixabay_150110",
-    "url": "https://pixabay.com/videos/id-150110/",
-    "final_start": 549.6,
-    "final_end": 558.1
-  },
-  {
-    "shot": 91,
-    "start": 558.7,
-    "end": 566.2,
-    "search": "person typing into a chatbot on a laptop",
-    "id": "pixabay_92480",
-    "url": "https://pixabay.com/videos/id-92480/",
-    "final_start": 563.7,
-    "final_end": 571.2
-  },
-  {
-    "shot": 98,
-    "start": 605.9,
-    "end": 610.5,
-    "search": "developers coding at desks in an open-plan office",
-    "id": "pixabay_4733",
-    "url": "https://pixabay.com/videos/id-4733/",
-    "final_start": 610.9,
-    "final_end": 615.5
+    "id": "pixabay_3576",
+    "url": "https://pixabay.com/videos/id-3576/",
+    "final_start": 480.8,
+    "final_end": 489.2
   },
   {
     "shot": 101,
-    "start": 622.3,
-    "end": 627.7,
+    "start": 647.4,
+    "end": 655.9,
+    "search": "audio waveform and video frames animation",
+    "id": "pixabay_150110",
+    "url": "https://pixabay.com/videos/id-150110/",
+    "final_start": 652.4,
+    "final_end": 660.9
+  },
+  {
+    "shot": 113,
+    "start": 726.3,
+    "end": 731.7,
     "search": "modern Dubai skyline at night, aerial",
-    "id": "pixabay_110713",
-    "url": "https://pixabay.com/videos/id-110713/",
-    "final_start": 627.3,
-    "final_end": 632.7
+    "id": "pixabay_163160",
+    "url": "https://pixabay.com/videos/id-163160/",
+    "final_start": 731.3,
+    "final_end": 736.7
   }
 ]

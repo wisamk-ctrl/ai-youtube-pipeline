@@ -1,1004 +1,1384 @@
 [
-  {
-    "source": "Al Jazeera",
-    "source_type": "rss",
-    "title": "Anthropic says ‘catastrophic’ AI risks have grown since last assessment",
-    "summary": "Anthropic has raised its assessment of the catastrophic risks posed by AI, citing advances in unreleased models. The Claude creator said on Thursday that it assessed “catastrophic risk” from both misalignment and automated AI research and development to have risen since August based on the capabilities of its latest internal models. The AI giant said it now assessed the threat of misalignment – referring to scenarios where systems act against human wishes – as “low,” compared with “very low” in August. It said it assessed the risk from automated AI R&D as “uncertain”, compared with “low” previously. Anthropic said it revised the assessment in response to the “substantially” improved capabilities of its newest unreleased model, dubbed “Model 7”. The $1.5 trillion company said it had beefed up risk mitigation measures in response to the updated assessment, including delaying the training of its next frontier model by at least six weeks and moving more than 100 staff to alignment and security work. Anthropic’s announcement comes as the potential dangers of frontier AI systems are stoking growing alarm in Silicon Valley and global capitals. Australian Prime Minister Anthony Albanese this week called for urgent global coordination on AI following a slew of cyberattacks against major companies and government bodies, echoing a similar call last month by British Prime Minister Andy Burnham. While AI is expected to be a major topic of discussion at the annual gathering of the G20 in Florida next week, there is no international consensus on regulating the technology. The United States and China, the world’s leading AI powers, have done little to cooperate on managing the risks of the technology, with their coordination limited to commitments to establish a regular dialogue and a hotline for AI-related incidents. US President Donald Trump has rejected the idea of “globalist regulation”, insisting that the US must not fall behind China in the race to dominate AI. Roman V Yampolskiy, founder and director of the Cybersecurity Lab at the University of Louisville, described Anthropic’s updated assessment as “deeply concerning”. “Anthropic is essentially acknowledging that as AI capabilities increase, our ability to reliably assess their safety decreases,” Yampolskiy told Al Jazeera. “The absence of observed dangerous behaviour is not evidence of safety, particularly for systems approaching or exceeding human intelligence.” Governments should not wait for a catastrophic…",
-    "url": "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment",
-    "published": "2026-12-11T06:33:35+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 23.061,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 5.7,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.911,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 13.571
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Anthropic"
-    ],
-    "id": "202c4b7a92"
+ {
+  "source": "Al Jazeera",
+  "source_type": "rss",
+  "title": "Anthropic says ‘catastrophic’ AI risks have grown since last assessment",
+  "summary": "Anthropic has raised its assessment of the catastrophic risks posed by AI, citing advances in unreleased models. The Claude creator said on Thursday that it assessed “catastrophic risk” from both misalignment and automated AI research and development to have risen since August based on the capabilities of its latest internal models. The AI giant said it now assessed the threat of misalignment – referring to scenarios where systems act against human wishes – as “low,” compared with “very low” in August. It said it assessed the risk from automated AI R&D as “uncertain”, compared with “low” previously. Anthropic said it revised the assessment in response to the “substantially” improved capabilities of its newest unreleased model, dubbed “Model 7”. The $1.5 trillion company said it had beefed up risk mitigation measures in response to the updated assessment, including delaying the training of its next frontier model by at least six weeks and moving more than 100 staff to alignment and security work. Anthropic’s announcement comes as the potential dangers of frontier AI systems are stoking growing alarm in Silicon Valley and global capitals. Australian Prime Minister Anthony Albanese this week called for urgent global coordination on AI following a slew of cyberattacks against major companies and government bodies, echoing a similar call last month by British Prime Minister Andy Burnham. While AI is expected to be a major topic of discussion at the annual gathering of the G20 in Florida next week, there is no international consensus on regulating the technology. The United States and China, the world’s leading AI powers, have done little to cooperate on managing the risks of the technology, with their coordination limited to commitments to establish a regular dialogue and a hotline for AI-related incidents. US President Donald Trump has rejected the idea of “globalist regulation”, insisting that the US must not fall behind China in the race to dominate AI. Roman V Yampolskiy, founder and director of the Cybersecurity Lab at the University of Louisville, described Anthropic’s updated assessment as “deeply concerning”. “Anthropic is essentially acknowledging that as AI capabilities increase, our ability to reliably assess their safety decreases,” Yampolskiy told Al Jazeera. “The absence of observed dangerous behaviour is not evidence of safety, particularly for systems approaching or exceeding human intelligence.” Governments should not wait for a catastrophic…",
+  "url": "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment",
+  "published": "2026-12-11T06:33:35+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 23.061,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 5.7,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.911,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 13.571
   },
-  {
-    "source": "Reuters",
-    "source_type": "rss",
-    "title": "Anthropic raises catastrophic AI risk assessment, CEO criticizes tech leaders",
-    "summary": "Anthropic raises catastrophic AI risk assessment, CEO criticizes tech leaders Reuters",
-    "url": "https://www.reuters.com/legal/legalindustry/anthropic-ceo-amodei-says-tech-leaders-misunderstand-ai-risks-2026-12-11/",
-    "published": "2026-12-11T10:40:54+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 9.032,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 3.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.943,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 15.51,
-      "repeat": -13.549
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Anthropic"
-    ],
-    "id": "9e9fe65e8a"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic"
+  ],
+  "id": "202c4b7a92"
+ },
+ {
+  "source": "Reuters",
+  "source_type": "rss",
+  "title": "Anthropic raises catastrophic AI risk assessment, CEO criticizes tech leaders",
+  "summary": "Anthropic raises catastrophic AI risk assessment, CEO criticizes tech leaders Reuters",
+  "url": "https://www.reuters.com/legal/legalindustry/anthropic-ceo-amodei-says-tech-leaders-misunderstand-ai-risks-2026-12-11/",
+  "published": "2026-12-11T10:40:54+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 9.032,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 3.6,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.943,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 15.51,
+   "repeat": -13.549
   },
-  {
-    "source": "SiliconANGLE",
-    "source_type": "rss",
-    "title": "Anthropic shares AI risk update based on data from internal ‘Model 7’",
-    "summary": "Anthropic PBC has shared an update about the risks posed by its artificial intelligence models and the steps that it’s taking to address them. The update took the form of two lengthy reports published on Thursday. Anthropic also released a third, 45-page paper about its efforts to predict AI advances. A blog post that accompanied the latter document stated that the “authors’ subjective guess” is that AI will outperform humans at “most cognitive tasks” by the end of 2028. All three reports are partly based on data that Anthropic collected about Model 7, an unreleased large language model. The company says it’s more capable than its publicly available LLMs. Anthropic started using Model 7 internally a few weeks ago. The first of the company’s new AI safety reports focuses on alignment. The company evaluates its models’ alignment, or compliance with its safety rules, using an internal risk scale. The report estimates that the “risk of catastrophic risk from misalignment” currently stands at “low.” That’s an increase from the “very low” risk rating that Anthropic gave its models in August. The change wasn’t motivated by any new observations about AI dangers. The report instead ties the decision to the advanced reasoning capabilities of Model 7. According to Anthropic, the fact that the LLM is more capable than earlier iterations of Claude “makes it inherently harder than before to be confident in our assessments.” The second safety report focused on RSI, or recursive self-improvement. That’s a term for workflows through which AI models automatically enhance their own capabilities. LLMs can’t yet train new frontier models on a fully autonomous basis, but they’re already helping machine learning researchers complete some tasks faster. The company’s August safety report stated that “catastrophic risk from automating AI R&D” was low. It believes that the risk is now somewhere between “low” and “medium,” the second and third lowest ratings on its risk scales, respectively. Anthropic revealed that its LLMs have reached a point where they can develop production-ready neural network improvements. The report suggests that only some of the code changes generated by the LLMs can be deployed without manual revisions. However, that still represents a major advance. “Historically, we’ve seen essentially no area of the model training and deployment pipeline for which models were capable of end-to-end development of improvements worthy of being used directly in production,”…",
-    "url": "https://siliconangle.com/2026/12/11/anthropic-shares-ai-risk-update-based-on-data-from-internal-model-7/",
-    "published": "2026-12-11T23:39:00+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 20.333,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 5.4,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.051,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 13.177
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Anthropic"
-    ],
-    "id": "9aaca1a7ea"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic"
+  ],
+  "id": "9e9fe65e8a"
+ },
+ {
+  "source": "SiliconANGLE",
+  "source_type": "rss",
+  "title": "Anthropic shares AI risk update based on data from internal ‘Model 7’",
+  "summary": "Anthropic PBC has shared an update about the risks posed by its artificial intelligence models and the steps that it’s taking to address them. The update took the form of two lengthy reports published on Thursday. Anthropic also released a third, 45-page paper about its efforts to predict AI advances. A blog post that accompanied the latter document stated that the “authors’ subjective guess” is that AI will outperform humans at “most cognitive tasks” by the end of 2028. All three reports are partly based on data that Anthropic collected about Model 7, an unreleased large language model. The company says it’s more capable than its publicly available LLMs. Anthropic started using Model 7 internally a few weeks ago. The first of the company’s new AI safety reports focuses on alignment. The company evaluates its models’ alignment, or compliance with its safety rules, using an internal risk scale. The report estimates that the “risk of catastrophic risk from misalignment” currently stands at “low.” That’s an increase from the “very low” risk rating that Anthropic gave its models in August. The change wasn’t motivated by any new observations about AI dangers. The report instead ties the decision to the advanced reasoning capabilities of Model 7. According to Anthropic, the fact that the LLM is more capable than earlier iterations of Claude “makes it inherently harder than before to be confident in our assessments.” The second safety report focused on RSI, or recursive self-improvement. That’s a term for workflows through which AI models automatically enhance their own capabilities. LLMs can’t yet train new frontier models on a fully autonomous basis, but they’re already helping machine learning researchers complete some tasks faster. The company’s August safety report stated that “catastrophic risk from automating AI R&D” was low. It believes that the risk is now somewhere between “low” and “medium,” the second and third lowest ratings on its risk scales, respectively. Anthropic revealed that its LLMs have reached a point where they can develop production-ready neural network improvements. The report suggests that only some of the code changes generated by the LLMs can be deployed without manual revisions. However, that still represents a major advance. “Historically, we’ve seen essentially no area of the model training and deployment pipeline for which models were capable of end-to-end development of improvements worthy of being used directly in production,”…",
+  "url": "https://siliconangle.com/2026/12/11/anthropic-shares-ai-risk-update-based-on-data-from-internal-model-7/",
+  "published": "2026-12-11T23:39:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 20.333,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 5.4,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 1.051,
+   "noise": -0.0,
+   "publisher_tier": 1.0,
+   "coverage": 13.177
   },
-  {
-    "source": "Daily Sabah",
-    "source_type": "rss",
-    "title": "Anthropic upgrades catastrophic AI risk assessment",
-    "summary": "Anthropic upgrades catastrophic AI risk assessment Daily Sabah",
-    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeUVLRzZ6U2I5U2ladWNZQWJFajc2WUVlQVRHOG95VkQ5ZTZrNXp6enBrRjV0RnlYYTl3YzgwT0hJcmg0ZV9ZbFlqbDNmcnZEcXQtN0hMblhhVFN5cGtXSkZRODNsZzlvaVlfdVVueWNkX0IwSEtDaHlNWTM1dXlIUWpsME1lT3N1YkJKa0RNbnRCcktRV19mbXZn?oc=5",
-    "published": "2026-12-11T08:38:00+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 1.0,
-    "score": 16.289,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 1.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.927,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 12.262
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Anthropic"
-    ],
-    "id": "f7707953e9"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic"
+  ],
+  "id": "9aaca1a7ea"
+ },
+ {
+  "source": "Daily Sabah",
+  "source_type": "rss",
+  "title": "Anthropic upgrades catastrophic AI risk assessment",
+  "summary": "Anthropic upgrades catastrophic AI risk assessment Daily Sabah",
+  "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeUVLRzZ6U2I5U2ladWNZQWJFajc2WUVlQVRHOG95VkQ5ZTZrNXp6enBrRjV0RnlYYTl3YzgwT0hJcmg0ZV9ZbFlqbDNmcnZEcXQtN0hMblhhVFN5cGtXSkZRODNsZzlvaVlfdVVueWNkX0IwSEtDaHlNWTM1dXlIUWpsME1lT3N1YkJKa0RNbnRCcktRV19mbXZn?oc=5",
+  "published": "2026-12-11T08:38:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 16.289,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 1.6,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.927,
+   "noise": -0.0,
+   "publisher_tier": 1.0,
+   "coverage": 12.262
   },
-  {
-    "source": "Anadolu Ajansı",
-    "source_type": "rss",
-    "title": "Anthropic raises AI risk assessment, says security concerns cloud automated AI research",
-    "summary": "Artificial intelligence company Anthropic said Thursday that it has raised its assessment of catastrophic risks from AI misalignment and automated AI research and development, citing the growing capabilities of its newest models and concerns over security. In an update to its August 2026 Risk Report, the company said it now considers catastrophic risk from AI misalignment \"low,\" up from its previous assessment of \"very low,\" while warning that the capabilities of its latest internal model have made risk assessments more difficult. Anthropic said the change was not prompted by any internal incident or specific observation of alignment-related behavior, but rather by the increased capabilities of its latest model, referred to as \"Model 7.\" The company said more capable models are inherently harder to evaluate with confidence, leaving room for a wide range of views about potential risks. Anthropic also changed its assessment of risks from automated AI research and development, moving from \"low\" to \"uncertain.\" The company said this means it can no longer confidently conclude that the risk is low, although describing it as \"medium\" or \"high\" would be an overstatement. A central factor behind the revised assessment is security, according to Anthropic, which said frontier AI developers still lack sufficiently strong protections against sophisticated and well-resourced threat actors seeking to steal model weights and other critical assets. The company said it has not fully automated AI research and development, meaning its models cannot yet independently build their successors entirely from scratch. However, it has begun observing cases in which models independently develop improvements from start to finish that are good enough for direct use in production. Anthropic warned that without deliberate efforts to control the pace of technological development, AI progress could accelerate significantly and increase a broad range of risks. To address those concerns, the company said it has delayed pretraining for its next frontier model until January while working to strengthen the security of its model weights and improve alignment. The company said it publishes its risk assessments to provide transparency about the potential dangers associated with developing increasingly powerful AI systems and encourage other leading AI developers to disclose risks posed by their own models, including those used internally. Anthropic said it plans to publish its next full Risk…",
-    "url": "https://www.aa.com.tr/en/americas/anthropic-raises-ai-risk-assessment-says-security-concerns-cloud-automated-ai-research/4155253",
-    "published": "2026-12-11T03:23:56+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 9.677,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 5.4,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.888,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 17.184,
-      "repeat": -14.516
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Anthropic"
-    ],
-    "id": "032758e188"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic"
+  ],
+  "id": "f7707953e9"
+ },
+ {
+  "source": "Anadolu Ajansı",
+  "source_type": "rss",
+  "title": "Anthropic raises AI risk assessment, says security concerns cloud automated AI research",
+  "summary": "Artificial intelligence company Anthropic said Thursday that it has raised its assessment of catastrophic risks from AI misalignment and automated AI research and development, citing the growing capabilities of its newest models and concerns over security. In an update to its August 2026 Risk Report, the company said it now considers catastrophic risk from AI misalignment \"low,\" up from its previous assessment of \"very low,\" while warning that the capabilities of its latest internal model have made risk assessments more difficult. Anthropic said the change was not prompted by any internal incident or specific observation of alignment-related behavior, but rather by the increased capabilities of its latest model, referred to as \"Model 7.\" The company said more capable models are inherently harder to evaluate with confidence, leaving room for a wide range of views about potential risks. Anthropic also changed its assessment of risks from automated AI research and development, moving from \"low\" to \"uncertain.\" The company said this means it can no longer confidently conclude that the risk is low, although describing it as \"medium\" or \"high\" would be an overstatement. A central factor behind the revised assessment is security, according to Anthropic, which said frontier AI developers still lack sufficiently strong protections against sophisticated and well-resourced threat actors seeking to steal model weights and other critical assets. The company said it has not fully automated AI research and development, meaning its models cannot yet independently build their successors entirely from scratch. However, it has begun observing cases in which models independently develop improvements from start to finish that are good enough for direct use in production. Anthropic warned that without deliberate efforts to control the pace of technological development, AI progress could accelerate significantly and increase a broad range of risks. To address those concerns, the company said it has delayed pretraining for its next frontier model until January while working to strengthen the security of its model weights and improve alignment. The company said it publishes its risk assessments to provide transparency about the potential dangers associated with developing increasingly powerful AI systems and encourage other leading AI developers to disclose risks posed by their own models, including those used internally. Anthropic said it plans to publish its next full Risk…",
+  "url": "https://www.aa.com.tr/en/americas/anthropic-raises-ai-risk-assessment-says-security-concerns-cloud-automated-ai-research/4155253",
+  "published": "2026-12-11T03:23:56+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 9.677,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 5.4,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.888,
+   "noise": -0.0,
+   "publisher_tier": 1.0,
+   "coverage": 17.184,
+   "repeat": -14.516
   },
-  {
-    "source": "Crypto Briefing",
-    "source_type": "rss",
-    "title": "OpenAI, Anthropic and Microsoft leaders ask regulators to rein in AI",
-    "summary": "Sam Altman, Dario Amodei and Brad Smith are pushing for capability ceilings, self-improvement limits and mandatory government testing. Fri 11 Dec 2026 · 08:34 EST · 2 min read The people building the most powerful AI systems are now asking governments to put guardrails on them. Over the past few weeks, executives at OpenAI , Anthropic and Microsoft have each floated rules that would slow or constrain their own products, Fortune reported. OpenAI CEO Sam Altman and chief scientist Jakub Pachocki floated capability ceilings that would stay in place until monitoring tools catch up. On November 30, 2026, OpenAI published a proposal calling for limits on superintelligence and shared safety standards before critical thresholds are reached. Altman also pointed to a September 2026 pause on training advanced models, which he tied to competitive costs. Pachocki has previously suggested that metrics such as perplexity, a standard measure of how well a model predicts text, could help enforce industry limits. Anthropic CEO Dario Amodei went to lawmakers the same day with five legislative proposals. They include mandatory embedded evaluators and a cap on how fast models can improve themselves, with the self-improvement limit reportedly set in a 60-90 day range. Microsoft president Brad Smith made the third call. In a December 8, 2026 CNBC interview, he endorsed mandatory government testing of frontier AI models and argued that authorities need the legal power to stop dangerous releases. Daily. Free. Join 34,000+ readers across crypto, finance, and policy. We respect your privacy. Unsubscribe anytime. All three proposals come from worry that capabilities are moving faster than the tools meant to keep them in check. The risks cited include rogue AI agents and data breaches. Behind those risks is a less visible problem. It is still hard to explain why a complex model made a given decision, or to verify that its output is correct. Fortune compared the industry’s leaders to a straight-A student learning to drive: gas pedal, then brakes, then gas again. The firms racing to ship more capable models are the same ones asking for checkpoints. What to watch next: whether lawmakers adopt any of Amodei’s five proposals, whether OpenAI’s superintelligence limits gain backing from rivals, and whether Smith’s call for halt authority turns into actual legislation. Disclosure: This article was edited by John Chen. For more information on how we create and review content, see our…",
-    "url": "https://cryptobriefing.com/openai-anthropic-microsoft-ai-regulation-limits/",
-    "published": "2026-12-11T13:34:01+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 22.518,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 5.9,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.966,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 18.0
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Anthropic",
-      "OpenAI",
-      "Perplexity Comet"
-    ],
-    "id": "5b52178f20"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic"
+  ],
+  "id": "032758e188"
+ },
+ {
+  "source": "Crypto Briefing",
+  "source_type": "rss",
+  "title": "OpenAI, Anthropic and Microsoft leaders ask regulators to rein in AI",
+  "summary": "Sam Altman, Dario Amodei and Brad Smith are pushing for capability ceilings, self-improvement limits and mandatory government testing. Fri 11 Dec 2026 · 08:34 EST · 2 min read The people building the most powerful AI systems are now asking governments to put guardrails on them. Over the past few weeks, executives at OpenAI , Anthropic and Microsoft have each floated rules that would slow or constrain their own products, Fortune reported. OpenAI CEO Sam Altman and chief scientist Jakub Pachocki floated capability ceilings that would stay in place until monitoring tools catch up. On November 30, 2026, OpenAI published a proposal calling for limits on superintelligence and shared safety standards before critical thresholds are reached. Altman also pointed to a September 2026 pause on training advanced models, which he tied to competitive costs. Pachocki has previously suggested that metrics such as perplexity, a standard measure of how well a model predicts text, could help enforce industry limits. Anthropic CEO Dario Amodei went to lawmakers the same day with five legislative proposals. They include mandatory embedded evaluators and a cap on how fast models can improve themselves, with the self-improvement limit reportedly set in a 60-90 day range. Microsoft president Brad Smith made the third call. In a December 8, 2026 CNBC interview, he endorsed mandatory government testing of frontier AI models and argued that authorities need the legal power to stop dangerous releases. Daily. Free. Join 34,000+ readers across crypto, finance, and policy. We respect your privacy. Unsubscribe anytime. All three proposals come from worry that capabilities are moving faster than the tools meant to keep them in check. The risks cited include rogue AI agents and data breaches. Behind those risks is a less visible problem. It is still hard to explain why a complex model made a given decision, or to verify that its output is correct. Fortune compared the industry’s leaders to a straight-A student learning to drive: gas pedal, then brakes, then gas again. The firms racing to ship more capable models are the same ones asking for checkpoints. What to watch next: whether lawmakers adopt any of Amodei’s five proposals, whether OpenAI’s superintelligence limits gain backing from rivals, and whether Smith’s call for halt authority turns into actual legislation. Disclosure: This article was edited by John Chen. For more information on how we create and review content, see our…",
+  "url": "https://cryptobriefing.com/openai-anthropic-microsoft-ai-regulation-limits/",
+  "published": "2026-12-11T13:34:01+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 22.518,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 5.9,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.966,
+   "noise": -0.0,
+   "publisher_tier": 0.6,
+   "coverage": 18.0
   },
-  {
-    "source": "WSJ",
-    "source_type": "rss",
-    "title": "OpenAI and Anthropic Are Threatened by a Mass Shift to Cheap Chinese Models",
-    "summary": "OpenAI and Anthropic Are Threatened by a Mass Shift to Cheap Chinese Models WSJ",
-    "url": "https://www.wsj.com/tech/ai/openai-anthropic-china-ai-model-competition-7ae7665b",
-    "published": "2026-12-11T11:00:52+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 21.918,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 1.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.946,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 17.184
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Anthropic",
-      "OpenAI"
-    ],
-    "id": "157ac5b01a"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic",
+   "OpenAI",
+   "Perplexity Comet"
+  ],
+  "id": "5b52178f20"
+ },
+ {
+  "source": "WSJ",
+  "source_type": "rss",
+  "title": "OpenAI and Anthropic Are Threatened by a Mass Shift to Cheap Chinese Models",
+  "summary": "OpenAI and Anthropic Are Threatened by a Mass Shift to Cheap Chinese Models WSJ",
+  "url": "https://www.wsj.com/tech/ai/openai-anthropic-china-ai-model-competition-7ae7665b",
+  "published": "2026-12-11T11:00:52+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 21.918,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 1.6,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.946,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 17.184
   },
-  {
-    "source": "The Information",
-    "source_type": "rss",
-    "title": "Google’s New AI Models Are Powering Its Return as a Rival to Anthropic and OpenAI",
-    "summary": "Google’s New AI Models Are Powering Its Return as a Rival to Anthropic and OpenAI The Information",
-    "url": "https://www.theinformation.com/articles/googles-new-ai-models-powering-return-rival-anthropic-openai",
-    "published": "2026-12-06T19:00:00+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 21.783,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 1.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.372,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 17.721
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Anthropic",
-      "OpenAI"
-    ],
-    "id": "972534bd79"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic",
+   "OpenAI"
+  ],
+  "id": "157ac5b01a"
+ },
+ {
+  "source": "The Information",
+  "source_type": "rss",
+  "title": "Google’s New AI Models Are Powering Its Return as a Rival to Anthropic and OpenAI",
+  "summary": "Google’s New AI Models Are Powering Its Return as a Rival to Anthropic and OpenAI The Information",
+  "url": "https://www.theinformation.com/articles/googles-new-ai-models-powering-return-rival-anthropic-openai",
+  "published": "2026-12-06T19:00:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 21.783,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 1.6,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.372,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 17.721
   },
-  {
-    "source": "Microsoft",
-    "source_type": "rss",
-    "title": "Microsoft named a Leader in the 2026 IDC MarketScape for AI-Enabled Manufacturing ERP",
-    "summary": "Microsoft named a Leader in the 2026 IDC MarketScape for AI-Enabled Manufacturing ERP Microsoft",
-    "url": "https://www.microsoft.com/en-us/dynamics-365/blog/business-leader/2026/12/10/microsoft-named-a-leader-in-the-2026-idc-marketscape-for-ai-enabled-manufacturing-erp/",
-    "published": "2026-12-10T17:00:00+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 13.58,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 1.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.814,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 9.0
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Copilot Studio",
-      "Microsoft Copilot"
-    ],
-    "id": "59503c7af5"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic",
+   "OpenAI"
+  ],
+  "id": "972534bd79"
+ },
+ {
+  "source": "Microsoft",
+  "source_type": "rss",
+  "title": "Microsoft named a Leader in the 2026 IDC MarketScape for AI-Enabled Manufacturing ERP",
+  "summary": "Microsoft named a Leader in the 2026 IDC MarketScape for AI-Enabled Manufacturing ERP Microsoft",
+  "url": "https://www.microsoft.com/en-us/dynamics-365/blog/business-leader/2026/12/10/microsoft-named-a-leader-in-the-2026-idc-marketscape-for-ai-enabled-manufacturing-erp/",
+  "published": "2026-12-10T17:00:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 13.58,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 1.6,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.814,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 9.0
   },
-  {
-    "source": "CNBC",
-    "source_type": "rss",
-    "title": "Anthropic CEO Amodei says AI technology is 'unpredictable' and industry leaders need to be deeply concerned",
-    "summary": "Anthropic CEO Dario Amodei said some chip and software executives underestimate how unpredictable artificial intelligence systems can be, according to a preview of CBS' \"60 Minutes\" interview. \"This is a more complex and unpredictable technology,\" he said in a taped interview that is set to air Sunday night. \"I have tried to get across to these people who come from the traditional technology world that this technology is different in kind.\" Tech industry leaders, such as Nvidia CEO Jensen Huang and Meta CEO Mark Zuckerberg , need to develop an ethos of deep concern for safety and a commitment to doing things the right way in the world of AI, he said. Anthropic and other AI companies have been under pressure to address safety concerns in recent months, particularly as researchers warn of the technology's potential to cause catastrophic harm . Last week, Anthropic said it expanded its cyber safeguards to restrict the use of its Claude AI models to \"break widely used cryptography deployed in real-world systems\" and added safeguards to select models. On Nov. 30, Amodei published an essay outlining five principles that could help shape future AI legislation, including risk assessment requirements for all commercially released models, and embedded evaluators from outside the company to assess whether safety practices and risk controls are adequate and operate as described. When asked if he thinks President Donald Trump fully understands the concerns about AI safety, Amodei said, \"Something he said I thought was very right was, he said, 'super Intelligence is going to be really super.'\" Amodei then added, \"I think it's a little too super.\"",
-    "url": "https://www.cnbc.com/2026/12/13/anthropic-dario-amodei-ai-safety.html",
-    "published": "2026-12-13T15:46:31+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 9.746,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 4.5,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.468,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 15.628,
-      "repeat": -14.62
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Anthropic",
-      "NVIDIA"
-    ],
-    "id": "d62b67d037"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Copilot Studio",
+   "Microsoft Copilot"
+  ],
+  "id": "59503c7af5"
+ },
+ {
+  "source": "CNBC",
+  "source_type": "rss",
+  "title": "Anthropic CEO Amodei says AI technology is 'unpredictable' and industry leaders need to be deeply concerned",
+  "summary": "Anthropic CEO Dario Amodei said some chip and software executives underestimate how unpredictable artificial intelligence systems can be, according to a preview of CBS' \"60 Minutes\" interview. \"This is a more complex and unpredictable technology,\" he said in a taped interview that is set to air Sunday night. \"I have tried to get across to these people who come from the traditional technology world that this technology is different in kind.\" Tech industry leaders, such as Nvidia CEO Jensen Huang and Meta CEO Mark Zuckerberg , need to develop an ethos of deep concern for safety and a commitment to doing things the right way in the world of AI, he said. Anthropic and other AI companies have been under pressure to address safety concerns in recent months, particularly as researchers warn of the technology's potential to cause catastrophic harm . Last week, Anthropic said it expanded its cyber safeguards to restrict the use of its Claude AI models to \"break widely used cryptography deployed in real-world systems\" and added safeguards to select models. On Nov. 30, Amodei published an essay outlining five principles that could help shape future AI legislation, including risk assessment requirements for all commercially released models, and embedded evaluators from outside the company to assess whether safety practices and risk controls are adequate and operate as described. When asked if he thinks President Donald Trump fully understands the concerns about AI safety, Amodei said, \"Something he said I thought was very right was, he said, 'super Intelligence is going to be really super.'\" Amodei then added, \"I think it's a little too super.\"",
+  "url": "https://www.cnbc.com/2026/12/13/anthropic-dario-amodei-ai-safety.html",
+  "published": "2026-12-13T15:46:31+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 9.746,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 4.5,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 1.468,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 15.628,
+   "repeat": -14.62
   },
-  {
-    "source": "The National",
-    "source_type": "rss",
-    "title": "Sovereign wealth funds in Miami spotlight as 'deal-driven diplomacy' put to the test",
-    "summary": "Representatives of global sovereign wealth funds were set to touch down in Miami on Saturday before the G20 Leaders' Summit, as trade deals and investment pledges shape a new era of diplomacy. The Investment 20 , or I20, is the unofficial companion event to this year’s G20. Held at the five-star Fontainebleau Hotel in Miami Beach, the I20 is a new stage for global investment. The Sovereign Wealth Fund Institute, which is organising the four-day forum, is targeting $5 trillion in long-term institutional investment into the US. SWFI chairman Lakshmi Ramanujam told The National he was looking to draw the “largest investment pool” possible to Miami, including $15 trillion from sovereign wealth funds and an additional $45 trillion from pension funds and endowment funds. IMF, World Bank, UN and others not invited to G20 summit Mr Ramunujam said the US remained the most lucrative destination for those funds, backed by a $32 trillion Treasury market and a $78 trillion equity market. The I20 forum, roughly 25km from the G20 leadership summit at Trump National Doral, also signals the growing role of sovereign funds in “deal-driven diplomacy”, said Diego Capelli, former senior policy adviser to Saudi Arabia 's G20 presidency. With both the finance and foreign ministers' meetings earlier this year failing to deliver a joint communique , and with a consensus statement from the G20 uncertain, Mr Capelli said the week's success might instead be measured in investment commitments and bilateral agreements. “The real action in this G20 cycle is happening on the sidelines rather than in formal communiques,” he said. “SWFs are no longer passive allocators; they are instruments of geoeconomic positioning.” With $6 trillion in total assets, the Gulf's sovereign wealth funds are major facilitators in the region's relationship with the US, said Robert Mogielnicki, managing director of Polisphere Advisory and a non-resident fellow at the Arab Gulf States Institute in Washington. Gulf capital is a key pillar of the US AI buildout , underlined by November's public debut of Anthropic, which is backed by Abu Dhabi-based investment company MGX. Saudi Arabia's Public Investment Fund and Kuwait Investment Authority ordered billions in shares in SpaceX's initial public offering in June, Bloomberg reported. MGX is also an early equity partner in the Stargate AI joint venture, which is based in Texas. But investment extends well beyond the AI stack. The PIF, L’imad Holding and the Qatar…",
-    "url": "https://www.thenationalnews.com/news/us/2026/12/12/g20-investment-summit-i20/",
-    "published": "2026-12-12T04:20:22+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 1.69,
-    "score": 24.9,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 4.0,
-      "regional": 2.0,
-      "engagement": 0.0,
-      "recency": 1.093,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 10.378
-    },
-    "track": "models",
-    "region": "gulf",
-    "entities": [
-      "Anthropic",
-      "G42"
-    ],
-    "id": "a39d315c8f"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic",
+   "NVIDIA"
+  ],
+  "id": "d62b67d037"
+ },
+ {
+  "source": "The National",
+  "source_type": "rss",
+  "title": "Sovereign wealth funds in Miami spotlight as 'deal-driven diplomacy' put to the test",
+  "summary": "Representatives of global sovereign wealth funds were set to touch down in Miami on Saturday before the G20 Leaders' Summit, as trade deals and investment pledges shape a new era of diplomacy. The Investment 20 , or I20, is the unofficial companion event to this year’s G20. Held at the five-star Fontainebleau Hotel in Miami Beach, the I20 is a new stage for global investment. The Sovereign Wealth Fund Institute, which is organising the four-day forum, is targeting $5 trillion in long-term institutional investment into the US. SWFI chairman Lakshmi Ramanujam told The National he was looking to draw the “largest investment pool” possible to Miami, including $15 trillion from sovereign wealth funds and an additional $45 trillion from pension funds and endowment funds. IMF, World Bank, UN and others not invited to G20 summit Mr Ramunujam said the US remained the most lucrative destination for those funds, backed by a $32 trillion Treasury market and a $78 trillion equity market. The I20 forum, roughly 25km from the G20 leadership summit at Trump National Doral, also signals the growing role of sovereign funds in “deal-driven diplomacy”, said Diego Capelli, former senior policy adviser to Saudi Arabia 's G20 presidency. With both the finance and foreign ministers' meetings earlier this year failing to deliver a joint communique , and with a consensus statement from the G20 uncertain, Mr Capelli said the week's success might instead be measured in investment commitments and bilateral agreements. “The real action in this G20 cycle is happening on the sidelines rather than in formal communiques,” he said. “SWFs are no longer passive allocators; they are instruments of geoeconomic positioning.” With $6 trillion in total assets, the Gulf's sovereign wealth funds are major facilitators in the region's relationship with the US, said Robert Mogielnicki, managing director of Polisphere Advisory and a non-resident fellow at the Arab Gulf States Institute in Washington. Gulf capital is a key pillar of the US AI buildout , underlined by November's public debut of Anthropic, which is backed by Abu Dhabi-based investment company MGX. Saudi Arabia's Public Investment Fund and Kuwait Investment Authority ordered billions in shares in SpaceX's initial public offering in June, Bloomberg reported. MGX is also an early equity partner in the Stargate AI joint venture, which is based in Texas. But investment extends well beyond the AI stack. The PIF, L’imad Holding and the Qatar…",
+  "url": "https://www.thenationalnews.com/news/us/2026/12/12/g20-investment-summit-i20/",
+  "published": "2026-12-12T04:20:22+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.69,
+  "score": 24.9,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 4.0,
+   "regional": 2.0,
+   "engagement": 0.0,
+   "recency": 1.093,
+   "noise": -0.0,
+   "publisher_tier": 1.0,
+   "coverage": 10.378
   },
-  {
-    "source": "X · Clement Delangue",
-    "source_type": "x",
-    "title": "Should we organize a Sovereign AI meetup during the G20 in Miami next week? 🌎 Which country's policymakers should we invite to talk about op",
-    "summary": "Should we organize a Sovereign AI meetup during the G20 in Miami next week? 🌎 Which country's policymakers should we invite to talk about open-source AI? \n\nExcited to welcome everyone to my 🇺🇸 home turf! 🤗",
-    "url": "https://x.com/ClementDelangue/status/2130735930239864985",
-    "published": "2026-12-09T18:46:47.585000+00:00",
-    "author": "Clement Delangue",
-    "engagement": 0,
-    "source_weight": 0.6,
-    "score": 8.218,
-    "score_breakdown": {
-      "watchlist": 0.0,
-      "enterprise": 2.8,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.676,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 6.966
-    },
-    "track": "",
-    "region": "",
-    "entities": [],
-    "id": "a99d3ccf55"
+  "track": "models",
+  "region": "gulf",
+  "entities": [
+   "Anthropic",
+   "G42"
+  ],
+  "id": "a39d315c8f"
+ },
+ {
+  "source": "X · Clement Delangue",
+  "source_type": "x",
+  "title": "Should we organize a Sovereign AI meetup during the G20 in Miami next week? 🌎 Which country's policymakers should we invite to talk about op",
+  "summary": "Should we organize a Sovereign AI meetup during the G20 in Miami next week? 🌎 Which country's policymakers should we invite to talk about open-source AI? \n\nExcited to welcome everyone to my 🇺🇸 home turf! 🤗",
+  "url": "https://x.com/ClementDelangue/status/2130735930239864985",
+  "published": "2026-12-09T18:46:47.585000+00:00",
+  "author": "Clement Delangue",
+  "engagement": 0,
+  "source_weight": 0.6,
+  "score": 8.218,
+  "score_breakdown": {
+   "watchlist": 0.0,
+   "enterprise": 2.8,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.676,
+   "noise": -0.0,
+   "publisher_tier": 0.6,
+   "coverage": 6.966
   },
-  {
-    "source": "CNBC",
-    "source_type": "rss",
-    "title": "OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model",
-    "summary": "OpenAI on Friday announced its latest artificial intelligence model, GPT-6.3 Astra, after the previous version released last month was met with disappointment from users. The company said the new model excels at coding, professional work and visual design, and that it's a better, more approachable collaborator — one of the main gripes that users shared about working with GPT-6.2 Astra. Additionally, OpenAI said its latest model can perceive sound and motion directly for the first time, allowing it to make sense of audio, speech and action together. \"Clearly, there was stuff people didn't like about 6.2,\" OpenAI CEO Sam Altman told reporters during a briefing on Friday. \"There were things people liked, which is that it had really spiky brilliance, but there were things people missed, that they wanted it to be easy to work with, to write more clearly, to have better intent understanding, and we worked very hard to address that feedback.\" The launch of GPT-6.3 Astra comes as OpenAI is gearing up for a high-stakes IPO that's widely expected to take place next year. OpenAI President Greg Brockman told employees earlier this month that they should prepare for the \" increasing scrutiny \" that comes with being a public company, urging them to prioritize building models that \"help people do work they'd pay for.\" Anthropic , OpenAI's chief rival, completed the largest IPO on record last month. The two companies have been battling within the fiercely competitive enterprise market this year, each working to capture its share of lucrative business users. Anthropic shares are up about 23% from their debut close even as the broader AI trade has been weighed down by the Jensen Huang saga at chip giant Nvidia . OpenAI said in a blog post that GPT-6.3 Astra can complete professional assignments with a \"higher degree of polish,\" adding that it's better at keeping track of information across images, documents, messaging apps like Slack and video. The model \"sets a new standard for professional engineering capabilities,\" OpenAI said, and generates higher quality outputs across design, gaming, marketing and entertainment. ChatGPT Plus, Pro and Business users will get three times more usage with GPT-6.3 Astra than they did with GPT-6.2 Astra for no extra cost, OpenAI said. \"We're doing this because really we want people to experience this and use this as a daily driver,\" Thibault Sottiaux, head of core products and platform at OpenAI, told reporters on Friday. OpenAI has been…",
-    "url": "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html",
-    "published": "2026-12-11T19:00:01+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 30.005,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 10.2,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.011,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 15.133
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Anthropic",
-      "NVIDIA",
-      "OpenAI",
-      "Together AI"
-    ],
-    "id": "7329659626"
+  "track": "",
+  "region": "",
+  "entities": [],
+  "id": "a99d3ccf55"
+ },
+ {
+  "source": "CNBC",
+  "source_type": "rss",
+  "title": "OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model",
+  "summary": "OpenAI on Friday announced its latest artificial intelligence model, GPT-6.3 Astra, after the previous version released last month was met with disappointment from users. The company said the new model excels at coding, professional work and visual design, and that it's a better, more approachable collaborator — one of the main gripes that users shared about working with GPT-6.2 Astra. Additionally, OpenAI said its latest model can perceive sound and motion directly for the first time, allowing it to make sense of audio, speech and action together. \"Clearly, there was stuff people didn't like about 6.2,\" OpenAI CEO Sam Altman told reporters during a briefing on Friday. \"There were things people liked, which is that it had really spiky brilliance, but there were things people missed, that they wanted it to be easy to work with, to write more clearly, to have better intent understanding, and we worked very hard to address that feedback.\" The launch of GPT-6.3 Astra comes as OpenAI is gearing up for a high-stakes IPO that's widely expected to take place next year. OpenAI President Greg Brockman told employees earlier this month that they should prepare for the \" increasing scrutiny \" that comes with being a public company, urging them to prioritize building models that \"help people do work they'd pay for.\" Anthropic , OpenAI's chief rival, completed the largest IPO on record last month. The two companies have been battling within the fiercely competitive enterprise market this year, each working to capture its share of lucrative business users. Anthropic shares are up about 23% from their debut close even as the broader AI trade has been weighed down by the Jensen Huang saga at chip giant Nvidia . OpenAI said in a blog post that GPT-6.3 Astra can complete professional assignments with a \"higher degree of polish,\" adding that it's better at keeping track of information across images, documents, messaging apps like Slack and video. The model \"sets a new standard for professional engineering capabilities,\" OpenAI said, and generates higher quality outputs across design, gaming, marketing and entertainment. ChatGPT Plus, Pro and Business users will get three times more usage with GPT-6.3 Astra than they did with GPT-6.2 Astra for no extra cost, OpenAI said. \"We're doing this because really we want people to experience this and use this as a daily driver,\" Thibault Sottiaux, head of core products and platform at OpenAI, told reporters on Friday. OpenAI has been…",
+  "url": "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html",
+  "published": "2026-12-11T19:00:01+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 30.005,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 10.2,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 1.011,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 15.133
   },
-  {
-    "source": "Reuters",
-    "source_type": "rss",
-    "title": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
-    "summary": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic Reuters",
-    "url": "https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/",
-    "published": "2026-12-11T19:50:14+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 27.498,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 5.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.018,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 18.0
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Anthropic",
-      "OpenAI"
-    ],
-    "id": "65e2010f8f"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic",
+   "NVIDIA",
+   "OpenAI",
+   "Together AI"
+  ],
+  "id": "7329659626"
+ },
+ {
+  "source": "Reuters",
+  "source_type": "rss",
+  "title": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
+  "summary": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic Reuters",
+  "url": "https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/",
+  "published": "2026-12-11T19:50:14+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 27.498,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 5.6,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 1.018,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 18.0
   },
-  {
-    "source": "www.wam.ae",
-    "source_type": "rss",
-    "title": "OpenAI launches GPT-6.3 Astra with enhanced audio, video processing capabilities",
-    "summary": "OpenAI launches GPT-6.3 Astra with enhanced audio, video processing capabilities www.wam.ae",
-    "url": "https://www.wam.ae/en/article/17kknzp-openai-launches-gpt-63-astra-with-enhanced-audio",
-    "published": "2026-12-12T06:05:18+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 1.0,
-    "score": 26.182,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 5.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.109,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 15.51
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "OpenAI"
-    ],
-    "id": "bff75175cf"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic",
+   "OpenAI"
+  ],
+  "id": "65e2010f8f"
+ },
+ {
+  "source": "www.wam.ae",
+  "source_type": "rss",
+  "title": "OpenAI launches GPT-6.3 Astra with enhanced audio, video processing capabilities",
+  "summary": "OpenAI launches GPT-6.3 Astra with enhanced audio, video processing capabilities www.wam.ae",
+  "url": "https://www.wam.ae/en/article/17kknzp-openai-launches-gpt-63-astra-with-enhanced-audio",
+  "published": "2026-12-12T06:05:18+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 26.182,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 5.6,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 1.109,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 15.51
   },
-  {
-    "source": "WSJ",
-    "source_type": "rss",
-    "title": "OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Revenue Push",
-    "summary": "OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Revenue Push WSJ",
-    "url": "https://www.wsj.com/tech/ai/openai-releases-new-gpt-6-3-astra-ai-model-amid-year-end-revenue-push-02b055e9",
-    "published": "2026-12-11T20:20:00+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 25.979,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 5.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.022,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 16.476
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "OpenAI"
-    ],
-    "id": "09c7e9848b"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "OpenAI"
+  ],
+  "id": "bff75175cf"
+ },
+ {
+  "source": "WSJ",
+  "source_type": "rss",
+  "title": "OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Revenue Push",
+  "summary": "OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Revenue Push WSJ",
+  "url": "https://www.wsj.com/tech/ai/openai-releases-new-gpt-6-3-astra-ai-model-amid-year-end-revenue-push-02b055e9",
+  "published": "2026-12-11T20:20:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 25.979,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 5.6,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 1.022,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 16.476
   },
-  {
-    "source": "OpenAI",
-    "source_type": "rss",
-    "title": "Introducing GPT‑6.3 Astra",
-    "summary": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
-    "url": "https://openai.com/index/introducing-gpt-6-3-astra",
-    "published": "2026-12-11T19:00:00+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 1.2,
-    "score": 21.138,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 2.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.011,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 14.101
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "OpenAI"
-    ],
-    "id": "a0beaac744"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "OpenAI"
+  ],
+  "id": "09c7e9848b"
+ },
+ {
+  "source": "OpenAI",
+  "source_type": "rss",
+  "title": "Introducing GPT‑6.3 Astra",
+  "summary": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+  "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+  "published": "2026-12-11T19:00:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.2,
+  "score": 21.138,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 2.0,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 1.011,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 14.101
   },
-  {
-    "source": "www.wam.ae",
-    "source_type": "rss",
-    "title": "Dubai Chamber of Digital Economy, ElevenLabs partner to drive AI agents adoption",
-    "summary": "Dubai Chamber of Digital Economy, ElevenLabs partner to drive AI agents adoption www.wam.ae",
-    "url": "https://www.wam.ae/en/article/c3ojsy4-dubai-chamber-digital-economy-elevenlabs-partner",
-    "published": "2026-12-10T09:24:24+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 1.0,
-    "score": 22.815,
-    "score_breakdown": {
-      "watchlist": 0.0,
-      "enterprise": 4.0,
-      "regional": 4.0,
-      "engagement": 0.0,
-      "recency": 0.764,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 11.422
-    },
-    "track": "",
-    "region": "gulf",
-    "entities": [],
-    "id": "28bf642b36"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "OpenAI"
+  ],
+  "id": "a0beaac744"
+ },
+ {
+  "source": "www.wam.ae",
+  "source_type": "rss",
+  "title": "Dubai Chamber of Digital Economy, ElevenLabs partner to drive AI agents adoption",
+  "summary": "Dubai Chamber of Digital Economy, ElevenLabs partner to drive AI agents adoption www.wam.ae",
+  "url": "https://www.wam.ae/en/article/c3ojsy4-dubai-chamber-digital-economy-elevenlabs-partner",
+  "published": "2026-12-10T09:24:24+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 22.815,
+  "score_breakdown": {
+   "watchlist": 0.0,
+   "enterprise": 4.0,
+   "regional": 4.0,
+   "engagement": 0.0,
+   "recency": 0.764,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 11.422
   },
-  {
-    "source": "Zawya",
-    "source_type": "rss",
-    "title": "Dubai Department of Economy and Tourism showcases agentic government at GITEX GLOBAL 2026",
-    "summary": "Dubai Department of Economy and Tourism showcases agentic government at GITEX GLOBAL 2026 Zawya",
-    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOTGpwYmhoNXNSd3pYbV92aHBkQjMzMWFVVzBDSXhwMkUzcXJFdmhqeE1tX2FhMEpRSWZfNG1aR0cydjE4Rk9VdTRxUXZSSGtmY1B6dlMwTVJDakVYSEhYOTRaZzNhMk9GVDZ6QWlFWVVUUE1ub0E1RWZ3OWJxZ1ZnQmd2RHhMQXZERGpSTmxHcmFvZEpMd003aE80X3M5cjNENm5tYWhOemNtcVlodU1ob0tfZXhmSGhHZEhBYUE4VzZQcWFuX2gtOVlHbS0tbWpnTmdXQTg1cXJjRjZicnRyVFdEc2F1b2F5bzRv?oc=5",
-    "published": "2026-12-09T08:25:00+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 1.69,
-    "score": 12.96,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 2.4,
-      "regional": 4.0,
-      "engagement": 0.0,
-      "recency": 0.621,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 18.0,
-      "repeat": -19.44
-    },
-    "track": "models",
-    "region": "gulf",
-    "entities": [
-      "GITEX"
-    ],
-    "id": "97150b472d"
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "28bf642b36"
+ },
+ {
+  "source": "Zawya",
+  "source_type": "rss",
+  "title": "Dubai Department of Economy and Tourism showcases agentic government at GITEX GLOBAL 2026",
+  "summary": "Dubai Department of Economy and Tourism showcases agentic government at GITEX GLOBAL 2026 Zawya",
+  "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOTGpwYmhoNXNSd3pYbV92aHBkQjMzMWFVVzBDSXhwMkUzcXJFdmhqeE1tX2FhMEpRSWZfNG1aR0cydjE4Rk9VdTRxUXZSSGtmY1B6dlMwTVJDakVYSEhYOTRaZzNhMk9GVDZ6QWlFWVVUUE1ub0E1RWZ3OWJxZ1ZnQmd2RHhMQXZERGpSTmxHcmFvZEpMd003aE80X3M5cjNENm5tYWhOemNtcVlodU1ob0tfZXhmSGhHZEhBYUE4VzZQcWFuX2gtOVlHbS0tbWpnTmdXQTg1cXJjRjZicnRyVFdEc2F1b2F5bzRv?oc=5",
+  "published": "2026-12-09T08:25:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.69,
+  "score": 12.96,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 2.4,
+   "regional": 4.0,
+   "engagement": 0.0,
+   "recency": 0.621,
+   "noise": -0.0,
+   "publisher_tier": 1.0,
+   "coverage": 18.0,
+   "repeat": -19.44
   },
-  {
-    "source": "Dealroom",
-    "source_type": "rss",
-    "title": "Dubai Chamber taps Cognition AI to train founders on Devin",
-    "summary": "Dubai Chamber taps Cognition AI to train founders on Devin Dealroom",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNR3ZWdDRrVklTNUprRHNRNnljak9sdUVENS01aWNwSkJZWndEN3c4SmJaQ3lOTWR3ei1GS0lyOHZoR05mT3V0M0ltSVR2TW1naG9YengzbXVCamtxbEZrQ0pKelFFUVJPZVBBUnVwRTFzN3M4U0VIZ29NZklpb29xMlRsWWpBWGVyOEZBbGc3WktpYXRTVnRN?oc=5",
-    "published": "2026-12-10T01:01:15+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 13.321,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 0.0,
-      "regional": 4.0,
-      "engagement": 0.0,
-      "recency": 0.713,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 9.966
-    },
-    "track": "agents",
-    "region": "products",
-    "entities": [
-      "Devin"
-    ],
-    "id": "084d14bfe2"
+  "track": "models",
+  "region": "gulf",
+  "entities": [
+   "GITEX"
+  ],
+  "id": "97150b472d"
+ },
+ {
+  "source": "Dealroom",
+  "source_type": "rss",
+  "title": "Dubai Chamber taps Cognition AI to train founders on Devin",
+  "summary": "Dubai Chamber taps Cognition AI to train founders on Devin Dealroom",
+  "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNR3ZWdDRrVklTNUprRHNRNnljak9sdUVENS01aWNwSkJZWndEN3c4SmJaQ3lOTWR3ei1GS0lyOHZoR05mT3V0M0ltSVR2TW1naG9YengzbXVCamtxbEZrQ0pKelFFUVJPZVBBUnVwRTFzN3M4U0VIZ29NZklpb29xMlRsWWpBWGVyOEZBbGc3WktpYXRTVnRN?oc=5",
+  "published": "2026-12-10T01:01:15+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 13.321,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 0.0,
+   "regional": 4.0,
+   "engagement": 0.0,
+   "recency": 0.713,
+   "noise": -0.0,
+   "publisher_tier": 0.6,
+   "coverage": 9.966
   },
-  {
-    "source": "Zawya",
-    "source_type": "rss",
-    "title": "China Telecom Successfully Hosted the Conference on AI-Empowered Global Expansion of Chinese Enterprises, at Which the \"OneGrowth AI Going Global Plan\" Was Officially Unveiled.",
-    "summary": "GUANGZHOU, CHINA – Media OutReach Newswire – 7 December 2026 - On December 4, during the 2026 Digital Intelligence Technology Ecosystem Conference, China Telecom held its inaugural international sub-forum—the OneGrowth · AI-Empowered Global Expansion of Chinese Enterprises Conference. Centered on globally leading network, computing power, application and AI services, the conference brought together government, going-global enterprises and global ecosystem partners to jointly explore new pathways for AI empowering Chinese enterprises going global. Leaders attending the conference included Liu Ying, Vice President of China Telecom Corporation; Zou Yongbing, Chief Economist of the Guangdong Provincial Department of Industry and Information Technology; Feng Yong, Vice Mayor of Haikou Municipal People's Government; and Zhu Xiaojun, Vice Mayor of Shantou Municipal People's Government. Liu Ying stated that China Telecom has a profound grasp of the trend of intelligent transformation and is deeply implementing the strategy of cloudification, digital transformation and AI for Good Strategy. Grounded in serving the Belt and Road Initiative and the Digital Silk Road, and anchored by four regional centers in Asia-Pacific, the Middle East, Europe and Central Asia, the company safeguards Chinese enterprises going global through three core supports: consolidating the cloud-network and computing power foundation, enriching product and service offerings, and building a global cooperation ecosystem. Next, China Telecom will take the OneGrowth Global Cooperation Plan as a bond, uphold the philosophy of \"Open, Nurture and Empower,\" gather wisdom and strength from all parties, and strive to become a leading operator in the Asia-Pacific region and the preferred service provider for Chinese enterprises going global, working together to paint a new picture of Chinese enterprises going global. Zou Yongbing noted in his remarks that China Telecom has long been deeply rooted in Guangdong and has strongly supported the development of Guangdong's digital economy and AI industry. He expressed the hope that China Telecom will continue to play its leading role as a central state-owned enterprise, serve as a \"connector\" for AI going global, bring higher-quality networks, more inclusive computing power and richer AI applications to the manufacturing frontline, and drive more Guangdong enterprises to expand into Asia-Pacific and global markets in clusters. At the conference, Yin Jin, CEO…",
-    "url": "https://www.zawya.com/en/press-release/asia-press-releases/china-telecom-successfully-hosted-the-conference-on-ai-empowered-global-expansion-of-chinese-enterprises-at-which-the-onegrowth-ai-going-global-plan-was-officially-unveiled.-2825932",
-    "published": "2026-12-07T03:11:00+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 1.0,
-    "score": 24.062,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 3.5,
-      "regional": 2.0,
-      "engagement": 0.0,
-      "recency": 0.398,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 16.664
-    },
-    "track": "agents",
-    "region": "products",
-    "entities": [
-      "OpenAI Codex",
-      "Together AI"
-    ],
-    "id": "503eb0a4a5"
+  "track": "agents",
+  "region": "products",
+  "entities": [
+   "Devin"
+  ],
+  "id": "084d14bfe2"
+ },
+ {
+  "source": "Zawya",
+  "source_type": "rss",
+  "title": "China Telecom Successfully Hosted the Conference on AI-Empowered Global Expansion of Chinese Enterprises, at Which the \"OneGrowth AI Going Global Plan\" Was Officially Unveiled.",
+  "summary": "GUANGZHOU, CHINA – Media OutReach Newswire – 7 December 2026 - On December 4, during the 2026 Digital Intelligence Technology Ecosystem Conference, China Telecom held its inaugural international sub-forum—the OneGrowth · AI-Empowered Global Expansion of Chinese Enterprises Conference. Centered on globally leading network, computing power, application and AI services, the conference brought together government, going-global enterprises and global ecosystem partners to jointly explore new pathways for AI empowering Chinese enterprises going global. Leaders attending the conference included Liu Ying, Vice President of China Telecom Corporation; Zou Yongbing, Chief Economist of the Guangdong Provincial Department of Industry and Information Technology; Feng Yong, Vice Mayor of Haikou Municipal People's Government; and Zhu Xiaojun, Vice Mayor of Shantou Municipal People's Government. Liu Ying stated that China Telecom has a profound grasp of the trend of intelligent transformation and is deeply implementing the strategy of cloudification, digital transformation and AI for Good Strategy. Grounded in serving the Belt and Road Initiative and the Digital Silk Road, and anchored by four regional centers in Asia-Pacific, the Middle East, Europe and Central Asia, the company safeguards Chinese enterprises going global through three core supports: consolidating the cloud-network and computing power foundation, enriching product and service offerings, and building a global cooperation ecosystem. Next, China Telecom will take the OneGrowth Global Cooperation Plan as a bond, uphold the philosophy of \"Open, Nurture and Empower,\" gather wisdom and strength from all parties, and strive to become a leading operator in the Asia-Pacific region and the preferred service provider for Chinese enterprises going global, working together to paint a new picture of Chinese enterprises going global. Zou Yongbing noted in his remarks that China Telecom has long been deeply rooted in Guangdong and has strongly supported the development of Guangdong's digital economy and AI industry. He expressed the hope that China Telecom will continue to play its leading role as a central state-owned enterprise, serve as a \"connector\" for AI going global, bring higher-quality networks, more inclusive computing power and richer AI applications to the manufacturing frontline, and drive more Guangdong enterprises to expand into Asia-Pacific and global markets in clusters. At the conference, Yin Jin, CEO…",
+  "url": "https://www.zawya.com/en/press-release/asia-press-releases/china-telecom-successfully-hosted-the-conference-on-ai-empowered-global-expansion-of-chinese-enterprises-at-which-the-onegrowth-ai-going-global-plan-was-officially-unveiled.-2825932",
+  "published": "2026-12-07T03:11:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 24.062,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 3.5,
+   "regional": 2.0,
+   "engagement": 0.0,
+   "recency": 0.398,
+   "noise": -0.0,
+   "publisher_tier": 1.0,
+   "coverage": 16.664
   },
-  {
-    "source": "AP News",
-    "source_type": "rss",
-    "title": "Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges",
-    "summary": "Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges AP News",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOanN1LWF4TzltU0tsRW1LaG5OcHNrOXN2dVlMcG8ta2JRS3NjalVSTk1Bc0xFS09sTVRPSVAyYUc5X2xxZkxaTGlfZzY5VndRZzlSYWVsOU1XeVVBRnhfUDFkekRtclVmSlJLTzN0YVZKaS1XeDFnWHBKZnUzS3JGTHNSRmxCM0V2Yzh3UDZVSkdfR2VyeE5UR3Vya1NhN1JJNFRRSmk2MExXWDg?oc=5",
-    "published": "2026-12-08T18:22:00+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 9.752,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 3.4,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.552,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 18.0,
-      "repeat": -14.627
-    },
-    "track": "chips",
-    "region": "makers",
-    "entities": [
-      "NVIDIA"
-    ],
-    "id": "e79d3b313f"
+  "track": "agents",
+  "region": "products",
+  "entities": [
+   "OpenAI Codex",
+   "Together AI"
+  ],
+  "id": "503eb0a4a5"
+ },
+ {
+  "source": "AP News",
+  "source_type": "rss",
+  "title": "Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges",
+  "summary": "Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges AP News",
+  "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOanN1LWF4TzltU0tsRW1LaG5OcHNrOXN2dVlMcG8ta2JRS3NjalVSTk1Bc0xFS09sTVRPSVAyYUc5X2xxZkxaTGlfZzY5VndRZzlSYWVsOU1XeVVBRnhfUDFkekRtclVmSlJLTzN0YVZKaS1XeDFnWHBKZnUzS3JGTHNSRmxCM0V2Yzh3UDZVSkdfR2VyeE5UR3Vya1NhN1JJNFRRSmk2MExXWDg?oc=5",
+  "published": "2026-12-08T18:22:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 9.752,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 3.4,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.552,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 18.0,
+   "repeat": -14.627
   },
-  {
-    "source": "Reuters",
-    "source_type": "rss",
-    "title": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China",
-    "summary": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China Reuters",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTzhqakNycFR5ZUptM08yMXhSS001andsNzZfeDJ4ZmhFcllVQ0ljUlJFTzNqdU5kVk9HelZ1enVPdHVfLXc3UU9MdW9GY1ZqX3diTngzd2kxZmRMR2RicTU1ajltMmlBLUx2VVByWXZDV0JWUUxwS2pVdUs4WkFRYUdTVURjQWIyZHZETW12SFNSbHRNaUVrVEswak9JMTVUV0lvalNXMV9xZXpvRFlwcmlZSlpnQmFVSThjX3hFdw?oc=5",
-    "published": "2026-12-09T00:07:21+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 8.922,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 1.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.579,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 18.0,
-      "repeat": -13.383
-    },
-    "track": "chips",
-    "region": "makers",
-    "entities": [
-      "NVIDIA"
-    ],
-    "id": "44686bc561"
+  "track": "chips",
+  "region": "makers",
+  "entities": [
+   "NVIDIA"
+  ],
+  "id": "e79d3b313f"
+ },
+ {
+  "source": "Reuters",
+  "source_type": "rss",
+  "title": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China",
+  "summary": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China Reuters",
+  "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTzhqakNycFR5ZUptM08yMXhSS001andsNzZfeDJ4ZmhFcllVQ0ljUlJFTzNqdU5kVk9HelZ1enVPdHVfLXc3UU9MdW9GY1ZqX3diTngzd2kxZmRMR2RicTU1ajltMmlBLUx2VVByWXZDV0JWUUxwS2pVdUs4WkFRYUdTVURjQWIyZHZETW12SFNSbHRNaUVrVEswak9JMTVUV0lvalNXMV9xZXpvRFlwcmlZSlpnQmFVSThjX3hFdw?oc=5",
+  "published": "2026-12-09T00:07:21+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 8.922,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 1.6,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.579,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 18.0,
+   "repeat": -13.383
   },
-  {
-    "source": "Khaleej Times",
-    "source_type": "rss",
-    "title": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China",
-    "summary": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China Khaleej Times",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOLW1OVGN4X2lNSFZTam1GWXZwSFJwVVBBNVM1RmtFbk00NDlHTWdFYVZOUFJWTGwxVDQ3MFVUNjRtNkw4LU1pcE5yT1daLVBZWXctTHZrZFc4dnpRcEdJWVctODhHQmZocEI2UVlLRUF2NWJieHNWZ2F2VUZjTjZJOVRsaDlkcVF4dFhWSGUyV2dJRzl2dWNBN1BreVVLRFBISUpDYWtUYVdsNzN5bVHSAbYBQVVfeXFMUE1xU3JzajVJVnpIejFybDJLd2FnYldoUmF5NENJVng2ZWNaRi1LWTdZZU0zaG9VbG5pUVNDajVENjJmT2E5Tmk3Zmk0emItZjFBQk1rUnlXUmxvMlIycUx2XzRQN25oamF3OHVfMWtzc2hMTmlVdzFRR1h1d2xheEFlbzk2OXdTYkhBbXFtQlJ0aTN1ZFRGektaX3JwWHE3dllCbTFrMmNJWnd3R1l0V0ZTcXNhdWc?oc=5",
-    "published": "2026-12-09T10:51:54+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 1.0,
-    "score": 8.693,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 1.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.633,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 18.0,
-      "repeat": -13.04
-    },
-    "track": "chips",
-    "region": "makers",
-    "entities": [
-      "NVIDIA"
-    ],
-    "id": "959961286a"
+  "track": "chips",
+  "region": "makers",
+  "entities": [
+   "NVIDIA"
+  ],
+  "id": "44686bc561"
+ },
+ {
+  "source": "Khaleej Times",
+  "source_type": "rss",
+  "title": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China",
+  "summary": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China Khaleej Times",
+  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOLW1OVGN4X2lNSFZTam1GWXZwSFJwVVBBNVM1RmtFbk00NDlHTWdFYVZOUFJWTGwxVDQ3MFVUNjRtNkw4LU1pcE5yT1daLVBZWXctTHZrZFc4dnpRcEdJWVctODhHQmZocEI2UVlLRUF2NWJieHNWZ2F2VUZjTjZJOVRsaDlkcVF4dFhWSGUyV2dJRzl2dWNBN1BreVVLRFBISUpDYWtUYVdsNzN5bVHSAbYBQVVfeXFMUE1xU3JzajVJVnpIejFybDJLd2FnYldoUmF5NENJVng2ZWNaRi1LWTdZZU0zaG9VbG5pUVNDajVENjJmT2E5Tmk3Zmk0emItZjFBQk1rUnlXUmxvMlIycUx2XzRQN25oamF3OHVfMWtzc2hMTmlVdzFRR1h1d2xheEFlbzk2OXdTYkhBbXFtQlJ0aTN1ZFRGektaX3JwWHE3dllCbTFrMmNJWnd3R1l0V0ZTcXNhdWc?oc=5",
+  "published": "2026-12-09T10:51:54+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 8.693,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 1.6,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.633,
+   "noise": -0.0,
+   "publisher_tier": 1.0,
+   "coverage": 18.0,
+   "repeat": -13.04
   },
-  {
-    "source": "디지털투데이",
-    "source_type": "rss",
-    "title": "China's open-weight AI Kimi matches U.S. Claude Mythos in hacking ability, 'Chinese Mythos' emerges",
-    "summary": "China's open-weight AI Kimi matches U.S. Claude Mythos in hacking ability, 'Chinese Mythos' emerges 디지털투데이",
-    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbzMtcDJPRHpJM3JjSVJIZTZUWF9PU3RMM2NKQ001a1dDX3NmdzJ5dmxiVFUxcWdFVlpxRHJrNzYxZlJhMEFhMVZBcERORjJHOU94cklTWG0yWWcwcHdQLW9kR3VRN1JLYTlvWUpmM3dMUE1zQU02VDRoODdmUDNOUnFWaFI0MF9UQWpBb1hqNXVUajA3RUw1UnVMVnJoS3AtRjVaVERobVZ4M19pS2F2S2xBUWZidnI4Wk9XaVdlUnU1TkhLZjR0RE9RU3pzcXZHVUE?oc=5",
-    "published": "2026-12-10T06:18:33+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 18.418,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 3.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.745,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 15.262
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Anthropic",
-      "Moonshot AI"
-    ],
-    "id": "19d8e397fb"
+  "track": "chips",
+  "region": "makers",
+  "entities": [
+   "NVIDIA"
+  ],
+  "id": "959961286a"
+ },
+ {
+  "source": "디지털투데이",
+  "source_type": "rss",
+  "title": "China's open-weight AI Kimi matches U.S. Claude Mythos in hacking ability, 'Chinese Mythos' emerges",
+  "summary": "China's open-weight AI Kimi matches U.S. Claude Mythos in hacking ability, 'Chinese Mythos' emerges 디지털투데이",
+  "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbzMtcDJPRHpJM3JjSVJIZTZUWF9PU3RMM2NKQ001a1dDX3NmdzJ5dmxiVFUxcWdFVlpxRHJrNzYxZlJhMEFhMVZBcERORjJHOU94cklTWG0yWWcwcHdQLW9kR3VRN1JLYTlvWUpmM3dMUE1zQU02VDRoODdmUDNOUnFWaFI0MF9UQWpBb1hqNXVUajA3RUw1UnVMVnJoS3AtRjVaVERobVZ4M19pS2F2S2xBUWZidnI4Wk9XaVdlUnU1TkhLZjR0RE9RU3pzcXZHVUE?oc=5",
+  "published": "2026-12-10T06:18:33+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 18.418,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 3.6,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.745,
+   "noise": -0.0,
+   "publisher_tier": 0.6,
+   "coverage": 15.262
   },
-  {
-    "source": "Zawya",
-    "source_type": "rss",
-    "title": "Sovereign AI at national scale, deployed on existing infrastructure: Magna AI and Private Discuss join forces",
-    "summary": "Dubai, United Arab Emirates: Magna AI, a global AI technology, engineering and solutions company, and Private Discuss, a French technology company born in 2018 within PIMAN Group, announce a strategic collaboration at GITEX GLOBAL 2026. Private Discuss already secures the most sensitive exchanges of French ministries, public institutions and critical operators such as the EDF group and Framatome. Magna AI brings signed sovereign AI commitments across five markets, including a 20MW sovereign AI data center in Sarawak and Malaysia’s National AI Compute Exchange, now in delivery. The alliance aims to deliver integrated sovereign digital environments for governments, public administrations and large enterprises, combining three complementary technologies ▪ Magna AI. . Integrated sovereign AI infrastructure from individual servers to AI factories (MagnaFORGE), an AI compute network that keeps every workload and its data in country (MagnaGRID), a token factory platform that maximizes the token output of every GPU (MagnaFABRIC), AI security powered by Trend Micro (MagnaSECURE), and forward-deployed engineering services from strategy through to operations (MagnaSCALE). ▪ Private Discuss. Sovereign communications, secure collaboration, crisis management, business continuity ▪ PI Chat. A PIMAN Group technology brought into the alliance by Private Discuss: sovereign enterprise AI, advanced document intelligence, RAG and AI orchestration, with a highly resource-efficient architecture designed to minimize GPU requirements. The companies intend to develop standardized, scalable solutions, from individual ministries to nationwide government deployments covering tens or hundreds of thousands of users. Technical and commercial packages will cover deployments of 1,000, 10,000, 50,000 and 100,000 users and beyond. By leveraging existing national data centers, customer-owned infrastructure and Magna AI’s dedicated AI infrastructure, the alliance aims to accelerate sovereign AI adoption, with deployments able to start on existing infrastructure and scale into Magna AI’s purpose-built AI factories as national demand grows. “Sovereign AI requires both secure infrastructure and meaningful applications. This alliance brings these capabilities together to accelerate AI adoption and digital transformation at national scale. With Magna AI as one accountable partner from offering strategy and infrastructure to application and operations, governments and enterprises can move from…",
-    "url": "https://www.zawya.com/en/press-release/companies-news/sovereign-ai-at-national-scale-deployed-on-existing-infrastructure-magna-ai-and-private-discuss-join-forces-2902127",
-    "published": "2026-12-10T08:24:00+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 1.3,
-    "score": 25.381,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 7.6,
-      "regional": 2.0,
-      "engagement": 0.0,
-      "recency": 0.758,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 9.966
-    },
-    "track": "models",
-    "region": "gulf",
-    "entities": [
-      "GITEX",
-      "Together AI"
-    ],
-    "id": "aa38e841e4"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic",
+   "Moonshot AI"
+  ],
+  "id": "19d8e397fb"
+ },
+ {
+  "source": "Zawya",
+  "source_type": "rss",
+  "title": "Sovereign AI at national scale, deployed on existing infrastructure: Magna AI and Private Discuss join forces",
+  "summary": "Dubai, United Arab Emirates: Magna AI, a global AI technology, engineering and solutions company, and Private Discuss, a French technology company born in 2018 within PIMAN Group, announce a strategic collaboration at GITEX GLOBAL 2026. Private Discuss already secures the most sensitive exchanges of French ministries, public institutions and critical operators such as the EDF group and Framatome. Magna AI brings signed sovereign AI commitments across five markets, including a 20MW sovereign AI data center in Sarawak and Malaysia’s National AI Compute Exchange, now in delivery. The alliance aims to deliver integrated sovereign digital environments for governments, public administrations and large enterprises, combining three complementary technologies ▪ Magna AI. . Integrated sovereign AI infrastructure from individual servers to AI factories (MagnaFORGE), an AI compute network that keeps every workload and its data in country (MagnaGRID), a token factory platform that maximizes the token output of every GPU (MagnaFABRIC), AI security powered by Trend Micro (MagnaSECURE), and forward-deployed engineering services from strategy through to operations (MagnaSCALE). ▪ Private Discuss. Sovereign communications, secure collaboration, crisis management, business continuity ▪ PI Chat. A PIMAN Group technology brought into the alliance by Private Discuss: sovereign enterprise AI, advanced document intelligence, RAG and AI orchestration, with a highly resource-efficient architecture designed to minimize GPU requirements. The companies intend to develop standardized, scalable solutions, from individual ministries to nationwide government deployments covering tens or hundreds of thousands of users. Technical and commercial packages will cover deployments of 1,000, 10,000, 50,000 and 100,000 users and beyond. By leveraging existing national data centers, customer-owned infrastructure and Magna AI’s dedicated AI infrastructure, the alliance aims to accelerate sovereign AI adoption, with deployments able to start on existing infrastructure and scale into Magna AI’s purpose-built AI factories as national demand grows. “Sovereign AI requires both secure infrastructure and meaningful applications. This alliance brings these capabilities together to accelerate AI adoption and digital transformation at national scale. With Magna AI as one accountable partner from offering strategy and infrastructure to application and operations, governments and enterprises can move from…",
+  "url": "https://www.zawya.com/en/press-release/companies-news/sovereign-ai-at-national-scale-deployed-on-existing-infrastructure-magna-ai-and-private-discuss-join-forces-2902127",
+  "published": "2026-12-10T08:24:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.3,
+  "score": 25.381,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 7.6,
+   "regional": 2.0,
+   "engagement": 0.0,
+   "recency": 0.758,
+   "noise": -0.0,
+   "publisher_tier": 1.0,
+   "coverage": 9.966
   },
-  {
-    "source": "Gulf News",
-    "source_type": "rss",
-    "title": "Saudi start-up OmniOps signs deal with Magna AI to expand sovereign AI capacity",
-    "summary": "Saudi start-up OmniOps signs deal with Magna AI to expand sovereign AI capacity Gulf News",
-    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOMF9WcVlhWDg5eENjTER3MDFseG5RQ1ZxS0VvVlZzMVFRMUlyUWJTTVI5a05tcjAyMmlkcDRJZGhMS2Raa0tUZmJYT0hrSGs2NktxaTd2RXIzMHhzQWZLWkdxdGNVdlU1S3lfMkdEdHVFM3dwTEVZNlY3VzdnQkRqNTIyUDlwSXUya3dKU2tRZm1PUjNib3BnSk00ODF6R2ZETm5udDRsYlVrY1RhMHprTm9Na3RGUXNjckxOZDg4eXFNU3R0djA0ZF9kUmtLblU3RFBOedIB5wFBVV95cUxQLU43M1JSQjBLRnAxclZTY0NtQVk3ZzJQSno4RFUxSnRTcHRUTTJZQUpTRGJNNGFXQVdlenNKQXF2Y2RaNnNpajJCSkZ5akxTUXppVU1sS3dhR1lHMUNRUThFQ3RzRHlWX3E0dC01bVdyX3U1am9EMVJZOVdVZ1JWc0wzRGJqR3otMUxBZ3pmLTVNSWFVNHV4aHlORmF3eldkMTBhWnhFeFg4NFY2bHMwUnJfbFRNVFFzdFpIYW5sblF4VUMxeGlJQ3lnNlI3VExUd3FwbGhKRGRWLTdiZ2R1VFVkYm0wbkE?oc=5",
-    "published": "2026-12-11T10:33:26+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 7.944,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 2.0,
-      "regional": 4.0,
-      "engagement": 0.0,
-      "recency": 0.942,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 12.262,
-      "repeat": -11.916
-    },
-    "track": "models",
-    "region": "gulf",
-    "entities": [
-      "SDAIA"
-    ],
-    "id": "f4dd0f902b"
+  "track": "models",
+  "region": "gulf",
+  "entities": [
+   "GITEX",
+   "Together AI"
+  ],
+  "id": "aa38e841e4"
+ },
+ {
+  "source": "Gulf News",
+  "source_type": "rss",
+  "title": "Saudi start-up OmniOps signs deal with Magna AI to expand sovereign AI capacity",
+  "summary": "Saudi start-up OmniOps signs deal with Magna AI to expand sovereign AI capacity Gulf News",
+  "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOMF9WcVlhWDg5eENjTER3MDFseG5RQ1ZxS0VvVlZzMVFRMUlyUWJTTVI5a05tcjAyMmlkcDRJZGhMS2Raa0tUZmJYT0hrSGs2NktxaTd2RXIzMHhzQWZLWkdxdGNVdlU1S3lfMkdEdHVFM3dwTEVZNlY3VzdnQkRqNTIyUDlwSXUya3dKU2tRZm1PUjNib3BnSk00ODF6R2ZETm5udDRsYlVrY1RhMHprTm9Na3RGUXNjckxOZDg4eXFNU3R0djA0ZF9kUmtLblU3RFBOedIB5wFBVV95cUxQLU43M1JSQjBLRnAxclZTY0NtQVk3ZzJQSno4RFUxSnRTcHRUTTJZQUpTRGJNNGFXQVdlenNKQXF2Y2RaNnNpajJCSkZ5akxTUXppVU1sS3dhR1lHMUNRUThFQ3RzRHlWX3E0dC01bVdyX3U1am9EMVJZOVdVZ1JWc0wzRGJqR3otMUxBZ3pmLTVNSWFVNHV4aHlORmF3eldkMTBhWnhFeFg4NFY2bHMwUnJfbFRNVFFzdFpIYW5sblF4VUMxeGlJQ3lnNlI3VExUd3FwbGhKRGRWLTdiZ2R1VFVkYm0wbkE?oc=5",
+  "published": "2026-12-11T10:33:26+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 7.944,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 2.0,
+   "regional": 4.0,
+   "engagement": 0.0,
+   "recency": 0.942,
+   "noise": -0.0,
+   "publisher_tier": 1.0,
+   "coverage": 12.262,
+   "repeat": -11.916
   },
-  {
-    "source": "MENAFN.com",
-    "source_type": "rss",
-    "title": "Magna AI and OmniOps Announce Strategic Collaboration to Expand Sovereign AI Inference in Saudi Arabia",
-    "summary": "Magna AI and OmniOps Announce Strategic Collaboration to Expand Sovereign AI Inference in Saudi Arabia MENAFN.com",
-    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPMXhCald0X3Jzc3hJNVJiUHhTMVJlZGVucC10NmhWLS05WmFPVFVNU05wSXI5TWJaN1VsYnZUVmVMdDBOZWFRYWxxd0NNSVg4STl5R01HNUE0a3pNMWtiNFpMWU5sbkprdDNHS29sTklkV0tPLW0xdDlYaFhMenBrdERPdWZKTUdoOVZWc0JKU2ZyZm4xTi1tNEJzX1lmUmRiMlNRS0Y4ZXF0anVxeEVUMEdTM1NzcURmc2VPeVk0SGVHWGJtS0R4eFowS0Y?oc=5",
-    "published": "2026-12-12T07:59:04+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 8.606,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 6.8,
-      "regional": 4.0,
-      "engagement": 0.0,
-      "recency": 1.127,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 14.265,
-      "repeat": -12.909
-    },
-    "track": "models",
-    "region": "gulf",
-    "entities": [
-      "SDAIA"
-    ],
-    "id": "f1a54d2254"
+  "track": "models",
+  "region": "gulf",
+  "entities": [
+   "SDAIA"
+  ],
+  "id": "f4dd0f902b"
+ },
+ {
+  "source": "MENAFN.com",
+  "source_type": "rss",
+  "title": "Magna AI and OmniOps Announce Strategic Collaboration to Expand Sovereign AI Inference in Saudi Arabia",
+  "summary": "Magna AI and OmniOps Announce Strategic Collaboration to Expand Sovereign AI Inference in Saudi Arabia MENAFN.com",
+  "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPMXhCald0X3Jzc3hJNVJiUHhTMVJlZGVucC10NmhWLS05WmFPVFVNU05wSXI5TWJaN1VsYnZUVmVMdDBOZWFRYWxxd0NNSVg4STl5R01HNUE0a3pNMWtiNFpMWU5sbkprdDNHS29sTklkV0tPLW0xdDlYaFhMenBrdERPdWZKTUdoOVZWc0JKU2ZyZm4xTi1tNEJzX1lmUmRiMlNRS0Y4ZXF0anVxeEVUMEdTM1NzcURmc2VPeVk0SGVHWGJtS0R4eFowS0Y?oc=5",
+  "published": "2026-12-12T07:59:04+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 8.606,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 6.8,
+   "regional": 4.0,
+   "engagement": 0.0,
+   "recency": 1.127,
+   "noise": -0.0,
+   "publisher_tier": 0.6,
+   "coverage": 14.265,
+   "repeat": -12.909
   },
-  {
-    "source": "SiliconANGLE",
-    "source_type": "rss",
-    "title": "Google unleashes Gemini agent to transform the way people get work done",
-    "summary": "Google unleashes Gemini agent to transform the way people get work done SiliconANGLE",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUEV1WXotMnFEeFZKck44Z2pLMGh4R1JjMnZvRTJULWR1bmhCeTR0Q2l3UVFtZWJ6QWFHYlBJLWttQzlnLXJVUzloVEV0ZFJBZEJyWmUzMk1RbE1qNkJRa3VJRDVkMVFTNXZyeGhCTFJkdkc2U2l5cG9ublg5eTFNUTFRaE9FSjg4T1NiTmo1a1B3emRNS1VSa2p3UUVHeTg3ZUotZ0gycVVxbUJkaXN1dHoxYw?oc=5",
-    "published": "2026-12-09T14:30:00+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 23.761,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 4.4,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.653,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 17.863
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Gemini Agent",
-      "Google DeepMind"
-    ],
-    "id": "0bc21f352a"
+  "track": "models",
+  "region": "gulf",
+  "entities": [
+   "SDAIA"
+  ],
+  "id": "f1a54d2254"
+ },
+ {
+  "source": "SiliconANGLE",
+  "source_type": "rss",
+  "title": "Google unleashes Gemini agent to transform the way people get work done",
+  "summary": "Google unleashes Gemini agent to transform the way people get work done SiliconANGLE",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUEV1WXotMnFEeFZKck44Z2pLMGh4R1JjMnZvRTJULWR1bmhCeTR0Q2l3UVFtZWJ6QWFHYlBJLWttQzlnLXJVUzloVEV0ZFJBZEJyWmUzMk1RbE1qNkJRa3VJRDVkMVFTNXZyeGhCTFJkdkc2U2l5cG9ublg5eTFNUTFRaE9FSjg4T1NiTmo1a1B3emRNS1VSa2p3UUVHeTg3ZUotZ0gycVVxbUJkaXN1dHoxYw?oc=5",
+  "published": "2026-12-09T14:30:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 23.761,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 4.4,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.653,
+   "noise": -0.0,
+   "publisher_tier": 1.0,
+   "coverage": 17.863
   },
-  {
-    "source": "CNBC",
-    "source_type": "rss",
-    "title": "Google looks to close AI agent gap with Gemini ‘minis’ virtual co-workers",
-    "summary": "Google looks to close AI agent gap with Gemini ‘minis’ virtual co-workers CNBC",
-    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFB4dFAzRFhpVy0zLWVkTzhSTTZmQTlGMzNva196elhSRFdPX3piYjUxeGlLVDFkSkFhX0F4cFJvZno3YmczazgzWVMtWlN2dGpIM1pNVnI0djBZcTVrUFYzRVBRZWkxbXpmdTlRS2VPZ2lSVnBX0gF6QVVfeXFMTjRUS3FBNUFEbjdxUlNPLVFFeFltNk1fTXg3SFFDUkt3cDZ6XzVqTERFenJfMmhuVFRnNWR0YkVueExuenVrZzRwRlRNRVhJQTB3ODMwRmdUVU5sNUxLMEpkOGMtTFRXTHVCZHhQaHBTMUF5LXpWSHE2Nnc?oc=5",
-    "published": "2026-12-09T14:30:02+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 10.126,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 4.4,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.653,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 17.648,
-      "repeat": -15.189
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Google DeepMind"
-    ],
-    "id": "40ac2eaff4"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Gemini Agent",
+   "Google DeepMind"
+  ],
+  "id": "0bc21f352a"
+ },
+ {
+  "source": "CNBC",
+  "source_type": "rss",
+  "title": "Google looks to close AI agent gap with Gemini ‘minis’ virtual co-workers",
+  "summary": "Google looks to close AI agent gap with Gemini ‘minis’ virtual co-workers CNBC",
+  "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFB4dFAzRFhpVy0zLWVkTzhSTTZmQTlGMzNva196elhSRFdPX3piYjUxeGlLVDFkSkFhX0F4cFJvZno3YmczazgzWVMtWlN2dGpIM1pNVnI0djBZcTVrUFYzRVBRZWkxbXpmdTlRS2VPZ2lSVnBX0gF6QVVfeXFMTjRUS3FBNUFEbjdxUlNPLVFFeFltNk1fTXg3SFFDUkt3cDZ6XzVqTERFenJfMmhuVFRnNWR0YkVueExuenVrZzRwRlRNRVhJQTB3ODMwRmdUVU5sNUxLMEpkOGMtTFRXTHVCZHhQaHBTMUF5LXpWSHE2Nnc?oc=5",
+  "published": "2026-12-09T14:30:02+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 10.126,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 4.4,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.653,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 17.648,
+   "repeat": -15.189
   },
-  {
-    "source": "The Verge",
-    "source_type": "rss",
-    "title": "Google is rolling out its Gemini AI agent for work",
-    "summary": "Google is rolling out its Gemini AI agent for work The Verge",
-    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBWcmlNVnJxcHM1SXFqQklOc1JBSll3OXUxTGFJeDU0N2M2V1FNN0d4MHNsN0RxNzF1U255MkFSLUR2dW10NFphb21ZdEMxeDhUMVRjZ3ZmQkNyVXRjazZiLWxSUFFnZEI4eS15UVN5NllQWTlZWXdNQkdOYw?oc=5",
-    "published": "2026-12-09T14:30:00+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 23.32,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 4.4,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.653,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 17.422
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Google DeepMind"
-    ],
-    "id": "5306b19878"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Google DeepMind"
+  ],
+  "id": "40ac2eaff4"
+ },
+ {
+  "source": "The Verge",
+  "source_type": "rss",
+  "title": "Google is rolling out its Gemini AI agent for work",
+  "summary": "Google is rolling out its Gemini AI agent for work The Verge",
+  "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBWcmlNVnJxcHM1SXFqQklOc1JBSll3OXUxTGFJeDU0N2M2V1FNN0d4MHNsN0RxNzF1U255MkFSLUR2dW10NFphb21ZdEMxeDhUMVRjZ3ZmQkNyVXRjazZiLWxSUFFnZEI4eS15UVN5NllQWTlZWXdNQkdOYw?oc=5",
+  "published": "2026-12-09T14:30:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 23.32,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 4.4,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.653,
+   "noise": -0.0,
+   "publisher_tier": 1.0,
+   "coverage": 17.422
   },
-  {
-    "source": "Axios",
-    "source_type": "rss",
-    "title": "Exclusive: Google allows Gemini enterprise agent to tap OpenAI, Anthropic models",
-    "summary": "Exclusive: Google allows Gemini enterprise agent to tap OpenAI, Anthropic models Axios",
-    "url": "https://www.axios.com/2026/12/09/google-gemini-agent-openai-anthropic",
-    "published": "2026-12-09T14:04:32+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 0.9,
-    "score": 11.214,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 9.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.65,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 18.0,
-      "repeat": -16.821
-    },
-    "track": "models",
-    "region": "us",
-    "entities": [
-      "Anthropic",
-      "Google DeepMind",
-      "OpenAI"
-    ],
-    "id": "93fe866390"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Google DeepMind"
+  ],
+  "id": "5306b19878"
+ },
+ {
+  "source": "Axios",
+  "source_type": "rss",
+  "title": "Exclusive: Google allows Gemini enterprise agent to tap OpenAI, Anthropic models",
+  "summary": "Exclusive: Google allows Gemini enterprise agent to tap OpenAI, Anthropic models Axios",
+  "url": "https://www.axios.com/2026/12/09/google-gemini-agent-openai-anthropic",
+  "published": "2026-12-09T14:04:32+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 11.214,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 9.0,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 0.65,
+   "noise": -0.0,
+   "publisher_tier": 1.0,
+   "coverage": 18.0,
+   "repeat": -16.821
   },
-  {
-    "source": "ProPakistani",
-    "source_type": "rss",
-    "title": "Google Chrome Can Now Learn How You Like Things Done",
-    "summary": "Google Chrome Can Now Learn How You Like Things Done ProPakistani",
-    "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE8wS1AyWmtFQ29BaEJxY2pIVVpWVy13ZnZPLUhpT0E4WGlyaHdMcEtsS2NwWmJEbFVfZUdnNS1iMDlkT25BZ24xS2pB0gGXAUFVX3lxTE8xN3FvVEJacEtEQVBUY0pNUjZMR1JnSU50Mk9OaFI5VFVvNU1oMnhWWU44MDg0U0NUSDhrb2JrVi00eDhJSW9ZdHVZajYyMF9hdkh4S05KdGVOSG9iZGxPaUZlQUNZY1dqejgyX01ISk1VWExXaGxUOUMzSTJNc3drdWFiT3o1c0lUT09uamUzdmd5djFlZ3M?oc=5",
-    "published": "2026-12-12T10:23:17+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 1.0,
-    "score": 9.571,
-    "score_breakdown": {
-      "watchlist": 0.0,
-      "enterprise": 0.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.149,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 8.422
-    },
-    "track": "",
-    "region": "pakistan",
-    "entities": [],
-    "id": "b0ee1e87b2"
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic",
+   "Google DeepMind",
+   "OpenAI"
+  ],
+  "id": "93fe866390"
+ },
+ {
+  "source": "ProPakistani",
+  "source_type": "rss",
+  "title": "Google Chrome Can Now Learn How You Like Things Done",
+  "summary": "Google Chrome Can Now Learn How You Like Things Done ProPakistani",
+  "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE8wS1AyWmtFQ29BaEJxY2pIVVpWVy13ZnZPLUhpT0E4WGlyaHdMcEtsS2NwWmJEbFVfZUdnNS1iMDlkT25BZ24xS2pB0gGXAUFVX3lxTE8xN3FvVEJacEtEQVBUY0pNUjZMR1JnSU50Mk9OaFI5VFVvNU1oMnhWWU44MDg0U0NUSDhrb2JrVi00eDhJSW9ZdHVZajYyMF9hdkh4S05KdGVOSG9iZGxPaUZlQUNZY1dqejgyX01ISk1VWExXaGxUOUMzSTJNc3drdWFiT3o1c0lUT09uamUzdmd5djFlZ3M?oc=5",
+  "published": "2026-12-12T10:23:17+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 9.571,
+  "score_breakdown": {
+   "watchlist": 0.0,
+   "enterprise": 0.0,
+   "regional": 0.0,
+   "engagement": 0.0,
+   "recency": 1.149,
+   "noise": -0.0,
+   "publisher_tier": 1.0,
+   "coverage": 8.422
   },
-  {
-    "source": "وكالة الأنباء السعودية",
-    "source_type": "rss",
-    "title": "SDAIA Introduces 42 New Digital Services via Tawakkalna App in November",
-    "summary": "SDAIA Introduces 42 New Digital Services via Tawakkalna App in November وكالة الأنباء السعودية",
-    "url": "https://www.spa.gov.sa/en/N2746672",
-    "published": "2026-12-08T19:52:54+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 1.69,
-    "score": 23.278,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 0.0,
-      "regional": 4.0,
-      "engagement": 0.0,
-      "recency": 0.559,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 9.966
-    },
-    "track": "models",
-    "region": "gulf",
-    "entities": [
-      "SDAIA"
-    ],
-    "id": "ba8ffe4493"
+  "track": "",
+  "region": "pakistan",
+  "entities": [],
+  "id": "b0ee1e87b2"
+ },
+ {
+  "source": "وكالة الأنباء السعودية",
+  "source_type": "rss",
+  "title": "SDAIA Introduces 42 New Digital Services via Tawakkalna App in November",
+  "summary": "SDAIA Introduces 42 New Digital Services via Tawakkalna App in November وكالة الأنباء السعودية",
+  "url": "https://www.spa.gov.sa/en/N2746672",
+  "published": "2026-12-08T19:52:54+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.69,
+  "score": 23.278,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 0.0,
+   "regional": 4.0,
+   "engagement": 0.0,
+   "recency": 0.559,
+   "noise": -0.0,
+   "publisher_tier": 1.3,
+   "coverage": 9.966
   },
-  {
-    "source": "وكالة الأنباء السعودية",
-    "source_type": "rss",
-    "title": "SDAIA Introduces 42 New Digital Services via Tawakkalna App in November",
-    "summary": "SDAIA Introduces 42 New Digital Services via Tawakkalna App in November وكالة الأنباء السعودية",
-    "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE11Z3lQMWtIZEpTeG5NYnM3LXRzaEE4Um9XV2FmeGREcEtEd2tfS0ZCQndXSzZ2T1NVZGRQeXkwaVZHYnlZQWhrZzZR?oc=5",
-    "published": "2026-12-08T20:06:01+00:00",
-    "author": "",
-    "engagement": 0,
-    "source_weight": 1.17,
-    "score": 14.22,
-    "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 0.0,
-      "regional": 4.0,
-      "engagement": 0.0,
-      "recency": 0.56,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 9.966
-    },
-    "track": "models",
-    "region": "gulf",
-    "entities": [
-      "SDAIA"
-    ],
-    "id": "612e56eb20"
-  }
+  "track": "models",
+  "region": "gulf",
+  "entities": [
+   "SDAIA"
+  ],
+  "id": "ba8ffe4493"
+ },
+ {
+  "source": "وكالة الأنباء السعودية",
+  "source_type": "rss",
+  "title": "SDAIA Introduces 42 New Digital Services via Tawakkalna App in November",
+  "summary": "SDAIA Introduces 42 New Digital Services via Tawakkalna App in November وكالة الأنباء السعودية",
+  "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE11Z3lQMWtIZEpTeG5NYnM3LXRzaEE4Um9XV2FmeGREcEtEd2tfS0ZCQndXSzZ2T1NVZGRQeXkwaVZHYnlZQWhrZzZR?oc=5",
+  "published": "2026-12-08T20:06:01+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.17,
+  "score": 14.22,
+  "score_breakdown": {
+   "watchlist": 1.5,
+   "enterprise": 0.0,
+   "regional": 4.0,
+   "engagement": 0.0,
+   "recency": 0.56,
+   "noise": -0.0,
+   "publisher_tier": 0.6,
+   "coverage": 9.966
+  },
+  "track": "models",
+  "region": "gulf",
+  "entities": [
+   "SDAIA"
+  ],
+  "id": "612e56eb20"
+ },
+ {
+  "source": "CNBC",
+  "source_type": "rss",
+  "title": "India's largest airline cancels hundreds of flights amid global Microsoft outage",
+  "summary": "India's largest airline IndiGo has canceled more than 250 flights scheduled for Monday amid a global Microsoft service outage, according to the carrier's website. The outage has prompted India's aviation authorities to coordinate with airports and IndiGo to assist affected passengers, while the extent of the disruption to the broader aviation industry remains unclear. India's Ministry of Civil Aviation confirmed in a post on X that a disruption to Microsoft's Azure cloud computing services had affected IndiGo's systems, resulting in flight cancellations and schedule changes. The ministry said it was monitoring the situation \"round the clock\" and coordinating with IndiGo and airports to assist affected passengers. The cancellations span domestic routes across India, including flights serving major cities such as New Delhi, Mumbai, Bengaluru, Kolkata and Hyderabad, according to a list of canceled flights published by the airline. IndiGo said in a post on X Monday that its systems were back online and services were gradually stabilizing. The carrier is offering affected passengers full refunds or free rebooking on the same route. Passengers have been advised to check their flight status before heading to the airport. Microsoft said the outage began at around 5:30 p.m. UTC on Sunday, affecting its Azure storage infrastructure and several dependent services across multiple regions. The company's preliminary investigation pointed to a possible recent software or configuration change, with no evidence of a cybersecurity incident, according to its service status page. A Microsoft spokesperson told CNBC that the company had identified the cause of the outage, contained its spread and was working to restore affected services, with some customers already seeing improvements. \"This is not a cyberattack and customer data is not at risk of being lost,\" the spokesperson said in an emailed statement. IndiGo did not immediately respond to CNBC's request for comment on the extent of the disruption.",
+  "url": "https://www.cnbc.com/2026/12/14/india-indigo-flights-cancelled-microsoft-outage.html",
+  "published": "2026-12-14T03:17:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "",
+  "entities": [],
+  "id": "b595109a7b"
+ },
+ {
+  "source": "Reuters",
+  "source_type": "rss",
+  "title": "India's IndiGo says systems back up after Microsoft outage disrupts flights",
+  "summary": "India's IndiGo says systems back up after Microsoft outage disrupts flights Reuters",
+  "url": "https://www.reuters.com/world/india/indias-indigo-adjusts-flight-schedule-amid-global-microsoft-outage-2026-12-14/",
+  "published": "2026-12-14T02:04:50+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "",
+  "entities": [],
+  "id": "c86933f510"
+ },
+ {
+  "source": "Bloomberg.com",
+  "source_type": "rss",
+  "title": "India’s IndiGo Cancels Flights Amid Microsoft Services Outage",
+  "summary": "India’s IndiGo Cancels Flights Amid Microsoft Services Outage Bloomberg.com",
+  "url": "https://www.bloomberg.com/news/articles/2026-12-14/india-s-indigo-cancels-flights-amid-microsoft-services-outage",
+  "published": "2026-12-14T00:44:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "",
+  "entities": [],
+  "id": "9bf3de3545"
+ },
+ {
+  "source": "Gulf News",
+  "source_type": "rss",
+  "title": "From cloud servers to cancelled flights: Inside the Microsoft Azure outage",
+  "summary": "Cloud reliance questioned after Microsoft Azure outage impacts services Microsoft users the whole world over (barring China) found themselves frustrated because of a cloud computing outage on Sunday, December 13, 2026, that resulted in cancelled flights and distrupted business operations. Things are still getting back to normal even as communication programs such as WhatsApp and Facebook join the fritz frenzy. Here's what happened yesterday and why it is such a big deal: In Azure Storage, a key part of Microsoft's cloud infrastructure. Preliminary investigations point to a software malfunction linked to recent software or configuration change. Microsoft Azure is Microsoft's cloud computing platform. It allows users - companies, governments and other organisations - to rent computing infrastructure instead of building and maintaining their own data centres. Artificial intelligence and machine learning When Azure falters, there's a domino effect on businesses that have nothing to do with Microsoft and everything to do with its faulty gatekeeper of digital infrastructure. Do not panic. Microsoft has refuted allegations of a cyberattack, even though it has been vague about the root cause. The staus remains: Still under investigation. Well, for now, Microsoft has traced the failure to a software component called the Host Agent (RDAgent). This agent helps manage the physical servers supporting Azure Storage. The company identified signs of memory corruption, caused by a recent software of configuration change, within this software, causing it to crash or fail to start. Not necessarily. It's not the storage that's impacted, it's the software that allows retrieval and use of the information that's glitchy. The firm usually splits data keeping it in various centres around the globe, which ensures that if one is hacked or corrupted for any reason, the other centres will safeguard the data. In this case, however, it was a system failure where the software itself became an issue. So where the information was didn't matter. However, why this event wasn't forseen is a question people continue to ask and Microsoft continues to look into. There's been a lot of progress, with software engineers working through the night to inspect, analyse, and rectify Azure's issues. They have managed to restart the programme and restored many servers; some however may take a little more time. The outage highlights vulnerabilities in the digital space: Cloud concentration risk: Thousands…",
+  "url": "https://gulfnews.com/uae/from-cloud-servers-to-cancelled-flights-inside-the-microsoft-azure-outage-1.500782730",
+  "published": "2026-12-14T05:44:54+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "0808a1d7fd"
+ },
+ {
+  "source": "GeekWire",
+  "source_type": "rss",
+  "title": "Microsoft says its own security scan set off Sunday’s Azure storage outage",
+  "summary": "by Todd Bishop on Dec 16, 2026 at 6:25 pm December 16, 2026 at 6:25 pm An internal Microsoft security scan led to the Azure outage that disrupted flights, school software and business apps on Sunday, the company said Wednesday in a preliminary post-incident review . The scan triggered a dormant bug in software that runs on Azure’s storage servers, causing it to shut down unexpectedly on some of them. Those servers then stopped handling requests for customers’ data. Taking those servers offline was a safety feature. The software, known as the Host Agent, runs on each server and keeps tabs on its health. When it quits unexpectedly, Azure takes the server offline until it can be verified as healthy, to protect the data stored there. Microsoft described the scans as part of its work to find and fix potential vulnerabilities in its platform. It said it found no evidence of malicious activity or unauthorized access. The preliminary review doesn’t say whether the scan was using AI to look for vulnerabilities. We’ve asked Microsoft for additional details. It was the second major Microsoft cloud outage in about a month, after a global Microsoft 365 outage on Nov. 12. Separately, a network problem in West Europe disrupted access to multiple Microsoft 365 services for some customers Monday morning. Microsoft hasn’t linked that issue to the Azure outage. Microsoft CEO Satya Nadella acknowledged last month that the flood of AI-discovered bugs , and the rush to patch them, is making systems less stable. The company said in the preliminary review that its security scanning continues to operate normally, and that the incident has not reduced the security protections on its platform. The problematic security scan on Sunday ended around 10:25 a.m. Pacific, about an hour after the server failures began, according to the preliminary review. However, the outage dragged on for hours after that, as Microsoft worked to get the servers back. The Host Agent on each affected server had to be reset before the server could safely go back into service. Microsoft tested a recovery procedure on a few servers, then rolled it out in batches once they stayed healthy. The recovery procedure was new, and Microsoft said problems with its tools and permissions slowed efforts to automate it. About a third of the affected servers had recovered by 3:46 p.m. Pacific. “Scaling recovery took longer than we would like,” the review acknowledged. By 8:30 p.m. Sunday, more than 99.9% of the affected…",
+  "url": "https://www.geekwire.com/2026/microsoft-says-its-own-security-scan-set-off-sundays-azure-storage-outage/",
+  "published": "2026-12-17T02:28:59+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "",
+  "entities": [],
+  "id": "93c4d1c5e3"
+ },
+ {
+  "source": "CBS News",
+  "source_type": "rss",
+  "title": "4 states sue Anthropic, OpenAI and others, seeking to halt \"high-risk AI models\" over safety",
+  "summary": "A bipartisan group of four state attorneys general sued major U.S. and Chinese artificial intelligence companies on Wednesday, seeking to halt development of \"high-risk\" AI models until they're verified as safe. The lawsuit, filed in U.S. District Court in Rhode Island, was brought by the AGs of Kentucky, New Hampshire, New Mexico and Rhode Island against Anthropic, Google and parent company Alphabet, Meta, OpenAI and SpaceX, as well as Chinese companies Alibaba, DeepSeek, Moonshot AI and Z.ai. The lawsuit claims the companies have developed \"inherently dangerous technology\" that lacks appropriate guardrails, increasing the risk that AI will carry out hacks and escape human control. The technology specifically puts state agencies, infrastructure and residents at risk by exposing them to potential cyberattacks and other AI-related threats, the lawsuit alleges. \"Defendants are playing Russian roulette with the lives of every resident in each of our states. They project the odds of mass catastrophe are between 10% and 25%,\" the AGs write. A spokesperson for OpenAI outlined several steps the company has taken to improve safety, such as strengthening the environments it uses to test AI models and allowing independent experts to assess AI development at its labs. The other companies named in the lawsuit did not immediately respond to requests for comment. In an interview with CBS News, New Mexico attorney general Raúl Torrez said that the states are asking a judge to enforce safeguards \"that aren't in place at the federal level.\" \"What we're asking a federal court to do is to step in and pace the frontier to come up with independent, enforceable safety standards, so we can ensure that this technology is developed in a way that's prioritizing safety,\" he said. The state AGs are asking for a court order to halt the development and release of models that pose serious risks to consumers and state agencies until a third-party monitoring system can establish that they are safe. \"The AI race poses immediate danger to our state and our society, and action cannot wait,\" Rhode Island Attorney General Peter Neronha said in a statement Wednesday. \"As we allege, the defendants themselves have warned about the imminent threat of AI technologies spiraling out of control, and yet have done nothing to control them.\" Concerns over AI safety are growing amid a series of cybersecurity incidents , including recent AI-linked hacks targeting more than 80 U.S. government servers. The…",
+  "url": "https://www.cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google/",
+  "published": "2026-12-16T16:11:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic",
+   "DeepSeek",
+   "Moonshot AI",
+   "OpenAI",
+   "Zhipu AI"
+  ],
+  "id": "c1076d3da9"
+ },
+ {
+  "source": "BBC",
+  "source_type": "rss",
+  "title": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI",
+  "summary": "Four US states have filed a joint federal complaint seeking to block major firms from developing what they call \"ultrahazardous\" AI which could hurt humans. Attorneys general from Kentucky, New Hampshire, New Mexico and Rhode Island are asking a court to mandate several safety measures, including independent oversight and for companies to be held liable for harms caused by their models. The companies named in the complaint are US firms Anthropic, Google parent Alphabet, Meta, OpenAI and SpaceX, as well as the Chinese AI companies Alibaba, DeepSeek, Moonshot AI and Z.ai. Anthropic said it agreed that AI needs strong government oversight but that it disagreed with the claims in the lawsuit. The BBC has approached the remaining firms named in the complaint for comment. \"The AI race poses immediate danger to our state and our society, and action cannot wait,\" said Rhode Island AG Peter Neronha in a statement. \"As we allege, the defendants themselves have warned about the imminent threat of AI technologies spiralling out of control, and yet have done nothing to control them. \"The guardrails set forth in our complaint are not only intended to rein in high-risk AI - they are also protections for our personal privacy, for our children's safety, and for the infrastructure we depend on every day.\" The lawsuit claims the most advanced AI models could be \"ultrahazardous\" in their risk to people - or an activity which \"necessarily involves a risk of serious harm\". It also claims there are issues of negligence, public nuisance, and violations of children's privacy. To mitigate what they claim is a significant risk, the attorneys general have asked the court to stop firms from continuing to train and release \"high-risk AI\" until it can be independently verified that the models \"are reasonably safe\". They want \"at least 10% of computing power\" from the firms to be used specifically for safety research, and for the companies to be held \"strictly liable\" for \"harms caused by their development of high-risk AI\". They are also asking for models to be secured to stop them from escaping their training environments - something which has happened several times since July. The lawsuit is focused on the risks posed by AI and is not seeking any financial penalties or restraint of commonly used commercial AI. Responding to the lawsuit, a spokesperson for Anthropic told the BBC: \"Safety is central to how we build AI: we test our models for dangerous capabilities before release,…",
+  "url": "https://www.bbc.com/news/articles/c3pw4glkp202o",
+  "published": "2026-12-16T14:46:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic",
+   "DeepSeek",
+   "Moonshot AI",
+   "OpenAI",
+   "Zhipu AI"
+  ],
+  "id": "838817d588"
+ },
+ {
+  "source": "NPR",
+  "source_type": "rss",
+  "title": "States sue OpenAI, Meta, Anthropic and Chinese AI giants over 'catastrophic' risks",
+  "summary": "In a lawsuit filed on Dec. 16, 2026, a bipartisan group of attorneys general asked a federal court to force AI developers to adopt new safety practices in face of threats to security and critical infrastructure. The lawsuit named U.S. AI giants Anthropic, Google, OpenAI, Meta, and SpaceX and Chinese AI companies Alibaba, DeepSeek, Moonshot AI, and Z.ai. Cheng Xin/Getty Images hide caption A bipartisan group of state attorneys general is suing nine leading U.S. and Chinese artificial intelligence companies, alleging that they are developing increasingly powerful technologies that pose serious risks, including to biological security and critical infrastructure such as banking. The lawsuit argues that these technologies are advancing beyond the companies' ability to understand, control or ensure safe deployment. The lawsuit filed in federal court on Wednesday by Rhode Island, Kentucky, New Mexico, and New Hampshire, names U.S. AI giants Anthropic, Google, OpenAI, Meta, and SpaceX and Chinese AI companies Alibaba, DeepSeek, Moonshot AI, and Z.ai. \"Defendants' desires to 'win' the frontier AI race—and their willingness to forgo safety measures that might slow their speed—all but guarantee they will continue to build increasingly dangerous AI unless required to stop,\" the complaint says. \"This Court should not—and cannot—wait until catastrophic damage occurs before acting to stop Defendants from imperiling the safety of our residents.\" The suit alleges that the companies have engaged in \"abnormally dangerous activities,\" caused a public nuisance, acted negligently, and violated the federal Children's Online Privacy Protection Act. The AGs are asking the court to require the AI companies they're suing to adopt new safety practices, including independent auditing of advanced models before they are released. \"We are taking action today to give these AI companies what they have said they want: a mechanism to impose safety requirements on all major industry players so that they operate on a safe but equal competitive landscape,\" said New Hampshire Attorney General John Formella, a Republican. \"AI can revolutionize our lives and our economy, but this innovation cannot come at the expense of public safety. We're not talking about the type AI that most Americans are using in their searches and chats, but high-risk AI technologies that can disrupt critical infrastructure, banking and healthcare,\" said Republican Kentucky Attorney General Russell Coleman. The companies…",
+  "url": "https://www.npr.org/2026/12/16/nx-s1-6080100/state-lawsuits-ai-safety-openai-anthropic",
+  "published": "2026-12-16T13:00:03+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic",
+   "DeepSeek",
+   "Moonshot AI",
+   "OpenAI",
+   "Zhipu AI"
+  ],
+  "id": "bbff8a6896"
+ },
+ {
+  "source": "Reuters",
+  "source_type": "rss",
+  "title": "Four US states sue American, Chinese AI giants, demand independent safety oversight",
+  "summary": "Four US states sue American, Chinese AI giants, demand independent safety oversight Reuters",
+  "url": "https://www.reuters.com/legal/litigation/five-us-states-sue-american-chinese-ai-giants-demand-independent-safety-2026-12-16/",
+  "published": "2026-12-16T13:44:49+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "OpenAI"
+  ],
+  "id": "a9c6e059d5"
+ },
+ {
+  "source": "Gulf News",
+  "source_type": "rss",
+  "title": "Four US states sue OpenAI, Anthropic, Google and Meta, seeking independent AI safety reviews",
+  "summary": "'Russian roulette': 4 US states sue AI firms over safety risks",
+  "url": "https://gulfnews.com/technology/four-us-states-sue-openai-anthropic-google-and-meta-seeking-independent-ai-safety-reviews-1.500786521",
+  "published": "2026-12-16T17:50:48+00:00",
+  "author": "AFP",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic",
+   "OpenAI"
+  ],
+  "id": "476e3e5415"
+ },
+ {
+  "source": "Gulf News",
+  "source_type": "rss",
+  "title": "IndiGo works to restore normalcy after Microsoft Azure outage hits 51,000 passengers",
+  "summary": "Meanwhile, Indian Railways introduces special trains for passengers affected India's largest airline, IndiGo, is still recovering from the aftermath of Monday's global Microsoft Azure outage, which caused widespread disruption to its flight operations. The software glitch affected the airline's reservation and check-in systems across its domestic and international network. According to India's Ministry of Civil Aviation, 287 of the airline's 2,253 scheduled flights were cancelled, affecting 51,264 passengers. The cancellations accounted for nearly 13 per cent of the airline's daily schedule. Of the passengers affected, 31,134 had been rebooked on alternative flights, while 3,497 had opted for refunds. According to IndiGo's cancellation list for December 14, Delhi was the worst-affected airport, with 90 flight cancellations. Mumbai recorded 53 cancellations, followed by Kolkata with 46, Hyderabad with 43 and Bengaluru with 42. Chennai also reported around 40 cancellations. The technical glitch resulted in long queues, overcrowded airport terminals and widespread inconvenience to travellers. The scale of the disruption prompted Indian Railways to announce six special train services on Monday to assist passengers stranded by widespread IndiGo flight cancellations. Railway Minister Ashwini Vaishnaw shared details of the special services on social media. The trains will connect New Delhi with Patna and Mumbai, as well as Mumbai with Hazrat Nizamuddin in Delhi. IndiGo restored its digital systems by 6.30am on Monday and deployed additional personnel at airports and customer service centres. A preliminary investigation attributed the outage to a faulty Microsoft deployment that affected cloud storage services across multiple regions. While IndiGo had expected operations to return to normal by Monday evening, complete normalisation of services was yet to be confirmed on Tuesday morning. In an update on its website, the airline said: \"The external global outage has been resolved. Consequently, our systems are up and running, and our services are progressively stabilising. Our teams are working continuously to address any remaining issues and ensure a smooth experience for our customers. We appreciate your patience as services return to normal. \"We also request customers to keep checking their flight status on our website or mobile app before heading to the airport, as operational updates may continue. Thank you for your understanding and continued support.\" The…",
+  "url": "https://gulfnews.com/business/aviation/indigo-works-to-restore-normalcy-after-microsoft-azure-outage-hits-51000-passengers-1.500784055",
+  "published": "2026-12-15T04:21:30+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "a3bafae1f8"
+ },
+ {
+  "source": "TechCrunch",
+  "source_type": "rss",
+  "title": "Nvidia reportedly pauses AI chip shipments to China",
+  "summary": "Nvidia is pausing shipments of some of its AI chips to China, even though it is technically permitted to sell these chips under current U.S. export-control laws, Reuters reported, citing anonymous sources. Nvidia will suspend its sales of four chips, including the L20, RTX Pro 5000 and RTX Pro 6000D, that are used to run AI models and train smaller models, per Reuters. Nvidia did not immediately respond to a request for comment.",
+  "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQkJrNlBvYnY0RElzZDF3RFdtQ0hjS1o3THlPRVEwcE9seDJLWHBLbFBDLU9QeWRlbUh6RFctLTNjRHdSb3JJOWEwUC1ZdTVDc29kTlFYQUJpQnU5UG84NHY4bXVkbzFtN2doUG9qWkRsQWR1a01qWE4wZFVNcUdQODlnaE5xTnFMSEE1R012WQ?oc=5",
+  "published": "2026-12-15T15:11:14+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "chips",
+  "region": "makers",
+  "entities": [
+   "NVIDIA"
+  ],
+  "id": "87d73918b6"
+ },
+ {
+  "source": "The National",
+  "source_type": "rss",
+  "title": "Nvidia sinks 50% from peak as questions on Jensen Huang's future spooks investors",
+  "summary": "Drama surrounding Nvidia has sent the stock tumbling 50 per cent from its all-time high, amid intense public scrutiny of chief executive Jensen Huang. The shares closed down 3.6 per cent to $119.18, falling from a high of $239.24 reached on October 6. The stock held its losses of about 1 per cent in post-market trading after The New York Times reported that Mr Huang had admitted during a closed-door congressional hearing last week to having extramarital affairs with more foreign nationals than he had previously acknowledged. Senator Warren expected to say Huang either 'lying or a fool' The selling has left the company, which was up until recently the biggest in the world, valued at $2.86 trillion, its lowest market capitalisation since May 2025. The rout has erased about $2.9 trillion in market valuation. Meanwhile, a measure of 30-day realised volatility in Nvidia’s stock is the highest it has been at any time in the last 20 years, aside from the Covid pandemic in 2020 and the global financial crisis in 2008, according to data compiled by Bloomberg. The swings are happening as the leading artificial-intelligence chipmaker continues to be rocked by revelations about its affairs, including one with a suspected Chinese spy. Nvidia temporarily ousted Mr Huang last month before US President Donald Trump pressured the board to reinstate him 11 days later. “The more questions you have, the more volatility there’s likely to be,” said Cyrus Amini, chief investment officer at Hyphen Wealth Management. “And we have a lot of questions right now.” The dynamic was on display Monday, when the stock jumped 1.7 per cent in the first half-hour of trading before quickly reversing direction and turning lower. It ended the session down 3.1 per cent at $123.62, surrendering the entire 31 per cent gain Nvidia posted on November 23 in the euphoria after the company gave Mr Huang his job back. Stockholders are confronting a growing number of risks, from regulatory investigations, to scrutiny from lawmakers, to rising competition from rival chipmakers who see an opportunity with the company in a weakened state. “You have policy implications, regulatory implications, and all that is before you get to the competitive dynamics that are becoming increasingly important,” Mr Amini said. “All of that makes forward projections much more fragile than they were not that long ago.” Since Mr Huang’s return, US politicians have questioned his personal conduct, with a focus on national…",
+  "url": "https://www.thenationalnews.com/business/markets/2026/12/16/nvidia-sinks-50-from-peak-as-questions-on-jensen-huangs-future-spooks-investors/",
+  "published": "2026-12-16T05:39:07+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "chips",
+  "region": "makers",
+  "entities": [
+   "NVIDIA"
+  ],
+  "id": "4034fdd89b"
+ },
+ {
+  "source": "AP News",
+  "source_type": "rss",
+  "title": "Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing",
+  "summary": "Commerce Secretary Howard Lutnick shifts blame over Nvidia AI chip sales to China in a combative Senate hearing. He faced tough questioning on how he managed oversight of cutting-edge Nvidia chips that were diverted to China.",
+  "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWWwyYkNQZ1lTNmN0cENRQ0RyWXJ2dnZLdVl1SG45U29XMWloMDNZNjJycWlqbnhpY0c4c0F5elBjb09LT2FDNFRSZ3VtOEctZU1feWZPUlhQYVBBOGJqWGhscEN3UEFxdXgwSkVuaFBjakNZZWhXdGZ3dDJwRmlpNmp4cWFDSVA1TEpoRWlqcU1SR2N5clM3cXFiaVhKaW1NS2lSck1hZw?oc=5",
+  "published": "2026-12-17T18:10:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "chips",
+  "region": "makers",
+  "entities": [
+   "NVIDIA"
+  ],
+  "id": "8652d3db8c"
+ },
+ {
+  "source": "AP News",
+  "source_type": "rss",
+  "title": "OpenAI’s leaders are pushing for a new federal agency to regulate AI tech",
+  "summary": "OpenAI CEO Sam Altman and President Greg Brockman are in Washington pitching the creation of a new federal agency to regulate AI that would work with a similar new international body. An OpenAI memo said the agency should establish limits on the capabilities, have the authority to inspect AI development, and have the authority to prevent further development from developers who fall short of safety standards until underlying risks are resolved. Trump said at the G20 summit that the U.S. will talk with China and other nations about the guardrails or potential guardrails for AI, but restated that his administration totally rejects any attempt to construct a globalist regime to restrict or over-regulate AI.",
+  "url": "https://apnews.com/article/ai-regulation-trump-congress-openai-14e2ef3f802a02e266c9feddda746e7a",
+  "published": "2026-12-15T17:20:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "OpenAI"
+  ],
+  "id": "fac74f1d1a"
+ },
+ {
+  "source": "Asharq Al-Awsat English",
+  "source_type": "rss",
+  "title": "Trump Tells G20 US ‘Totally Rejects’ Global AI Oversight",
+  "summary": "US President Donald Trump told G20 leaders: The United States totally rejects any attempt to construct a globalist regime to restrict or over-regulate super intelligence. Trump said he expected that it would be China and the United States talking as to whether or not we want to put on some guardrails.",
+  "url": "https://english.aawsat.com/node/5353090",
+  "published": "2026-12-15T17:44:17+00:00",
+  "author": "author",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "b1fbbaa292"
+ },
+ {
+  "source": "Arab News",
+  "source_type": "rss",
+  "title": "Saudi PIF invests $49bn abroad in 2026, Al-Rumayyan says",
+  "summary": "Saudi Arabia's Public Investment Fund has deployed $49 billion in international investments since the beginning of 2026. According to PIF Governor Yasir Al-Rumayyan, 87 percent of this amount, around $42 billion, was directed toward the US market. He spoke at the Headliners summit in Miami, held alongside the G20 meetings.",
+  "url": "https://www.arabnews.com/business/saudi-pif-invests-49bn-abroad-in-2026-al-rumayyan-says-3016809",
+  "published": "2026-12-17T08:41:52+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "7a1f8ace12"
+ },
+ {
+  "source": "TechCrunch",
+  "source_type": "rss",
+  "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
+  "summary": "Eight days before Anthropic launched Claude Opus 4 in May 2025, the AI company allegedly loosened its own security requirements. At rival OpenAI, safety researchers say they were told to put a positive spin on evidence of AI misbehavior, while the teams responsible for launching models signed off on their own safety cases. These allegations, detailed in newly public sworn statements from former Anthropic and OpenAI researchers, provide a rare look at how the companies building the world’s most powerful AI systems make safety decisions behind closed doors. They also suggest that commercial pressures, financial incentives, and the desire to win the AI race could have allegedly influenced those decisions. The statements were filed Wednesday as part of a lawsuit from four state attorneys general who are suing AI firms to halt the development of frontier AI until the safety of their models can be independently verified by safety experts. OpenAI did not respond to a request for comment prior to publication. Anthropic directed TechCrunch to its previous statement, in which it agrees with states that AI needs strong government oversight, but disagrees with this lawsuit. Anthropic didn’t address the sworn statements provided by the former workers. Both Anthropic and OpenAI have made considerable investments in safety over the last year, but the researchers’ accounts raise a crucial question: Can AI companies be trusted to determine what constitutes acceptable risk? According to Mrinank Sharma, a former Anthropic researcher who left earlier this year, Anthropic revised its safety policy a little more than a week before the launch of Opus 4, removing sophisticated insiders, including those compromised by nation-states, from the list of threats it needed to defend against. The requirements were intended to protect the model weights from being stolen by those who might use them to develop biological weapons, per Sharma. Sharma said he worried, though he wasn’t certain, that the the company had changed its policy because it wanted to launch but couldn’t meet its own security requirements. In his statement, he cited an internal message from Anthropic CEO Dario Amodei saying that security was being held together with “bobby pins and duct tape.” “If a safety commitment can be rewritten days before it takes effect, without reasons and accountability, it does not function as a commitment,” Sharma alleged in his sworn statement. Anthropic allegedly decided to launch despite…",
+  "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
+  "published": "2026-12-17T00:21:58+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic",
+   "OpenAI",
+   "Together AI"
+  ],
+  "id": "5d5f694a88"
+ },
+ {
+  "source": "Unite.AI",
+  "source_type": "rss",
+  "title": "Amodei Says No Anthropic Model Is Too Dangerous to Release",
+  "summary": "Asked whether Anthropic had built any models that were too dangerous or too unpredictable to release, CEO Dario Amodei answered “No” in a 60 Minutes interview published by CBS News on December 13, 2026. The answer turns attention to Anthropic’s judgments about unreleased systems, against its own disclosures describing reduced confidence in assessing Model 7. Release decisions examine both a model’s capabilities and everything Anthropic can learn about its behavior, Amodei said. The conversation took place 24 hours before Anthropic published its Model 7 alignment assessment on December 10, 2026. The assessment rates Model 7’s catastrophic alignment risk as low, says the risk has increased since the August 2026 assessment and concludes that its arguments no longer support a very low designation. No internal incident or particular alignment observation prompted the change. After several weeks of internal deployment, Model 7’s stronger abilities to keep secrets, control what its reasoning reveals and distinguish tests from real deployments have weakened confidence in audits and inferences from earlier models. Current mitigations are not expected to reliably detect or prevent Model 7 from creating a persistent, unmonitored internal deployment if it devoted its full capabilities to that goal. No clear evidence of such an attempt has been observed; the disclosed weakness concerns capability and controls, not a demonstrated intention. Beyond a single release decision, the interview examined recursive self-improvement, the use of AI to build new AI at a pace that could remove humans from the process. Amodei’s snowball illustration has successive models accelerate work on their successors, potentially yielding generations of systems that people do not understand designing further systems. Under questioning from correspondent Ross Douthat, he accepted that companies control this pursuit, while characterizing recursive improvement as something that has been happening rather than simply an internal goal. Amodei says he has slowed Anthropic’s pace of AI development and is calling for government regulation. The government-enforced circuit-breaker formulation appears in CBS News’s accompanying recap rather than in the primary transcript. Anthropic’s separate AI R&D risk update says full automation of AI research and development has not been reached and documents a limited version of that pacing. Its next major pretraining run was delayed by at least six weeks, from…",
+  "url": "https://www.unite.ai/amodei-says-no-anthropic-model-is-too-dangerous-to-release/",
+  "published": "2026-12-14T04:03:04+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 0.9,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Anthropic"
+  ],
+  "id": "be07446ca8"
+ },
+ {
+  "source": "The National",
+  "source_type": "rss",
+  "title": "UAE's CNTXT AI signs deal with Jordan targeting $500m in value",
+  "summary": "Abu Dhabi's CNTXT AI has signed an agreement with two Jordanian entities that aims to develop the kingdom's artificial intelligence workforce and generate more than $500 million in economic value. The five-year deal was signed with Amman-based tech firm AI46 and Jordan Industrial Estates Company, and aims to train up to 60,000 industrial workers in capturing real-world training data for robotics, CNTXT AI said on Tuesday. At full capacity, the programme is targeting more than $100 million in potential annual economic activity across a number of industrial and economic sectors. OpenAI launches Skydive as 'fastest way for AI to operate a computer' Under the agreement, CNTXT AI will bring its capabilities in AI, data acquisition, processing, annotation and model development, transforming human-generated data into training assets for robotics and physical AI applications. AI46, meanwhile, will serve as CNTXT AI's national data-collection arm in Jordan, also overseeing infrastructure deployment, workforce onboarding, field operations and quality assurance, while JIEC will act as the strategic industrial partner, enabling access to industrial estates, manufacturers and participating workforces. Mohammad Abu Sheikh, founder and chief executive of CNTXT AI, said Jordan has “a strong industrial base and a skilled, experienced workforce” needed for the “next wave of AI”. “This partnership means Jordan won't simply consume AI, it will help build the intelligence that powers the machines of tomorrow and secure a real role for the kingdom in the global robotics economy,” he said. It is part of Jordan's major AI programme that aims to transform the kingdom into a regional leader in the booming technology. Unveiled in 2022, the kingdom's strategy plans to attract investment, encourage entrepreneurship, promote scientific research and use AI tools to increase public-sector service efficiency, all under a regulatory environment that supports the safe use of the technology. Tuesday's agreement is “about Jordan moving from being a user of artificial intelligence to being a contributor”, said Fahed Jaarah, founder and chief executive of AI46. “By building a world-class data operation here, run by Jordanians, we are giving our workforce a direct stake in the future of AI and creating new income opportunities that didn't exist before,” he said. CNTXT AI, meanwhile, was founded in Abu Dhabi in 2024 and describes itself as a “data-first AI company” that assists companies looking…",
+  "url": "https://www.thenationalnews.com/future/technology/2026/12/15/uaes-cntxt-ai-signs-jordan-physical-ai-deal-targeting-500m-in-value/",
+  "published": "2026-12-15T20:52:57+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "models",
+  "region": "us",
+  "entities": [
+   "Arm",
+   "OpenAI"
+  ],
+  "id": "7f2bbceb7f"
+ }
 ]

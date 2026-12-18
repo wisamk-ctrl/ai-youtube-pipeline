@@ -43,22 +43,22 @@
   "n": 4,
   "mode": "visual",
   "kind": "title",
-  "payload": "فرامل من صنّاع الموديلات",
+  "payload": "من «منخفض» إلى «غير مؤكد»",
   "start": 15.25,
-  "end": 21.21,
-  "seconds": 5.96,
+  "end": 20.97,
+  "seconds": 5.72,
   "notes": [],
-  "asset": "9f09b56facecce61967bff5f.mp4",
-  "line": "وبنفس الأسبوع، قادة أوبن إيه آي (OpenAI) ومايكروسوفت (Microsoft) طالبوا بفرامل على منتجاتهم هم"
+  "asset": "696c71e99529bca8321a9b49.mp4",
+  "line": "خطر إنه الذكاء الاصطناعي يطوّر حاله كان «منخفض» وصار «غير مؤكد»"
  },
  {
   "n": 5,
   "mode": "visual",
   "kind": "stock",
   "payload": "empty boardroom table, dark blue light",
-  "start": 21.21,
-  "end": 25.33,
-  "seconds": 4.12,
+  "start": 20.97,
+  "end": 23.97,
+  "seconds": 3.0,
   "notes": [
    "our own library clip «empty boardroom table, dark blue light»"
   ],
@@ -68,122 +68,92 @@
  {
   "n": 6,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "dotted violet globe, gold Gulf hubs, arcs fanning outward",
-  "start": 25.33,
-  "end": 29.82,
-  "seconds": 4.49,
-  "notes": [
-   "our own library clip «dotted globe, gold Gulf hubs, arcs fanning outward»"
-  ],
-  "asset": "shot_005_stock.mp4",
-  "line": "وبعدها: وين رايحة استثمارات الصناديق السيادية الخليجية"
- },
- {
-  "n": 7,
-  "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
-  "start": 29.82,
-  "end": 40.79,
-  "seconds": 10.97,
-  "notes": [
-   "voice-first: no face here",
-   "house shot; house backdrop",
-   "reused from the last render"
-  ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
-  "line": "أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي» معكم وسام كِشِّك صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا"
- },
- {
-  "n": 8,
-  "mode": "visual",
   "kind": "title",
   "payload": "تحديث تقرير المخاطر",
-  "start": 40.79,
-  "end": 43.79,
+  "start": 23.97,
+  "end": 26.97,
   "seconds": 3.0,
   "notes": [],
   "asset": "5e513902a4bbade5b8f8f15d.mp4",
   "line": "خلّينا نبلّش بالخبر نفسه"
  },
  {
-  "n": 9,
+  "n": 7,
   "mode": "visual",
   "kind": "source",
   "payload": "202c4b7a92",
-  "start": 43.79,
-  "end": 48.71,
-  "seconds": 4.92,
+  "start": 26.97,
+  "end": 33.01,
+  "seconds": 6.04,
   "notes": [],
   "asset": "353091863669c3f77b4948da.mp4",
   "line": "بحسب الجزيرة ووكالة الأناضول، أنثروبيك نشرت تحديث لتقرير المخاطر تبعها"
  },
  {
-  "n": 10,
+  "n": 8,
   "mode": "visual",
   "kind": "stock",
   "payload": "hanging glass layer planes, signals sweeping through, gold output",
-  "start": 48.71,
-  "end": 53.31,
-  "seconds": 4.6,
+  "start": 33.01,
+  "end": 37.53,
+  "seconds": 4.52,
   "notes": [
    "our own library clip «hanging glass layer planes, signals sweeping through, gold output»"
   ],
-  "asset": "shot_009_stock.mp4",
+  "asset": "shot_007_stock.mp4",
   "line": "أول تغيير: خطر إنه الموديل يتصرّف عكس اللي بدّه إياه الإنسان"
  },
  {
-  "n": 11,
+  "n": 9,
   "mode": "visual",
   "kind": "stock",
   "payload": "low glide over chip surface, gold cores lighting",
-  "start": 53.31,
-  "end": 58.31,
+  "start": 37.53,
+  "end": 42.53,
   "seconds": 5.0,
   "notes": [
    "our own library clip «low glide over chip surface, gold cores lighting»"
   ],
-  "asset": "shot_010_stock.mp4",
+  "asset": "shot_008_stock.mp4",
   "line": "بشهر آب كان تقييمه «منخفض جداً»، وهلّأ صار «منخفض»"
  },
  {
-  "n": 12,
+  "n": 10,
   "mode": "visual",
   "kind": "stock",
   "payload": "height-coloured contour terrain, marbles rolling into a cyan basin",
-  "start": 58.31,
-  "end": 63.07,
+  "start": 42.53,
+  "end": 47.29,
   "seconds": 4.76,
   "notes": [
    "split: long visual",
    "our own library clip «height-coloured contour terrain, marbles rolling into a cyan basin»"
   ],
-  "asset": "shot_011_stock.mp4",
+  "asset": "shot_009_stock.mp4",
   "line": "التغيير التاني أكبر: خطر إنه الذكاء الاصطناعي"
  },
  {
-  "n": 13,
+  "n": 11,
   "mode": "visual",
   "kind": "stock",
   "payload": "height-coloured contour terrain, marbles rolling into a cyan basin",
-  "start": 63.07,
-  "end": 67.83,
+  "start": 47.29,
+  "end": 52.05,
   "seconds": 4.76,
   "notes": [
    "split: part 2 of a long visual",
    "our own library clip, continued from the part before"
   ],
-  "asset": "shot_012_stock.mp4",
+  "asset": "shot_010_stock.mp4",
   "line": "يطوّر الذكاء الاصطناعي بحاله هاد كان «منخفض»، وصار «غير مؤكد»"
  },
  {
-  "n": 14,
+  "n": 12,
   "mode": "visual",
   "kind": "stock",
   "payload": "circuit board macro with moving light pulses",
-  "start": 67.83,
-  "end": 73.15,
+  "start": 52.05,
+  "end": 57.37,
   "seconds": 5.32,
   "notes": [
    "split: long visual",
@@ -193,12 +163,12 @@
   "line": "الشركة بتقول إنها ما عادت بتقدر تأكّد إنه منخفض"
  },
  {
-  "n": 15,
+  "n": 13,
   "mode": "visual",
   "kind": "stock",
   "payload": "circuit board macro with moving light pulses",
-  "start": 73.15,
-  "end": 78.47,
+  "start": 57.37,
+  "end": 62.69,
   "seconds": 5.32,
   "notes": [
    "split: part 2 of a long visual",
@@ -208,36 +178,36 @@
   "line": "بس كمان بتقول إنه «متوسط» أو «عالي» رح يكون مبالغة طيب، شو اللي تغيّر؟"
  },
  {
-  "n": 16,
+  "n": 14,
   "mode": "visual",
   "kind": "title",
   "payload": "ما صار أي حادث",
-  "start": 78.47,
-  "end": 81.47,
+  "start": 62.69,
+  "end": 65.69,
   "seconds": 3.0,
   "notes": [],
   "asset": "707c50d2b86018b7031f6959.mp4",
   "line": "حسب الشركة نفسها، ما صار أي حادث"
  },
  {
-  "n": 17,
+  "n": 15,
   "mode": "visual",
   "kind": "source",
   "payload": "9aaca1a7ea",
-  "start": 81.47,
-  "end": 86.79,
+  "start": 65.69,
+  "end": 71.01,
   "seconds": 5.32,
   "notes": [],
   "asset": "3843e8402c29871dba85c0dc.mp4",
   "line": "السبب موديل داخلي اسمه موديل سيفن (Model 7) بيستخدموه جوّا الشركة من كم أسبوع"
  },
  {
-  "n": 18,
+  "n": 16,
   "mode": "visual",
   "kind": "stock",
   "payload": "automated software pipeline animation, glowing nodes",
-  "start": 86.79,
-  "end": 94.25,
+  "start": 71.01,
+  "end": 78.47,
   "seconds": 7.46,
   "notes": [
    "split: long visual",
@@ -247,12 +217,12 @@
   "line": "وحسب أنثروبيك، صاروا يشوفوا موديلات بتبني تحسينات من الأول للآخر"
  },
  {
-  "n": 19,
+  "n": 17,
   "mode": "visual",
   "kind": "stock",
   "payload": "automated software pipeline animation, glowing nodes",
-  "start": 94.25,
-  "end": 101.71,
+  "start": 78.47,
+  "end": 85.93,
   "seconds": 7.46,
   "notes": [
    "split: part 2 of a long visual",
@@ -262,130 +232,130 @@
   "line": "وبعض هاي التحسينات منيحة لدرجة إنها بتنزل عالإنتاج مباشرة بس الموديلات لسّا ما بتقدر تبني الموديل اللي بعدها من الصفر لحالها"
  },
  {
-  "n": 20,
+  "n": 18,
   "mode": "visual",
   "kind": "stock",
   "payload": "concrete vault blast door opens onto caged server racks",
-  "start": 101.71,
-  "end": 110.59,
+  "start": 85.93,
+  "end": 94.81,
   "seconds": 8.88,
   "notes": [
    "our own library clip «concrete vault blast door opens onto caged server racks»"
   ],
-  "asset": "shot_019_stock.mp4",
+  "asset": "shot_017_stock.mp4",
   "line": "وفي عامل أساسي تاني: الأمن الشركة بتقول إنه شركات الذكاء الاصطناعي لسّا ما عندها حماية كافية لأوزان الموديلات"
  },
  {
-  "n": 21,
+  "n": 19,
   "mode": "visual",
   "kind": "title",
   "payload": "أوزان الموديل",
-  "start": 110.59,
-  "end": 114.47,
+  "start": 94.81,
+  "end": 98.69,
   "seconds": 3.88,
   "notes": [],
   "asset": "d01ee6f292c858c252b06189.mp4",
   "line": "الأوزان هي الأرقام اللي فيها كل إشي تعلّمه الموديل"
  },
  {
-  "n": 22,
+  "n": 20,
   "mode": "visual",
   "kind": "stock",
   "payload": "card in a glass vault, gold tokens leaving",
-  "start": 114.47,
-  "end": 119.91,
+  "start": 98.69,
+  "end": 104.13,
   "seconds": 5.44,
   "notes": [
    "our own library clip «card in a glass vault, gold tokens leaving»"
   ],
-  "asset": "shot_021_stock.mp4",
+  "asset": "shot_019_stock.mp4",
   "line": "والخوف من مهاجمين عندهم إمكانيات وموارد كبيرة وشو كان الرد؟"
  },
  {
-  "n": 23,
+  "n": 21,
   "mode": "visual",
   "kind": "source",
   "payload": "032758e188",
-  "start": 119.91,
-  "end": 123.47,
+  "start": 104.13,
+  "end": 107.69,
   "seconds": 3.56,
   "notes": [],
   "asset": "ff102ebcff98b6160b774133.mp4",
   "line": "وهون إجا التأجيل اللي حكينا عنه، بحسب الجزيرة"
  },
  {
-  "n": 24,
+  "n": 22,
   "mode": "visual",
   "kind": "stock",
   "payload": "giant amber training pod beside cyan request-lit inference cabinets",
-  "start": 123.47,
-  "end": 129.52,
+  "start": 107.69,
+  "end": 113.74,
   "seconds": 6.05,
   "notes": [
    "our own library clip «giant amber training pod beside cyan request-lit inference cabinets»"
   ],
-  "asset": "shot_023_stock.mp4",
+  "asset": "shot_021_stock.mp4",
   "line": "والأناضول نقلت إنه التدريب المسبق تأجّل لكانون التاني"
  },
  {
-  "n": 25,
+  "n": 23,
   "mode": "visual",
   "kind": "number",
   "payload": "أكثر من 100 | موظف انتقلوا لضبط سلوك الموديلات والأمن",
-  "start": 129.52,
-  "end": 134.23,
+  "start": 113.74,
+  "end": 118.45,
   "seconds": 4.71,
   "notes": [],
   "asset": "0422c4a700dde35f3735b554.mp4",
   "line": "وحسب الشركة نفسها، نقلت أكتر من 100 موظف لشغل ضبط سلوك الموديلات والأمن"
  },
  {
-  "n": 26,
+  "n": 24,
   "mode": "visual",
   "kind": "title",
   "payload": "شو يعني؟",
-  "start": 134.23,
-  "end": 137.87,
+  "start": 118.45,
+  "end": 122.09,
   "seconds": 3.64,
   "notes": [],
   "asset": "69dfd598012a00d94cd3f233.mp4",
   "line": "هون بيخلص الخبر، وهلّأ خلّينا نشوف شو يعني"
  },
  {
-  "n": 27,
+  "n": 25,
   "mode": "visual",
   "kind": "stock",
   "payload": "network traffic jamming at a gateway ring",
-  "start": 137.87,
-  "end": 143.51,
+  "start": 122.09,
+  "end": 127.73,
   "seconds": 5.64,
   "notes": [
    "our own library clip «network traffic jamming at a gateway ring»"
   ],
-  "asset": "shot_026_stock.mp4",
+  "asset": "shot_024_stock.mp4",
   "line": "أول إشي: تقييم المخاطر اللي بتعمله الشركة بنفسها صار يحدّد إمتى بينزل الموديل"
  },
  {
-  "n": 28,
+  "n": 26,
   "mode": "visual",
   "kind": "stock",
   "payload": "low glide down desert highway into a shimmering mirage",
-  "start": 143.51,
-  "end": 151.64,
+  "start": 127.73,
+  "end": 135.86,
   "seconds": 8.13,
   "notes": [
    "our own library clip «low glide down desert highway into a shimmering mirage»"
   ],
-  "asset": "shot_027_stock.mp4",
+  "asset": "shot_025_stock.mp4",
   "line": "يعني أي خطة مكتوب فيها «الموديل الجاي بأول السنة» فيها مخاطرة بالمواعيد تاني إشي: مين بيقيّم التقييم؟"
  },
  {
-  "n": 29,
+  "n": 27,
   "mode": "visual",
   "kind": "photo",
   "payload": "Roman Yampolskiy | رومان يامبولسكي، مؤسس مختبر أمن سيبراني",
-  "start": 151.64,
-  "end": 159.31,
+  "start": 135.86,
+  "end": 143.53,
   "seconds": 7.67,
   "notes": [
    "no reusable photo found on Wikimedia Commons; name card instead"
@@ -394,317 +364,345 @@
   "line": "رومان يامبولسكي (Roman Yampolskiy)، مؤسس مختبر أمن سيبراني بجامعة أمريكية، قال للجزيرة إنه التقييم «مقلق جداً»"
  },
  {
-  "n": 30,
+  "n": 28,
   "mode": "visual",
   "kind": "source",
   "payload": "202c4b7a92",
-  "start": 159.31,
-  "end": 168.51,
+  "start": 143.53,
+  "end": 152.73,
   "seconds": 9.2,
   "notes": [],
   "asset": "353091863669c3f77b4948da.mp4",
   "line": "وحسب كلامه، أنثروبيك عملياً بتعترف بإشي واحد كل ما زادت قدرات الذكاء الاصطناعي، بتقلّ قدرتنا نقيّم أمانه بثقة"
  },
  {
+  "n": 29,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "5d5f694a88",
+  "start": 152.73,
+  "end": 163.37,
+  "seconds": 10.64,
+  "notes": [],
+  "asset": "f80d23d5576eeeef005e03d4.mp4",
+  "line": "وهالأسبوع إجا إشي بيقوّي هالسؤال باحثين سابقين بأنثروبيك وأوبن إيه آي (OpenAI) قدّموا إفادات تحت القسم، ضمن دعوى الولايات اللي رح نحكي عنها بعد شوي"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "إفادات تحت القسم من باحثين سابقين",
+  "start": 163.37,
+  "end": 174.67,
+  "seconds": 11.3,
+  "notes": [],
+  "asset": "0c97b3d8423a36457176c3b4.mp4",
+  "line": "بيزعموا إنه الشركتين خفّفوا معايير الأمان عشان يضلّوا بالمنافسة، بحسب تك كرانش (TechCrunch) أنثروبيك ما علّقت على الإفادات نفسها، وأوبن إيه آي ما ردّت على طلب التعليق"
+ },
+ {
   "n": 31,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "be07446ca8",
+  "start": 174.67,
+  "end": 182.45,
+  "seconds": 7.78,
+  "notes": [
+   "source be07446ca8 (Unite.AI) is not creditable on screen; title card instead"
+  ],
+  "asset": "4638f6f568802f3c57fc24f4.mp4",
+  "line": "وأمودي (Amodei) نفسه انسأل بمقابلة «ستين دقيقة» (60 Minutes) إذا الشركة بنت موديل أخطر من إنه ينزل، وجاوب: لأ"
+ },
+ {
+  "n": 32,
   "mode": "visual",
   "kind": "title",
   "payload": "شو يعني للشركات هون؟",
-  "start": 168.51,
-  "end": 171.51,
+  "start": 182.45,
+  "end": 185.45,
   "seconds": 3.0,
   "notes": [],
   "asset": "c9d8d52a9f2471d2d9a79883.mp4",
   "line": "طيب، شو يعني هاد للشركات هون؟"
  },
  {
-  "n": 32,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
-  "start": 171.51,
-  "end": 175.67,
-  "seconds": 4.16,
-  "notes": [
-   "split: long visual",
-   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
-  ],
-  "asset": "shot_031_stock.mp4",
-  "line": "شركات بالخليج والمنطقة بانية شغلها على كلود ممكن تحتاج خطة بديلة"
- },
- {
   "n": 33,
   "mode": "visual",
   "kind": "stock",
   "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
-  "start": 175.67,
-  "end": 180.39,
-  "seconds": 4.72,
+  "start": 185.45,
+  "end": 193.61,
+  "seconds": 8.16,
   "notes": [
-   "split: part 2 of a long visual",
-   "our own library clip, continued from the part before"
+   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
   ],
   "asset": "shot_032_stock.mp4",
-  "line": "خطة لو الموديل تأخّر، أو إجا مع قيود استخدام أكتر"
+  "line": "شركات بالخليج والمنطقة بانية شغلها على كلود ممكن تحتاج خطة بديلة خطة لو الموديل تأخّر، أو إجا مع قيود استخدام أكتر"
  },
  {
   "n": 34,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "data center corridor, blue light",
-  "start": 180.39,
-  "end": 187.31,
-  "seconds": 6.92,
-  "notes": [
-   "our own library clip «data center corridor, blue light»"
-  ],
-  "asset": "shot_033_stock.mp4",
-  "line": "وقصة حماية الأوزان بترفع السقف لأي تشغيل جوّا البلد، سيادي أو على سيرفرات الشركة نفسها"
+  "kind": "title",
+  "payload": "الموديل الجاي تحسين، مش شرط",
+  "start": 193.61,
+  "end": 200.26,
+  "seconds": 6.65,
+  "notes": [],
+  "asset": "3fd5a1c4ce5bf2dd0091bf4a.mp4",
+  "line": "وهاد جواب سؤالنا: الخطة بتنبني على الموديل اللي شغّال هلّأ، والجاي بيكون تحسين، مش شرط"
  },
  {
   "n": 35,
   "mode": "visual",
   "kind": "stock",
-  "payload": "professional working on a laptop in an office, soft light",
-  "start": 187.31,
-  "end": 194.39,
-  "seconds": 7.08,
+  "payload": "data center corridor, blue light",
+  "start": 200.26,
+  "end": 207.18,
+  "seconds": 6.92,
   "notes": [
-   "reused from the last render"
+   "our own library clip «data center corridor, blue light»"
   ],
-  "asset": "4e0f07f0a6ff27faf1a49f3d.mp4",
-  "line": "وإذا إنت بتستخدم كلود بشغلك؟ الموديل الجاي ممكن يتأخّر عليك شوي شو نراقب بعدين؟"
+  "asset": "shot_034_stock.mp4",
+  "line": "وقصة حماية الأوزان بترفع السقف لأي تشغيل جوّا البلد، سيادي أو على سيرفرات الشركة نفسها"
  },
  {
   "n": 36,
   "mode": "visual",
-  "kind": "title",
-  "payload": "شو نراقب بعدين؟",
-  "start": 194.39,
-  "end": 205.39,
-  "seconds": 11.0,
+  "kind": "stock",
+  "payload": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+  "start": 207.18,
+  "end": 214.26,
+  "seconds": 7.08,
   "notes": [
-   "absorbed a 3.0s face shot",
-   "card held 11s"
+   "our own library clip «engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk»"
   ],
-  "asset": "a9cc02b84c1c80aa4796c452.mp4",
-  "line": "تقرير المخاطر الكامل الجاي من أنثروبيك وفي سؤالين بيستاهلوا ينسألوا لأي مزوّد شو تقييم المخاطر المنشور للموديل اللي بنستخدمه؟"
+  "asset": "shot_035_stock.mp4",
+  "line": "وإذا إنت بتستخدم كلود بشغلك؟ الموديل الجاي ممكن يتأخّر عليك شوي شو نراقب بعدين؟"
  },
  {
   "n": 37,
   "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
-  "start": 205.39,
-  "end": 210.25,
-  "seconds": 4.86,
-  "notes": [
-   "after a card: house animation",
-   "house shot; house network animation",
-   "reused from the last render"
-  ],
-  "asset": "2b553d59af9d90bc3443b052.mp4",
-  "line": "وإذا التشغيل جوّا البلد، كيف الأوزان محميّة؟ هاد الجزء رأيي الشخصي، مش خبر"
+  "kind": "title",
+  "payload": "شو نراقب بعدين؟",
+  "start": 214.26,
+  "end": 227.87,
+  "seconds": 13.61,
+  "notes": [],
+  "asset": "a9cc02b84c1c80aa4796c452.mp4",
+  "line": "تقرير المخاطر الكامل الجاي من أنثروبيك وفي سؤالين بيستاهلوا ينسألوا لأي مزوّد شو تقييم المخاطر المنشور للموديل اللي بنستخدمه؟ وإذا التشغيل جوّا البلد، كيف الأوزان محميّة؟"
  },
  {
   "n": 38,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "macro of AI accelerator die, memory stacks, gold capacitors",
-  "start": 210.25,
-  "end": 215.65,
-  "seconds": 5.4,
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 227.87,
+  "end": 234.16,
+  "seconds": 6.29,
   "notes": [
-   "our own library clip «macro of AI accelerator die, memory stacks, gold capacitors»"
+   "voice-first: no face here",
+   "house shot; house network animation",
+   "reused from the last render"
   ],
-  "asset": "shot_037_stock.mp4",
-  "line": "اللي بيبني موديل قوي هو المسؤول عنه، زي ما مصنّع السيارة مسؤول عن الفرامل"
+  "asset": "2b553d59af9d90bc3443b052.mp4",
+  "line": "معكم وسام كِشِّك، من «أسبوع الذكاء الاصطناعي» هاد الجزء رأيي الشخصي، مش خبر"
  },
  {
   "n": 39,
   "mode": "visual",
   "kind": "stock",
-  "payload": "macro patch cords, one pulse stopped at an inline filter",
-  "start": 215.65,
-  "end": 220.97,
-  "seconds": 5.32,
+  "payload": "macro of AI accelerator die, memory stacks, gold capacitors",
+  "start": 234.16,
+  "end": 239.56,
+  "seconds": 5.4,
   "notes": [
-   "our own library clip «macro patch cords, one pulse stopped at an inline filter»"
+   "our own library clip «macro of AI accelerator die, memory stacks, gold capacitors»"
   ],
   "asset": "shot_038_stock.mp4",
-  "line": "فلما شركة توقّف وتأجّل وتشرح ليش، هاي شفافية بتبني ثقة"
+  "line": "اللي بيبني موديل قوي هو المسؤول عنه، زي ما مصنّع السيارة مسؤول عن الفرامل"
  },
  {
   "n": 40,
   "mode": "visual",
+  "kind": "stock",
+  "payload": "macro patch cords, one pulse stopped at an inline filter",
+  "start": 239.56,
+  "end": 244.88,
+  "seconds": 5.32,
+  "notes": [
+   "our own library clip «macro patch cords, one pulse stopped at an inline filter»"
+  ],
+  "asset": "shot_039_stock.mp4",
+  "line": "فلما شركة توقّف وتأجّل وتشرح ليش، هاي شفافية بتبني ثقة"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
   "kind": "title",
   "payload": "تقييم ذاتي",
-  "start": 220.97,
-  "end": 226.57,
+  "start": 244.88,
+  "end": 250.48,
   "seconds": 5.6,
   "notes": [],
   "asset": "16feb0ac7ff0e4371335164d.mp4",
   "line": "بس الشركة هون بتقيّم حالها بحالها وما بصير الطالب يصحّح امتحانه لحاله"
  },
  {
-  "n": 41,
+  "n": 42,
   "mode": "visual",
   "kind": "stock",
   "payload": "CMM probe checks a row of machined parts; one stopped",
-  "start": 226.57,
-  "end": 231.57,
+  "start": 250.48,
+  "end": 255.48,
   "seconds": 5.0,
   "notes": [
    "our own library clip «CMM probe checks a row of machined parts; one stopped»"
   ],
-  "asset": "shot_040_stock.mp4",
+  "asset": "shot_041_stock.mp4",
   "line": "التقييم المستقل، من جهة برّا الشركة، هو اللي بيعطي الثقة الحقيقية"
- },
- {
-  "n": 42,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "abstract blue network nodes pulsing",
-  "start": 231.57,
-  "end": 237.25,
-  "seconds": 5.68,
-  "notes": [
-   "split: long visual",
-   "reused from the last render"
-  ],
-  "asset": "523a506c6a042a4126827cab.mp4",
-  "line": "ومن الناحية التانية، في ناس رح يقولوا: شركة بتحكي إنه موديلها خطير، كمان بتحكي إنه قوي"
  },
  {
   "n": 43,
   "mode": "visual",
   "kind": "stock",
   "payload": "abstract blue network nodes pulsing",
-  "start": 237.25,
-  "end": 242.93,
+  "start": 255.48,
+  "end": 261.16,
   "seconds": 5.68,
   "notes": [
-   "split: part 2 of a long visual",
-   "reused from the last render"
+   "split: long visual"
   ],
-  "asset": "f58646e210a8d940a1204f0e.mp4",
-  "line": "هاد سؤال عادل، وجوابه بيجي من اختبار مستقل مش من بيان"
+  "asset": "shot_042_stock.mp4",
+  "line": "ومن الناحية التانية، في ناس رح يقولوا: شركة بتحكي إنه موديلها خطير، كمان بتحكي إنه قوي"
  },
  {
   "n": 44,
   "mode": "visual",
   "kind": "stock",
-  "payload": "gem-like cores pass four colour-lit inspection machines, gold seals",
-  "start": 242.93,
-  "end": 251.73,
-  "seconds": 8.8,
+  "payload": "abstract blue network nodes pulsing",
+  "start": 261.16,
+  "end": 266.84,
+  "seconds": 5.68,
   "notes": [
-   "our own library clip «gem-like cores pass four colour-lit inspection machines, gold seals»"
+   "split: part 2 of a long visual"
   ],
   "asset": "shot_043_stock.mp4",
-  "line": "وإلنا بالمنطقة، الفرصة إنه نبني التدقيق والتسجيل من أول يوم هيك بتصير الثقة ميزة إلنا، مش فرامل علينا"
+  "line": "هاد سؤال عادل، وجوابه بيجي من اختبار مستقل مش من بيان"
  },
  {
   "n": 45,
   "mode": "visual",
   "kind": "stock",
-  "payload": "business executives meeting in a glass-walled office",
-  "start": 251.73,
-  "end": 256.49,
-  "seconds": 4.76,
+  "payload": "gem-like cores pass four colour-lit inspection machines, gold seals",
+  "start": 266.84,
+  "end": 275.72,
+  "seconds": 8.88,
   "notes": [
-   "split: long visual",
-   "reused from the last render"
+   "our own library clip «gem-like cores pass four colour-lit inspection machines, gold seals»"
   ],
-  "asset": "31ad9fc6a32dc955a8800dab.mp4",
-  "line": "وهاد خيط حلقتنا: اللي بيبنوا الموديلات صاروا يطالبوا بفرامل، والاستثمارات لسّا ماشية، فوين"
+  "asset": "shot_044_stock.mp4",
+  "line": "وإلنا بالمنطقة، الفرصة إنه نبني التدقيق والتسجيل من أول يوم هيك بتصير الثقة نقطة قوة إلنا، مش عبء علينا"
  },
  {
   "n": 46,
   "mode": "visual",
   "kind": "stock",
   "payload": "business executives meeting in a glass-walled office",
-  "start": 256.49,
-  "end": 260.93,
-  "seconds": 4.44,
+  "start": 275.72,
+  "end": 280.44,
+  "seconds": 4.72,
   "notes": [
-   "split: part 2 of a long visual",
-   "reused from the last render"
+   "split: long visual"
   ],
-  "asset": "22c19b6052aa30c7ca93432a.mp4",
-  "line": "دور الشركات هون؟ طيب، والخبر التاني؟"
+  "asset": "shot_045_stock.mp4",
+  "line": "وهاد خيط حلقتنا: اللي بيبنوا الموديلات صاروا يطالبوا بضوابط، والاستثمارات لسّا ماشية، فوين"
  },
  {
   "n": 47,
   "mode": "visual",
-  "kind": "title",
-  "payload": "مين بيطلب فرامل؟",
-  "start": 260.93,
-  "end": 263.93,
-  "seconds": 3.0,
-  "notes": [],
-  "asset": "2123e570cf71ce801834b920.mp4",
-  "line": "أنثروبيك مش لحالها بقصة الفرامل"
+  "kind": "stock",
+  "payload": "business executives meeting in a glass-walled office",
+  "start": 280.44,
+  "end": 284.84,
+  "seconds": 4.4,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "440e7fe4894da7383d440559.mp4",
+  "line": "دور الشركات هون؟ طيب، والخبر التاني؟"
  },
  {
   "n": 48,
   "mode": "visual",
-  "kind": "number",
-  "payload": "3 | شركات كبرى طرحت قيوداً على منتجاتها",
-  "start": 263.93,
-  "end": 274.25,
-  "seconds": 10.32,
+  "kind": "title",
+  "payload": "مين بيطلب ضوابط؟",
+  "start": 284.84,
+  "end": 287.84,
+  "seconds": 3.0,
   "notes": [],
-  "asset": "d5e989133f33eaafaa68cfff.mp4",
-  "line": "بحسب تقرير لمجلة فورتشن (Fortune)، مدراء بـ3 شركات كبيرة طرحوا قيود على منتجاتهم هم الأولى أوبن إيه آي (OpenAI) رئيسها التنفيذي سام ألتمان (Sam Altman) طرح"
+  "asset": "ef384efbf09d539f2ca32632.mp4",
+  "line": "أنثروبيك مش لحالها بقصة الضوابط"
  },
  {
   "n": 49,
   "mode": "visual",
-  "kind": "photo",
-  "payload": "Sam Altman | سام ألتمان، الرئيس التنفيذي لأوبن إيه آي",
-  "start": 274.25,
-  "end": 279.29,
-  "seconds": 5.04,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "3dddb8caca3523364c38d494.mp4",
-  "line": "فكرة سقف للقدرات السقف بيضل لحد ما تلحق أدوات المراقبة"
+  "kind": "number",
+  "payload": "3 | شركات كبرى طرحت قيوداً على منتجاتها",
+  "start": 287.84,
+  "end": 295.84,
+  "seconds": 8.0,
+  "notes": [],
+  "asset": "d5e989133f33eaafaa68cfff.mp4",
+  "line": "بحسب تقرير لمجلة فورتشن (Fortune)، مدراء بـ3 شركات كبيرة طرحوا قيود على منتجاتهم هم الأولى أوبن إيه آي (OpenAI)"
  },
  {
   "n": 50,
   "mode": "visual",
-  "kind": "title",
-  "payload": "حدود على الذكاء الخارق",
-  "start": 279.29,
-  "end": 288.73,
-  "seconds": 9.44,
-  "notes": [],
-  "asset": "6286e3561dd49714308258a1.mp4",
-  "line": "وبآخر يوم من تشرين التاني، الشركة نشرت مقترح لحدود عالذكاء الخارق التانية أنثروبيك رئيسها التنفيذي داريو أمودي (Dario Amodei)"
+  "kind": "photo",
+  "payload": "Sam Altman | سام ألتمان، الرئيس التنفيذي لأوبن إيه آي",
+  "start": 295.84,
+  "end": 303.2,
+  "seconds": 7.36,
+  "notes": [
+   "photo: File:Sam Altman TechCrunch SF 2019 Day 2 Oct 3 (cropped) (cropped).jpg (CC BY 2.0)"
+  ],
+  "asset": "shot_049_photo.mp4",
+  "line": "رئيسها التنفيذي سام ألتمان (Sam Altman) طرح فكرة سقف للقدرات السقف بيضل لحد ما تلحق أدوات المراقبة"
  },
  {
   "n": 51,
   "mode": "visual",
-  "kind": "photo",
-  "payload": "Dario Amodei | داريو أمودي، الرئيس التنفيذي لأنثروبيك",
-  "start": 288.73,
-  "end": 296.25,
-  "seconds": 7.52,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "80e3dbbeeeae070247b68f9b.mp4",
-  "line": "قدّم للمشرّعين 5 مقترحات قوانين منها مقيّمين إلزاميين من برّا الشركة، قاعدين جوّاها"
+  "kind": "title",
+  "payload": "حدود على الذكاء الخارق",
+  "start": 303.2,
+  "end": 310.32,
+  "seconds": 7.12,
+  "notes": [],
+  "asset": "6286e3561dd49714308258a1.mp4",
+  "line": "وبآخر يوم من تشرين التاني، الشركة نشرت مقترح لحدود عالذكاء الخارق التانية أنثروبيك"
  },
  {
   "n": 52,
   "mode": "visual",
+  "kind": "photo",
+  "payload": "Dario Amodei | داريو أمودي، الرئيس التنفيذي لأنثروبيك",
+  "start": 310.32,
+  "end": 320.16,
+  "seconds": 9.84,
+  "notes": [
+   "photo: File:Dario Amodei at TechCrunch Disrupt 2023 05.jpg (CC BY 2.0)"
+  ],
+  "asset": "shot_051_photo.mp4",
+  "line": "رئيسها التنفيذي داريو أمودي (Dario Amodei) قدّم للمشرّعين 5 مقترحات قوانين منها مقيّمين إلزاميين من برّا الشركة، قاعدين جوّاها"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
   "kind": "stock",
   "payload": "glowing circuit board animation with signals",
-  "start": 296.25,
-  "end": 303.09,
+  "start": 320.16,
+  "end": 327.0,
   "seconds": 6.84,
   "notes": [
    "split: long visual",
@@ -714,12 +712,12 @@
   "line": "ومنها سقف لسرعة الموديلات بتطوير حالها بحالها وبحسب التقرير، السقف المقترح بين 60 يوم و90 يوم"
  },
  {
-  "n": 53,
+  "n": 54,
   "mode": "visual",
   "kind": "stock",
   "payload": "glowing circuit board animation with signals",
-  "start": 303.09,
-  "end": 309.93,
+  "start": 327.0,
+  "end": 333.84,
   "seconds": 6.84,
   "notes": [
    "split: part 2 of a long visual",
@@ -729,12 +727,12 @@
   "line": "والتالتة مايكروسوفت (Microsoft) رئيسها براد سميث (Brad Smith) بيدعم اختبار"
  },
  {
-  "n": 54,
+  "n": 55,
   "mode": "visual",
   "kind": "photo",
   "payload": "Brad Smith | براد سميث، رئيس مايكروسوفت",
-  "start": 309.93,
-  "end": 319.43,
+  "start": 333.84,
+  "end": 343.34,
   "seconds": 9.5,
   "notes": [
    "reused from the last render"
@@ -743,12 +741,12 @@
   "line": "حكومي إلزامي للموديلات المتقدمة حكى هيك بمقابلة مع سي إن بي سي (CNBC)، وطالب بصلاحية قانونية لوقف أي إصدار خطير"
  },
  {
-  "n": 55,
+  "n": 56,
   "mode": "visual",
   "kind": "photo",
   "payload": "Dario Amodei | داريو أمودي، الرئيس التنفيذي لأنثروبيك",
-  "start": 319.43,
-  "end": 323.49,
+  "start": 343.34,
+  "end": 347.4,
   "seconds": 4.06,
   "notes": [
    "reused from the last render"
@@ -757,60 +755,176 @@
   "line": "وأمودي زاد عالكلام بمقابلة لبرنامج «ستين دقيقة» (60 Minutes)"
  },
  {
-  "n": 56,
+  "n": 57,
   "mode": "visual",
   "kind": "source",
   "payload": "d62b67d037",
-  "start": 323.49,
-  "end": 334.77,
-  "seconds": 11.28,
+  "start": 347.4,
+  "end": 356.56,
+  "seconds": 9.16,
   "notes": [],
   "asset": "ce19f2aa10e03f5d0b6459ee.mp4",
-  "line": "بحسب مقتطفات نشرتها سي إن بي سي، قال إنه مدراء بشركات شرائح وبرمجيات مستهينين بقديش هاي التقنية صعب تتوقّعها هلّأ، من الخبر للقراءة"
- },
- {
-  "n": 57,
-  "mode": "visual",
-  "kind": "title",
-  "payload": "شو يعني؟",
-  "start": 334.77,
-  "end": 340.89,
-  "seconds": 6.12,
-  "notes": [],
-  "asset": "69dfd598012a00d94cd3f233.mp4",
-  "line": "نفس الشركات اللي بتطالب بنقاط تفتيش، عليها ضغط أسعار ومنافسة بنفس الوقت"
+  "line": "بحسب مقتطفات نشرتها سي إن بي سي، قال إنه مدراء بشركات شرائح وبرمجيات مستهينين بقديش هاي التقنية صعب تتوقّعها"
  },
  {
   "n": 58,
   "mode": "visual",
-  "kind": "source",
-  "payload": "157ac5b01a",
-  "start": 340.89,
-  "end": 348.11,
-  "seconds": 7.22,
+  "kind": "title",
+  "payload": "دعوى من 4 ولايات أمريكية",
+  "start": 356.56,
+  "end": 359.8,
+  "seconds": 3.24,
   "notes": [],
-  "asset": "f0d07e509b7d34130f498750.mp4",
-  "line": "وول ستريت جورنال (WSJ) كتبت إنه أوبن إيه آي وأنثروبيك مهدّدين من تحوّل كبير لموديلات صينية رخيصة"
+  "asset": "464fb389a222d315d5f65cec.mp4",
+  "line": "وبنفس الأسبوع، الضغط إجا من برّا الشركات"
  },
  {
   "n": 59,
   "mode": "visual",
   "kind": "source",
+  "payload": "c1076d3da9",
+  "start": 359.8,
+  "end": 368.16,
+  "seconds": 8.36,
+  "notes": [
+   "source c1076d3da9 (CBS News) is not creditable on screen; title card instead"
+  ],
+  "asset": "2c3b186fcbb741b340fa0bcc.mp4",
+  "line": "4 ولايات أمريكية رفعت دعوى بمحكمة فدرالية على 9 شركات ذكاء اصطناعي، أمريكية وصينية، بحسب سي بي إس (CBS)"
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "أنثروبيك · أوبن إيه آي · غوغل · ميتا · علي بابا · ديب سيك",
+  "start": 368.16,
+  "end": 374.68,
+  "seconds": 6.52,
+  "notes": [],
+  "asset": "41e5f759321b2caa17b3c9eb.mp4",
+  "line": "منها أنثروبيك وأوبن إيه آي وغوغل وميتا، ومن الصين علي بابا وديب سيك (DeepSeek)"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "رقابة مستقلة · مسؤولية عن الضرر",
+  "start": 374.68,
+  "end": 381.26,
+  "seconds": 6.58,
+  "notes": [],
+  "asset": "c6682a6e6c846626ab7746c9.mp4",
+  "line": "الدعوى بتطالب برقابة مستقلة، وإنّه الشركات تتحمّل مسؤولية الضرر اللي بتعمله موديلاتها"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "838817d588",
+  "start": 381.26,
+  "end": 388.32,
+  "seconds": 7.06,
+  "notes": [],
+  "asset": "2516cc5fd396e85dd654f19c.mp4",
+  "line": "وأنثروبيك ردّت إنها مع رقابة حكومية قوية، بس مش موافقة على ادعاءات الدعوى، بحسب بي بي سي (BBC)"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "fac74f1d1a",
+  "start": 388.32,
+  "end": 400.28,
+  "seconds": 11.96,
+  "notes": [],
+  "asset": "7e2aca972e03d1df126044eb.mp4",
+  "line": "وأوبن إيه آي كمّلت بنفس الاتجاه ألتمان ورئيس الشركة غريغ بروكمان (Greg Brockman) راحوا على واشنطن يطرحوا وكالة فدرالية جديدة للذكاء الاصطناعي، بحسب أسوشيتد برس (AP)"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مقترح: وكالة فدرالية للذكاء الاصطناعي",
+  "start": 400.28,
+  "end": 407.36,
+  "seconds": 7.08,
+  "notes": [],
+  "asset": "5e0c241c1264bba4f5e93ce8.mp4",
+  "line": "الوكالة المقترحة بتحط حدود للقدرات، وبتقدر توقّف أي مطوّر ما بيلتزم بمعايير الأمان"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "b1fbbaa292",
+  "start": 407.36,
+  "end": 418.36,
+  "seconds": 11.0,
+  "notes": [
+   "card held 11s"
+  ],
+  "asset": "80264dd5935df3325f4a76b7.mp4",
+  "line": "بس الرئيس ترامب (Trump) قال بقمة العشرين إنه أمريكا بترفض أي نظام عالمي بيقيّد الذكاء الاصطناعي وبنفس الوقت قال إنه متوقّع يحكي مع الصين عن ضوابط ممكنة"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 418.36,
+  "end": 421.56,
+  "seconds": 3.2,
+  "notes": [
+   "after a card: house animation",
+   "house shot; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "2b553d59af9d90bc3443b052.mp4",
+  "line": "هلّأ، من الخبر للقراءة"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شو يعني؟",
+  "start": 421.56,
+  "end": 427.0,
+  "seconds": 5.44,
+  "notes": [],
+  "asset": "69dfd598012a00d94cd3f233.mp4",
+  "line": "نفس الشركات اللي بتطالب بنقاط تفتيش، عليها ضغط أسعار ومنافسة بنفس الوقت"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "157ac5b01a",
+  "start": 427.0,
+  "end": 433.43,
+  "seconds": 6.43,
+  "notes": [],
+  "asset": "f0d07e509b7d34130f498750.mp4",
+  "line": "وول ستريت جورنال (WSJ) كتبت إنه أوبن إيه آي وأنثروبيك مهدّدين من تحوّل كبير لموديلات صينية رخيصة"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "source",
   "payload": "972534bd79",
-  "start": 348.11,
-  "end": 354.4,
+  "start": 433.43,
+  "end": 439.72,
   "seconds": 6.29,
   "notes": [],
   "asset": "a6c6860e06f249f9b8f5cf51.mp4",
   "line": "وغوغل (Google) رجعت منافس قوي بموديلاتها الجديدة هاد اللي كتبه موقع ذي إنفورميشن (The Information)"
  },
  {
-  "n": 60,
+  "n": 70,
   "mode": "visual",
   "kind": "title",
   "payload": "بنزين، فرامل، بنزين",
-  "start": 354.4,
-  "end": 363.67,
+  "start": 439.72,
+  "end": 448.99,
   "seconds": 9.27,
   "notes": [
    "absorbed a 0.5s visual shot"
@@ -819,242 +933,259 @@
   "line": "فورتشن شبّهت الوضع بطالب شاطر بيتعلّم سواقة بنزين، بعدين فرامل، بعدين بنزين ليش بيهمّنا هاد بالمنطقة؟"
  },
  {
-  "n": 61,
+  "n": 71,
   "mode": "visual",
   "kind": "stock",
   "payload": "thick open law book on a walnut lectern, lattice sunlight across pages",
-  "start": 363.67,
-  "end": 372.49,
+  "start": 448.99,
+  "end": 457.81,
   "seconds": 8.82,
   "notes": [
    "our own library clip «thick open law book on a walnut lectern, lattice sunlight across pages»"
   ],
-  "asset": "shot_060_stock.mp4",
+  "asset": "shot_070_stock.mp4",
   "line": "أي قواعد بتطلع بأمريكا ممكن تسافر مع الموديلات اللي بترخّصها شركات الخليج يعني المنظّمين والشركات عنا ممكن يورثوا قواعد"
  },
  {
-  "n": 62,
+  "n": 72,
   "mode": "visual",
   "kind": "stock",
   "payload": "empty Gulf council chamber, mashrabiya sunlight, glowing display wall",
-  "start": 372.49,
-  "end": 379.09,
+  "start": 457.81,
+  "end": 464.41,
   "seconds": 6.6,
   "notes": [
    "our own library clip «empty Gulf council chamber, mashrabiya sunlight, glowing display wall»"
   ],
-  "asset": "shot_061_stock.mp4",
+  "asset": "shot_071_stock.mp4",
   "line": "الاختبار والإصدار من خلال المزوّدين وفِرَق المشتريات ممكن تلاقي بعقودها بنود امتثال"
  },
  {
-  "n": 63,
+  "n": 73,
   "mode": "visual",
   "kind": "stock",
   "payload": "tabbed contract under lamp, vendor laptop, Gulf boardroom night",
-  "start": 379.09,
-  "end": 385.41,
+  "start": 464.41,
+  "end": 470.73,
   "seconds": 6.32,
   "notes": [
    "our own library clip «tabbed contract under lamp, vendor laptop, Gulf boardroom night»"
   ],
-  "asset": "shot_062_stock.mp4",
+  "asset": "shot_072_stock.mp4",
   "line": "أكتر، وميزات بتوصل على مراحل أما الموديلات الصينية الأرخص، فبتعطي ورقة تفاوض"
  },
  {
-  "n": 64,
+  "n": 74,
   "mode": "visual",
   "kind": "title",
   "payload": "موديلات صينية أرخص",
-  "start": 385.41,
-  "end": 390.49,
+  "start": 470.73,
+  "end": 475.81,
   "seconds": 5.08,
   "notes": [],
   "asset": "ddbed35a8fc5beaecaf1f945.mp4",
   "line": "بالسعر، بس بتجيب معها أسئلة حوكمة من نوع تاني وإنت كمستخدم؟"
  },
  {
-  "n": 65,
+  "n": 75,
   "mode": "visual",
   "kind": "stock",
   "payload": "employees using laptops at a modern office",
-  "start": 390.49,
-  "end": 398.19,
-  "seconds": 7.7,
+  "start": 475.81,
+  "end": 484.25,
+  "seconds": 8.44,
   "notes": [
-   "split: long visual",
-   "reused from the last render"
+   "split: long visual"
   ],
-  "asset": "2d72972dcedc61ee3fb265ad.mp4",
+  "asset": "shot_074_stock.mp4",
   "line": "الميزات الجديدة ممكن تتأخر شوي لتوصل لأدواتك لأنها بتمرّ باختبارات أكتر شو نراقب؟"
  },
  {
-  "n": 66,
+  "n": 76,
   "mode": "visual",
   "kind": "stock",
   "payload": "employees using laptops at a modern office",
-  "start": 398.19,
-  "end": 405.9,
-  "seconds": 7.7,
+  "start": 484.25,
+  "end": 492.69,
+  "seconds": 8.44,
   "notes": [
    "split: part 2 of a long visual",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "0033daca31af5a0bb6dacf56.mp4",
+  "asset": "c693e25ee3787cce9dcd1be9.mp4",
   "line": "إذا المشرّعين تبنّوا أي مقترح من مقترحات أمودي وإذا طلب سميث صار قانون والسؤال اللي بيستاهل ينسأل: إذا جهة رقابية"
  },
  {
-  "n": 67,
+  "n": 77,
   "mode": "visual",
   "kind": "stock",
   "payload": "server hall with one dark row of racks",
-  "start": 405.9,
-  "end": 411.46,
+  "start": 492.69,
+  "end": 498.25,
   "seconds": 5.56,
   "notes": [
    "our own library clip «server hall with one dark row of racks»"
   ],
-  "asset": "shot_066_stock.mp4",
+  "asset": "shot_076_stock.mp4",
   "line": "وقّفت إصدار، شو بيصير بالموديل اللي متعاقدين عليه؟ وهلّأ نروح للاستثمارات"
  },
  {
-  "n": 68,
+  "n": 78,
   "mode": "visual",
   "kind": "source",
   "payload": "a39d315c8f",
-  "start": 411.46,
-  "end": 417.02,
-  "seconds": 5.56,
+  "start": 498.25,
+  "end": 504.37,
+  "seconds": 6.12,
   "notes": [],
   "asset": "39a89102965e128c5139faa0.mp4",
-  "line": "بحسب جريدة ذا ناشونال (The National)، صناديق ثروة سيادية من حوالين العالم رايحة على ميامي"
+  "line": "بحسب جريدة ذا ناشونال (The National)، صناديق ثروة سيادية من حوالين العالم توجّهت لميامي هالأسبوع"
  },
  {
-  "n": 69,
+  "n": 79,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "Miami Beach waterfront skyline, aerial at sunset",
-  "start": 417.02,
-  "end": 421.68,
-  "seconds": 4.66,
-  "notes": [
-   "split: long visual",
-   "reused from the last render"
-  ],
-  "asset": "e0b4072f7e2c5bda6a84ee96.mp4",
-  "line": "السبب منتدى استثمار اسمه آي تونتي (I20)، بيصير جنب قمة مجموعة العشرين"
+  "kind": "title",
+  "payload": "منتدى آي تونتي في ميامي",
+  "start": 504.37,
+  "end": 513.77,
+  "seconds": 9.4,
+  "notes": [],
+  "asset": "422ada920d5b5aa3dba472fd.mp4",
+  "line": "السبب منتدى استثمار اسمه آي تونتي (I20)، على هامش قمة مجموعة العشرين الجهة المنظّمة، معهد صناديق الثروة السيادية"
  },
  {
-  "n": 70,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "Miami Beach waterfront skyline, aerial at sunset",
-  "start": 421.68,
-  "end": 426.34,
-  "seconds": 4.66,
-  "notes": [
-   "split: part 2 of a long visual",
-   "reused from the last render"
-  ],
-  "asset": "5b9c471412e5f6f9e1491fbf.mp4",
-  "line": "الجهة المنظّمة، معهد صناديق الثروة السيادية"
- },
- {
-  "n": 71,
+  "n": 80,
   "mode": "visual",
   "kind": "number",
   "payload": "5 تريليون دولار | هدف المنتدى للاستثمار طويل المدى بأمريكا",
-  "start": 426.34,
-  "end": 435.25,
+  "start": 513.77,
+  "end": 522.68,
   "seconds": 8.91,
   "notes": [],
   "asset": "23080b281e2ab5342c99e5a0.mp4",
   "line": "بتستهدف 5 تريليون دولار استثمار طويل المدى بأمريكا ومحلّل حكى للجريدة إنه أصول صناديق الخليج السيادية"
  },
  {
-  "n": 72,
+  "n": 81,
   "mode": "visual",
   "kind": "number",
   "payload": "6 تريليون دولار | أصول صناديق الخليج السيادية",
-  "start": 435.25,
-  "end": 438.25,
+  "start": 522.68,
+  "end": 525.68,
   "seconds": 3.0,
   "notes": [],
   "asset": "be983a167d47f67642d91462.mp4",
   "line": "مجموعها 6 تريليون دولار"
  },
  {
-  "n": 73,
+  "n": 82,
   "mode": "visual",
   "kind": "stock",
   "payload": "Middle East at night seen from orbit, dawn limb",
-  "start": 438.25,
-  "end": 443.82,
+  "start": 525.68,
+  "end": 531.25,
   "seconds": 5.57,
   "notes": [
    "our own library clip «Middle East at night seen from orbit, dawn limb»"
   ],
-  "asset": "shot_072_stock.mp4",
+  "asset": "shot_081_stock.mp4",
   "line": "والجريدة بتقول إنه رأس المال الخليجي ركيزة أساسية لبناء الذكاء الاصطناعي بأمريكا"
  },
  {
-  "n": 74,
+  "n": 83,
   "mode": "visual",
   "kind": "title",
   "payload": "إم جي إكس · أبوظبي",
-  "start": 443.82,
-  "end": 451.72,
+  "start": 531.25,
+  "end": 539.15,
   "seconds": 7.9,
   "notes": [],
   "asset": "accb95ab7d712630a8c77b0d.mp4",
   "line": "مثلاً، إم جي إكس (MGX)، شركة استثمار مقرّها أبوظبي، داعمة لأنثروبيك وأنثروبيك نزلت عالبورصة بتشرين التاني"
  },
  {
-  "n": 75,
+  "n": 84,
   "mode": "visual",
   "kind": "stock",
   "payload": "data center construction blueprint, digital animation",
-  "start": 451.72,
-  "end": 458.18,
+  "start": 539.15,
+  "end": 545.61,
   "seconds": 6.46,
   "notes": [
    "our own library clip «data center construction blueprint, digital animation»"
   ],
-  "asset": "shot_074_stock.mp4",
+  "asset": "shot_083_stock.mp4",
   "line": "وإم جي إكس كمان شريك مبكّر بستارغيت (Stargate) مشروع ذكاء اصطناعي مشترك مقرّه تكساس"
  },
  {
-  "n": 76,
+  "n": 85,
   "mode": "visual",
   "kind": "title",
   "payload": "طرح سبيس إكس بحزيران",
-  "start": 458.18,
-  "end": 464.86,
+  "start": 545.61,
+  "end": 552.29,
   "seconds": 6.68,
   "notes": [],
   "asset": "72a11fe3ca2d9787e5e21b00.mp4",
   "line": "وصندوق الاستثمارات العامة السعودي والهيئة العامة للاستثمار الكويتية طلبوا أسهم بمليارات"
  },
  {
-  "n": 77,
+  "n": 86,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "7a1f8ace12",
+  "start": 552.29,
+  "end": 560.67,
+  "seconds": 8.38,
+  "notes": [],
+  "asset": "0df46acc687ce0c315b9758e.mp4",
+  "line": "ومن ميامي نفسها إجا رقم جديد ياسر الرميّان، محافظ صندوق الاستثمارات العامة السعودي، قال إنه الصندوق استثمر 49 مليار دولار"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "49 مليار دولار | استثمارات الصندوق خارج السعودية في 2026",
+  "start": 560.67,
+  "end": 564.57,
+  "seconds": 3.9,
+  "notes": [],
+  "asset": "b6b95dad17fc49633afbcf8f.mp4",
+  "line": "برّا المملكة من أول السنة"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "87% | من هذه الاستثمارات ذهبت إلى أمريكا",
+  "start": 564.57,
+  "end": 569.41,
+  "seconds": 4.84,
+  "notes": [],
+  "asset": "5f92f74fd6e764a367cbc2ca.mp4",
+  "line": "و87 بالمية منها راحت على أمريكا، بحسب عرب نيوز (Arab News)"
+ },
+ {
+  "n": 89,
   "mode": "visual",
   "kind": "stock",
   "payload": "empty marble bank hall at night, one terminal glowing",
-  "start": 464.86,
-  "end": 470.66,
+  "start": 569.41,
+  "end": 575.21,
   "seconds": 5.8,
   "notes": [
    "our own library clip «empty marble bank hall at night, one terminal glowing»"
   ],
-  "asset": "shot_076_stock.mp4",
+  "asset": "shot_088_stock.mp4",
   "line": "هاد كان بطرح سبيس إكس (SpaceX) بحزيران، بحسب بلومبرغ (Bloomberg) ودييغو كابيلي (Diego Capelli)، مستشار سابق"
  },
  {
-  "n": 78,
+  "n": 90,
   "mode": "visual",
   "kind": "photo",
   "payload": "Diego Capelli | ديغو كابيلي، مستشار سابق لرئاسة السعودية لمجموعة العشرين",
-  "start": 470.66,
-  "end": 477.5,
+  "start": 575.21,
+  "end": 582.05,
   "seconds": 6.84,
   "notes": [
    "no reusable photo found on Wikimedia Commons; name card instead"
@@ -1063,158 +1194,158 @@
   "line": "لرئاسة السعودية لمجموعة العشرين، قال للجريدة إنه الشغل الحقيقي عالهامش، مش بالبيانات الرسمية"
  },
  {
-  "n": 79,
+  "n": 91,
   "mode": "visual",
   "kind": "stock",
   "payload": "lantern-lit dhows moored before a Gulf skyline at night",
-  "start": 477.5,
-  "end": 482.84,
+  "start": 582.05,
+  "end": 587.39,
   "seconds": 5.34,
   "notes": [
    "split: long visual",
    "our own library clip «lantern-lit dhows moored before a Gulf skyline at night»"
   ],
-  "asset": "shot_078_stock.mp4",
+  "asset": "shot_090_stock.mp4",
   "line": "وزاد إنه الصناديق السيادية ما عادت بس بتستثمر وبتستنّى"
  },
  {
-  "n": 80,
+  "n": 92,
   "mode": "visual",
   "kind": "stock",
   "payload": "lantern-lit dhows moored before a Gulf skyline at night",
-  "start": 482.84,
-  "end": 487.86,
+  "start": 587.39,
+  "end": 592.41,
   "seconds": 5.02,
   "notes": [
    "split: part 2 of a long visual",
    "our own library clip, continued from the part before"
   ],
-  "asset": "shot_079_stock.mp4",
+  "asset": "shot_091_stock.mp4",
   "line": "صارت أدوات بتحدّد موقع الدول بالاقتصاد والسياسة هون بيخلص الخبر"
  },
  {
-  "n": 81,
+  "n": 93,
   "mode": "visual",
   "kind": "title",
   "payload": "شو يعني؟",
-  "start": 487.86,
-  "end": 490.86,
+  "start": 592.41,
+  "end": 595.41,
   "seconds": 3.0,
   "notes": [],
   "asset": "69dfd598012a00d94cd3f233.mp4",
   "line": "طيب، مين رح يحسّ بهاد الفرق هون؟"
  },
  {
-  "n": 82,
+  "n": 94,
   "mode": "visual",
   "kind": "title",
   "payload": "رأس المال والشراكات",
-  "start": 490.86,
-  "end": 495.22,
+  "start": 595.41,
+  "end": 599.77,
   "seconds": 4.36,
   "notes": [],
   "asset": "28c1674b8e4561fc6dfb1478.mp4",
   "line": "ورقة المنطقة بالذكاء الاصطناعي هي رأس المال والشراكات"
  },
  {
-  "n": 83,
+  "n": 95,
   "mode": "visual",
   "kind": "stock",
   "payload": "Drone over a Gulf corniche at blue hour",
-  "start": 495.22,
-  "end": 501.58,
+  "start": 599.77,
+  "end": 606.13,
   "seconds": 6.36,
   "notes": [
    "our own library clip «Drone over a Gulf corniche at blue hour»"
   ],
-  "asset": "shot_082_stock.mp4",
+  "asset": "shot_094_stock.mp4",
   "line": "وهون بيرجع الخيط: أنثروبيك، اللي بتطالب بقواعد مدعومة من شركة استثمار بأبوظبي"
  },
  {
-  "n": 84,
+  "n": 96,
   "mode": "visual",
   "kind": "stock",
   "payload": "aerial desert AI data-centre campus at golden hour, pylons, solar",
-  "start": 501.58,
-  "end": 508.74,
-  "seconds": 7.16,
+  "start": 606.13,
+  "end": 612.65,
+  "seconds": 6.52,
   "notes": [
    "our own library clip «aerial desert AI data-centre campus at golden hour, pylons, solar»"
   ],
-  "asset": "shot_083_stock.mp4",
+  "asset": "shot_095_stock.mp4",
   "line": "الشركات بالمنطقة رح تحسّ بالفرق، إذا هاد التمويل تحوّل لشراكات وقوة حوسبة وتشغيل محلي"
  },
  {
-  "n": 85,
+  "n": 97,
   "mode": "visual",
   "kind": "title",
   "payload": "صفقات على هامش القمة",
-  "start": 508.74,
-  "end": 520.14,
-  "seconds": 11.4,
+  "start": 612.65,
+  "end": 622.9,
+  "seconds": 10.25,
   "notes": [],
   "asset": "2cbb9cdc49ae504a3c852b21.mp4",
-  "line": "والصفقات اللي بتنعمل بميامي ممكن تحدّد شروط بتشتري عليها الشركات المحلية بعدين شو نراقب؟ أي التزامات بالذكاء الاصطناعي رح تطلع من هامش القمة"
+  "line": "والصفقات اللي انعملت بميامي ممكن تحدّد شروط بتشتري عليها الشركات المحلية بعدين شو نراقب؟ أي التزامات بالذكاء الاصطناعي بتنعلن بعد القمة"
  },
  {
-  "n": 86,
+  "n": 98,
   "mode": "visual",
   "kind": "stock",
   "payload": "GPU server racks close-up, violet and gold",
-  "start": 520.14,
-  "end": 526.26,
+  "start": 622.9,
+  "end": 629.02,
   "seconds": 6.12,
   "notes": [
    "our own library clip «GPU server racks close-up, violet and gold»"
   ],
-  "asset": "shot_085_stock.mp4",
+  "asset": "shot_097_stock.mp4",
   "line": "والسؤال للشركاء المحليين: هالحصص بالشركات الأمريكية بتجيب قوة حوسبة بالمنطقة؟"
  },
  {
-  "n": 87,
+  "n": 99,
   "mode": "visual",
   "kind": "stock",
   "payload": "miniature border gates, cyan crates cross, gold crates turned back",
-  "start": 526.26,
-  "end": 529.98,
+  "start": 629.02,
+  "end": 632.74,
   "seconds": 3.72,
   "notes": [
    "our own library clip «miniature border gates, cyan crates cross, gold crates turned back»"
   ],
-  "asset": "shot_086_stock.mp4",
+  "asset": "shot_098_stock.mp4",
   "line": "بتجيب توطين بيانات، أو شروط أسعار أحسن؟"
  },
  {
-  "n": 88,
+  "n": 100,
   "mode": "visual",
   "kind": "title",
   "payload": "فِرَق ووظايف بالمنطقة",
-  "start": 529.98,
-  "end": 541.27,
+  "start": 632.74,
+  "end": 644.03,
   "seconds": 11.29,
   "notes": [],
   "asset": "0cfb0b6fac87a784c185556b.mp4",
   "line": "والسؤال المهم كمان: بتجيب استثمار حقيقي على المنطقة؟ فِرَق مبيعات وفِرَق هندسة هون، ووظايف للكفاءات الخليجية واللي عايشين بالمنطقة؟ خلّينا نروح عالسريع"
  },
  {
-  "n": 89,
+  "n": 101,
   "mode": "visual",
   "kind": "source",
   "payload": "65e2010f8f",
-  "start": 541.27,
-  "end": 544.62,
+  "start": 644.03,
+  "end": 647.38,
   "seconds": 3.35,
   "notes": [],
   "asset": "4ae799b0d30640efb4e5839a.mp4",
   "line": "أوبن إيه آي طلّعت موديلها الجديد أسترا (Astra)"
  },
  {
-  "n": 90,
+  "n": 102,
   "mode": "visual",
   "kind": "stock",
   "payload": "audio waveform and video frames animation",
-  "start": 544.62,
-  "end": 553.1,
+  "start": 647.38,
+  "end": 655.86,
   "seconds": 8.48,
   "notes": [
    "reused from the last render"
@@ -1223,465 +1354,589 @@
   "line": "الشركة بتقول إنه أقوى بالبرمجة والشغل المهني والتصميم وإنه لأول مرة بيفهم الصوت والحركة مباشرة"
  },
  {
-  "n": 91,
+  "n": 103,
   "mode": "visual",
   "kind": "photo",
   "payload": "Sam Altman | سام ألتمان، الرئيس التنفيذي لأوبن إيه آي",
-  "start": 553.1,
-  "end": 558.74,
+  "start": 655.86,
+  "end": 661.5,
   "seconds": 5.64,
   "notes": [
    "photo: File:Sam Altman TechCrunch SF 2019 Day 2 Oct 3 (cropped) (cropped).jpg (CC BY 2.0)"
   ],
-  "asset": "shot_090_photo.mp4",
+  "asset": "shot_102_photo.mp4",
   "line": "وبحسب سي إن بي سي، ألتمان اعترف إنه في أشيا ما عجبت الناس بالنسخة اللي قبله"
  },
  {
-  "n": 92,
+  "n": 104,
   "mode": "visual",
   "kind": "stock",
   "payload": "person typing into a chatbot on a laptop",
-  "start": 558.74,
-  "end": 566.23,
+  "start": 661.5,
+  "end": 668.99,
   "seconds": 7.49,
   "notes": [
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "f704a084453e9602ac71a4b4.mp4",
+  "asset": "7c9095097a5661bec38f497c.mp4",
   "line": "والأهم للشركات: مشتركين الباقات المدفوعة بتشات جي بي تي (ChatGPT)، ومنها باقة الشركات"
  },
  {
-  "n": 93,
+  "n": 105,
   "mode": "visual",
   "kind": "number",
   "payload": "3 أضعاف | استخدام أكثر بنفس السعر لمشتركي الباقات المدفوعة",
-  "start": 566.23,
-  "end": 570.3,
+  "start": 668.99,
+  "end": 673.06,
   "seconds": 4.07,
   "notes": [],
   "asset": "5989e7e5f6e2fb20babb9a67.mp4",
   "line": "هدول رح ياخدوا 3 أضعاف الاستخدام بنفس السعر حسب أوبن إيه آي"
  },
  {
-  "n": 94,
+  "n": 106,
   "mode": "visual",
   "kind": "source",
   "payload": "09c7e9848b",
-  "start": 570.3,
-  "end": 580.06,
+  "start": 673.06,
+  "end": 682.82,
   "seconds": 9.76,
   "notes": [],
   "asset": "587d11ffa6e14f5463be4599.mp4",
   "line": "وول ستريت جورنال ربطت الإطلاق بدفعة إيرادات آخر السنة وسي إن بي سي بتقول إنه الشركة بتتحضّر لطرح بالبورصة متوقّع السنة الجاية"
  },
  {
-  "n": 95,
+  "n": 107,
   "mode": "visual",
   "kind": "stock",
   "payload": "machined model core, request capsules, gold coins stacking on conveyor",
-  "start": 580.06,
-  "end": 586.99,
-  "seconds": 6.93,
+  "start": 682.82,
+  "end": 690.37,
+  "seconds": 7.55,
   "notes": [
    "absorbed a 0.5s visual shot",
    "split: long visual",
    "our own library clip «machined model core, request capsules, gold coins stacking on conveyor»"
   ],
-  "asset": "shot_094_stock.mp4",
+  "asset": "shot_106_stock.mp4",
   "line": "للفِرَق بالمنطقة اللي شغّالة على باقة الشركات استخدام أكتر بنفس السعر بيغيّر حسبة نشتري ولا نبني"
  },
  {
-  "n": 96,
+  "n": 108,
   "mode": "visual",
   "kind": "stock",
   "payload": "machined model core, request capsules, gold coins stacking on conveyor",
-  "start": 586.99,
-  "end": 593.93,
-  "seconds": 6.94,
+  "start": 690.37,
+  "end": 697.92,
+  "seconds": 7.55,
   "notes": [
    "split: part 2 of a long visual",
    "our own library clip, continued from the part before"
   ],
-  "asset": "shot_095_stock.mp4",
+  "asset": "shot_107_stock.mp4",
   "line": "والسؤال قبل التجديد: جرّبتوه على شغلة حقيقية عندكم، وبالعربي كمان؟ هلّأ نروح عالوكلاء"
  },
  {
-  "n": 97,
+  "n": 109,
   "mode": "visual",
   "kind": "source",
   "payload": "28bf642b36",
-  "start": 593.93,
-  "end": 599.5,
+  "start": 697.92,
+  "end": 703.49,
   "seconds": 5.57,
   "notes": [],
   "asset": "dfaaeaeb0ae2613898095e7f.mp4",
   "line": "بحسب وكالة وام، غرفة دبي للاقتصاد الرقمي عملت شراكة مع إليفن لابز (ElevenLabs)"
  },
  {
-  "n": 98,
+  "n": 110,
   "mode": "visual",
   "kind": "title",
   "payload": "أصوات بالذكاء الاصطناعي",
-  "start": 599.5,
-  "end": 605.91,
+  "start": 703.49,
+  "end": 709.9,
   "seconds": 6.41,
   "notes": [],
   "asset": "e797566c379a33370462c535.mp4",
   "line": "إليفن لابز شركة بتعمل أصوات بالذكاء الاصطناعي والهدف تسريع استخدام الوكلاء الأذكياء"
  },
  {
-  "n": 99,
+  "n": 111,
   "mode": "visual",
   "kind": "stock",
   "payload": "developers coding at desks in an open-plan office",
-  "start": 605.91,
-  "end": 610.47,
+  "start": 709.9,
+  "end": 714.46,
   "seconds": 4.56,
   "notes": [
    "split: long visual",
-   "reused from the last render"
+   "our own library clip «open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land»"
   ],
-  "asset": "ae706bb025270934896f7f4d.mp4",
+  "asset": "shot_110_stock.mp4",
   "line": "وبحسب موقع ديلروم (Dealroom)، الغرفة جابت كمان شركة كوغنيشن (Cognition)"
  },
  {
-  "n": 100,
+  "n": 112,
   "mode": "visual",
   "kind": "stock",
   "payload": "developers coding at desks in an open-plan office",
-  "start": 610.47,
-  "end": 615.03,
+  "start": 714.46,
+  "end": 719.02,
   "seconds": 4.56,
   "notes": [
    "split: part 2 of a long visual",
-   "our own library clip «open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land»"
+   "our own library clip, continued from the part before"
   ],
-  "asset": "shot_099_stock.mp4",
+  "asset": "shot_111_stock.mp4",
   "line": "بدها تدرّب روّاد أعمال على ديفن (Devin)، وهو وكيل ذكي بيكتب كود"
  },
  {
-  "n": 101,
+  "n": 113,
   "mode": "visual",
   "kind": "source",
   "payload": "97150b472d",
-  "start": 615.03,
-  "end": 622.27,
+  "start": 719.02,
+  "end": 726.26,
   "seconds": 7.24,
   "notes": [],
   "asset": "67b333a6127fc93f4f4c6286.mp4",
   "line": "وبمعرض جايتكس (GITEX)، دائرة الاقتصاد والسياحة بدبي عرضت فكرة الحكومة اللي بتشتغل بالوكلاء، بحسب زاوية"
  },
  {
-  "n": 102,
+  "n": 114,
   "mode": "visual",
   "kind": "stock",
   "payload": "modern Dubai skyline at night, aerial",
-  "start": 622.27,
-  "end": 627.67,
+  "start": 726.26,
+  "end": 731.66,
   "seconds": 5.4,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "a4461549aa104fbc59fecf01.mp4",
+  "notes": [],
+  "asset": "shot_113_stock.mp4",
   "line": "شو الصورة هون؟ دبي بتستثمر بمهارات الوكلاء، مش بس بشرائها"
  },
  {
-  "n": 103,
+  "n": 115,
   "mode": "visual",
   "kind": "title",
   "payload": "خط مواهب للوكلاء",
-  "start": 627.67,
-  "end": 633.07,
+  "start": 731.66,
+  "end": 737.06,
   "seconds": 5.4,
   "notes": [],
   "asset": "ba2489042dff84f15be0d1be.mp4",
   "line": "يعني في خط مواهب محلي بينبني للوكلاء الصوتيين ووكلاء البرمجة"
  },
  {
-  "n": 104,
+  "n": 116,
   "mode": "visual",
   "kind": "stock",
   "payload": "gold Arabic letters dissolving into a point-cloud embedding space",
-  "start": 633.07,
-  "end": 638.75,
+  "start": 737.06,
+  "end": 742.74,
   "seconds": 5.68,
   "notes": [
    "our own library clip «gold Arabic letters dissolving into a point-cloud embedding space»"
   ],
-  "asset": "shot_103_stock.mp4",
+  "asset": "shot_115_stock.mp4",
   "line": "والسؤال للغرفة: مين بيحقّله التدريب؟ وهل في دعم لوكلاء بيحكوا عربي؟"
  },
  {
-  "n": 105,
+  "n": 117,
   "mode": "visual",
   "kind": "source",
-  "payload": "503eb0a4a5",
-  "start": 638.75,
-  "end": 648.91,
-  "seconds": 10.16,
+  "payload": "87d73918b6",
+  "start": 742.74,
+  "end": 756.46,
+  "seconds": 13.72,
   "notes": [],
-  "asset": "a452bd713f5d796aca131a38.mp4",
-  "line": "وبعالم الشرائح تشاينا تيليكوم (China Telecom)، شركة الاتصالات الصينية الحكومية، أطلقت خطة بتساعد الشركات الصينية تتوسّع برّا الصين بالذكاء الاصطناعي"
+  "asset": "b97295a6a88b433b22a8617b.mp4",
+  "line": "وبعالم الشرائح إنفيديا (NVIDIA) وقّفت شحن جزء من شرائح الذكاء الاصطناعي للصين، مع إنه القانون الأمريكي بيسمح ببيعها هاد بحسب رويترز (Reuters) نقلاً عن مصادر ما انذكر اسمها، وإنفيديا ما علّقت"
  },
  {
-  "n": 106,
+  "n": 118,
   "mode": "visual",
   "kind": "number",
-  "payload": "4 | مراكز إقليمية، واحد منها بالشرق الأوسط",
-  "start": 648.91,
-  "end": 653.59,
-  "seconds": 4.68,
+  "payload": "4 | شرائح أوقفت إنفيديا بيعها للصين، بحسب رويترز",
+  "start": 756.46,
+  "end": 761.78,
+  "seconds": 5.32,
   "notes": [],
-  "asset": "cffecd71a4ff5759470d60b0.mp4",
-  "line": "الخطة قايمة على 4 مراكز إقليمية، واحد منها بالشرق الأوسط"
+  "asset": "e2774379d0dfe1fda3e32471.mp4",
+  "line": "التوقيف بيشمل 4 شرائح بتشغّل الموديلات وبتدرّب الموديلات الصغيرة"
  },
  {
-  "n": 107,
+  "n": 119,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "4034fdd89b",
+  "start": 761.78,
+  "end": 764.78,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "405a74f482bfb8eb223450c3.mp4",
+  "line": "وسهم الشركة نزل 50 بالمية عن أعلى سعر وصله"
+ },
+ {
+  "n": 120,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "50% | هبوط سهم إنفيديا عن قمّته في تشرين الأول",
+  "start": 764.78,
+  "end": 768.02,
+  "seconds": 3.24,
+  "notes": [],
+  "asset": "1a5cbfd04d7e71872f7e2a79.mp4",
+  "line": "بتشرين الأول، بحسب ذا ناشونال (The National)"
+ },
+ {
+  "n": 121,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "8652d3db8c",
+  "start": 768.02,
+  "end": 776.14,
+  "seconds": 8.12,
+  "notes": [],
+  "asset": "0add64bbb117fb4faadfcdf5.mp4",
+  "line": "ووزير التجارة الأمريكي هوارد لوتنيك (Howard Lutnick) انسأل بمجلس الشيوخ عن بيع شرائح إنفيديا للصين بحسب أسوشيتد برس (AP)"
+ },
+ {
+  "n": 122,
   "mode": "visual",
   "kind": "source",
   "payload": "e79d3b313f",
-  "start": 653.59,
-  "end": 661.31,
+  "start": 776.14,
+  "end": 783.86,
   "seconds": 7.72,
   "notes": [],
   "asset": "d2402cd0857e2dc960812405.mp4",
   "line": "وبنفس الفترة، لائحة اتهام أمريكية بتزعم إنه مدير تنفيذي صيني اشتغل لصالح شركة اسمها ميغاسبيد (Megaspeed)"
  },
  {
-  "n": 108,
+  "n": 123,
   "mode": "visual",
   "kind": "stock",
   "payload": "cased gold chips at control gate, cyan lanes open, orange lane shuttered",
-  "start": 661.31,
-  "end": 664.31,
+  "start": 783.86,
+  "end": 786.86,
   "seconds": 3.0,
   "notes": [
    "our own library clip «cased gold chips at control gate, cyan lanes open, orange lane shuttered»"
   ],
-  "asset": "shot_107_stock.mp4",
-  "line": "التهمة تحويل شرائح إنفيديا (NVIDIA) للصين"
+  "asset": "shot_122_stock.mp4",
+  "line": "التهمة تحويل شرائح إنفيديا للصين"
  },
  {
-  "n": 109,
+  "n": 124,
   "mode": "visual",
   "kind": "source",
   "payload": "44686bc561",
-  "start": 664.31,
-  "end": 667.31,
+  "start": 786.86,
+  "end": 789.86,
   "seconds": 3.0,
   "notes": [],
   "asset": "db59a1c44c2a91df86f7acb1.mp4",
   "line": "هاد بحسب أسوشيتد برس (AP) ورويترز (Reuters)"
  },
  {
-  "n": 110,
+  "n": 125,
   "mode": "visual",
   "kind": "stock",
   "payload": "three data centers linked by bridges of light",
-  "start": 667.31,
-  "end": 675.91,
-  "seconds": 8.6,
+  "start": 789.86,
+  "end": 797.14,
+  "seconds": 7.28,
   "notes": [
    "our own library clip «three data centers linked by bridges of light»"
   ],
-  "asset": "shot_109_stock.mp4",
-  "line": "ليش هاد مهم هون؟ العروض الصينية بالكلاود والذكاء الاصطناعي واصلة لمنطقتنا، وأمريكا بتلاحق تحويل الشرائح بالمحاكم"
+  "asset": "shot_124_stock.mp4",
+  "line": "ليش هاد مهم هون؟ أمريكا بتلاحق تحويل الشرائح بالمحاكم وبالكونغرس وإنفيديا نفسها صارت توقّف شحنات"
  },
  {
-  "n": 111,
+  "n": 126,
   "mode": "visual",
   "kind": "stock",
   "payload": "silicon wafer under gold light, robotic arm",
-  "start": 675.91,
-  "end": 681.63,
-  "seconds": 5.72,
+  "start": 797.14,
+  "end": 802.46,
+  "seconds": 5.32,
   "notes": [
    "split: long visual",
    "our own library clip «silicon wafer under gold light, robotic arm»"
   ],
-  "asset": "shot_110_stock.mp4",
+  "asset": "shot_125_stock.mp4",
   "line": "يعني الشاري هون بيحتاج يعرف من وين جاية قوة الحوسبة"
  },
  {
-  "n": 112,
+  "n": 127,
   "mode": "visual",
   "kind": "stock",
   "payload": "silicon wafer under gold light, robotic arm",
-  "start": 681.63,
-  "end": 687.11,
-  "seconds": 5.48,
+  "start": 802.46,
+  "end": 807.79,
+  "seconds": 5.33,
   "notes": [
    "split: part 2 of a long visual",
    "our own library clip, continued from the part before"
   ],
-  "asset": "shot_111_stock.mp4",
+  "asset": "shot_126_stock.mp4",
   "line": "والسؤال لأي مزوّد كلاود أو GPU: وين الوثائق عن مصدر الشرائح والامتثال لقيود التصدير؟"
  },
  {
-  "n": 113,
+  "n": 128,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "b595109a7b",
+  "start": 807.79,
+  "end": 814.7,
+  "seconds": 6.91,
+  "notes": [],
+  "asset": "409e406bed3471d0730188bc.mp4",
+  "line": "يوم الأحد، خدمة التخزين بكلاود مايكروسوفت أزور (Azure) وقفت بأكتر من منطقة، بحسب سي إن بي سي (CNBC)"
+ },
+ {
+  "n": 129,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "287 | رحلة ألغتها إنديغو يوم الاثنين",
+  "start": 814.7,
+  "end": 823.87,
+  "seconds": 9.17,
+  "notes": [],
+  "asset": "d602cc66c06a0ddbca4cbb58.mp4",
+  "line": "وإنديغو (IndiGo)، أكبر شركة طيران بالهند، ألغت 287 رحلة، وتأثّر أكتر من 51 ألف مسافر، بحسب غلف نيوز (Gulf News)"
+ },
+ {
+  "n": 130,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "93c4d1c5e3",
+  "start": 823.87,
+  "end": 827.83,
+  "seconds": 3.96,
+  "notes": [
+   "source 93c4d1c5e3 (GeekWire) is not creditable on screen; title card instead"
+  ],
+  "asset": "4d48d8dc26ae62c61779b4e9.mp4",
+  "line": "ويوم الأربعاء، مايكروسوفت نشرت مراجعة أولية للعطل"
+ },
+ {
+  "n": 131,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 827.83,
+  "end": 835.31,
+  "seconds": 7.48,
+  "notes": [
+   "our own library clip «data center server racks, blue light, animation»"
+  ],
+  "asset": "shot_130_stock.mp4",
+  "line": "بتقول إنّه فحص أمني داخلي عندها كشف خلل كان مخفي بسوفتوير سيرفرات التخزين، بحسب غيك واير (GeekWire)"
+ },
+ {
+  "n": 132,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "0808a1d7fd",
+  "start": 835.31,
+  "end": 841.99,
+  "seconds": 6.68,
+  "notes": [],
+  "asset": "3fcc3e0ee71018c163afbdce.mp4",
+  "line": "وجريدة غلف نيوز (Gulf News) كتبت إنّه لما أزور بيتعطّل، شركات ما إلها علاقة بمايكروسوفت بتوقع معه"
+ },
+ {
+  "n": 133,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مزوّد واحد، نقطة ضعف وحدة",
+  "start": 841.99,
+  "end": 849.63,
+  "seconds": 7.64,
+  "notes": [],
+  "asset": "8734167923c6cd5d6631c7a6.mp4",
+  "line": "ليش بيهمّنا هاد هون؟ شركات كتير بالمنطقة شغلها كلّه على مزوّد كلاود واحد، أو بمنطقة كلاود وحدة"
+ },
+ {
+  "n": 134,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "sealed steel vault cabinet beside a lit glass server cabinet",
+  "start": 849.63,
+  "end": 855.59,
+  "seconds": 5.96,
+  "notes": [
+   "our own library clip «sealed steel vault cabinet beside a lit glass server cabinet»"
+  ],
+  "asset": "shot_133_stock.mp4",
+  "line": "والسؤال لأي مزوّد: إذا وقعت منطقة الكلاود لوين بتنتقل خدمتنا، وبقديش وقت؟"
+ },
+ {
+  "n": 135,
   "mode": "visual",
   "kind": "title",
   "payload": "رادار الأسبوع",
-  "start": 687.11,
-  "end": 690.11,
+  "start": 855.59,
+  "end": 858.59,
   "seconds": 3.0,
   "notes": [],
   "asset": "36e82435d30377af3e383685.mp4",
   "line": "رادار الأسبوع، تلات أخبار بسرعة"
  },
  {
-  "n": 114,
+  "n": 136,
   "mode": "visual",
   "kind": "source",
   "payload": "f4dd0f902b",
-  "start": 690.11,
-  "end": 698.99,
+  "start": 858.59,
+  "end": 867.47,
   "seconds": 8.88,
   "notes": [],
   "asset": "85bf7f501437e544cd699e0d.mp4",
   "line": "بالسعودية، شركة ناشئة اسمها أومني أوبس (OmniOps) وقّعت اتفاق تعاون الشريك ماغنا إيه آي (Magna AI)، شركة بنية تحتية للذكاء الاصطناعي"
  },
  {
-  "n": 115,
+  "n": 137,
   "mode": "visual",
   "kind": "stock",
   "payload": "exploded isometric tower of four slabs, gold cables",
-  "start": 698.99,
-  "end": 703.83,
+  "start": 867.47,
+  "end": 872.31,
   "seconds": 4.84,
   "notes": [
    "our own library clip «exploded isometric tower of four slabs, gold cables»"
   ],
-  "asset": "shot_114_stock.mp4",
+  "asset": "shot_136_stock.mp4",
   "line": "الهدف توسيع تشغيل الموديلات السيادي بالمملكة بحسب غلف نيوز (Gulf News)"
  },
  {
-  "n": 116,
+  "n": 138,
   "mode": "visual",
   "kind": "stock",
   "payload": "low drone pass over data-hall steel frame rising in Saudi desert",
-  "start": 703.83,
-  "end": 708.59,
+  "start": 872.31,
+  "end": 877.07,
   "seconds": 4.76,
   "notes": [
    "our own library clip «low drone pass over data-hall steel frame rising in Saudi desert»"
   ],
-  "asset": "shot_115_stock.mp4",
+  "asset": "shot_137_stock.mp4",
   "line": "وهيك بتكبر الخيارات المحلية لتشغيل الموديلات جوّا السعودية"
  },
  {
-  "n": 117,
+  "n": 139,
   "mode": "visual",
   "kind": "number",
-  "payload": "42 | خدمة رقمية جديدة في تطبيق توكّلنا",
-  "start": 708.59,
-  "end": 720.31,
-  "seconds": 11.72,
+  "payload": "60,000 | عامل صناعي أردني يستهدفهم التدريب",
+  "start": 877.07,
+  "end": 884.23,
+  "seconds": 7.16,
   "notes": [],
-  "asset": "f7edd94f6117d2f238e6cc27.mp4",
-  "line": "وكمان، سدايا (SDAIA)، هيئة البيانات والذكاء الاصطناعي بالسعودية، أضافت 42 خدمة رقمية جديدة لتطبيق الخدمات الحكومية توكّلنا بتشرين التاني"
+  "asset": "caeff34a0f444453ddb4961d.mp4",
+  "line": "وكمان، كونتكست إيه آي (CNTXT AI)، شركة مقرّها أبوظبي، وقّعت اتفاق لخمس سنين مع جهتين بالأردن"
  },
  {
-  "n": 118,
+  "n": 140,
   "mode": "visual",
   "kind": "source",
-  "payload": "ba8ffe4493",
-  "start": 720.31,
-  "end": 727.31,
-  "seconds": 7.0,
+  "payload": "7f2bbceb7f",
+  "start": 884.23,
+  "end": 897.11,
+  "seconds": 12.88,
   "notes": [],
-  "asset": "c61fb57a6f026c61ef48a921.mp4",
-  "line": "هاد بحسب وكالة الأنباء السعودية، ومعناه إنه منصة حكومية وحدة صارت تجمع خدمات أكتر للناس"
+  "asset": "fc474d5ea6a66f0fa772c0f4.mp4",
+  "line": "الهدف تدريب لحد 60 ألف عامل صناعي على جمع بيانات لتدريب الروبوتات، بحسب ذا ناشونال (The National) ومعناه إنه الأردن بيدخل ببناء الذكاء الاصطناعي كمساهم، مش بس كمستخدم"
  },
  {
-  "n": 119,
+  "n": 141,
   "mode": "visual",
   "kind": "source",
   "payload": "93fe866390",
-  "start": 727.31,
-  "end": 735.55,
+  "start": 897.11,
+  "end": 905.35,
   "seconds": 8.24,
   "notes": [],
   "asset": "6f1980aca3924a642d8da430.mp4",
   "line": "وآخر إشي من غوغل بحسب أكسيوس (Axios)، وكيل جيميناي (Gemini) للشركات صار بيقدر يستخدم موديلات من أوبن إيه آي وأنثروبيك"
  },
  {
-  "n": 120,
+  "n": 142,
   "mode": "visual",
   "kind": "stock",
   "payload": "glowing sphere of connections, AI model",
-  "start": 735.55,
-  "end": 744.09,
-  "seconds": 8.54,
+  "start": 905.35,
+  "end": 914.13,
+  "seconds": 8.78,
   "notes": [
-   "absorbed a 2.4s face shot",
+   "absorbed a 2.6s face shot",
    "our own library clip «glowing sphere of connections, AI model»"
   ],
-  "asset": "shot_119_stock.mp4",
+  "asset": "shot_141_stock.mp4",
   "line": "ليش بنراقبه؟ لأنه وكيل واحد بيشتغل مع أكتر من مزوّد بيخفّف الارتباط بمزوّد واحد خلاصة الأسبوع بتلات نقاط"
  },
  {
-  "n": 121,
+  "n": 143,
   "mode": "visual",
   "kind": "title",
   "payload": "المخاطر تحدّد المواعيد",
-  "start": 744.09,
-  "end": 751.01,
+  "start": 914.13,
+  "end": 921.05,
   "seconds": 6.92,
   "notes": [],
   "asset": "eefeb29441b7cbd53a8bcdbf.mp4",
   "line": "أولاً: تقييم المخاطر عند صانع الموديل صار جزء من جدول الإصدار، والمواعيد صارت أقل ثبات"
  },
  {
-  "n": 122,
+  "n": 144,
   "mode": "visual",
   "kind": "title",
-  "payload": "الصنّاع بيطلبوا فرامل",
-  "start": 751.01,
-  "end": 760.09,
+  "payload": "الصنّاع بيطلبوا ضوابط",
+  "start": 921.05,
+  "end": 930.13,
   "seconds": 9.08,
   "notes": [],
-  "asset": "b6b1dc6d7022002d449156e8.mp4",
-  "line": "تانياً: اللي بيبنوا الموديلات بيطلبوا فرامل وأي قواعد بتطلع بأمريكا ممكن توصل لشركاتنا من خلال عقود الموديلات اللي بترخّصها"
+  "asset": "98a73a9e68528ae0bbb6e15d.mp4",
+  "line": "تانياً: اللي بيبنوا الموديلات بيطلبوا ضوابط وأي قواعد بتطلع بأمريكا ممكن توصل لشركاتنا من خلال عقود الموديلات اللي بترخّصها"
  },
  {
-  "n": 123,
+  "n": 145,
   "mode": "visual",
   "kind": "title",
   "payload": "ورقة الخليج: رأس المال",
-  "start": 760.09,
-  "end": 768.81,
+  "start": 930.13,
+  "end": 938.85,
   "seconds": 8.72,
   "notes": [],
   "asset": "77a1c0f7ce5e476612815bbe.mp4",
   "line": "تالتاً: ورقة الخليج هي رأس المال والشراكات والسؤال إذا هاي الورقة بتتحوّل لقوة حوسبة وشروط أحسن هون"
  },
  {
-  "n": 124,
+  "n": 146,
   "mode": "visual",
   "kind": "title",
   "payload": "شو نراقب الأسبوع الجاي؟",
-  "start": 768.81,
-  "end": 776.9,
-  "seconds": 8.09,
+  "start": 938.85,
+  "end": 947.02,
+  "seconds": 8.17,
   "notes": [],
   "asset": "6c139159d66f3e1cbab12a2a.mp4",
-  "line": "وشو نراقب؟ تقرير المخاطر الجاي من أنثروبيك، ومقترحات القوانين بأمريكا، والالتزامات اللي رح تطلع من ميامي"
+  "line": "وشو نراقب؟ تقرير المخاطر الجاي من أنثروبيك، ومقترحات القوانين بأمريكا، والالتزامات اللي بتنعلن بعد ميامي"
  },
  {
-  "n": 125,
+  "n": 147,
   "mode": "visual",
   "kind": "motion",
   "payload": "house animation",
-  "start": 776.9,
-  "end": 789.38,
-  "seconds": 12.48,
+  "start": 947.02,
+  "end": 959.83,
+  "seconds": 12.81,
   "notes": [
    "voice-first: no face here",
    "house shot; house network animation",
    "reused from the last render"
   ],
   "asset": "2b553d59af9d90bc3443b052.mp4",
-  "line": "الأسبوع باختصار: فرامل عند صنّاع الموديلات واستثمارات ماشية، والقرار عنا إذا الحلقة فادتكم، اعملوا لايك، اشتركوا بالقناة واكتبولنا رأيكم بالتعليقات يعطيكم العافية"
+  "line": "الأسبوع باختصار: صنّاع الموديلات بيطلبوا ضوابط والاستثمارات ماشية، والقرار عنا إذا الحلقة فادتكم، اعملوا لايك، اشتركوا بالقناة واكتبولنا رأيكم بالتعليقات يعطيكم العافية"
  }
 ]

@@ -1,5 +1,5 @@
 {
-  "episode_title_ar": "Anthropic ترفع تقدير المخاطر، وGPT-6.3 Astra، وصناديق الخليج في ميامي",
+  "episode_title_ar": "لماذا أجّلت أنثروبيك نموذجها القادم؟",
   "cold_open_hook_en": "Three beats in 18 seconds. First, Anthropic says catastrophic AI risk has risen since August because of its own unreleased 'Model 7', and it is delaying its next frontier model. Second, the bosses of OpenAI, Anthropic and Microsoft are each asking governments to put brakes on them. Third, Gulf sovereign funds with $6 trillion in assets head to Miami as the G20 meets. The labs are pressing the brakes while the money keeps moving, so where do managers in our region actually act? Stay with us.",
   "segments": [
     {
@@ -134,5 +134,12 @@
     "612e56eb20"
   ],
   "thumbnail_text_ar": "تأجيل التدريب 6 أسابيع",
-  "release_at": "2026-12-20T14:00:00Z"
+  "release_at": "2026-12-20T14:00:00Z",
+  "episode_title_en": "Why Anthropic Is Delaying Its Next AI Model",
+  "thumbnail_text_en": "ON HOLD",
+  "hashtags": [
+    "#الذكاء_الاصطناعي",
+    "#تكنولوجيا",
+    "#الخليج"
+  ]
 }

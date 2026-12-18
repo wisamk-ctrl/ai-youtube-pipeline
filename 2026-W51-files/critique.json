@@ -122,5 +122,213 @@
       }
     ],
     "stable": false
+  },
+  {
+    "scores": {
+      "hook": 9,
+      "clarity": 9,
+      "pacing": 8,
+      "flow": 10,
+      "arabic": 9,
+      "value": 9
+    },
+    "minimum": 8,
+    "verdict": "Strong reporting and regional angles, but fix the missing intro after the hook, the misplaced mid-episode welcome and the long pause-free stretches before we record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "Host introduction missing right after the hook",
+        "quote": "إذا خطط شركتك مبنية على الموديل الجاي، شو بتعمل؟"
+      },
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "Host introduction appears again later, not in channel wording",
+        "quote": "معكم وسام كِشِّك، من «أسبوع الذكاء الاصطناعي»"
+      },
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts",
+        "quote": "هاد كان «منخفض»، وصار «غير مؤكد»."
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "«هاد» referent could be two different things",
+        "quote": "هاد كان بطرح سبيس إكس{SpaceX} بحزيران"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Comparison with no stated reference point",
+        "quote": "الشركة بتقول إنه أقوى بالبرمجة والشغل المهني والتصميم"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Two important numbers in one breath, no pause",
+        "quote": "4 ولايات أمريكية رفعت دعوى بمحكمة فدرالية على 9 شركات"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Two important numbers in one breath, no pause",
+        "quote": "ألغت 287 رحلة، وتأثّر أكتر من 51 ألف مسافر"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Over 60 spoken words with no [Pause]",
+        "quote": "حسب الشركة نفسها، ما صار أي حادث."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Over 60 spoken words with no [Pause]",
+        "quote": "والتالتة مايكروسوفت{Microsoft}."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Over 60 spoken words with no [Pause]",
+        "quote": "ودييغو كابيلي{Diego Capelli}، مستشار سابق لرئاسة السعودية"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Over 60 spoken words with no [Pause]",
+        "quote": "غرفة دبي للاقتصاد الرقمي عملت شراكة مع إليفن لابز"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Over 60 spoken words with no [Pause]",
+        "quote": "يوم الأحد، خدمة التخزين بكلاود مايكروسوفت أزور{Azure} وقفت"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Over 60 spoken words with no [Pause]",
+        "quote": "رادار الأسبوع، تلات أخبار بسرعة."
+      },
+      {
+        "axis": "pacing",
+        "severity": "minor",
+        "rule": "[Pause 2s] used inside a segment",
+        "quote": "وإذا التشغيل جوّا البلد، كيف الأوزان محميّة؟"
+      },
+      {
+        "axis": "flow",
+        "severity": "major",
+        "rule": "Segment starts with no spoken transition",
+        "quote": "يوم الأحد، خدمة التخزين بكلاود مايكروسوفت أزور{Azure}"
+      },
+      {
+        "axis": "flow",
+        "severity": "major",
+        "rule": "Story in two segments without cross-reference",
+        "quote": "وأمودي زاد عالكلام بمقابلة لبرنامج «ستين دقيقة»"
+      },
+      {
+        "axis": "arabic",
+        "severity": "major",
+        "rule": "Newsreader MSA phrasing",
+        "quote": "نقلاً عن مصادر ما انذكر اسمها"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Harakat in script",
+        "quote": "معكم وسام كِشِّك"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Harakat in script",
+        "quote": "وفِرَق المشتريات ممكن تلاقي بعقودها"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Person first mention without full name and title",
+        "quote": "وأمودي{Amodei} نفسه انسأل بمقابلة"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Company first mention without Latin in braces",
+        "quote": "وغوغل وميتا، ومن الصين علي بابا"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Large number in digits instead of words",
+        "quote": "49 مليار دولار برّا المملكة من أول السنة"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Vendor figure with no spoken caveat in same sentence",
+        "quote": "6 أسابيع على الأقل."
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Generic regional implication, no named sector",
+        "quote": "شركات كتير بالمنطقة شغلها كلّه على مزوّد كلاود واحد"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Generic regional implication, no named sector",
+        "quote": "يعني الشاري هون بيحتاج يعرف من وين جاية قوة الحوسبة"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "إذا خطط شركتك مبنية على الموديل",
+        "problem": "The viewer never hears who is talking until mid-episode, and then hears a non-standard welcome in the middle of the first story.",
+        "fix": "Right after «إذا خطط شركتك مبنية على الموديل الجاي، شو بتعمل؟ [Pause]» add on [Face]: «أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي». معكم وسام كيشك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا.» and replace «معكم وسام كِشِّك، من «أسبوع الذكاء الاصطناعي». هاد الجزء رأيي الشخصي، مش خبر.» with «هاد الجزء رأيي الشخصي، مش خبر.»"
+      },
+      {
+        "where": "هاد كان بطرح سبيس إكس",
+        "problem": "The listener can't tell if the 49 billion, the 87 percent or the share orders went into the SpaceX IPO, and is likely misled.",
+        "fix": "Delete «هاد كان بطرح سبيس إكس{SpaceX} بحزيران، بحسب بلومبرغ{Bloomberg}.» and rewrite the earlier line as «وصندوق الاستثمارات العامة السعودي والهيئة العامة للاستثمار الكويتية طلبوا أسهم بمليارات بطرح سبيس إكس{SpaceX} بحزيران، بحسب بلومبرغ{Bloomberg}.»"
+      },
+      {
+        "where": "4 ولايات أمريكية رفعت دعوى",
+        "problem": "Two counts arrive in one breath, so the number of states and the number of companies blur together.",
+        "fix": "Replace with «بحسب سي بي إس{CBS}، 4 ولايات أمريكية رفعت دعوى بمحكمة فدرالية. [Pause] الدعوى على 9 شركات ذكاء اصطناعي، أمريكية وصينية.»"
+      }
+    ],
+    "samples": [
+      {
+        "hook": 9,
+        "clarity": 9,
+        "pacing": 7,
+        "flow": 9,
+        "arabic": 9,
+        "value": 9
+      },
+      {
+        "hook": 9,
+        "clarity": 10,
+        "pacing": 9,
+        "flow": 10,
+        "arabic": 9,
+        "value": 9
+      },
+      {
+        "hook": 9,
+        "clarity": 9,
+        "pacing": 8,
+        "flow": 10,
+        "arabic": 9,
+        "value": 9
+      }
+    ],
+    "stable": false
   }
 ]
