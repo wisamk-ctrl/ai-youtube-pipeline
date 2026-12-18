@@ -170,6 +170,26 @@ def test_article_fetch_failures_keep_the_headline_and_respect_the_cap(monkeypatc
     assert articles.enrich(items, {"enabled": False}) == 0 and len(gets) == 2   # off → no request at all
 
 
+def test_each_article_miss_is_logged_with_its_reason(monkeypatch, caplog):
+    paywall = item("FT", "Paywalled", summary="headline only", url=_gn_link("https://www.ft.com/a"))
+    blocked = item("Reuters", "Blocked", summary="headline only", url=_gn_link("https://www.reuters.com/b"))
+    unresolved = item("AP News", "Opaque", summary="headline only", url="https://news.google.com/rss/articles/x")
+    monkeypatch.setattr(articles, "_decode_batchexecute", lambda *a: "")
+
+    def get(url, **kw):
+        if "reuters" in url:
+            err = articles.requests.HTTPError("403")
+            err.response = type("R", (), {"status_code": 403})()
+            raise err
+        return Resp("<html><p>Subscribe to read</p></html>")
+
+    monkeypatch.setattr(articles.requests, "get", get)
+    with caplog.at_level("INFO", logger=articles.log.name):
+        assert articles.enrich([paywall, blocked, unresolved], {"enabled": True, "max_items": 5}) == 0
+    line = next(r.getMessage() for r in caplog.records if r.getMessage().startswith("Article misses"))
+    assert "no text 1 (ft.com)" in line and "http 403 1 (reuters.com)" in line and "unresolved 1 (AP News)" in line
+
+
 def test_syndicated_copies_count_once():
     wire = item("Reuters", "Nvidia to invest $2 billion in Saudi AI venture", summary="x" * 50)
     copy1 = item("shattered.io", "Nvidia to invest $2 billion in Saudi AI venture - report", summary="x" * 900)
