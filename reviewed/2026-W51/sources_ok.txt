@@ -1,3 +1,34 @@
+Checked on 2026-12-18 after the Friday news update (score run 50244578174). The claim numbers changed with the new lines; each flagged claim, by its new number:
+(35) sworn statements by former Anthropic and OpenAI researchers, filed in the four-state lawsuit, checked: TechCrunch 16 Dec (item 5d5f694a88): "newly public sworn statements from former Anthropic and OpenAI researchers", "filed Wednesday as part of a lawsuit from four state attorneys general".
+(36) they allege both companies loosened safety standards to stay competitive, checked: same TechCrunch article, headline and body ("allegedly loosened its own security requirements"; commercial pressure "could have allegedly influenced those decisions"). Spoken as an allegation, attributed to TechCrunch.
+(37) the companies' responses, checked: same article: "OpenAI did not respond to a request for comment"; "Anthropic didn't address the sworn statements".
+(38) Amodei answered "No" when asked on 60 Minutes whether Anthropic had built a model too dangerous to release, checked: Unite.AI (item be07446ca8) reporting the CBS interview; the same headline ran on Bloomberg (aea43f2cfb). Only the Unite.AI text was read.
+(81) four states sued nine AI companies in federal court, checked: the Thursday 17 Dec note (friday_candidates.md, pick 2) from BBC 838817d588, CBS c1076d3da9, NPR bbff8a6896, Reuters a9c6e059d5: Kentucky, New Hampshire, New Mexico and Rhode Island; nine defendants.
+(82) the companies named, checked: same sources: Anthropic, Google/Alphabet, Meta, OpenAI, SpaceX; Alibaba, DeepSeek, Moonshot AI, Z.ai.
+(83) what the suit asks for, checked: same sources: independent oversight and liability for harms.
+(84) Anthropic's response, checked: BBC 838817d588; TechCrunch 5d5f694a88 repeats it ("agrees with states that AI needs strong government oversight, but disagrees with this lawsuit").
+(85) linking line, no claim of its own; it introduces (86).
+(86) Altman and Brockman in Washington pitching a new federal AI agency, checked: AP 15 Dec (item fac74f1d1a), article read in full.
+(87) the proposed agency sets capability limits and can stop a developer that falls short, checked: same AP article, quoting OpenAI's memo ("establish limits on the capabilities"; "authority to prevent further development from developers who fall short of safety standards").
+(89) Trump expects talks with China on possible guardrails, checked: AP (same article) and Asharq Al-Awsat 15 Dec (item b1fbbaa292): "China and the United States talking as to whether or not we want to put on some guardrails".
+(102) reading, not news: features may reach users later because of more testing; no figure, follows from the proposals above.
+(117) PIF invested $49bn abroad since the start of 2026, checked: Arab News 17 Dec (item 7a1f8ace12), article read in full; also Saudi Gazette 50342809d1.
+(118) 87 per cent of it went to the US, checked: same two articles (about $42bn).
+(158) Nvidia paused shipments of some AI chips to China although US rules allow their sale, checked: TechCrunch 15 Dec (item 87d73918b6) reporting Reuters; the Reuters page itself could not be opened.
+(159) Reuters cited unnamed sources and Nvidia did not comment, checked: same TechCrunch article ("citing anonymous sources"; "did not immediately respond").
+(160) four chips, used to run models and train smaller ones, checked: same article ("suspend its sales of four chips ... used to run AI models and train smaller models").
+(161) Nvidia's share price is down 50 per cent from its October high, checked: The National 16 Dec (item 4034fdd89b): closed at $119.18 against a high of $239.24 on 6 October.
+(162) Commerce Secretary Lutnick was questioned in the Senate over Nvidia chip sales to China, checked: AP headline 17 Dec (item 8652d3db8c) and Asharq Al-Awsat's preview of the hearing; the AP article body could not be opened, so the line says only that he was questioned.
+(170) Azure storage went down in several regions on Sunday, checked: CNBC b595109a7b and Gulf Business ("broadly mitigated after disruption across multiple regions").
+(171) IndiGo cancelled 287 flights, over 51,000 passengers affected, checked: Gulf News a3bafae1f8 (India's civil aviation ministry: 287 of 2,253 flights; 51,264 passengers), per the Thursday note.
+(172) Microsoft published a preliminary review on Wednesday, checked: GeekWire 93c4d1c5e3, per the Thursday note.
+(173) an internal security scan triggered a dormant bug in storage-server software, checked: GeekWire 93c4d1c5e3.
+(174) Gulf News on companies unrelated to Microsoft going down with Azure, checked: Gulf News 0808a1d7fd.
+(176) reading, not news: many regional companies run on one cloud provider or one region; no figure.
+(183) CNTXT AI, based in Abu Dhabi, signed a five-year agreement with two Jordanian entities, checked: The National 15 Dec (item 7f2bbceb7f): AI46 and Jordan Industrial Estates Company.
+(184) up to 60,000 industrial workers trained to capture data for robotics, checked: same article.
+
+Earlier note, with the numbering before the Friday update:
 Checked on 2026-12-14 after the source check refused the W51 listen run. Each flagged claim, by its number:
 (7) presenter's bio («صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا»), checked: Wissam's own bio, word for word the line the founder cleared for W50 on 2026-12-11 (and W49, the GITEX wrap); no news item applies.
 (24) «الأوزان هي الأرقام اللي فيها كل إشي تعلّمه الموديل», checked: general background (what a model's weights are), no figure and no news claim; accurate: weights are the parameters a model learns in training.
