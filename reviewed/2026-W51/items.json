@@ -224,5 +224,110 @@
     "id": "a3bafae1f8",
     "first_seen": "2026-12-16T18:41+00:00",
     "flagged": true
+  },
+  {
+    "source": "CNBC",
+    "source_type": "rss",
+    "title": "OpenAI's Altman, Brockman try to shape DC's AI regulation push",
+    "summary": "OpenAI CEO Sam Altman and President Greg Brockman will pitch their vision for artificial intelligence regulation during meetings with members of Congress and the Trump administration in Washington, D.C., on Tuesday, CNBC confirmed. The executives will reiterate their push for mandatory safety standards and float a potential new federal agency focused on AI, according to an OpenAI spokesperson. Altman delivered a similar message on the sidelines of the G20 meeting in Florida on Monday, urging U.S. government officials to move quickly, the spokesperson said. Axios was first to report the meetings in D.C. on Tuesday. The regulatory landscape around AI has shifted dramatically since Democrats swept the midterm elections in November, signaling that the industry's era of self policing , which has largely been favored by the Trump administration, is over. Leading AI companies, including Anthropic , OpenAI and Microsoft , have seized on the opportunity to share their views about what they think regulation should look like. Altman and Brockman will tell policymakers on Tuesday that even in the absence of federal action, they will continue to engage at the state level, according to the spokesperson. OpenAI and Altman, in particular, have maintained a regular presence on Capitol Hill this year as the company has tried to alleviate policymakers' concerns about the rapidly advancing technology. The company has published a number of policy proposals and recommendations, but it's been less vocal than its chief rival, Anthropic, on issues like export controls. Anthropic CEO Dario Amodei published an essay late last month outlining five principles that could serve as a basis for potential AI legislation, including steps to pace advanced model capabilities and prevent full recursive self-improvement. Lawmakers and AI researchers have grown particularly concerned about recursive self-improvement , or RSI, in recent months. RSI is a term for when an AI system is capable of designing and developing its successor without human intervention. RSI is not yet possible, but companies, including Anthropic and OpenAI , have warned that RSI would make it easier for humans to lose control over those systems. OpenAI published a blog post on Monday that said the company is \"not pursuing full recursive self-improvement.\" \"As we have said before⁠: we would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future,\" Kai Chen, OpenAI's…",
+    "url": "https://www.cnbc.com/2026/12/15/open-ai-altman-brockman-ai-regulation.html",
+    "published": "2026-12-15T14:20:04+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "id": "673031899e",
+    "first_seen": "2026-12-15T16:45+00:00",
+    "flagged": false
+  },
+  {
+    "source": "Breaking News, Latest News and Videos",
+    "source_type": "rss",
+    "title": "FTC opens probe into safety of AI, including Anthropic and OpenAI - ABC News",
+    "summary": "The probe is looking into allegations of AI companies' unfair or deceptive acts. The Federal Trade Commission has opened a broad probe into the safety of AI systems, including Anthropic and OpenAI, a senior FTC official confirmed to ABC News on Wednesday. The New York Post was first to report on the investigation. The probe is looking into allegations of unfair or deceptive acts by AI companies and potential harms to consumers. The agency could issue formal demands for AI companies to turn over information, a senior FTC official confirmed. The FTC has the broad legal authority to investigate companies and enforce consumer protection laws. Its investigations can result in civil penalties. ABC News has reached out to Anthropic and OpenAI for comment on the FTC investigation. The FTC probe comes as AI leaders issue warnings about the threat of AI and calling for steps to slow it down before it outsmarts humans. Lawmakers' calls for regulations for the AI industry have also grown. President Donald Trump -- who earlier this month called warnings about the dangers of artificial intelligence a \"HOAX\" -- hosted key tech leaders at the White House on Tuesday, saying they signed a \"constitution\" to police themselves . \"This is a statement of principles that you'll see, a statement of standards, commitments that are voluntary on behalf of the industry,\" said Speaker Mike Johnson. \"It sets forth expectations.\" Asked whether the agreement is binding, Trump said it's \"morally\" binding. ABC News' Sarah Beth Hensley contributed to this report. 24/7 coverage of breaking news and live events",
+    "url": "https://abcnews.com/Politics/ftc-opens-probe-safety-ai-including-anthropic-open/story?id=136896227",
+    "published": "2026-12-17T11:53:24+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "id": "7c5d934384",
+    "first_seen": "2026-12-17T16:42+00:00",
+    "flagged": false
+  },
+  {
+    "source": "Asharq Al-Awsat English",
+    "source_type": "rss",
+    "title": "Trump Tells G20 US ‘Totally Rejects’ Global AI Oversight",
+    "summary": "President Donald Trump, opening the G20 discussions on AI and energy at Trump National Doral Miami on Tuesday 15 December 2026, said: \"The United States totally rejects any attempt to construct a globalist regime to restrict or over-regulate super intelligence.\" He said he expected China and the US to be \"talking as to whether or not we want to put on some guardrails.\"",
+    "url": "https://english.aawsat.com/node/5353090",
+    "published": "2026-12-15T17:44:17+00:00",
+    "author": "author",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "b1fbbaa292",
+    "first_seen": "2026-12-15T18:47+00:00",
+    "flagged": false
+  },
+  {
+    "source": "PBS",
+    "source_type": "rss",
+    "title": "4 key takeaways from Howard Lutnick’s testimony about Nvidia, AI and China",
+    "summary": "Commerce Secretary Howard Lutnick testified before the Senate Banking Committee on Thursday 17 December 2026 about Nvidia AI chip exports to China; members pressed him for more than three hours. Republicans and Democrats both harshly criticized him and some called for him to resign. Lutnick said he is \"an implementer\" and that the China trade team (Treasury Secretary Bessent and USTR Greer) and the End-Use Review Committee decided.",
+    "url": "https://www.pbs.org/newshour/politics/4-key-takeaways-from-howard-lutnicks-testimony-about-nvidia-ai-and-china",
+    "published": "2026-12-17T22:07:50+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "NVIDIA"
+    ],
+    "id": "5e12f66994",
+    "first_seen": "2026-12-17T22:41+00:00",
+    "flagged": false
+  },
+  {
+    "source": "Middle East AI News",
+    "source_type": "rss",
+    "title": "Khazna closes $1.3B financing for UAE AI data centres",
+    "summary": "Architectural rendering of Ajman AI hub (Image credit: Khazna) UAE #datacentres - G42 AI infrastructure company Khazna Data Centers has announced that it has closed two financing facilities worth up to AED 4.9 billion ($1.3b). The first facility provides up to AED 4.25 billion ($1.16b) for a 100MW capacity data centre site in Ajman , billed as the region’s first AI-optimised data centre, while the other financing deal offers up to AED 650 million ($177m) for an Abu Dhabi site. According to the company, the Abu Dhabi deal is the UAE’s first such financing structured at project level. Khazna aims to fund capacity expansion, match capital to each asset and keep room to invest in its wider pipeline. SO WHAT? - Khazna’s Abu Dhabi financing facility ties debt to a single site and its build plan, which the company calls one of the first project-level financings for a UAE data centre. The arrangement means that lenders take exposure to one asset rather than the whole company, and Khazna keeps balance-sheet room for its other sites. Project-level financing could well turn out to be standard practice for future Khazna sites. However, the release names no lenders or financial details. KEY POINTS: Khazna Data Centers has announced the closing of two separate financing facilities totalling up to AED 4.9 billion ($1.3b), although no lenders were named in the official media statement. The company says the transactions strengthen its financial base for delivering hyperscale and AI infrastructure across the UAE. The larger facility, which is up to AED 4.25 billion ($1.16b), provides funding for the new Ajman site. The 100MW development is designed as the region’s first AI-optimised data centre. The deal adds funding while preserving Khazna’s flexibility to develop its wider development pipeline. The Ajman facility uses advanced liquid-cooling infrastructure, built for high-density AI workloads. The data centre is designed to meet the thermal and power requirements of large-scale AI training and inference. Khazna has secured up to AED 650 million ($177m) for a smaller facility in Abu Dhabi. The site is being developed with an initial capacity of 30MW and an expansion plan of up to 50MW. The Abu Dhabi deal is structured at project level, which Khazna says this makes it one of the first such financings for a UAE data centre development, aligning capital directly with a single asset and its delivery plan. Khazna describes the structure as a potentially repeatable approach. It…",
+    "url": "https://www.middleeastainews.com/p/khazna-closes-13b-financing-for-uae",
+    "published": "2026-12-17T09:13:29+00:00",
+    "author": "Carrington Malin",
+    "engagement": 0,
+    "source_weight": 1.3,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "gulf",
+    "entities": [
+      "G42"
+    ],
+    "id": "529465c813",
+    "first_seen": "2026-12-17T10:41+00:00",
+    "flagged": false
   }
 ]
