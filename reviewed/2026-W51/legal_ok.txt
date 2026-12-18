@@ -1,3 +1,10 @@
+After the council changes (score run 50270927806, 2026-12-18) the five lines the founder approved earlier today carry new numbers; the answers are theirs, unchanged:
+(59) the Fortune line, formerly (65) and (61): answer below.
+(75) four states sued nine AI companies, formerly (81): a public court filing, reported by BBC, Reuters, CBS and NPR.
+(77) what the suit asks for, formerly (83): same filing and outlets.
+(78) Anthropic's reply to the suit, formerly (84): the company's own statement, reported by BBC.
+(79) the sworn statements, formerly (35): moved into the lawsuit story and now opening «وضمن الدعوى نفسها»; the same allegation, attributed to TechCrunch, with both companies' responses after it.
+
 Approved by the founder on 2026-12-18 after the Friday news update (score run 50244578174). Each major flag, by its new number:
 (35) sworn statements by former Anthropic and OpenAI researchers: kept as written. They are filed in the four-state lawsuit, the line is spoken as an allegation attributed to TechCrunch (16 Dec), and both companies' responses follow it. One outlet so far.
 (65) the Fortune line, formerly (61): the same line and answer the founder cleared on 2026-12-14 (below); only the number moved.

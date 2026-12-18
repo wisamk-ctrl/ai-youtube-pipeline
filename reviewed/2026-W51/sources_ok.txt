@@ -1,3 +1,32 @@
+After the council changes (score run 50270927806, 2026-12-18) the same lines carry new numbers. Each flagged claim, by its new number, with the number of its answer in the first Friday note below:
+(21) the same line as (24 in the 14 Dec note below: general background on what model weights are); its answer stands.
+(34) the same line as (38) below; its answer stands.
+(75) the same line as (81) below; its answer stands.
+(76) the same line as (82) below; its answer stands.
+(77) the same line as (83) below; its answer stands.
+(78) the same line as (84) below; its answer stands.
+(79) the same line as (35) below; its answer stands.
+(80) the same line as (36) below; its answer stands.
+(81) the same line as (37) below; its answer stands.
+(83) the same line as (86) below; its answer stands.
+(84) the same line as (87) below; its answer stands.
+(86) the same line as (89) below; its answer stands.
+(116) the same line as (117) below; its answer stands.
+(117) the same line as (118) below; its answer stands.
+(156) the same line as (158) below; its answer stands.
+(157) the same line as (159) below; its answer stands.
+(158) the same line as (160) below; its answer stands.
+(159) the same line as (161) below; its answer stands.
+(160) the same line as (162) below; its answer stands.
+(169) the same line as (170) below; its answer stands.
+(170) the same line as (171) below; its answer stands.
+(171) the same line as (172) below; its answer stands.
+(172) the same line as (173) below; its answer stands.
+(173) the same line as (174) below; its answer stands.
+(182) the same line as (183) below; its answer stands.
+(183) the same line as (184) below; its answer stands.
+(79) the line now opens «وضمن الدعوى نفسها»; the claim is unchanged (sworn statements by former researchers, filed in the four-state lawsuit, TechCrunch 5d5f694a88).
+
 Checked on 2026-12-18 after the Friday news update (score run 50244578174). The claim numbers changed with the new lines; each flagged claim, by its new number:
 (35) sworn statements by former Anthropic and OpenAI researchers, filed in the four-state lawsuit, checked: TechCrunch 16 Dec (item 5d5f694a88): "newly public sworn statements from former Anthropic and OpenAI researchers", "filed Wednesday as part of a lawsuit from four state attorneys general".
 (36) they allege both companies loosened safety standards to stay competitive, checked: same TechCrunch article, headline and body ("allegedly loosened its own security requirements"; commercial pressure "could have allegedly influenced those decisions"). Spoken as an allegation, attributed to TechCrunch.
