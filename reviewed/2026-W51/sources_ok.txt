@@ -27,6 +27,7 @@ Checked on 2026-12-18 after the Friday news update (score run 50244578174). The 
 (176) reading, not news: many regional companies run on one cloud provider or one region; no figure.
 (183) CNTXT AI, based in Abu Dhabi, signed a five-year agreement with two Jordanian entities, checked: The National 15 Dec (item 7f2bbceb7f): AI46 and Jordan Industrial Estates Company.
 (184) up to 60,000 industrial workers trained to capture data for robotics, checked: same article.
+(119) after the PIF lines moved one place down on 2026-12-18 (they had split the SpaceX line from its Bloomberg attribution): the PIF $49bn line is now (118) and the 87 per cent line (119); both checked as (117) and (118) above, Arab News 7a1f8ace12 and Saudi Gazette 50342809d1.
 
 Earlier note, with the numbering before the Friday update:
 Checked on 2026-12-14 after the source check refused the W51 listen run. Each flagged claim, by its number:
