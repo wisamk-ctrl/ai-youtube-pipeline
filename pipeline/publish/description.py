@@ -349,11 +349,19 @@ ARABIC_MARK = "(Arabic)"
 def mark_arabic(title: str) -> str:
     """An Arabic episode's English title, ending in (Arabic) (founder 2026-12-18: YouTube shows this title to
     every viewer whose YouTube is in English, beside the English edition's own, and the two read alike). A title
-    that already says it is left as it is; a long one is cut so the mark fits."""
+    that already says it is left as it is. A long one is cut so the mark fits: back to its last comma, colon or
+    dash when that keeps half of it (the GITEX wrap-up ended "…and the Fight Over the (Arabic)"), else to a whole
+    word."""
     title = clean(title)
     if ARABIC_MARK.lower() in title.lower():
         return title[:TITLE_LIMIT]
-    return f"{title[:TITLE_LIMIT - len(ARABIC_MARK) - 1].rstrip()} {ARABIC_MARK}"
+    room = TITLE_LIMIT - len(ARABIC_MARK) - 1
+    if len(title) > room:
+        cut = title[:room + 1].rsplit(" ", 1)[0][:room]      # a whole word; one word longer than the room is cut
+        clause = re.split(r"[,:;]\s|\s[-–—]\s", cut)
+        kept = cut[:len(cut) - len(clause[-1])].rstrip(" ,:;-–—") if len(clause) > 1 else ""
+        title = kept if len(kept) >= len(title) / 2 else cut.rstrip(" ,:;-–—")
+    return f"{title} {ARABIC_MARK}"
 
 
 def _arabic_localization(plan: dict[str, Any], sources: list[dict[str, Any]]) -> dict[str, Any]:

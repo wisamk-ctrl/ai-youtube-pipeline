@@ -407,6 +407,15 @@ def test_an_arabic_episodes_english_title_says_arabic():
     assert desc.mark_arabic("AI Week (Arabic): Mistral ships") == "AI Week (Arabic): Mistral ships"   # said once
     long = desc.mark_arabic("x" * 150)
     assert len(long) == desc.TITLE_LIMIT and long.endswith(" (Arabic)")
+    # a long title is cut at its last comma, not mid-phrase ("…and the Fight Over the (Arabic)")
+    assert desc.mark_arabic("GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over "
+                            "the Rules") == "GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar (Arabic)"
+    words = desc.mark_arabic("word " * 30)
+    assert words.endswith("word (Arabic)") and len(words) <= desc.TITLE_LIMIT                  # no comma: a whole word
+    from scripts.youtube_mark_arabic import on_the_channel
+    assert on_the_channel({"status": {"privacyStatus": "public"}})
+    assert on_the_channel({"status": {"privacyStatus": "private", "publishAt": "2026-12-20T14:00:00Z"}})   # scheduled
+    assert not on_the_channel({"status": {"privacyStatus": "private"}})                            # a replaced upload
     video = {"snippet": {"defaultLanguage": "ar"},
              "localizations": {"en": {"title": "What Is Sovereign AI?", "description": "D"}, "fr": {"title": "F"}}}
     new = marked(video)
