@@ -4302,8 +4302,8 @@
         "ai_label": "set"
       },
       "tiktok": {
-        "status": "skipped",
-        "note": "TikTok test until 2026-12-28: no topic, not security/money"
+        "status": "queued",
+        "note": "founder 2026-12-18: a security story (AI that writes security patches) the keyword list missed; send it to TikTok"
       },
       "linkedin": {
         "status": "posted",
@@ -4313,6 +4313,7 @@
         "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539306312476688384",
         "cover": "set"
       }
-    }
+    },
+    "topic": "security"
   }
 ]
