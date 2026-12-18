@@ -179,6 +179,24 @@ def open_needs() -> tuple[list[dict], list[dict], str]:
     return issues, comments, brk["url"] if brk else ""
 
 
+def latest_notes(issues: list[dict]) -> dict[int, tuple[str, str]]:
+    """{issue number: (the pipeline's newest comment in a line, its date)} for the open Review issues, so the
+    dashboard shows where each one stands beside its approve and publish buttons (founder 2026-12-18)."""
+    from pipeline.publish import dashboard
+    repo, out = os.environ["GITHUB_REPOSITORY"], {}
+    for i in issues:
+        if not str(i.get("title", "")).startswith("Review:"):
+            continue
+        try:
+            cs = json.loads(gh("api", f"repos/{repo}/issues/{i['number']}/comments?per_page=100"))
+        except (subprocess.SubprocessError, ValueError, KeyError):
+            continue
+        bot = [c for c in cs if str((c.get("user") or {}).get("login", "")).endswith("[bot]")]
+        if bot:
+            out[i["number"]] = (dashboard.first_line(bot[-1].get("body", "")), str(bot[-1].get("created_at", ""))[:10])
+    return out
+
+
 def breaking_titles() -> dict[str, list[str]]:
     """Each breaking Short's headlines (data/breaking.json), to tell a repeat of a posted story."""
     f = ROOT / "data" / "breaking.json"
@@ -451,6 +469,10 @@ def report(keep: bool = True) -> None:
             issues, comments, brk_url = open_needs()
         except (subprocess.SubprocessError, KeyError, ValueError, OSError):
             issues, comments, brk_url = [], [], ""
+        try:
+            notes = latest_notes(issues)
+        except Exception:  # noqa: BLE001 — the buttons still work without the note
+            notes = {}
         live = dashboard.live_states(json.loads(qf.read_text(encoding="utf-8")) if qf.exists() else [])
         queue = json.loads(qf.read_text(encoding="utf-8")) if qf.exists() else []
         m28 = analytics_rows(tok, 28, metrics="subscribersGained,subscribersLost,estimatedMinutesWatched")
@@ -516,7 +538,13 @@ def report(keep: bool = True) -> None:
                                       now=NOW.strftime("%Y-%m-%dT%H:%M:%SZ"),
                                       published_weeks=posted_weeks, breaking_titles=breaking_titles(),
                                       posted_weeks=posted_weeks, live=live,
-                                      releases=json.loads(rf.read_text(encoding="utf-8")) if rf.exists() else []))
+                                      releases=json.loads(rf.read_text(encoding="utf-8")) if rf.exists() else [],
+                                      latest=notes),
+            sub_days=dashboard.subscriber_day_rows(analytics_rows(
+                tok, 28, dimensions="day", metrics="subscribersGained,subscribersLost", sort="day")),
+            sub_videos=dashboard.subscriber_video_rows(analytics_rows(
+                tok, 90, dimensions="video", metrics="subscribersGained,subscribersLost", sort="-subscribersLost",
+                maxResults=200), {v["id"]: v["snippet"]["title"] for v in vids}))
         print("dashboard files written to data/dashboard/")
         from pipeline.publish import packaging   # founder 2026-12-07: the numbers feed next week's titles and hooks
         packaging.write(ROOT / "data" / "dashboard", NOW.strftime("%Y-%m-%d"))

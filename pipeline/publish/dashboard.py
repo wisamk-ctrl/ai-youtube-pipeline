@@ -258,7 +258,8 @@ def needs_you(issues: list[dict[str, Any]], breaking_comments: list[dict[str, An
               published_weeks: set[str] | None = None, breaking_titles: dict[str, list[str]] | None = None,
               posted_weeks: set[str] | None = None,
               live: dict[str, tuple[str, str]] | None = None,
-              releases: list[dict[str, Any]] | None = None) -> list[dict[str, str]]:
+              releases: list[dict[str, Any]] | None = None,
+              latest: dict[int, tuple[str, str]] | None = None) -> list[dict[str, str]]:
     """What waits on the founder: a Review issue from the last 7 days, open failure issues, breaking Shorts ready in
     the last 36 hours but not posted (older drafts are stale news), a LinkedIn token close to expiry, and blocked
     accounts. Open Review issues from earlier weeks are finished work, not waiting, and so is the Review of an
@@ -281,7 +282,8 @@ def needs_you(issues: list[dict[str, Any]], breaking_comments: list[dict[str, An
         if kind == "Approve" and slug and slug.group(1) in out:
             continue   # the publish approval was given: the episode is public or waits for its slot
         if kind:
-            rows.append({"kind": kind, "item": t, "since": str(i.get("createdAt", ""))[:10], "link": i.get("url", "")})
+            note, note_at = (latest or {}).get(i.get("number"), ("", "")) if kind == "Approve" else ("", "")
+            rows.append({"kind": kind, "item": t, "latest": note, "latest_at": note_at, "number": i.get("number") or "", "since": str(i.get("createdAt", ""))[:10], "link": i.get("url", "")})
     ready: dict[str, str] = {}
     for c in breaking_comments:
         body = c.get("body", "")
@@ -309,6 +311,30 @@ def needs_you(issues: list[dict[str, Any]], breaking_comments: list[dict[str, An
              for name, key, _, state, note in ACCOUNTS
              if state == "blocked" and (live or {}).get(key or "", ("blocked",))[0] != "working"]
     return rows
+
+
+def first_line(body: str, limit: int = 90) -> str:
+    """The first line of a pipeline comment as plain words: what the pipeline last said on a Review issue."""
+    line = next((x.strip() for x in str(body or "").splitlines() if x.strip()), "")
+    line = re.sub(r"\(run https?://\S+\)|https?://\S+", "", line)
+    line = re.sub(r"[*`#]+", "", line).strip(" :")
+    return re.sub(r"\s+", " ", line)[:limit]
+
+
+def subscriber_day_rows(rows: Iterable[Iterable[Any]]) -> list[dict[str, Any]]:
+    """YouTube Analytics (day, subscribersGained, subscribersLost) rows as gained, lost and net a day. YouTube
+    gives counts only: who subscribed or left is never named (founder 2026-12-18)."""
+    out = [{"date": str(r[0]), "gained": int(r[1]), "lost": int(r[2]), "net": int(r[1]) - int(r[2])}
+           for r in (list(x) for x in rows) if len(r) >= 3]
+    return sorted(out, key=lambda r: r["date"])
+
+
+def subscriber_video_rows(rows: Iterable[Iterable[Any]], titles: dict[str, str] | None = None) -> list[dict[str, Any]]:
+    """(video id, gained, lost) rows for the videos that moved the count, the biggest losses first."""
+    out = [{"title": (titles or {}).get(str(r[0]), str(r[0])), "url": f"https://youtu.be/{r[0]}",
+            "gained": int(r[1]), "lost": int(r[2]), "net": int(r[1]) - int(r[2])}
+           for r in (list(x) for x in rows) if len(r) >= 3 and (int(r[1]) or int(r[2]))]
+    return sorted(out, key=lambda r: (-r["lost"], -r["gained"], r["title"]))
 
 
 def retention_numbers(curve: list[tuple[float, float]], length_s: float) -> dict[str, int] | None:
@@ -376,7 +402,9 @@ def write_files(out: Path, *, as_of: str, channel: dict[str, Any], analytics: tu
                 money: list[dict[str, Any]] | None = None, weekdays: list[dict[str, Any]] | None = None,
                 episode: list[dict[str, Any]] | None = None, alerts: list[dict[str, str]] | None = None,
                 releases: list[dict[str, Any]] | None = None, followers: dict[str, Any] | None = None,
-                video_reach: dict[str, dict[str, Any]] | None = None) -> None:
+                video_reach: dict[str, dict[str, Any]] | None = None,
+                sub_days: list[dict[str, Any]] | None = None,
+                sub_videos: list[dict[str, Any]] | None = None) -> None:
     """analytics: (views, minutes watched, average view s, subscribers gained) for the last 7 days, or None when
     YouTube gave none (left blank, never zero). videos: the report's rows (kind, title, views, change, likes,
     comments, id). runs: {job, last_run_utc, result} per job. followers: {platform key: count or None} off YouTube
@@ -415,7 +443,11 @@ def write_files(out: Path, *, as_of: str, channel: dict[str, Any], analytics: tu
     _write(out / "traffic.csv", ["source", "views", "watch_hours"],
            [{"source": TRAFFIC.get(s, s.replace("_", " ").title()), "views": v, "watch_hours": hours(m)}
             for s, v, m in (traffic or [])])
-    _write(out / "needs_you.csv", ["kind", "item", "since", "link"], needs or [])
+    _write(out / "needs_you.csv", ["kind", "item", "since", "link", "latest", "latest_at", "number"], needs or [])
+    if sub_days is not None:
+        _write(out / "subscribers_daily.csv", ["date", "gained", "lost", "net"], sub_days)
+    if sub_videos is not None:
+        _write(out / "subscribers_by_video.csv", ["title", "url", "gained", "lost", "net"], sub_videos)
     _write(out / "retention.csv", ["episode", "half_gone_seconds", "three_quarters_gone_seconds",
                                    "steepest_drop_seconds", "steepest_drop_points"],
            [{"episode": t, **n} for t, n in retention if n])
