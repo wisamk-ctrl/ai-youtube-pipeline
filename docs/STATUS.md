@@ -33,6 +33,11 @@ what is queued and released.
   began (`data/dashboard/first_minute.md`). The opening check and the critic flag the welcome's place: leave it. When
   the episode has 30 views, compare its row in `first_minute.md` with the earlier ones, then decide the rule. The
   founder heard the new opening on 17 Dec and asked for the 720p drafts; face clips and the final come after their notes.
+- **Article fetch, measured before buying a scraper (founder 2026-12-18).** The fetcher gets the article for about
+  59% of the Google News items it tries (143 of 240 on 4 and 11 Dec). Each run now logs `Article misses:` by reason
+  (`no text` = paywall or script-built page, `http 403` = blocked, `unresolved`, `timeout`). After a week of logs:
+  if blocked and script-built pages outside paywalls are a large share, trial Firecrawl for those misses only
+  (about $19 a month for 5,000 pages); paywalls stay out of reach either way.
 - **Arabic models blind test** (`experiments/arabic_models/2026-12-16/RESULTS.md`). Round 1: Claude 16 lines, Jais 3
   7B 8, Jais Chat 4, Falcon 0. Round 2 puts Jais Chat on all 30 lines and waits for the founder's picks on the page.
   Claude stays the writer; the wording lessons are in `config/lessons_editorial.md`.

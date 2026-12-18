@@ -116,20 +116,52 @@ def enrich(items: list[NewsItem], opts: dict[str, Any]) -> int:
     timeout, cap = float(opts.get("timeout_s", 8)), int(opts.get("max_items", 40))
     max_chars = int(opts.get("max_chars", 2500))
     gained = 0
+    misses: dict[str, list[str]] = {}
     for item in items[:cap]:
         try:
             target = resolve_google_news(item.url, timeout)
             if not target:
+                misses.setdefault("unresolved", []).append(item.source)
                 continue
             item.url = target
             text = fetch_article(target, timeout, max_chars)
             if len(text) > len(item.summary) + 80:
                 item.summary = text
                 gained += 1
+            else:
+                misses.setdefault("no text", []).append(_domain(target))
         except Exception as exc:  # noqa: BLE001 — paywall, 403, timeout: the headline stays
             log.debug("Article fetch failed for %s: %s", item.url, exc)
+            misses.setdefault(miss_reason(exc), []).append(_domain(item.url))
     log.info("Articles: %d of %d Google News items now carry article text", gained, min(len(items), cap))
+    if misses:
+        log.info("Article misses: %s", miss_summary(misses))
     return gained
+
+
+def miss_reason(exc: Exception) -> str:
+    """Why a page gave no text (founder 2026-12-18: measure before buying a scraping service): an HTTP status
+    such as "http 403" (blocked) or "http 401" (paywall), "timeout", or the error's type."""
+    resp = getattr(exc, "response", None)
+    if getattr(resp, "status_code", None):
+        return f"http {resp.status_code}"
+    if isinstance(exc, (TimeoutError, requests.Timeout)):
+        return "timeout"
+    return type(exc).__name__
+
+
+def miss_summary(misses: dict[str, list[str]]) -> str:
+    """"no text 4 (ft.com, bloomberg.com) · http 403 2 (reuters.com)": the misses by reason, most first.
+    "no text" is a page that loaded without article paragraphs: a paywall, or a page built by script."""
+    parts = []
+    for reason, where in sorted(misses.items(), key=lambda kv: -len(kv[1])):
+        names = ", ".join(dict.fromkeys(w for w in where if w))
+        parts.append(f"{reason} {len(where)}" + (f" ({names})" if names else ""))
+    return " · ".join(parts)
+
+
+def _domain(url: str) -> str:
+    return urlparse(url).netloc.removeprefix("www.") if url and not _is_google(url) else ""
 
 
 # ── Syndication ──────────────────────────────────────────────────────────────
