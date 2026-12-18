@@ -105,7 +105,7 @@ def test_localizations_payload():
     assert loc["en"]["title"] == "AI Week (Arabic): Mistral ships"
     assert "Hook" in loc["en"]["description"] and "https://r.com" in loc["en"]["description"]
     assert desc.localizations({"episode_title_ar": "ع", "segments": []}, [], CFG) == {}
-    assert desc.localizations(dict(plan, episode_title_en="The week"), [], CFG)["en"]["title"] == "The week"
+    assert desc.localizations(dict(plan, episode_title_en="The week"), [], CFG)["en"]["title"] == "The week (Arabic)"
     body = yu.video_body(plan, "d", CFG, yu.next_publish_time(CFG), loc)
     assert body["localizations"] == loc and body["snippet"]["defaultLanguage"] == "ar"
     assert body["status"]["containsSyntheticMedia"] is True
@@ -396,3 +396,21 @@ def test_a_short_never_opens_on_the_episodes_hand_over(tmp_path):
     caps = __import__("pipeline.post.overlays", fromlist=["_srt_index"])._srt_index(srt)
     first = next(text for t, text in caps if abs(t - span.start) < 0.01)
     assert not first.startswith("طيب"), first
+
+
+def test_an_arabic_episodes_english_title_says_arabic():
+    """Founder 2026-12-18: S2 ep 4 Arabic showed "What Is Sovereign AI? Why the Gulf Wants Its Own" to English
+    YouTube, the same words as the English edition's title."""
+    from scripts.youtube_mark_arabic import marked
+    assert desc.mark_arabic("What Is Sovereign AI? Why the Gulf Wants Its Own") == \
+        "What Is Sovereign AI? Why the Gulf Wants Its Own (Arabic)"
+    assert desc.mark_arabic("AI Week (Arabic): Mistral ships") == "AI Week (Arabic): Mistral ships"   # said once
+    long = desc.mark_arabic("x" * 150)
+    assert len(long) == desc.TITLE_LIMIT and long.endswith(" (Arabic)")
+    video = {"snippet": {"defaultLanguage": "ar"},
+             "localizations": {"en": {"title": "What Is Sovereign AI?", "description": "D"}, "fr": {"title": "F"}}}
+    new = marked(video)
+    assert new == {"en": {"title": "What Is Sovereign AI? (Arabic)", "description": "D"}, "fr": {"title": "F"}}
+    assert marked({"snippet": {"defaultLanguage": "ar"}, "localizations": new}) is None          # already marked
+    assert marked(dict(video, snippet={"defaultLanguage": "en"})) is None                         # an English video
+    assert marked({"snippet": {"defaultLanguage": "ar"}}) is None                                 # no translation

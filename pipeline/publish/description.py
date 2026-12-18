@@ -340,7 +340,20 @@ def localizations(plan: dict[str, Any], sources: list[dict[str, Any]], cfg: dict
     if sources:
         lines += ["Sources:", *_source_lines(sources), ""]
     lines += [DISCLOSURE_EN]
-    return {"en": {"title": title[:TITLE_LIMIT], "description": clean("\n".join(lines))[:DESC_LIMIT]}}
+    return {"en": {"title": mark_arabic(title), "description": clean("\n".join(lines))[:DESC_LIMIT]}}
+
+
+ARABIC_MARK = "(Arabic)"
+
+
+def mark_arabic(title: str) -> str:
+    """An Arabic episode's English title, ending in (Arabic) (founder 2026-12-18: YouTube shows this title to
+    every viewer whose YouTube is in English, beside the English edition's own, and the two read alike). A title
+    that already says it is left as it is; a long one is cut so the mark fits."""
+    title = clean(title)
+    if ARABIC_MARK.lower() in title.lower():
+        return title[:TITLE_LIMIT]
+    return f"{title[:TITLE_LIMIT - len(ARABIC_MARK) - 1].rstrip()} {ARABIC_MARK}"
 
 
 def _arabic_localization(plan: dict[str, Any], sources: list[dict[str, Any]]) -> dict[str, Any]:
