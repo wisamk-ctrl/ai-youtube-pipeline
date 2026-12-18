@@ -1,0 +1,15 @@
+Arabic twin of 2026-12-18-brk-anthropic-revenue-12x-en, translated automatically 2026-12-18 00:53 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) إيرادات شركة أنثروبيك{Anthropic} بالربع التالت زادت اتناعش ضعف، ووصلت لسبعتاش مليار دولار، حسب موقع ذا موتلي فول{The Motley Fool}.
+  EN: Anthropic's third-quarter revenue rose 12x to $17 billion, The Motley Fool reports.  ← The Motley Fool (dcaf1ced39)
+- (2) بس المقال بيقول إنّه نموّها من ربع للربع اللي بعده تباطأ بشكل كبير.
+  EN: But the article says its quarter-on-quarter growth slowed significantly.  ← The Motley Fool (dcaf1ced39)
+- (3) وشركة سبيس إكس{SpaceX}، اللي اشترت شركة إكس إيه آي{xAI}، إيراداتها من الذكاء الاصطناعي زادت تمنمية وتلاتين بالمية، ووصلت لسبعة فاصلة ستة وخمسين مليار دولار.
+  EN: SpaceX, which bought xAI, saw AI revenue rise 830% to $7.56 billion.  ← The Motley Fool (dcaf1ced39)
+- (4) هلّأ الذكاء الاصطناعي صار أكتر من نُص إيرادات سبيس إكس بالربع.
+  EN: AI now makes up more than half of SpaceX's quarterly revenue.  ← The Motley Fool (dcaf1ced39)
+- (5) والشركتين من بين أكبر عشر شركات مدرجة بالبورصة بالعالم، حسب المقال.
+  EN: Both rank among the world's 10 largest listed companies, the article says.  ← The Motley Fool (dcaf1ced39)
+- (6) ونتائج أنثروبيك للربع الرابع متوقّعة بكانون التاني أو شباط.
+  EN: Anthropic's fourth-quarter results are due in January or February.  ← The Motley Fool (dcaf1ced39)
+- (7) طيب، بعد هالخبر، أنثروبيك ولا إكس إيه آي: على أي وحدة فيهم رح يبني فريقك بالخليج؟
+  EN: Anthropic or xAI: which would your Gulf team build on?  ← regional line, no facts

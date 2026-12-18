@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-18 00:53 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Anthropic's third-quarter revenue rose 12x to $17 billion, The Motley Fool reports.  ← The Motley Fool (dcaf1ced39)
+- (2) But the article says its quarter-on-quarter growth slowed significantly.  ← The Motley Fool (dcaf1ced39)
+- (3) SpaceX, which bought xAI, saw AI revenue rise 830% to $7.56 billion.  ← The Motley Fool (dcaf1ced39)
+- (4) AI now makes up more than half of SpaceX's quarterly revenue.  ← The Motley Fool (dcaf1ced39)
+- (5) Both rank among the world's 10 largest listed companies, the article says.  ← The Motley Fool (dcaf1ced39)
+- (6) Anthropic's fourth-quarter results are due in January or February.  ← The Motley Fool (dcaf1ced39)
+- (7) Anthropic or xAI: which would your Gulf team build on?  ← regional line, no facts
