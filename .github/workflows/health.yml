@@ -12,7 +12,7 @@ on:
   workflow_run:
     workflows: [approve, brand, breaking-post, breaking-twin, channel-trailer, connect, explainer, fetch, heygen-assets, heygen-cost, inspect, outro-faces, preview, publish-pack,
                 radar-decide, rank-dry, sfx, story-decide, thumb-survey, video-check, voice-compare, voice-lab, words,
-                youtube-check, youtube-delete, youtube-partnerships, youtube-short-links, pvc-samples, playlists, series-playlists, quota, explainer-scripts, week-files, visual-check, checks-dry, youtube-private, tests, render-image,
+                youtube-check, youtube-delete, youtube-partnerships, youtube-short-links, youtube-mark-arabic, pvc-samples, playlists, series-playlists, quota, explainer-scripts, week-files, visual-check, checks-dry, youtube-private, tests, render-image,
                 set-thumbnail, thumb-mockups, msa-captions, eleven-voice-delete, announce-edit, carousel, keywords, council,
                 listen-check, stock-diag, previews-cleanup, arabic-models, news-watch, weekly-roundup, inbox, broll-render, broll-blender, broll3d-preview]   # scheduled, but they spend money: a red run alerts at once (2026-12-09)
     types: [completed]

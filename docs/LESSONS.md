@@ -2048,3 +2048,18 @@ Merged together for one review, two faults appeared that no single branch had.
   pins the four real slips at one call and the rewrite cases at two.
 - **Lesson:** when a model must copy a long text, repair what can be proved against the original instead of
   paying for the whole copy again; and a fallback that changes the result must show on a green run.
+
+## 2026-12-18: the Arabic video showed an English title that read like the English edition's
+
+- **What happened:** S2 ep 4 Arabic (`yHl2aeQ2C6Y`) showed "What Is Sovereign AI? Why the Gulf Wants Its Own" and
+  an English description to a signed-out English browser, on both `hl=en` and `hl=ar`. The video's own title is
+  Arabic (YouTube's oEmbed returns it). The English edition (`pNq31I-gyOw`) carries nearly the same English title.
+- **Why:** an Arabic episode is uploaded with an English translation of its title and description
+  (`publish.localizations`), and YouTube picks the translation by the viewer's own language, not by `hl`. The
+  translation's title did not say the video is spoken in Arabic.
+- **Now enforced by:** `mark_arabic` in `pipeline/publish/description.py` ends an Arabic episode's English title
+  with `(Arabic)`. `scripts/youtube_mark_arabic.py` (workflow `youtube-mark-arabic`, preview or apply) does the
+  same for a video uploaded before and changes nothing else.
+  `tests/test_packaging.py::test_an_arabic_episodes_english_title_says_arabic` pins both.
+- **Lesson:** a translated title is seen by viewers who cannot tell which language the video is spoken in; say it
+  in the title. `hl=` on a watch link does not show what an Arabic viewer sees.
