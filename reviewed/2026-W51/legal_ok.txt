@@ -1,2 +1,10 @@
+Approved by the founder on 2026-12-18 after the Friday news update (score run 50244578174). Each major flag, by its new number:
+(35) sworn statements by former Anthropic and OpenAI researchers: kept as written. They are filed in the four-state lawsuit, the line is spoken as an allegation attributed to TechCrunch (16 Dec), and both companies' responses follow it. One outlet so far.
+(65) the Fortune line, formerly (61): the same line and answer the founder cleared on 2026-12-14 (below); only the number moved.
+(81) four states sued nine AI companies: a public court filing, reported by BBC, Reuters, CBS and NPR.
+(83) what the suit asks for: same filing and outlets.
+(84) Anthropic's reply to the suit: reported by BBC, repeated by TechCrunch; it is the company's own statement.
+
+Earlier note, with the numbering before the Friday update:
 Checked on 2026-12-14 after the legal check refused the W51 listen run. Each major flag, by its number:
 (61) «بحسب تقرير لمجلة فورتشن، مدراء بـ3 شركات كبيرة طرحوا قيود على منتجاتهم هم», checked: not an allegation against anyone; it reports proposals the executives made publicly about their own products, attributed to Fortune, and is on the record elsewhere: Altman and Brockman's essay on limits to superintelligence and Amodei's five proposals to lawmakers (https://axios.com/2026/12/02/anthropic-openai-google-ai-regulation-plea , https://news.bgov.com/artificial-intelligence/anthropic-openai-executives-urge-oversight-of-self-improving-ai), Brad Smith backing mandatory government testing in a CNBC interview on 8 Dec (via https://cryptobriefing.com/openai-anthropic-microsoft-ai-regulation-limits/).
