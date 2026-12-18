@@ -1,0 +1,3 @@
+Approved by the founder on 2026-12-18. Each major flag in the English translation's legal.md (translate run 50273110430), by its number:
+(86) former Anthropic and OpenAI researchers submitted sworn statements in the four-state lawsuit: kept as written, the same answer as the Arabic line. The statements are filed in court and reported by TechCrunch (16 Dec, item 5d5f694a88).
+(87) they allege the two companies relaxed safety standards to stay competitive: kept as written, the same answer. It is spoken as an allegation attributed to TechCrunch, and both companies' responses follow it. One outlet so far.
