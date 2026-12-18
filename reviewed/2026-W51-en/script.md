@@ -268,6 +268,7 @@ The proposed agency would set limits on capabilities, and could stop any develop
 [Visual: source b1fbbaa292]
 But President Trump said at the G20 summit that the US rejects any global system that restricts AI.
 
+[Visual: title Open to talks with China on guardrails]
 At the same time, he said he expects to talk with China about possible controls.
 
 [Visual: title What does it mean?]
@@ -277,6 +278,7 @@ Now, from the news to what it means.
 [Visual: title A company's self-assessment isn't enough]
 The sworn statements, if proven, reinforce the same point: a company assessing itself isn't enough without outside auditing.
 
+[Visual: title Checkpoints, under price pressure]
 The same companies calling for checkpoints are under pricing and competitive pressure at the same time.
 
 [Visual: source 157ac5b01a]
@@ -481,6 +483,7 @@ And the question for the Chamber: who's eligible for the training? And is there 
 [Visual: source 87d73918b6]
 And the controls aren't just on models. They're on chips too.
 
+[Visual: title Nvidia pauses some chip shipments to China]
 Nvidia has stopped shipping some of its AI chips to China, even though US law allows them to be sold.
 
 [Visual: title Per Reuters: shipments to China halted]
