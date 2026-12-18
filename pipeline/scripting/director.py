@@ -46,8 +46,13 @@ Rules:
   amendments", "compliance officer", "lawyer signing a contract", "customer reading a notice on a phone", and no
   named Gulf city view. For a line about a law, a rule, a regulator, a duty, a deadline or a definition, choose in
   this order: one of our own clips by its key when it shows the subject; a list card for several things; a number
-  card for a figure the line says; a gulfmap for the places it names; a title card with the rule in a few words.
-  A stock search is the last choice for such a line, never the first.
+  card for a figure the line says; a gulfmap for the places it names; an illustration of the idea; a title card
+  with the rule in a few words. A stock search is the last choice for such a line, never the first.
+- Illustrations: for a line that explains an idea no footage films well (a model checked by an outside tester,
+  data kept inside a country's border, agents passing work along, a capability ceiling), ask for a flat vector
+  drawing: [Visual: illustration <what to draw, in plain English, one concrete scene>] (founder 2026-12-18). It is
+  drawn in the house colours. Never a real person, company, logo, flag, landmark or any written word in it, and
+  never a figure the line says (that is a number card). About 3 to 8 an episode; not two in a row.
 - When the narration names a person, show them with their name under it: [Visual: photo <their full name> | Name, role] (the role in a few words, e.g. | Dario Amodei, CEO of Anthropic); the audience is the general public. The photo is
   shown only while that person is being talked about, never under a sentence about someone else. A photo only for
   a widely known public figure (a head of state, a minister, the chief of a major company): for any other named

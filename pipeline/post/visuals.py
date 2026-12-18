@@ -415,7 +415,7 @@ def lint(shots: list[Shot], std: dict[str, Any] | None = None) -> dict[str, Any]
             elif s.seconds > hi_c + 1.5:
                 warnings.append(f"{s.seconds:.0f}s {s.kind} chart at {s.start:.0f}s (max {hi_c}s)")
     kinds = {k: sum(1 for s in shots if s.kind == k) for k in ("source", "number", "title", "stock", "photo", "generated", "motion",
-                                                                   "timeline", "map", "list", "gulfmap")}
+                                                                   "timeline", "map", "list", "gulfmap", "illustration")}
     return {"face_share": round(share, 3), "shots": len(shots), "kinds": kinds,
             "corner": sum(1 for s in shots if s.mode == "corner"), "warnings": warnings}
 

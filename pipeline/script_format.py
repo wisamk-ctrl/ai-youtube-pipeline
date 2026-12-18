@@ -468,7 +468,9 @@ def chunk_text(text: str, max_chars: int) -> list[str]:
 # timeline/map: an explainer chart from reviewed/<week>/charts.yaml, payload = the chart's id (2026-11-30)
 # list: several things named in one line, all on one card ("title | item | item", founder 2026-12-15)
 # gulfmap: several Gulf places on an animated map ("title | place | place", founder 2026-12-15; `map` is charts.yaml's)
-SHOT_KINDS = ("source", "number", "title", "stock", "photo", "generated", "motion", "timeline", "map", "list", "gulfmap")
+# illustration: a brand-coloured vector drawing of the concept the line explains, from Recraft (founder 2026-12-18)
+SHOT_KINDS = ("source", "number", "title", "stock", "photo", "generated", "motion", "timeline", "map", "list", "gulfmap",
+              "illustration")
 
 
 @dataclass

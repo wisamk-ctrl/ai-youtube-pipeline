@@ -107,6 +107,10 @@ shot-list check enforces its numbers. Change it here only.
   `[Visual: list ست طبقات | الشرايح | مراكز البيانات | الكلاود | الموديلات | البيانات | الناس]`.
 - `[Visual: gulfmap <title> | <place> | <place>]` — Gulf places lighting up on a map, e.g.
   `[Visual: gulfmap مواقع خزنة | أبوظبي | دبي | عجمان]`, `[Visual: gulfmap Khazna | Abu Dhabi → Italy | Dubai]`.
+- `[Visual: illustration <English description>]` — a flat vector drawing of the idea the line explains, made by
+  Recraft in the theme's colours (founder 2026-12-18), e.g. `[Visual: illustration an AI model inside a glass box
+  while an outside inspector checks it]`. No real person, company, logo, flag, landmark or written word; never a
+  figure (a number card shows those). For ideas footage cannot film; 3 to 8 an episode, never two in a row.
 - `[Corner: <same forms as Visual>]` — that visual with the presenter in the corner circle (full-screen while the circle is off).
 Each marker sits on its own line directly before the sentence where the shot starts. A shot
 lasts until the next shot marker.
@@ -123,6 +127,9 @@ lasts until the next shot marker.
   section title.
 - A chart id that is not in charts.yaml (or a charts.yaml that fails its check): the shot becomes a house
   animation, and the shot list says why.
+- An illustration that cannot be made (no `RECRAFT_API_TOKEN`, a refusal, past the episode's cap of
+  `visuals.illustrations.max_per_episode`): a house animation, and the shot list says why. A drawing is bought
+  once and cached, so a re-render or the 4K final reuses it.
 - Stock credits (photographer and link) are saved with the episode for the description.
 
 ## Every visual relates to what is said (founder 2026-12-01)
