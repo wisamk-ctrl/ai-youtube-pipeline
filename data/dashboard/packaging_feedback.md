@@ -8,7 +8,7 @@ Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (258)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
-- Google Launches Gemini Titanium (88)
+- Google Launches Gemini Titanium (86)
 - OpenAI Revenue Growth Stalls (62)
 
 Drew the least:
@@ -30,7 +30,7 @@ Watched furthest (average share viewed):
 
 ## Episodes (7 with retention data)
 
-- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 137 views, 29% viewed on average, +0 subscribers
+- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 138 views, 29% viewed on average, +0 subscribers
 - خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 69 views, 20% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 51 views, 7% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 41 views, 16% viewed on average, +1 subscribers
