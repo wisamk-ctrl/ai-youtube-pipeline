@@ -2,23 +2,23 @@
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (27 with views; median 41 views in the first two days)
+## Shorts (28 with views; median 39 views in the first two days)
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (258)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
-- Google Launches Gemini Titanium (82)
+- Google Launches Gemini Titanium (85)
 - OpenAI Revenue Growth Stalls (62)
 
 Drew the least:
-- جي42 تكمل أول مرحلة 200 ميغاواط (11)
 - Jensen Huang's Pay Cut to $1 (10)
 - Microsoft Tops 2026 Outage List (8)
+- ميتا: انقطاع واتساب في الإمارات (7)
 - G42 Completes First 200MW Phase (3)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
-Names in the title (in 3+ Shorts), by median views against 41 overall:
+Names in the title (in 3+ Shorts), by median views against 39 overall:
 - OpenAI: 38 over 4 Shorts
 - Outage: 37 over 3 Shorts
 - Microsoft: 36 over 4 Shorts
