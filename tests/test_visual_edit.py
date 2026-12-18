@@ -405,6 +405,31 @@ def test_director_gets_one_round_of_screen_time_feedback():
     assert director.direct(script6, [], cfg, client) == balanced.strip() and client.calls == 1
 
 
+def test_openers_face_mode_accepts_a_face_only_at_the_open_and_sign_off():
+    # 2026-12-17: under face_mode openers the 10% floor refused every correct first answer (9 of 13 runs).
+    words = " ".join(["كلمة"] * 40) + "."
+    short = "كلمة كلمة كلمة."
+    middle = "\n".join(f"[Visual: title عنوان {i}]\n{words}" for i in range(8))
+    openers = f"[Face]\n{short}\n{middle}\n[Face]\n{short}"
+    script = "\n".join([short] + [words] * 8 + [short])
+    visuals_cfg = {"face_share": [0.1, 0.2], "face_share_max": 0.25}
+    cfg = {"scripting": {"model": "m", "words_per_minute": 130}, "visuals": {**visuals_cfg, "face_mode": "openers"}}
+    client = FakeClient([openers])
+    assert director.direct(script, [], cfg, client) == openers.strip() and client.calls == 1
+    cfg["visuals"]["face_mode"] = "minimal"
+    client = FakeClient([openers])
+    assert director.direct(script, [], cfg, client) == openers.strip() and client.calls == 1
+    cfg["visuals"]["face_mode"] = "normal"
+    client = FakeClient([openers, openers])
+    director.direct(script, [], cfg, client)
+    assert client.calls == 2                                         # still sent back once for too little face
+    all_face = "[Face]\n" + script
+    cfg["visuals"]["face_mode"] = "openers"
+    client = FakeClient([all_face, all_face])
+    director.direct(script, [], cfg, client)
+    assert client.calls == 2                                         # the upper bound still applies
+
+
 def test_fallback_keeps_the_face_the_exception_without_cues():
     plain = "[Section: خبر]\n" + "\n".join(f"جملة رقم {i} عن الذكاء الاصطناعي بالمنطقة." for i in range(12))
     out = director.auto_direct(plain)
