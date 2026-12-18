@@ -65,9 +65,7 @@
     "track": "",
     "region": "gulf",
     "entities": [],
-    "id": "0808a1d7fd",
-    "first_seen": "2026-12-14T07:04+00:00",
-    "flagged": true
+    "id": "0808a1d7fd"
   },
   {
     "source": "GeekWire",
@@ -84,9 +82,7 @@
     "track": "",
     "region": "",
     "entities": [],
-    "id": "93c4d1c5e3",
-    "first_seen": "2026-12-17T02:42+00:00",
-    "flagged": true
+    "id": "93c4d1c5e3"
   },
   {
     "source": "CBS News",
@@ -109,9 +105,7 @@
       "OpenAI",
       "Zhipu AI"
     ],
-    "id": "c1076d3da9",
-    "first_seen": "2026-12-16T18:41+00:00",
-    "flagged": true
+    "id": "c1076d3da9"
   },
   {
     "source": "BBC",
@@ -134,9 +128,7 @@
       "OpenAI",
       "Zhipu AI"
     ],
-    "id": "838817d588",
-    "first_seen": "2026-12-16T18:41+00:00",
-    "flagged": false
+    "id": "838817d588"
   },
   {
     "source": "NPR",
@@ -159,9 +151,7 @@
       "OpenAI",
       "Zhipu AI"
     ],
-    "id": "bbff8a6896",
-    "first_seen": "2026-12-16T16:41+00:00",
-    "flagged": false
+    "id": "bbff8a6896"
   },
   {
     "source": "Reuters",
@@ -180,9 +170,7 @@
     "entities": [
       "OpenAI"
     ],
-    "id": "a9c6e059d5",
-    "first_seen": "2026-12-16T14:42+00:00",
-    "flagged": false
+    "id": "a9c6e059d5"
   },
   {
     "source": "Gulf News",
@@ -202,9 +190,7 @@
       "Anthropic",
       "OpenAI"
     ],
-    "id": "476e3e5415",
-    "first_seen": "2026-12-16T18:41+00:00",
-    "flagged": false
+    "id": "476e3e5415"
   },
   {
     "source": "Gulf News",
@@ -221,9 +207,7 @@
     "track": "",
     "region": "gulf",
     "entities": [],
-    "id": "a3bafae1f8",
-    "first_seen": "2026-12-16T18:41+00:00",
-    "flagged": true
+    "id": "a3bafae1f8"
   },
   {
     "source": "TechCrunch",
@@ -242,9 +226,7 @@
     "entities": [
       "NVIDIA"
     ],
-    "id": "87d73918b6",
-    "first_seen": "2026-12-15T16:45+00:00",
-    "flagged": false
+    "id": "87d73918b6"
   },
   {
     "source": "The National",
@@ -263,9 +245,7 @@
     "entities": [
       "NVIDIA"
     ],
-    "id": "4034fdd89b",
-    "first_seen": "2026-12-16T12:41+00:00",
-    "flagged": false
+    "id": "4034fdd89b"
   },
   {
     "source": "AP News",
@@ -284,9 +264,7 @@
     "entities": [
       "NVIDIA"
     ],
-    "id": "8652d3db8c",
-    "first_seen": "2026-12-17T18:41+00:00",
-    "flagged": false
+    "id": "8652d3db8c"
   },
   {
     "source": "AP News",
@@ -305,9 +283,7 @@
     "entities": [
       "OpenAI"
     ],
-    "id": "fac74f1d1a",
-    "first_seen": "2026-12-15T18:47+00:00",
-    "flagged": false
+    "id": "fac74f1d1a"
   },
   {
     "source": "Asharq Al-Awsat English",
@@ -324,9 +300,7 @@
     "track": "",
     "region": "gulf",
     "entities": [],
-    "id": "b1fbbaa292",
-    "first_seen": "2026-12-15T18:47+00:00",
-    "flagged": false
+    "id": "b1fbbaa292"
   },
   {
     "source": "Arab News",
@@ -343,9 +317,7 @@
     "track": "",
     "region": "gulf",
     "entities": [],
-    "id": "7a1f8ace12",
-    "first_seen": "2026-12-18T00:48+00:00",
-    "flagged": false
+    "id": "7a1f8ace12"
   },
   {
     "source": "TechCrunch",
@@ -366,9 +338,7 @@
       "OpenAI",
       "Together AI"
     ],
-    "id": "5d5f694a88",
-    "first_seen": "2026-12-17T00:47+00:00",
-    "flagged": false
+    "id": "5d5f694a88"
   },
   {
     "source": "Unite.AI",
@@ -387,9 +357,7 @@
     "entities": [
       "Anthropic"
     ],
-    "id": "be07446ca8",
-    "first_seen": "2026-12-14T04:49+00:00",
-    "flagged": true
+    "id": "be07446ca8"
   },
   {
     "source": "The National",
@@ -409,8 +377,6 @@
       "Arm",
       "OpenAI"
     ],
-    "id": "7f2bbceb7f",
-    "first_seen": "2026-12-16T08:41+00:00",
-    "flagged": false
+    "id": "7f2bbceb7f"
   }
 ]
