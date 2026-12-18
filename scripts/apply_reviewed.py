@@ -44,10 +44,15 @@ def main(week: str) -> str:
 def _merge_items(rev_items: Path, cur_items: Path) -> None:
     if rev_items.exists() and cur_items.exists():   # a story added by hand brings its source (W47 California, 2026-11-20)
         import json
-        have = json.loads(cur_items.read_text(encoding="utf-8"))
+        # Items copied from data/news_watch.json carry two fields the item loader refuses (2026-12-18: W51's score
+        # run crashed on first_seen, and the failed run had already saved them into the week's files).
+        def clean(i: dict) -> dict:
+            return {k: v for k, v in i.items() if k not in ("first_seen", "flagged")}
+        before = json.loads(cur_items.read_text(encoding="utf-8"))
+        have = [clean(i) for i in before]
         urls = {i.get("url") for i in have}   # saved items carry no "id": it is computed from the url
-        extra = [i for i in json.loads(rev_items.read_text(encoding="utf-8")) if i.get("url") not in urls]
-        if extra:
+        extra = [clean(i) for i in json.loads(rev_items.read_text(encoding="utf-8")) if i.get("url") not in urls]
+        if extra or have != before:
             cur_items.write_text(json.dumps(have + extra, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

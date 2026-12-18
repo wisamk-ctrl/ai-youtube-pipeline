@@ -35,3 +35,15 @@ def test_the_reviewed_plan_wins_when_the_directed_copy_is_kept(tmp_path, monkeyp
     (tmp_path / "output/W/plan.json").write_text(json.dumps({"t": "old"}), encoding="utf-8")
     mod.main("W")
     assert json.loads((tmp_path / "output/W/plan.json").read_text(encoding="utf-8"))["t"] == "new"
+
+
+def test_merge_items_drops_news_watch_fields(tmp_path):
+    """2026-12-18 (W51): items copied from data/news_watch.json crashed NewsItem.from_dict on first_seen, and
+    the failed run had saved them, so both the saved items and the new ones are cleaned."""
+    import json
+    from scripts.apply_reviewed import _merge_items
+    cur, rev = tmp_path / "cur.json", tmp_path / "rev.json"
+    cur.write_text(json.dumps([{"url": "a", "title": "A", "first_seen": "x", "flagged": True}]), encoding="utf-8")
+    rev.write_text(json.dumps([{"url": "a", "title": "A"}, {"url": "b", "title": "B", "first_seen": "y"}]), encoding="utf-8")
+    _merge_items(rev, cur)
+    assert json.loads(cur.read_text(encoding="utf-8")) == [{"url": "a", "title": "A"}, {"url": "b", "title": "B"}]
