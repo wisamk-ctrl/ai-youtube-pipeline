@@ -1661,6 +1661,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     net_share, net_gap = float(hv.get("network_share", 0.05)), float(hv.get("network_gap_seconds", 60))
 
     fallbacks: list[dict] = []   # founder 2026-12-12: every house shot is listed, and publish refuses them unseen
+    bought = {"n": 0}            # Recraft illustrations bought in this render (visuals.illustrations.max_per_episode)
 
     names_ar: dict[str, str] | None = None
 
@@ -1952,6 +1953,29 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                             continue
                 elif s.kind == "motion":   # the house shot, chosen on purpose rather than as a fallback
                     clips[n] = house(n, s, secs, dest, s.payload, "house shot")
+                elif s.kind == "illustration":   # a Recraft drawing of the concept (founder 2026-12-18)
+                    from pipeline.post import illustrations as ill
+                    iv = v.get("illustrations", {})
+                    why = ""
+                    if not iv.get("enabled", True):
+                        why = "illustrations are off (visuals.illustrations.enabled)"
+                    elif bought["n"] >= int(iv.get("max_per_episode", 12)):
+                        why = f"over the episode's cap of {iv.get('max_per_episode', 12)} new illustrations"
+                    svg = None
+                    if not why:
+                        try:
+                            svg, paid = ill.fetch(s.payload, theme, media_cache("illustrations"),
+                                                  size=str(iv.get("size", "16:9")), model=str(iv.get("model", ill.MODEL)))
+                            bought["n"] += int(paid)
+                        except Exception as exc:  # noqa: BLE001 — no token, a refusal, a timeout: the house shot
+                            why = f"illustration not made: {str(exc)[:200]}"
+                    if svg is None:
+                        clips[n] = house(n, s, secs, dest, s.payload, why)
+                    else:
+                        page = ill.page_html(svg.read_text(encoding="utf-8"), w, h, theme)
+                        png = renderer.still(page, work / f"shot_{n:03d}_illustration.png")
+                        clips[n] = still_clip(png, secs, dest, w, h, fps, push=0.06)
+                        s.notes.append("illustration (Recraft)" + (", bought" if paid else ", from the cache"))
                 elif s.kind in ("stock", "generated"):
                     got = own_clip(s.payload, own, work / "own")
                     if got:

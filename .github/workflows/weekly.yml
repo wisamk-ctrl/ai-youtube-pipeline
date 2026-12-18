@@ -163,6 +163,7 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          RECRAFT_API_TOKEN: ${{ secrets.RECRAFT_API_TOKEN }}   # the director offers illustration shots only with it
           ANTHROPIC_APPROVED_USD: ${{ inputs.claude_ok }}   # pipeline/budget.py (empty on the schedule)
         run: |
           exec > >(tee -a "$RUNNER_TEMP/phase.log") 2>&1   # the alert quotes the log's tail
@@ -650,6 +651,7 @@ jobs:
           PUBLISH_AGAIN: ${{ inputs.publish_again && '1' || '' }}   # youtube_upload.run_publish: a second upload of a week
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }} # stock footage; without a key, stock shots become branded backdrops
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          RECRAFT_API_TOKEN: ${{ secrets.RECRAFT_API_TOKEN }}   # illustration shots (pipeline/post/illustrations.py)
           DRAFT: ${{ inputs.draft && '1' || '' }}        # run_pipeline.py: 720p, no presenter clips
           FINAL_4K: ${{ inputs.final4k && '1' || '' }}   # the publish render in native 4K (run_pipeline.py)
           ELEVEN_APPROVED_CHARS: ${{ inputs.eleven_ok }}   # ElevenLabs credits the founder approved for this run (eleven_tts.budget_check)

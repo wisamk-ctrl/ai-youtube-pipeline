@@ -46,8 +46,13 @@ Rules:
   amendments", "compliance officer", "lawyer signing a contract", "customer reading a notice on a phone", and no
   named Gulf city view. For a line about a law, a rule, a regulator, a duty, a deadline or a definition, choose in
   this order: one of our own clips by its key when it shows the subject; a list card for several things; a number
-  card for a figure the line says; a gulfmap for the places it names; a title card with the rule in a few words.
-  A stock search is the last choice for such a line, never the first.
+  card for a figure the line says; a gulfmap for the places it names; an illustration of the idea; a title card
+  with the rule in a few words. A stock search is the last choice for such a line, never the first.
+- Illustrations: for a line that explains an idea no footage films well (a model checked by an outside tester,
+  data kept inside a country's border, agents passing work along, a capability ceiling), ask for a flat vector
+  drawing: [Visual: illustration <what to draw, in plain English, one concrete scene>] (founder 2026-12-18). It is
+  drawn in the house colours. Never a real person, company, logo, flag, landmark or any written word in it, and
+  never a figure the line says (that is a number card). About 3 to 8 an episode; not two in a row.
 - When the narration names a person, show them with their name under it: [Visual: photo <their full name> | Name, role] (the role in a few words, e.g. | Dario Amodei, CEO of Anthropic); the audience is the general public. The photo is
   shown only while that person is being talked about, never under a sentence about someone else. A photo only for
   a widely known public figure (a head of state, a minister, the chief of a major company): for any other named
@@ -92,6 +97,26 @@ Return only the directed script between <script> and </script>.
 <visual_standard>
 {standard}
 </visual_standard>"""
+
+
+def illustrations_on(cfg: dict[str, Any]) -> bool:
+    """Recraft drawings are offered only when they can be made: on in settings and the token present. Otherwise every
+    one would render as a house shot, which publish holds for review (founder 2026-12-12)."""
+    import os
+    return bool(cfg.get("visuals", {}).get("illustrations", {}).get("enabled", True)) and bool(
+        os.environ.get("RECRAFT_API_TOKEN", "").strip())
+
+
+def system_prompt(cfg: dict[str, Any], standard: str, language: str) -> str:
+    text = SYSTEM.format(standard=standard, language=language)
+    if illustrations_on(cfg):
+        return text
+    text = text.replace(" an illustration of the idea;", "")
+    start = text.find("- Illustrations:")
+    end = text.find("\n- ", start + 1)
+    if start >= 0 and end > start:
+        text = text[:start] + "- Do not use [Visual: illustration …]: it is not available for this run.\n" + text[end + 1:]
+    return text
 
 
 SCRIPT_TAG_RE = re.compile(r"<script>\s*(.*?)\s*</script>", re.S)
@@ -233,8 +258,8 @@ def direct(script: str, items: list[NewsItem], cfg: dict[str, Any], client: anth
     model = vcfg.get("director_model") or cfg["scripting"].get("aux_model", cfg["scripting"]["model"])
     try:
         client = client or budget.anthropic_client(max_retries=3)
-        system = SYSTEM.format(standard=STANDARD_PATH.read_text(encoding="utf-8"),
-                               language="English" if cfg.get("language") == "en" else "Arabic")
+        system = system_prompt(cfg, STANDARD_PATH.read_text(encoding="utf-8"),
+                               "English" if cfg.get("language") == "en" else "Arabic")
         msgs: list[dict[str, Any]] = [{"role": "user", "content":
                 f"<items>\n{_items_block(items)}\n</items>\n\n<charts>\n{prompt_block(charts)}\n</charts>\n\n"
                 f"<clip_library>\n{library_block(cfg)}\n</clip_library>\n\n"
