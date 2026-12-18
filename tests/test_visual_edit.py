@@ -78,12 +78,38 @@ def test_direct_accepts_a_clean_answer():
 
 
 def test_direct_falls_back_when_the_model_keeps_rewriting():
-    bad = "[Face]\n" + SCRIPT.replace("بتدرس", "بتفكّر")
+    bad = "[Face]\n" + SCRIPT.replace("بتدرس", "عم بتفكّر إنها")   # words added: a rewrite, not a miscopied word
     client = FakeClient([bad, bad])
     out = director.direct(SCRIPT, [ITEM], {"scripting": {"model": "m"}, "visuals": {}}, client)
     assert client.calls == 2
     assert spoken_text(out).split() == spoken_text(SCRIPT).split()
     assert extract_shots(out)
+
+
+def test_a_few_miscopied_words_are_put_back_and_accepted_on_the_first_answer(monkeypatch, capsys):
+    """2026-12-18: the four slips that refused S1 ep 2, 3 and 5 Arabic (an added {AGBI}, a letter, a dropped
+    ending, a Latin comma) each cost a second answer; ep 5 lost the director's shots to two of them."""
+    script = ("[Section: الافتتاحية]\nشركة آي حكوا عن ميتين وخمسين مليار.\n[Pause]\nآلاف المرات لكل طلب.\n"
+              "جهة حكومية بالإمارات{UAE} بتبلّش سنة 2027، وبتكمّل بعدها.")
+    good = "[Face]\n" + script.replace("[Pause]", "[Pause]\n[Visual: title 250 billion]")
+    cfg = {"scripting": {"model": "m"}, "visuals": {"face_share": [0.0, 1.0]}}
+    for wrong, right in (("آي{AGBI}", "آي"), ("المرضات", "المرات"), ("حكومي", "حكومية"), ("2027,", "2027،")):
+        slipped = good.replace(f" {right} ", f" {wrong} ") if right != "2027،" else good.replace(right, wrong)
+        assert slipped != good
+        client = FakeClient([slipped, good])
+        assert director.direct(script, [ITEM], cfg, client) == good.strip()
+        assert client.calls == 1
+    # more than a few, or a word added or dropped, is still a rewrite: asked again, then the rule-based shots
+    many = good.replace("شركة آي حكوا عن ميتين وخمسين", "شركه اي حكو عنّ ميتان وخمسون")
+    assert len(many.split()) == len(good.split()) and director.MAX_SLIPS == 5
+    assert director._restore_words(script, many) == many
+    dropped = good.replace(" حكوا ", " ")
+    assert director._restore_words(script, dropped) == dropped
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    client = FakeClient([dropped, dropped])
+    out = director.direct(script, [ITEM], cfg, client)
+    assert client.calls == 2 and out == director.auto_direct(script)
+    assert "::warning::The director's two answers were both refused" in capsys.readouterr().out
 
 
 # ── timeline ────────────────────────────────────────────────────────────────

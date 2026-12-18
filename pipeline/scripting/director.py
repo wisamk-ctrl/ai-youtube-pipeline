@@ -3,14 +3,17 @@ Director pass: decide what is on screen, sentence by sentence (config/visual_sta
 
 It reads the finished, approved script and inserts shot markers ([Face], [Visual: …],
 [Corner: …]) without touching a spoken word. The result is checked word for word against the
-input; a response that changed the narration is refused, retried once with the reason, and
-otherwise replaced by auto_direct(), a plain rule-based director. The episode never depends on
+input; a few miscopied words are put back as written (_restore_words), a response that changed
+more of the narration is refused, retried once with the reason, and otherwise replaced by
+auto_direct(), a plain rule-based director. The episode never depends on
 the model behaving.
 """
 
 from __future__ import annotations
 
+import difflib
 import logging
+import os
 import re
 from pathlib import Path
 from typing import Any
@@ -18,7 +21,7 @@ from typing import Any
 import anthropic
 from pipeline import budget, usage
 from pipeline.models import NewsItem
-from pipeline.script_format import MARKER_RE, PAUSE_RE, extract_shots, spoken_text, spoken_words
+from pipeline.script_format import MARKER_RE, PAUSE_RE, _WORD_RE, extract_shots, spoken_text, spoken_words
 
 log = logging.getLogger(__name__)
 
@@ -111,6 +114,43 @@ def _words(script: str) -> list[str]:
     return spoken_words(spoken_text(script))
 
 
+MAX_SLIPS = 5   # more miscopied words than this is a rewrite, not a slip: refused as before
+
+
+def _restore_words(original: str, directed: str, attempt: int = 1) -> str:
+    """The directed script with a few miscopied spoken words put back as written.
+
+    2026-12-18: the director retypes the whole script (about 2,500 Arabic words), and one slip anywhere
+    (a letter, a dropped ending, a Latin comma for the Arabic one, an added {AGBI}) refused the answer and
+    paid for a second; two slips lost the shots. Only one-for-one swaps, MAX_SLIPS at most: anything else
+    comes back unchanged and check() refuses it."""
+    a, b = _words(original), _words(directed)
+    if a == b:
+        return directed
+    ops = [o for o in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if o[0] != "equal"]
+    if any(tag != "replace" or i2 - i1 != j2 - j1 for tag, i1, i2, j1, j2 in ops) or \
+            sum(i2 - i1 for _, i1, i2, _, _ in ops) > MAX_SLIPS:
+        return directed
+    spans, pos = [], 0                       # where each spoken word sits in the directed text, markers skipped
+    for m in list(MARKER_RE.finditer(directed)) + [None]:
+        end = m.start() if m else len(directed)
+        spans += [(pos + w.start(), pos + w.end()) for w in _WORD_RE.finditer(directed[pos:end])]
+        pos = m.end() if m else end
+    if [directed[x:y] for x, y in spans] != b:
+        return directed
+    out, slips = directed, []
+    for _, i1, i2, j1, _ in reversed(ops):
+        for k in reversed(range(i2 - i1)):
+            x, y = spans[j1 + k]
+            slips.append(f"«{out[x:y]}» → «{a[i1 + k]}»")
+            out = out[:x] + a[i1 + k] + out[y:]
+    if _words(out) != a:
+        return directed
+    log.info("Director: %d miscopied word(s) put back as written (attempt %d): %s", len(slips), attempt,
+             "; ".join(reversed(slips)))
+    return out
+
+
 def creditable(items: list[NewsItem]) -> list[NewsItem]:
     """Items that may appear as the on-screen source card: never a radar note, never a tier-C
     outlet (aggregators, unknown sites), per config/publishers.yaml."""
@@ -200,7 +240,7 @@ def direct(script: str, items: list[NewsItem], cfg: dict[str, Any], client: anth
                 f"<clip_library>\n{library_block(cfg)}\n</clip_library>\n\n"
                 f"<script>\n{script}\n</script>"}]
         for attempt in (1, 2):
-            out = _ask(client, model, system, msgs)
+            out = _restore_words(script, _ask(client, model, system, msgs), attempt)
             problems = check(script, out, items, charts) or wrong_language(out, cfg) or _screen_time(out, cfg, attempt)
             if not problems:
                 log.info("Director: %d shots (attempt %d)", len(extract_shots(out)), attempt)
@@ -213,11 +253,20 @@ def direct(script: str, items: list[NewsItem], cfg: dict[str, Any], client: anth
                      {"role": "user", "content": "Revise it: " + "; ".join(problems) +
                       ". Return the full script once more between <script> and </script>, every spoken word "
                       "exactly as given, with no commentary."}]
+        _warn("The director's two answers were both refused: this script gets the rule-based shots, "
+              "not the director's. Nothing was kept; run phase direct again for the director's.")
     except Exception as exc:  # noqa: BLE001 — any failure falls back; the episode must not block
         from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
         reraise_billing(exc)
         log.warning("Director unavailable (%s); using the rule-based director", exc)
     return auto_direct(script)
+
+
+def _warn(text: str) -> None:
+    """Said in the log and, on GitHub, as a warning on the run: a green run must not hide the fallback."""
+    log.warning("Director: %s", text)
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::warning::{text}", flush=True)
 
 
 def _screen_time(directed: str, cfg: dict[str, Any], attempt: int) -> list[str]:

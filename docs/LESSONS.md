@@ -2031,3 +2031,20 @@ Merged together for one review, two faults appeared that no single branch had.
   under `openers` and `minimal`, two under `normal`, and two when the face share is too high.
 - **Lesson:** a rule checked in two places needs both to read the same setting; a retry that costs a full
   generation should be counted in the logs before it is trusted.
+
+## 2026-12-18: one miscopied word refused the director's whole answer
+
+- **What happened (18 Dec, phase `direct`, series 1 Arabic):** 3 of 6 Arabic runs refused attempt 1 with
+  `spoken words changed`, each for a single word: `آي` came back as `آي{AGBI}` (ep 2), `المرات` as `المرضات`
+  (ep 3), `حكومية` as `حكومي` (ep 5). Ep 5's second answer put a Latin comma after `2027` for the Arabic one, so
+  both were refused and the run ended green on the rule-based shots with nothing kept. Each second call cost
+  about $0.30 to $0.40. The six English runs had no slip.
+- **Why:** the director retypes the whole script (about 2,500 words) to add its markers, and the check refuses the
+  answer for any difference. The check was right; asking for 50,000 tokens again to fix one word was not.
+- **Now enforced by:** `_restore_words` in `pipeline/scripting/director.py` puts back up to `MAX_SLIPS` (5) words
+  swapped one for one, logs each, and leaves anything larger (a word added or dropped, more than five) to be
+  refused as before. When both answers are refused, the run carries a GitHub warning saying the shots are the
+  rule-based ones. `tests/test_visual_edit.py::test_a_few_miscopied_words_are_put_back_and_accepted_on_the_first_answer`
+  pins the four real slips at one call and the rewrite cases at two.
+- **Lesson:** when a model must copy a long text, repair what can be proved against the original instead of
+  paying for the whole copy again; and a fallback that changes the result must show on a green run.
