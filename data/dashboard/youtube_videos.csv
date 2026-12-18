@@ -1,10 +1,10 @@
 type,origin,title,url,views,views_7d,likes,comments,subscribers_gained,avg_viewed_pct,views_first_2_days,impressions,ctr_pct
-Episode,,الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة,https://youtu.be/D6PsiGxf1a4,138,130,1,0,0,29.4,,8,0.0
-Episode,,Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟,https://youtu.be/yHl2aeQ2C6Y,25,25,1,0,0,,,,
-Episode,,حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد,https://youtu.be/c-H3qR36iUI,41,19,1,0,1,15.6,,7,0.0
+Episode,,الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة,https://youtu.be/D6PsiGxf1a4,138,130,1,0,0,28.2,,8,0.0
+Episode,,Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟,https://youtu.be/yHl2aeQ2C6Y,28,28,1,0,0,,,,
+Episode,,حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد,https://youtu.be/c-H3qR36iUI,41,19,1,0,1,14.6,,7,0.0
 Episode,,What Is Sovereign AI? Why the Gulf Wants Its Own,https://youtu.be/pNq31I-gyOw,18,18,1,0,0,,,,
 Episode,,"UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed",https://youtu.be/sTbbYVGVeFk,17,11,1,0,0,4.9,,6,0.0
-Episode,,"GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules",https://youtu.be/-JWxjh1YUh8,19,7,1,0,0,32.2,,6,0.0
+Episode,,"GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules",https://youtu.be/-JWxjh1YUh8,19,7,1,0,0,29.6,,6,0.0
 Episode,,خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي,https://youtu.be/UKQ4Lp-nZPc,69,6,4,1,1,19.7,,13,0.0
 Episode,,"The UAE's Plan to Train 80,000 People for AI Agents",https://youtu.be/pipmEIIUo1Y,51,2,1,0,1,6.7,,54,0.0
 Episode,,AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج,https://youtu.be/OrXqHOXCzbs,1,1,0,0,0,38.3,,,
@@ -12,14 +12,14 @@ Episode,,قوانين الذكاء الاصطناعي في الخليج: أي ق
 Episode,,AI Regulation in the Gulf: Which Law Covers Your AI Tool?,https://youtu.be/2hzkBVJxh9k,0,0,0,0,0,,,,
 Episode,,AI Data Centers Explained: The Gulf's Gigawatt Build-Out,https://youtu.be/F-tgBjSeS3s,0,0,0,0,0,,,,
 Episode,,AI Data Centers Explained: The Gulf's Gigawatt Build-Out,https://youtu.be/1SD89f8BNWI,0,0,0,0,0,,,,
-Short,Breaking,Anthropic Finds Encryption Flaws,https://youtu.be/hazR1i93BuU,118,118,0,0,0,,,7,14.29
-Short,Breaking,Google Launches Gemini Titanium,https://youtu.be/7oXhDHNHbYw,86,86,0,0,0,,,,
+Short,Breaking,Anthropic Finds Encryption Flaws,https://youtu.be/hazR1i93BuU,118,118,0,0,0,28.6,,7,14.29
+Short,Breaking,Google Launches Gemini Titanium,https://youtu.be/7oXhDHNHbYw,87,87,0,0,0,,,,
 Short,Breaking,Microsoft Outage Grounds IndiGo,https://youtu.be/AMObJ4E_Yxo,51,51,0,0,0,24.0,52,12,0.0
+Short,Breaking,ميتا: انقطاع واتساب في الإمارات,https://youtu.be/jFMyYwFJmOc,37,37,0,0,0,,,,
 Short,Breaking,Meta Outage Hits WhatsApp in UAE,https://youtu.be/vaahaVvDQ9M,37,37,0,1,0,0.0,,14,0.0
-Short,Breaking,ميتا: انقطاع واتساب في الإمارات,https://youtu.be/jFMyYwFJmOc,34,34,0,0,0,,,,
 Short,Episode clip,مختبر ميرا: وكلاء الحكومة أمام الجمهور,https://youtu.be/u0lEd_kZ3e4,261,13,1,0,1,77.1,258,5,0.0
 Short,Episode clip,Mira Lab: Testing Government Agents in Public,https://youtu.be/iOr_HcecdRY,20,12,0,0,0,75.1,16,61,0.0
-Short,Breaking,Microsoft Sets Copilot Deadline,https://youtu.be/VdGTIunOMxg,115,4,1,0,0,90.2,110,10,0.0
+Short,Breaking,Microsoft Sets Copilot Deadline,https://youtu.be/VdGTIunOMxg,115,4,1,0,0,75.6,110,10,0.0
 Short,Breaking,Oracle Stock Falls 61% From High,https://youtu.be/sZzQCc3T6p4,72,2,0,0,0,54.8,47,17,0.0
 Short,Breaking,Ex-OpenAI Staff Lobby Lawmakers,https://youtu.be/xHpm-fgktfQ,23,1,0,0,0,0.0,1,6,0.0
 Short,Breaking,أوبن إيه آي وأنثروبيك مكشوفتان,https://youtu.be/B1aJPRTPjP0,45,1,0,0,0,36.0,43,22,0.0
