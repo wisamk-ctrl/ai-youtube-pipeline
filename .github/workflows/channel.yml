@@ -32,6 +32,7 @@ jobs:
     timeout-minutes: 20   # p95 under 1 min, longest 8.4 (759 runs to 2026-12-11)
     env:
       GH_TOKEN: ${{ github.token }}
+      PRIVATE_DATA_TOKEN: ${{ secrets.PRIVATE_DATA_TOKEN }}   # write access to ai-this-week-private only (subscriber names)
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
@@ -61,6 +62,18 @@ jobs:
             *) c="${{ inputs.check }}" ;;
           esac
           if [ "$c" = integrity ]; then python scripts/integrity.py; else python scripts/channel.py "$c"; fi
+      - name: Keep the subscriber list (private repo)
+        # Founder 2026-12-18: names of the visible subscribers and who has probably left. This repo is public, so
+        # the list lives in a private one and the step is skipped until its token is set. Counts only in the log.
+        if: ${{ always() && env.PRIVATE_DATA_TOKEN != '' }}
+        run: |
+          d="$RUNNER_TEMP/private-data"
+          git clone -q --depth 1 "https://x-access-token:${PRIVATE_DATA_TOKEN}@github.com/${GITHUB_REPOSITORY_OWNER}/ai-this-week-private.git" "$d"
+          python scripts/subscribers.py "$d/subscribers"
+          cd "$d"
+          git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
+          git add subscribers
+          git diff --cached --quiet || { git commit -q -m "subscribers: $(date -u +%F)" && git push -q; }
       - name: Keep the numbers
         if: always()
         run: |
