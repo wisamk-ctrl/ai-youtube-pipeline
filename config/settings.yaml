@@ -890,6 +890,7 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
       topics_until: "2026-12-28"  # test 3 (29 Dec-4 Jan) tests topic itself, so the filter ends here
   topic_words:                # social.topic_of: a clip's topic from words in its title or question (`topic` on the clip wins)
     security: [breach, hack, cyber, attack, vulnerab, flaw, exposed, leak, ransomware, malware, stolen, spy,
+               security, patch, exploit,   # founder 2026-12-18: 'Would your security team let AI write its patches?' was missed
                اختراق, قراصنة, هجوم, ثغر, تسريب, سيبران, برمجيات خبيثة]
     money: [ipo, revenue, valuation, funding, raises, billion, million, "$", pay, salary, shares, stock, acqui, buys,
             deal, اكتتاب, إيرادات, تقييم, تمويل, مليار, مليون, رواتب, أسهم, استحواذ, صفقة]
