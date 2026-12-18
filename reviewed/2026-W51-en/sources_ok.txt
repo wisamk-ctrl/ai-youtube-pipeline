@@ -1,0 +1,5 @@
+Checked on 2026-12-18 against the English translation's source map (translate run 50273110430). Each flagged claim, by its number; every one is the English of a line already answered in reviewed/2026-W51/sources_ok.txt:
+(27) what a model's weights are: general background, no figure and no news claim.
+(82) four US states sued nine AI companies in federal court, checked: BBC 838817d588, CBS c1076d3da9, NPR bbff8a6896, Reuters a9c6e059d5: Kentucky, New Hampshire, New Mexico and Rhode Island; nine defendants (Anthropic, Google/Alphabet, Meta, OpenAI, SpaceX; Alibaba, DeepSeek, Moonshot AI, Z.ai).
+(167) Nvidia's share price is down 50 per cent from its October high, checked: The National 16 Dec (item 4034fdd89b): closed at $119.18 against a high of $239.24 on 6 October.
+(178) IndiGo cancelled 287 flights, over 51,000 passengers affected, checked: Gulf News a3bafae1f8 (India's civil aviation ministry: 287 of 2,253 flights; 51,264 passengers).
