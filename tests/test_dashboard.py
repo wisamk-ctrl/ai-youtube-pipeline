@@ -276,3 +276,18 @@ def test_kpi_lines_give_thirty_second_retention_and_subscribers_per_thousand_vie
     assert db.kpi_lines((40, 5.0, 30, 1), []) == ["", "### Strategy numbers", "",
                                                   "- Subscribers per 1,000 views: too few views to read (40 in 7 days)"]
     assert db.kpi_lines(None, []) == []
+
+
+def test_subscriber_counts_a_day_and_a_video_and_the_latest_note():
+    """Founder 2026-12-18: gained and lost a day and a video (YouTube names nobody), and each waiting Review shows
+    what the pipeline last said."""
+    assert db.subscriber_day_rows([["2026-12-17", 3, 1], ["2026-12-16", 0, 2]]) == [
+        {"date": "2026-12-16", "gained": 0, "lost": 2, "net": -2}, {"date": "2026-12-17", "gained": 3, "lost": 1, "net": 2}]
+    rows = db.subscriber_video_rows([["a", 5, 0], ["b", 1, 3], ["c", 0, 0]], {"a": "Episode A"})
+    assert [(r["title"], r["net"]) for r in rows] == [("b", -2), ("Episode A", 5)]
+    assert db.first_line("\n# Listen first (2026-W51)\n\n10 of 11 lines") == "Listen first (2026-W51)"
+    assert db.first_line("**Edit ready** (run https://github.com/x/y/actions/runs/1)") == "Edit ready"
+    issues = [{"number": 7, "title": "Review: this week (2026-W51)", "url": "u", "createdAt": "2026-12-16T06:00:00Z"}]
+    row = db.needs_you(issues, [], linkedin_until="", today="2026-12-18", breaking_url="b",
+                       now="2026-12-18T08:00:00Z", latest={7: ("Listen first (2026-W51)", "2026-12-18")})[0]
+    assert (row["latest"], row["latest_at"], row["number"]) == ("Listen first (2026-W51)", "2026-12-18", 7)
