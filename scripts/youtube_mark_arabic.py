@@ -2,6 +2,7 @@
 
     python scripts/youtube_mark_arabic.py <video id> [<video id> ...]          → shows what would change
     python scripts/youtube_mark_arabic.py <video id> [<video id> ...] apply    → updates the English title
+    python scripts/youtube_mark_arabic.py all [apply]                          → every public or scheduled video on the channel
 
 New uploads get the mark from the description builder (publish/description.py, mark_arabic); this is for a video
 uploaded before. Only the English translation's title changes: the Arabic title, both descriptions and every other
@@ -26,11 +27,35 @@ def marked(video: dict) -> dict | None:
     return None if title == en["title"] else {**loc, "en": {**en, "title": title}}
 
 
+def on_the_channel(video: dict) -> bool:
+    """Public, unlisted or scheduled: a private video with no release time (a replaced upload) is left alone."""
+    st = video.get("status") or {}
+    return st.get("privacyStatus") != "private" or bool(st.get("publishAt"))
+
+
+def channel_video_ids(yt) -> list[str]:
+    uploads = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0][
+        "contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, token = [], None
+    while True:
+        res = yt.playlistItems().list(part="contentDetails", playlistId=uploads, maxResults=50,
+                                      pageToken=token).execute()
+        ids += [i["contentDetails"]["videoId"] for i in res.get("items", [])]
+        token = res.get("nextPageToken")
+        if not token:
+            return ids
+
+
 def main(video_ids: list[str], apply: bool) -> int:
     from pipeline.google_auth import client
     yt = client("youtube")
+    everything = video_ids == ["all"]
+    if everything:
+        video_ids = channel_video_ids(yt)
     for video_id in video_ids:
-        items = yt.videos().list(part="snippet,localizations", id=video_id).execute().get("items") or []
+        items = yt.videos().list(part="snippet,localizations,status", id=video_id).execute().get("items") or []
+        if everything and items and not on_the_channel(items[0]):
+            continue
         new = marked(items[0]) if items else None
         if not new:
             print(f"= {video_id}: nothing to change" if items else f"? {video_id}: not found")
