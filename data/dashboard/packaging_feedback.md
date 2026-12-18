@@ -5,10 +5,10 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 ## Shorts (28 with views; median 39 views in the first two days)
 
 Drew the most:
-- مختبر ميرا: وكلاء الحكومة أمام الجمهور (259)
+- مختبر ميرا: وكلاء الحكومة أمام الجمهور (258)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
-- Google Launches Gemini Titanium (81)
+- Google Launches Gemini Titanium (83)
 - OpenAI Revenue Growth Stalls (62)
 
 Drew the least:
@@ -41,4 +41,4 @@ Watched furthest (average share viewed):
 
 ## Where views come from (28 days)
 
-- YouTube search: 356 of 2869 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 358 of 2866 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
