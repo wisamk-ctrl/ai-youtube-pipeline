@@ -232,6 +232,8 @@ def _screen_time(directed: str, cfg: dict[str, Any], attempt: int) -> list[str]:
     report = lint(plan(directed, seconds, None, wpm, max_visual=float(v.get("max_visual_seconds", 12)),
                      corner=bool(v.get("corner", {}).get("enabled", False))), v)
     lo, hi = v.get("face_share", [0.10, 0.20])
+    if v.get("face_mode") in ("minimal", "openers"):
+        lo = 0.0       # as in lint(): the floor applies only when face_mode is normal (visual_standard.md)
     share = report["face_share"]
     if lo <= share <= hi:
         return []

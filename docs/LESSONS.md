@@ -2017,3 +2017,17 @@ Merged together for one review, two faults appeared that no single branch had.
      posts nothing; the text search; the dedupe; no poster's wait can outlast the job).
 - **Still a person's call:** a run killed mid-post on a route that is not Buffer (YouTube, Instagram and Facebook on
   their own apps, TikTok's own app) is left `unconfirmed`, as before. TikTok goes through Buffer.
+
+## 2026-12-18: the director refused its own correct first answer under `face_mode: openers`
+- **What happened (17 Dec, phase `direct`, series 1 explainers):** in 9 of 13 runs the log read `Director attempt 1
+  refused: the presenter's face is full-frame for 2% of the runtime; the standard asks for 10%–20%`, then
+  `Director: N shots (attempt 2)`. Each run paid for two calls of about 40,000 output tokens ($0.53 to $0.97). One
+  run (S1 ep 7 English) spent $0.44 on the refused attempt and was stopped by the daily budget before the second.
+- **Why:** `_screen_time` in `pipeline/scripting/director.py` applied the 10% floor of `visuals.face_share` in every
+  face mode. `lint()` in `pipeline/post/visuals.py` already dropped the floor for `minimal` and `openers`; the
+  director's own check did not, so two checks of one standard disagreed.
+- **Now enforced by:** `_screen_time` drops the floor for `minimal` and `openers` and keeps the upper bound.
+  `tests/test_visual_edit.py::test_openers_face_mode_accepts_a_face_only_at_the_open_and_sign_off` pins one call
+  under `openers` and `minimal`, two under `normal`, and two when the face share is too high.
+- **Lesson:** a rule checked in two places needs both to read the same setting; a retry that costs a full
+  generation should be counted in the logs before it is trusted.
