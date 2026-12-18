@@ -99,6 +99,26 @@ Return only the directed script between <script> and </script>.
 </visual_standard>"""
 
 
+def illustrations_on(cfg: dict[str, Any]) -> bool:
+    """Recraft drawings are offered only when they can be made: on in settings and the token present. Otherwise every
+    one would render as a house shot, which publish holds for review (founder 2026-12-12)."""
+    import os
+    return bool(cfg.get("visuals", {}).get("illustrations", {}).get("enabled", True)) and bool(
+        os.environ.get("RECRAFT_API_TOKEN", "").strip())
+
+
+def system_prompt(cfg: dict[str, Any], standard: str, language: str) -> str:
+    text = SYSTEM.format(standard=standard, language=language)
+    if illustrations_on(cfg):
+        return text
+    text = text.replace(" an illustration of the idea;", "")
+    start = text.find("- Illustrations:")
+    end = text.find("\n- ", start + 1)
+    if start >= 0 and end > start:
+        text = text[:start] + "- Do not use [Visual: illustration …]: it is not available for this run.\n" + text[end + 1:]
+    return text
+
+
 SCRIPT_TAG_RE = re.compile(r"<script>\s*(.*?)\s*</script>", re.S)
 
 
@@ -238,8 +258,8 @@ def direct(script: str, items: list[NewsItem], cfg: dict[str, Any], client: anth
     model = vcfg.get("director_model") or cfg["scripting"].get("aux_model", cfg["scripting"]["model"])
     try:
         client = client or budget.anthropic_client(max_retries=3)
-        system = SYSTEM.format(standard=STANDARD_PATH.read_text(encoding="utf-8"),
-                               language="English" if cfg.get("language") == "en" else "Arabic")
+        system = system_prompt(cfg, STANDARD_PATH.read_text(encoding="utf-8"),
+                               "English" if cfg.get("language") == "en" else "Arabic")
         msgs: list[dict[str, Any]] = [{"role": "user", "content":
                 f"<items>\n{_items_block(items)}\n</items>\n\n<charts>\n{prompt_block(charts)}\n</charts>\n\n"
                 f"<clip_library>\n{library_block(cfg)}\n</clip_library>\n\n"

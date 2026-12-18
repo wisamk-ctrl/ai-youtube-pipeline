@@ -84,3 +84,15 @@ def test_the_director_and_the_standard_know_the_shot():
     root = Path(__file__).resolve().parents[1]
     assert "[Visual: illustration" in (root / "pipeline/scripting/director.py").read_text(encoding="utf-8")
     assert "[Visual: illustration" in (root / "config/visual_standard.md").read_text(encoding="utf-8")
+
+
+def test_the_director_is_offered_illustrations_only_when_they_can_be_made(monkeypatch):
+    from pipeline.scripting.director import system_prompt
+    monkeypatch.delenv("RECRAFT_API_TOKEN", raising=False)
+    off = system_prompt({}, "STD", "Arabic")
+    assert "- Illustrations:" not in off and "an illustration of the idea" not in off
+    assert "Do not use [Visual: illustration" in off and "- Lists:" in off and "- Our own clips" in off
+    monkeypatch.setenv("RECRAFT_API_TOKEN", "t0k")
+    on = system_prompt({}, "STD", "Arabic")
+    assert "- Illustrations:" in on and "an illustration of the idea" in on
+    assert "- Illustrations:" not in system_prompt({"visuals": {"illustrations": {"enabled": False}}}, "STD", "Arabic")
