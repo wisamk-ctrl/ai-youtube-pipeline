@@ -4302,8 +4302,12 @@
         "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued",
-        "note": "founder 2026-12-18: a security story (AI that writes security patches) the keyword list missed; send it to TikTok"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-18T20:26:24Z",
+        "via": "buffer",
+        "buffer_id": "6b2596f654df89886e5ee07f",
+        "url": "https://tiktok.com/@aithisweek/video/7720743048384236821"
       },
       "linkedin": {
         "status": "posted",
