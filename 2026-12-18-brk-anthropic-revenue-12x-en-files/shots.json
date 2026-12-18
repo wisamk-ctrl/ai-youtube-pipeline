@@ -1,0 +1,96 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "$17 billion | Anthropic third-quarter revenue",
+  "start": 0.0,
+  "end": 7.02,
+  "seconds": 7.02,
+  "notes": [],
+  "asset": "e8b9b33cc30f1181e1a6724e.mp4",
+  "line": "Anthropic's third-quarter revenue rose 12x to $17 billion, The Motley Fool reports"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 7.02,
+  "end": 11.22,
+  "seconds": 4.2,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "aefb901c853de6dd7d78f0df.mp4",
+  "line": "But the article says its quarter-on-quarter growth slowed significantly"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "SpaceX headquarters",
+  "start": 11.22,
+  "end": 18.6,
+  "seconds": 7.38,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "f28141c4e8597ee2053233bc.mp4",
+  "line": "SpaceX, which bought xAI, saw AI revenue rise 830% to $7.56 billion"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 18.6,
+  "end": 22.9,
+  "seconds": 4.3,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "AI now makes up more than half of SpaceX's quarterly revenue"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 22.9,
+  "end": 27.38,
+  "seconds": 4.48,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Both rank among the world's 10 largest listed companies, the article says"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Anthropic Q4 Results Next",
+  "start": 27.38,
+  "end": 31.54,
+  "seconds": 4.16,
+  "notes": [],
+  "asset": "206212fe451ee26ee47ecd26.mp4",
+  "line": "Anthropic's fourth-quarter results are due in January or February"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 31.54,
+  "end": 35.57,
+  "seconds": 4.03,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Anthropic or xAI: which would your Gulf team build on?"
+ }
+]

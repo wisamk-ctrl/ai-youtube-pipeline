@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Anthropic Revenue Jumps 12x",
+    "start": 0.0,
+    "end": 35.51,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "Anthropic revenue up 12x to $17 billion",
+    "hook_variant": "C",
+    "question": "Anthropic or xAI: which would your team build on?",
+    "answer": "Our pick: Anthropic, because the article calls it one of the world's fastest-growing companies.",
+    "hashtags": [
+      "#Anthropic",
+      "#xAI",
+      "#SpaceX"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "money",
+    "cover_face": false
+  }
+]
