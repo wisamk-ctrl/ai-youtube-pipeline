@@ -3985,24 +3985,51 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-18T09:26:54Z",
+        "url": "https://youtube.com/shorts/jFMyYwFJmOc",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts"
+        ],
+        "first_comment": "Ugw9Zaqijwunr_xJe454AaABAg"
       },
       "instagram": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-18T09:26:54Z",
+        "media_id": "18036090842683354",
+        "url": "https://www.instagram.com/reel/DhFbfntzlDJ/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "17949777681386542"
       },
       "facebook": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-18T09:26:54Z",
+        "video_id": "1170813585594584",
+        "url": "https://www.facebook.com/reel/1170813585594584",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "TikTok test until 2026-12-28: no topic, not security/money"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-18T09:26:54Z",
+        "post": "urn:li:ugcPost:7539622637715558400",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539622637715558400",
+        "cover": "set"
       }
     },
     "after": "2026-12-14-brk-meta-whatsapp-instagram-outage-en#1",
-    "after_minutes": 0,
-    "held": "2026-12-16-brk-google-gemini-titanium-en#1 went out Thu 12:30 UTC; one clip per 20 h"
+    "after_minutes": 0
   },
   {
     "id": "2026-12-15-brk-ai-encryption-weaknesses-ar#1",
