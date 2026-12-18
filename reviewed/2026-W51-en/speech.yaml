@@ -1,0 +1,11 @@
+# English W51: the same voice settings the founder chose for W50-en (2026-12-12 and 2026-12-13): the clean voice,
+# the news in the "warm" tone, the hook and the name intro read plain, Wissam's view in the serious voice.
+voice_id: 25dd1b60a483415185d86ecc1465a8ff
+tag: warm
+tag_span: 110
+tones:
+- {tag: plain, from: "Anthropic, the company behind Claude, has postponed training its next big model.", to: "across the Middle East, Türkiye and Africa."}
+- {tag: serious, from: "This part is my personal opinion, not news.", to: "That way, trust becomes a strength for us, not a burden."}
+
+# Founder 2026-12-13: "speed up the narration by 1.2": the English tempo (0.94) x 1.2, pitch kept (voice-first tempo)
+tempo: 1.13

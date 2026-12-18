@@ -33,10 +33,8 @@ According to Al Jazeera and Anadolu Agency, Anthropic published an update to its
 [Visual: stock hanging glass layer planes, signals sweeping through, gold output]
 First change: the risk of the model acting against what humans want.
 
-[Visual: stock low glide over chip surface, gold cores lighting]
+[Visual: title Model misalignment risk: very low → low]
 In August, that was rated "very low". Now it's "low".
-
-[On-Screen Text: Model misalignment risk: very low → low]
 
 [Visual: stock height-coloured contour terrain, marbles rolling into a cyan basin]
 The second change is bigger: the risk of AI developing AI on its own.
@@ -125,7 +123,7 @@ So, what does this mean for companies here?
 
 [Pause]
 
-[Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
+[Visual: title A backup plan for companies built on Claude]
 Companies in the Gulf and the wider region that have built their work on Claude may need a backup plan.
 
 A plan for if the model is late, or arrives with more usage restrictions.
@@ -453,7 +451,7 @@ Now, on to agents.
 According to WAM, the Dubai Chamber of Digital Economy has partnered with ElevenLabs.
 
 [Visual: title AI voices]
-ElevenLabs is a company that makes AI voices, and the goal is to speed up the adoption of AI agents.
+The company makes AI voices, and the goal is to speed up the adoption of AI agents.
 
 [Visual: stock developers coding at desks in an open-plan office]
 And according to Dealroom, the Chamber has also brought in Cognition.

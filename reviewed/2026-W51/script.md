@@ -122,7 +122,7 @@
 
 [Pause]
 
-[Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
+[Visual: title خطة بديلة للشركات المعتمدة على كلود]
 شركات بالخليج والمنطقة بانية شغلها على كلود ممكن تحتاج خطة بديلة.
 
 خطة لو الموديل تأخّر، أو إجا مع قيود استخدام أكتر.
