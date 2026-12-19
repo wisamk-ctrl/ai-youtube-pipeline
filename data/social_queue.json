@@ -4056,24 +4056,51 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-19T05:27:21Z",
+        "url": "https://youtube.com/shorts/iej4DoLraeA",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts"
+        ],
+        "first_comment": "UgyDYD57N9hEIR9rp7l4AaABAg"
       },
       "instagram": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-19T05:27:21Z",
+        "media_id": "18119631503144464",
+        "url": "https://www.instagram.com/reel/DhHk3uvBO14/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "17930439906200305"
       },
       "facebook": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-19T05:27:21Z",
+        "video_id": "1578151520789455",
+        "url": "https://www.facebook.com/reel/1578151520789455",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued"
+        "status": "queued",
+        "note": "waits: tiktok slot Sat 13:00 UTC"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-19T05:27:21Z",
+        "post": "urn:li:ugcPost:7539924696029368321",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539924696029368321",
+        "cover": "set"
       }
     },
     "after": "2026-12-15-brk-ai-encryption-weaknesses-en#1",
-    "after_minutes": 0,
-    "held": "2026-12-14-brk-meta-whatsapp-instagram-outage-ar#1 went out Fri 09:26 UTC; one clip per 20 h"
+    "after_minutes": 0
   },
   {
     "id": "2026-12-14-brk-microsoft-azure-indigo-outage-ar#1",
@@ -4360,6 +4387,6 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-14-brk-meta-whatsapp-instagram-outage-ar#1 went out Fri 09:26 UTC; one clip per 20 h"
+    "held": "2026-12-15-brk-ai-encryption-weaknesses-ar#1 went out Sat 05:27 UTC; one clip per 20 h"
   }
 ]
