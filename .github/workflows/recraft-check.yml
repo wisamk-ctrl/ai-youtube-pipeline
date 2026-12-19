@@ -1,0 +1,26 @@
+name: recraft-check
+# Is the Recraft token working, and how many API units does it have (GET /v1/users/me, free)? Prints only the
+# balance: never the token, the account's email or its name. Buys nothing.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          RECRAFT_API_TOKEN: ${{ secrets.RECRAFT_API_TOKEN }}
+        run: |
+          if [ -z "$RECRAFT_API_TOKEN" ]; then echo "RECRAFT_API_TOKEN is not set"; exit 1; fi
+          code=$(curl -s -o me.json -w '%{http_code}' -H "Authorization: Bearer $RECRAFT_API_TOKEN" \
+                 https://external.api.recraft.ai/v1/users/me)
+          echo "HTTP $code"
+          python3 -c "import json; d=json.load(open('me.json')); print('API units:', d.get('credits', '(not given)'))" \
+            || head -c 300 me.json
+          rm -f me.json
