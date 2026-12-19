@@ -1,0 +1,18 @@
+title: Anthropic Blocks AI Research
+end_text: More on this in Sunday's episode
+question: Would your team keep building on Claude after these blocks?
+answer: 'Our pick: yes, because McCandlish says financial models and fraud prevention
+  tools should not be blocked.'
+hashtags:
+- '#Anthropic'
+- '#Claude'
+- '#AISafety'
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: Anthropic will block pretraining research in its next Opus model. Co-founder
+  Sam McCandlish announced the restriction on Friday, saying users will be told when
+  work is blocked and can continue on an older model, while admitting the blocks may
+  flag some work by mistake. He argues AI research could find compute multipliers
+  that do the same work with fewer chips, while critics on social media accuse the
+  company of anti-competitive behavior. For Gulf teams building AI on Claude, it is
+  a reminder that a model provider's own usage rules can shape what work is possible.
+drafted: automatically

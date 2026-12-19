@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-19 20:46 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Anthropic will block pretraining research in its next Opus model.  ← TechCrunch (a064e79973), Seeking Alpha (82729b22d4)
+- (2) Co-founder Sam McCandlish announced it Friday, expecting it to be unpopular.  ← TechCrunch (a064e79973)
+- (3) He says financial models or fraud prevention tools should not be blocked.  ← TechCrunch (a064e79973)
+- (4) But he admits the blocks may flag some work by mistake.  ← TechCrunch (a064e79973)
+- (5) His reason: research could find compute multipliers, doing the same work with fewer chips.  ← TechCrunch (a064e79973)
+- (6) Critics on social media accuse Anthropic of anti-competitive behavior, TechCrunch reports.  ← TechCrunch (a064e79973)
+- (7) Would your team keep building on Claude after these blocks?  ← regional line, no facts
