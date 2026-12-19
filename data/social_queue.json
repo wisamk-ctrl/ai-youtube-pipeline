@@ -4319,5 +4319,47 @@
       }
     },
     "topic": "security"
+  },
+  {
+    "id": "2026-12-19-brk-deepmind-nanda-resigns-en#1",
+    "week": "2026-12-19-brk-deepmind-nanda-resigns-en",
+    "lang": "en",
+    "file": "2026-12-19-brk-deepmind-nanda-resigns-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-19-brk-deepmind-nanda-resigns-en/2026-12-19-brk-deepmind-nanda-resigns-en-short-01.mp4",
+    "title": "Neel Nanda Quits Google DeepMind",
+    "due": "2026-12-19T01:00:19Z",
+    "question": "Pause or press on: what would your team do with AI agents?",
+    "answer": "Our pick: press on, with checks, because Nanda says safeguards lag increasingly autonomous systems.",
+    "variant": "C",
+    "cover": "2026-12-19-brk-deepmind-nanda-resigns-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-19-brk-deepmind-nanda-resigns-en/2026-12-19-brk-deepmind-nanda-resigns-en-short-01-cover.png",
+    "cover_jpg": "2026-12-19-brk-deepmind-nanda-resigns-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-19-brk-deepmind-nanda-resigns-en/2026-12-19-brk-deepmind-nanda-resigns-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Pause or press on: what would your team do with AI agents? Answer in the comments.\n\nNeel Nanda Quits Google DeepMind\n\nLatest full episode: https://youtu.be/pNq31I-gyOw\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #GoogleDeepMind #AISafety #METR",
+      "instagram": "Pause or press on: what would your team do with AI agents? Answer in the comments.\n\nNeel Nanda Quits Google DeepMind\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#GoogleDeepMind #AISafety #METR #UAE #SaudiArabia",
+      "facebook": "Pause or press on: what would your team do with AI agents? Answer in the comments.\n\nNeel Nanda Quits Google DeepMind\n\nLatest full episode: https://youtu.be/pNq31I-gyOw\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#GoogleDeepMind #AISafety #METR",
+      "tiktok": "Pause or press on: what would your team do with AI agents? Answer in the comments.\n\nNeel Nanda Quits Google DeepMind\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#GoogleDeepMind #AISafety #METR #AI #CyberSecurity",
+      "linkedin": "A top Google DeepMind researcher has quit, warning of an 'AI Chernobyl'. Neel Nanda, who led DeepMind's mechanistic interpretability team, says AI development is moving faster than safeguards for increasingly autonomous systems, and wrote that the pace urgently needs to slow. He is joining METR, a nonprofit that evaluates advanced AI systems; Google declined to comment. For Gulf organisations rolling out AI agents, it is a reminder that oversight has to keep pace with autonomy.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/yHl2aeQ2C6Y\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued"
+      },
+      "facebook": {
+        "status": "queued"
+      },
+      "tiktok": {
+        "status": "queued"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-14-brk-meta-whatsapp-instagram-outage-ar#1 went out Fri 09:26 UTC; one clip per 20 h"
   }
 ]
