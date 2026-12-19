@@ -1,6 +1,8 @@
 # W51-en: public Sunday 20 December at 17:00 Gulf, one hour before the Arabic at 18:00 (founder 2026-12-14, as W50).
 release_at: "2026-12-20T13:00:00Z"
-hashtags: ["#AI", "#Anthropic", "#OpenAI", "#NVIDIA", "#Gulf", "#ArtificialIntelligence", "#TechNews", "#AINews"]
+# Founder 2026-12-19: approved.
+hashtags: ["#AI", "#Anthropic", "#NVIDIA", "#OpenAI", "#ArtificialIntelligence", "#TechNews", "#AINews", "#UAE", "#AIAgents"]
+hashtag_limit: 9
 tags: [Anthropic, Claude, AI risk, OpenAI, AI regulation, G20, sovereign wealth funds, PIF, MGX, NVIDIA, chip export controls, Azure outage, Gemini Helium, Gulf AI, UAE]
 # Drafted 2026-12-19 for the founder to read before Sunday; goes out with the release (scripts/release.py).
 linkedin_post_en: |-

@@ -7,7 +7,9 @@ release_at: "2026-12-20T14:00:00Z"
 episode_title_ar: "لماذا أجّلت أنثروبيك نموذجها القادم؟"
 episode_title_en: "Why Anthropic Is Delaying Its Next AI Model"
 thumbnail_text_en: "ON HOLD"
-hashtags: ["#الذكاء_الاصطناعي", "#تكنولوجيا", "#الخليج"]
+# Founder 2026-12-19: the story first (the first three show above the title), then the generic tags by the 13 Dec counts.
+hashtags: ["#الذكاء_الاصطناعي", "#أنثروبيك", "#الخليج", "#ذكاء_اصطناعي", "#تكنولوجيا", "#تقنية", "#إنفيديا", "#السعودية", "#الامارات", "#أوبن_إيه_آي"]
+hashtag_limit: 10
 # Drafted 2026-12-19 for the founder to read before Sunday; goes out with the release (scripts/release.py).
 linkedin_post_ar: |-
   حلقة هذا الأسبوع من «أسبوع الذكاء الاصطناعي»، بصوتي: أنثروبيك تؤجّل تدريب نموذجها الكبير القادم ستة أسابيع على الأقل، بعد أن رفعت تقييمها للمخاطر. وتطرح أوبن إيه آي وكالة فدرالية جديدة للذكاء الاصطناعي، وترفع أربع ولايات أمريكية دعوى على تسع شركات، وتحضر صناديق الخليج السيادية في ميامي على هامش قمة العشرين، وتوقف إنفيديا شحن بعض الرقائق إلى الصين.
