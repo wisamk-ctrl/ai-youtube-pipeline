@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-19 00:52 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Google DeepMind's Neel Nanda quits, warning of an AI Chernobyl.  ← International Business Times (035fc22c22), The Guardian (1f345144a9), News18 (4a8f0edf59)
+- (2) He led DeepMind's team studying how AI models work inside.  ← International Business Times (035fc22c22)
+- (3) He warns about AI agents working with minimal human supervision.  ← International Business Times (035fc22c22)
+- (4) Google, OpenAI and Anthropic are racing to build such agents.  ← International Business Times (035fc22c22)
+- (5) Nanda says safeguards are falling behind increasingly autonomous systems.  ← International Business Times (035fc22c22)
+- (6) He wrote that we urgently need to slow the pace of AI development.  ← International Business Times (035fc22c22), The Guardian (1f345144a9)
+- (7) He joins METR, a nonprofit that evaluates advanced AI.  ← International Business Times (035fc22c22)
+- (8) Pause or press on: what would your team do with AI agents?  ← regional line, no facts

@@ -1,0 +1,17 @@
+Arabic twin of 2026-12-19-brk-deepmind-nanda-resigns-en, translated automatically 2026-12-19 00:52 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) نيل ناندا{Neel Nanda}، الباحث بغوغل ديب مايند{Google DeepMind}، استقال، وحذّر من كارثة زي تشرنوبل{Chernobyl} بالذكاء الاصطناعي.
+  EN: Google DeepMind's Neel Nanda quits, warning of an AI Chernobyl.  ← International Business Times (035fc22c22), The Guardian (1f345144a9), News18 (4a8f0edf59)
+- (2) كان بيقود فريق بديب مايند بيدرس كيف موديلات الذكاء الاصطناعي بتشتغل من جوّا.
+  EN: He led DeepMind's team studying how AI models work inside.  ← International Business Times (035fc22c22)
+- (3) وبيحذّر من وكلاء أذكياء بيشتغلوا بأقل إشراف ممكن من البشر.
+  EN: He warns about AI agents working with minimal human supervision.  ← International Business Times (035fc22c22)
+- (4) وشركات غوغل وأوبن إيه آي{OpenAI} وأنثروبيك{Anthropic} عم تتسابق تبني هيك وكلاء.
+  EN: Google, OpenAI and Anthropic are racing to build such agents.  ← International Business Times (035fc22c22)
+- (5) ناندا بيقول إنّه وسائل الحماية عم تتأخر ورا أنظمة بتصير مستقلة أكتر وأكتر.
+  EN: Nanda says safeguards are falling behind increasingly autonomous systems.  ← International Business Times (035fc22c22)
+- (6) وكتب إنّه في حاجة مستعجلة إنّا نبطّئ سرعة تطوير الذكاء الاصطناعي.
+  EN: He wrote that we urgently need to slow the pace of AI development.  ← International Business Times (035fc22c22), The Guardian (1f345144a9)
+- (7) وهلّأ رح ينضمّ لميتر{METR}، منظمة غير ربحية بتقيّم الذكاء الاصطناعي المتقدّم.
+  EN: He joins METR, a nonprofit that evaluates advanced AI.  ← International Business Times (035fc22c22)
+- (8) طيب، بعد هالخبر، شو رح يعمل فريقكم مع الوكلاء الأذكياء: بيوقّف ولا بيكمّل؟
+  EN: Pause or press on: what would your team do with AI agents?  ← regional line, no facts
