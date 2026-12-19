@@ -54,21 +54,18 @@ what is queued and released.
 
 ## Waiting on the founder
 
-1. **Recraft token (founder 2026-12-18: start using Recraft).** Buy API units at recraft.ai (pay as you go, about
-   $0.08 a drawing, capped at 12 new drawings an episode) and add the token as the `RECRAFT_API_TOKEN` repository
-   secret. Until then `[Visual: illustration …]` shots render as house animations.
-2. **Notes on the S2 ep 6 drafts** when they land.
-3. **Blind test round 2:** judge the 20 reshuffled lines and lines 4 and 6.
-4. **Legal flags:** decide on the recommendation that a plain statement of a rule becomes a lighter check, while a real
+1. **Notes on the S2 ep 6 drafts** when they land.
+2. **Blind test round 2:** judge the 20 reshuffled lines and lines 4 and 6.
+3. **Legal flags:** decide on the recommendation that a plain statement of a rule becomes a lighter check, while a real
    accusation stays a major flag.
-5. **Thumbnail test:** start Test & Compare in YouTube Studio; the B images are in each `reviewed/<week>/` folder.
-6. **Shorts mix:** whether to post more Arabic Shorts and TikToks (Arabic median 339 views a post, English 142).
-7. **A shorter episode:** pick one evergreen topic to write at 6 to 8 minutes, against today's 16 to 22.
-8. **Three failed listens** (issues #315, #316, #317: S2 ep 2, S3 ep 1, S1 ep 4). Each needs about 16,300 ElevenLabs
+4. **Thumbnail test:** start Test & Compare in YouTube Studio; the B images are in each `reviewed/<week>/` folder.
+5. **Shorts mix:** whether to post more Arabic Shorts and TikToks (Arabic median 339 views a post, English 142).
+6. **A shorter episode:** pick one evergreen topic to write at 6 to 8 minutes, against today's 16 to 22.
+7. **Three failed listens** (issues #315, #316, #317: S2 ep 2, S3 ep 1, S1 ep 4). Each needs about 16,300 ElevenLabs
    credits and stopped at the spend guard; they run when the founder approves the credits.
-9. **Old English upload of S2 ep 5** (`1SD89f8BNWI`): replaced, private, not deleted. Nothing is deleted without
+8. **Old English upload of S2 ep 5** (`1SD89f8BNWI`): replaced, private, not deleted. Nothing is deleted without
    the founder's word.
-10. **Optional, for a bigger Arabic model:** accept Jais 2's terms on Hugging Face and add an `HF_TOKEN` secret.
+9. **Optional, for a bigger Arabic model:** accept Jais 2's terms on Hugging Face and add an `HF_TOKEN` secret.
 
 ## How an episode is checked now
 
@@ -93,6 +90,10 @@ UAE 76, Jordan 44. `data/dashboard/monetisation.csv` has the distance to each Yo
 and the Arabic Shorts mix come from it.
 
 ## Routes that are live
+- **Illustrations (Recraft, live 2026-12-19):** `[Visual: illustration …]` draws a vector illustration in the house
+  colours ($0.08, cached, at most 12 new a render). API units bought: 10,000 ($10); check the balance with the
+  `recraft-check` workflow, which can also buy test drawings (`draw`). Free-plan images may not be used: commercial
+  use is barred.
 
 - **Voice:** Arabic in the trained ElevenLabs voice; English in the HeyGen cloned voice. Unchanged sentences keep
   their audio, so a fix costs only the lines it touches.

@@ -117,6 +117,11 @@ def _sized(svg_text: str) -> str:
         if i >= 0:
             j = head.find('"', i + len(attr) + 3)
             head = head[:i] + head[j + 1:]
-    if 'preserveAspectRatio' not in head:
-        head += ' preserveAspectRatio="xMidYMid meet"'
+    # Fill the frame without stretching: Recraft sends preserveAspectRatio="none" on a viewBox that is not quite 16:9
+    # (2048x1170), which stretched the drawing; "slice" crops the ~2% overhang instead (first paid test, 2026-12-19).
+    i = head.find(' preserveAspectRatio="')
+    if i >= 0:
+        j = head.find('"', i + len(' preserveAspectRatio="'))
+        head = head[:i] + head[j + 1:]
+    head += ' preserveAspectRatio="xMidYMid slice"'
     return head + svg_text[end:]
