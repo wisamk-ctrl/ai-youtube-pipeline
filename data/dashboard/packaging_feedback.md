@@ -1,11 +1,11 @@
-# What this channel's own numbers say about packaging (2026-12-18)
+# What this channel's own numbers say about packaging (2026-12-19)
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (28 with views; median 39 views in the first two days)
+## Shorts (28 with views; median 40 views in the first two days)
 
 Drew the most:
-- مختبر ميرا: وكلاء الحكومة أمام الجمهور (258)
+- مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
 - Google Launches Gemini Titanium (87)
@@ -18,10 +18,10 @@ Drew the least:
 - G42 Completes First 200MW Phase (3)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
-Names in the title (in 3+ Shorts), by median views against 39 overall:
+Names in the title (in 3+ Shorts), by median views against 40 overall:
 - OpenAI: 38 over 4 Shorts
-- Outage: 37 over 3 Shorts
-- Microsoft: 36 over 4 Shorts
+- Microsoft: 35 over 4 Shorts
+- Outage: 34 over 3 Shorts
 
 Watched furthest (average share viewed):
 - Groq Names a New CEO (94%)
@@ -31,13 +31,13 @@ Watched furthest (average share viewed):
 ## Episodes (7 with retention data)
 
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 138 views, 28% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 69 views, 20% viewed on average, +1 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 70 views, 20% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 51 views, 7% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 41 views, 15% viewed on average, +1 subscribers
-- GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 19 views, 30% viewed on average, +0 subscribers
-- UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 17 views, 5% viewed on average, +0 subscribers
+- GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 20 views, 30% viewed on average, +0 subscribers
+- UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 18 views, 5% viewed on average, +0 subscribers
 - AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 1 views, 38% viewed on average, +0 subscribers
 
 ## Where views come from (28 days)
 
-- YouTube search: 362 of 3006 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 362 of 3000 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
