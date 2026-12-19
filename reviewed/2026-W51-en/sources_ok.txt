@@ -3,3 +3,8 @@ Checked on 2026-12-18 against the English translation's source map (translate ru
 (82) four US states sued nine AI companies in federal court, checked: BBC 838817d588, CBS c1076d3da9, NPR bbff8a6896, Reuters a9c6e059d5: Kentucky, New Hampshire, New Mexico and Rhode Island; nine defendants (Anthropic, Google/Alphabet, Meta, OpenAI, SpaceX; Alibaba, DeepSeek, Moonshot AI, Z.ai).
 (167) Nvidia's share price is down 50 per cent from its October high, checked: The National 16 Dec (item 4034fdd89b): closed at $119.18 against a high of $239.24 on 6 October.
 (178) IndiGo cancelled 287 flights, over 51,000 passengers affected, checked: Gulf News a3bafae1f8 (India's civil aviation ministry: 287 of 2,253 flights; 51,264 passengers).
+
+After the Gemini Helium item (score run 50417387157, 2026-12-19); (27), (82), (167) and (178) keep their numbers and answers above:
+(193) Google's new model is called Gemini Helium, checked: Sundar Pichai's LinkedIn post of 18 Dec 2026, from the founder's screenshot (item in reviewed/2026-W51/items.json). No news article had been found when this was written.
+(194) Google says it combines intelligence with speed, for high-volume work and parallel agents, checked: same post. Spoken as Google's own claim.
+(195) it matches the previous model's top score with over 40% fewer output tokens, checked: same post ("matches Hydrogen's top intelligence score while using over 40% fewer output tokens"). Spoken as Pichai's claim; the next line says these are the company's own numbers.
