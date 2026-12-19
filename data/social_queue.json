@@ -4393,5 +4393,47 @@
       }
     },
     "held": "2026-12-15-brk-ai-encryption-weaknesses-ar#1 went out Sat 05:27 UTC; one clip per 20 h"
+  },
+  {
+    "id": "2026-12-19-brk-anthropic-blocks-ai-research-en#1",
+    "week": "2026-12-19-brk-anthropic-blocks-ai-research-en",
+    "lang": "en",
+    "file": "2026-12-19-brk-anthropic-blocks-ai-research-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-19-brk-anthropic-blocks-ai-research-en/2026-12-19-brk-anthropic-blocks-ai-research-en-short-01.mp4",
+    "title": "Anthropic Blocks AI Research",
+    "due": "2026-12-19T20:53:48Z",
+    "question": "Would your team keep building on Claude after these blocks?",
+    "answer": "Our pick: yes, because McCandlish says financial models and fraud prevention tools should not be blocked.",
+    "variant": "A",
+    "cover": "2026-12-19-brk-anthropic-blocks-ai-research-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-19-brk-anthropic-blocks-ai-research-en/2026-12-19-brk-anthropic-blocks-ai-research-en-short-01-cover.png",
+    "cover_jpg": "2026-12-19-brk-anthropic-blocks-ai-research-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-19-brk-anthropic-blocks-ai-research-en/2026-12-19-brk-anthropic-blocks-ai-research-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your team keep building on Claude after these blocks? Answer in the comments.\n\nAnthropic Blocks AI Research\n\nLatest full episode: https://youtu.be/pNq31I-gyOw\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #Anthropic #Claude #AISafety",
+      "instagram": "Would your team keep building on Claude after these blocks? Answer in the comments.\n\nAnthropic Blocks AI Research\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Anthropic #Claude #AISafety #UAE #SaudiArabia",
+      "facebook": "Would your team keep building on Claude after these blocks? Answer in the comments.\n\nAnthropic Blocks AI Research\n\nLatest full episode: https://youtu.be/pNq31I-gyOw\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Anthropic #Claude #AISafety",
+      "tiktok": "Would your team keep building on Claude after these blocks? Answer in the comments.\n\nAnthropic Blocks AI Research\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Anthropic #Claude #AISafety #AI #CyberSecurity",
+      "linkedin": "Anthropic will block pretraining research in its next Opus model. Co-founder Sam McCandlish announced the restriction on Friday, saying users will be told when work is blocked and can continue on an older model, while admitting the blocks may flag some work by mistake. He argues AI research could find compute multipliers that do the same work with fewer chips, while critics on social media accuse the company of anti-competitive behavior. For Gulf teams building AI on Claude, it is a reminder that a model provider's own usage rules can shape what work is possible.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/yHl2aeQ2C6Y\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued"
+      },
+      "facebook": {
+        "status": "queued"
+      },
+      "tiktok": {
+        "status": "queued"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-15-brk-ai-encryption-weaknesses-ar#1 went out Sat 05:27 UTC; one clip per 20 h"
   }
 ]
