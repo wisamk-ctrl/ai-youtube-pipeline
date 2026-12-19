@@ -155,3 +155,15 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   episode is part of its series, by name, and that the whole series is on the channel (wording in
   `config/monetisation_playbook.md`). It is never said at the start: half the viewers leave before the first story
   when the opening runs long (`data/dashboard/first_minute.md`). The description carries the same, with the playlist.
+
+## Story handovers (founder 2026-12-19, every episode, Arabic and English)
+- **Say out loud that a new story starts, and number it.** Each story opens with a line that names it and its
+  number: «الخبر التالت: الاستثمارات، وصناديق الخليج بميامي» / "Story three: investment, and Gulf funds in Miami".
+  A soft bridge («وهلّأ نروح للاستثمارات», "Now let's turn to investment") is not enough: watching W51's final, the
+  founder could not always tell one story had ended and the next begun.
+- **A numbered title card under that line.** `[Visual: title الخبر 3 من 7: صناديق الخليج في ميامي]` /
+  `[Visual: title Story 3 of 7: Gulf funds in Miami]`, before any source card or footage.
+- **The radar counts its items too:** «أول خبر من السعودية», «تاني خبر», «وتالت خبر» / "First", "Second", "And third".
+- **Small words carry the meaning.** Prefer the plain verb the viewer cannot mishear: «بتتعطّل معه», not «بتوقع معه»
+  (heard as "sign"); «اللي بيوقّع عقود الشراء», not «فِرَق المشتريات». Check agreement on adjectives after a plural
+  («الموديلات السيادية», not «السيادي»).

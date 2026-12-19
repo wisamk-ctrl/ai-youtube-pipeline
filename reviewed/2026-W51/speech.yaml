@@ -3,7 +3,5 @@ provider: elevenlabs
 eleven_voice_id: NW5vltLJuZAumbrfVOUh   # "Wissam – AI This Week", professional clone, fine-tuned for eleven_v4
 eleven_model: eleven_v4
 
-# Founder 2026-12-13: the cinematic opening shot on for W51's draft (3 s, look D's room, silent under the music,
-# before the first word). Remove these two lines to go back to the plain open.
-open_clip: assets/brand/open/lookd_room_open.mp4
-open_seconds: 3.0
+# Founder 2026-12-19: the 3-second opening shot is off. It showed him nodding and then cut straight to him speaking,
+# which looked odd. To bring it back: open_clip: assets/brand/open/lookd_room_open.mp4 and open_seconds: 3.0

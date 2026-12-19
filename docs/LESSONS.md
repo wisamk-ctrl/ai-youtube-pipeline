@@ -2063,3 +2063,14 @@ Merged together for one review, two faults appeared that no single branch had.
   `tests/test_packaging.py::test_an_arabic_episodes_english_title_says_arabic` pins both.
 - **Lesson:** a translated title is seen by viewers who cannot tell which language the video is spoken in; say it
   in the title. `hl=` on a watch link does not show what an Arabic viewer sees.
+
+## 2026-12-19: W51's final, the founder could not always hear where one story ended and the next began
+- **What happened:** stories opened with soft bridges («وهلّأ نروح للاستثمارات», «هلّأ نروح عالوكلاء») under a
+  source card or footage, so a change of story sounded like the next sentence. Small wording slips in the same
+  render changed the meaning («بتوقع معه» heard as "sign", «الموديلات السيادي»).
+- **Fix:** every story in W51 (both editions) now opens with a numbered spoken line and a numbered title card
+  («الخبر 3 من 7: …» / "Story 3 of 7: …"); the radar counts its three items.
+- **Now enforced by:** the rule in `config/lessons_editorial.md` (Story handovers), which the writer, the reviewer
+  and the critic read on every run. Not yet checked by code: a shot-list check that each `[Section]` opens with a
+  numbered title card is still to build.
+- **Lesson:** a handover has to be said and shown, not implied.

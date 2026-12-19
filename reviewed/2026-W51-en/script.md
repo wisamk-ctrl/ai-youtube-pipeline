@@ -24,8 +24,8 @@ I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle
 
 [Section: Anthropic raises its risk assessment]
 
-[Visual: title Risk report update]
-Let's start with the news itself.
+[Visual: title Story 1 of 7: Anthropic raises its risk rating]
+Story one: Anthropic and its risk assessment.
 
 [Visual: source 202c4b7a92]
 According to Al Jazeera and Anadolu Agency, Anthropic published an update to its risk report.
@@ -185,8 +185,8 @@ And that's the thread of this episode: the people building the models are now as
 
 [Section: Model makers ask for rules]
 
-[Visual: title Who's asking for rules?]
-So, the second story? Anthropic isn't alone on rules.
+[Visual: title Story 2 of 7: Who is asking for rules?]
+Story two: Anthropic isn't alone on rules.
 
 [Visual: number 3 | Major companies proposing limits on their own products]
 According to a Fortune report, executives at 3 big companies have proposed limits on their own products.
@@ -320,9 +320,10 @@ And the question worth asking: if a regulator halts a release, what happens to t
 
 [Section: Gulf funds in Miami]
 
-[Visual: source a39d315c8f]
-Now let's turn to investment.
+[Visual: title Story 3 of 7: Gulf funds in Miami]
+Story three: investment, and Gulf funds in Miami.
 
+[Visual: source a39d315c8f]
 According to The National, sovereign wealth funds from around the world headed to Miami this week.
 
 [Visual: title The I20 forum in Miami]
@@ -407,9 +408,10 @@ And another important question: do they bring real investment to the region? Sal
 
 [Section: OpenAI and Astra]
 
-[Visual: source 65e2010f8f]
-From funding the models, let's move to the price and usage that actually reach companies.
+[Visual: title Story 4 of 7: OpenAI's new model]
+Story four, quickly: a new model from OpenAI.
 
+[Visual: source 65e2010f8f]
 OpenAI has released its new model, Astra.
 
 [On-Screen Text: GPT-6.3 Astra]
@@ -444,8 +446,8 @@ And the question before you renew: have you tested it on a real task of your own
 
 [Section: Dubai and agents]
 
-[Visual: stock courier cart circling stations around a crystal core, gold barrier and hand lever]
-Now, on to agents.
+[Visual: title Story 5 of 7: Dubai and AI agents]
+Story five, from Dubai: AI agents.
 
 [Visual: source 28bf642b36]
 According to WAM, the Dubai Chamber of Digital Economy has partnered with ElevenLabs.
@@ -478,9 +480,10 @@ And the question for the Chamber: who's eligible for the training? And is there 
 
 [Section: China and chips]
 
-[Visual: source 87d73918b6]
-And the controls aren't just on models. They're on chips too.
+[Visual: title Story 6 of 7: Nvidia and chips]
+Story six: chips. The controls aren't just on models.
 
+[Visual: source 87d73918b6]
 [Visual: title Nvidia pauses some chip shipments to China]
 Nvidia has stopped shipping some of its AI chips to China, even though US law allows them to be sold.
 
@@ -521,8 +524,8 @@ And the question for any cloud or GPU provider: where's the documentation on chi
 
 [Section: Microsoft cloud outage]
 
-[Visual: title A backup plan for the cloud too]
-And the last story brings us back to the idea of a backup plan.
+[Visual: title Story 7 of 7: Microsoft's cloud outage]
+Story seven, the last one: Microsoft's cloud outage, which brings us back to the idea of a backup plan.
 
 [Visual: source b595109a7b]
 On Sunday, the storage service in Microsoft's Azure cloud went down across more than one region, according to CNBC.
@@ -557,7 +560,7 @@ And the question for any provider: if the cloud region goes down, where does our
 This week's radar: three quick stories.
 
 [Visual: source f4dd0f902b]
-In Saudi Arabia, a start-up called OmniOps signed a collaboration agreement.
+First, from Saudi Arabia: a start-up called OmniOps signed a collaboration agreement.
 
 The partner is Magna AI, an AI infrastructure company.
 
@@ -568,7 +571,7 @@ The goal is to expand sovereign capacity for running models in the Kingdom, acco
 That widens the local options for running models inside Saudi Arabia.
 
 [Visual: number 60,000 | Jordanian industrial workers targeted for training]
-Also, CNTXT AI, an Abu Dhabi-based company, signed a 5-year agreement with two organizations in Jordan.
+Second, from Jordan: CNTXT AI, an Abu Dhabi-based company, signed a 5-year agreement with two organizations in Jordan.
 
 [Visual: source 7f2bbceb7f]
 The goal is to train up to 60,000 industrial workers to collect data for training robots, according to The National.
@@ -577,7 +580,7 @@ The goal is to train up to 60,000 industrial workers to collect data for trainin
 What that means is that Jordan is joining in building AI as a contributor, not just as a user.
 
 [Visual: title Gemini Helium: Google's new model]
-And finally, from Google: a new model called Gemini Helium.
+And third, from Google: a new model called Gemini Helium.
 
 Google says it combines intelligence with speed, for high-volume work and agents running in parallel.
 
