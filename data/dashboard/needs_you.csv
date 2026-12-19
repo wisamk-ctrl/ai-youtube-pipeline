@@ -1,10 +1,6 @@
 kind,item,since,link,latest,latest_at,number
-Fix,"Run failed: render job (workflow_dispatch, phase=assemble, 2026-W51)",2026-12-19,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/420,,,420
-Fix,"Run failed: render job (workflow_dispatch, phase=assemble, 2026-W51-en)",2026-12-19,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/419,,,419
 Fix,Show at risk,2026-12-18,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/408,,,408
 Fix,Run failed: script job (schedule),2026-12-18,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/401,,,401
-Approve,Review: Anthropic ترفع تقدير المخاطر، وGPT-6.3 Astra، وصناديق الخليج في ميامي (2026-W51),2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/329,"The render job failed (phase assemble, week 2026-W51)",2026-12-19,329
-Approve,Review: أنثروبيك ترفع تقييم المخاطر وقادة الذكاء الاصطناعي يطلبون قواعد (2026-W51),2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/328,"Keyword list: 2026-W51-en (YouTube search suggestions, UAE and Saudi Arabia)",2026-12-18,328
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s1e04-open-vs-closed-models)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/317,,,317
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s3e01-questions-for-ai-vendors)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/316,,,316
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s2e02-uae-ai-whos-who)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/315,,,315

@@ -2,19 +2,19 @@
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (28 with views; median 42 views in the first two days)
+## Shorts (26 with views; median 42 views in the first two days)
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
-- Google Launches Gemini Titanium (88)
+- Google Launches Gemini Titanium (89)
 - OpenAI Revenue Growth Stalls (62)
 
 Drew the least:
 - Jensen Huang's Pay Cut to $1 (10)
 - Microsoft Tops 2026 Outage List (8)
-- أنثروبيك تكتشف ثغرات بالتشفير (4)
+- أنثروبيك تكتشف ثغرات بالتشفير (7)
 - G42 Completes First 200MW Phase (3)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
@@ -24,9 +24,9 @@ Names in the title (in 3+ Shorts), by median views against 42 overall:
 - Outage: 34 over 3 Shorts
 
 Watched furthest (average share viewed):
-- Groq Names a New CEO (94%)
 - OpenAI Revenue Growth Stalls (89%)
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (77%)
+- Microsoft Sets Copilot Deadline (76%)
 
 ## Episodes (7 with retention data)
 

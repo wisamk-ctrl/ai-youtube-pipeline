@@ -1,25 +1,27 @@
 type,origin,title,url,views,views_7d,likes,comments,subscribers_gained,avg_viewed_pct,views_first_2_days,impressions,ctr_pct
 Episode,,الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة,https://youtu.be/D6PsiGxf1a4,138,130,1,0,0,28.2,,9,0.0
-Episode,,Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟,https://youtu.be/yHl2aeQ2C6Y,71,71,1,0,0,,,1,0.0
+Episode,,Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟,https://youtu.be/yHl2aeQ2C6Y,87,87,1,0,0,,,1,0.0
 Episode,,What Is Sovereign AI? Why the Gulf Wants Its Own,https://youtu.be/pNq31I-gyOw,20,20,1,0,0,,,1,0.0
 Episode,,حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد,https://youtu.be/c-H3qR36iUI,41,19,1,0,1,14.6,,8,0.0
 Episode,,"UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed",https://youtu.be/sTbbYVGVeFk,18,12,1,0,0,4.9,,7,0.0
 Episode,,خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي,https://youtu.be/UKQ4Lp-nZPc,75,12,4,1,1,19.7,,14,0.0
 Episode,,"GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules",https://youtu.be/-JWxjh1YUh8,20,8,1,0,0,29.6,,19,0.0
+Episode,,لماذا أجّلت أنثروبيك نموذجها القادم؟,https://youtu.be/E1Sct2LEdac,2,2,0,0,0,,,,
 Episode,,"The UAE's Plan to Train 80,000 People for AI Agents",https://youtu.be/pipmEIIUo1Y,51,2,1,0,1,6.7,,56,0.0
 Episode,,AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج,https://youtu.be/OrXqHOXCzbs,1,1,0,0,0,38.3,,,
+Episode,,Why Anthropic Is Delaying Its Next AI Model,https://youtu.be/tTd4IM1ni5g,0,0,0,0,0,,,,
 Episode,,قوانين الذكاء الاصطناعي في الخليج: أي قانون يحكم أداتك؟,https://youtu.be/hA4XMpL2iDA,0,0,0,0,0,,,,
 Episode,,AI Regulation in the Gulf: Which Law Covers Your AI Tool?,https://youtu.be/2hzkBVJxh9k,0,0,0,0,0,,,,
 Episode,,AI Data Centers Explained: The Gulf's Gigawatt Build-Out,https://youtu.be/F-tgBjSeS3s,0,0,0,0,0,,,,
 Episode,,AI Data Centers Explained: The Gulf's Gigawatt Build-Out,https://youtu.be/1SD89f8BNWI,0,0,0,0,0,,,,
 Short,Breaking,Anthropic Finds Encryption Flaws,https://youtu.be/hazR1i93BuU,118,118,0,1,0,28.6,,8,12.5
-Short,Breaking,Google Launches Gemini Titanium,https://youtu.be/7oXhDHNHbYw,88,88,0,0,0,,,22,0.0
+Short,Breaking,Google Launches Gemini Titanium,https://youtu.be/7oXhDHNHbYw,89,89,0,0,0,,,22,0.0
 Short,Breaking,Microsoft Outage Grounds IndiGo,https://youtu.be/AMObJ4E_Yxo,51,51,0,0,0,24.0,51,12,0.0
 Short,Breaking,ميتا: انقطاع واتساب في الإمارات,https://youtu.be/jFMyYwFJmOc,42,42,0,0,0,,,,
 Short,Breaking,Meta Outage Hits WhatsApp in UAE,https://youtu.be/vaahaVvDQ9M,38,38,0,1,0,0.0,34,15,0.0
 Short,Episode clip,مختبر ميرا: وكلاء الحكومة أمام الجمهور,https://youtu.be/u0lEd_kZ3e4,261,13,1,0,1,77.1,257,7,0.0
 Short,Episode clip,Mira Lab: Testing Government Agents in Public,https://youtu.be/iOr_HcecdRY,20,12,0,0,0,75.1,16,66,0.0
-Short,Breaking,أنثروبيك تكتشف ثغرات بالتشفير,https://youtu.be/iej4DoLraeA,4,4,0,0,0,,,,
+Short,Breaking,أنثروبيك تكتشف ثغرات بالتشفير,https://youtu.be/iej4DoLraeA,7,7,0,0,0,,,,
 Short,Breaking,Microsoft Sets Copilot Deadline,https://youtu.be/VdGTIunOMxg,115,4,1,0,0,75.6,110,10,0.0
 Short,Breaking,Oracle Stock Falls 61% From High,https://youtu.be/sZzQCc3T6p4,72,2,0,0,0,54.8,47,17,0.0
 Short,Breaking,Ex-OpenAI Staff Lobby Lawmakers,https://youtu.be/xHpm-fgktfQ,23,1,0,0,0,0.0,1,6,0.0
@@ -37,6 +39,4 @@ Short,Breaking,OpenAI Revenue Growth Stalls,https://youtu.be/PW8sS_E3kzs,92,0,0,
 Short,Breaking,"OpenAI Falls Short, WSJ Reports",https://youtu.be/kCoflTQQnNg,57,0,0,0,0,61.8,56,12,8.33
 Short,Breaking,DoorDash Data Hit in AI Breach,https://youtu.be/TkzXiSFJIQE,61,0,1,2,0,40.1,61,7,0.0
 Short,Breaking,"Microsoft, FAA Hit by Outages",https://youtu.be/IvXh_YAZ-6s,42,0,0,0,0,39.1,19,15,0.0
-Short,Breaking,Google DeepMind Opens CellGemma,https://youtu.be/2cp8MhQbPwc,13,0,0,0,0,46.0,13,20,0.0
-Short,Breaking,Groq Names a New CEO,https://youtu.be/h0z_eKvYZHk,14,0,0,0,0,93.8,12,32,3.12
 Short,Episode clip,جيتكس أكبر، في مقرّ جديد,https://youtu.be/HHX2XW56TAU,44,-1,0,0,0,18.4,44,9,0.0
