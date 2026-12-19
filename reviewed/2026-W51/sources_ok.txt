@@ -1,3 +1,10 @@
+After the Gemini Helium item (score run 50416156102, 2026-12-19), the claims not yet answered under their current numbers:
+(82) linking line «وأوبن إيه آي كمّلت بنفس الاتجاه», no claim of its own; it introduces (83).
+(175) reading, not news: many regional companies run on one cloud provider or one region; no figure.
+(185) Google's new model is called Gemini Helium, checked: Sundar Pichai's LinkedIn post of 18 Dec 2026, from the founder's screenshot (item added to items.json). No news article had been found when this was written.
+(186) Google says it combines intelligence with speed, for high-volume work and parallel agents, checked: same post ("best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents"). Spoken as Google's own claim.
+(187) it matches the previous model's top score with over 40 per cent fewer tokens, checked: same post ("matches Hydrogen's top intelligence score while using over 40% fewer output tokens", at its default thinking setting). Spoken as Pichai's claim; the script's next line says the numbers are the company's own.
+
 After the council changes (score run 50270927806, 2026-12-18) the same lines carry new numbers. Each flagged claim, by its new number, with the number of its answer in the first Friday note below:
 (21) the same line as (24 in the 14 Dec note below: general background on what model weights are); its answer stands.
 (34) the same line as (38) below; its answer stands.
