@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:02,670
+Google DeepMind's Neel Nanda quits, warning
+
+2
+00:00:02,720 --> 00:00:04,490
+of an AI Chernobyl
+
+3
+00:00:04,540 --> 00:00:08,450
+He led DeepMind's team studying how AI models work inside
+
+4
+00:00:08,500 --> 00:00:10,750
+He warns about AI agents working with minimal
+
+5
+00:00:10,800 --> 00:00:12,370
+human supervision
+
+6
+00:00:12,420 --> 00:00:15,550
+Google, OpenAI and Anthropic are racing to
+
+7
+00:00:15,600 --> 00:00:17,230
+build such agents
+
+8
+00:00:17,280 --> 00:00:19,930
+Nanda says safeguards are falling behind increasingly
+
+9
+00:00:19,980 --> 00:00:21,790
+autonomous systems
+
+10
+00:00:21,840 --> 00:00:24,150
+He wrote that we urgently need to slow the
+
+11
+00:00:24,200 --> 00:00:25,990
+pace of AI development
+
+12
+00:00:26,040 --> 00:00:30,150
+He joins METR, a nonprofit that evaluates advanced AI
+
+13
+00:00:30,200 --> 00:00:33,050
+Pause or press on: what would your team do
+
+14
+00:00:33,100 --> 00:00:33,910
+with AI agents?

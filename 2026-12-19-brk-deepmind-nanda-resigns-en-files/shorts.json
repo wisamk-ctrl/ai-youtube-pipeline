@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Neel Nanda Quits Google DeepMind",
+    "start": 0.0,
+    "end": 34.51,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "DeepMind researcher quits, warns of 'AI Chernobyl'",
+    "hook_variant": "C",
+    "question": "Pause or press on: what would your team do with AI agents?",
+    "answer": "Our pick: press on, with checks, because Nanda says safeguards lag increasingly autonomous systems.",
+    "hashtags": [
+      "#GoogleDeepMind",
+      "#AISafety",
+      "#METR"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "money",
+    "cover_face": false
+  }
+]
