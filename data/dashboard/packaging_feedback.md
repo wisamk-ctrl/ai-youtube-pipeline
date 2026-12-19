@@ -8,13 +8,13 @@ Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
-- Google Launches Gemini Titanium (87)
+- Google Launches Gemini Titanium (88)
 - OpenAI Revenue Growth Stalls (62)
 
 Drew the least:
-- جي42 تكمل أول مرحلة 200 ميغاواط (11)
 - Jensen Huang's Pay Cut to $1 (10)
 - Microsoft Tops 2026 Outage List (8)
+- أنثروبيك تكتشف ثغرات بالتشفير (4)
 - G42 Completes First 200MW Phase (3)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
@@ -31,7 +31,7 @@ Watched furthest (average share viewed):
 ## Episodes (7 with retention data)
 
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 138 views, 28% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 72 views, 20% viewed on average, +1 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 75 views, 20% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 51 views, 7% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 41 views, 15% viewed on average, +1 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 20 views, 30% viewed on average, +0 subscribers
@@ -40,4 +40,4 @@ Watched furthest (average share viewed):
 
 ## Where views come from (28 days)
 
-- YouTube search: 362 of 3000 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 362 of 3001 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
