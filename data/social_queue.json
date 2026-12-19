@@ -4087,8 +4087,12 @@
         "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued",
-        "note": "waits: tiktok posted 2026-12-16-brk-google-gemini-titanium-en#1 at Fri 20:26 UTC; 20 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-19T17:26:26Z",
+        "via": "buffer",
+        "buffer_id": "6b26be478853afb10bd6a3b8",
+        "url": "https://tiktok.com/@aithisweek/video/7721067819386801428"
       },
       "linkedin": {
         "status": "posted",
