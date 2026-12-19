@@ -76,7 +76,9 @@ def test_the_drawing_fills_the_frame_on_the_theme_ground():
     theme = load_theme()
     page = ill.page_html(SVG, 1920, 1080, theme)
     assert 'width="1820"' not in page and 'viewBox="0 0 1820 1024"' in page and theme.ground in page
-    assert "preserveAspectRatio" in page
+    assert 'preserveAspectRatio="xMidYMid slice"' in page
+    stretched = SVG.replace("<svg ", '<svg preserveAspectRatio="none" ')
+    assert 'preserveAspectRatio="none"' not in ill.page_html(stretched, 1920, 1080, theme)   # Recraft's own setting
 
 
 def test_the_director_and_the_standard_know_the_shot():
