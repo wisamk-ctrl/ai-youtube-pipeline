@@ -8,7 +8,7 @@ Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
-- Google Launches Gemini Titanium (90)
+- Google Launches Gemini Titanium (91)
 - OpenAI Revenue Growth Stalls (62)
 
 Drew the least:
