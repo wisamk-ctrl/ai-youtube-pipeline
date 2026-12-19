@@ -8,7 +8,7 @@ Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
-- Google Launches Gemini Titanium (91)
+- Google Launches Gemini Titanium (92)
 - OpenAI Revenue Growth Stalls (62)
 
 Drew the least:
@@ -28,16 +28,18 @@ Watched furthest (average share viewed):
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (77%)
 - Microsoft Sets Copilot Deadline (76%)
 
-## Episodes (7 with retention data)
+## Episodes (9 with retention data)
 
-- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 138 views, 28% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 77 views, 20% viewed on average, +1 subscribers
+- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 137 views, 27% viewed on average, +0 subscribers
+- Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 104 views, 42% viewed on average, +0 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 77 views, 18% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 51 views, 7% viewed on average, +1 subscribers
-- حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 41 views, 15% viewed on average, +1 subscribers
-- GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 20 views, 30% viewed on average, +0 subscribers
-- UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 18 views, 5% viewed on average, +0 subscribers
+- حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 41 views, 13% viewed on average, +1 subscribers
+- What Is Sovereign AI? Why the Gulf Wants Its Own: 24 views, 12% viewed on average, +0 subscribers
+- GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 20 views, 27% viewed on average, +0 subscribers
+- UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 18 views, 4% viewed on average, +0 subscribers
 - AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 1 views, 38% viewed on average, +0 subscribers
 
 ## Where views come from (28 days)
 
-- YouTube search: 362 of 3001 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 388 of 3139 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
