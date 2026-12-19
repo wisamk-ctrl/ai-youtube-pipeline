@@ -4143,7 +4143,8 @@
       }
     },
     "after": "2026-12-14-brk-microsoft-azure-indigo-outage-en#1",
-    "after_minutes": 0
+    "after_minutes": 0,
+    "held": "2026-12-15-brk-ai-encryption-weaknesses-ar#1 went out Sat 05:27 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-12-brk-oracle-ai-spending-openai-ar#1",
