@@ -1,0 +1,112 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Neel Nanda | نيل ناندا, قائد فريق التفسيرية السابق في ديبمايند",
+  "start": 0.0,
+  "end": 5.68,
+  "seconds": 5.68,
+  "notes": [
+   "no reusable photo found on Wikimedia Commons; name card instead"
+  ],
+  "asset": "5d5461845a6bcb13de9620ba.mp4",
+  "line": "نيل ناندا (Neel Nanda)، الباحث بغوغل ديب مايند (Google DeepMind) استقال، وحذّر من كارثة زي تشرنوبل (Chernobyl)"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 5.68,
+  "end": 12.64,
+  "seconds": 6.96,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "بالذكاء الاصطناعي كان بيقود فريق بديب مايند بيدرس كيف موديلات الذكاء الاصطناعي بتشتغل من جوّا"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land",
+  "start": 12.64,
+  "end": 17.8,
+  "seconds": 5.16,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "وبيحذّر من وكلاء أذكياء بيشتغلوا بأقل إشراف ممكن من البشر"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Google headquarters",
+  "start": 17.8,
+  "end": 22.96,
+  "seconds": 5.16,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "6a72f9f8a7b14a5774d6106b.mp4",
+  "line": "وشركات غوغل وأوبن إيه آي (OpenAI) وأنثروبيك (Anthropic) عم تتسابق تبني هيك وكلاء"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 22.96,
+  "end": 29.16,
+  "seconds": 6.2,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "ناندا بيقول إنّه وسائل الحماية عم تتأخر ورا أنظمة بتصير مستقلة أكتر وأكتر"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "إبطاء تطوير الذكاء الاصطناعي بشكل عاجل",
+  "start": 29.16,
+  "end": 34.24,
+  "seconds": 5.08,
+  "notes": [],
+  "asset": "fbda4d3771d0b2ffa4dbc41f.mp4",
+  "line": "وكتب إنّه في حاجة مستعجلة إنّا نبطّئ سرعة تطوير الذكاء الاصطناعي"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "METR headquarters",
+  "start": 34.24,
+  "end": 40.52,
+  "seconds": 6.28,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "4fab42238dc1e2d9a129db2a.mp4",
+  "line": "وهلّأ رح ينضمّ لميتر (METR)، منظمة غير ربحية بتقيّم الذكاء الاصطناعي المتقدّم"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 40.52,
+  "end": 46.2,
+  "seconds": 5.68,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "طيب، بعد هالخبر، شو رح يعمل فريقكم مع الوكلاء الأذكياء: بيوقّف ولا بيكمّل؟"
+ }
+]
