@@ -64,5 +64,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           pip install -q requests PyYAML
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           python3 scripts/recraft_try.py
           gh release upload preview-media recraft-try/recraft-try-* --clobber
