@@ -2074,3 +2074,20 @@ Merged together for one review, two faults appeared that no single branch had.
   and the critic read on every run. Not yet checked by code: a shot-list check that each `[Section]` opens with a
   numbered title card is still to build.
 - **Lesson:** a handover has to be said and shown, not implied.
+
+## 2026-12-20: cards on one background read as one long card, and nothing said so
+
+- **What happened:** the 18 Dec Anthropic breaking episode (Arabic) opened with 24 s of violet cards. Its plan
+  listed three shots (a number, a photo, a photo); both photos had fallen back to name cards, so the viewer saw
+  one plate with the words changing. Measured with a cut detector on 7 finished edits (73 minutes): 53 stretches
+  over 12 s with no change of background, 45% of the runtime of six of them, the longest 58 s (S2 ep 6 English).
+  42 of the 53 were in no report.
+- **Why:** the checks count planned shots. The picture check looked for a frame that stands still; a card whose
+  words change is not still. The plan's "N digital shots in a row" gives no seconds and no place.
+- **Now enforced by:** `same_background` in `pipeline/review/media.py`. The x10 draft and final reviews report
+  "One background for about N s: K shots change only what is written on it", from the frames they already sample
+  (no new dependency). The presenter on camera, the sting and the end card are left out; the opening is counted.
+  On the same 7 edits it finds 64 of the detector's 66 stretches and 8 more of 10 to 12 s. It is a report, not a
+  gate. `tests/test_x10.py::test_cards_on_one_background_are_said_as_one_long_stretch` pins it.
+- **Lesson:** check what the viewer sees on the rendered file, not what the plan says was placed; a fallback that
+  turns a picture into a card changes the picture count without changing the shot count.
