@@ -38,6 +38,14 @@ what is queued and released.
   (`no text` = paywall or script-built page, `http 403` = blocked, `unresolved`, `timeout`). After a week of logs:
   if blocked and script-built pages outside paywalls are a large share, trial Firecrawl for those misses only
   (about $19 a month for 5,000 pages); paywalls stay out of reach either way.
+- **Illustration look (founder 2026-12-20): miniature architectural model, limestone and brass.** Recraft drawings
+  step away from the violet-and-gold look, which read as AI art. Recipe: a precise miniature physical model on a
+  table, carved limestone with brushed brass and dark walnut, shallow depth of field, soft morning daylight; no
+  text, logos, flags, people or real landmarks (avoid domes). Exploration uses only Recraft's free daily credits
+  (30, reset about 08:30 UTC) through the connector, and never the paid balance. Free-plan images are for choosing,
+  never published. Next: day 3 tests the style on five subjects (lawsuit, outage, controls, data-centre deal, AI
+  agent) when the founder writes "Recraft day 3"; then, with their OK, the pipeline default becomes this recipe
+  (Pro model, paid API, about $0.21 a drawing). Paid balance after tests: about 7,580 units.
 - **Arabic models blind test** (`experiments/arabic_models/2026-12-16/RESULTS.md`). Round 1: Claude 16 lines, Jais 3
   7B 8, Jais Chat 4, Falcon 0. Round 2 puts Jais Chat on all 30 lines and waits for the founder's picks on the page.
   Claude stays the writer; the wording lessons are in `config/lessons_editorial.md`.
