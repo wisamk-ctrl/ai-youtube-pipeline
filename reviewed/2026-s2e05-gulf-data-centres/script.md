@@ -394,7 +394,7 @@
 
 [On-Screen Text: نطاق ASHRAE: 18–27° مئوية | كل مركز بيانات في الإمارات: في منطقة متوسّطها فوق 27°]
 
-[Visual: stock water cooling pipes in a data center]
+[Visual: title التبريد يحتاج إلى الماء]
 والتبريد بدّه مي.
 [Visual: stock industrial water pipes and valves]
 ورست أوف ورلد، وهي بتنقل عن شركة أبحاث السوق موردور إنتليجنس{Mordor Intelligence}، بتقول إنه استهلاك الداتا سنترز للمي بالشرق الأوسط وأفريقيا عم يطلع بقوة.

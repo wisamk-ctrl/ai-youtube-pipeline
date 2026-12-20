@@ -393,7 +393,7 @@ Heat means more cooling, and cooling costs power, water, or both.
 
 [On-Screen Text: ASHRAE range: 18–27°C | Every UAE data centre: area averaging above 27°C]
 
-[Visual: stock water cooling pipes in a data center]
+[Visual: title Cooling needs water]
 Cooling needs water.
 [Visual: stock industrial water pipes and valves]
 Citing the market research firm Mordor Intelligence, Rest of World reports the Middle East and Africa's data centre water use rising sharply.
