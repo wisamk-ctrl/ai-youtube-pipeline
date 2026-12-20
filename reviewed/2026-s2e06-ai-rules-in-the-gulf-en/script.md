@@ -476,7 +476,7 @@ The firm puts fines at up to 5 million riyals.
 
 [Pause]
 
-[Visual: stock calendar pages turning]
+[Visual: title Oman: Royal Decree 6/2022]
 Oman's law is Royal Decree 6 of 2022. It took effect in February 2023. Its Executive Regulations followed in February 2024.
 [Visual: title Oman: express consent before data leaves]
 According to HFW, people in Oman generally must give express consent before their data leaves the country.
