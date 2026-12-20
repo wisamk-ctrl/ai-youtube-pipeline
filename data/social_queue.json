@@ -4148,7 +4148,7 @@
     },
     "after": "2026-12-14-brk-microsoft-azure-indigo-outage-en#1",
     "after_minutes": 0,
-    "held": "2026-12-15-brk-ai-encryption-weaknesses-ar#1 went out Sat 05:27 UTC; one clip per 20 h"
+    "held": "2026-12-19-brk-deepmind-nanda-resigns-en#1 went out Sun 02:28 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-12-brk-oracle-ai-spending-openai-ar#1",
@@ -4377,22 +4377,51 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-20T02:28:03Z",
+        "url": "https://youtube.com/shorts/LRqPZ8H_sB4",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "UgwLzxHX359nvu0neJR4AaABAg"
       },
       "instagram": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-20T02:28:03Z",
+        "media_id": "18119220862841392",
+        "url": "https://www.instagram.com/reel/DhJ1JwEARoZ/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18135245122890309"
       },
       "facebook": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-20T02:28:03Z",
+        "video_id": "2989733818050501",
+        "url": "https://www.facebook.com/reel/2989733818050501",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "TikTok test until 2026-12-28: no topic, not security/money"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-20T02:28:03Z",
+        "post": "urn:li:ugcPost:7540241951401476096",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7540241951401476096",
+        "cover": "set"
       }
-    },
-    "held": "2026-12-15-brk-ai-encryption-weaknesses-ar#1 went out Sat 05:27 UTC; one clip per 20 h"
+    }
   },
   {
     "id": "2026-12-19-brk-anthropic-blocks-ai-research-en#1",
@@ -4434,6 +4463,6 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-15-brk-ai-encryption-weaknesses-ar#1 went out Sat 05:27 UTC; one clip per 20 h"
+    "held": "2026-12-19-brk-deepmind-nanda-resigns-en#1 went out Sun 02:28 UTC; one clip per 20 h"
   }
 ]
