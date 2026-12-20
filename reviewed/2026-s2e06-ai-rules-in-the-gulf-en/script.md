@@ -267,9 +267,9 @@ The regulator sent out 601 assessments.
 
 [Pause]
 
-[Visual: stock auditor reviewing documents at a desk]
+[Visual: stock judge gavel on a desk]
 That review is one part of a bigger picture. The same firm tracks the DIFC's wider data checks.
-[Visual: stock inspector with a clipboard in an office]
+[Visual: title Thematic assessment: one topic, many firms]
 A thematic assessment is a set of questions on one topic, sent to many firms at once.
 [Visual: number more than 300 + 300 | DIFC inspections and thematic assessments, 2024]
 In 2024, the DIFC ran more than 300 inspections. [Pause] It sent out more than 300 thematic assessments too. [Pause]
@@ -478,7 +478,7 @@ The firm puts fines at up to 5 million riyals.
 
 [Visual: title Oman: Royal Decree 6/2022]
 Oman's law is Royal Decree 6 of 2022. It took effect in February 2023. Its Executive Regulations followed in February 2024.
-[Visual: title Oman: express consent before data leaves]
+[Visual: stock lantern-lit dhows moored before a Gulf skyline at night]
 According to HFW, people in Oman generally must give express consent before their data leaves the country.
 
 [Pause]
@@ -494,12 +494,12 @@ Elsewhere, it needs case-by-case approval from the authority, or a qualifying co
 
 [Visual: list Kuwait: the main laws | Electronic transactions, 2014 | Cybercrime, 2015]
 In Kuwait, with no general data law, the Chambers guide points to two main laws. [Pause] Electronic transactions, from 2014, and cybercrime, from 2015.
-[Visual: stock server room technician checking racks]
+[Visual: title Kuwait: no general data-location rule]
 Outside a few sectors, the guide says Kuwaiti law does not generally address where data must be stored.
 
 [Pause]
 
-[Visual: stock stopwatch close-up]
+[Visual: title Breach clocks: 24 hours to "promptly"]
 Now put the breach clocks side by side, and the spread is wide.
 [Visual: number 24 hours | Kuwait, telecom and internet providers]
 In Kuwait, telecom and internet providers must report a breach within 24 hours. [Pause]
@@ -540,7 +540,7 @@ They should keep an inventory of every model, with its purpose and risk rating.
 
 [Visual: title Bias testing: once a year, or after a material change]
 Models should be bias-tested, meaning checked for unfair outcomes, once a year, or whenever a model is materially changed. [Pause]
-[Visual: stock bank customer reading a letter at home]
+[Visual: title Disclosures in Arabic and English, and human review]
 The note says disclosures should come in Arabic and English, and customers should be able to ask for a human to review an AI decision.
 
 [Pause]
@@ -603,7 +603,7 @@ Let's put the map to work with two made-up cases. For each, we'll look at which 
 
 [Pause]
 
-[Visual: stock chatbot conversation on a smartphone screen]
+[Visual: title Case 1: a bank chatbot in Dubai]
 First, a bank in Dubai puts an AI chatbot in front of its customers.
 [Visual: title Case one: where does the bank sit?]
 The first question is where the bank sits, because that decides the rulebook.
