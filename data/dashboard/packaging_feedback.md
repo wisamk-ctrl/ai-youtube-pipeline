@@ -12,15 +12,15 @@ Drew the most:
 - OpenAI Revenue Growth Stalls (62)
 
 Drew the least:
+- جي42 تكمل أول مرحلة 200 ميغاواط (11)
 - Jensen Huang's Pay Cut to $1 (10)
-- Neel Nanda Quits Google DeepMind (8)
 - Microsoft Tops 2026 Outage List (8)
 - G42 Completes First 200MW Phase (3)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
 Names in the title (in 3+ Shorts), by median views against 42 overall:
 - Microsoft: 51 over 3 Shorts
-- Outage: 34 over 3 Shorts
+- Outage: 38 over 3 Shorts
 - OpenAI: 20 over 3 Shorts
 
 Watched furthest (average share viewed):
@@ -31,8 +31,8 @@ Watched furthest (average share viewed):
 ## Episodes (9 with retention data)
 
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 137 views, 27% viewed on average, +0 subscribers
-- Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 104 views, 42% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 79 views, 18% viewed on average, +1 subscribers
+- Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 105 views, 42% viewed on average, +0 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 80 views, 18% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 51 views, 7% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 41 views, 13% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 25 views, 12% viewed on average, +0 subscribers
@@ -42,4 +42,4 @@ Watched furthest (average share viewed):
 
 ## Where views come from (28 days)
 
-- YouTube search: 388 of 3138 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 388 of 3137 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
