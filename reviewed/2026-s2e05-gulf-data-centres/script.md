@@ -11,7 +11,7 @@
 
 [Visual: title سلسلة «الذكاء الاصطناعي في الخليج»]
 هاي الحلقة جزء من سلسلة جديدة: «الذكاء الاصطناعي بالخليج».
-[Visual: stock lantern-lit dhows moored before a Gulf skyline at night]
+[Visual: stock low glide down desert highway into a shimmering mirage]
 حلقات عن مين عم يبني الذكاء الاصطناعي بمنطقتنا، وبأي مصاري وشرائح وموديلات وقوانين.
 [Visual: list حلقات السلسلة | الذكاء الاصطناعي السيادي | مراكز البيانات | القوانين | الإمارات | السعودية | الموديلات العربية]
 بلّشنا بالذكاء الاصطناعي السيادي، واليوم مراكز البيانات.
@@ -78,7 +78,7 @@
 
 [Visual: stock fibre optic cables with pulses of light]
 فكرة كمان: المسافة. والتأخير هو الوقت اللي بتاخده البيانات وهي رايحة جاية بين المستخدم والكمبيوتر.
-[Visual: stock programmer watching code run on several monitors]
+[Visual: title التدريب: التأخير لا يهمّ كثيراً، بحسب JLL]
 شركة العقارات جيه إل إل{JLL} بتقول إنه تدريب الذكاء الاصطناعي، يعني تعليم الموديل، ما بيفرق معه إذا في تأخير.
 [Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
 فمواقع التدريب اللي من مية ميغاواط وطالع بتروح للأماكن اللي فيها كهربا متوفّرة.

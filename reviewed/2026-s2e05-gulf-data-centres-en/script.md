@@ -11,7 +11,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 [Visual: title The series: AI in the Gulf]
 This episode is part of a new series, AI in the Gulf.
-[Visual: stock lantern-lit dhows moored before a Gulf skyline at night]
+[Visual: stock low glide down desert highway into a shimmering mirage]
 Episodes on who is building AI in our region, and with what money, chips, models and rules.
 [Visual: list In this series | Sovereign AI | Data centres | The rules | The UAE | Saudi Arabia | Arabic models]
 We started with sovereign AI, and today it's data centres.
@@ -78,7 +78,7 @@ The agency says 950 terawatt-hours is slightly more than Japan's total electrici
 
 [Visual: stock fibre optic cables with pulses of light]
 One more idea: distance. Latency is the delay as data travels between a user and a computer.
-[Visual: stock programmer watching code run on several monitors]
+[Visual: title Training: delay matters little, per JLL]
 The property firm JLL says AI training, the process of teaching a model, does not need low latency.
 [Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
 Training sites of 100 megawatts and above follow available power.
