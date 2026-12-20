@@ -266,7 +266,8 @@ def direct(script: str, items: list[NewsItem], cfg: dict[str, Any], client: anth
                 f"<script>\n{script}\n</script>"}]
         for attempt in (1, 2):
             out = _restore_words(script, _ask(client, model, system, msgs), attempt)
-            problems = check(script, out, items, charts) or wrong_language(out, cfg) or _screen_time(out, cfg, attempt)
+            problems = check(script, out, items, charts) or wrong_language(out, cfg) or \
+                (_screen_time(out, cfg, attempt) + _card_runs(out, cfg, attempt))
             if not problems:
                 log.info("Director: %d shots (attempt %d)", len(extract_shots(out)), attempt)
                 return out
@@ -314,6 +315,23 @@ def _screen_time(directed: str, cfg: dict[str, Any], attempt: int) -> list[str]:
     return [f"the presenter's face is full-frame for {share:.0%} of the runtime; the standard asks for "
             f"{lo:.0%}–{hi:.0%}. {'Add' if share < lo else 'Remove'} [Face] shots accordingly "
             f"(cold open, greeting, outro, one reaction or question per story)"]
+
+
+def _card_runs(directed: str, cfg: dict[str, Any], attempt: int) -> list[str]:
+    """On the first attempt, more than `visuals.max_cards_in_a_row` cards in a row is sent back once (the rule
+    is in config/visual_standard.md; the shot list flags what is left)."""
+    if attempt > 1:
+        return []
+    from pipeline.post.visuals import card_runs
+    limit = int(cfg.get("visuals", {}).get("max_cards_in_a_row", 2))
+    marks = extract_shots(directed)
+    runs = card_runs(marks, limit)
+    if not runs:
+        return []
+    i, n = max(runs, key=lambda r: r[1])
+    return [f"{len(runs)} run(s) of more than {limit} cards in a row (the longest: {n} cards from "
+            f"«{marks[i].payload[:60]}»). After {limit} cards the next shot is a picture: one of our library clips by "
+            "its key, a stock search, a photo or a chart. Keep every card the standard requires (source, figure)"]
 
 
 FIGURE_RE = re.compile(r"[\d٠-٩]")

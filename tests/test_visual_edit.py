@@ -420,7 +420,7 @@ def test_an_arabic_figure_that_starts_with_a_digit_reads_right_to_left():
 def test_director_gets_one_round_of_screen_time_feedback():
     words = " ".join(["كلمة"] * 40) + "."
     all_visual = f"[Visual: title عنوان]\n{words}\n[Visual: title تاني]\n{words}"
-    balanced = f"[Face]\n{words}\n[Visual: title عنوان]\n{words}\n[Visual: title تاني]\n{words}\n[Visual: title تالت]\n{words}\n[Visual: title رابع]\n{words}\n[Visual: title خامس]\n{words}"
+    balanced = f"[Face]\n{words}\n[Visual: title عنوان]\n{words}\n[Visual: title تاني]\n{words}\n[Visual: stock server racks 3]\n{words}\n[Visual: title رابع]\n{words}\n[Visual: title خامس]\n{words}"
     script = "\n".join([words] * 2)
     client = FakeClient([all_visual, all_visual])
     cfg = {"scripting": {"model": "m", "words_per_minute": 130}, "visuals": {"face_share": [0.1, 0.2]}}
@@ -435,7 +435,7 @@ def test_openers_face_mode_accepts_a_face_only_at_the_open_and_sign_off():
     # 2026-12-17: under face_mode openers the 10% floor refused every correct first answer (9 of 13 runs).
     words = " ".join(["كلمة"] * 40) + "."
     short = "كلمة كلمة كلمة."
-    middle = "\n".join(f"[Visual: title عنوان {i}]\n{words}" for i in range(8))
+    middle = "\n".join((f"[Visual: title عنوان {i}]" if i % 2 else f"[Visual: stock server racks {i}]") + f"\n{words}" for i in range(8))
     openers = f"[Face]\n{short}\n{middle}\n[Face]\n{short}"
     script = "\n".join([short] + [words] * 8 + [short])
     visuals_cfg = {"face_share": [0.1, 0.2], "face_share_max": 0.25}
@@ -454,6 +454,31 @@ def test_openers_face_mode_accepts_a_face_only_at_the_open_and_sign_off():
     client = FakeClient([all_face, all_face])
     director.direct(script, [], cfg, client)
     assert client.calls == 2                                         # the upper bound still applies
+
+
+def test_a_third_card_in_a_row_is_sent_back_once_and_flagged_in_the_shot_list():
+    """Founder 2026-12-20: on 6 finished edits, 59% of the time on one unchanged background was planned that way,
+    card after card (W50: three title cards in a row, 25 s, no picture asked for)."""
+    words = " ".join(["كلمة"] * 12)
+    script = "\n".join([words] * 5)
+    cards = f"[Face]\n{words}\n[Visual: title واحد]\n{words}\n[Visual: number 80% | تجربة]\n{words}\n[Visual: title تلاتة]\n{words}\n[Visual: stock server racks]\n{words}"
+    fixed = cards.replace("[Visual: number 80% | تجربة]", "[Visual: stock data center corridor, blue light]")
+    cfg = {"scripting": {"model": "m"}, "visuals": {"face_share": [0.0, 1.0]}}
+    client = FakeClient([cards, fixed])
+    assert director.direct(script, [ITEM], cfg, client) == fixed.strip()
+    assert client.calls == 2                                   # the run of three went back once, with the reason
+    client = FakeClient([cards, cards])
+    assert director.direct(script, [ITEM], cfg, client) == cards.strip() and client.calls == 2   # kept, then flagged
+    assert FakeClient and director.direct(script, [ITEM], cfg, c := FakeClient([fixed])) == fixed.strip() and c.calls == 1
+    roomy = {"scripting": {"model": "m"}, "visuals": {"face_share": [0.0, 1.0], "max_cards_in_a_row": 3}}
+    assert director.direct(script, [ITEM], roomy, c := FakeClient([cards])) == cards.strip() and c.calls == 1
+    S = visuals.Shot
+    shots = [S("visual", "title", "واحد", 0, 5), S("visual", "motion", "house animation", 5, 9), S("visual", "source", "abc", 9, 14),
+             S("visual", "list", "ت | أ | ب", 14, 20), S("visual", "stock", "racks", 20, 25), S("visual", "title", "تاني", 25, 30),
+             S("visual", "number", "1 | x", 30, 35), S("face", "", "", 35, 40), S("visual", "title", "تالت", 40, 45)]
+    assert visuals.card_runs(shots) == [(0, 3)]                 # the house animation after a card does not break the run
+    assert "3 cards in a row from 0s (max 2: put a picture between them)" in visuals.lint(shots, {"face_share": [0, 1]})["warnings"]
+    assert not [w for w in visuals.lint(shots, {"face_share": [0, 1], "max_cards_in_a_row": 3})["warnings"] if "in a row" in w]
 
 
 def test_fallback_keeps_the_face_the_exception_without_cues():
