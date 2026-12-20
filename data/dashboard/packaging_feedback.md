@@ -2,7 +2,7 @@
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (24 with views; median 43 views in the first two days)
+## Shorts (24 with views; median 42 views in the first two days)
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
@@ -12,16 +12,16 @@ Drew the most:
 - OpenAI Revenue Growth Stalls (62)
 
 Drew the least:
-- جي42 تكمل أول مرحلة 200 ميغاواط (11)
 - Jensen Huang's Pay Cut to $1 (10)
+- Neel Nanda Quits Google DeepMind (8)
 - Microsoft Tops 2026 Outage List (8)
 - G42 Completes First 200MW Phase (3)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
-Names in the title (in 3+ Shorts), by median views against 43 overall:
+Names in the title (in 3+ Shorts), by median views against 42 overall:
 - Microsoft: 51 over 3 Shorts
-- OpenAI: 38 over 4 Shorts
 - Outage: 34 over 3 Shorts
+- OpenAI: 20 over 3 Shorts
 
 Watched furthest (average share viewed):
 - OpenAI Revenue Growth Stalls (89%)
@@ -32,11 +32,11 @@ Watched furthest (average share viewed):
 
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 137 views, 27% viewed on average, +0 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 104 views, 42% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 77 views, 18% viewed on average, +1 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 79 views, 18% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 51 views, 7% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 41 views, 13% viewed on average, +1 subscribers
-- What Is Sovereign AI? Why the Gulf Wants Its Own: 24 views, 12% viewed on average, +0 subscribers
-- GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 20 views, 27% viewed on average, +0 subscribers
+- What Is Sovereign AI? Why the Gulf Wants Its Own: 25 views, 12% viewed on average, +0 subscribers
+- GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 21 views, 27% viewed on average, +0 subscribers
 - UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 18 views, 4% viewed on average, +0 subscribers
 - AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 1 views, 38% viewed on average, +0 subscribers
 
