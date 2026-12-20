@@ -4,7 +4,7 @@ release_at: "2026-12-20T13:00:00Z"
 hashtags: ["#AI", "#Anthropic", "#NVIDIA", "#OpenAI", "#ArtificialIntelligence", "#TechNews", "#AINews", "#UAE", "#AIAgents"]
 hashtag_limit: 9
 tags: [Anthropic, Claude, AI risk, OpenAI, AI regulation, G20, sovereign wealth funds, PIF, MGX, NVIDIA, chip export controls, Azure outage, Gemini Helium, Gulf AI, UAE]
-# Drafted 2026-12-19 for the founder to read before Sunday; goes out with the release (scripts/release.py).
+# Approved by the founder 2026-12-20; goes out with the release (scripts/release.py).
 linkedin_post_en: |-
   New episode of AI This Week: Anthropic has delayed training its next big model by at least six weeks, after raising its own risk assessment. OpenAI is pitching a new federal AI agency, four US states are suing nine AI companies, Gulf sovereign funds were in Miami alongside the G20, and Nvidia has paused some chip shipments to China.
 
