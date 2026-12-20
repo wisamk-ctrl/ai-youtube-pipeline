@@ -4131,24 +4131,51 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-20T22:28:46Z",
+        "url": "https://youtube.com/shorts/JC_yg0d1mDk",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts"
+        ],
+        "first_comment": "UgyEQtLr7T0g_zN6QIt4AaABAg"
       },
       "instagram": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-20T22:28:46Z",
+        "media_id": "18132929348486025",
+        "url": "https://www.instagram.com/reel/DhL-qLPKXii/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18114780046906539"
       },
       "facebook": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-20T22:28:46Z",
+        "video_id": "2166146637599745",
+        "url": "https://www.facebook.com/reel/2166146637599745",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "TikTok test until 2026-12-28: no topic, not security/money"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-20T22:28:46Z",
+        "post": "urn:li:ugcPost:7540544397633986560",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7540544397633986560",
+        "cover": "set"
       }
     },
     "after": "2026-12-14-brk-microsoft-azure-indigo-outage-en#1",
-    "after_minutes": 0,
-    "held": "2026-12-19-brk-deepmind-nanda-resigns-en#1 went out Sun 02:28 UTC; one clip per 20 h"
+    "after_minutes": 0
   },
   {
     "id": "2026-12-12-brk-oracle-ai-spending-openai-ar#1",
@@ -4463,6 +4490,6 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-19-brk-deepmind-nanda-resigns-en#1 went out Sun 02:28 UTC; one clip per 20 h"
+    "held": "2026-12-14-brk-microsoft-azure-indigo-outage-ar#1 went out Sun 22:28 UTC; one clip per 20 h"
   }
 ]
