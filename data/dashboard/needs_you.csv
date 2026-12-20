@@ -1,5 +1,4 @@
 kind,item,since,link,latest,latest_at,number
-Fix,"Run failed: render job (workflow_dispatch, phase=score, 2026-s2e06-ai-rules-in-the-gulf)",2026-12-20,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/432,,,432
 Fix,Show at risk,2026-12-18,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/408,,,408
 Fix,Run failed: script job (schedule),2026-12-18,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/401,,,401
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s1e04-open-vs-closed-models)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/317,,,317
