@@ -2091,3 +2091,21 @@ Merged together for one review, two faults appeared that no single branch had.
   gate. `tests/test_x10.py::test_cards_on_one_background_are_said_as_one_long_stretch` pins it.
 - **Lesson:** check what the viewer sees on the rendered file, not what the plan says was placed; a fallback that
   turns a picture into a card changes the picture count without changing the shot count.
+
+## 2026-12-20: three cards in a row read as one long card, and the plan was full of them
+
+- **What happened:** of the time 6 finished edits spent on one unchanged background, 59% (33 of 53 stretches,
+  672 s) was planned that way: the script asked for card after card and no picture. W50's script has 47 title
+  cards against 42 stock shots, with three title cards in a row over 25 s. Counted on the 52 directed scripts in
+  `reviewed/`: 48 hold a run of three or more source, number, title or list cards, 684 runs in all, the longest 31
+  (GITEX wrap, English), 26 (S1 ep 6) and 16 (W51).
+- **Why:** the standard said a concept gets a title card and set no limit on cards in a row. The director's one
+  round of feedback was about the face share only, and the shot list counted "digital shots in a row", where a card
+  and an animation are the same thing. The house animation that takes over from a long card sits on the card's
+  ground, so it does not break the run for the viewer.
+- **Now enforced by:** `visuals.max_cards_in_a_row` (2). `config/visual_standard.md` states the rule; the director's
+  first answer goes back once when it holds a longer run (`_card_runs`, beside the face-share feedback); what is
+  left is flagged in the shot list ("N cards in a row from Ns", `card_runs` in `pipeline/post/visuals.py`).
+  `tests/test_visual_edit.py::test_a_third_card_in_a_row_is_sent_back_once_and_flagged_in_the_shot_list` pins it.
+- **Lesson:** a rule the plan never states cannot be kept by the planner; and count what the viewer sees (cards
+  on one plate), not the kinds the plan names.

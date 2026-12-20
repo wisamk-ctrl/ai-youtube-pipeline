@@ -46,6 +46,10 @@ shot-list check enforces its numbers. Change it here only.
   publisher, the headline and the date. It is the on-screen attribution; never skip it.
 - **Every important figure gets a number card**: the figure counting up, an Arabic label.
 - **A concept or a chapter gets a title card**: a short Arabic phrase, large and calm.
+- **No more than two cards in a row** (founder 2026-12-20; `visuals.max_cards_in_a_row`): source, number, title and
+  list cards sit on one plate, so three in a row read as one long card. After two, the next shot is a picture: one
+  of our library clips by its key, a stock search, a photo or a chart. A concept that has a library clip takes the
+  clip, not a title card.
 - **A tangle of dates or of who-owns-whom gets a chart** (founder 2026-11-30): a timeline or a relationship map,
   drawn from the week's `reviewed/<week>/charts.yaml`, only where the narration is about what the chart shows. It
   builds in (axis then events; boxes then labelled lines) and stays 6–10 s so it can be read; at most once each.

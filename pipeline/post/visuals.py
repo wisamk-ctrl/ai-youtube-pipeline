@@ -239,6 +239,27 @@ HOUSE_EXTRA = ["glowing fiber optic cables, macro",
 
 CHARTS = ("timeline", "map", "list", "gulfmap")  # charts.yaml explainer charts (2026-11-30); list and Gulf map cards build in like one (2026-12-15)
 CARDS = ("source", "number", "title") + CHARTS
+TEXT_CARDS = ("source", "number", "title", "list")   # words on the theme's plate: several in a row read as one card
+
+
+def card_runs(shots: list, limit: int = 2) -> list[tuple[int, int]]:
+    """Runs of more than `limit` text cards in a row, as (index of the first card, cards in the run).
+
+    Founder 2026-12-20: on 6 finished edits, 59% of the time spent on one unchanged background was planned that way,
+    card after card with no picture asked for (W50: three title cards in a row, 25 s). The house animation that
+    takes over from a long card sits on the same ground, so it neither counts nor breaks a run. Works on the
+    script's marks and on the planned shots alike (both have `mode`, `kind` and `payload`)."""
+    out, first, n = [], None, 0
+    for i, s in enumerate(list(shots) + [None]):
+        if s is not None and s.mode != "face" and s.kind in TEXT_CARDS:
+            first, n = (i if first is None else first), n + 1
+        elif s is not None and s.kind == "motion" and "house" in str(s.payload) and first is not None:
+            continue
+        else:
+            if n > limit:
+                out.append((first, n))
+            first, n = None, 0
+    return out
 
 
 def _hold_cards(shots: list[Shot], card_min: float, min_shot: float, chart_min: float | None = None) -> list[Shot]:
@@ -414,6 +435,9 @@ def lint(shots: list[Shot], std: dict[str, Any] | None = None) -> dict[str, Any]
                 warnings.append(f"{s.seconds:.1f}s {s.kind} chart at {s.start:.0f}s (needs {lo_c}s to be read)")
             elif s.seconds > hi_c + 1.5:
                 warnings.append(f"{s.seconds:.0f}s {s.kind} chart at {s.start:.0f}s (max {hi_c}s)")
+    limit = int(std.get("max_cards_in_a_row", 2))
+    for i, n in card_runs(shots, limit):
+        warnings.append(f"{n} cards in a row from {shots[i].start:.0f}s (max {limit}: put a picture between them)")
     kinds = {k: sum(1 for s in shots if s.kind == k) for k in ("source", "number", "title", "stock", "photo", "generated", "motion",
                                                                    "timeline", "map", "list", "gulfmap", "illustration")}
     return {"face_share": round(share, 3), "shots": len(shots), "kinds": kinds,
