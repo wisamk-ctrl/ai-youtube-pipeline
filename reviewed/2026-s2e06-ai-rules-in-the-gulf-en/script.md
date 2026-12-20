@@ -65,7 +65,7 @@ The law firm HFW warns that a "one size fits all" Gulf strategy raises the risk 
 
 [Pause]
 
-[Visual: title Using personal data without consent?]
+[Visual: stock person signing a document with a pen]
 Here's how different they are. Ask a basic question. When can you use someone's personal data without their consent?
 
 [Pause]
@@ -267,9 +267,9 @@ The regulator sent out 601 assessments.
 
 [Pause]
 
-[Visual: title Enforcement in numbers]
+[Visual: stock auditor reviewing documents at a desk]
 That review is one part of a bigger picture. The same firm tracks the DIFC's wider data checks.
-[Visual: title Thematic assessment: one topic, many firms]
+[Visual: stock inspector with a clipboard in an office]
 A thematic assessment is a set of questions on one topic, sent to many firms at once.
 [Visual: number more than 300 + 300 | DIFC inspections and thematic assessments, 2024]
 In 2024, the DIFC ran more than 300 inspections. [Pause] It sent out more than 300 thematic assessments too. [Pause]
@@ -448,7 +448,7 @@ They call on developers and creators to get explicit consent, protect personal d
 Then there's an idea that sounds like diplomacy. [Pause] Data embassies.
 [Visual: title April 2025: draft Global AI Hub Law]
 In April 2025, Saudi Arabia's Communication, Space and Technology Commission released a draft Global AI Hub Law.
-[Visual: title Foreign data, foreign law, Saudi data centres]
+[Visual: stock world map with network connection lines]
 The draft proposes data centres in Saudi Arabia where foreign data is held under a foreign country's law. [Pause]
 [Visual: title An embassy: in one country, under another's rules]
 Think of an embassy: a building in one country, run under another country's rules.
@@ -476,7 +476,7 @@ The firm puts fines at up to 5 million riyals.
 
 [Pause]
 
-[Visual: title Oman: Royal Decree 6/2022]
+[Visual: stock calendar pages turning]
 Oman's law is Royal Decree 6 of 2022. It took effect in February 2023. Its Executive Regulations followed in February 2024.
 [Visual: title Oman: express consent before data leaves]
 According to HFW, people in Oman generally must give express consent before their data leaves the country.
@@ -494,12 +494,12 @@ Elsewhere, it needs case-by-case approval from the authority, or a qualifying co
 
 [Visual: list Kuwait: the main laws | Electronic transactions, 2014 | Cybercrime, 2015]
 In Kuwait, with no general data law, the Chambers guide points to two main laws. [Pause] Electronic transactions, from 2014, and cybercrime, from 2015.
-[Visual: title Kuwait: no general data-location rule]
+[Visual: stock server room technician checking racks]
 Outside a few sectors, the guide says Kuwaiti law does not generally address where data must be stored.
 
 [Pause]
 
-[Visual: title Breach clocks: 24 hours to "promptly"]
+[Visual: stock stopwatch close-up]
 Now put the breach clocks side by side, and the spread is wide.
 [Visual: number 24 hours | Kuwait, telecom and internet providers]
 In Kuwait, telecom and internet providers must report a breach within 24 hours. [Pause]
@@ -603,7 +603,7 @@ Let's put the map to work with two made-up cases. For each, we'll look at which 
 
 [Pause]
 
-[Visual: title Case 1: a bank chatbot in Dubai]
+[Visual: stock chatbot conversation on a smartphone screen]
 First, a bank in Dubai puts an AI chatbot in front of its customers.
 [Visual: title Case one: where does the bank sit?]
 The first question is where the bank sits, because that decides the rulebook.
