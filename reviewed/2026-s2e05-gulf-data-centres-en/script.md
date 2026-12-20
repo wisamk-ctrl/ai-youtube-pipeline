@@ -13,6 +13,9 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 [Section: What a gigawatt of AI means]
 
+[Visual: title Part 1 of 7: What a gigawatt of AI means]
+Part one: what a gigawatt of AI means.
+
 [Visual: stock walking down a data center aisle between server racks]
 First, the basics. A data centre is a building full of computers that run websites, apps and AI. [Pause]
 [Visual: title How is a data centre measured?]
@@ -86,6 +89,9 @@ OpenAI says Stargate UAE, its giant AI computing project in Abu Dhabi, could rea
 That is up to half the world's population.
 
 [Section: The UAE bet: Stargate, Khazna, Microsoft]
+
+[Visual: title Part 2 of 7: The UAE bet]
+Part two: the UAE bet.
 
 [Visual: stock Drone over a Gulf corniche at blue hour]
 Now to the biggest single plan in the region, in Abu Dhabi.
@@ -206,6 +212,9 @@ When little new space arrives and demand keeps growing, the space that exists fi
 
 [Section: Saudi Arabia's HUMAIN and the rest of the Gulf]
 
+[Visual: title Part 3 of 7: Saudi Arabia and the rest of the Gulf]
+Part three: Saudi Arabia and the rest of the Gulf.
+
 [Visual: stock Middle East at night seen from orbit, dawn limb]
 Next, Saudi Arabia, and then a quick tour of the neighbours.
 
@@ -291,6 +300,9 @@ Its UAE region followed in 2022.
 
 [Section: Where the power comes from]
 
+[Visual: title Part 4 of 7: Where the power comes from]
+Part four: where the power comes from.
+
 [Visual: title Where the power comes from]
 So where does all this electricity come from, and who pays for it?
 [Visual: list Power in the region's pitch | Training sites follow power | Abu Dhabi: nuclear, solar, gas]
@@ -340,6 +352,9 @@ So power shapes the map: subsidised prices in Saudi Arabia, solar with batteries
 [Pause]
 
 [Section: Heat, water and resilience]
+
+[Visual: title Part 5 of 7: Heat, water and resilience]
+Part five: heat, water and resilience.
 
 [Visual: title What can go wrong?]
 Now the hard part: what can go wrong. [Pause]
@@ -430,6 +445,9 @@ And both Gulf regions, the UAE and Bahrain, were damaged. A backup kept only in 
 
 [Section: What it means for a business in the region]
 
+[Visual: title Part 6 of 7: What it means for your business]
+Part six: what it means for your business.
+
 [Visual: stock business team meeting in an office with a city view]
 So what does all this mean if you run a business here?
 
@@ -515,6 +533,9 @@ In my experience, it costs far less than rebuilding customers' trust. [Pause]
 So the question for every board is simple: if one building goes dark, does your business keep running?
 
 [Section: The bottom line]
+
+[Visual: title Part 7 of 7: The bottom line]
+And the last part: the bottom line.
 
 [Visual: list Three things to remember | Measured in power | Enormous plans | Heat, water, resilience]
 Three things to remember.

@@ -29,6 +29,9 @@ Quick note: this is information, not legal advice.
 [Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
 Rules change, and the current text is what counts.
 
+[Visual: title Part 1 of 7: One region, many rulebooks]
+Part one: one region, many rulebooks.
+
 [Pause]
 
 [Visual: stock personal data files on a computer screen in an office]
@@ -105,6 +108,9 @@ And not every state has a general law. [Pause] According to a 2026 Chambers prac
 Its data privacy regulation covers telecom and internet providers.
 
 [Section: The UAE, three systems in one country]
+
+[Visual: title Part 2 of 7: The UAE: three systems]
+Part two: the UAE, three systems in one country.
 
 [Visual: stock Drone over a Gulf corniche at blue hour]
 Next, the UAE's three systems, starting with the mainland and a law whose detailed rules are still to come.
@@ -200,6 +206,9 @@ They say plainly: "The guidelines are non-binding."
 [Pause]
 
 [Section: DIFC and ADGM, where AI rules get specific]
+
+[Visual: title Part 3 of 7: DIFC and ADGM]
+Part three: DIFC and ADGM.
 
 [Visual: gulfmap The financial free zones | Dubai | Abu Dhabi]
 So where do the rules actually name AI? [Pause] In the financial free zones.
@@ -338,6 +347,9 @@ Onshore UAE has written visa rules into law.
 But so far it has published no visa-free list and no standard contract clauses.
 
 [Section: Saudi Arabia and the rest of the Gulf]
+
+[Visual: title Part 4 of 7: Saudi Arabia and the rest of the Gulf]
+Part four: Saudi Arabia and the rest of the Gulf.
 
 [Visual: title Saudi Arabia: enforcement under way]
 Now Saudi Arabia, where enforcement is already under way.
@@ -502,6 +514,9 @@ The DIFC says "as soon as practicable." Onshore UAE says "promptly," with the de
 
 [Section: Banks first, the sector rules]
 
+[Visual: title Part 5 of 7: Banks and the sector rules]
+Part five: banks and the sector rules.
+
 [Visual: stock bank building facade in a modern city]
 Now the most detailed AI guidance we found. It is written for banks.
 
@@ -579,6 +594,9 @@ The companies that will feel most at home already know where their data sits, an
 [Pause]
 
 [Section: Two cases: a bank and a hospital]
+
+[Visual: title Part 6 of 7: Two cases: a bank and a hospital]
+Part six: two cases, a bank and a hospital.
 
 [Visual: list Two made-up cases | A bank in Dubai | A hospital in Riyadh]
 Let's put the map to work with two made-up cases. For each, we'll look at which rules apply, not at what anyone should do.
@@ -660,6 +678,9 @@ Two cases, one pattern. The same AI tool meets different rules, depending on whe
 [Pause]
 
 [Section: The bottom line]
+
+[Visual: title Part 7 of 7: The bottom line]
+And the last part: the bottom line.
 
 [Visual: list Three things to remember | No single Gulf AI law | Regulation 10 and the banks | Moving data: the hard part]
 Three things to remember.
