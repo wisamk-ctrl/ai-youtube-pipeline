@@ -39,36 +39,63 @@ def test_the_marker_is_a_shot_kind():
         "visual", "illustration", "a model inside a glass box, an inspector outside")
 
 
-def test_the_request_asks_for_a_vector_in_the_theme_colours_with_no_text_or_people():
+def test_the_default_request_is_the_miniature_model_in_stone_and_brass():
+    body = ill.request_body("a row of small server cabinets where one stands open", load_theme())
+    assert body["model"] == "recraftv4_1_pro_raster" and body["size"] == "16:9" and body["image_format"] == "png"
+    assert "controls" not in body                         # the look is in the recipe, not the violet theme colours
+    for words in ("miniature physical model", "limestone", "brass", "walnut", "never a real landmark",
+                  "without any text, letters, logos, flags or people", "one stands open"):
+        assert words in body["prompt"]
+
+
+def test_the_flat_recipe_still_asks_for_a_vector_in_the_theme_colours():
     theme = load_theme()
-    body = ill.request_body("data kept inside a border", theme)
-    assert body["model"] == "recraftv4_1_vector" and body["size"] == "16:9" and body["n"] == 1
+    body = ill.request_body("data kept inside a border", theme, recipe_name="flat")
+    assert body["model"] == "recraftv4_1_vector" and "image_format" not in body
     assert body["controls"]["background_color"] == {"rgb": ill._rgb(theme.ground)}
-    assert {"rgb": ill._rgb(theme.accent)} in body["controls"]["colors"]
     for rule in ("No text", "no logos", "no real people", "no faces"):
         assert rule in body["prompt"]
-    assert ill.API.endswith("/images/generations/vector")
+    assert ill.API.endswith("/images/generations/vector") and ill.RASTER_API.endswith("/images/generations/raster")
 
 
 def test_a_drawing_is_bought_once_then_served_from_the_cache(tmp_path, monkeypatch):
     monkeypatch.setenv("RECRAFT_API_TOKEN", "t0k")
     monkeypatch.delenv("NO_SPEND", raising=False)
     http, theme = Http(), load_theme()
-    path, bought = ill.fetch("agents passing work along a chain", theme, tmp_path, http=http)
-    assert bought and path.read_text().startswith("<?xml") and http.posts[0][1] == {"Authorization": "Bearer t0k"}
-    again, bought2 = ill.fetch("agents passing work along a chain", theme, tmp_path, http=http)
+    path, bought = ill.fetch("agents passing work along a chain", theme, tmp_path, http=http, recipe_name="flat")
+    assert bought and path.suffix == ".svg" and path.read_text().startswith("<?xml")
+    assert http.posts[0][0] == ill.API and http.posts[0][1] == {"Authorization": "Bearer t0k"}
+    again, bought2 = ill.fetch("agents passing work along a chain", theme, tmp_path, http=http, recipe_name="flat")
     assert again == path and not bought2 and len(http.posts) == 1      # the re-render paid nothing
+
+
+def test_a_miniature_drawing_is_a_png_from_the_raster_endpoint(tmp_path, monkeypatch):
+    monkeypatch.setenv("RECRAFT_API_TOKEN", "t0k")
+    monkeypatch.delenv("NO_SPEND", raising=False)
+    png = b"\x89PNG\r\n\x1a\n" + b"0" * 64
+
+    class PngHttp(Http):
+        def get(self, url, timeout=None):
+            r = Resp(text="")
+            r.content = png
+            return r
+
+    http = PngHttp()
+    path, bought = ill.fetch("a chip on a pedestal", load_theme(), tmp_path, http=http)
+    assert bought and path.suffix == ".png" and path.read_bytes() == png and http.posts[0][0] == ill.RASTER_API
+    page = ill.frame_html(path, 1920, 1080, load_theme())
+    assert "data:image/png;base64," in page and "object-fit:cover" in page   # cropped to 16:9, never stretched
 
 
 def test_no_token_and_test_runs_buy_nothing(tmp_path, monkeypatch):
     http, theme = Http(), load_theme()
     monkeypatch.delenv("RECRAFT_API_TOKEN", raising=False)
     with pytest.raises(RuntimeError, match="RECRAFT_API_TOKEN"):
-        ill.fetch("a capability ceiling", theme, tmp_path, http=http)
+        ill.fetch("a capability ceiling", theme, tmp_path, http=http, recipe_name="flat")
     monkeypatch.setenv("RECRAFT_API_TOKEN", "t0k")
     monkeypatch.setenv("NO_SPEND", "1")
     with pytest.raises(NoSpend):
-        ill.fetch("a capability ceiling", theme, tmp_path, http=http)
+        ill.fetch("a capability ceiling", theme, tmp_path, http=http)            # the default recipe too
     assert http.posts == []
 
 

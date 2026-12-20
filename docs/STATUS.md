@@ -44,8 +44,9 @@ what is queued and released.
   text, logos, flags, people or real landmarks (avoid domes). Exploration uses only Recraft's free daily credits
   (30, reset about 08:30 UTC) through the connector, and never the paid balance. Free-plan images are for choosing,
   never published. Next: day 3 tests the style on five subjects (lawsuit, outage, controls, data-centre deal, AI
-  agent) when the founder writes "Recraft day 3"; then, with their OK, the pipeline default becomes this recipe
-  (Pro model, paid API, about $0.21 a drawing). Paid balance after tests: about 7,580 units.
+  agent) when the founder writes "Recraft day 3". The pipeline default is already this recipe (`visuals.illustrations.
+  recipe: miniature`, V4.1 Pro raster, 2K PNG, $0.21 a drawing, at most 12 a render), so no episode gets the rejected
+  violet drawings. Paid balance after tests: about 7,580 units.
 - **Arabic models blind test** (`experiments/arabic_models/2026-12-16/RESULTS.md`). Round 1: Claude 16 lines, Jais 3
   7B 8, Jais Chat 4, Falcon 0. Round 2 puts Jais Chat on all 30 lines and waits for the founder's picks on the page.
   Claude stays the writer; the wording lessons are in `config/lessons_editorial.md`.

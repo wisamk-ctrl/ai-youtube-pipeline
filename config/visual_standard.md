@@ -107,10 +107,12 @@ shot-list check enforces its numbers. Change it here only.
   `[Visual: list ست طبقات | الشرايح | مراكز البيانات | الكلاود | الموديلات | البيانات | الناس]`.
 - `[Visual: gulfmap <title> | <place> | <place>]` — Gulf places lighting up on a map, e.g.
   `[Visual: gulfmap مواقع خزنة | أبوظبي | دبي | عجمان]`, `[Visual: gulfmap Khazna | Abu Dhabi → Italy | Dubai]`.
-- `[Visual: illustration <English description>]` — a flat vector drawing of the idea the line explains, made by
-  Recraft in the theme's colours (founder 2026-12-18), e.g. `[Visual: illustration an AI model inside a glass box
-  while an outside inspector checks it]`. No real person, company, logo, flag, landmark or written word; never a
-  figure (a number card shows those). For ideas footage cannot film; 3 to 8 an episode, never two in a row.
+- `[Visual: illustration <English description>]` — the idea the line explains, made by Recraft as a miniature
+  architectural model in carved limestone, brushed brass and dark walnut, photographed in soft daylight (founder
+  2026-12-18; look chosen 2026-12-20 over violet-and-gold drawings, which read as generic AI art), e.g.
+  `[Visual: illustration a row of small server cabinets where one stands open with its lights off]`. No real person,
+  company, logo, flag, landmark or written word; never a figure (a number card shows those). For ideas footage
+  cannot film; 3 to 8 an episode, never two in a row.
 - `[Corner: <same forms as Visual>]` — that visual with the presenter in the corner circle (full-screen while the circle is off).
 Each marker sits on its own line directly before the sentence where the shot starts. A shot
 lasts until the next shot marker.

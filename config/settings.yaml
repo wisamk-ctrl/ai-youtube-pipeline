@@ -549,11 +549,13 @@ visuals:
   max_card_seconds: 11        # a source, number or title card may hold this long (W46-en: at 5 the rest went to filler footage)
   chart_min_seconds: 6        # a timeline or map chart (reviewed/<week>/charts.yaml) builds in for ~3 s, then must be read
   chart_max_seconds: 10       # ...and holds at most this long; it is never cut into parts like long footage
-  illustrations:              # [Visual: illustration <what to draw>]: a Recraft vector drawing in the theme's colours
-    enabled: true             # (founder 2026-12-18). Needs the RECRAFT_API_TOKEN secret; without it the shot is a house shot
-    model: recraftv4_1_vector # $0.08 an image, SVG (recraft.ai pricing, 2026-12-18); cached, so a re-render pays nothing
+  illustrations:              # [Visual: illustration <what to draw>]: a Recraft drawing of the idea (founder 2026-12-18)
+    enabled: true             # Needs the RECRAFT_API_TOKEN secret; without it the shot is a house shot
+    recipe: miniature         # founder 2026-12-20: a miniature model in limestone, brass and walnut (V4.1 Pro, 2K PNG,
+                              # $0.21 an image). "flat" is the first violet vector recipe, judged primitive. Cached, so a
+                              # re-render or the 4K final pays nothing (pipeline/post/illustrations.py RECIPES)
     size: "16:9"
-    max_per_episode: 12       # new drawings bought in one render, about $1; past it, house shots
+    max_per_episode: 12       # new drawings bought in one render, about $2.50 at most; past it, house shots
   # theme: house              # the visual tokens (pipeline/post/theme.py); another name loads config/themes/<name>.yaml
   stock:
     providers: [pixabay, pexels, commons]   # every library with a key, in this order (2026-12-15); Pexels stopped issuing keys.

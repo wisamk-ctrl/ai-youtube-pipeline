@@ -1,13 +1,13 @@
 name: recraft-check
 # Is the Recraft token working, and how many API units does it have (GET /v1/users/me, free)? Prints only the
 # balance: never the token, the account's email or its name. With `draw`, also buys one test drawing per subject
-# through pipeline/post/illustrations.py (the episode path: house colours, $0.08 each) and puts the SVGs on the
-# preview-media release as recraft-test-<n>.svg, for the founder to judge before episodes use them.
+# through pipeline/post/illustrations.py (the episode path and its default recipe, the miniature model, $0.21 each)
+# and puts them on the preview-media release as recraft-test-<n>.<png|svg>, for the founder to judge.
 on:
   workflow_dispatch:
     inputs:
       draw:
-        description: "Optional: subjects to draw, separated by | (each costs $0.08)"
+        description: "Optional: subjects to draw, separated by | (each costs $0.21 with the default recipe)"
         default: ""
       spec:
         description: "Optional: recipes to compare, as JSON for scripts/recraft_try.py (at most 8 items; Pro raster $0.21 each)"
@@ -53,10 +53,10 @@ jobs:
           out = Path("recraft-test"); out.mkdir()
           for n, subject in enumerate([s.strip() for s in os.environ["DRAW"].split("|") if s.strip()][:6], 1):
               path, bought = ill.fetch(subject, load_theme(), out / "cache")
-              (out / f"recraft-test-{n}.svg").write_bytes(path.read_bytes())
+              (out / f"recraft-test-{n}{path.suffix}").write_bytes(path.read_bytes())
               print(f"{n}: {'bought' if bought else 'cached'} · {subject[:80]}")
           EOF
-          gh release upload preview-media recraft-test/recraft-test-*.svg --clobber
+          gh release upload preview-media recraft-test/recraft-test-* --clobber
       - if: inputs.spec != ''
         env:
           RECRAFT_API_TOKEN: ${{ secrets.RECRAFT_API_TOKEN }}
