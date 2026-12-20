@@ -1,5 +1,5 @@
 {
- "next": 13,
+ "next": 14,
  "comments": {
   "youtube:UgxwLazuvvx-ISjSPr14AaABAg": {
    "platform": "youtube",
@@ -211,6 +211,22 @@
    "theme": "none",
    "note": "",
    "draft": ""
+  },
+  "youtube:UgwBCsSZ5vqxZTLoFzl4AaABAg": {
+   "platform": "youtube",
+   "id": "UgwBCsSZ5vqxZTLoFzl4AaABAg",
+   "post": "iej4DoLraeA",
+   "author": "@QuantumOud",
+   "text": "الذكاء الاصطناعي يفك ما بناه البشر  أعتقد أن التشفير ما بعد الكمّي ضرورة مو خيار، واللي ينتظر 2027 بتأخر. الإمارات أثبتت إنها تتحرك قبل الأزمات مو بعدها  #الأمن_السيبراني #الذكاء_الاصطناعي",
+   "at": "2026-12-19T13:02:59Z",
+   "likes": 1,
+   "answered": true,
+   "held": false,
+   "url": "https://www.youtube.com/watch?v=iej4DoLraeA&lc=UgwBCsSZ5vqxZTLoFzl4AaABAg",
+   "on": "أنثروبيك تكتشف ثغرات بالتشفير #Shorts",
+   "n": 13,
+   "seen": "2026-12-20",
+   "status": "answered"
   }
  },
  "themes": {}
