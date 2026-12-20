@@ -9,10 +9,10 @@ By the end, you'll understand what a gigawatt of AI means, who is building it, a
 [On-Screen Text: Recorded 22 December 2026]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
-[Visual: title The series: AI in the Gulf, 7 episodes]
+[Visual: title The series: AI in the Gulf]
 This episode is part of a new series, AI in the Gulf.
 [Visual: stock lantern-lit dhows moored before a Gulf skyline at night]
-Seven episodes on who is building AI in our region, and with what money, chips, models and rules.
+Episodes on who is building AI in our region, and with what money, chips, models and rules.
 [Visual: list In this series | Sovereign AI | Data centres | The rules | The UAE | Saudi Arabia | Arabic models]
 We started with sovereign AI, and today it's data centres.
 Still to come: the rules, who's who in the UAE, Saudi Arabia's build-out, Arabic AI models, and the rest of the Gulf.
