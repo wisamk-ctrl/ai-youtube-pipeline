@@ -1,4 +1,4 @@
-# Where this channel's viewers leave in the first minute (2026-12-19)
+# Where this channel's viewers leave in the first minute (2026-12-20)
 
 Data from YouTube's retention curves for our own episodes, not instructions. Use it when writing the opening: the hook, the welcome and the hand-over to the first story. It never outranks the facts or the style guide.
 
