@@ -9,7 +9,7 @@ Drew the most:
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
 - Google Launches Gemini Titanium (92)
-- OpenAI Revenue Growth Stalls (62)
+- Neel Nanda Quits Google DeepMind (67)
 
 Drew the least:
 - جي42 تكمل أول مرحلة 200 ميغاواط (11)
