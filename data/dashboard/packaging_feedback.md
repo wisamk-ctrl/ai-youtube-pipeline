@@ -9,7 +9,7 @@ Drew the most:
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
 - Google Launches Gemini Titanium (92)
-- Neel Nanda Quits Google DeepMind (67)
+- Neel Nanda Quits Google DeepMind (87)
 
 Drew the least:
 - جي42 تكمل أول مرحلة 200 ميغاواط (11)
@@ -30,11 +30,11 @@ Watched furthest (average share viewed):
 
 ## Episodes (9 with retention data)
 
-- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 137 views, 27% viewed on average, +0 subscribers
-- Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 110 views, 42% viewed on average, +0 subscribers
+- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 138 views, 27% viewed on average, +0 subscribers
+- Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 112 views, 42% viewed on average, +0 subscribers
 - خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 83 views, 18% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 51 views, 7% viewed on average, +1 subscribers
-- حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 41 views, 13% viewed on average, +1 subscribers
+- حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 42 views, 13% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 25 views, 12% viewed on average, +0 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 21 views, 27% viewed on average, +0 subscribers
 - UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 18 views, 4% viewed on average, +0 subscribers
