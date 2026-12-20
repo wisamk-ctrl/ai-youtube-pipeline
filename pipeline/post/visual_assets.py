@@ -1961,18 +1961,19 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         why = "illustrations are off (visuals.illustrations.enabled)"
                     elif bought["n"] >= int(iv.get("max_per_episode", 12)):
                         why = f"over the episode's cap of {iv.get('max_per_episode', 12)} new illustrations"
-                    svg = None
+                    drawing = None
                     if not why:
                         try:
-                            svg, paid = ill.fetch(s.payload, theme, media_cache("illustrations"),
-                                                  size=str(iv.get("size", "16:9")), model=str(iv.get("model", ill.MODEL)))
+                            drawing, paid = ill.fetch(s.payload, theme, media_cache("illustrations"),
+                                                      size=str(iv.get("size", "16:9")), model=iv.get("model") or None,
+                                                      recipe_name=str(iv.get("recipe", ill.DEFAULT_RECIPE)))
                             bought["n"] += int(paid)
                         except Exception as exc:  # noqa: BLE001 — no token, a refusal, a timeout: the house shot
                             why = f"illustration not made: {str(exc)[:200]}"
-                    if svg is None:
+                    if drawing is None:
                         clips[n] = house(n, s, secs, dest, s.payload, why)
                     else:
-                        page = ill.page_html(svg.read_text(encoding="utf-8"), w, h, theme)
+                        page = ill.frame_html(drawing, w, h, theme)
                         png = renderer.still(page, work / f"shot_{n:03d}_illustration.png")
                         clips[n] = still_clip(png, secs, dest, w, h, fps, push=0.06)
                         s.notes.append("illustration (Recraft)" + (", bought" if paid else ", from the cache"))
