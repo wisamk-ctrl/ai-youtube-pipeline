@@ -3,6 +3,7 @@
 Reads a JSON spec from $SPEC (the recraft-check workflow's `spec` input):
 
     {"refs": [{"url": "<our B-roll mp4>", "at": 5}, ...],          # optional: style references from our own clips
+     "refsets": {"warm": [...]},                                     # optional: more named sets (item "refs": "warm")
      "items": [{"name": "lawsuit-houseref", "model": "recraftv4_1_pro_raster", "refs": true,
                 "prompt": "..."}, ...]}
 
@@ -48,10 +49,14 @@ def main() -> int:
     token = os.environ["RECRAFT_API_TOKEN"]
     out = Path("recraft-try")
     out.mkdir(exist_ok=True)
-    refs: list[str] = []
+    # "refs" is one set; "refsets" names several ({"house": [...], "warm": [...]}) and an item picks one by name
+    sets = dict(spec.get("refsets", {}))
+    if spec.get("refs"):
+        sets.setdefault("house", spec["refs"])
+    frames: dict[str, list[str]] = {}
     with tempfile.TemporaryDirectory() as tmp:
-        for r in spec.get("refs", [])[:5]:
-            refs.append(frame_data_url(r["url"], float(r.get("at", 5)), Path(tmp)))
+        for name, clips in sets.items():
+            frames[name] = [frame_data_url(r["url"], float(r.get("at", 5)), Path(tmp)) for r in clips[:5]]
     total = 0
     for item in spec["items"][:MAX_ITEMS]:
         model = item.get("model", "recraftv4_1_pro_raster")
@@ -60,8 +65,12 @@ def main() -> int:
             body["controls"] = ill.palette(load_theme())
         if not model.endswith("_vector"):
             body["image_format"] = "png"
-        if item.get("refs") and refs:
+        refs = frames.get("house" if item.get("refs") is True else str(item.get("refs") or ""), [])
+        if refs:
             body["style_reference_urls"] = refs
+        for k in ("style_match", "random_seed"):      # e.g. "precise": follow our frames more closely (V4.1)
+            if k in item:
+                body[k] = item[k]
         r = requests.post(API, headers={"Authorization": f"Bearer {token}"}, json=body, timeout=300)
         if not r.ok:
             print(f"{item['name']}: refused {r.status_code}: {r.text[:300]}")
@@ -73,7 +82,8 @@ def main() -> int:
         (out / f"recraft-try-{safe(item['name'])}.{ext}").write_bytes(got.content)
         units = int(data.get("credits", 0))
         total += units
-        print(f"{item['name']}: {model}{' + our style refs' if body.get('style_reference_urls') else ''} · {units} units")
+        print(f"{item['name']}: {model}{' + style refs ' + str(item.get('refs')) if refs else ''}"
+              f"{' (' + item['style_match'] + ')' if 'style_match' in item else ''} · {units} units")
     print(f"Total: {total} units (${total / 1000:.2f})")
     return 0
 
