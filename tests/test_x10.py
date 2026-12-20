@@ -129,6 +129,43 @@ def test_black_and_still_stretches_are_found_and_five_seconds_of_black_holds():
     assert m["frames"] == 30
 
 
+def plate(words: int, level: int = 60) -> np.ndarray:
+    """One frame of a card: a flat plate with a block of 'words' whose place depends on `words`."""
+    f = np.full((media.FRAME_H, media.FRAME_W), level, dtype=np.uint8)
+    f[10:18, 6 + words * 4: 30 + words * 4] = 230
+    return f
+
+
+def test_cards_on_one_background_are_said_as_one_long_stretch():
+    """2026-12-20: the 18 Dec Anthropic breaking episode opened with 24 s of violet cards (a number card and two
+    photo shots that fell back to name cards). No frame stood still, so nothing said it; measured on 7 edits, 45% of
+    the runtime sat in such stretches."""
+    fr = moving(30)
+    for k in range(8, 15):                               # seven samples, each a different card on one plate
+        fr[k] = plate(k % 4)
+    recs = [{"n": n, "mode": "visual", "kind": "title", "start": 20 + 5 * (n - 1), "end": 25 + 5 * (n - 1), "seconds": 5,
+             "payload": "x"} for n in (1, 2, 3)]
+    found, m = media.picture(fr, recs, skip=[], sting=None)
+    same = [f for f in found if "One background" in f["problem"]]
+    assert [f["problem"] for f in same] == ["One background for about 15 s: 3 shots change only what is written on it."]
+    assert same[0]["at"] == 20.0 and not same[0]["gate"] and m["same_background_s"] == 15.0
+    assert not [f for f in found if "stands still" in f["problem"]]
+    # the presenter on camera keeps one background on purpose
+    face = [{"n": 1, "mode": "face", "kind": "", "start": 18, "end": 40, "seconds": 22, "payload": ""}]
+    assert not [f for f in media.picture(fr, face, skip=[], sting=None)[0] if "One background" in f["problem"]]
+    # four samples (7.5 s) are under the line; different pictures are never one background
+    short = moving(30)
+    for k in range(8, 12):
+        short[k] = plate(k % 4)
+    assert not [f for f in media.picture(short, [], skip=[], sting=None)[0] if "One background" in f["problem"]]
+    assert not media.same_background(moving(12)).any()
+    # a picture that stands still is said once, by the check that already says it
+    frozen = moving(30)
+    frozen[12:19] = frozen[12]
+    problems = [f["problem"] for f in media.picture(frozen, [], skip=[], sting=None)[0]]
+    assert sum("stands still" in p for p in problems) == 1 and not any("One background" in p for p in problems)
+
+
 def test_the_same_clip_twice_is_a_repeat_but_a_split_shot_is_not():
     fr = moving(40)
     recs = [{"n": 1, "mode": "visual", "kind": "stock", "start": 0, "end": 5, "seconds": 5, "asset": "a.mp4", "payload": "x"},

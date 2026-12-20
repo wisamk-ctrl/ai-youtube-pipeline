@@ -6,8 +6,8 @@ the rest, so the checks are the same on every run and every test can feed them m
 Sound: loudness (EBU R128 integrated, range, true peak), dead air in the mix, the voice's pauses, the joins between
 voice chunks (gap and level jump, from voice_joins.json) and the music bed under the voice (the mix's level in the
 voice's pauses against the voice).
-Picture: one small grey frame every 2.5 s (`EVERY`), for black stretches, a picture standing still, and shots that
-show the same picture twice; card reading time from shots.json.
+Picture: one small grey frame every 2.5 s (`EVERY`), for black stretches, a picture standing still, one background
+held while only the words on it change, and shots that show the same picture twice; card reading time from shots.json.
 Words: the captions against the approved script, what Whisper heard against the script (scripts/transcript_report.py),
 and the delivery pace per section.
 
@@ -234,6 +234,26 @@ def ahash(img: np.ndarray) -> np.ndarray:
     return (small > small.mean()).ravel()
 
 
+SAME_BACKGROUND_S = 10.0     # seconds on one background before it is said (five sampled frames)
+CELL_STEP = 8                # grey levels a cell of the 16x9 grid must move to count as changed
+CELL_SHARE = 0.5             # at most this share of the cells changed: the background is the same one
+
+
+def same_background(fr: np.ndarray) -> np.ndarray:
+    """For each pair of neighbouring frames: is it the same background (bool array, one shorter than `fr`)?
+
+    A card whose words change moves the cells under the words and leaves the plate; a cut to another picture moves
+    nearly all of them. Measured on 7 finished edits (2026-12-20, 73 minutes) against a cut detector: all 66 of its
+    stretches over 12 s were found, plus 8 of 10 to 12 s."""
+    n = len(fr)
+    if n < 2:
+        return np.zeros(0, dtype=bool)
+    h, w = fr.shape[1:]
+    cells = fr[:, : h - h % 9, : w - w % 16].reshape(n, 9, (h - h % 9) // 9, 16, (w - w % 16) // 16).mean(axis=(2, 4))
+    changed = (np.abs(np.diff(cells, axis=0)) > CELL_STEP).reshape(n - 1, -1).mean(axis=1)
+    return changed <= CELL_SHARE
+
+
 def picture(fr: np.ndarray, recs: list[dict[str, Any]], skip: list[tuple[float, float]],
             sting: tuple[float, float] | None, every: float = EVERY) -> tuple[list[dict], dict]:
     """Black stretches, a picture standing still, and two shots showing the same picture."""
@@ -269,6 +289,34 @@ def picture(fr: np.ndarray, recs: list[dict[str, Any]], skip: list[tuple[float, 
             continue
         out.append(F("picture", "minor", f"The picture stands still for about {b - a:.0f} s.",
                      "Cards hold 5 s, then motion: give this stretch a moving shot.", at=a))
+    # One background, only what is written on it changes (2026-12-20). A run of cards on one plate, or a photo
+    # and a stock shot that both fell back to a name card, reads as one long card: no frame stands still, so the
+    # check above passes it. Sampled every 2.5 s, five frames in a row on one background are at least 10 s.
+    still = [(f["at"], f["at"] + float(f["problem"].split("about ")[1].split(" s")[0]))
+             for f in out if "stands still" in f["problem"]]
+    faces = [(to_final(r["start"], sting), to_final(r["end"], sting)) for r in recs if r.get("mode") == "face"]
+    same = same_background(fr)
+    # the presenter on camera keeps one background on purpose; the sting and the end card are their own pictures.
+    # The opening counts: the first second is skipped for black, not for this (the episode this was written for
+    # opened with 24 s of cards)
+    apart = faces + [w for w in skip if w[0] > 0]
+    for k in range(len(same)):
+        if same[k] and not outside((k + 0.5) * every, apart):
+            same[k] = False
+    total = 0.0
+    for i, j in runs(same):
+        a, b = i * every, j * every
+        if b - a < SAME_BACKGROUND_S or means[i] < 10:
+            continue
+        if any(min(b, y) - max(a, x) >= (b - a) / 2 for x, y in still):
+            continue                                # already reported as a picture standing still
+        inside = sum(1 for r in recs if a - 0.5 <= to_final(r["start"], sting) < b)
+        total += b - a
+        out.append(F("picture", "minor", f"One background for about {b - a:.0f} s"
+                     + (f": {inside} shots change only what is written on it." if inside > 1 else "."),
+                     "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+                     at=a))
+    m["same_background_s"] = round(total, 1)
     # The same picture in two shots (footage and photos only; the house animation is the filler check's job)
     looks = []
     for r in recs:
