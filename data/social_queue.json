@@ -4217,7 +4217,8 @@
       }
     },
     "after": "2026-12-12-brk-oracle-ai-spending-openai-en#1",
-    "after_minutes": 0
+    "after_minutes": 0,
+    "held": "2026-12-14-brk-microsoft-azure-indigo-outage-ar#1 went out Sun 22:28 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-12-brk-copilot-data-deadline-ar#1",
