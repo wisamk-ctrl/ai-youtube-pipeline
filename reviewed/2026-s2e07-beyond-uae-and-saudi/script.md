@@ -27,7 +27,7 @@
 [Visual: stock Doha West Bay skyline at night]
 أول محطة: قطر. بتدفع مبالغ كبيرة، وكمان بتبني موديل عربي إلها.
 
-[Visual: stock researchers working at computers in a lab]
+[Visual: stock research laboratory team]
 استراتيجية قطر الوطنية للذكاء الاصطناعي بلّشت من مختبر أبحاث.
 [Visual: stock research team discussing a plan around a table]
 كيو سي آر آي{QCRI}، معهد قطر لبحوث الحوسبة، كتب الخطة، والحكومة أعلنتها بتشرين الأول 2019. [Pause]
@@ -44,7 +44,7 @@
 
 [Visual: number 9 مليارات ريال | حزمة الحوافز الرقمية في قطر، أيار 2024]
 بأيار 2024، [Pause] سعادة محمد بن علي المناعي، وزير الاتصالات وتكنولوجيا المعلومات القطري، حكى عن حزمة حوافز رقمية بتسع مليار ريال. [Pause]
-[Visual: stock startup founders working in a modern office]
+[Visual: stock startup team office]
 وذكر كمان صندوق بمليار دولار لرواد الأعمال بالمنطقة.
 
 [Pause]
@@ -73,9 +73,9 @@
 
 [On-Screen Text: تقييم Anthropic، حسب جهاز قطر للاستثمار: 183 مليار دولار (أيلول 2025) · 965 مليار دولار (أيار 2026)]
 
-[Visual: stock investors meeting in a glass boardroom]
+[Visual: title صندوق الثروة يشتري حصصاً في شركات الذكاء الاصطناعي]
 وصندوق الثروة كمان بيشتري حصص بشركات الذكاء الاصطناعي.
-[Visual: stock AI chatbot conversation on a laptop screen]
+[Visual: number 3 جولات | متتالية في Anthropic، حسب QIA]
 وبيقول إنه شارك بتلات جولات تمويل ورا بعض بأنثروبيك{Anthropic}، الشركة اللي بتعمل كلود{Claude}.
 [Visual: number 965 مليار دولار | تقييم Anthropic، أيار 2026، حسب QIA]
 وآخر جولة، بأيار 2026، [Pause] قيّمت أنثروبيك بتسعمية وخمسة وستين مليار دولار، بأرقام الصندوق نفسه.
@@ -103,7 +103,7 @@
 الأصغر، بسبع مليار باراميتر، [Pause] انبنى من الصفر على حوالي تريليون توكن. [Pause]
 [Visual: source b56e1a3828]
 والأكبر، بتسع مليار، انبنى على جيما{Gemma}، الموديل المفتوح من غوغل{Google}.
-[Visual: stock Arabic speech-to-text app on a smartphone]
+[Visual: stock concentric voice waveform rings flowing into a glass AI core]
 والمنصة فيها كمان أداة بتحوّل الحكي لكلام مكتوب، بكذا لهجة عربية، وخدمة بتربط الجواب بمصدره، وبتساعد بالتأكّد من المعلومات.
 
 [Pause]
@@ -138,7 +138,7 @@
 وبي دبليو سي بتذكر كمان خدمات أزور أوبن إيه آي{Azure OpenAI} اللي إجت لقطر مع الوزارة، وشغّالة على GPU، الشرايح اللي بتشغّل الذكاء الاصطناعي.
 [Visual: number 26 ميغاواط | قدرة Syntys التقنية العاملة في قطر، 2026]
 والقدرة المحلية كمان بتكبر. بي دبليو سي بتقول إنه سينتيس{Syntys}، شركة الداتا سنترات تبع أوريدو{Ooredoo}، أعلنت عن ستة وعشرين ميغاواط قدرة تقنية شغّالة بقطر. [Pause]
-[Visual: stock electrical switchgear room inside a data center]
+[Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 والميغاواط بيقيس قديش كهربا بتقدر الأجهزة بالداتا سنتر تسحب.
 [Visual: number 84 بالمئة | من المديرين التنفيذيين في قطر لديهم خريطة طريق للذكاء الاصطناعي، حسب PwC]
 وباستطلاع بي دبليو سي نفسها، أربعة وتمانين بالمية من الرؤساء التنفيذيين القطريين اللي سألتهم قالوا إنه عندهم خريطة طريق محدّدة للذكاء الاصطناعي.
@@ -208,17 +208,17 @@
 
 [Pause]
 
-[Visual: stock draft policy documents on a desk, close-up]
+[Visual: title استراتيجية الكويت للذكاء الاصطناعي: ما زالت مسودة]
 وبالقوانين، في موقع متابعة اسمه خريطة تنظيم الذكاء الاصطناعي{AI Regulation Map}. وبيقول إنه استراتيجية الكويت الوطنية للذكاء الاصطناعي كانت لسّا مسوّدة، لحد تشرين التاني 2026. [Pause]
 [Visual: title لا قانون خاص بالذكاء الاصطناعي]
 وما لقى أي قانون خاص بالذكاء الاصطناعي بيفرض التزامات. [Pause]
-[Visual: stock business licence papers being stamped]
+[Visual: title خدمات الذكاء الاصطناعي: نشاط تجاري يحتاج ترخيصاً، 2026]
 بس قرار وزاري سنة 2026 خلّى خدمات الذكاء الاصطناعي نشاط تجاري بدّه رخصة.
 [Visual: title سيترا: دليل لتبنّي الذكاء الاصطناعي]
 وموقع المتابعة بيذكر إنه سيترا نشرت دليل لتبنّي الذكاء الاصطناعي بالكويت.
 [Visual: title لجنة التوجيه: لم تُشكَّل بعد]
 وبيذكر كمان إنه لجنة التوجيه العليا اللي بتقترحها المسوّدة، لسّا ما تشكّلت.
-[Visual: stock empty legislative chamber with rows of seats]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 ومشروع قانون لإنشاء هيئة عامة للذكاء الاصطناعي سقط، لما انحلّ مجلس الأمة بأيار 2024.
 
 [Pause]
@@ -227,7 +227,7 @@
 البحرين بلّشت بالقوانين.
 [Visual: title السياسة الوطنية لاستخدام الذكاء الاصطناعي]
 بتموز 2025، هيئة المعلومات والحكومة الإلكترونية أطلقت السياسة الوطنية لاستخدام الذكاء الاصطناعي.
-[Visual: stock printed ethics guidelines on a conference table]
+[Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
 وتبنّت كمان الدليل الاسترشادي لمجلس التعاون الخليجي، عن أخلاقيات استخدام الذكاء الاصطناعي.
 
 [Pause]
@@ -245,7 +245,7 @@
 
 [Visual: title عُمان: قطع وطنية، قطعة قطعة]
 وسلطنة عُمان بتبني قطع وطنية إلها، قطعة قطعة.
-[Visual: stock government officials at a technology programme meeting]
+[Visual: stock officials meeting table]
 بأيلول 2024، [Pause] أطلقت برنامج وطني للذكاء الاصطناعي، بيمشي لحد 2026.
 [Visual: number أول 50 | هدف سلطنة عُمان في مؤشر جاهزية الحكومات للذكاء الاصطناعي]
 وهدفه يحطّ السلطنة بين أول خمسين دولة بمؤشر جاهزية الحكومات للذكاء الاصطناعي. وهاد المؤشر بيقيس قديش الحكومات جاهزة للذكاء الاصطناعي.
@@ -260,7 +260,7 @@
 بأيلول 2025، سلطنة عُمان أعلنت عن معين{MueenAI}، موديل لغوي عُماني، عشان يدعم المؤسسات الحكومية.
 [Visual: stock open data on a laptop, coding close-up]
 وأعلنت كمان عن استوديو للذكاء الاصطناعي، وبوابة وطنية للبيانات المفتوحة.
-[Visual: stock government, business and university people at a workshop table]
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 والاستوديو فكرته يجمع الحكومة والقطاع الخاص والجامعات مع بعض.
 
 [Pause]
@@ -295,7 +295,7 @@
 المجلس الوطني للذكاء الاصطناعي بمصر أطلق النسخة التانية من استراتيجيته الوطنية. [Pause] وبتغطّي من 2025، [Pause] لحد 2030.
 [Visual: title ست ركائز، 21 مبادرة]
 الاستراتيجية فيها ست ركائز، من الحوكمة والبيانات، للبنية التحتية والمواهب. [Pause] وفيها واحد وعشرين مبادرة.
-[Visual: stock Arabic text dataset on a computer screen]
+[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
 ومن مبادراتها موديلات ذكاء اصطناعي وطنية، ومجموعات بيانات عربية.
 [Visual: stock data center building under construction]
 وفيها كمان داتا سنتر وطني للذكاء الاصطناعي، ونظام وطني لشهادات الذكاء الاصطناعي.
@@ -327,7 +327,7 @@
 
 [Pause]
 
-[Visual: stock AI language model text generation animation]
+[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
 والمسؤولين قالوا إنه كرنك بيتصدّر الموديلات العربية بفئة الموديلات اللي حجمها من تلاتين لأربعين مليار باراميتر.
 [Visual: title سُمّي على اسم معبد الكرنك في الأقصر]
 واسمه جاي من معبد الكرنك بالأقصر.
@@ -355,7 +355,7 @@
 وبيقدر يشتغل جوّا داتا سنترات محلية.
 [Visual: stock developer downloading a model on a laptop]
 وفي نسخة مجانية منه على هاغينغ فيس{Hugging Face}، مكتبة عامة لموديلات الذكاء الاصطناعي.
-[Visual: stock citizen using a government services app on a laptop]
+[Visual: title مصر الرقمية: أدوات ذكاء اصطناعي ومحرّكات للصحة]
 وبنفس المناسبة بالقاهرة، مصر عرضت كمان أدوات ذكاء اصطناعي بمنصة مصر الرقمية، ومحرّكات ذكاء اصطناعي للصحة مبنية محلياً.
 
 [Pause]
@@ -377,12 +377,12 @@
 وتقرير المتابعة لسنة 2025، [Pause] عدّ أربعطعش مشروع خلصوا. [Pause] وتمانية وعشرين كانوا لسّا ماشيين.
 [Visual: title 42 = 14 مكتملاً + 28 قيد التنفيذ]
 فرقم الاتنين وأربعين بدّه انتباه. [Pause] حسب تقرير 2025، هو المجموعتين مع بعض: اللي خلص، واللي لسّا بينبنى.
-[Visual: stock project manager reviewing a progress chart with a team]
+[Visual: stock team meeting whiteboard]
 ونفس الإشي بنسبة الاتنين وستين بالمية: مش كلها مشاريع خلصت.
 
 [Pause]
 
-[Visual: stock students using an online learning platform on laptops]
+[Visual: title التعليم، الكهرباء، مياه المزارع، المرور]
 والمشاريع عملية: منصة سراج للتعليم، وتوقّع الأحمال على شبكة الكهربا، وتوفير المي بالمزارع، وإدارة السير بالذكاء الاصطناعي.
 [Visual: title ستة قطاعات ذات أولوية]
 والقطاعات اللي إلها أولوية: التعليم، والطاقة، والمي، والزراعة، والخدمات الحكومية، والنقل.
@@ -402,7 +402,7 @@
 
 [Pause]
 
-[Visual: stock engineers reviewing a finished project on site]
+[Visual: stock team working laptops]
 طيب، شو المشترك بين مصر والأردن؟ [Pause] الاتنين مراهنين عالناس والمشاريع اللي بتخلص، أكتر من الداتا سنترات العملاقة.
 [Visual: stock project team updating a progress board in an office]
 والأردن بيعدّ مشاريعه قدّام الكل.
@@ -448,7 +448,7 @@
 والخطة بتعمل كمان صندوق وطني لأبحاث الذكاء الاصطناعي، بعشر مليار ليرة على الأقل. [Pause] وصندوق نمو للذكاء الاصطناعي بخمسطعش مليار ليرة.
 [Visual: title بيئات تجريبية في خمسة قطاعات على الأقل]
 وناوية تعمل بيئات تجريبية معزولة، بخمس قطاعات على الأقل.
-[Visual: stock engineers testing software in a controlled lab environment]
+[Visual: stock gem-like cores pass four colour-lit inspection machines, gold seals]
 والبيئة التجريبية المعزولة بتخلّي الشركات تجرّب ذكاء اصطناعي جديد تحت إشراف الجهة المنظّمة، قبل ما ينزل عالسوق.
 
 [Pause]
@@ -464,7 +464,7 @@
 
 [Visual: stock programmers writing code in a Turkish tech office]
 وتركيا كمان بتبني موديلاتها، وبعضها بتشارك فيه شركات دفاع.
-[Visual: stock open-source code repository on a laptop screen]
+[Visual: stock bead lattice in glass vault beside open lattice sharing gold beads]
 تي ثري إيه آي{T3 AI}، من مؤسسة تي ثري{T3 Foundation} وشركة الدفاع بايكار{Baykar}، نزل كنسخة تجريبية مفتوحة المصدر، بتموز 2025.
 [Visual: number 1,792 متطوّعاً | ساهموا في T3 AI]
 واشتغل عليه ألف وسبعمية واتنين وتسعين متطوّع.
@@ -486,11 +486,11 @@
 
 [Pause]
 
-[Visual: stock defence technology engineers at computer workstations]
+[Visual: title هافلسان: منصة MAIN]
 وهافلسان{HAVELSAN}، شركة تركية لتكنولوجيا الدفاع، عندها منصة اسمها ماين{MAIN}.
 [Visual: number 9 مليارات باراميتر | نموذج مركّز على التركية في منصة MAIN التابعة لـHAVELSAN]
 وفيها موديل مركّز عالتركي، بتسع مليار باراميتر.
-[Visual: stock software developers testing a new AI model]
+[Visual: title «بيلغه»: فتحه للمطوّرين لم يتأكّد رسمياً بعد]
 وبتشرين التاني 2026، [Pause] الوزير قال إنه أول نسخة من بيلغه{BİLGE}، موديل تركي محلي، رح تنفتح للمطوّرين قريباً. [Pause] ولحد بداية كانون الأول، ما لقينا أي تأكيد رسمي إنها انفتحت. [Pause]
 [Visual: title مراكز بيانات أنقرة: 2028]
 والداتا سنترات تبع تركسيل{Turkcell} وغوغل كلاود{Google Cloud} بأنقرة، متوقّع تشتغل بالكامل لحد 2028.
@@ -525,7 +525,7 @@
 
 [Pause]
 
-[Visual: stock university AI research institute lab with students]
+[Visual: title الجزري: شبكة معاهد للذكاء الاصطناعي]
 والشغل ماشي عن طريق شبكة معاهد ذكاء اصطناعي اسمها الجزري{JAZARI}.
 [Visual: title الجزري: ROOT · مدن ذكية · تكنولوجيا التعليم · الصناعة]
 منها الجزري روت{JAZARI ROOT}، ومعاهد للمدن الذكية، وتكنولوجيا التعليم، والصناعة.
@@ -542,9 +542,9 @@
 ومنها مجمّع مخطّط بمدينة الداخلة، لحد خمسمية ميغاواط، عالطاقة المتجدّدة.
 [Visual: number 50 ميغاواط | مركز بيانات مخطّط في الرباط مع سحابة سيادية]
 وفي كمان داتا سنتر مخطّط بالرباط، بخمسين ميغاواط، مع كلاود سيادي، يعني كلاود بيضل تحت سيطرة الدولة.
-[Visual: stock technology partners meeting in a conference room]
+[Visual: title الشركاء: Mistral AI · Oracle · Nokia · Orange Business]
 ومن الشركاء اللي انذكروا: ميسترال إيه آي{Mistral AI}، وأوراكل{Oracle}، ونوكيا{Nokia}، وأورنج بزنس{Orange Business}. [Pause]
-[Visual: stock citizen using a government services app on a phone]
+[Visual: stock hands holding smartphone]
 وللمواطنين، في إدارتي إيه آي{Idarati AI}، مساعد للمعاملات الإدارية.
 [Visual: title مساعد يعمل كوكيل ذكي]
 والوزارة بتوصفه إنه وكيل ذكي، يعني بيقدر ينفّذ خطوات، مش بس يجاوب على أسئلة.
@@ -561,9 +561,9 @@
 رأس المال: قطر والكويت بيستخدموا صناديق الثروة عشان يشتروا حصص بقوة الحوسبة.
 [Visual: stock policy papers signed on a government desk]
 القوانين: البحرين بتكتب السياسة بالأول.
-[Visual: stock Arabic language AI model on a computer screen]
+[Visual: stock glowing sphere of connections, AI model]
 موديلات وطنية، مبنية أو مخطّطة: قطر، ومصر، وسلطنة عُمان، وتركيا، والمغرب.
-[Visual: stock classroom of adults learning AI skills on laptops]
+[Visual: stock trainees at laptops from behind, glowing agent graph above desks]
 تدريب الناس بأعداد كبيرة: مصر، وتركيا، والمغرب.
 [Visual: stock project manager presenting progress to a team]
 ونشر التقدّم بالتنفيذ قدّام الناس: إحنا، بالأردن.
@@ -584,13 +584,13 @@
 
 [Pause]
 
-[Visual: stock young Arab developers coding together in an office]
+[Visual: stock Middle East at night seen from orbit, dawn limb]
 وأنا فخور إني أشوف كل هالدول بالمنطقة بتبني ذكاء اصطناعي بلغاتها هي.
 [Visual: stock people using AI apps on smartphones in a cafe]
 الأرقام الكبيرة بالعناوين بتلفت النظر، بس الرقم اللي أنا رح أراقبه هو الاستخدام.
 [Visual: stock team ticking off completed tasks on a whiteboard]
 لما الأردن بيعدّ المشاريع اللي خلصت، وقطر بتنشر عدد المستخدمين النشطين، هاد هو التفكير الصح. [Pause]
-[Visual: stock business leader reading a plan at a desk]
+[Visual: title ما الذي سيعمل فعلاً؟ ومن سيقيسه؟]
 فالسؤال اللي بسأله لأي خطة بسيط. [Pause] شو اللي رح يشتغل فعلاً من هالخطة، ومين رح يقيسه؟
 [Visual: stock audience listening at a technology conference]
 هاد رأيي. وبحب أسمع رأيكم.
@@ -605,7 +605,7 @@
 
 [Visual: title طرق مختلفة]
 أولاً: برّا الإمارات والسعودية، كل دولة ماشية بطريق غير.
-[Visual: stock government ministers' building with columns]
+[Visual: stock office buildings city]
 في دول بتبلّش برأس المال، ودول بالقوانين، ودول بالموديلات أو المهارات.
 
 [Visual: title نستأجر ونبني]

@@ -71,9 +71,9 @@ Egyptian Arabic is often typed in Latin letters, called Arabizi.
 
 [Visual: title An illustration: a bank chatbot in Dubai]
 Put those two problems together: picture a made-up bank in Dubai with a customer-service chatbot.
-[Visual: stock woman typing a message on her phone in a cafe]
+[Visual: stock hands typing smartphone]
 A customer writes the way she speaks: Emirati dialect, with a few English words dropped in. [Pause]
-[Visual: stock customer support agent reading a screen]
+[Visual: stock glowing sphere of connections, AI model]
 A model trained mostly on formal Arabic may read every word, and still miss what she is asking for.
 [Visual: title Not a translation problem: a meaning problem]
 That is not a translation problem. It's a meaning problem, and it's the one TII describes.
@@ -102,25 +102,25 @@ And less fits in the till.
 [Visual: title The context window]
 That till is the context window, meaning how much text a model can hold at once.
 
-[Visual: stock Arabic handwriting with a pen on paper]
+[Visual: stock hand writing pen paper]
 Spelling and diacritics, the small marks that show pronunciation, add more pieces. [Pause]
 [Visual: number 18 per cent | fewer tokens per word from normalising spelling]
 One study cut tokens per word by 18 per cent just by normalising spelling, such as the different ways of writing Alif, the first letter of the alphabet.
 
 [On-Screen Text: Normalising spelling: 1.35 → 1.199 tokens per word (AraToken)]
 
-[Visual: stock Arabic numerals on a printed page]
+[Visual: stock hands typing keyboard]
 The same clean-up also covered Arabic-Indic numerals, the second way digits are written in Arabic text.
 
 [Pause]
-[Visual: stock Arabic textbook pages turning]
+[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
 A 2026 study found models cope with the light marks of everyday text, but fully marked text "leads to substantially increased token fragmentation and degraded performance."
 
 [Visual: stock programmer running software tests on a laptop]
 Last, measurement. A benchmark is a standard test for models. [Pause]
 [Visual: source b31387e14d]
 The organisers of the Open Arabic LLM Leaderboard say many early Arabic benchmarks "were direct translations from English."
-[Visual: stock translation app on a smartphone screen]
+[Visual: title Version two: machine-translated tasks removed]
 So their second version removed machine-translated tasks.
 [Visual: stock exam paper with multiple choice questions]
 Why does that matter? A translated test checks whether a model understands a translation of an English question.
@@ -244,7 +244,7 @@ Falcon's models use TII's own licence, which TII says is based on Apache 2.0, th
 Falcon-H1 Arabic followed in January 2026, with up to 34 billion parameters. [Pause]
 [Visual: number 256,000 tokens | roughly 100,000 words]
 TII says its context of 256,000 tokens equals roughly 100,000 words. [Pause]
-[Visual: stock lawyer reading a thick legal file at a desk]
+[Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
 TII says that is enough to take in long legal documents or medical records in one go.
 [Visual: title An illustration: a long Arabic contract]
 Picture a made-up law firm in Abu Dhabi checking a long Arabic contract: the model can read it whole, rather than in slices.
@@ -256,7 +256,7 @@ Architecture here means the model's internal blueprint. Falcon-H1 Arabic combine
 It covers Gulf, Levantine, North African and Egyptian dialects, and TII says it supports 18 languages.
 [Visual: title Falcon-H1 Arabic 7B vs Fanar-1-9B and ALLaM 7B]
 TII also says its seven-billion model beats Qatar's Fanar-1-9B and ALLaM 7B, two models we'll meet shortly.
-[Visual: stock engineers comparing results on computer monitors]
+[Visual: stock small edge box, 2U server and big GPU chassis on bench]
 On the Open Arabic LLM Leaderboard, TII says its largest model beats bigger rival open models, including Qwen and Llama.
 
 [On-Screen Text: Falcon-H1 Arabic 34B: 75.36% OALL average (TII, January 2026)]
@@ -270,7 +270,7 @@ TII says it scored 84.83 per cent on Alyah, an Emirati benchmark.
 
 [Visual: title Falcon-ASR and Falcon-OCR-Arabic]
 It came with two helpers. Falcon-ASR turns speech into text. Falcon-OCR-Arabic reads Arabic text from images and documents.
-[Visual: stock scanning old paper documents in an office]
+[Visual: stock endless archive hall, cyan pulses run toward gold]
 Think of a government office with shelves of scanned Arabic forms. Reading the text is the step before any chatbot can use it.
 
 [Visual: title Large versus efficient]
@@ -286,7 +286,7 @@ Part three: Saudi Arabia, ALLaM and HUMAIN Chat.
 [Visual: title Riyadh: from a research lab to a consumer app]
 Next, Riyadh: from a research lab to a consumer app. [Pause]
 
-[Visual: stock researchers working at computers in a lab]
+[Visual: stock research team computers]
 ALLaM is developed by the National Center for AI at SDAIA, the Saudi Data and AI Authority.
 [Visual: source 14e0232f94]
 Its paper appeared in July 2024. [Pause]
@@ -312,20 +312,20 @@ The ALLaM paper reports that this kind of careful tuning can beat larger models 
 According to the Saudi Press Agency, ALLaM reached businesses through IBM, Microsoft Azure and Qualcomm. [Pause]
 [Visual: stock cloud data center corridor with blue lights]
 IBM's watsonx platform came first, then Microsoft's Azure cloud, then Qualcomm's AI Cloud, announced at the LEAP25 technology conference.
-[Visual: stock IT manager working on a cloud dashboard laptop]
+[Visual: stock person working laptop office]
 For a business, that route matters: it can reach the model through a cloud it already buys from.
 [Visual: source b439e14e66]
 In March 2025, SDAIA put the 7B model on Hugging Face, the public hub where AI models are shared.
 
 [Visual: source 7cd6885b57]
 Then, in August 2025, HUMAIN, Saudi Arabia's national AI company, launched HUMAIN Chat.
-[Visual: stock AI chatbot conversation on a smartphone screen]
+[Visual: stock hands holding smartphone]
 It runs on ALLaM 34B, which builds on SDAIA's earlier models.
 [Visual: stock person speaking to a voice assistant on a smartphone]
 It takes Arabic speech across dialects, and switches between Arabic and English.
 [Visual: number over 600 | domain experts, per HUMAIN]
 HUMAIN says ALLaM 34B was refined with input from over 600 domain experts and 250 evaluators. [Pause]
-[Visual: stock smartphone apps on a phone home screen]
+[Visual: title August 2025: web, iPhone and Android]
 At launch in August 2025, it came on the web, iPhone and Android, first in Saudi Arabia, with a regional rollout to follow.
 
 [Pause]
@@ -336,14 +336,14 @@ And for a bank or a ministry, this is the line to notice.
 HUMAIN says the service runs entirely on its own infrastructure inside the Kingdom of Saudi Arabia. [Pause]
 [Visual: stock data protection padlock animation]
 It says it operates under the PDPL, the Saudi personal data protection law. [Pause]
-[Visual: stock cloud computing service animation]
+[Visual: stock bead lattice in glass vault beside open lattice sharing gold beads]
 One difference from the 7B: HUMAIN Chat is a service.
 [Visual: title No open weights for ALLaM 34B]
 The sources we checked show no open release of the 34B weights, the trained files anyone can download and run.
 
 [Visual: title An illustration: a ministry in Riyadh]
 What does that mean for a ministry in Riyadh? [Pause]
-[Visual: stock IT team working in a server room]
+[Visual: stock concrete vault blast door opens onto caged server racks]
 With open weights, its own IT team runs the model on its own servers, and decides when it changes.
 [Visual: stock person typing a question into a chatbot on a laptop]
 With a service, it sends its questions to the provider, who runs the model and updates it.
@@ -371,9 +371,9 @@ A piece of software called an orchestrator then sends each question to one model
 
 [Visual: title From scratch, or adapted?]
 This is the trade-off behind every model in this episode. [Pause]
-[Visual: stock architect drawing building plans from a blank sheet]
+[Visual: title From scratch: full control over what it learned]
 Building from scratch gives the builder full control over everything the model learned.
-[Visual: stock engineers upgrading an existing machine in a workshop]
+[Visual: title Adapting: saves time and computing power]
 Adapting a strong open model saves time and computing power, but starts from someone else's choices.
 [Visual: title Jais 2, ALLaM 7B: scratch | Fanar 2, Jais 3: adapted]
 Jais 2 and ALLaM 7B were built from scratch. Fanar 2 and Jais 3 were adapted from open models.
@@ -381,9 +381,9 @@ Jais 2 and ALLaM 7B were built from scratch. Fanar 2 and Jais 3 were adapted fro
 [Pause]
 
 Fanar is a platform, not just a model.
-[Visual: stock person searching a digital library on a laptop]
+[Visual: stock curved archive, gold-edged pages fan beside faceted core]
 It includes an Islamic retrieval system for religious questions, meaning it looks things up in trusted sources before answering.
-[Visual: stock news headlines on a tablet screen]
+[Visual: stock robot shuttle pulls glowing gold bin from storage aisle]
 A second retrieval system handles recent events, because a model only knows what it read before its training ended.
 [Visual: title Sponsored by Qatar's Ministry of Communications and IT]
 The project was sponsored by Qatar's Ministry of Communications and Information Technology, with Google Cloud as technology provider.
@@ -409,14 +409,14 @@ The stack adds Fanar-Diwan for classical poetry, Fanar-Sadiq for Islamic content
 
 [Visual: number 4,096 to 32,768 tokens | Fanar's context window, version 1 to 2]
 Fanar's context window grew eightfold, from 4,096 to 32,768 tokens. [Pause]
-[Visual: stock engineers planning on a glass board in an office]
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 And in December 2025, QCRI's executive director said work had begun on Fanar 3.0, due a year later. [Pause]
 [Visual: title Fanar 3.0: in progress, some parts live]
 As of early December 2026, Fanar's own website lists Fanar 3.0 as in progress, with some parts already live.
 
 [Visual: source f92a739fef]
 Back in Abu Dhabi, MBZUAI and G42 released K2 Think in September 2025, a reasoning model that is not Arabic-specific.
-[Visual: stock student solving maths equations on paper]
+[Visual: title K2 Think: strongest in maths, per its paper]
 A reasoning model works through a problem step by step before it answers. K2 Think's paper says it is strongest in maths.
 [Visual: number 32 billion | parameters in K2 Think, built on Qwen2.5]
 It has 32 billion parameters, built on Qwen2.5, and its makers say it matches or beats much larger models.
@@ -490,23 +490,23 @@ TII's January 2026 comparison put its seven-billion model ahead of Fanar's first
 Fanar 2.0's model card came out in March 2026, after that comparison was made.
 [Visual: title True only against that day's version]
 So a "we beat them" claim is only true against the version that existed on the day it was measured.
-[Visual: stock checklist on a clipboard in an office]
+[Visual: title A ranking answers one narrow question]
 A ranking answers one narrow question. Your question as a buyer is usually a different one.
 
 [On-Screen Text: Open: Jais 2, Fanar 2 | Non-commercial: Command R7B Arabic | Service only: HUMAIN Chat]
 
 [On-Screen Text: Wissam's view]
 
-[Visual: stock consultant at a desk with a laptop]
+[Visual: stock person working laptop desk]
 This next part is my personal view, and nothing in it is legal or investment advice.
 
-[Visual: stock Arab colleagues talking in a modern office]
+[Visual: stock Middle East at night seen from orbit, dawn limb]
 I'll say this once, as an Arabic speaker: I'm proud to see models built in this region that try to understand how we actually talk. [Pause]
-[Visual: stock business handshake across a meeting table]
+[Visual: title Fit decides the deal, not the ranking]
 But in my years selling software here, I've learned that a headline ranking rarely decides a deal. Fit decides it. [Pause]
 [Visual: stock customer service agent with a headset]
 Does the model understand the dialect your customers speak?
-[Visual: stock lawyer reviewing a contract document]
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
 Does the licence allow what you plan to do?
 [Visual: stock rows of servers with blinking lights]
 And where does your data live? [Pause]
@@ -514,7 +514,7 @@ And where does your data live? [Pause]
 A model that tops a leaderboard but doesn't fit your data rules or your contract terms isn't the best model for you.
 [Visual: stock team testing software on laptops]
 I'd rather see a team run five candidates on its own documents than read five press releases. [Pause] So here's the question I'll be watching.
-[Visual: stock government officials in a meeting room]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 When a Gulf government or bank chooses its AI, will it pick a home-grown Arabic model? [Pause]
 [Visual: stock digital globe with network connections]
 Or a global model that has simply got better at Arabic?
@@ -538,7 +538,7 @@ There's little data, many dialects, mixed languages, and tokenisers built for En
 Second, the region's builders take different roads.
 [Visual: stock large GPU cluster in a data center]
 Jais's flagships are large. Falcon focuses on efficient models and dialects.
-[Visual: stock chatbot app open on a phone]
+[Visual: title ALLaM: Arabic as a second language]
 ALLaM teaches Arabic as a second language, and powers HUMAIN Chat.
 [Visual: stock cloud platform network animation]
 Fanar adapts strong open models and wraps them in a platform. [Pause]

@@ -46,7 +46,7 @@
 
 [Pause]
 
-[Visual: stock researchers at computers in an AI lab]
+[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
 وذراعها للأبحاث، المركز الوطني للذكاء الاصطناعي، هو اللي بنى الموديل العربي تبع المملكة. ورح نرجعله بعدين.
 
 [Visual: source d0e06c04f4]
@@ -89,11 +89,11 @@
 وبعد الأهداف والأرقام، إجا دور الذكاء الاصطناعي العربي.
 [Visual: stock neural network animation, glowing nodes]
 المركز الوطني للذكاء الاصطناعي طوّر علّام{ALLaM}، عيلة موديلات لغوية كبيرة.
-[Visual: stock text scrolling on a computer screen]
+[Visual: stock endless archive hall, cyan pulses run toward gold]
 والموديل اللغوي الكبير هو برنامج تدرّب على كميات ضخمة من الكلام المكتوب، عشان يقدر يقرأ ويكتب.
 [Visual: source 14e0232f94]
 وورقة علّام البحثية صارت متاحة للكل بتموز 2024.
-[Visual: stock audience at an academic conference presentation]
+[Visual: title نُشرت في مؤتمر ICLR 2025]
 وبعدين انشرت رسمياً بمؤتمر آي سي إل آر{ICLR} سنة 2025، وهو من أهم المؤتمرات الأكاديمية بالذكاء الاصطناعي.
 
 [Pause]
@@ -112,7 +112,7 @@
 والصندوق بيقول إنه هيوماين شغلها تبني كل طبقات الذكاء الاصطناعي: الداتا سنترات، والبنية التحتية للكلاود، والموديلات، والتطبيقات. [Pause]
 [Visual: title شرائح · سحابة · نماذج · تطبيقات]
 وكل طبقة من هدول هي بزنس لحالها. إنفيديا بتبيع شرايح، وإيه دبليو إس بتأجّر كلاود، وأوبن إيه آي{OpenAI} بتبني موديلات.
-[Visual: stock smartphone showing an AI assistant app]
+[Visual: stock exploded isometric tower of four slabs, gold cables]
 ومهمّة هيوماين بتغطّي كل هاد، من البناية والكهربا تبعتها، للتطبيق اللي عالموبايل.
 [Visual: photo Tareq Amin | طارق أمين، الرئيس التنفيذي لـHUMAIN]
 والرئيس التنفيذي فيها طارق أمين{Tareq Amin}.
@@ -127,7 +127,7 @@
 [Visual: title الجزء 2 من 6: ورقة الصفقات]
 الجزء التاني: ورقة الصفقات.
 
-[Visual: stock business executives signing an agreement]
+[Visual: stock business team meeting]
 خلّينا نروح للشركاء، وللفرق بين الشرايح اللي انعلنت، والشرايح اللي انوافق عليها.
 
 [Pause]
@@ -176,7 +176,7 @@
 
 [Visual: stock AI processor chip on a circuit board]
 وصفقة كوالكوم{Qualcomm} قصتها غير: تشغيل الموديل.
-[Visual: stock chatbot answering questions on a laptop screen]
+[Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
 وتشغيل الموديل يعني إنك تستعمل موديل متدرّب عشان يجاوب أسئلة، مش إنك تدرّبه.
 [Visual: number 200 ميغاواط | خزائن خوادم لتشغيل النماذج من Qualcomm، من 2026]
 بتشرين الأول 2025، [Pause] هيوماين قالت إنها مستهدفة ميتين ميغاواط من راكات تشغيل الموديل تبعت كوالكوم، [Pause] من 2026.
@@ -194,7 +194,7 @@
 وفي شريك لسّا ما حكينا عنه: مايكروسوفت{Microsoft}. علّام كان أصلاً على أزور{Azure}، الكلاود تبعها.
 [Visual: title آب 2026: نماذج علّام على Microsoft Foundry]
 وبآب 2026، مايكروسوفت قالت إنها ناوية تقدّم موديلات علّام تبع هيوماين على مايكروسوفت فاوندري{Microsoft Foundry}، منصّتها للشركات اللي بتبني بموديلات الذكاء الاصطناعي.
-[Visual: stock office worker using an AI assistant on a laptop]
+[Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
 وحسب نفس الخطة، علّام رح يوصل كمان لعالم كوبايلوت{Microsoft 365 Copilot}، المساعد الذكي جوّا برامج مايكروسوفت.
 [Visual: stock bank employees working at computers]
 يعني وزارة سعودية أو بنك، شغّالين أصلاً على مايكروسوفت، ممكن يوصلهم علّام هيك: جوّا أدوات هم أصلاً بيستعملوها.
@@ -227,7 +227,7 @@
 والخطوة الملموسة اللي بعدها إجت بتشرين الأول 2026.
 [Visual: number حوالي 27,000 GPU | HUMAIN وNVIDIA، تشرين الأول 2026]
 هيوماين أعلنت خطط مع إنفيديا لحوالي سبعة وعشرين ألف GPU. [Pause]
-[Visual: stock power cables running into server racks]
+[Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 والخطة بتسحب كهربا لحدّ أربعة وتمانين ميغاواط، [Pause] وبتبلّش بالربع الأخير من 2026. [Pause]
 [Visual: stock long data center corridor with server racks]
 والتشغيل على نطاق كبير مخطّطله من نص 2027.
@@ -298,9 +298,9 @@
 
 [Visual: title كيف نقرأ الأرقام]
 وهاي أسهل طريقة نقرأ فيها كل هالأرقام. هدف الميغاواط زي لمّا شركة طيران تطلب ميّات الطيّارات. بيحكيلك شو الخطة. [Pause]
-[Visual: stock technician installing GPU servers in a rack]
+[Visual: stock server hall with one dark row of racks]
 بس المهم: قدّيش طيّارة وصلت، وانسمحلها تطير؟ يعني كهربا موصولة، وشرايح انوافق عليها وانركّبت. [Pause]
-[Visual: stock customer engineers in a server room]
+[Visual: stock machined model core, request capsules, gold coins stacking on conveyor]
 وبعدين، قدّيش مقعد انباع؟ يعني زباين متل إكس إيه آي أو نيبيوس.
 
 [On-Screen Text: الملكية منذ 1 تشرين الثاني 2026: صندوق الاستثمارات العامة 51% | أرامكو 49%]
@@ -313,7 +313,7 @@
 وصندوق رأس مال جريء بعشر مليار دولار، يعني مصاري بتنحطّ بشركات صغيرة، مقابل حصة فيها.
 [Visual: title ورقة الشروط: الشروط الرئيسية، على الورق]
 وقصة حصة أرامكو بتورجي قدّيش بتاخد الصفقة وقت، من الورق للتنفيذ.
-[Visual: stock executives reviewing a term sheet at a table]
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
 بتشرين الأول 2025، صندوق الاستثمارات العامة وأرامكو وقّعوا ورقة شروط غير ملزمة. [Pause]
 [Visual: title غير ملزمة: أي طرف ما زال يستطيع الانسحاب]
 وورقة الشروط بتحطّ الشروط الرئيسية للصفقة. وغير ملزمة يعني أي طرف كان لسّا بيقدر ينسحب.
@@ -321,7 +321,7 @@
 والصندوق قال إنه الاتنين رح يجمعوا برامج وأصول الذكاء الاصطناعي تبعتهم جوّا هيوماين.
 [Visual: title الشركة السعودية للذكاء الاصطناعي انضمّت إلى HUMAIN]
 وبنفس الوقت، الصندوق قال إنه شركة تانية من شركاته، الشركة السعودية للذكاء الاصطناعي، انتقلت لهيوماين.
-[Visual: stock keys handed over across a desk]
+[Visual: stock business handshake hands]
 يعني الصندوق وأرامكو بيحطّوا شغلهم بالذكاء الاصطناعي تحت سقف واحد. والصفقة أخدت سنة لحتى خلصت.
 [Visual: source 0747961151]
 بأول تشرين التاني، [Pause] سنة 2026، [Pause] أرامكو كمّلت شرا تسعة وأربعين بالمية.
@@ -338,7 +338,7 @@
 هيوماين وقّعت تمويل بمليارين ونص ريال مع صندوق البنية التحتية الوطني. [Pause] ومنه تسهيل للشرايح، بحوالي خمسة وعشرين ميغاواط. [Pause]
 [Visual: source e51ed4176f]
 والجزء الأكبر، لحدّ مليار وأربعمية مليون ريال، بيدفع حق محطّات تحويل، وخطوط نقل، ووصلات عالشبكة.
-[Visual: stock electricians connecting high voltage cables at a substation]
+[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 وهاد الجزء اللي ما بيطلع بالعناوين: قبل ما أي شريحة تشتغل، الموقع بدّه ينربط بشبكة الكهربا.
 [Visual: stock empty plots of desert land marked for construction]
 ودي سي دي بتقول كمان إنه هيوماين معها أكتر من ميتين قطعة أرض، ممكن تصير داتا سنترات.
@@ -354,7 +354,7 @@
 وهالمبلغ مطلوب حتى لو تسلّم بس حوالي نص القدرة المعلنة.
 [Visual: photo Tareq Amin | طارق أمين، الرئيس التنفيذي لـHUMAIN]
 وفورتشن بتقول إنه أمين بيجهّز لطرح بالبورصة، يعني اكتتاب عام.
-[Visual: stock stock exchange building exterior]
+[Visual: stock glass order wall filling with gold allocation bars, trading hall]
 وحكى عن إدراج بالرياض ونيويورك، قبل 2029. وما انعلن لا موعد ولا حجم.
 
 [Pause]
@@ -366,11 +366,11 @@
 
 [Pause]
 
-[Visual: stock business handshake across a meeting table]
+[Visual: stock dotted globe, gold Gulf hubs, arcs fanning outward]
 أغلب سنين شغلي وأنا بتابع هالمنطقة وهي بتوقّع شراكات كبيرة. وأنا فخور أشوف الرياض بقلب صفقات متل هاي. [Pause]
 [Visual: title NVIDIA، AMD، AWS، Qualcomm، Microsoft]
 هيوماين وقّعت مع إنفيديا، وإيه إم دي، وإيه دبليو إس، وكوالكوم، ومايكروسوفت، بحوالي تمنطعش شهر. [Pause]
-[Visual: stock engineers working in a data center]
+[Visual: stock data center construction blueprint, digital animation]
 بس بخبرتي، الشراكة الموقّعة هي بداية الشغل. والعلامات اللي بدّي أراقبها أبسط.
 [Visual: stock power switchgear in a data center]
 قدّيش ميغاواط شغّال؟
@@ -421,7 +421,7 @@
 وانعلن أول مرة بمؤتمر ليب{LEAP} سنة 2024، [Pause] بميتين وخمسين مليار باراميتر. وتدرّب على بيانات عامة، وعلى بيانات أرامكو الداخلية.
 [Visual: number 70 مليار | باراميتر، نسخة METABRAIN العاملة]
 وبشباط 2025، [Pause] أرامكو قالت إنه في نسخة بسبعين مليار باراميتر صارت شغّالة. [Pause] وقالت إنها بتشتغل على موديل بتريليون باراميتر.
-[Visual: stock oil refinery control panels with sensor readings]
+[Visual: title يتعلّم من عمليات أرامكو نفسها]
 وهاد اللي بيخلّيه صناعي: بيتعلّم من عمليات الشركة نفسها، مش بس من الإنترنت.
 [Visual: title Plant METABRAIN: نموذج سلاسل زمنية]
 وبمؤتمر ليب سنة 2025، أرامكو قدّمت كمان بلانت ميتابرين{Plant METABRAIN}، موديل سلاسل زمنية. يعني بيقرأ قراءات حسّاسات متسجّلة مع الوقت.
@@ -429,7 +429,7 @@
 وأرامكو قالت إنها بتجمع عشر مليار نقطة بيانات باليوم. [Pause]
 [Visual: source 667b0bd7c9]
 وذراعها التكنولوجي، أرامكو الرقمية، دخلت بشراكة مع غروك{Groq}، شركة شرايح أمريكية، بأيلول 2024.
-[Visual: stock rows of AI inference servers with green lights]
+[Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
 وأعلنوا عن اللي سمّوه أكبر داتا سنتر بالعالم لتشغيل الموديلات، بالسعودية.
 [Visual: source 7ee83f5d0d]
 وبشباط 2025، [Pause] غروك أعلنت التزام من السعودية بمليار ونص دولار. ورويترز نشرت إنه المصاري رح توسّع الداتا سنتر تبعها لتشغيل الموديلات بالدمّام.
@@ -446,7 +446,7 @@
 ومن اللي سجّلوا، اتنين وخمسين بالمية كانوا ستات. [Pause]
 [Visual: number 70 بالمئة | من المشاركين في سماي كانوا موظفين]
 وسبعين بالمية من المشاركين كانوا أصلاً موظفين. والباقي طلاب.
-[Visual: stock office employees attending an AI training session]
+[Visual: stock office workshop team]
 يعني أغلب التدريب راح لناس أصلاً بشغل: تطوير مهارات، زي ما بيقولوا.
 [Visual: number 50 بالمئة | فجوة التوظيف في وظائف الذكاء الاصطناعي]
 بس هل هاد بيسدّ النقص؟ وزير الموارد البشرية السعودي حكى إنه وظايف الذكاء الاصطناعي فيها فجوة توظيف خمسين بالمية. [Pause]
@@ -476,7 +476,7 @@
 خلّينا نشوف كل هاد بعين صاحب شركة ناشئة. تخيّلوا شركة ناشئة بالرياض، مثال مش حقيقي، بتبني أداة عربية لخدمة الزباين.
 [Visual: stock developer downloading files to a laptop in a small office]
 بتقدر تجرّب علّام سفن بي من صفحته العامة، بعد ما تتأكّد من الرخصة. أو بتقدر تستعمل هيوماين تشات، خدمة جاهزة ومستضافة جوّا المملكة.
-[Visual: stock team testing an app prototype on phones]
+[Visual: stock team working laptops]
 وهون رح تصطدم بفجوة التوظيف اللي حكى عنها الوزير: قليل المتخصّصين اللي بيقدروا يخلّوا الأداة تشتغل.
 
 [Section: السعودية والإمارات: طريقتان]
@@ -484,7 +484,7 @@
 [Visual: title الجزء 5 من 6: السعودية والإمارات: طريقتان]
 الجزء الخامس: السعودية والإمارات، طريقتين.
 
-[Visual: stock Dubai skyline aerial at dusk]
+[Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
 وآخر إشي: كيف السعودية إذا قارنّاها بالإمارات؟ ورح نقارن بس اللي المصادر نفسها قارنته.
 
 [On-Screen Text: واط من مراكز البيانات للفرد: السعودية ~12 | الإمارات وأمريكا ~50 (Alvarez & Marsal)]
@@ -514,7 +514,7 @@
 
 [Visual: title طريقتان في التنظيم]
 والبلدين كمان بينظّموا شغلهم بطريقة مختلفة. [Pause]
-[Visual: stock several teams working in separate glass meeting rooms]
+[Visual: stock Drone over a Gulf corniche at blue hour]
 بالإمارات، كذا جهة بتتقاسم الشغل: جي فورتي تو{G42} بتبني، وإم جي إكس{MGX} بتستثمر، وإم بي زد يو إيه آي{MBZUAI} وتي آي آي{TII} بيعملوا الأبحاث.
 [Visual: stock one large team gathered in an open-plan office]
 وبالسعودية، المصادر بتوصف شركة وطنية وحدة، هيوماين، بتبني كل الطبقات. وهلّأ وراها صندوق الاستثمارات العامة وأرامكو مع بعض.

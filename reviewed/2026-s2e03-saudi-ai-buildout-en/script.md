@@ -46,7 +46,7 @@ So one authority writes data rules, runs government platforms, and builds Arabic
 
 [Pause]
 
-[Visual: stock researchers at computers in an AI lab]
+[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
 Its research arm, the National Center for AI, known as NCAI, built the kingdom's Arabic model. More on that later.
 
 [Visual: source d0e06c04f4]
@@ -89,11 +89,11 @@ That would be more than 40 per cent of its estimate for the whole Middle East.
 Then came Arabic AI.
 [Visual: stock neural network animation, glowing nodes]
 NCAI developed ALLaM, a family of large language models.
-[Visual: stock text scrolling on a computer screen]
+[Visual: stock endless archive hall, cyan pulses run toward gold]
 A large language model is software trained on huge amounts of text, so it can read and write.
 [Visual: source 14e0232f94]
 The ALLaM research paper went public in July 2024.
-[Visual: stock audience at an academic conference presentation]
+[Visual: title Published at ICLR 2025]
 It was later published at ICLR 2025, one of the main academic conferences in AI.
 
 [Pause]
@@ -112,7 +112,7 @@ The next day, 13 May, NVIDIA, AMD and AWS each announced deals with the new comp
 The fund says HUMAIN's job is to build the entire AI stack: data centres, cloud infrastructure, models and applications. [Pause]
 [Visual: title Chips · cloud · models · apps]
 Each of those layers is a business in its own right. NVIDIA sells chips, AWS rents cloud, OpenAI builds models.
-[Visual: stock smartphone showing an AI assistant app]
+[Visual: stock exploded isometric tower of four slabs, gold cables]
 HUMAIN's mandate covers all of it, from the building and its power to the app on a phone.
 [Visual: photo Tareq Amin | Tareq Amin, CEO of HUMAIN]
 Its chief executive is Tareq Amin.
@@ -127,7 +127,7 @@ Amin's ambition, as he told CNBC: "We want to be the third-largest AI provider i
 [Visual: title Part 2 of 6: The deal sheet]
 Part two: the deal sheet.
 
-[Visual: stock business executives signing an agreement]
+[Visual: stock business team meeting]
 Next, the partners, and the gap between chips announced and chips approved.
 
 [Pause]
@@ -176,7 +176,7 @@ AWS also committed with PIF to train 100,000 Saudis in cloud and generative AI.
 
 [Visual: stock AI processor chip on a circuit board]
 Qualcomm's deal is about inference.
-[Visual: stock chatbot answering questions on a laptop screen]
+[Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
 Inference means running a trained model to answer questions, rather than training it.
 [Visual: number 200 megawatts | Qualcomm inference racks, from 2026]
 In October 2025, HUMAIN said it was targeting 200 megawatts of Qualcomm inference racks, starting in 2026.
@@ -192,7 +192,7 @@ In February 2026, HUMAIN announced an investment of 3 billion dollars in xAI, la
 
 [Visual: source a22ac09ed6]
 ALLaM was already on Microsoft's Azure. In August 2026, Microsoft said it plans to offer HUMAIN's ALLaM models through Microsoft Foundry, its platform for businesses to build with AI models.
-[Visual: stock office worker using an AI assistant on a laptop]
+[Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
 ALLaM would also come to the Microsoft 365 Copilot ecosystem.
 [Visual: stock bank employees working at computers]
 For a Saudi ministry or bank already on Microsoft, that is how ALLaM could arrive inside tools it already uses.
@@ -223,7 +223,7 @@ In November 2025, Fortune reports, the US authorised exports of up to 35,000 GB3
 The next concrete step came in October 2026.
 [Visual: number around 27,000 GPUs | HUMAIN and NVIDIA, October 2026]
 HUMAIN announced plans with NVIDIA for around 27,000 GPUs. [Pause]
-[Visual: stock power cables running into server racks]
+[Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 The plan uses up to 84 megawatts, starting in the last quarter of 2026. [Pause]
 [Visual: stock long data center corridor with server racks]
 Large-scale deployment is planned from mid-2027.
@@ -294,9 +294,9 @@ One caution on that site. Reuters notes that NEOM's plans have been scaled back 
 
 [Visual: title How to read the numbers]
 Here's the easiest way to read all these numbers. A megawatt target is like an airline ordering hundreds of planes. It tells you the plan. [Pause]
-[Visual: stock technician installing GPU servers in a rack]
+[Visual: stock server hall with one dark row of racks]
 What counts is how many are delivered and cleared to fly: power connected, chips approved and installed. [Pause]
-[Visual: stock customer engineers in a server room]
+[Visual: stock machined model core, request capsules, gold coins stacking on conveyor]
 Then, how many seats are sold: customers like xAI or Nebius.
 
 [On-Screen Text: Ownership since Nov 1, 2026: PIF 51% | Aramco 49%]
@@ -309,7 +309,7 @@ It had announced pieces, though: 23 billion dollars for technology partnerships,
 And a venture fund of 10 billion dollars, meaning money invested in young companies in exchange for a stake.
 [Visual: title Term sheet: the main terms, on paper]
 The Aramco stake shows how long a deal takes to go from paper to done.
-[Visual: stock executives reviewing a term sheet at a table]
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
 In October 2025, PIF and Aramco signed a non-binding term sheet. [Pause]
 [Visual: title Non-binding: either side can still walk away]
 A term sheet sets out a deal's main terms. Non-binding means either side could still walk away.
@@ -317,7 +317,7 @@ A term sheet sets out a deal's main terms. Non-binding means either side could s
 PIF said the two would combine their AI programmes and assets inside HUMAIN.
 [Visual: title Saudi Company for AI moved into HUMAIN]
 At the same time, PIF said another of its companies, the Saudi Company for Artificial Intelligence, had been moved into HUMAIN.
-[Visual: stock keys handed over across a desk]
+[Visual: stock business handshake hands]
 So PIF and Aramco are putting their AI efforts under one roof. The deal took a year to close.
 [Visual: source 0747961151]
 On 1 November 2026, Aramco completed its purchase of 49 per cent.
@@ -334,7 +334,7 @@ Debt is arriving too.
 HUMAIN signed 2.5 billion riyals of financing with the National Infrastructure Fund, including a chip facility of about 25 megawatts. [Pause]
 [Visual: source e51ed4176f]
 The larger part, up to 1.4 billion riyals, pays for substations, transmission lines and grid connections.
-[Visual: stock electricians connecting high voltage cables at a substation]
+[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 That's the unglamorous part: before a single chip runs, the site has to be wired into the grid.
 [Visual: stock empty plots of desert land marked for construction]
 DCD also says HUMAIN holds more than 200 plots of land for potential data centres.
@@ -350,7 +350,7 @@ Fortune cites Alvarez and Marsal, which estimates up to 42 billion dollars of pr
 And that's if only about half of the announced capacity is delivered.
 [Visual: photo Tareq Amin | Tareq Amin, CEO of HUMAIN]
 And Fortune says Amin is preparing for a stock market listing, an IPO.
-[Visual: stock stock exchange building exterior]
+[Visual: stock glass order wall filling with gold allocation bars, trading hall]
 He has spoken of listing in Riyadh and New York by 2029. No timetable or size has been announced.
 
 [Pause]
@@ -362,11 +362,11 @@ This next part is my personal view, and nothing here is investment advice.
 
 [Pause]
 
-[Visual: stock business handshake across a meeting table]
+[Visual: stock dotted globe, gold Gulf hubs, arcs fanning outward]
 I've watched this region sign big partnerships for most of my career, and I'm proud to see Riyadh at the centre of a deal sheet like this. [Pause]
 [Visual: title NVIDIA, AMD, AWS, Qualcomm, Microsoft]
 HUMAIN has signed with NVIDIA, AMD, AWS, Qualcomm and Microsoft in about eighteen months. [Pause]
-[Visual: stock engineers working in a data center]
+[Visual: stock data center construction blueprint, digital animation]
 But in my experience, a signed partnership is where the work starts. The scorecard I'd watch is simpler.
 [Visual: stock power switchgear in a data center]
 How many megawatts are switched on?
@@ -417,7 +417,7 @@ Aramco has its own industrial model, METABRAIN.
 It was first announced at LEAP 2024 at 250 billion parameters, trained on public data and Aramco's own internal data.
 [Visual: number 70 billion | parameters, METABRAIN in service]
 In February 2025, Aramco said a 70-billion-parameter version was in service. It said a one-trillion-parameter model was in development.
-[Visual: stock oil refinery control panels with sensor readings]
+[Visual: title Learns from Aramco's own operations]
 That's what makes it industrial: it learns from the company's own operations, not just from the web.
 [Visual: title Plant METABRAIN: a time-series model]
 At LEAP 2025, Aramco also introduced Plant METABRAIN, a time-series model, meaning it reads sensor measurements taken over time.
@@ -425,7 +425,7 @@ At LEAP 2025, Aramco also introduced Plant METABRAIN, a time-series model, meani
 Aramco said it collects 10 billion data points a day. [Pause]
 [Visual: source 667b0bd7c9]
 Its technology arm, Aramco Digital, partnered with Groq, a US chipmaker, in September 2024.
-[Visual: stock rows of AI inference servers with green lights]
+[Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
 They announced what they called the world's largest inferencing data centre in Saudi Arabia.
 [Visual: source 7ee83f5d0d]
 In February 2025, Groq announced a commitment of 1.5 billion dollars from Saudi Arabia. Reuters reported the money would expand its inference data centre in Dammam.
@@ -442,7 +442,7 @@ Three bodies ran it together: the education ministry, the human resources minist
 Of those who registered, 52 per cent were women.
 [Visual: number 70 per cent | of SAMAI participants were employees]
 Seven in ten participants were already employees. The rest were students.
-[Visual: stock office employees attending an AI training session]
+[Visual: stock office workshop team]
 So most of the training went to people already in jobs: upskilling, in the jargon.
 [Visual: number 50 per cent | hiring gap in AI roles]
 Yet Saudi Arabia's human resources minister has said AI roles face a 50 per cent hiring gap. [Pause]
@@ -472,7 +472,7 @@ It aims for 20 to 25 AI foundation models in five years, meaning large base mode
 Put it together from a founder's side. Picture a made-up start-up in Riyadh building an Arabic customer-service tool.
 [Visual: stock developer downloading files to a laptop in a small office]
 It could test ALLaM 7B from its public model page, checking the licence first. Or it could use HUMAIN Chat, a finished service hosted inside the kingdom.
-[Visual: stock team testing an app prototype on phones]
+[Visual: stock team working laptops]
 And it would meet the hiring gap the minister described: few specialists to make the tool work.
 
 [Section: Saudi and the UAE: two playbooks]
@@ -480,7 +480,7 @@ And it would meet the hiring gap the minister described: few specialists to make
 [Visual: title Part 5 of 6: Saudi and the UAE: two playbooks]
 Part five: Saudi and the UAE, two playbooks.
 
-[Visual: stock Dubai skyline aerial at dusk]
+[Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
 Finally, how Saudi Arabia and the UAE compare, using only what the sources compare.
 
 [On-Screen Text: Data centre watts per person: Saudi ~12 | UAE & US ~50 (Alvarez & Marsal)]
@@ -510,7 +510,7 @@ S&P also expects the two countries to hold more than 80 per cent of the region's
 
 [Visual: title Two ways to organise]
 The two also organise differently. [Pause]
-[Visual: stock several teams working in separate glass meeting rooms]
+[Visual: stock Drone over a Gulf corniche at blue hour]
 In the UAE, several bodies share the work: G42 builds, MGX invests, MBZUAI and TII do research.
 [Visual: stock one large team gathered in an open-plan office]
 In Saudi Arabia, the sources describe one national company, HUMAIN, building the whole stack, now backed by PIF and Aramco together.

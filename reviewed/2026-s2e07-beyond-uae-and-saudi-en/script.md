@@ -27,7 +27,7 @@ Part one: Qatar, capital and an Arabic voice.
 [Visual: stock Doha West Bay skyline at night]
 First stop: Qatar, which writes big cheques and also builds its own Arabic model.
 
-[Visual: stock researchers working at computers in a lab]
+[Visual: stock research laboratory team]
 Qatar's national AI strategy started in a research lab.
 [Visual: stock research team discussing a plan around a table]
 The Qatar Computing Research Institute, or QCRI, wrote the blueprint, and the government announced it in October 2019. [Pause]
@@ -44,7 +44,7 @@ The consultancy PwC says Qatar now aims to become a leading regional AI hub by 2
 
 [Visual: number 9 billion riyals | Qatar digital incentive package, May 2024]
 In May 2024, His Excellency Mohammed bin Ali Al Mannai, Qatar's Minister of Communications and Information Technology, pointed to a digital incentive package of 9 billion riyals. [Pause]
-[Visual: stock startup founders working in a modern office]
+[Visual: stock startup team office]
 He also cited a fund of one billion dollars for regional entrepreneurs.
 
 [Pause]
@@ -73,9 +73,9 @@ Brookfield calls the deal a cornerstone of a global programme that aims to mobil
 
 [On-Screen Text: Anthropic valuation, per QIA: $183bn (Sep 2025) · $965bn (May 2026)]
 
-[Visual: stock investors meeting in a glass boardroom]
+[Visual: title The wealth fund buys into AI companies]
 The wealth fund also buys into AI companies.
-[Visual: stock AI chatbot conversation on a laptop screen]
+[Visual: number 3 rounds | In a row in Anthropic, per QIA]
 It says it has joined three straight funding rounds in Anthropic, the maker of Claude.
 [Visual: number 965 billion dollars | Anthropic valuation, May 2026, per QIA]
 The latest, in May 2026, valued Anthropic at 965 billion dollars, by the fund's own figure.
@@ -103,7 +103,7 @@ According to QCRI's paper, the first Fanar release had two models.
 The smaller, with 7 billion parameters, was built from scratch on nearly a trillion tokens. [Pause]
 [Visual: source b56e1a3828]
 The larger, with 9 billion, was built on Gemma, Google's open model.
-[Visual: stock Arabic speech-to-text app on a smartphone]
+[Visual: stock concentric voice waveform rings flowing into a glass AI core]
 The platform adds speech recognition for several Arabic dialects, and an attribution service that helps check facts.
 
 [Pause]
@@ -138,7 +138,7 @@ The same figures counted 96 AI agent use cases.
 PwC also cites Azure OpenAI services brought to Qatar with the ministry, running on GPUs, the chips that power AI.
 [Visual: number 26 megawatts | Syntys operational IT capacity in Qatar, 2026]
 Local capacity is growing too. PwC says Syntys, Ooredoo's data-centre business, reported 26 megawatts of operating IT capacity in Qatar. [Pause]
-[Visual: stock electrical switchgear room inside a data center]
+[Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 In short, a megawatt measures how much power the computers in a data centre can draw.
 [Visual: number 84 per cent | Surveyed Qatar CEOs with defined AI roadmaps, per PwC]
 And in PwC's own survey, 84 per cent of the Qatari chief executives it asked said they have defined AI roadmaps.
@@ -208,17 +208,17 @@ Kuwait's contribution was not disclosed.
 
 [Pause]
 
-[Visual: stock draft policy documents on a desk, close-up]
+[Visual: title Kuwait's AI strategy: still a draft]
 On rules, the AI Regulation Map tracker says Kuwait's national AI strategy was still a draft, as of November 2026. [Pause]
 [Visual: title No AI-specific law]
 It found no AI-specific law imposing obligations. [Pause]
-[Visual: stock business licence papers being stamped]
+[Visual: title AI services: a licensable business activity, 2026]
 A 2026 ministerial decision did make AI services a licensable business activity.
 [Visual: title CITRA: a guide for adopting AI]
 The tracker notes that CITRA has published a guide for adopting AI in Kuwait.
 [Visual: title Steering committee: not yet set up]
 It also notes that the high-level steering committee the draft strategy proposes has not been set up.
-[Visual: stock empty legislative chamber with rows of seats]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 And a bill to create a public authority for AI lapsed when the National Assembly was dissolved in May 2024.
 
 [Pause]
@@ -227,7 +227,7 @@ And a bill to create a public authority for AI lapsed when the National Assembly
 Bahrain went rules first.
 [Visual: title National Policy for the Use of AI]
 In July 2025, its Information and eGovernment Authority launched a National Policy for the Use of AI.
-[Visual: stock printed ethics guidelines on a conference table]
+[Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
 It also adopted the Gulf Cooperation Council's guiding manual on the ethics of AI use.
 
 [Pause]
@@ -245,7 +245,7 @@ The authority's chief executive described the aim as responsible, secure AI use 
 
 [Visual: title Oman: building national pieces]
 Oman is building national pieces.
-[Visual: stock government officials at a technology programme meeting]
+[Visual: stock officials meeting table]
 In September 2024, it launched a national AI programme running to 2026.
 [Visual: number top 50 | Oman's target, Government AI Readiness Index]
 It aims to put Oman in the top 50 of the Government AI Readiness Index, which measures how prepared governments are for AI.
@@ -260,7 +260,7 @@ The programme also planned a centre for the Fourth Industrial Revolution with th
 In September 2025, Oman announced MueenAI, an Omani language model to support government institutions.
 [Visual: stock open data on a laptop, coding close-up]
 It also announced an AI studio and a national open-data portal.
-[Visual: stock government, business and university people at a workshop table]
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 The studio is meant to bring government, the private sector and universities together.
 
 [Pause]
@@ -295,7 +295,7 @@ Now to Egypt and Jordan, where the story is people and delivery.
 Egypt's National Council for AI launched the second edition of its national strategy, covering 2025 to 2030.
 [Visual: title Six pillars, 21 initiatives]
 The strategy has six pillars, from governance and data to infrastructure and talent, and 21 initiatives.
-[Visual: stock Arabic text dataset on a computer screen]
+[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
 Its initiatives include national AI models and Arabic datasets.
 [Visual: stock data center building under construction]
 They also include a national data centre for AI, and a national AI certification system.
@@ -327,7 +327,7 @@ Then came the model. In February 2026, Egypt launched Karnak, which officials ca
 
 [Pause]
 
-[Visual: stock AI language model text generation animation]
+[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
 Officials said Karnak tops Arabic models in the 30-to-40-billion-parameter class.
 [Visual: title Named after Karnak, in Luxor]
 It is named after the Karnak Temple in Luxor.
@@ -355,7 +355,7 @@ It targets Modern Standard Arabic and Egyptian colloquial Arabic.
 It can run inside local data centres.
 [Visual: stock developer downloading a model on a laptop]
 And a free version sits on Hugging Face, a public library of AI models.
-[Visual: stock citizen using a government services app on a laptop]
+[Visual: title Digital Egypt: AI tools and healthcare AI engines]
 At the same Cairo event, Egypt also showed AI tools in its Digital Egypt platform, and locally built healthcare AI engines.
 
 [Pause]
@@ -377,12 +377,12 @@ That's about 62 per cent.
 Jordan's 2025 progress report counted 14 projects done. Another 28 were underway.
 [Visual: title 42 = 14 done + 28 underway]
 So read the 42 carefully. In the 2025 report, 14 were finished and 28 were still being built.
-[Visual: stock project manager reviewing a progress chart with a team]
+[Visual: stock team meeting whiteboard]
 The 62 per cent figure counts both groups together.
 
 [Pause]
 
-[Visual: stock students using an online learning platform on laptops]
+[Visual: title Education, electricity, farm water, traffic]
 The projects are practical: the Siraj education platform, electricity load forecasting, farm water efficiency and AI traffic management.
 [Visual: title Six priority sectors]
 The priority sectors are education, energy, water, agriculture, government services and transport.
@@ -402,7 +402,7 @@ In November 2024, the Saudi firm Naif Al-Rajhi Investment took an undisclosed st
 
 [Pause]
 
-[Visual: stock engineers reviewing a finished project on site]
+[Visual: stock team working laptops]
 What do Egypt and Jordan have in common? Both are betting on people and finished projects more than on giant data centres.
 [Visual: stock project team updating a progress board in an office]
 And Jordan counts its projects in public.
@@ -448,7 +448,7 @@ A National AI Board, chaired by the President, sits on top.
 The plan also creates a National AI Research Fund of at least 10 billion lira, and an AI Growth Fund of 15 billion lira.
 [Visual: title Sandboxes in at least five sectors]
 It plans regulatory sandboxes in at least five sectors.
-[Visual: stock engineers testing software in a controlled lab environment]
+[Visual: stock gem-like cores pass four colour-lit inspection machines, gold seals]
 A sandbox lets companies test new AI under a regulator's supervision, before it goes to market.
 
 [Pause]
@@ -464,7 +464,7 @@ The plan also looks outward. It calls for foundation models built for specific s
 
 [Visual: stock programmers writing code in a Turkish tech office]
 Türkiye also builds its own models, some with defence firms involved.
-[Visual: stock open-source code repository on a laptop screen]
+[Visual: stock bead lattice in glass vault beside open lattice sharing gold beads]
 T3 AI, from the T3 Foundation and defence firm Baykar, came out as an open-source beta in July 2025.
 [Visual: number 1,792 volunteers | Contributed to T3 AI]
 It drew on 1,792 volunteers.
@@ -486,11 +486,11 @@ The news site Türkiye Today notes that it is built on the design of Meta's Llam
 
 [Pause]
 
-[Visual: stock defence technology engineers at computer workstations]
+[Visual: title HAVELSAN: the MAIN platform]
 HAVELSAN, a Turkish defence-technology company, has a platform called MAIN.
 [Visual: number 9 billion parameters | Turkish-focused model in HAVELSAN's MAIN]
 It contains a 9-billion-parameter Turkish-focused model.
-[Visual: stock software developers testing a new AI model]
+[Visual: title BİLGE: opening to developers not yet confirmed]
 And in November 2026, the minister said a first version of BİLGE, a home-grown Turkish model, would soon open to developers. As of early December, we found no official confirmation that it has opened. [Pause]
 [Visual: title Ankara data centres: due 2028]
 And Turkcell and Google Cloud data centres in Ankara are expected to be fully operational by 2028.
@@ -525,7 +525,7 @@ The roadmap has three pillars: sovereignty and trust, innovation and competitive
 
 [Pause]
 
-[Visual: stock university AI research institute lab with students]
+[Visual: title JAZARI: a network of AI institutes]
 The work runs through a network of AI institutes called JAZARI.
 [Visual: title JAZARI: ROOT · Smart City · EduTech · Industrie X.0]
 They include JAZARI ROOT, plus institutes for smart cities, education technology and industry.
@@ -542,9 +542,9 @@ Morocco plans close to a gigawatt of data-centre capacity.
 That includes a planned Dakhla complex of up to 500 megawatts, on renewable energy.
 [Visual: number 50 megawatts | Planned Rabat data centre with sovereign cloud]
 There's also a planned 50-megawatt data centre in Rabat, with a sovereign cloud, meaning one kept under national control.
-[Visual: stock technology partners meeting in a conference room]
+[Visual: title Partners: Mistral AI · Oracle · Nokia · Orange Business]
 Named partners include Mistral AI, Oracle, Nokia and Orange Business. [Pause]
-[Visual: stock citizen using a government services app on a phone]
+[Visual: stock hands holding smartphone]
 And for citizens, there's Idarati AI, an assistant for administrative procedures.
 [Visual: title Agentic assistant]
 The ministry calls it agentic, meaning it can carry out steps, not just answer questions.
@@ -561,9 +561,9 @@ So, the scorecard. [Pause]
 Capital: Qatar and Kuwait use wealth funds to buy into computing power.
 [Visual: stock policy papers signed on a government desk]
 Rules: Bahrain writes policy first.
-[Visual: stock Arabic language AI model on a computer screen]
+[Visual: stock glowing sphere of connections, AI model]
 National models, built or planned: Qatar, Egypt, Oman, Türkiye and Morocco.
-[Visual: stock classroom of adults learning AI skills on laptops]
+[Visual: stock trainees at laptops from behind, glowing agent graph above desks]
 Skills at scale: Egypt, Türkiye and Morocco.
 [Visual: stock project manager presenting progress to a team]
 And publishing delivery progress: Jordan.
@@ -584,13 +584,13 @@ A national model earns its place when it understands how people actually speak, 
 
 [Pause]
 
-[Visual: stock young Arab developers coding together in an office]
+[Visual: stock Middle East at night seen from orbit, dawn limb]
 And I'm proud to see so many countries in this region building AI in their own languages.
 [Visual: stock people using AI apps on smartphones in a cafe]
 Headline numbers get the attention, but the number I'd watch is usage.
 [Visual: stock team ticking off completed tasks on a whiteboard]
 Jordan counting finished projects, and Qatar reporting active users, show the right instinct. [Pause]
-[Visual: stock business leader reading a plan at a desk]
+[Visual: title What will run on it? Who will measure it?]
 So the question I'd ask of any plan is simple. [Pause] What will actually run on this, and who will measure it?
 [Visual: stock audience listening at a technology conference]
 That's my view. I'd like to hear yours.
@@ -605,7 +605,7 @@ Three things to remember.
 
 [Visual: title Different paths]
 One: beyond the UAE and Saudi Arabia, countries take different paths.
-[Visual: stock government ministers' building with columns]
+[Visual: stock office buildings city]
 Some lead with capital, some with rules, some with models or skills.
 
 [Visual: title Rent and build]

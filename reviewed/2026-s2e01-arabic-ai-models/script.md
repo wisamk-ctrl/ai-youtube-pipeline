@@ -71,9 +71,9 @@
 
 [Visual: title مثال: روبوت محادثة لبنك في دبي]
 خلّينا نجمع آخر مشكلتين مع بعض: اللهجات، وخلط اللغات. تخيّلوا بنك بدبي، بنك اخترعناه للمثال، عنده شات بوت لخدمة الزباين.
-[Visual: stock woman typing a message on her phone in a cafe]
+[Visual: stock hands typing smartphone]
 زبونة بتكتب متل ما بتحكي: لهجة إماراتية، وكم كلمة إنجليزي بالنص. [Pause]
-[Visual: stock customer support agent reading a screen]
+[Visual: stock glowing sphere of connections, AI model]
 موديل أغلب تدريبه عالفصحى ممكن يقرأ كل كلمة، ويضل مش فاهم شو بدها.
 [Visual: title ليست مشكلة ترجمة: مشكلة معنى]
 هاي مش مشكلة ترجمة. هاي مشكلة معنى، وهي نفس المشكلة اللي بيحكي عنها تي آي آي.
@@ -102,25 +102,25 @@
 [Visual: title نافذة السياق]
 وهاد الصندوق هو نافذة السياق، يعني قدّيش كلام الموديل بيقدر يمسك مرة وحدة.
 
-[Visual: stock Arabic handwriting with a pen on paper]
+[Visual: stock hand writing pen paper]
 والإملاء، ومعه التشكيل، يعني الحركات الصغيرة اللي بتوضّح اللفظ، بيزيدوا القطع كمان. [Pause]
 [Visual: number 18% | توكنات أقل لكل كلمة بعد توحيد الإملاء]
 في دراسة نزّلت عدد التوكنات بكل كلمة تمنطعش بالمية، بس لأنها وحّدت الإملاء. مثلاً الألف، بهمزة أو بدون همزة، صارت تنكتب بشكل واحد.
 
 [On-Screen Text: توحيد الإملاء: من 1.35 إلى 1.199 توكن لكل كلمة (AraToken)]
 
-[Visual: stock Arabic numerals on a printed page]
+[Visual: stock hands typing keyboard]
 ونفس التنظيف وحّد الأرقام كمان، لأنه الأرقام بالعربي بتنكتب بشكلين.
 
 [Pause]
-[Visual: stock Arabic textbook pages turning]
+[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
 ودراسة من 2026 لاقت إنه الموديلات بتدبّر حالها مع التشكيل الخفيف تبع الكتابة اليومية. بس الكلام المشكّل تشكيل كامل بيتكسّر لتوكنات أكتر بكتير، والأداء بيضعف.
 
 [Visual: stock programmer running software tests on a laptop]
 والمشكلة الخامسة والأخيرة: القياس. اختبار الأداء هو امتحان موحّد للموديلات. [Pause]
 [Visual: source b31387e14d]
 المنظّمين تبع لوحة الترتيب العربية المفتوحة{Open Arabic LLM Leaderboard} بيقولوا إنه كتير من اختبارات العربي الأولى كانت مترجمة ترجمة مباشرة من الإنجليزي.
-[Visual: stock translation app on a smartphone screen]
+[Visual: title الإصدار الثاني: حذف المهام المترجمة آلياً]
 عشان هيك، بنسختهم التانية شالوا الاختبارات المترجمة بالآلة.
 [Visual: stock exam paper with multiple choice questions]
 طيب، ليش هاد بيفرق؟ الاختبار المترجم بيفحص إذا الموديل فاهم ترجمة لسؤال إنجليزي.
@@ -244,7 +244,7 @@
 بعده إجا فالكون إتش ون أرابيك{Falcon-H1 Arabic}، بكانون التاني 2026. وحجمه بيوصل لأربعة وتلاتين مليار باراميتر. [Pause]
 [Visual: number 256,000 توكن | تقريباً 100,000 كلمة]
 تي آي آي بيقول إنه نافذة السياق تبعه، ميتين وستة وخمسين ألف توكن، [Pause] بتساوي تقريباً مية ألف كلمة. [Pause]
-[Visual: stock lawyer reading a thick legal file at a desk]
+[Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
 وبيقول إنه هاد بيكفي ليقرأ مستندات قانونية طويلة، أو ملفات طبية، مرة وحدة.
 [Visual: title مثال: عقد عربي طويل]
 تخيّلوا مكتب محاماة بأبوظبي، مكتب اخترعناه للمثال، بيراجع عقد عربي طويل: الموديل بيقدر يقرأه كله مرة وحدة، بدل ما يقرأه شقفة شقفة.
@@ -256,7 +256,7 @@
 وبيغطّي اللهجات الخليجية والشامية والمغاربية والمصرية، وتي آي آي بيقول إنه بيدعم تمنطعش لغة.
 [Visual: title Falcon-H1 Arabic 7B ضد Fanar-1-9B وALLaM 7B]
 وتي آي آي بيقول كمان إنه نسخة السبع مليار بتغلب فنار ون ناين بي{Fanar-1-9B} القطري، وعلّام سفن بي{ALLaM 7B}. وهدول موديلين رح نتعرّف عليهم بعد شوي.
-[Visual: stock engineers comparing results on computer monitors]
+[Visual: stock small edge box, 2U server and big GPU chassis on bench]
 وعلى لوحة الترتيب العربية المفتوحة، تي آي آي بيقول إنه أكبر موديل عنده بيغلب موديلات مفتوحة منافسة أكبر منه، منها كوين ولاما.
 
 [On-Screen Text: Falcon-H1 Arabic 34B: 75.36% متوسّط OALL (TII، كانون الثاني 2026)]
@@ -270,7 +270,7 @@
 
 [Visual: title Falcon-ASR وFalcon-OCR-Arabic]
 وإجا معه أداتين. فالكون إيه إس آر{Falcon-ASR} بيحوّل الحكي لكلام مكتوب. وفالكون أو سي آر أرابيك{Falcon-OCR-Arabic} بيقرأ الكتابة العربية من الصور والمستندات.
-[Visual: stock scanning old paper documents in an office]
+[Visual: stock endless archive hall, cyan pulses run toward gold]
 تخيّلوا مثلاً دائرة حكومية عندها رفوف من المعاملات والأوراق العربية، مصوّرة بالسكانر. قراءة الكتابة اللي فيها هي أول خطوة، قبل ما أي شات بوت يقدر يستفيد منها.
 
 [Visual: title كبير أم موفّر]
@@ -286,7 +286,7 @@
 [Visual: title الرياض: من مختبر أبحاث إلى تطبيق للناس]
 ومن أبوظبي للرياض: من مختبر أبحاث، لتطبيق بإيد الناس. [Pause]
 
-[Visual: stock researchers working at computers in a lab]
+[Visual: stock research team computers]
 علّام{ALLaM} بيطوّره المركز الوطني للذكاء الاصطناعي بسدايا{SDAIA}، الهيئة السعودية للبيانات والذكاء الاصطناعي.
 [Visual: source 14e0232f94]
 والورقة البحثية تبعه طلعت بتموز 2024. [Pause]
@@ -312,20 +312,20 @@
 وحسب وكالة الأنباء السعودية، علّام وصل للشركات عن طريق تلات شركات عالمية. [Pause]
 [Visual: stock cloud data center corridor with blue lights]
 أول إشي منصة واتسون إكس{watsonx} تبعت آي بي إم{IBM}، وبعدين كلاود مايكروسوفت أزور{Microsoft Azure}. [Pause] وبعدين كلاود الذكاء الاصطناعي تبع كوالكوم{Qualcomm}، اللي انعلن عنه بمؤتمر ليب{LEAP25} للتكنولوجيا.
-[Visual: stock IT manager working on a cloud dashboard laptop]
+[Visual: stock person working laptop office]
 وهالطريق بيفرق مع الشركات: الشركة بتوصل للموديل من كلاود هي أصلاً بتشتري منه.
 [Visual: source b439e14e66]
 وبآذار 2025، [Pause] سدايا حطّت موديل السبع مليار على هاغينغ فيس{Hugging Face}، المنصة العامة اللي بينشروا عليها موديلات الذكاء الاصطناعي.
 
 [Visual: source 7cd6885b57]
 وبعدين، بآب 2025، هيوماين{HUMAIN}، شركة الذكاء الاصطناعي الوطنية بالسعودية، نزّلت هيوماين تشات{HUMAIN Chat}.
-[Visual: stock AI chatbot conversation on a smartphone screen]
+[Visual: stock hands holding smartphone]
 وهو شغّال على علّام ثيرتي فور بي{ALLaM 34B}، اللي مبني على موديلات سدايا اللي قبله.
 [Visual: stock person speaking to a voice assistant on a smartphone]
 وبتقدر تحكيله بالعربي بصوتك، وبلهجات مختلفة، وهو بيتنقّل بين العربي والإنجليزي.
 [Visual: number +600 | خبير في مجالات مختلفة، حسب HUMAIN]
 وهيوماين بتقول إنه علّام ثيرتي فور بي تحسّن بمساعدة أكتر من ستمية خبير بمجالات مختلفة، [Pause] وميتين وخمسين مقيّم. [Pause]
-[Visual: stock smartphone apps on a phone home screen]
+[Visual: title آب 2025: الويب وآيفون وأندرويد]
 ووقت الإطلاق بآب 2025، نزل عالويب والآيفون والأندرويد. بالسعودية أول، وهيوماين قالت إنه رح يتوسّع عالمنطقة بعدين.
 
 [Pause]
@@ -336,14 +336,14 @@
 هيوماين بتقول إنه الخدمة شغّالة بالكامل على بنيتها التحتية، جوّا المملكة العربية السعودية. [Pause]
 [Visual: stock data protection padlock animation]
 وبتقول إنها بتشتغل حسب نظام حماية البيانات الشخصية السعودي، بي دي بي إل{PDPL}. [Pause]
-[Visual: stock cloud computing service animation]
+[Visual: stock bead lattice in glass vault beside open lattice sharing gold beads]
 وفي فرق واحد عن موديل السبع مليار: هيوماين تشات خدمة.
 [Visual: title لا أوزان مفتوحة لعلّام 34B]
 المصادر اللي فحصناها ما بتبيّن أي إطلاق مفتوح لأوزان علّام ثيرتي فور بي. والأوزان هي الملفات المدرّبة اللي أي حدا بيقدر ينزّلها ويشغّلها.
 
 [Visual: title مثال: وزارة في الرياض]
 طيب، شو يعني هاد لوزارة بالرياض؟ [Pause]
-[Visual: stock IT team working in a server room]
+[Visual: stock concrete vault blast door opens onto caged server racks]
 مع الأوزان المفتوحة، فريق التكنولوجيا تبعها بيشغّل الموديل على سيرفراتها، وهي اللي بتقرّر إيمتى يتغيّر.
 [Visual: stock person typing a question into a chatbot on a laptop]
 ومع الخدمة، بتبعت أسئلتها للمزوّد، وهو اللي بيشغّل الموديل وبيحدّثه.
@@ -371,9 +371,9 @@
 
 [Visual: title من الصفر، أم معدّل؟]
 وهون الاختيار الصعب، وكل موديل بهالحلقة مرق فيه. [Pause]
-[Visual: stock architect drawing building plans from a blank sheet]
+[Visual: title من الصفر: تحكّم كامل بما تعلّمه النموذج]
 لما تبني من الصفر، بتتحكّم بكل إشي بيتعلّمه الموديل.
-[Visual: stock engineers upgrading an existing machine in a workshop]
+[Visual: title التعديل: يوفّر الوقت وقوة الحوسبة]
 والتعديل على موديل مفتوح قوي بيوفّر وقت وقوة حوسبة، بس بتكون بلّشت من اختيارات حدا غيرك.
 [Visual: title جيس 2، علّام 7B: من الصفر | فنار 2، جيس 3: معدّلان]
 جيس تو وعلّام سفن بي انبنوا من الصفر. وفنار تو{Fanar 2} وجيس ثري انعدّلوا من موديلات مفتوحة. وإنتو، لو القرار بإيدكم، بتبنوا من الصفر، ولا بتعدّلوا؟
@@ -381,9 +381,9 @@
 [Pause]
 
 وفنار منصة، مش بس موديل.
-[Visual: stock person searching a digital library on a laptop]
+[Visual: stock curved archive, gold-edged pages fan beside faceted core]
 فيه نظام بحث إسلامي للأسئلة الدينية، يعني بيدوّر بمصادر موثوقة قبل ما يجاوب.
-[Visual: stock news headlines on a tablet screen]
+[Visual: stock robot shuttle pulls glowing gold bin from storage aisle]
 وفي نظام بحث تاني للأحداث الجديدة، لأنه الموديل بيعرف بس اللي قرأه قبل ما يخلص تدريبه.
 [Visual: title برعاية وزارة الاتصالات وتكنولوجيا المعلومات القطرية]
 والمشروع برعاية وزارة الاتصالات وتكنولوجيا المعلومات القطرية، وغوغل كلاود{Google Cloud} هي مزوّد التكنولوجيا.
@@ -409,14 +409,14 @@
 
 [Visual: number من 4,096 إلى 32,768 توكن | نافذة سياق فنار، من النسخة 1 إلى النسخة 2]
 ونافذة السياق تبعت فنار كبرت تمن مرات، من النسخة الأولى للتانية. [Pause] والأرقام بالزبط عالشاشة. [Pause]
-[Visual: stock engineers planning on a glass board in an office]
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 وبكانون الأول 2025، المدير التنفيذي لكيو سي آر آي قال إنهم بلّشوا يشتغلوا على فنار ثري{Fanar 3.0}، وموعده بعد سنة. [Pause]
 [Visual: title Fanar 3.0: ما زال قيد العمل، وبعض أجزائه يعمل]
 ولحدّ أول كانون الأول 2026، موقع فنار نفسه بيقول إنهم لسّا بيشتغلوا على فنار ثري، وفي أجزاء منه صارت شغّالة.
 
 [Visual: source f92a739fef]
 ونرجع لأبوظبي. إم بي زد يو إيه آي وجي فورتي تو نزّلوا كي تو ثينك{K2 Think} بأيلول 2025، وهو موديل تفكير مش خاص بالعربي.
-[Visual: stock student solving maths equations on paper]
+[Visual: title K2 Think: الأقوى في الرياضيات، حسب ورقته]
 موديل التفكير بيشتغل عالمسألة خطوة خطوة قبل ما يجاوب. وورقة كي تو ثينك بتقول إنه أقوى إشي عنده الرياضيات.
 [Visual: number 32 مليار | باراميتر في K2 Think، مبني على Qwen2.5]
 فيه اتنين وتلاتين مليار باراميتر، ومبني على نسخة من كوين{Qwen2.5}، وصنّاعه بيقولوا إنه بيوصل لمستوى موديلات أكبر منه بكتير، أو بيغلبها.
@@ -490,23 +490,23 @@
 وبطاقة فنار تو طلعت بآذار 2026، يعني بعد ما انعملت هالمقارنة.
 [Visual: title صحيح فقط أمام نسخة يوم القياس]
 فأي حدا بيقول "إحنا غلبناهم"، كلامه صحيح بس قدّام النسخة اللي كانت موجودة يوم القياس.
-[Visual: stock checklist on a clipboard in an office]
+[Visual: title الترتيب يجيب عن سؤال واحد ضيّق]
 الترتيب بيجاوب على سؤال واحد محدّد. وسؤالك إنت كمشتري، غالباً سؤال تاني.
 
 [On-Screen Text: مفتوح: Jais 2، Fanar 2 | غير تجاري: Command R7B Arabic | خدمة فقط: HUMAIN Chat]
 
 [On-Screen Text: رأي وسام]
 
-[Visual: stock consultant at a desk with a laptop]
+[Visual: stock person working laptop desk]
 هلّأ رح أحكيلكم رأيي الشخصي، وهو مش نصيحة قانونية ولا استثمارية.
 
-[Visual: stock Arab colleagues talking in a modern office]
+[Visual: stock Middle East at night seen from orbit, dawn limb]
 رح أحكيها مرة وحدة، كعربي: أنا فخور إني أشوف موديلات انبنت بمنطقتنا، وبتحاول تفهم كيف إحنا بنحكي فعلاً. [Pause]
-[Visual: stock business handshake across a meeting table]
+[Visual: title الملاءمة تحسم الصفقة، لا الترتيب]
 بس بسنين شغلي ببيع البرمجيات هون، تعلّمت إنه الترتيب اللي بيطلع بالعناوين قليل ما بيحسم صفقة. اللي بيحسمها: قدّيش الموديل بيناسبك. [Pause]
 [Visual: stock customer service agent with a headset]
 الموديل بيفهم اللهجة اللي بيحكوها زباينك؟
-[Visual: stock lawyer reviewing a contract document]
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
 الرخصة بتسمحلك تعمل اللي ناوي عليه؟
 [Visual: stock rows of servers with blinking lights]
 ووين بياناتك موجودة؟ [Pause]
@@ -514,7 +514,7 @@
 موديل متصدّر لوحة الترتيب، بس مش ماشي مع قوانين البيانات عندك أو شروط عقدك، مش هو الموديل الأحسن إلك.
 [Visual: stock team testing software on laptops]
 بفضّل أشوف فريق بيجرّب خمس موديلات مرشّحة على مستنداته هو، [Pause] بدل ما يقرأ خمس بيانات صحفية. [Pause] والسؤال اللي رح أراقبه هو:
-[Visual: stock government officials in a meeting room]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 لما حكومة خليجية أو بنك يختار الذكاء الاصطناعي تبعه، رح يختار موديل عربي من صنع المنطقة؟ [Pause]
 [Visual: stock digital globe with network connections]
 ولا موديل عالمي، صار ببساطة أحسن بالعربي؟
@@ -538,7 +538,7 @@
 تانياً، صنّاع المنطقة ماشيين بطرق مختلفة.
 [Visual: stock large GPU cluster in a data center]
 موديلات جيس الرئيسية كبيرة. وفالكون مركّز على الموديلات الصغيرة الموفّرة واللهجات.
-[Visual: stock chatbot app open on a phone]
+[Visual: title علّام: العربية لغة ثانية]
 وعلّام بيعلّم العربي كلغة تانية، وهو اللي بيشغّل هيوماين تشات.
 [Visual: stock cloud platform network animation]
 وفنار بيعدّل موديلات مفتوحة قوية، وبيبني حواليها منصة. [Pause]
