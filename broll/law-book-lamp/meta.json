@@ -1,0 +1,32 @@
+{
+  "slug": "law-book-lamp",
+  "key": "open law book on desk, pages turning under lamp",
+  "says": "What the law itself says, read closely.",
+  "topics": [
+    "AI laws and regulation",
+    "what a rule or statute actually says",
+    "legal texts and codes",
+    "compliance and legal review",
+    "data protection law",
+    "reading the fine print",
+    "policy and governance"
+  ],
+  "also": [
+    "legal code book open on a desk",
+    "person reading detailed rules in a printed document"
+  ],
+  "episodes": [
+    "2026-s2e06-ai-rules-in-the-gulf",
+    "2026-s2e06-ai-rules-in-the-gulf-en",
+    "2026-s3e03-data-residency",
+    "2026-s3e03-data-residency-en",
+    "2026-s3e01-questions-for-ai-vendors"
+  ],
+  "avoid": "Lines about a court verdict, a trial or a judge (the clip shows a text being read, not a ruling); any religious text or scripture; a line that names one country's specific law as if this were that book; contracts and signatures (use the contract clip). Seconds 5.3 to 8.5: the page is in the air and the gold mark is off.",
+  "best_window": "0.0 to 5.0 or 9.0 to 12.0 (the gold mark moving down the lines); 5.3 to 8.5 is the page turning",
+  "colours": ["#0B0A2A", "#1E0A47", "#2C0F66", "#0B1D5C", "#22D3EE", "#3B82F6", "#1D4ED8", "#D946EF", "#FF4FA3", "#B9A9DD", "#F59E0B", "#D9B13B", "#F3E2A0", "#B8892B"],
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-21",
+  "tools": "canvas2d (hand-written perspective projection; the pages are lit strips over a curved page block, the turning page a bending strip with both faces ruled; soft layers drawn at quarter size and blurred once)"
+}

@@ -1,0 +1,252 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#0B0A2A;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+// consent-form-tablet: a dark-glass tablet lies at an angle on a desk, a blank form on its screen. Two fields fill with
+// blank blocks, three checkboxes tick one by one, then one gold stroke signs along the signature line and the page
+// takes a thin gold edge. Then the marks clear and the form is empty again: the loop closes.
+// Everything is a pure function of t. Nothing to read: bars, blocks, boxes and one scribble that spells nothing.
+const W = 1920, H = 1080, F = 1500, CX = W / 2, CY = H / 2, T12 = 12;
+const DPR = window.devicePixelRatio || 1;
+const cv = document.getElementById('c'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+const MAIN = cv.getContext('2d'); MAIN.setTransform(DPR, 0, 0, DPR, 0, 0);
+let ctx = MAIN;
+// Soft layers are drawn small and blurred once (broll/search-field-typing: a blur filter on every shape made a 4K
+// frame take 14 s). Blur radii are in layout pixels.
+const SOFT = document.createElement('canvas'); const SOFT_SCALE = 0.25;
+SOFT.width = Math.round(cv.width * SOFT_SCALE); SOFT.height = Math.round(cv.height * SOFT_SCALE);
+const SOFT_CTX = SOFT.getContext('2d');
+function soft(blur, drawIt) {
+  SOFT_CTX.setTransform(1, 0, 0, 1, 0, 0); SOFT_CTX.clearRect(0, 0, SOFT.width, SOFT.height);
+  SOFT_CTX.setTransform(DPR * SOFT_SCALE, 0, 0, DPR * SOFT_SCALE, 0, 0);
+  ctx = SOFT_CTX; try { drawIt(); } finally { ctx = MAIN; }
+  MAIN.save(); MAIN.filter = 'blur(' + (blur * DPR).toFixed(1) + 'px)'; MAIN.imageSmoothingQuality = 'high';
+  MAIN.drawImage(SOFT, 0, 0, W, H); MAIN.restore();
+}
+
+const CYAN = [34, 211, 238], AZURE = [59, 130, 246], COBALT = [29, 78, 216], MAGENTA = [217, 70, 239], PINK = [255, 79, 163],
+  LILAC = [185, 169, 221], GOLD = [217, 177, 59], FOIL = [243, 226, 160], DEEPGOLD = [184, 137, 43], WHITE = [255, 255, 255],
+  INK = [11, 10, 42], NIGHT = [30, 10, 71], VIOLET = [44, 15, 102], NAVY = [11, 29, 92];
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, k) => a + (b - a) * k;
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const eio = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eout = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const back = x => { x = clamp(x); const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const rgba = (c, a) => 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + clamp(a).toFixed(3) + ')';
+const mixc = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+
+// ---------- camera: looks down at the desk; a slight orbit and one slow push-in and return in 12 s ----------
+const cam = { p: [0, 0, 0], r: [1, 0, 0], u: [0, 1, 0], f: [0, 0, -1] };
+function setCam(t) {
+  const a = 2 * Math.PI * t / T12;
+  const az = 0.11 + 0.12 * Math.sin(a), el = 0.93 + 0.035 * Math.cos(a), D = 21.4 - 2.0 * (0.5 - 0.5 * Math.cos(a));
+  const tg = [0.5 + 0.25 * Math.sin(a), 0, 0.75];
+  const p = [tg[0] + D * Math.cos(el) * Math.sin(az), D * Math.sin(el), tg[2] + D * Math.cos(el) * Math.cos(az)];
+  let f = [tg[0] - p[0], tg[1] - p[1], tg[2] - p[2]]; const fl = Math.hypot(f[0], f[1], f[2]); f = f.map(v => v / fl);
+  let r = [-f[2], 0, f[0]]; const rl = Math.hypot(r[0], r[2]); r = r.map(v => v / rl);
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  cam.p = p; cam.f = f; cam.r = r; cam.u = u;
+}
+function P(x, y, z) {
+  const dx = x - cam.p[0], dy = y - cam.p[1], dz = z - cam.p[2];
+  const zc = Math.max(dx * cam.f[0] + dy * cam.f[1] + dz * cam.f[2], 0.05);
+  return [CX + F * (dx * cam.r[0] + dy * cam.r[1] + dz * cam.r[2]) / zc, CY - F * (dx * cam.u[0] + dy * cam.u[1] + dz * cam.u[2]) / zc, zc];
+}
+// A thing lying on the desk has a place and a turn; (u, w) are its own across and toward-the-camera axes.
+function L(o, u, w, h) { const c = Math.cos(o.yaw), s = Math.sin(o.yaw); return P(o.x + u * c + w * s, h, o.z - u * s + w * c); }
+function fr(o, cu, cw, h, wd, ht, r) {                        // a rounded rectangle lying flat at height h
+  r = Math.min(r, wd / 2, ht / 2); const pts = [], N = 6;
+  const cs = [[cu + wd / 2 - r, cw + ht / 2 - r, 0], [cu - wd / 2 + r, cw + ht / 2 - r, 1], [cu - wd / 2 + r, cw - ht / 2 + r, 2], [cu + wd / 2 - r, cw - ht / 2 + r, 3]];
+  for (const c of cs) for (let i = 0; i <= N; i++) { const a = (c[2] + i / N) * Math.PI / 2; pts.push(L(o, c[0] + r * Math.cos(a), c[1] + r * Math.sin(a), h)); }
+  return pts;
+}
+function ring(x, z, h, rad, n = 44) { const pts = []; for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI; pts.push(P(x + rad * Math.cos(a), h, z + rad * Math.sin(a))); } return pts; }
+function path(pts) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); }
+function fill(pts, style) { path(pts); ctx.fillStyle = style; ctx.fill(); }
+function bbox(pts) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const p of pts) { a = Math.min(a, p[0]); b = Math.min(b, p[1]); c = Math.max(c, p[0]); d = Math.max(d, p[1]); } return [a, b, c, d]; }
+function along(pts, c0, a0, c1, a1) {                         // a gradient from the far edge of a shape to its near edge
+  const b = bbox(pts); const g = ctx.createLinearGradient(0, b[1], 0, b[3]); g.addColorStop(0, rgba(c0, a0)); g.addColorStop(1, rgba(c1, a1)); return g;
+}
+const px = (size, zc) => size * F / zc;                        // a world length as layout pixels at depth zc
+// the first k of a polyline of screen points, with round joins
+function trace(pts, k, width, style) {
+  if (k <= 0 || pts.length < 2) return;
+  const n = (pts.length - 1) * clamp(k), full = Math.floor(n), part = n - full;
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i <= full; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  if (part > 0 && full + 1 < pts.length) ctx.lineTo(lerp(pts[full][0], pts[full + 1][0], part), lerp(pts[full][1], pts[full + 1][1], part));
+  ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = style; ctx.stroke();
+}
+
+// ---------- the tablet and its form ----------
+const TAB = { x: 0, z: 0, yaw: -0.2 }, TW = 8.6, TL = 11.8, TH = 0.3;       // across, along, thick
+const SIN = 0.42;                                                           // bezel
+const FIELD_W = [-3.05, -1.75], FIELD_SZ = [6.3, 0.96];
+const BLOCKS = [[[-1.75, 1.5, LILAC, 1.25], [0.05, 1.55, AZURE, 0.9], [1.75, 1.3, LILAC, 1.6]],          // u, width, hue, time in
+                [[-0.9, 2.2, AZURE, 2.0], [1.25, 1.5, LILAC, 2.35]]];
+const BOX_W = [-0.3, 0.68, 1.66], BOX_U = -2.82, BOX_S = 0.62, TICK_AT = [3.0, 3.7, 4.4];
+const ROW_BARS = [[3.7, 1.5], [2.6, 2.3], [4.2, 0.9]];
+const SIG_W = 4.15, SIGN = [5.2, 7.35];
+const CLEAR = 9.5;                                                          // from here the marks go
+const gone = (t, d = 0, len = 0.8) => 1 - smooth((t - CLEAR - d) / len);
+const signedK = t => smooth((t - 7.35) / 0.9) * (1 - smooth((t - 9.4) / 1.0));   // the form is agreed
+// one flowing stroke along the signature line: uneven loops and a long tail, spelling nothing
+const SIG = (() => {
+  const o = []; const n = 240;
+  for (let i = 0; i <= n; i++) {
+    const s = i / n;
+    if (s < 0.68) {                                           // one tall loop, then smaller uneven ones, left to right
+      const q = s / 0.68, size = lerp(1.2, 0.36, Math.pow(q, 0.7)) * (1 + 0.28 * Math.sin(7.3 * q + 1)), rise = smooth(q / 0.07);
+      o.push([lerp(-2.7, 2.0, Math.pow(q, 0.95)) + 0.5 * size * Math.sin(2 * Math.PI * 3.4 * q + 0.6) * rise,
+              SIG_W - 0.56 - 0.1 * q - 0.56 * size * Math.sin(2 * Math.PI * 3.4 * q + 2.1) * rise]);
+    } else {                                                  // then the pen swings back under them in one long tail
+      const q = (s - 0.68) / 0.32, e = q * q * (3 - 2 * q), last = o[Math.round(n * 0.68) - 1] || [2, SIG_W - 0.6];
+      o.push([lerp(last[0], -1.9, e) + 0.5 * Math.sin(Math.PI * q), lerp(last[1], SIG_W - 0.2, Math.pow(q, 0.6)) + 0.12 * Math.sin(Math.PI * q)]);
+    }
+  }
+  return o;
+})();
+
+function tablet(t) {
+  const sk = signedK(t), h = TH;
+  // body: the underside first, so the offset reads as thickness
+  const under = fr(TAB, 0, 0, 0, TW, TL, 0.62), top = fr(TAB, 0, 0, h, TW, TL, 0.62);
+  fill(under, rgba([6, 6, 22], 1)); path(under); ctx.lineWidth = 1.2; ctx.strokeStyle = rgba(LILAC, 0.2); ctx.stroke();
+  fill(top, along(top, [34, 30, 78], 1, [16, 14, 44], 1));
+  path(top); ctx.lineWidth = 1.8; ctx.strokeStyle = rgba(mixc(LILAC, FOIL, sk * 0.6), 0.5); ctx.stroke();
+  // the screen
+  const sw = TW - 2 * SIN, sl = TL - 2 * SIN, scr = fr(TAB, 0, 0, h, sw, sl, 0.3);
+  fill(scr, along(scr, [20, 28, 84], 1, [12, 15, 52], 1));
+  // the page of the form
+  const pw = sw - 0.5, pl = sl - 0.5, page = fr(TAB, 0, 0, h, pw, pl, 0.28);
+  fill(page, along(page, LILAC, 0.085, AZURE, 0.05));
+  path(page); ctx.lineWidth = lerp(1.2, 3.2, sk); ctx.strokeStyle = rgba(mixc(LILAC, GOLD, sk), lerp(0.28, 0.95, sk)); ctx.stroke();
+  if (sk > 0.01) { path(fr(TAB, 0, 0, h, pw - 0.16, pl - 0.16, 0.22)); ctx.lineWidth = 1; ctx.strokeStyle = rgba(FOIL, 0.35 * sk); ctx.stroke(); }
+  // heading: two blank bars
+  fill(fr(TAB, -1.35, -4.72, h, 3.7, 0.4, 0.2), rgba(LILAC, 0.62));
+  fill(fr(TAB, -1.95, -4.13, h, 2.5, 0.2, 0.1), rgba(LILAC, 0.3));
+  // two fields that fill with blank blocks
+  for (let i = 0; i < 2; i++) {
+    const f = fr(TAB, 0, FIELD_W[i], h, FIELD_SZ[0], FIELD_SZ[1], 0.26);
+    fill(f, rgba(INK, 0.5)); path(f); ctx.lineWidth = 1.4; ctx.strokeStyle = rgba(LILAC, 0.42); ctx.stroke();
+    for (const b of BLOCKS[i]) {
+      const k = back((t - b[3]) / 0.4) * gone(t, 0.55 + 0.08 * b[3], 0.5);
+      if (k <= 0.01) continue;
+      const bl = fr(TAB, b[0], FIELD_W[i], h, b[1] * lerp(0.6, 1, clamp(k)), 0.5 * clamp(k, 0, 1.08), 0.16);
+      fill(bl, along(bl, mixc(b[2], WHITE, 0.35), 0.95 * clamp(k), b[2], 0.8 * clamp(k)));
+    }
+  }
+  // three checkboxes, each with its blank lines; the ticks draw themselves
+  for (let i = 0; i < 3; i++) {
+    const tk = eout((t - TICK_AT[i]) / 0.38), on = smooth((t - TICK_AT[i]) / 0.3) * gone(t, 0.12 * (2 - i), 0.55);
+    const pop = 1 + 0.12 * Math.sin(Math.PI * clamp((t - TICK_AT[i]) / 0.45));
+    const bx = fr(TAB, BOX_U, BOX_W[i], h, BOX_S * pop, BOX_S * pop, 0.15);
+    fill(bx, rgba(mixc(INK, CYAN, 0.22 * on), 0.7)); path(bx); ctx.lineWidth = 1.8; ctx.strokeStyle = rgba(mixc(LILAC, CYAN, on), lerp(0.55, 1, on)); ctx.stroke();
+    if (on > 0.01) {
+      const s = BOX_S, m = [[-0.27, 0.02], [-0.07, 0.22], [0.29, -0.24]].map(q => L(TAB, BOX_U + q[0] * s, BOX_W[i] + q[1] * s, h));
+      trace(m, tk, Math.max(px(0.085, m[1][2]), 2), rgba(mixc(CYAN, WHITE, 0.25), on));
+    }
+    fill(fr(TAB, BOX_U + 0.75 + ROW_BARS[i][0] / 2, BOX_W[i] - 0.12, h, ROW_BARS[i][0], 0.2, 0.1), rgba(LILAC, lerp(0.42, 0.62, on)));
+    fill(fr(TAB, BOX_U + 0.75 + ROW_BARS[i][1] / 2, BOX_W[i] + 0.2, h, ROW_BARS[i][1], 0.14, 0.07), rgba(LILAC, 0.24));
+  }
+  // the signature line, and the gold stroke
+  fill(fr(TAB, -2.45, 2.9, h, 1.5, 0.16, 0.08), rgba(LILAC, 0.3));
+  const a0 = L(TAB, -3.2, SIG_W, h), a1 = L(TAB, 3.2, SIG_W, h);
+  ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.lineWidth = 1.4; ctx.strokeStyle = rgba(mixc(LILAC, GOLD, sk), 0.5); ctx.stroke();
+  const sg = eio((t - SIGN[0]) / (SIGN[1] - SIGN[0])), sa = gone(t, 0, 0.75);
+  if (sg > 0 && sa > 0.01) {
+    const pts = SIG.map(q => L(TAB, q[0], q[1], h)), wd = px(0.07, pts[120][2]);
+    trace(pts, sg, wd * 1.55, rgba(DEEPGOLD, 0.9 * sa));
+    trace(pts, sg, wd * 0.95, rgba(GOLD, sa));
+    trace(pts, sg, wd * 0.34, rgba(FOIL, 0.9 * sa));
+    if (sg < 1) {                                             // the wet point of the stroke as it is written
+      const n = (pts.length - 1) * sg, i = Math.floor(n), q = [lerp(pts[i][0], pts[Math.min(i + 1, pts.length - 1)][0], n - i), lerp(pts[i][1], pts[Math.min(i + 1, pts.length - 1)][1], n - i)];
+      ctx.beginPath(); ctx.arc(q[0], q[1], wd * 1.25, 0, 6.2832); ctx.fillStyle = rgba(FOIL, 0.95 * sa); ctx.fill();
+    }
+  }
+  // glass: a soft light across the far part of the screen, and one slow band of sheen
+  ctx.save(); path(scr); ctx.clip(); const b = bbox(scr);
+  let g = ctx.createLinearGradient(0, b[1], 0, b[1] + (b[3] - b[1]) * 0.5); g.addColorStop(0, rgba(WHITE, 0.085)); g.addColorStop(1, rgba(WHITE, 0));
+  ctx.fillStyle = g; ctx.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
+  const bw = b[2] - b[0], pos = b[0] + bw * (-0.55 + 2.1 * ((t / T12 + 0.62) % 1));
+  g = ctx.createLinearGradient(pos - bw * 0.22, b[1], pos + bw * 0.22, b[3]); g.addColorStop(0, rgba(WHITE, 0)); g.addColorStop(0.5, rgba(WHITE, 0.07)); g.addColorStop(1, rgba(WHITE, 0));
+  ctx.fillStyle = g; ctx.fillRect(b[0], b[1], bw, b[3] - b[1]); ctx.restore();
+}
+
+// ---------- the desk and what lies on it ----------
+function cup(x, z, rad, tall, hue, a) {                        // a plain cup: body, rim, the dark inside
+  const base = ring(x, z, 0, rad * 0.86), rim = ring(x, z, tall, rad), n = rim.length;
+  let li = 0, ri = 0; for (let i = 0; i < n; i++) { if (rim[i][0] < rim[li][0]) li = i; if (rim[i][0] > rim[ri][0]) ri = i; }
+  let lb = 0, rb = 0; for (let i = 0; i < n; i++) { if (base[i][0] < base[lb][0]) lb = i; if (base[i][0] > base[rb][0]) rb = i; }
+  fill(base, rgba(mixc(hue, INK, 0.7), a));
+  ctx.beginPath(); ctx.moveTo(rim[li][0], rim[li][1]); ctx.lineTo(base[lb][0], base[lb][1]); ctx.lineTo(base[rb][0], base[rb][1]); ctx.lineTo(rim[ri][0], rim[ri][1]); ctx.closePath();
+  ctx.fillStyle = rgba(mixc(hue, INK, 0.45), a); ctx.fill();
+  fill(rim, rgba(mixc(hue, WHITE, 0.2), a)); fill(ring(x, z, tall, rad * 0.8), rgba(mixc(hue, INK, 0.8), a));
+}
+function papers(o, wd, ht, hue, a, lines) {                    // a small stack of blank sheets
+  for (let i = 0; i < 3; i++) {
+    const s = fr({ x: o.x + 0.25 * i, z: o.z - 0.2 * i, yaw: o.yaw + 0.07 * i }, 0, 0, 0.06 * i, wd, ht, 0.2);
+    fill(s, rgba(mixc(hue, i === 2 ? WHITE : INK, i === 2 ? 0.3 : 0.25), a * (0.6 + 0.2 * i)));
+  }
+  const top = { x: o.x + 0.5, z: o.z - 0.4, yaw: o.yaw + 0.14 };
+  for (let i = 0; i < lines; i++) fill(fr(top, -wd * 0.12 + (i % 2) * 0.3, -ht * 0.3 + i * ht * 0.15, 0.13, wd * (0.56 - 0.1 * (i % 3)), ht * 0.035, 0.05), rgba(mixc(hue, WHITE, 0.6), a * 0.9));
+}
+function stylus(t) {                                           // it rests beside the tablet; nobody holds it
+  const A = [6.55, 0.17, 4.3], B = [7.5, 0.17, -2.6], a = P(A[0], A[1], A[2]), b = P(B[0], B[1], B[2]);
+  const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len;
+  const at = k => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+  const seg = (k0, k1, rad, style) => {
+    const p = at(k0), q = at(k1), r0 = px(rad, p[2]), r1 = px(rad, q[2]);
+    ctx.beginPath(); ctx.moveTo(p[0] + nx * r0, p[1] + ny * r0); ctx.lineTo(q[0] + nx * r1, q[1] + ny * r1); ctx.lineTo(q[0] - nx * r1, q[1] - ny * r1); ctx.lineTo(p[0] - nx * r0, p[1] - ny * r0); ctx.closePath();
+    ctx.fillStyle = style; ctx.fill();
+  };
+  const g = ctx.createLinearGradient(a[0] + nx * 9, a[1] + ny * 9, a[0] - nx * 9, a[1] - ny * 9);
+  g.addColorStop(0, rgba([70, 64, 130], 1)); g.addColorStop(0.45, rgba([36, 32, 84], 1)); g.addColorStop(1, rgba([14, 12, 40], 1));
+  seg(0.07, 1, 0.17, g);
+  const tip = at(0), n0 = at(0.07), r = px(0.17, n0[2]);                    // the point, toward the camera
+  ctx.beginPath(); ctx.moveTo(n0[0] + nx * r, n0[1] + ny * r); ctx.lineTo(tip[0], tip[1]); ctx.lineTo(n0[0] - nx * r, n0[1] - ny * r); ctx.closePath(); ctx.fillStyle = rgba([58, 52, 112], 1); ctx.fill();
+  const gk = 0.75 + 0.25 * signedK(t);
+  seg(0.8, 0.86, 0.175, rgba(mixc(DEEPGOLD, FOIL, 0.35), gk)); seg(0.815, 0.83, 0.175, rgba(FOIL, 0.9 * gk));
+  const e = at(1), re = px(0.17, e[2]); ctx.beginPath(); ctx.arc(e[0], e[1], re, 0, 6.2832); ctx.fillStyle = rgba([30, 27, 72], 1); ctx.fill();
+}
+
+window.draw = function (t, T) {
+  t = ((t % T12) + T12) % T12; setCam(t); ctx = MAIN; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const a = 2 * Math.PI * t / T12, sk = signedK(t);
+  // the desk: a dark surface, lighter where the room's light falls
+  let g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0B0A2A'); g.addColorStop(0.55, '#1E0A47'); g.addColorStop(1, '#170838');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const lp = P(1.5, 0, -1.5); g = ctx.createRadialGradient(lp[0], lp[1], 60, lp[0], lp[1], 980);
+  g.addColorStop(0, rgba(VIOLET, 0.85)); g.addColorStop(0.5, rgba(NAVY, 0.35)); g.addColorStop(1, rgba(INK, 0));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // light pooled on the desk, very soft
+  soft(60, () => { fill(ring(-8.5, -8.5, 0, 6.5), rgba(CYAN, 0.17)); fill(ring(11, -3.5, 0, 5.5), rgba(MAGENTA, 0.15)); fill(ring(-11.5, 6.5, 0, 5), rgba(AZURE, 0.15)); });
+  // far across the desk, out of focus: a cup, a stack of sheets, a ruler
+  soft(15, () => {
+    cup(-10.2, -8.2, 1.55, 2.3, CYAN, 0.5);
+    papers({ x: 10.2, z: -8.6, yaw: 0.35 }, 5.6, 4.2, PINK, 0.42, 4);
+    fill(fr({ x: -3.5, z: -12.6, yaw: -0.5 }, 0, 0, 0.1, 6.5, 1.1, 0.4), rgba(LILAC, 0.2));
+  });
+  // the tablet's shadow, then the light its screen throws on the desk (warmer once the form is signed)
+  soft(13, () => { fill(fr({ x: TAB.x + 0.55, z: TAB.z + 0.6, yaw: TAB.yaw }, 0, 0, 0, TW + 0.5, TL + 0.5, 0.9), rgba([3, 3, 14], 0.78)); });
+  soft(52, () => { fill(fr(TAB, 0, 0.4, 0, TW + 2.6, TL + 2.4, 3), rgba(mixc(AZURE, GOLD, sk * 0.7), 0.24 + 0.05 * sk)); });
+  tablet(t);
+  stylus(t);
+  // close to the lens, out of focus: the corner of a sheet and a cup
+  soft(24, () => {
+    papers({ x: -10.4 + 0.25 * Math.sin(a), z: 10.6, yaw: 0.55 }, 9.5, 7, LILAC, 0.36, 4);
+    cup(12.3 - 0.2 * Math.sin(a), 10.4, 2.0, 2.4, MAGENTA, 0.36);
+  });
+  // the room falls away at the edges
+  g = ctx.createRadialGradient(CX, CY, 520, CX, CY, 1220); g.addColorStop(0, rgba([5, 4, 20], 0)); g.addColorStop(1, rgba([5, 4, 20], 0.62));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+};
+// for checking the framing: the tablet's box on screen at time t
+window.tabletBox = function (t) { setCam(t); return bbox(fr(TAB, 0, 0, TH, TW, TL, 0.62)).map(v => Math.round(v)); };
+window.draw(0, T12);
+</script></body></html>

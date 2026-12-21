@@ -1,0 +1,30 @@
+{
+  "slug": "consent-form-tablet",
+  "key": "tablet form, checkboxes ticking, gold signature stroke",
+  "says": "A person agrees to how their data is used.",
+  "topics": [
+    "consent to data use",
+    "privacy and data protection rules",
+    "terms and conditions",
+    "signing up for a service",
+    "personal data collected by AI products",
+    "compliance paperwork",
+    "customer onboarding"
+  ],
+  "also": [
+    "customer filling in a consent form on a tablet",
+    "filling in an online form in a web browser"
+  ],
+  "episodes": [
+    "2026-s2e06-ai-rules-in-the-gulf",
+    "2026-s2e06-ai-rules-in-the-gulf-en",
+    "2026-s3e01-questions-for-ai-vendors"
+  ],
+  "avoid": "Lines naming one company's own form, app or terms (the form is nobody's product); medical consent, banking or a contract between companies (see contract-seal-desk); lines saying consent was NOT given or was withdrawn (every box ticks and the form is signed). Seconds 9.5 to 11.2: the signature, ticks and blocks clear.",
+  "best_window": "1.0 to 9.3 (fields fill from 0.9, ticks at 3.0, 3.7 and 4.4, the signature 5.2 to 7.35, the gold edge from 7.4)",
+  "colours": ["#0B0A2A", "#1E0A47", "#2C0F66", "#0B1D5C", "#22D3EE", "#3B82F6", "#D946EF", "#FF4FA3", "#B9A9DD", "#D9B13B", "#F3E2A0", "#B8892B"],
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-21",
+  "tools": "canvas2d (hand-written perspective camera over a desk plane, the tablet as offset faces, soft layers drawn at quarter size and blurred once each)"
+}

@@ -1,0 +1,302 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#0B0A2A;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+// contract-seal-desk: a short stack of pages lies at an angle on a dark desk under a pool of lamp light. A pen lifts
+// off the desk, signs the top page with one flowing stroke that spells nothing, and lies down again. A stamp comes
+// down beside the signature and leaves a plain gold seal; a glint crosses it. Then the signed page slides away and
+// the page beneath is the same unsigned page: the loop closes. Everything is a pure function of t.
+// Nothing to read: the pages carry blank ruled bars only, the seal is a plain disc with a ring.
+const W = 1920, H = 1080, F = 1500, CX = W / 2, CY = H / 2, T12 = 12;
+const DPR = window.devicePixelRatio || 1;
+const cv = document.getElementById('c'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+const MAIN = cv.getContext('2d'); MAIN.setTransform(DPR, 0, 0, DPR, 0, 0);
+let ctx = MAIN;
+// Soft layers (light pools, shadows, out-of-focus things) are drawn small and blurred once: a blur filter on each
+// shape is filtered across the whole 4K canvas and makes a master take hours (2026-12-21).
+const SOFT = document.createElement('canvas'); const SOFT_SCALE = 0.25;
+SOFT.width = Math.round(cv.width * SOFT_SCALE); SOFT.height = Math.round(cv.height * SOFT_SCALE);
+const SOFT_CTX = SOFT.getContext('2d');
+function soft(blur, drawIt) {
+  SOFT_CTX.setTransform(1, 0, 0, 1, 0, 0); SOFT_CTX.clearRect(0, 0, SOFT.width, SOFT.height);
+  SOFT_CTX.setTransform(DPR * SOFT_SCALE, 0, 0, DPR * SOFT_SCALE, 0, 0);
+  ctx = SOFT_CTX; try { drawIt(); } finally { ctx = MAIN; }
+  MAIN.save(); MAIN.filter = 'blur(' + (blur * DPR).toFixed(1) + 'px)'; MAIN.imageSmoothingQuality = 'high';
+  MAIN.drawImage(SOFT, 0, 0, W, H); MAIN.restore();
+}
+
+const CYAN = [34, 211, 238], AZURE = [59, 130, 246], COBALT = [29, 78, 216], MAGENTA = [217, 70, 239], PINK = [255, 79, 163],
+  LILAC = [185, 169, 221], GOLD = [217, 177, 59], FOIL = [243, 226, 160], DEEPGOLD = [184, 137, 43], WHITE = [255, 255, 255],
+  INK = [11, 10, 42], INDIGO = [44, 15, 102], NIGHT = [30, 10, 71];
+
+// ---------- helpers ----------
+function rng(seed) { let a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, k) => a + (b - a) * k;
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const eio = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eout = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const rgba = (c, a) => 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + clamp(a).toFixed(3) + ')';
+const mixc = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+const v3 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+const norm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+
+// ---------- timeline ----------
+const penUp = t => smooth((t - 0.7) / 0.95) * (1 - smooth((t - 4.55) / 1.05));     // 0 lying on the desk, 1 writing
+const written = t => { const x = clamp((t - 1.65) / 2.85); return 0.35 * x + 0.65 * smooth(x); };
+const stampDown = t => eio((t - 5.25) / 0.95), stampUp = t => eio((t - 6.6) / 0.9);
+const stampA = t => smooth((t - 5.25) / 0.3) * (1 - smooth((t - 7.05) / 0.45));
+const sealA = t => smooth((t - 6.2) / 0.12);
+const slide = t => eio((t - 9.2) / 2.1);                                            // the signed page leaves
+const shift = t => eio((t - 9.5) / 1.9);                                            // the pages beneath move up one place
+
+// ---------- camera: a slow push-in to the signature and back, one cycle in 12 s ----------
+const cam = { p: [0, 0, 0], r: [1, 0, 0], u: [0, 1, 0], f: [0, 0, -1] };
+function setCam(t) {
+  const a = 2 * Math.PI * t / T12, push = 0.5 - 0.5 * Math.cos(a - 0.35);           // nearest a little after 6 s
+  const p = [1.5 + 0.75 * Math.sin(a), 10.4 - 2.1 * push, 9.4 - 1.9 * push];
+  const tg = [0.15 + 0.85 * push, 0, -0.75 + 2.05 * push];
+  let f = norm([tg[0] - p[0], tg[1] - p[1], tg[2] - p[2]]);
+  let r = norm([-f[2], 0, f[0]]);
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  cam.p = p; cam.f = f; cam.r = r; cam.u = u;
+}
+function P(x, y, z) {
+  const dx = x - cam.p[0], dy = y - cam.p[1], dz = z - cam.p[2];
+  const zc = Math.max(dx * cam.f[0] + dy * cam.f[1] + dz * cam.f[2], 0.05);
+  return [CX + F * (dx * cam.r[0] + dy * cam.r[1] + dz * cam.r[2]) / zc, CY - F * (dx * cam.u[0] + dy * cam.u[1] + dz * cam.u[2]) / zc, zc];
+}
+function path(pts) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); }
+function bbox(pts) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const p of pts) { a = Math.min(a, p[0]); b = Math.min(b, p[1]); c = Math.max(c, p[0]); d = Math.max(d, p[1]); } return [a, b, c, d]; }
+function hull(pts) {                                                                 // convex hull, screen points
+  const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = []; for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  const up = []; for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  lo.pop(); up.pop(); return lo.concat(up);
+}
+function ring(cx, y, cz, r, n = 44) { const o = []; for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI; o.push(P(cx + r * Math.cos(a), y, cz + r * Math.sin(a))); } return o; }
+// an upright cylinder (or cone frustum): its side lit from the left, then its top face
+function cyl(cx, cz, y0, y1, r0, r1, side0, side1, top, a = 1) {
+  const b = ring(cx, y0, cz, r0), tp = ring(cx, y1, cz, r1), hl = hull(b.concat(tp)), bb = bbox(hl);
+  const g = ctx.createLinearGradient(bb[0], 0, bb[2], 0);
+  g.addColorStop(0, rgba(side1, a)); g.addColorStop(0.3, rgba(side0, a)); g.addColorStop(0.62, rgba(mixc(side0, side1, 0.55), a)); g.addColorStop(1, rgba(mixc(side1, INK, 0.45), a));
+  path(hl); ctx.fillStyle = g; ctx.fill();
+  if (top) { path(tp); ctx.fillStyle = rgba(top, a); ctx.fill(); }
+  return { b, tp, bb };
+}
+
+// ---------- a page: local (u across, v up the page) on the plane y, turned by th ----------
+const PW = 6.0, PH = 8.5;
+const OFF = [{ dx: 0, dz: 0, dth: 0 }, { dx: 0.20, dz: -0.13, dth: 0.036 }, { dx: -0.15, dz: -0.24, dth: -0.03 }, { dx: 0.27, dz: -0.33, dth: 0.058 }, { dx: 0.27, dz: -0.33, dth: 0.058 }];
+const BASE = { cx: -0.35, cz: -0.45, th: -0.2 };
+function poseAt(e) {                                                                 // place e (0 = top) in the stack, fractional while moving
+  const i = Math.floor(clamp(e, 0, 3.999)), k = clamp(e, 0, 4) - i, a = OFF[i], b = OFF[Math.min(i + 1, 4)];
+  return { cx: BASE.cx + lerp(a.dx, b.dx, k), cz: BASE.cz + lerp(a.dz, b.dz, k), th: BASE.th + lerp(a.dth, b.dth, k), y: 0.16 - 0.035 * clamp(e, 0, 4) };
+}
+function W3(pose, u, v, dy = 0) { const c = Math.cos(pose.th), s = Math.sin(pose.th); return [pose.cx + u * c + v * s, pose.y + dy, pose.cz + u * s - v * c]; }
+function pg(pose, u, v, dy = 0) { const w = W3(pose, u, v, dy); return P(w[0], w[1], w[2]); }
+function quad(pose, u0, v0, u1, v1, dy = 0.004) { return [pg(pose, u0, v0, dy), pg(pose, u1, v0, dy), pg(pose, u1, v1, dy), pg(pose, u0, v1, dy)]; }
+// the blank rows of a contract: a heading bar, paragraphs, an indented clause, a closing paragraph
+const ROWS = (() => {
+  const r = rng(77), o = []; let v = 3.05;
+  const para = (n, indent, tint) => { for (let i = 0; i < n; i++) { const last = i === n - 1; o.push({ v, u0: -2.45 + indent, len: (4.9 - indent) * (last ? 0.35 + 0.35 * r() : 0.9 + 0.1 * r()), tint }); v -= 0.33; } v -= 0.2; };
+  para(4, 0, 0); para(3, 0.75, 1); para(3, 0.75, 1); para(4, 0, 0); para(2, 0, 0);
+  return o;
+})();
+const SIG = { u0: 0.15, u1: 2.55, v: -3.25 }, SEAL = { u: -1.45, v: -3.3, r: 0.66 };
+function sigPt(s) {                                                                  // one flowing stroke that spells nothing
+  const ramp = smooth(s / 0.07), env = ramp * (1 - 0.5 * s) * (1 - smooth((s - 0.8) / 0.12));
+  const ph = 2 * Math.PI * 3.05 * s, tail = smooth((s - 0.82) / 0.18);
+  const u = SIG.u0 + 0.12 + 1.75 * s + 0.34 * Math.sin(ph) * env + 0.42 * tail;      // loops: the hand doubles back on itself
+  const v = SIG.v + 0.5 + 0.4 * Math.sin(ph + 1.45) * env * (0.7 + 0.3 * Math.sin(2 * Math.PI * 1.3 * s + 0.5)) + 0.08 * Math.sin(2 * Math.PI * 5.3 * s + 0.7) * env - 0.3 * smooth((s - 0.76) / 0.1) + 0.12 * tail;
+  return [u, v];
+}
+let LAMP = [0, 0];
+function drawPage(pose, e, alpha, signed, seal, glint) {
+  const shade = 1 - 0.13 * clamp(e, 0, 4);
+  const outline = (dy) => [pg(pose, -PW / 2, -PH / 2, dy), pg(pose, PW / 2, -PH / 2, dy), pg(pose, PW / 2, PH / 2, dy), pg(pose, -PW / 2, PH / 2, dy)];
+  ctx.save(); ctx.globalAlpha = alpha;
+  const under = outline(-0.03), top = outline(0);
+  path(under); ctx.fillStyle = rgba(mixc([70, 62, 128], INK, 0.25), 1); ctx.fill();          // the sheet's edge
+  path(top); ctx.fillStyle = rgba([98 * shade, 91 * shade, 160 * shade], 1); ctx.fill();
+  ctx.save(); path(top); ctx.clip();
+  const g = ctx.createRadialGradient(LAMP[0], LAMP[1], 30, LAMP[0], LAMP[1], 640);           // the lamp's pool on the paper
+  g.addColorStop(0, rgba([236, 230, 255], 0.66 * shade)); g.addColorStop(0.45, rgba([206, 196, 240], 0.4 * shade)); g.addColorStop(1, rgba(LILAC, 0));
+  const b = bbox(top); ctx.fillStyle = g; ctx.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
+  ctx.restore();
+  ctx.lineWidth = 1.2; ctx.strokeStyle = rgba([226, 220, 252], 0.35 * shade); path(top); ctx.stroke();
+  // heading bar and its rule
+  path(quad(pose, -2.45, 3.62, -0.2, 3.84)); ctx.fillStyle = rgba([38, 30, 104], 0.7); ctx.fill();
+  path(quad(pose, -2.45, 3.42, 2.45, 3.445)); ctx.fillStyle = rgba(COBALT, 0.42); ctx.fill();
+  for (const r of ROWS) {
+    path(quad(pose, r.u0, r.v, r.u0 + r.len, r.v + 0.105)); ctx.fillStyle = r.tint ? rgba(mixc(COBALT, [38, 30, 104], 0.45), 0.5) : rgba([44, 36, 112], 0.5); ctx.fill();
+  }
+  for (const v of [1.4, 0.21]) { path(quad(pose, -2.45, v, -2.2, v + 0.105)); ctx.fillStyle = rgba(CYAN, 0.6); ctx.fill(); }   // clause marks: plain squares
+  path(quad(pose, SIG.u0, SIG.v, SIG.u1, SIG.v + 0.03)); ctx.fillStyle = rgba([38, 30, 104], 0.75); ctx.fill();            // the signature line
+  if (signed > 0.001) {                                                                    // the ink
+    const n = Math.max(2, Math.ceil(300 * signed)); ctx.beginPath();
+    let w = 3;
+    for (let i = 0; i <= n; i++) { const q = sigPt(signed * i / n), p = pg(pose, q[0], q[1], 0.006); if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); w = F * 0.034 / p[2]; }
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.lineWidth = w * 1.9; ctx.strokeStyle = rgba(CYAN, 0.16); ctx.stroke();
+    ctx.lineWidth = w; ctx.strokeStyle = rgba(mixc(AZURE, COBALT, 0.45), 0.96); ctx.stroke();
+    ctx.lineWidth = w * 0.3; ctx.strokeStyle = rgba(CYAN, 0.55); ctx.stroke();
+  }
+  if (seal > 0.001) drawSeal(pose, seal, glint);
+  ctx.restore();
+}
+function drawSeal(pose, a, glint) {
+  const circ = (r, n, notch, dy) => { const o = []; for (let i = 0; i < n; i++) { const an = i / n * 2 * Math.PI, rr = r * (1 + notch * Math.cos(26 * an)); o.push(pg(pose, SEAL.u + rr * Math.cos(an), SEAL.v + rr * Math.sin(an), dy)); } return o; };
+  ctx.save(); ctx.globalAlpha *= a;
+  const edge = circ(SEAL.r, 156, 0.035, 0.008), bb = bbox(edge);
+  path(circ(SEAL.r * 1.02, 60, 0, 0.002)); ctx.fillStyle = rgba([30, 18, 70], 0.4); ctx.fill();                              // pressed into the paper
+  let g = ctx.createLinearGradient(bb[0], bb[1], bb[2], bb[3]); g.addColorStop(0, rgba(FOIL, 1)); g.addColorStop(0.45, rgba(GOLD, 1)); g.addColorStop(1, rgba(DEEPGOLD, 1));
+  path(edge); ctx.fillStyle = g; ctx.fill();
+  const lw = F * 0.022 / edge[0][2];
+  for (const [r, c0, c1] of [[0.8, DEEPGOLD, FOIL], [0.56, DEEPGOLD, FOIL]]) {                                              // two embossed rings, nothing inside
+    const o = circ(SEAL.r * r, 72, 0, 0.009);
+    ctx.lineWidth = lw; ctx.save(); ctx.translate(lw * 0.45, lw * 0.45); path(o); ctx.strokeStyle = rgba(c0, 0.85); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.translate(-lw * 0.35, -lw * 0.35); path(o); ctx.strokeStyle = rgba(c1, 0.9); ctx.stroke(); ctx.restore();
+  }
+  const inner = circ(SEAL.r * 0.5, 60, 0, 0.009); g = ctx.createLinearGradient(bb[0], bb[1], bb[2], bb[3]);
+  g.addColorStop(0, rgba(GOLD, 0.9)); g.addColorStop(1, rgba(FOIL, 0.9)); path(inner); ctx.fillStyle = g; ctx.fill();
+  if (glint > 0 && glint < 1) {                                                         // one soft band of light crosses the disc
+    ctx.save(); path(edge); ctx.clip(); const x = lerp(bb[0] - 60, bb[2] + 60, eio(glint)), gw = (bb[2] - bb[0]) * 0.34;
+    g = ctx.createLinearGradient(x - gw, bb[1], x + gw, bb[3]); g.addColorStop(0, rgba(WHITE, 0)); g.addColorStop(0.5, rgba(WHITE, 0.62 * Math.sin(Math.PI * glint))); g.addColorStop(1, rgba(WHITE, 0));
+    ctx.fillStyle = g; ctx.fillRect(bb[0] - 4, bb[1] - 4, bb[2] - bb[0] + 8, bb[3] - bb[1] + 8); ctx.restore();
+  }
+  ctx.restore();
+}
+
+// ---------- the pen: sections along its axis, each a lit tube ----------
+const PEN = [[0, 0.34, 0.006, 0.075, FOIL, DEEPGOLD], [0.34, 1.12, 0.1, 0.13, [52, 44, 120], [16, 13, 50]], [1.12, 1.24, 0.14, 0.14, FOIL, DEEPGOLD],
+  [1.24, 3.9, 0.145, 0.135, [70, 92, 214], [18, 20, 76]], [3.9, 4.02, 0.14, 0.14, FOIL, DEEPGOLD], [4.02, 4.32, 0.135, 0.09, [52, 44, 120], [16, 13, 50]]];
+function penPose(t) {
+  const w = penUp(t), s = written(t), top = poseAt(0), q = sigPt(s), wr = W3(top, q[0], q[1], 0.012);
+  const rest = [4.75, 0.15, 1.25], lift = Math.sin(Math.PI * w) * 0.95;
+  const n = v3(rest, wr, w); n[1] += lift;
+  const sway = 0.07 * Math.sin(2 * Math.PI * 2.6 * s + 0.4);
+  const d = norm(v3([0.3, 0.0, -0.95], [0.5 + sway, 0.74, 0.5], smooth(w)));
+  return { n, d, w };
+}
+function drawPen(t) {
+  const { n, d } = penPose(t);
+  for (const [s0, s1, r0, r1, c0, c1] of PEN) {
+    const a = P(n[0] + d[0] * s0, n[1] + d[1] * s0, n[2] + d[2] * s0), b = P(n[0] + d[0] * s1, n[1] + d[1] * s1, n[2] + d[2] * s1);
+    let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+    const ra = F * r0 / a[2], rb = F * r1 / b[2], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, rm = (ra + rb) / 2;
+    const g = ctx.createLinearGradient(mx - nx * rm, my - ny * rm, mx + nx * rm, my + ny * rm);
+    g.addColorStop(0, rgba(c1, 1)); g.addColorStop(0.28, rgba(c0, 1)); g.addColorStop(0.42, rgba(mixc(c0, WHITE, 0.45), 1)); g.addColorStop(0.6, rgba(c0, 1)); g.addColorStop(1, rgba(mixc(c1, INK, 0.3), 1));
+    ctx.beginPath(); ctx.moveTo(a[0] - nx * ra, a[1] - ny * ra); ctx.lineTo(b[0] - nx * rb, b[1] - ny * rb); ctx.lineTo(b[0] + nx * rb, b[1] + ny * rb); ctx.lineTo(a[0] + nx * ra, a[1] + ny * ra); ctx.closePath();
+    ctx.fillStyle = g; ctx.fill();
+    if (s1 > 4.3) { ctx.beginPath(); ctx.ellipse(b[0], b[1], rb, rb * 0.62, Math.atan2(ny, nx), 0, 7); ctx.fillStyle = rgba(mixc(c0, WHITE, 0.12), 1); ctx.fill(); }
+  }
+}
+function penShadow(t) {                                                              // drawn into the soft layer
+  const { n, d } = penPose(t), gy = 0.17, k = 0.55;                                 // light from the upper left
+  ctx.beginPath();
+  for (const s of [0, 4.32]) { const y = n[1] + d[1] * s, x = n[0] + d[0] * s + (y - gy) * k, z = n[2] + d[2] * s + (y - gy) * 0.25, p = P(x, gy, z); if (s === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); }
+  ctx.lineCap = 'round'; ctx.lineWidth = 26; ctx.strokeStyle = 'rgba(8,6,30,0.5)'; ctx.stroke();
+}
+
+// ---------- the stamp ----------
+function stampPos(t) {
+  const top = poseAt(0), c = W3(top, SEAL.u, SEAL.v, 0), kd = stampDown(t), ku = stampUp(t);
+  const settle = 0.05 * Math.exp(-Math.pow((t - 6.2) / 0.11, 2));                          // a tiny give as it lands
+  return { x: c[0] - 2.4 * (1 - kd) - 1.6 * ku, z: c[2] - 1.2 * (1 - kd) - 1.0 * ku, y: 0.19 - settle + 3.6 * (1 - kd) + 3.4 * ku, a: stampA(t) };
+}
+function drawStamp(t) {
+  const s = stampPos(t); if (s.a < 0.004) return;
+  ctx.save(); ctx.globalAlpha = s.a;
+  cyl(s.x, s.z, s.y, s.y + 0.3, SEAL.r * 1.04, SEAL.r * 1.04, GOLD, DEEPGOLD, mixc(GOLD, DEEPGOLD, 0.4));
+  cyl(s.x, s.z, s.y + 0.3, s.y + 0.52, SEAL.r * 1.04, 0.36, [66, 58, 142], [20, 16, 62], null);
+  cyl(s.x, s.z, s.y + 0.52, s.y + 2.0, 0.3, 0.26, [78, 70, 160], [18, 15, 58], null);
+  cyl(s.x, s.z, s.y + 2.0, s.y + 2.12, 0.34, 0.34, FOIL, DEEPGOLD, null);
+  cyl(s.x, s.z, s.y + 2.12, s.y + 2.62, 0.46, 0.36, [84, 76, 170], [20, 16, 62], [108, 100, 196]);
+  ctx.restore();
+}
+
+// ---------- desk things, out of focus ----------
+function slabOnDesk(cx, cz, w, d, th, y, fill, edge, a) {
+  const c = Math.cos(th), s = Math.sin(th), q = (u, v, yy) => P(cx + u * c + v * s, yy, cz + u * s - v * c);
+  const top = [q(-w / 2, -d / 2, y), q(w / 2, -d / 2, y), q(w / 2, d / 2, y), q(-w / 2, d / 2, y)], side = [q(-w / 2, -d / 2, 0), q(w / 2, -d / 2, 0), q(w / 2, -d / 2, y), q(-w / 2, -d / 2, y)];
+  path(side); ctx.fillStyle = rgba(mixc(fill, INK, 0.5), a); ctx.fill();
+  path(top); ctx.fillStyle = rgba(fill, a); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = rgba(edge, a * 0.9); ctx.stroke();
+}
+function background(t) {
+  const a = 2 * Math.PI * t / T12;
+  // a lamp base at the back left, its shade's rim catching cyan light
+  cyl(-6.4, -6.6, 0, 0.5, 1.35, 1.2, [58, 52, 132], [16, 13, 52], [70, 64, 150], 0.95);
+  cyl(-6.4, -6.6, 0.5, 4.6, 0.2, 0.2, [84, 110, 220], [18, 18, 70], null, 0.95);
+  const rim = ring(-6.4, 0.52, -6.6, 1.2, 30); path(rim); ctx.lineWidth = 5; ctx.strokeStyle = rgba(CYAN, 0.5); ctx.stroke();
+  // a second stack of pages and a folder, further back
+  slabOnDesk(6.3, -6.2, 5.2, 7.2, 0.42, 0.34, [92, 86, 150], [160, 150, 214], 0.75);
+  slabOnDesk(6.6, -6.4, 5.2, 7.2, 0.3, 0.2, [70, 64, 128], [140, 130, 200], 0.6);
+  slabOnDesk(-8.2, -1.2, 5.4, 7.4, -0.5, 0.26, [78, 26, 118], MAGENTA, 0.62);
+  // a small glass paperweight that holds a point of light
+  const pw = P(3.9, 0.5, -6.9), r = F * 0.55 / pw[2], g = ctx.createRadialGradient(pw[0] - r * 0.3, pw[1] - r * 0.3, 1, pw[0], pw[1], r);
+  g.addColorStop(0, rgba(mixc(CYAN, WHITE, 0.5), 0.85 + 0.1 * Math.sin(a))); g.addColorStop(0.5, rgba(AZURE, 0.5)); g.addColorStop(1, rgba(COBALT, 0.18));
+  ctx.beginPath(); ctx.arc(pw[0], pw[1], r, 0, 7); ctx.fillStyle = g; ctx.fill();
+}
+function foreground(t) {
+  // a closed folder's corner at the lower left and an ink bottle at the lower right, close to the lens
+  slabOnDesk(-6.9, 5.2, 7.5, 6.0, 0.36, 0.5, [64, 22, 104], PINK, 0.9);
+  cyl(6.6, 4.9, 0, 1.5, 1.15, 1.15, [40, 60, 170], [12, 12, 54], [52, 80, 200], 0.92);
+  cyl(6.6, 4.9, 1.5, 1.95, 0.6, 0.6, [217, 177, 59], [120, 86, 30], [226, 190, 90], 0.9);
+  const rim = ring(6.6, 1.5, 4.9, 1.15, 30); path(rim); ctx.lineWidth = 6; ctx.strokeStyle = rgba(CYAN, 0.45); ctx.stroke();
+}
+
+// ---------- the frame ----------
+window.draw = function (t, T) {
+  T = T || T12; t = ((t % T) + T) % T * (T12 / T);
+  setCam(t);
+  ctx = MAIN; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = 1;
+  let g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0B0A2A'); g.addColorStop(0.55, '#1A0B45'); g.addColorStop(1, '#2C0F66');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // the desk's far edge and the dim room beyond it
+  const e0 = P(-40, 0, -11.5), e1 = P(40, 0, -11.5);
+  g = ctx.createLinearGradient(0, e0[1] - 220, 0, e0[1]); g.addColorStop(0, 'rgba(11,10,42,1)'); g.addColorStop(1, 'rgba(11,29,92,0.55)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, e1[1]); ctx.lineTo(0, e0[1]); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = rgba(AZURE, 0.22); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, e0[1]); ctx.lineTo(W, e1[1]); ctx.stroke();
+  const lamp = P(-1.5, 0.16, -1.6); LAMP = [lamp[0], lamp[1]];
+  const sl = slide(t), sh = shift(t), top0 = poseAt(0);
+  soft(60, () => {                                                                   // the lamp's pool on the desk, a warmer touch near the seal
+    let r = ctx.createRadialGradient(lamp[0], lamp[1], 40, lamp[0], lamp[1], 900);
+    r.addColorStop(0, rgba(AZURE, 0.42)); r.addColorStop(0.45, rgba(COBALT, 0.2)); r.addColorStop(1, rgba(COBALT, 0));
+    ctx.fillStyle = r; ctx.fillRect(0, 0, W, H);
+    const c = pg(top0, SEAL.u, SEAL.v), wa = 0.2 * sealA(t) * (1 - smooth((sl - 0.2) / 0.5));
+    r = ctx.createRadialGradient(c[0], c[1], 10, c[0], c[1], 380); r.addColorStop(0, rgba(GOLD, wa)); r.addColorStop(1, rgba(GOLD, 0));
+    ctx.fillStyle = r; ctx.fillRect(0, 0, W, H);
+  });
+  soft(9, () => background(t));
+  soft(14, () => {                                                                   // the stack's shadow on the desk
+    const p = poseAt(3), q = (u, v) => { const w = W3(p, u, v); return P(w[0] + 0.3, 0, w[2] + 0.22); };
+    path([q(-PW / 2, -PH / 2), q(PW / 2, -PH / 2), q(PW / 2, PH / 2), q(-PW / 2, PH / 2)]); ctx.fillStyle = 'rgba(6,5,24,0.72)'; ctx.fill();
+  });
+  {                                                                                  // a desk mat under the stack, its stitched edge catching the lamp
+    const m = { cx: -0.2, cz: -0.3, th: -0.11, y: 0.02 }, mq = (u, v) => pg(m, u, v), o = [mq(-5.6, -6.3), mq(5.6, -6.3), mq(5.6, 6.3), mq(-5.6, 6.3)];
+    path(o); ctx.fillStyle = 'rgba(14,22,84,0.55)'; ctx.fill(); ctx.lineWidth = 1.6; ctx.strokeStyle = rgba(AZURE, 0.3); ctx.stroke();
+    const i = [mq(-5.3, -6.0), mq(5.3, -6.0), mq(5.3, 6.0), mq(-5.3, 6.0)]; path(i); ctx.setLineDash([7, 9]); ctx.lineWidth = 1.3; ctx.strokeStyle = rgba(CYAN, 0.36); ctx.stroke(); ctx.setLineDash([]);
+  }
+  // the stack: the pages beneath move up one place as the signed one leaves, a new one arrives at the bottom
+  for (let j = 4; j >= 1; j--) drawPage(poseAt(j - sh), j - sh, j === 4 ? sh : 1, 0, 0, 0);
+  const gl = (t - 7.25) / 1.35;
+  if (sl < 0.999) {
+    const lv = { cx: top0.cx - 13.5 * sl, cz: top0.cz - 6.5 * sl, th: top0.th - 0.55 * sl, y: top0.y + 0.9 * Math.sin(Math.PI * Math.min(1, sl * 1.4)) * 0.6 + 0.02 };
+    if (sl > 0.002) soft(12, () => { const q = (u, v) => { const w = W3(lv, u, v); return P(w[0] + 0.35, 0.17, w[2] + 0.25); }; path([q(-PW / 2, -PH / 2), q(PW / 2, -PH / 2), q(PW / 2, PH / 2), q(-PW / 2, PH / 2)]); ctx.fillStyle = rgba([6, 5, 24], 0.5 * smooth(sl / 0.15) * (1 - smooth((sl - 0.7) / 0.3))); ctx.fill(); });
+    drawPage(sl > 0.002 ? lv : top0, 0, 1 - smooth((sl - 0.7) / 0.3), written(t), sealA(t), gl);
+  }
+  soft(8, () => {                                                                    // the pen's and the stamp's shadows
+    penShadow(t);
+    const s = stampPos(t); if (s.a > 0.004) { const k = clamp(1 - (s.y - 0.19) / 3.6), o = ring(s.x + (s.y - 0.17) * 0.55, 0.17, s.z + (s.y - 0.17) * 0.25, SEAL.r * (1.05 + 0.5 * (1 - k)), 30); path(o); ctx.fillStyle = rgba([8, 6, 30], 0.6 * s.a * (0.35 + 0.65 * k)); ctx.fill(); }
+  });
+  drawStamp(t);
+  drawPen(t);
+  soft(20, () => foreground(t));
+  g = ctx.createRadialGradient(CX, CY, 420, CX, CY, 1180); g.addColorStop(0, 'rgba(5,4,20,0)'); g.addColorStop(1, 'rgba(5,4,20,0.62)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+};
+window.draw(0, 12);
+</script></body></html>

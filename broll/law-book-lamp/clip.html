@@ -1,0 +1,330 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#0B0A2A;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+// law-book-lamp: a thick book lies open on a dark desk in a lamp's pool of light. A gold mark moves down the lines of
+// the right-hand page, one line at a time (the passage being read); then a page lifts by itself, curls over and
+// settles on the left, and the mark starts again at the top of the passage. Every right-hand page carries the same
+// ruled lines and every left-hand page its own, so the spread after the turn is the spread before it: the loop closes.
+// Everything is a pure function of t. Nothing to read: ruled lines and blocks only, no letters, digits or signs.
+const W = 1920, H = 1080, F = 1500, CX = W / 2, CY = H / 2, T12 = 12;
+const DPR = window.devicePixelRatio || 1;
+const cv = document.getElementById('c'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+const MAIN = cv.getContext('2d'); MAIN.setTransform(DPR, 0, 0, DPR, 0, 0);
+let ctx = MAIN;
+// Soft layers are drawn small and blurred once (the rule of 2026-12-21: a blur filter on every shape made a 4K frame
+// take 14 s and two masters were cancelled). Blur radii are layout pixels.
+const SOFT = document.createElement('canvas'); const SOFT_SCALE = 0.25;
+SOFT.width = Math.round(cv.width * SOFT_SCALE); SOFT.height = Math.round(cv.height * SOFT_SCALE);
+const SOFT_CTX = SOFT.getContext('2d');
+function soft(blur, drawIt) {
+  SOFT_CTX.setTransform(1, 0, 0, 1, 0, 0); SOFT_CTX.clearRect(0, 0, SOFT.width, SOFT.height);
+  SOFT_CTX.setTransform(DPR * SOFT_SCALE, 0, 0, DPR * SOFT_SCALE, 0, 0);
+  ctx = SOFT_CTX; try { drawIt(); } finally { ctx = MAIN; }
+  MAIN.save(); MAIN.filter = 'blur(' + (blur * DPR).toFixed(1) + 'px)'; MAIN.imageSmoothingQuality = 'high';
+  MAIN.drawImage(SOFT, 0, 0, W, H); MAIN.restore();
+}
+
+const CYAN = [34, 211, 238], AZURE = [59, 130, 246], COBALT = [29, 78, 216], MAGENTA = [217, 70, 239], PINK = [255, 79, 163],
+  LILAC = [185, 169, 221], GOLD = [217, 177, 59], FOIL = [243, 226, 160], DEEPGOLD = [184, 137, 43], AMBER = [245, 158, 11],
+  INK = [11, 10, 42], VIOLET = [44, 15, 102], PAPER = [222, 213, 244], LINE = [40, 30, 96];
+
+// ---------- helpers ----------
+function rng(seed) { let a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, k) => a + (b - a) * k;
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const eio = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const rgba = (c, a) => 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + clamp(a).toFixed(3) + ')';
+const mixc = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+
+// ---------- camera: above the near right corner of the desk, one slow push-in and sway in 12 s ----------
+const cam = { p: [0, 0, 0], r: [1, 0, 0], u: [0, 1, 0], f: [0, 0, -1] };
+function setCam(t) {
+  const a = 2 * Math.PI * t / T12;
+  const p = [2.7 + 0.6 * Math.sin(a), 5.25 - 0.25 * Math.cos(a), 8.25 - 0.65 * Math.cos(a)];
+  const tg = [0.3 + 0.22 * Math.sin(a), 0.35, 0.15];
+  let f = [tg[0] - p[0], tg[1] - p[1], tg[2] - p[2]]; const fl = Math.hypot(f[0], f[1], f[2]); f = f.map(v => v / fl);
+  let r = [-f[2], 0, f[0]]; const rl = Math.hypot(r[0], r[2]); r = r.map(v => v / rl);
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  cam.p = p; cam.f = f; cam.r = r; cam.u = u;
+}
+function P(x, y, z) {
+  const dx = x - cam.p[0], dy = y - cam.p[1], dz = z - cam.p[2];
+  const zc = Math.max(dx * cam.f[0] + dy * cam.f[1] + dz * cam.f[2], 0.3);
+  return [CX + F * (dx * cam.r[0] + dy * cam.r[1] + dz * cam.r[2]) / zc, CY - F * (dx * cam.u[0] + dy * cam.u[1] + dz * cam.u[2]) / zc, zc];
+}
+function poly(pts) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); }
+function fillPoly(pts, style, seam) { poly(pts); ctx.fillStyle = style; ctx.fill(); if (seam) { ctx.lineWidth = 1; ctx.strokeStyle = style; ctx.stroke(); } }
+
+// ---------- the book ----------
+// Spine along z at x = 0; the right page spreads to +x, the left to -x. u runs 0 at the gutter to 1 at the outer edge.
+const PW = 3.3, PD = 4.7, BASE = 0.1, TH = { 1: 0.6, '-1': 0.52 };
+const prof = u => 1 - 0.52 * Math.exp(-6.5 * u) - 0.07 * u * u;        // the dip into the gutter, a slight droop outward
+const dprof = u => 3.38 * Math.exp(-6.5 * u) - 0.14 * u;
+const hS = (u, s) => BASE + TH[s] * prof(u);
+const LAMP = [-3.4, 5.4, -2.4];
+// the page's colour at a point: lamp light falling off with distance, warm where it is strong, violet in the shade
+function shade(x, y, z, nx, ny, nz, base) {
+  let lx = LAMP[0] - x, ly = LAMP[1] - y, lz = LAMP[2] - z; const d = Math.hypot(lx, ly, lz); lx /= d; ly /= d; lz /= d;
+  const dif = Math.max(0, nx * lx + ny * ly + nz * lz), att = 1 / (1 + Math.pow(d / 8.4, 2.3));
+  const lit = dif * att, k = Math.min(0.26 + 1.08 * lit, 0.98);
+  let c = [base[0] * k, base[1] * k, base[2] * k];
+  c = mixc(c, [FOIL[0] * k, FOIL[1] * k, FOIL[2] * k], 0.34 * clamp(lit * 1.7));
+  return mixc(c, [58, 44, 140], 0.42 * (1 - clamp(lit * 1.5)));
+}
+const css = c => 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')';
+
+// ruled lines: two columns of paragraphs, a heading bar, indented blocks. `mirror`: a left page (lines start outside).
+const ROWS = 24, MZ = 0.52, DZ = (PD - 2 * MZ) / (ROWS - 1), COL = [[0.14, 0.5], [0.58, 0.93]];
+const zRow = j => -PD / 2 + MZ + j * DZ;
+function makePattern(seed, mirror) {
+  const r = rng(seed), L = [];
+  for (let c = 0; c < 2; c++) {
+    const a = COL[c][0], b = COL[c][1], w = b - a; let j = 0;
+    if (c === 0) { L.push({ j: 0, c, u0: a, u1: a + w * 0.52, head: 1 }); j = 2; }
+    while (j < ROWS) {
+      const n = 3 + Math.floor(r() * 4), ind = r() < 0.28 ? 0.17 * w : 0;
+      for (let i = 0; i < n && j < ROWS; i++, j++)
+        L.push({ j, c, u0: a + ind + (i === 0 && !ind ? 0.08 * w : 0), u1: b - (i === n - 1 ? w * (0.22 + 0.42 * r()) : w * 0.035 * r()), ind: ind > 0 });
+      if (r() < 0.62) j++;
+    }
+  }
+  if (mirror) for (const l of L) { const s = COL[0][0] + COL[1][1]; const u0 = s - l.u1, u1 = s - l.u0; l.u0 = u0; l.u1 = u1; }
+  return L;
+}
+const PR = makePattern(41, false), PL = makePattern(77, true);
+// the passage being read: seven lines in a row in the right page's first column
+const READ = PR.filter(l => l.c === 0 && !l.head && !l.ind).slice(2, 9);
+
+const T_TURN0 = 5.3, T_TURN1 = 8.5, T_READ0 = 8.9, READ_LEN = 8.0;       // the mark reads from 8.9 across the loop to 4.9
+const turnP = t => clamp((t - T_TURN0) / (T_TURN1 - T_TURN0));
+
+// a point on a lying page's surface
+const S3 = (u, s, z) => [s * u * PW, hS(u, s), z];
+function lineStyle(l) { return l.head ? rgba(COBALT, 0.78) : l.ind ? rgba(mixc(LINE, AZURE, 0.42), 0.62) : rgba(LINE, 0.6); }
+
+function drawStack(s) {
+  const NS = 30, zf = -PD / 2, zn = PD / 2;
+  // the block's outer face and near face: the edges of many pages
+  const edge = mixc(PAPER, VIOLET, 0.42);
+  {
+    const a = P(s * PW, BASE, zf), b = P(s * PW, BASE, zn), c = P(s * PW, hS(1, s), zn), d = P(s * PW, hS(1, s), zf);
+    const col = shade(s * PW, 0.3, 0, s, 0.25, 0, edge);
+    fillPoly([a, b, c, d], css(mixc(col, INK, 0.25)));
+    ctx.lineWidth = 0.8; ctx.strokeStyle = rgba(INK, 0.22);
+    for (let i = 1; i < 7; i++) { const y = lerp(BASE, hS(1, s), i / 7), p0 = P(s * PW, y, zf), p1 = P(s * PW, y, zn); ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke(); }
+  }
+  {
+    const pts = [P(0, BASE, zn)];
+    for (let k = 0; k <= NS; k++) { const u = k / NS; pts.push(P(s * u * PW, hS(u, s), zn)); }
+    pts.push(P(s * PW, BASE, zn));
+    const c0 = shade(s * 0.2, 0.3, zn, 0, 0.3, 1, edge), c1 = shade(s * PW, 0.3, zn, 0, 0.3, 1, edge);
+    const g = ctx.createLinearGradient(pts[0][0], 0, pts[pts.length - 1][0], 0); g.addColorStop(0, css(mixc(c0, INK, 0.3))); g.addColorStop(1, css(c1));
+    fillPoly(pts, g);
+    ctx.lineWidth = 0.8; ctx.strokeStyle = rgba(INK, 0.24);
+    for (let i = 1; i < 8; i++) {
+      ctx.beginPath();
+      for (let k = 0; k <= NS; k++) { const u = k / NS, p = P(s * u * PW, lerp(BASE, hS(u, s), i / 8), zn); if (k) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }
+      ctx.stroke();
+    }
+  }
+  // the open page: strips across the curve, each lit by its slope and by its distance from the lamp
+  for (let k = 0; k < NS; k++) {
+    const u0 = k / NS, u1 = (k + 1) / NS, um = (u0 + u1) / 2;
+    const sl = TH[s] * dprof(um) / PW, nl = Math.hypot(sl, 1), nx = -s * sl / nl, ny = 1 / nl;
+    const A = S3(u0, s, zf), B = S3(u1, s, zf), C = S3(u1, s, zn), D = S3(u0, s, zn);
+    const cf = shade(s * um * PW, hS(um, s), zf, nx, ny, 0, PAPER), cn = shade(s * um * PW, hS(um, s), zn, nx, ny, 0, PAPER);
+    const pa = P(...A), pb = P(...B), pc = P(...C), pd = P(...D);
+    const g = ctx.createLinearGradient((pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2, (pc[0] + pd[0]) / 2, (pc[1] + pd[1]) / 2);
+    g.addColorStop(0, css(cf)); g.addColorStop(1, css(cn));
+    fillPoly([pa, pb, pc, pd], g, true);
+  }
+}
+// ruled lines on a lying page
+function drawLines(pat, s, dim) {
+  ctx.lineCap = 'round';
+  for (const l of pat) {
+    const z = zRow(l.j), n = 4; ctx.beginPath();
+    for (let i = 0; i <= n; i++) { const u = lerp(l.u0, l.u1, i / n), p = P(s * u * PW, hS(u, s) + 0.004, z); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }
+    const pm = P(s * (l.u0 + l.u1) / 2 * PW, 0.6, z);
+    ctx.lineWidth = F * (l.head ? 0.075 : 0.04) / pm[2]; ctx.strokeStyle = lineStyle(l); ctx.globalAlpha = dim; ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  // thin rules: one between the columns, one under the heading band, one down the outer margin
+  ctx.lineWidth = 1.3; ctx.strokeStyle = rgba(AZURE, 0.34 * dim);
+  for (const u of [0.54, 0.965]) { const a = P(s * u * PW, hS(u, s) + 0.004, zRow(0) - 0.12), b = P(s * u * PW, hS(u, s) + 0.004, zRow(ROWS - 1) + 0.12); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+  ctx.lineCap = 'butt';
+}
+// the gold mark over the line being read (right page)
+function drawRead(t) {
+  const q = ((t - T_READ0 + 2 * T12) % T12) / READ_LEN; if (q >= 1) return;
+  const al = smooth(q / 0.05) * (1 - smooth((q - 0.94) / 0.06)), x = q * (READ.length - 1), i = Math.min(Math.floor(x), READ.length - 2), k = eio((x - i - 0.45) / 0.55);
+  const a = READ[i], b = READ[i + 1], zj = lerp(zRow(a.j), zRow(b.j), k), u0 = lerp(a.u0, b.u0, k) - 0.012, u1 = lerp(a.u1, b.u1, k) + 0.012;
+  const top = [], bot = [], n = 6, hz = DZ * 0.6;
+  for (let j = 0; j <= n; j++) { const u = lerp(u0, u1, j / n); top.push(P(u * PW, hS(u, 1) + 0.006, zj - hz)); bot.push(P(u * PW, hS(u, 1) + 0.006, zj + hz)); }
+  const halo = [];
+  for (let j = 0; j <= n; j++) { const u = lerp(u0 - 0.02, u1 + 0.02, j / n); halo.push(P(u * PW, hS(clamp(u), 1) + 0.005, zj - hz * 1.9)); }
+  for (let j = n; j >= 0; j--) { const u = lerp(u0 - 0.02, u1 + 0.02, j / n); halo.push(P(u * PW, hS(clamp(u), 1) + 0.005, zj + hz * 1.9)); }
+  fillPoly(halo, rgba(FOIL, 0.3 * al));
+  const pts = top.concat(bot.reverse());
+  const g = ctx.createLinearGradient(pts[0][0], 0, pts[n][0], 0); g.addColorStop(0, rgba(FOIL, 0.78 * al)); g.addColorStop(1, rgba(GOLD, 0.72 * al));
+  fillPoly(pts, g);
+  ctx.lineWidth = 1.6; ctx.strokeStyle = rgba(DEEPGOLD, 0.8 * al); poly(pts); ctx.stroke();
+}
+
+// the page in the air: a strip bending about the spine; its root leads, its outer edge trails on the paper
+const NT = 20;
+function turnPts(p) {
+  const e = eio(p), B = 1.25 * Math.sin(Math.PI * p), pts = [];
+  let x = 0, y = lerp(hS(0, 1), hS(0, -1), e) + 0.014; pts.push([x, y]);
+  for (let k = 1; k <= NT; k++) {
+    const u = (k - 0.5) / NT, al = Math.PI * e + B * (0.42 - u);
+    x += PW / NT * Math.cos(al); y += PW / NT * Math.sin(al);
+    const s = x >= 0 ? 1 : -1, fl = hS(Math.min(Math.abs(x) / PW, 1), s) + 0.014; y = Math.max(y, fl); pts.push([x, y]);
+  }
+  return pts;
+}
+function drawTurnShadow(pts, p) {
+  const a = 0.34 * Math.pow(Math.sin(Math.PI * p), 0.8), near = [], far = [];
+  for (const q of pts) {
+    const s = q[0] >= 0 ? 1 : -1, fl = hS(Math.min(Math.abs(q[0]) / PW, 1), s), x = clamp(q[0] + (q[1] - fl) * 0.62, -PW, PW), s2 = x >= 0 ? 1 : -1;
+    const y = hS(Math.abs(x) / PW, s2) + 0.01; near.push(P(x, y, PD / 2 + (q[1] - fl) * 0.12)); far.push(P(x, y, -PD / 2 + (q[1] - fl) * 0.12));
+  }
+  fillPoly(near.concat(far.reverse()), rgba([16, 10, 60], a));
+}
+function drawTurn(pts, p) {
+  const zf = -PD / 2, zn = PD / 2;
+  // far strips first where the page stands up toward the camera's side; either order works for one sheet seen from above
+  const order = []; for (let k = 0; k < NT; k++) order.push(k);
+  const midx = pts[NT >> 1][0]; if (midx < 0) order.reverse();
+  for (const k of order) {
+    const A = pts[k], B = pts[k + 1], dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy) || 1;
+    let nx = -dy / len, ny = dx / len; const mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+    const top = nx * (cam.p[0] - mx) + ny * (cam.p[1] - my) > 0; if (!top) { nx = -nx; ny = -ny; }
+    const cf = shade(mx, my, zf, nx, ny, 0, PAPER), cn = shade(mx, my, zn, nx, ny, 0, PAPER);
+    const pa = P(A[0], A[1], zf), pb = P(B[0], B[1], zf), pc = P(B[0], B[1], zn), pd = P(A[0], A[1], zn);
+    const g = ctx.createLinearGradient((pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2, (pc[0] + pd[0]) / 2, (pc[1] + pd[1]) / 2);
+    g.addColorStop(0, css(cf)); g.addColorStop(1, css(cn));
+    fillPoly([pa, pb, pc, pd], g, true);
+    // this strip's piece of every ruled line on the face we see
+    const ua = k / NT, ub = (k + 1) / NT, pat = top ? PR : PL;
+    ctx.lineCap = 'butt';
+    for (const pass of [0, 1, 2]) {            // plain lines, indented blocks, the heading bar: one path each
+      ctx.beginPath(); let any = false, sample = null;
+      for (const l of pat) {
+        if ((l.head ? 2 : l.ind ? 1 : 0) !== pass) continue;
+        const a = Math.max(l.u0, ua), b = Math.min(l.u1, ub); if (b <= a) continue;
+        const z = zRow(l.j), ka = (a - ua) / (ub - ua), kb = (b - ua) / (ub - ua), off = 0.004;
+        const p0 = P(lerp(A[0], B[0], ka) + nx * off, lerp(A[1], B[1], ka) + ny * off, z), p1 = P(lerp(A[0], B[0], kb) + nx * off, lerp(A[1], B[1], kb) + ny * off, z);
+        ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); any = true; sample = sample || [l, p0[2]];
+      }
+      if (any) { ctx.lineWidth = Math.max(0.6, F * (sample[0].head ? 0.075 : 0.04) / sample[1] * (0.35 + 0.65 * Math.abs(nx * cam.f[0] + ny * cam.f[1]))); ctx.strokeStyle = lineStyle(sample[0]); ctx.stroke(); }
+    }
+  }
+  // the sheet's edges catch the light
+  ctx.lineWidth = 1.4; ctx.strokeStyle = rgba(FOIL, 0.5); ctx.beginPath();
+  for (let k = 0; k <= NT; k++) { const q = P(pts[k][0], pts[k][1], zn); if (k) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
+  ctx.stroke();
+  const e0 = P(pts[NT][0], pts[NT][1], zf), e1 = P(pts[NT][0], pts[NT][1], zn); ctx.beginPath(); ctx.moveTo(e0[0], e0[1]); ctx.lineTo(e1[0], e1[1]); ctx.stroke();
+}
+
+// the cover board under the pages, and a ribbon marker
+function drawCover() {
+  const x0 = -PW - 0.2, x1 = PW + 0.2, z0 = -PD / 2 - 0.17, z1 = PD / 2 + 0.17, y = BASE;
+  const top = [P(x0, y, z0), P(x1, y, z0), P(x1, y, z1), P(x0, y, z1)];
+  fillPoly(top, css(shade(0, y, 0, 0, 1, 0, [70, 52, 150])));
+  const near = [P(x0, 0, z1), P(x1, 0, z1), P(x1, y, z1), P(x0, y, z1)], right = [P(x1, 0, z0), P(x1, 0, z1), P(x1, y, z1), P(x1, y, z0)];
+  fillPoly(near, css(shade(0, 0.05, z1, 0, 0.2, 1, [60, 40, 130]))); fillPoly(right, css(shade(x1, 0.05, 0, 1, 0.2, 0, [60, 40, 130])));
+  ctx.lineWidth = 2.2; ctx.strokeStyle = rgba(GOLD, 0.75); ctx.beginPath(); ctx.moveTo(top[3][0], top[3][1]); ctx.lineTo(top[2][0], top[2][1]); ctx.lineTo(top[1][0], top[1][1]); ctx.stroke();
+}
+function ribbon(w3, col, pts3) {
+  const pp = pts3.map(q => P(q[0], q[1], q[2])); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(pp[0][0], pp[0][1]);                 // through the midpoints, so the ribbon bends and never kinks
+  for (let i = 1; i < pp.length - 1; i++) ctx.quadraticCurveTo(pp[i][0], pp[i][1], (pp[i][0] + pp[i + 1][0]) / 2, (pp[i][1] + pp[i + 1][1]) / 2);
+  ctx.lineTo(pp[pp.length - 1][0], pp[pp.length - 1][1]);
+  ctx.lineWidth = F * w3 / pp[pp.length >> 1][2]; ctx.strokeStyle = col; ctx.stroke(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+}
+function drawRibbon(t) {
+  const sway = 0.05 * Math.sin(2 * Math.PI * t / T12), g = hS(0.03, 1) + 0.012, zn = PD / 2, pts = [];
+  for (let i = 0; i <= 8; i++) pts.push([0.1, g, lerp(-PD / 2 + 0.2, zn, i / 8)]);
+  pts.push([0.1, BASE + 0.24, zn + 0.06], [0.11, BASE + 0.05, zn + 0.17], [0.14 + sway * 0.4, 0.02, zn + 0.3]);
+  for (let i = 1; i <= 8; i++) { const k = i / 8; pts.push([0.14 + sway * k + 0.75 * k * k, 0.02, zn + 0.3 + 0.95 * k - 0.25 * k * k]); }
+  ribbon(0.1, rgba(mixc(MAGENTA, VIOLET, 0.5), 0.96), pts);
+  ribbon(0.028, rgba(mixc(PINK, FOIL, 0.3), 0.5), pts.map(q => [q[0] - 0.022, q[1] + 0.003, q[2]]));
+}
+
+// ---------- the room: upright books at the back of the desk, the lamp's foot, things near the lens ----------
+const BOOKS = (() => {
+  const r = rng(2026), o = []; let x = -10.5;
+  while (x < 11) {
+    const w = 0.32 + r() * 0.5, h = 2.5 + r() * 1.5, hue = [COBALT, [70, 40, 160], MAGENTA, AZURE, [40, 28, 110], [120, 60, 190]][Math.floor(r() * 6)];
+    if (x < -6.6 || x > -4.6) o.push({ x, w, h, hue, band: r() < 0.45, lean: (r() - 0.5) * 0.05 });
+    x += w + 0.04 + (r() < 0.12 ? 0.5 : 0);
+  }
+  return o;
+})();
+const DUST = (() => { const r = rng(7), o = []; for (let i = 0; i < 22; i++) o.push({ x: -3.6 + r() * 6.6, y: 0.9 + r() * 3.4, z: -2.4 + r() * 4.4, p: r() * 6.283, s: 0.6 + r(), hue: [FOIL, CYAN, LILAC, PINK][i % 4] }); return o; })();
+
+function drawBack() {
+  const z = -5.7;
+  for (const b of BOOKS) {
+    const a = P(b.x, 0, z), c = P(b.x + b.w, 0, z), d = P(b.x + b.w + b.lean, b.h, z), e = P(b.x + b.lean, b.h, z);
+    const col = shade(b.x, 1.6, z, 0, 0.1, 1, mixc(b.hue, INK, 0.35));
+    fillPoly([a, c, d, e], rgba(mixc(col, b.hue, 0.25), 0.9));
+    if (b.band) { const y0 = 0.5, y1 = 0.62; fillPoly([P(b.x, y0, z), P(b.x + b.w, y0, z), P(b.x + b.w, y1, z), P(b.x, y1, z)], rgba(GOLD, 0.5)); }
+  }
+  // the lamp: a round foot and a stem that leaves the frame
+  const f = P(-5.6, 0, -3.3); ctx.fillStyle = rgba([26, 16, 74], 0.95); ctx.beginPath(); ctx.ellipse(f[0], f[1], F * 0.95 / f[2], F * 0.42 / f[2], 0, 0, 6.2832); ctx.fill();
+  const s0 = P(-5.6, 0.1, -3.3), s1 = P(-5.0, 7.5, -3.1); ctx.lineWidth = F * 0.2 / s0[2]; ctx.lineCap = 'round'; ctx.strokeStyle = rgba([34, 22, 96], 0.95);
+  ctx.beginPath(); ctx.moveTo(s0[0], s0[1]); ctx.lineTo(s1[0], s1[1]); ctx.stroke(); ctx.lineCap = 'butt';
+  ctx.lineWidth = 2; ctx.strokeStyle = rgba(GOLD, 0.45); ctx.beginPath(); ctx.ellipse(f[0], f[1], F * 0.95 / f[2], F * 0.42 / f[2], 0, 3.3, 6.1); ctx.stroke();
+}
+// ---------- frame ----------
+window.draw = function (t, T) {
+  t = ((t % T12) + T12) % T12; setCam(t); ctx = MAIN; MAIN.setTransform(DPR, 0, 0, DPR, 0, 0);
+  // the room and the desk
+  const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0B0A2A'); bg.addColorStop(0.42, '#1E0A47'); bg.addColorStop(1, '#150A3C');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  const hz = P(0, 0, -5.7)[1], dk = ctx.createLinearGradient(0, hz, 0, H); dk.addColorStop(0, 'rgba(11,29,92,0.55)'); dk.addColorStop(0.5, 'rgba(30,10,71,0.5)'); dk.addColorStop(1, 'rgba(11,10,42,0.75)');
+  ctx.fillStyle = dk; ctx.fillRect(0, hz, W, H - hz);
+  soft(10, () => drawBack());
+  // the lamp's pool on the desk: warm at its heart, cool at its rim
+  { const c = P(-0.9, 0, -0.5), R = F * 6.2 / c[2]; ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(1, 0.52);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, rgba(FOIL, 0.3)); g.addColorStop(0.28, rgba(AMBER, 0.1)); g.addColorStop(0.5, rgba(AZURE, 0.16)); g.addColorStop(0.78, rgba(CYAN, 0.06)); g.addColorStop(1, rgba(AZURE, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R, 0, 6.2832); ctx.fill(); ctx.restore(); }
+  { const g = ctx.createRadialGradient(330, -160, 60, 330, -160, 1050); g.addColorStop(0, rgba(FOIL, 0.2)); g.addColorStop(0.45, rgba(AMBER, 0.05)); g.addColorStop(1, rgba(FOIL, 0));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  // the book's shadow, thrown away from the lamp
+  soft(15, () => { const x0 = -PW - 0.1, x1 = PW + 0.95, z0 = -PD / 2 + 0.1, z1 = PD / 2 + 0.6; fillPoly([P(x0, 0, z0), P(x1, 0, z0), P(x1 + 0.4, 0, z1), P(x0 + 0.5, 0, z1)], rgba([5, 4, 22], 0.72)); });
+  drawCover();
+  const p = turnP(t), turning = p > 0.0005 && p < 0.9995;
+  drawStack(-1); drawLines(PL, -1, 1);
+  drawStack(1); drawLines(PR, 1, 1);
+  drawRead(t);
+  drawRibbon(t);
+  if (turning) { const pts = turnPts(p); soft(7, () => drawTurnShadow(pts, p)); drawTurn(pts, p); }
+  // a little warmth where the light is strongest on the paper
+  { const c = P(-0.7, 0.6, -0.6), R = F * 3.4 / c[2]; ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.translate(c[0], c[1]); ctx.scale(1, 0.55);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, rgba(FOIL, 0.26)); g.addColorStop(1, rgba(FOIL, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R, 0, 6.2832); ctx.fill(); ctx.restore(); }
+  // motes in the lamp's beam
+  soft(2.2, () => { const a = 2 * Math.PI * t / T12; for (const d of DUST) { const q = P(d.x + 0.22 * Math.sin(a + d.p), d.y + 0.16 * Math.sin(a * 2 + d.p * 1.7), d.z + 0.2 * Math.cos(a + d.p)); ctx.fillStyle = rgba(d.hue, 0.3 + 0.2 * Math.sin(a + d.p * 2.3)); ctx.beginPath(); ctx.arc(q[0], q[1], F * 0.02 * d.s / q[2] + 1.2, 0, 6.2832); ctx.fill(); } });
+  // near the lens, out of focus: a closed book's corner and a small pot
+  soft(20, () => {
+    const a = 2 * Math.PI * t / T12, dx = -46 * Math.sin(a), dy = 10 * Math.cos(a);
+    // a closed book lying at the lower left
+    fillPoly([[-80 + dx, 870 + dy], [470 + dx, 800 + dy], [640 + dx, 900 + dy], [640 + dx, 1000 + dy], [80 + dx, 1160 + dy], [-80 + dx, 1160 + dy]], rgba([30, 16, 84], 0.97));
+    fillPoly([[-80 + dx, 870 + dy], [470 + dx, 800 + dy], [640 + dx, 900 + dy], [60 + dx, 1010 + dy], [-80 + dx, 1000 + dy]], rgba(mixc(MAGENTA, INK, 0.58), 0.96));
+    ctx.lineWidth = 10; ctx.strokeStyle = rgba(GOLD, 0.6); ctx.beginPath(); ctx.moveTo(60 + dx, 1012 + dy); ctx.lineTo(640 + dx, 902 + dy); ctx.stroke();
+    // a small pot at the lower right
+    const x = 1760 + dx * 1.3, y = 930 + dy; ctx.fillStyle = rgba(mixc(CYAN, INK, 0.6), 0.94); ctx.beginPath(); ctx.ellipse(x, y + 70, 120, 150, 0, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = rgba(CYAN, 0.42); ctx.beginPath(); ctx.ellipse(x, y - 40, 116, 40, 0, 0, 6.2832); ctx.fill();
+  });
+  // the edges of the frame fall away
+  const v = ctx.createRadialGradient(CX, CY * 0.98, 430, CX, CY, 1150); v.addColorStop(0, 'rgba(6,5,24,0)'); v.addColorStop(1, 'rgba(6,5,24,0.62)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+};
+window.draw(0, T12);
+</script></body></html>

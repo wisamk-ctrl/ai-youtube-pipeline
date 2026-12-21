@@ -1,0 +1,29 @@
+{
+  "slug": "passport-id-chip",
+  "key": "plain passport and identity card on desk, chip glinting",
+  "says": "Identity documents and the data they carry.",
+  "topics": [
+    "digital identity",
+    "identity checks and verification",
+    "government services online",
+    "personal data in official records",
+    "AI rules and data protection",
+    "biometric and chip documents",
+    "onboarding and know-your-customer checks"
+  ],
+  "also": [
+    "passport and identity card close-up"
+  ],
+  "episodes": [
+    "2026-s2e06-ai-rules-in-the-gulf",
+    "2026-s1e05-ai-agents",
+    "2026-s2e04-sovereign-ai"
+  ],
+  "avoid": "Lines naming one country's passport, visa or ID scheme (the booklet and card are nobody's: no crest, flag or text); border or immigration news about a real person; a data breach at a named agency; lines about faces or face recognition (the card's photo panel is blank on purpose). Seconds 9.0 to 12.0: the pulse has faded and the camera is pulling back.",
+  "best_window": "2.0 to 8.5 (the sheen crosses at 1 to 3.5, the chip glints at 2.2 to 5.2, the gold pulse runs the trace from 3.7 to 7.3)",
+  "colours": ["#0B0A2A", "#1E0A47", "#2C0F66", "#0B1D5C", "#22D3EE", "#3B82F6", "#1D4ED8", "#D946EF", "#FF4FA3", "#B9A9DD", "#F59E0B", "#D9B13B", "#F3E2A0", "#B8892B"],
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-21",
+  "tools": "canvas2d (hand-written perspective projection onto a desk plane, sheets stacked for thickness, soft layers drawn quarter-size and blurred once per layer)"
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "contract-seal-desk",
+  "key": "contract pages on desk, pen signing, gold seal pressed",
+  "says": "A rule or a deal becomes binding.",
+  "topics": [
+    "contracts and agreements",
+    "regulation coming into force",
+    "licences and approvals",
+    "legal obligations of companies",
+    "terms and conditions",
+    "compliance sign-off",
+    "partnership deals"
+  ],
+  "episodes": [
+    "2026-s2e06-ai-rules-in-the-gulf",
+    "2026-s2e06-ai-rules-in-the-gulf-en",
+    "2026-s2e02-uae-ai-whos-who",
+    "2026-s2e02-uae-ai-whos-who-en",
+    "2026-s3e01-questions-for-ai-vendors"
+  ],
+  "avoid": "Lines about one named company's or government's actual contract, treaty or signing ceremony (the page is generic and carries no party); a court ruling or a fine; a line where nothing has been agreed yet (a draft, a proposal, a negotiation): the seal says it is done. The seal shows from 6.4 s to 9.4 s.",
+  "also": [
+    "lawyer signing a contract with standard clauses",
+    "official documents with a stamp, close-up",
+    "company lawyer writing a formal reply letter"
+  ],
+  "colours": ["#0B0A2A", "#1E0A47", "#2C0F66", "#0B1D5C", "#B9A9DD", "#1D4ED8", "#3B82F6", "#22D3EE", "#D946EF", "#FF4FA3", "#D9B13B", "#F3E2A0", "#B8892B"],
+  "best_window": [1.5, 9.0],
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-21",
+  "tools": "canvas2d: hand-written perspective projection of a desk plane, lit tubes for the pen and stamp, soft layers (light pool, shadows, out-of-focus desk objects) drawn at quarter size and blurred once each"
+}
