@@ -177,7 +177,7 @@ He said the chips would be mostly NVIDIA's, with some from AMD and Cerebras, two
 [Visual: source 0fbb2932e5]
 To get export licences for them, G42 gave security assurances to the US government.
 
-[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
+[Visual: title The goal: the full 5 gigawatts]
 The goal is the full 5 gigawatts.
 
 [Visual: number more than 1 gigawatt | New Khazna capacity planned over five years]
