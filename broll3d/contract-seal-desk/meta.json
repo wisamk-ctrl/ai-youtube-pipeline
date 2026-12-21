@@ -1,0 +1,15 @@
+{
+  "slug": "contract-seal-desk",
+  "key": "signed contract on walnut desk, gold foil seal, black pen",
+  "says": "A rule or a deal becomes binding: the page is signed and sealed.",
+  "topics": ["contracts", "regulation and compliance", "agreements between companies", "government approvals", "licences and permits", "AI rules"],
+  "avoid": "A named company's or government's actual contract shown as if this were it; a court ruling or verdict; a line about a signature that has not happened yet.",
+  "also": ["lawyer signing a contract with standard clauses", "official documents with a stamp, close-up", "company lawyer writing a formal reply letter"],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 108,
+  "version": 3,
+  "colours": ["warm white", "#F59E0B", "#D9B13B", "cool daylight"]
+}

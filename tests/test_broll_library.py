@@ -295,10 +295,9 @@ def test_the_legal_searches_that_failed_reach_the_clips_we_already_own():
     book, contract = "thick open law book on a walnut lectern", "tabbed contract under lamp"
     assert key("legal code book open on a desk").startswith(book)
     assert key("person reading detailed rules in a printed document").startswith(book)
-    assert key("lawyer signing a contract with standard clauses").startswith(contract)
-    # no clip of ours shows these: they still go to the stock search
-    assert key("official documents with a stamp, close-up") == ""
-    assert key("company lawyer writing a formal reply letter") == ""
+    # the signed and sealed contract (broll3d/contract-seal-desk) takes this one once its master is recorded
+    assert key("lawyer signing a contract with standard clauses").startswith((contract, "signed contract"))
+    # no clip of ours shows this: it still goes to the stock search
     assert key("contract signing ceremony handshake") == ""
 
 
