@@ -284,3 +284,19 @@ def test_a_search_the_catalogue_lists_under_a_clip_takes_that_clip():
     assert got == {"microchip close-up under light": "low glide over chip surface, gold cores lighting",
                    "semiconductor wafer in a cleanroom": "silicon wafer under gold light, robotic arm",
                    "accelerator card installed in a server": "macro of AI accelerator die, memory stacks, gold capacitors"}
+
+
+def test_the_legal_searches_that_failed_reach_the_clips_we_already_own():
+    """2026-12-21: «legal code book open on a desk» and «lawyer signing a contract with standard clauses» (S2 ep 6)
+    found no stock and became title cards, while the library had held a law book on a lectern and a tabbed contract
+    under a lamp since 13 December. Their keys use other words, so the catalogue lists the searches (`also`)."""
+    real = visual_assets.library_clips()
+    key = lambda q: (visual_assets.library_pick(q, real) or ("",))[0]   # noqa: E731
+    book, contract = "thick open law book on a walnut lectern", "tabbed contract under lamp"
+    assert key("legal code book open on a desk").startswith(book)
+    assert key("person reading detailed rules in a printed document").startswith(book)
+    assert key("lawyer signing a contract with standard clauses").startswith(contract)
+    # no clip of ours shows these: they still go to the stock search
+    assert key("official documents with a stamp, close-up") == ""
+    assert key("company lawyer writing a formal reply letter") == ""
+    assert key("contract signing ceremony handshake") == ""
