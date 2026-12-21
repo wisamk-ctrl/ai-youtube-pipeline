@@ -6,7 +6,7 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
-- Neel Nanda Quits Google DeepMind (161)
+- Neel Nanda Quits Google DeepMind (164)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
 - Google Launches Gemini Titanium (91)
