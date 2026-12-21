@@ -2158,3 +2158,18 @@ Merged together for one review, two faults appeared that no single branch had.
   `tests/test_broll_blender.py::test_a_code_master_blender_has_replaced_does_not_stop_the_recording` pins it.
 - **Lesson:** time one frame at 4K before starting a master; a preview's speed says nothing about a blur's cost.
   A step that runs rarely needs a test with the catalogue as it is now, not as it was when the step was written.
+
+## 2026-12-21: eight clips were drawn in code after the founder had already rejected code-drawn clips
+
+- **What happened:** four screen clips were made as `broll/<slug>/clip.html`, merged, rendered at 4K and recorded
+  in the catalogue; four legal-paper clips followed in the same style. The founder on seeing them: "these look
+  primitive, and I don't like the purple, it looks like AI slop". The screen clips were withdrawn from the catalogue
+  and their sources removed the same day (no reviewed script would have picked them); the legal clips never merged.
+- **Why:** the brief and the work followed `broll/README.md` (code clips, violet grounds) and never read
+  `broll3d/README.md`, whose first lines say the founder rejected the code-drawn clips on 12 December ("I need them
+  to be production level") and that Blender is the route since. Each clip was reported as "flatter than the best
+  library clips" and shipped anyway.
+- **Now enforced by:** `broll/BRIEF-2026-12-batch-4.md` says the batch is to be made in Blender. The four masters
+  stay on the `broll-v2` release, unlisted: with no `broll/<slug>/` folder the recording step does not pick them up.
+- **Lesson:** before making an asset, read every README of the library it joins, and find the newest decision on
+  how such assets are made. "Flatter than the standard" is a reason to stop and show one, not a caveat on eight.

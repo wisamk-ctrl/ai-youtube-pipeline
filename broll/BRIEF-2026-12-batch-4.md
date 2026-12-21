@@ -3,6 +3,13 @@
 Draft of 2026-12-21, for the founder to approve, cut or reorder. Nothing here is made yet.
 The rules every clip follows are in `broll/README.md` ("Adding a clip"); this brief only says which clips and why.
 
+**Status, 2026-12-21.** The four screen clips (1 to 4) and the four legal-paper clips (5 to 8) were made in code that
+day. The founder rejected them: "these look primitive, and I don't like the purple, it looks like AI slop". The
+screen clips were withdrawn from the catalogue the same day and the legal ones never merged. `broll3d/README.md`
+already said it (2026-12-12: the code-drawn clips are "not realistic enough"): **this batch is to be made in Blender**
+(`broll3d/<slug>/scene.py`), real materials and light, no violet wash. The subjects, keys and searches below still
+stand; "Origin" under "Per clip" no longer does.
+
 ## Why this batch
 - Between 12 and 17 December, ten commits replaced stock searches that found nothing: 124 replacements in
   17 episodes, 73 distinct searches. 73 of the 124 became cards (59 title, 8 list, 6 number).
