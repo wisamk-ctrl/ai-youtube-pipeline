@@ -6,7 +6,7 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
-- Neel Nanda Quits Google DeepMind (159)
+- Neel Nanda Quits Google DeepMind (160)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
 - Google Launches Gemini Titanium (91)
@@ -30,7 +30,7 @@ Watched furthest (average share viewed):
 ## Episodes (8 with retention data)
 
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 141 views, 30% viewed on average, +0 subscribers
-- Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 128 views, 29% viewed on average, +0 subscribers
+- Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 129 views, 29% viewed on average, +0 subscribers
 - خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 92 views, 22% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 51 views, 7% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 42 views, 13% viewed on average, +1 subscribers
@@ -40,4 +40,4 @@ Watched furthest (average share viewed):
 
 ## Where views come from (28 days)
 
-- YouTube search: 395 of 3161 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 396 of 3159 views (13%). A title that names what people type (the keyword list on the review issue) is what search can find.
