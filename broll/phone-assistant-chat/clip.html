@@ -1,0 +1,292 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#0B0A2A;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+// phone-assistant-chat: a plain dark-glass phone stands on a desk; on its screen a conversation runs in turns.
+// A question bubble (azure) lands, a short gold waveform answers, then the assistant's bubble (gold edge) fills
+// line by line; older bubbles rise and fade. Nothing on the screen can be read: every "line" is a blank capsule.
+// Pure function of t. The loop closes because two exchanges of 6 s make the 12 s, the content depends only on the
+// exchange's parity, and the camera, the waveform and the drifting background shapes complete whole cycles.
+const W = 1920, H = 1080, F = 1650, CX = W / 2, CY = H / 2, T12 = 12, EX = 6;
+const DPR = window.devicePixelRatio || 1;
+const cv = document.getElementById('c'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); const ctx = cv.getContext('2d');
+const sc = document.createElement('canvas'); sc.width = cv.width; sc.height = cv.height; const sctx = sc.getContext('2d');
+
+const CYAN = [34, 211, 238], AZURE = [59, 130, 246], COBALT = [29, 78, 216], MAGENTA = [217, 70, 239], PINK = [255, 79, 163],
+  CORAL = [255, 122, 69], LILAC = [185, 169, 221], WHITE = [255, 255, 255], GOLD = [217, 177, 59], FOIL = [243, 226, 160], DEEP = [184, 137, 43];
+
+// ---------- helpers ----------
+function rng(seed) { let a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, k) => a + (b - a) * k;
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const eio = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eout = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const mod = (a, n) => ((a % n) + n) % n;
+const rgba = (c, a) => 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + clamp(a).toFixed(3) + ')';
+const mixc = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+const TAU = Math.PI * 2;
+
+// ---------- camera: a slow arc round the phone with a gentle push-in, one cycle in 12 s ----------
+const cam = { p: [0, 0, 0], r: [1, 0, 0], u: [0, 1, 0], f: [0, 0, -1] };
+function setCam(t) {
+  const a = TAU * t / T12;
+  const az = -0.10 + 0.21 * Math.sin(a), d = 12.35 - 0.85 * Math.cos(a);
+  const tg = [0.55, 3.02 + 0.06 * Math.sin(a + 0.8), 0];
+  const p = [tg[0] + d * Math.sin(az), 4.25 + 0.32 * Math.cos(a), d * Math.cos(az)];
+  let f = [tg[0] - p[0], tg[1] - p[1], tg[2] - p[2]]; const fl = Math.hypot(f[0], f[1], f[2]); f = f.map(v => v / fl);
+  let r = [-f[2], 0, f[0]]; const rl = Math.hypot(r[0], r[2]); r = r.map(v => v / rl);
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  cam.p = p; cam.f = f; cam.r = r; cam.u = u; cam.az = az;
+}
+function P(x, y, z) {
+  const dx = x - cam.p[0], dy = y - cam.p[1], dz = z - cam.p[2];
+  const zc = dx * cam.f[0] + dy * cam.f[1] + dz * cam.f[2];
+  const xc = dx * cam.r[0] + dy * cam.r[1] + dz * cam.r[2];
+  const yc = dx * cam.u[0] + dy * cam.u[1] + dz * cam.u[2];
+  const zz = Math.max(zc, 0.05);
+  return [CX + F * xc / zz, CY - F * yc / zz, zc];
+}
+
+// ---------- the phone's own plane: u across, v up the glass, n out of the glass ----------
+const TILT = 0.27, PW = 3.02, PH = 6.25, PY0 = 0.26;
+const BU = [0, Math.cos(TILT), -Math.sin(TILT)], BN = [0, Math.sin(TILT), Math.cos(TILT)];
+const world = (u, v, n) => [u + n * BN[0], PY0 + v * BU[1] + n * BN[1], v * BU[2] + n * BN[2]];
+const Q = (u, v, n = 0) => { const w = world(u, v, n); return P(w[0], w[1], w[2]); };
+const QM = (u, v, n = 0) => { const w = world(u, v, n); return P(w[0], -w[1], w[2]); };   // mirrored in the desk
+function rr(c, u0, v0, u1, v1, r, n = 0, proj = Q) {
+  r = Math.min(r, (u1 - u0) / 2, (v1 - v0) / 2);
+  const pts = [], seg = 7;
+  const corner = (cu, cv_, a0) => { for (let i = 0; i <= seg; i++) { const a = a0 + (Math.PI / 2) * i / seg; pts.push([cu + r * Math.cos(a), cv_ + r * Math.sin(a)]); } };
+  corner(u1 - r, v1 - r, 0); corner(u0 + r, v1 - r, Math.PI / 2); corner(u0 + r, v0 + r, Math.PI); corner(u1 - r, v0 + r, 1.5 * Math.PI);
+  c.beginPath();
+  pts.forEach((p, i) => { const q = proj(p[0], p[1], n); if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); });
+  c.closePath();
+}
+function disc(c, u, v, r, n = 0) {
+  c.beginPath();
+  for (let i = 0; i <= 28; i++) { const a = TAU * i / 28, q = Q(u + r * Math.cos(a), v + r * Math.sin(a), n); if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }
+  c.closePath();
+}
+function lgrad(c, a, b, stops) { const g = c.createLinearGradient(a[0], a[1], b[0], b[1]); for (const s of stops) g.addColorStop(s[0], s[1]); return g; }
+
+// ---------- the conversation ----------
+// One exchange lasts 6 s: a question, a short waveform, the answer filled line by line. Two templates alternate.
+const PAD = 0.2, LH = 0.17, LG = 0.135, GAP = 0.2, HW = 0.56, SU = 1.2, SV0 = 0.98, SV1 = 5.78;
+const TPL = [
+  { user: [1.05, 0.66], asst: [1.56, 1.30, 1.62, 0.84], hi: 1, pill: false },
+  { user: [0.92], asst: [1.44, 1.60, 1.02], hi: 0, pill: true },
+];
+const hOf = n => 2 * PAD + n * LH + (n - 1) * LG;
+const env = s => smooth((s - 1.2) / 0.35) * (1 - smooth((s - 2.35) / 0.5));       // the waveform's loudness in an exchange
+const grow = s => eio((s - 2.4) / 1.9);                                           // the answer bubble opening
+function items(t) {
+  const K = Math.floor(t / EX), out = [];
+  for (let k = K - 3; k <= K; k++) {
+    const tp = TPL[mod(k, 2)], s = t - k * EX;
+    out.push({ kind: 'user', tp, s, a: eout((s - 0.3) / 0.45), h: hOf(tp.user.length) });
+    out.push({ kind: 'asst', tp, s, a: eout((s - 1.2) / 0.45), h: lerp(HW, hOf(tp.asst.length), grow(s)) });
+  }
+  // stack from the newest upward: each item sits above everything newer than it
+  let v = SV0;
+  for (let i = out.length - 1; i >= 0; i--) { const it = out[i]; it.v0 = v; v += (it.h + GAP) * it.a; }
+  return out;
+}
+function capsule(c, u0, v0, u1, v1) { rr(c, u0, v0, u1, v1, (v1 - v0) / 2); }
+function drawItem(c, it, px) {
+  if (it.a <= 0.002) return;
+  const top = it.v0 + it.h, fade = 1 - smooth((top - 5.05) / 0.75);
+  const al = it.a * fade; if (al <= 0.004 || it.v0 > SV1) return;
+  const pop = lerp(0.86, 1, it.a);
+  if (it.kind === 'user') {
+    const w = (Math.max.apply(null, it.tp.user) + 2 * PAD) * pop, u1 = SU, u0 = u1 - w, v0 = it.v0, v1 = v0 + it.h * pop;
+    c.globalAlpha = al;
+    rr(c, u0, v0, u1, v1, 0.26); c.fillStyle = lgrad(c, Q(u0, v1), Q(u1, v0), [[0, rgba(mixc(AZURE, CYAN, 0.18), 1)], [1, rgba(COBALT, 1)]]); c.fill();
+    it.tp.user.forEach((lw, i) => {
+      const lv1 = v1 - PAD * pop - i * (LH + LG) * pop, x1 = u1 - PAD * pop;
+      capsule(c, x1 - lw * pop, lv1 - LH * pop, x1, lv1); c.fillStyle = rgba(WHITE, 0.86); c.fill();
+    });
+    c.globalAlpha = 1;
+    return;
+  }
+  const g = grow(it.s), e = env(it.s);
+  const w = lerp(1.22, Math.max.apply(null, it.tp.asst) + 2 * PAD, g) * pop, u0 = -SU, u1 = u0 + w, v0 = it.v0, v1 = v0 + it.h * pop;
+  c.globalAlpha = al;
+  rr(c, u0, v0, u1, v1, 0.26);
+  c.fillStyle = lgrad(c, Q(u0, v1), Q(u1, v0), [[0, 'rgba(58,30,128,0.96)'], [1, 'rgba(30,12,84,0.96)']]); c.fill();
+  c.lineWidth = Math.max(1.2, 0.034 * px); c.strokeStyle = lgrad(c, Q(u0, v1), Q(u1, v0), [[0, rgba(FOIL, 0.98)], [0.55, rgba(GOLD, 0.95)], [1, rgba(DEEP, 0.9)]]); c.stroke();
+  // the waveform: nine gold bars, loud in the middle of the beat, gone as the answer opens
+  const wa = e * (1 - smooth((it.s - 2.4) / 0.4));
+  if (wa > 0.01) {
+    const cu = u0 + 0.61, cvv = v0 + HW / 2;
+    for (let i = 0; i < 9; i++) {
+      const ph = 0.9 * i + (it.tp.pill ? 1.7 : 0), fr = (9 + 2 * ((i * 5) % 4)) / 6;
+      const amp = 0.05 + 0.15 * e * (0.35 + 0.65 * Math.abs(Math.sin(TAU * fr * it.s + ph))) * (1 - 0.09 * Math.abs(i - 4));
+      const bu = cu + (i - 4) * 0.105;
+      capsule(c, bu - 0.032, cvv - amp, bu + 0.032, cvv + amp); c.fillStyle = rgba(mixc(GOLD, FOIL, 0.35 + 0.4 * Math.sin(i)), wa); c.fill();
+    }
+  }
+  // the answer: blank lines written one after another, one of them in gold
+  it.tp.asst.forEach((lw, i) => {
+    const st = 2.55 + i * 0.44, k = eout((it.s - st) / 0.5); if (k <= 0.01) return;
+    const lv1 = v1 - PAD - i * (LH + LG), x0 = u0 + PAD;
+    if (lv1 - LH < v0 + 0.05) return;
+    const room = (u1 - u0) - 2 * PAD; if (room < LH * 1.2) return;
+    capsule(c, x0, lv1 - LH, x0 + Math.max(LH, Math.min(lw * k, room)), lv1);
+    c.fillStyle = i === it.tp.hi ? rgba(mixc(GOLD, FOIL, 0.3), 0.95) : rgba(mixc(LILAC, WHITE, 0.25), 0.84); c.fill();
+  });
+  c.globalAlpha = 1;
+}
+
+// ---------- room, desk and the things on it ----------
+function box(c, x0, y0, z0, x1, y1, z1, top, front, side) {
+  const q = (x, y, z) => P(x, y, z), poly = (pts, col) => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fillStyle = col; c.fill(); };
+  const sx = cam.p[0] > (x0 + x1) / 2 ? x1 : x0;
+  poly([q(sx, y0, z0), q(sx, y0, z1), q(sx, y1, z1), q(sx, y1, z0)], side);
+  poly([q(x0, y0, z1), q(x1, y0, z1), q(x1, y1, z1), q(x0, y1, z1)], front);
+  poly([q(x0, y1, z0), q(x1, y1, z0), q(x1, y1, z1), q(x0, y1, z1)], top);
+}
+function layer(fn, blur, alpha) {
+  sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.clearRect(0, 0, sc.width, sc.height); sctx.setTransform(DPR, 0, 0, DPR, 0, 0); sctx.globalAlpha = 1;
+  fn(sctx);
+  ctx.save(); ctx.filter = blur > 0.3 ? 'blur(' + (blur * DPR).toFixed(2) + 'px)' : 'none'; ctx.globalAlpha = alpha;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(sc, 0, 0); ctx.restore();
+}
+// soft echoes of the conversation drifting up the far wall, far out of focus (each fades in and out, so no seam)
+const GHOSTS = (() => { const r = rng(41), g = []; const cols = [AZURE, MAGENTA, LILAC, GOLD, CYAN, COBALT, PINK];
+  for (let i = 0; i < 7; i++) g.push({ x: -15 + i * 5.1 + r() * 2, z: -13 - r() * 9, w: 3.2 + r() * 3.4, h: 1.5 + r() * 1.5, ph: r(), col: cols[i], side: i % 2 }); return g; })();
+const DISCS = (() => { const r = rng(97), d = [], cols = [CORAL, AZURE, MAGENTA, CYAN, LILAC, COBALT, CORAL, AZURE, PINK];
+  for (let i = 0; i < 9; i++) d.push({ x: -12 + i * 3.1 + r() * 1.6, y: 3.2 + r() * 5.2, z: -19 - r() * 3, r: 0.32 + r() * 0.42, ph: r(), col: cols[i], a: 0.10 + r() * 0.10 }); return d; })();
+const grain = (() => { const n = 256, g = document.createElement('canvas'); g.width = g.height = n; const x = g.getContext('2d'), d = x.createImageData(n, n), r = rng(7);
+  for (let i = 0; i < n * n; i++) { const v = 128 + (r() - 0.5) * 60; d.data[4 * i] = d.data[4 * i + 1] = d.data[4 * i + 2] = v; d.data[4 * i + 3] = 16; } x.putImageData(d, 0, 0); return ctx.createPattern(g, 'repeat'); })();
+
+window.draw = function (t, T) {
+  t = mod(t, T12); setCam(t);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.globalCompositeOperation = 'source-over';
+  const K = Math.floor(t / EX), s = t - K * EX, tp = TPL[mod(K, 2)], e = env(s), talking = Math.max(e, smooth((s - 2.4) / 0.5) * (1 - smooth((s - 5.2) / 0.8)));
+  const hz = P(cam.p[0] - cam.f[0] * -400, 0, cam.p[2] + cam.f[2] * 400)[1];
+
+  // wall and far light
+  let g = ctx.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, '#0B0A2A'); g.addColorStop(0.7, '#1A0B45'); g.addColorStop(1, '#2C0F66');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, hz + 2);
+  layer(c => {
+    // two tall panes of night light on the far wall, a warm lamp to the right
+    for (const pane of [[-13.5, COBALT, 0.55], [-7.2, AZURE, 0.42], [12.5, COBALT, 0.34]]) {
+      const a = P(pane[0], 1.5, -22), b = P(pane[0] + 3.6, 10.5, -22);
+      const gg = c.createLinearGradient(0, b[1], 0, a[1]); gg.addColorStop(0, rgba(pane[1], pane[2])); gg.addColorStop(1, rgba(pane[1], pane[2] * 0.25));
+      c.fillStyle = gg; c.fillRect(Math.min(a[0], b[0]), b[1], Math.abs(b[0] - a[0]), a[1] - b[1]);
+    }
+    const lp = P(8.6, 5.4, -17); const lg = c.createRadialGradient(lp[0], lp[1], 0, lp[0], lp[1], 210);
+    lg.addColorStop(0, rgba(CORAL, 0.55)); lg.addColorStop(0.45, rgba(CORAL, 0.2)); lg.addColorStop(1, rgba(CORAL, 0)); c.fillStyle = lg; c.fillRect(lp[0] - 220, lp[1] - 220, 440, 440);
+    for (const gh of GHOSTS) {
+      const fr = mod(t / T12 + gh.ph, 1), y = 1.2 + fr * 8.5, al = Math.sin(Math.PI * fr) * 0.3;
+      const a = P(gh.x, y, gh.z), b = P(gh.x + gh.w, y + gh.h, gh.z), rad = Math.abs(b[1] - a[1]) * 0.3;
+      c.beginPath(); c.roundRect(Math.min(a[0], b[0]), b[1], Math.abs(b[0] - a[0]), a[1] - b[1], rad); c.fillStyle = rgba(gh.col, al); c.fill();
+    }
+  }, 22, 1);
+
+  // desk: a dark glossy top running to a far edge
+  g = ctx.createLinearGradient(0, hz, 0, H); g.addColorStop(0, '#22104F'); g.addColorStop(0.35, '#170B41'); g.addColorStop(1, '#0C0A2C');
+  ctx.fillStyle = g; ctx.fillRect(0, hz, W, H - hz);
+  g = ctx.createLinearGradient(0, hz - 2, 0, hz + 26); g.addColorStop(0, rgba(LILAC, 0.22)); g.addColorStop(1, rgba(LILAC, 0)); ctx.fillStyle = g; ctx.fillRect(0, hz - 2, W, 28);
+
+  layer(c => {
+    for (const pane of [[-13.5, COBALT, 0.20], [-7.2, AZURE, 0.16], [12.5, COBALT, 0.13]]) {
+      const a = P(pane[0], 0, -22), b = P(pane[0] + 3.6, 0, -22), x0 = Math.min(a[0], b[0]), w = Math.abs(b[0] - a[0]);
+      const gg = c.createLinearGradient(0, hz, 0, hz + 330); gg.addColorStop(0, rgba(pane[1], pane[2])); gg.addColorStop(1, rgba(pane[1], 0));
+      c.fillStyle = gg; c.fillRect(x0 - 10, hz, w + 20, 330);
+    }
+    const lp = P(8.6, 0, -17); const lg = c.createLinearGradient(0, hz, 0, hz + 260); lg.addColorStop(0, rgba(CORAL, 0.2)); lg.addColorStop(1, rgba(CORAL, 0));
+    c.fillStyle = lg; c.fillRect(lp[0] - 90, hz, 180, 260);
+  }, 26, 1);
+  layer(c => {
+    for (const d of DISCS) {
+      const q = P(d.x, d.y + 0.25 * Math.sin(TAU * (t / T12 + d.ph)), d.z), rad = d.r * F / q[2];
+      c.beginPath(); c.arc(q[0], q[1], rad, 0, TAU); c.fillStyle = rgba(d.col, d.a); c.fill();
+      c.lineWidth = 2; c.strokeStyle = rgba(d.col, d.a * 1.3); c.stroke();
+    }
+  }, 5, 1);
+
+  // things on the desk behind the phone, out of focus
+  layer(c => {
+    box(c, -8.6, 0, -8.4, -4.4, 0.16, -5.6, '#2A1A63', '#190E47', '#140B3C');                         // a closed laptop
+    const pa = P(-8.4, 0.16, -8.3), pb = P(-4.6, 2.9, -8.5);
+    const sg = c.createLinearGradient(0, pb[1], 0, pa[1]); sg.addColorStop(0, rgba(MAGENTA, 0.5)); sg.addColorStop(1, rgba(MAGENTA, 0.12));
+    c.beginPath(); const lid = [P(-8.5, 0.16, -8.4), P(-4.5, 0.16, -8.4), P(-4.5, 2.9, -9.3), P(-8.5, 2.9, -9.3)]; lid.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fillStyle = sg; c.fill();
+    // a cup
+    const c0 = P(5.3, 0, -5.2), c1 = P(5.3, 1.55, -5.2), rw = (F / c0[2]) * 0.62;
+    c.fillStyle = lgrad(c, [c0[0] - rw, 0], [c0[0] + rw, 0], [[0, '#1C1250'], [0.45, '#3A2A86'], [1, '#150C40']]);
+    c.beginPath(); c.roundRect(c0[0] - rw, c1[1], 2 * rw, c0[1] - c1[1], rw * 0.18); c.fill();
+    c.beginPath(); c.ellipse(c1[0], c1[1], rw, rw * 0.22, 0, 0, TAU); c.fillStyle = rgba(CYAN, 0.42); c.fill();
+  }, 9, 1);
+
+  // light the screen throws on the desk, warmer while the assistant answers; contact shadow; mirror image in the gloss
+  const base = P(0, 0, 0.9), ppu = F / base[2];
+  g = ctx.createRadialGradient(base[0], base[1] + 30, 0, base[0], base[1] + 30, 4.6 * ppu);
+  const spill = mixc(AZURE, GOLD, 0.62 * talking);
+  g.addColorStop(0, rgba(spill, 0.30)); g.addColorStop(0.5, rgba(spill, 0.10)); g.addColorStop(1, rgba(spill, 0));
+  ctx.save(); ctx.translate(base[0], base[1] + 30); ctx.scale(1, 0.34); ctx.translate(-base[0], -(base[1] + 30)); ctx.fillStyle = g; ctx.fillRect(base[0] - 5 * ppu, base[1] + 30 - 5 * ppu, 10 * ppu, 10 * ppu); ctx.restore();
+  layer(c => {
+    rr(c, -PW / 2 + 0.14, 0.14, PW / 2 - 0.14, PH - 0.14, 0.3, 0, QM);
+    const a = QM(0, PH), b = QM(0, 0); c.fillStyle = lgrad(c, b, a, [[0, rgba(mixc(AZURE, spill, 0.5), 0.26)], [0.45, rgba(COBALT, 0.07)], [1, rgba(COBALT, 0)]]); c.fill();
+  }, 20, 0.5);
+  layer(c => { const p = P(0, 0, -0.35); c.beginPath(); c.ellipse(p[0], p[1] + 4, 2.3 * ppu, 0.34 * ppu, 0, 0, TAU); c.fillStyle = 'rgba(4,2,18,0.85)'; c.fill(); }, 10, 1);
+
+  layer(c => { rr(c, -PW / 2 - 0.1, 0.2, PW / 2 + 0.1, PH + 0.1, 0.5, -0.4); c.fillStyle = rgba(mixc(AZURE, spill, 0.55), 0.5); c.fill(); }, 38, 0.55);
+
+  // the dock the phone stands in
+  box(ctx, -1.25, 0, -0.95, 1.25, 0.3, 0.62, '#2B1C6A', '#1A0F4A', '#130A3A');
+  { const a = P(-1.25, 0.3, 0.62), b = P(1.25, 0.3, 0.62); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineWidth = 1.6; ctx.strokeStyle = rgba(LILAC, 0.5); ctx.stroke(); }
+
+  // the phone: back, edge, glass
+  const TH = 0.3, R0 = 0.44;
+  rr(ctx, -PW / 2, 0, PW / 2, PH, R0, -TH); ctx.fillStyle = '#0D0A30'; ctx.fill();
+  for (let i = 5; i >= 1; i--) { rr(ctx, -PW / 2, 0, PW / 2, PH, R0, -TH * i / 6); ctx.fillStyle = rgba(mixc([20, 14, 66], [70, 58, 150], 1 - i / 6), 1); ctx.fill(); }
+  rr(ctx, -PW / 2, 0, PW / 2, PH, R0); ctx.fillStyle = '#070620'; ctx.fill();
+  ctx.lineWidth = Math.max(1.5, 0.03 * ppu);
+  ctx.strokeStyle = lgrad(ctx, Q(-PW / 2, PH), Q(PW / 2, 0), [[0, rgba(WHITE, 0.75)], [0.3, rgba(LILAC, 0.55)], [1, rgba(COBALT, 0.35)]]); ctx.stroke();
+
+  // the screen, and everything on it
+  const su0 = -PW / 2 + 0.13, su1 = PW / 2 - 0.13, sv0 = 0.13, sv1 = PH - 0.13;
+  ctx.save(); rr(ctx, su0, sv0, su1, sv1, 0.34); ctx.clip();
+  ctx.fillStyle = lgrad(ctx, Q(0, sv1), Q(0, sv0), [[0, '#102A78'], [0.5, '#1A1160'], [1, '#150B4A']]); ctx.fill();
+  const list = items(t);
+  for (const it of list) drawItem(ctx, it, ppu);
+  // top of the screen: a soft shade so rising bubbles leave gently, and a plain slit
+  ctx.fillStyle = lgrad(ctx, Q(0, sv1), Q(0, sv1 - 1.15), [[0, 'rgba(14,34,110,0.96)'], [1, 'rgba(14,34,110,0)']]); rr(ctx, su0, sv1 - 1.2, su1, sv1, 0.01); ctx.fill();
+  capsule(ctx, -0.3, sv1 - 0.3, 0.3, sv1 - 0.21); ctx.fillStyle = 'rgba(6,5,28,0.9)'; ctx.fill();
+  // a notice: a plain pill that slides down from the top and leaves again (every second exchange)
+  if (tp.pill) {
+    const d = eout((s - 0.15) / 0.55) * (1 - eio((s - 1.75) / 0.5)), pv = lerp(sv1 + 0.4, sv1 - 1.02, d);
+    if (d > 0.01) {
+      rr(ctx, -1.2, pv, 1.2, pv + 0.54, 0.27); ctx.fillStyle = lgrad(ctx, Q(-1.2, pv), Q(1.2, pv + 0.54), [[0, rgba(MAGENTA, 0.96)], [1, rgba(PINK, 0.96)]]); ctx.fill();
+      disc(ctx, -0.9, pv + 0.27, 0.11); ctx.fillStyle = rgba(WHITE, 0.92); ctx.fill();
+      capsule(ctx, -0.66, pv + 0.2, 0.55, pv + 0.34); ctx.fillStyle = rgba(WHITE, 0.82); ctx.fill();
+    }
+  }
+  // the field at the bottom, with a round gold key that swells with the voice
+  ctx.fillStyle = lgrad(ctx, Q(0, 0.98), Q(0, sv0), [[0, 'rgba(21,11,74,0)'], [0.35, 'rgba(21,11,74,0.96)'], [1, 'rgba(21,11,74,1)']]); rr(ctx, su0, sv0, su1, 1.0, 0.01); ctx.fill();
+  capsule(ctx, -SU, 0.34, 0.72, 0.78); ctx.fillStyle = 'rgba(60,44,140,0.72)'; ctx.fill();
+  { const ty = smooth(s / 0.3) * (1 - smooth((s - 0.3) / 0.25)); if (ty > 0.03) { capsule(ctx, -SU + 0.2, 0.5, -SU + 0.34 + 0.62 * ty, 0.62); ctx.fillStyle = rgba(LILAC, 0.8 * ty); ctx.fill(); } }
+  disc(ctx, 1.0, 0.56, 0.2 + 0.035 * e); ctx.fillStyle = lgrad(ctx, Q(0.8, 0.76), Q(1.2, 0.36), [[0, rgba(FOIL, 1)], [1, rgba(DEEP, 1)]]); ctx.fill();
+  disc(ctx, 1.0, 0.56, 0.3 + 0.1 * e); ctx.lineWidth = Math.max(1, 0.02 * ppu); ctx.strokeStyle = rgba(GOLD, 0.55 * e); ctx.stroke();
+  // glass: a pale band of reflected room light that slides as the camera moves
+  { const o = -0.9 + 5.5 * cam.az; ctx.beginPath(); [[o - 0.2, sv1], [o + 0.75, sv1], [o - 1.15, sv0], [o - 2.1, sv0]].forEach((p, i) => { const q = Q(p[0], p[1]); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
+    ctx.closePath(); ctx.fillStyle = lgrad(ctx, Q(0, sv1), Q(0, sv0), [[0, rgba(WHITE, 0.085)], [1, rgba(WHITE, 0.015)]]); ctx.fill(); }
+  ctx.restore();
+
+  // in front of the lens: the corner of a notebook and a pen, far out of focus
+  layer(c => {
+    box(c, 3.9, 0, 3.4, 9.5, 0.3, 8.5, '#3A2690', '#1F1256', '#170D44');
+    const a = P(3.9, 0.3, 3.4), b = P(9.5, 0.3, 3.4), a2 = P(3.9, 0.3, 8.5); c.beginPath(); c.moveTo(b[0], b[1]); c.lineTo(a[0], a[1]); c.lineTo(a2[0], a2[1]); c.lineWidth = 7; c.lineJoin = 'round'; c.strokeStyle = rgba(PINK, 0.75); c.stroke();
+    const p0 = P(-6.6, 0.12, 2.6), p1 = P(-3.2, 0.12, 5.6); c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.lineCap = 'round'; c.lineWidth = 26; c.strokeStyle = rgba(mixc(CYAN, COBALT, 0.45), 0.85); c.stroke();
+  }, 15, 0.9);
+
+  // vignette and grain
+  g = ctx.createRadialGradient(CX, CY * 0.96, 430, CX, CY, 1230); g.addColorStop(0, 'rgba(8,4,30,0)'); g.addColorStop(1, 'rgba(8,4,30,0.62)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = grain; ctx.fillRect(0, 0, cv.width, cv.height);
+};
+</script></body></html>

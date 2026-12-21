@@ -1,0 +1,259 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#0B0A2A;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+// phone-basket-courier: a plain dark-glass phone seen at an angle. A soft scan passes over four product tiles, one
+// turns gold, lifts and slides into a tray; a gold courier dot leaves the tray and follows a route between blocks
+// to a ring. Everything is a pure function of t (orthographic tilt, shapes extruded along the screen normal);
+// the loop closes because every motion is either 12 s periodic or back at rest by t = 11.6.
+const W = 1920, H = 1080, T0 = 12;
+const DPR = window.devicePixelRatio || 1;
+const cv = document.getElementById('c'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+const ctx = cv.getContext('2d');
+const CYAN = [34, 211, 238], AZURE = [59, 130, 246], COBALT = [29, 78, 216], MAGENTA = [217, 70, 239], PINK = [255, 79, 163],
+      CORAL = [255, 122, 69], LILAC = [185, 169, 221], WHITE = [255, 255, 255], GOLD = [217, 177, 59], FOIL = [243, 226, 160],
+      DEEP = [184, 137, 43], INK = [11, 10, 42];
+function rng(seed) { let a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, k) => a + (b - a) * k;
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const eio = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const ramp = (t, a, b) => smooth((t - a) / (b - a));
+const rgba = (c, a) => 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + clamp(a).toFixed(3) + ')';
+const mixc = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+
+// ---------- the phone's plane: local (x right, y down, h toward the viewer) -> screen ----------
+const cam = { a: 1, b: 0, c: 0, d: 1, nx: 0, ny: 0, ox: 0, oy: 0, s: 1 };
+function setCam(t) {
+  const w = 2 * Math.PI * t / T0;
+  const th = -0.56 + 0.11 * Math.sin(w), ph = 0.46 + 0.04 * Math.sin(w + 1.1), roll = -0.20 + 0.025 * Math.sin(w + 0.4);
+  const s = 1.02 + 0.10 * (0.5 - 0.5 * Math.cos(w));                       // slow push in and back
+  const ux = Math.cos(th), uy = Math.sin(th) * Math.sin(ph), vx = 0, vy = Math.cos(ph);
+  const nx = Math.sin(th), ny = -Math.cos(th) * Math.sin(ph);
+  const cr = Math.cos(roll), sr = Math.sin(roll);
+  const R = (x, y) => [s * (cr * x - sr * y), s * (sr * x + cr * y)];
+  const U = R(ux, uy), V = R(vx, vy), N = R(nx, ny);
+  cam.a = U[0]; cam.b = U[1]; cam.c = V[0]; cam.d = V[1]; cam.nx = N[0]; cam.ny = N[1]; cam.s = s;
+  cam.ox = W / 2 + 40 + 30 * Math.sin(w); cam.oy = H / 2 + 14 - 10 * Math.sin(w + 0.8);
+}
+function plane(h) { ctx.setTransform(DPR * cam.a, DPR * cam.b, DPR * cam.c, DPR * cam.d, DPR * (cam.ox + cam.nx * h), DPR * (cam.oy + cam.ny * h)); }
+function flat() { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+function toScreen(x, y, h) { return [cam.ox + cam.a * x + cam.c * y + cam.nx * h, cam.oy + cam.b * x + cam.d * y + cam.ny * h]; }
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+// ---------- layout (local units; the screen is 400 x 860) ----------
+const PW = 440, PH = 900, SW = 400, SH = 860;
+const TILE = { w: 176, h: 150 };
+const SLOTS = [[-98, -330], [98, -330], [-98, -160], [98, -160]];          // tile centres
+const PICK = 1;                                                            // the tile that is chosen
+const TRAY = { x: 0, y: -22, w: 250, h: 74 };
+const GX = [-190, -114, -38, 38, 114, 190], GY = [90, 170, 250, 330, 410];
+const HUE = [CYAN, CORAL, MAGENTA, AZURE];
+const KIND = ['box', 'bottle', 'disc', 'bottle'];
+
+// the route: along the streets between the blocks, corners rounded, sampled once
+const WAY = [[-38, 40], [-38, 170], [114, 170], [114, 330], [-114, 330], [-114, 250]];
+const PATH = (function () {
+  const pts = [], r = 22;
+  for (let i = 0; i < WAY.length; i++) {
+    const p = WAY[i];
+    if (i === 0 || i === WAY.length - 1) { pts.push(p); continue; }
+    const a = WAY[i - 1], b = WAY[i + 1];
+    const la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
+    const p0 = [p[0] + (a[0] - p[0]) * r / la, p[1] + (a[1] - p[1]) * r / la], p1 = [p[0] + (b[0] - p[0]) * r / lb, p[1] + (b[1] - p[1]) * r / lb];
+    for (let k = 0; k <= 8; k++) { const u = k / 8, q = 1 - u; pts.push([q * q * p0[0] + 2 * q * u * p[0] + u * u * p1[0], q * q * p0[1] + 2 * q * u * p[1] + u * u * p1[1]]); }
+  }
+  const len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  return { pts, len, total: len[len.length - 1] };
+})();
+function pathAt(k) {
+  const d = clamp(k) * PATH.total; let i = 1; while (i < PATH.len.length - 1 && PATH.len[i] < d) i++;
+  const u = (d - PATH.len[i - 1]) / Math.max(1e-6, PATH.len[i] - PATH.len[i - 1]);
+  return [lerp(PATH.pts[i - 1][0], PATH.pts[i][0], u), lerp(PATH.pts[i - 1][1], PATH.pts[i][1], u)];
+}
+function strokePath(k0, k1) {
+  ctx.beginPath(); const n = 90; let started = false;
+  for (let i = 0; i <= n; i++) { const k = lerp(k0, k1, i / n), p = pathAt(k); if (!started) { ctx.moveTo(p[0], p[1]); started = true; } else ctx.lineTo(p[0], p[1]); }
+  ctx.stroke();
+}
+const BLOCKS = (function () { const r = rng(4107), out = []; for (let j = 0; j < 4; j++) for (let i = 0; i < 5; i++) out.push({ x: GX[i] + 10, y: GY[j] + 10, w: GX[i + 1] - GX[i] - 20, h: GY[j + 1] - GY[j] - 20, lift: 5 + Math.floor(r() * 4) * 5, tone: r() }); return out; })();
+
+// ---------- solids, extruded along the screen normal ----------
+function extrude(h0, h1, shape, side, top, steps) {
+  const n = steps || Math.max(3, Math.ceil((h1 - h0) / 2.2));
+  for (let i = 0; i <= n; i++) { plane(lerp(h0, h1, i / n)); shape(); ctx.fillStyle = i === n ? top : side; ctx.fill(); }
+}
+function solid(kind, cx, cy, base, col, alpha, sc) {
+  const dark = mixc(col, INK, 0.55), top = mixc(col, WHITE, 0.22), k = sc || 1;
+  plane(base); ctx.fillStyle = rgba(INK, 0.45 * alpha); ctx.beginPath(); ctx.ellipse(cx + 8 * k, cy + 10 * k, 44 * k, 34 * k, 0, 0, 7); ctx.fill();
+  if (kind === 'box') {
+    extrude(base, base + 40 * k, () => rr(cx - 34 * k, cy - 30 * k, 68 * k, 60 * k, 9 * k), rgba(dark, alpha), rgba(top, alpha));
+    plane(base + 40 * k); ctx.strokeStyle = rgba(mixc(col, WHITE, 0.6), 0.55 * alpha); ctx.lineWidth = 3 * k; ctx.beginPath(); ctx.moveTo(cx - 34 * k, cy); ctx.lineTo(cx + 34 * k, cy); ctx.stroke();
+  } else if (kind === 'bottle') {
+    extrude(base, base + 50 * k, () => { ctx.beginPath(); ctx.arc(cx, cy, 27 * k, 0, 7); }, rgba(dark, alpha), rgba(top, alpha));
+    extrude(base + 50 * k, base + 68 * k, () => { ctx.beginPath(); ctx.arc(cx, cy, 13 * k, 0, 7); }, rgba(mixc(dark, WHITE, 0.12), alpha), rgba(mixc(col, WHITE, 0.5), alpha));
+  } else {
+    extrude(base, base + 14 * k, () => { ctx.beginPath(); ctx.arc(cx, cy, 38 * k, 0, 7); }, rgba(dark, alpha), rgba(top, alpha));
+    plane(base + 14 * k); ctx.strokeStyle = rgba(mixc(col, WHITE, 0.6), 0.5 * alpha); ctx.lineWidth = 3 * k; ctx.beginPath(); ctx.arc(cx, cy, 22 * k, 0, 7); ctx.stroke();
+  }
+}
+function tile(cx, cy, lift, col, alpha, sc, scan, kind) {
+  const k = sc || 1, w = TILE.w * k, h = TILE.h * k;
+  if (lift > 1) { plane(0); ctx.fillStyle = rgba(INK, 0.5 * alpha * clamp(lift / 30)); rr(cx - w / 2 + 10, cy - h / 2 + 12, w, h, 20 * k); ctx.fill(); }
+  plane(lift);
+  const g = ctx.createLinearGradient(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2);
+  g.addColorStop(0, rgba(mixc(col, INK, 0.72), 0.96 * alpha)); g.addColorStop(1, rgba(mixc(col, INK, 0.86), 0.96 * alpha));
+  rr(cx - w / 2, cy - h / 2, w, h, 20 * k); ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = rgba(mixc(col, WHITE, 0.25 + 0.5 * scan), (0.55 + 0.45 * scan) * alpha); ctx.lineWidth = (2.5 + 2.5 * scan) * k; ctx.stroke();
+  solid(kind, cx, cy - 4 * k, lift, col, alpha, k);
+}
+
+// ---------- background and foreground ----------
+const FLOAT = (function () { const r = rng(90210), out = []; for (let i = 0; i < 16; i++) out.push({ x: r() * W, y: 120 + r() * (H - 240), z: 0.25 + r() * 0.75, w: 90 + r() * 120, hue: [CYAN, AZURE, MAGENTA, LILAC, CORAL, PINK][Math.floor(r() * 6)], ph: r() * 6.283, rot: (r() - 0.5) * 0.5 }); return out; })();
+function background(t) {
+  const w = 2 * Math.PI * t / T0;
+  flat();
+  const g = ctx.createLinearGradient(0, 0, W * 0.6, H);
+  g.addColorStop(0, '#0B0A2A'); g.addColorStop(0.55, '#1E0A47'); g.addColorStop(1, '#2C0F66');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  let rg = ctx.createRadialGradient(W * 0.62, H * 0.55, 60, W * 0.62, H * 0.55, 900);
+  rg.addColorStop(0, 'rgba(59,130,246,0.20)'); rg.addColorStop(0.5, 'rgba(11,29,92,0.16)'); rg.addColorStop(1, 'rgba(11,10,42,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  // drifting product tiles far behind the phone, out of focus
+  for (const f of FLOAT) {
+    const far = 1 - f.z, x = f.x - 60 * f.z * Math.sin(w) + 14 * Math.sin(w + f.ph), y = f.y + 12 * Math.sin(w + f.ph * 1.7);
+    ctx.save(); ctx.filter = 'blur(' + (3 + 11 * far).toFixed(1) + 'px)'; ctx.translate(x, y); ctx.rotate(f.rot + 0.05 * Math.sin(w + f.ph)); ctx.transform(1, -0.18, 0, 0.82, 0, 0);
+    const s = f.w * (0.55 + 0.6 * f.z);
+    rr(-s / 2, -s * 0.42, s, s * 0.84, s * 0.14); ctx.fillStyle = rgba(mixc(f.hue, INK, 0.6), 0.34 * (0.4 + 0.6 * f.z)); ctx.fill();
+    ctx.strokeStyle = rgba(f.hue, 0.30 * (0.4 + 0.6 * f.z)); ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, s * 0.2, 0, 7); ctx.fillStyle = rgba(f.hue, 0.30 * (0.4 + 0.6 * f.z)); ctx.fill();
+    ctx.restore();
+  }
+  // the surface the phone hovers over: a soft pool of light and the phone's shadow
+  const c = toScreen(40, 120, -260);
+  ctx.save(); ctx.filter = 'blur(46px)'; ctx.fillStyle = 'rgba(6,5,24,0.62)'; ctx.beginPath(); ctx.ellipse(c[0], c[1], 330 * cam.s, 230 * cam.s, -0.5, 0, 7); ctx.fill(); ctx.restore();
+}
+function foreground(t) {
+  const w = 2 * Math.PI * t / T0; flat();
+  const big = [[150 + 70 * Math.sin(w), 930 - 16 * Math.sin(w + 1), 330, CYAN, -0.3], [1800 - 90 * Math.sin(w), 150 + 18 * Math.sin(w + 2), 290, MAGENTA, 0.35]];
+  for (const b of big) {
+    ctx.save(); ctx.filter = 'blur(26px)'; ctx.translate(b[0], b[1]); ctx.rotate(b[4]); ctx.transform(1, -0.2, 0, 0.8, 0, 0);
+    rr(-b[2] / 2, -b[2] * 0.42, b[2], b[2] * 0.84, 40); ctx.fillStyle = rgba(mixc(b[3], INK, 0.5), 0.34); ctx.fill(); ctx.strokeStyle = rgba(b[3], 0.3); ctx.lineWidth = 6; ctx.stroke(); ctx.restore();
+  }
+  const v = ctx.createRadialGradient(W / 2, H / 2, 520, W / 2, H / 2, 1180); v.addColorStop(0, 'rgba(5,4,20,0)'); v.addColorStop(1, 'rgba(5,4,20,0.55)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+
+// ---------- the phone ----------
+function phoneBody() {
+  for (let i = 0; i <= 14; i++) {                                           // the slab's thickness, back to front
+    const h = -34 + 34 * i / 14; plane(h); rr(-PW / 2, -PH / 2, PW, PH, 58);
+    ctx.fillStyle = i === 14 ? '#0C0B26' : rgba(mixc([40, 34, 92], [14, 12, 44], i / 14), 1); ctx.fill();
+  }
+  plane(0);
+  const eg = ctx.createLinearGradient(-PW / 2, -PH / 2, PW / 2, PH / 2);
+  eg.addColorStop(0, 'rgba(185,169,221,0.75)'); eg.addColorStop(0.45, 'rgba(59,130,246,0.30)'); eg.addColorStop(1, 'rgba(185,169,221,0.12)');
+  rr(-PW / 2 + 2, -PH / 2 + 2, PW - 4, PH - 4, 56); ctx.strokeStyle = eg; ctx.lineWidth = 4; ctx.stroke();
+  const sg = ctx.createLinearGradient(0, -SH / 2, 0, SH / 2);
+  sg.addColorStop(0, '#15104A'); sg.addColorStop(0.5, '#110D3C'); sg.addColorStop(1, '#0B1D5C');
+  rr(-SW / 2, -SH / 2, SW, SH, 40); ctx.fillStyle = sg; ctx.fill();
+}
+function glassSheen(t) {
+  const w = 2 * Math.PI * t / T0; plane(0.5); ctx.save(); rr(-SW / 2, -SH / 2, SW, SH, 40); ctx.clip();
+  const x = -120 + 150 * Math.sin(w);
+  const g = ctx.createLinearGradient(x - 260, -SH / 2, x + 260, SH / 2);
+  g.addColorStop(0.30, 'rgba(255,255,255,0)'); g.addColorStop(0.47, 'rgba(255,255,255,0.055)'); g.addColorStop(0.53, 'rgba(255,255,255,0.055)'); g.addColorStop(0.70, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g; ctx.fillRect(-SW / 2, -SH / 2, SW, SH); ctx.restore();
+}
+
+// ---------- one frame ----------
+function draw(t, T) {
+  t = ((t % T0) + T0) % T0;
+  setCam(t);
+  background(t);
+  { flat(); const c = toScreen(0, 0, -40); ctx.save(); ctx.filter = 'blur(70px)'; ctx.fillStyle = 'rgba(59,130,246,0.16)'; ctx.beginPath(); ctx.ellipse(c[0], c[1], 330 * cam.s, 470 * cam.s, -0.2, 0, 7); ctx.fill(); ctx.restore(); }
+  phoneBody();
+
+  // timeline
+  const scanK = ramp(t, 1.0, 3.0);                      // the scan band's travel over the tiles
+  const scanA = ramp(t, 0.9, 1.3) * (1 - ramp(t, 2.9, 3.3));
+  const goldK = ramp(t, 2.7, 3.4) * (1 - ramp(t, 4.9, 5.3));
+  const liftK = ramp(t, 3.4, 4.0), moveK = eio((t - 3.7) / 1.3), dropK = ramp(t, 4.7, 5.2);
+  const trayGold = ramp(t, 4.9, 5.3) * (1 - ramp(t, 5.5, 6.2));
+  const goK = eio((t - 5.5) / 4.0);                     // the courier along the route
+  const dotA = ramp(t, 5.3, 5.6) * (1 - ramp(t, 10.3, 11.0));
+  const arrive = ramp(t, 9.4, 9.8), fadeOut = 1 - ramp(t, 10.4, 11.5);
+  const refill = ramp(t, 9.2, 11.0);                    // a new tile grows into the empty slot
+
+  // route zone: blocks between streets
+  plane(0); ctx.save(); rr(-SW / 2, -SH / 2, SW, SH, 40); ctx.clip();
+  ctx.fillStyle = 'rgba(11,10,42,0.35)'; ctx.fillRect(-SW / 2, 70, SW, SH / 2 - 70); ctx.restore();
+  for (const b of BLOCKS) {
+    const side = rgba(mixc(COBALT, INK, 0.62), 1), top = rgba(mixc(mixc(COBALT, AZURE, b.tone * 0.5), INK, 0.5 - 0.12 * b.tone), 1);
+    extrude(0, b.lift, () => rr(b.x, b.y, b.w, b.h, 9), side, top, 4);
+    plane(b.lift); ctx.strokeStyle = rgba(AZURE, 0.22 + 0.16 * b.tone); ctx.lineWidth = 1.5; rr(b.x, b.y, b.w, b.h, 9); ctx.stroke();
+  }
+  // the route, dim, then the travelled part in gold
+  plane(1); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = rgba(LILAC, 0.30); ctx.lineWidth = 5; ctx.setLineDash([2, 13]); strokePath(0, 1); ctx.setLineDash([]);
+  if (goK > 0.001 && fadeOut > 0.01) { ctx.strokeStyle = rgba(GOLD, 0.92 * fadeOut * dotA); ctx.lineWidth = 8; strokePath(0, goK); }
+  // destination ring
+  const dest = WAY[WAY.length - 1], ringC = mixc(LILAC, GOLD, arrive * fadeOut);
+  plane(2); ctx.fillStyle = rgba(INK, 0.55); ctx.beginPath(); ctx.arc(dest[0], dest[1], 26, 0, 7); ctx.fill();
+  ctx.strokeStyle = rgba(mixc(ringC, WHITE, 0.35), 0.95); ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(dest[0], dest[1], 19, 0, 7); ctx.stroke();
+  ctx.fillStyle = rgba(ringC, 0.22 + 0.3 * arrive * fadeOut); ctx.fill();
+  const pulse = clamp((t - 9.6) / 1.4);
+  if (pulse > 0 && pulse < 1) { ctx.strokeStyle = rgba(FOIL, 0.55 * (1 - pulse) * smooth(pulse * 6)); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(dest[0], dest[1], 17 + 44 * eio(pulse), 0, 7); ctx.stroke(); }
+
+  // the tray between the tiles and the route
+  plane(0); ctx.fillStyle = 'rgba(6,5,24,0.5)'; rr(TRAY.x - TRAY.w / 2 + 6, TRAY.y - TRAY.h / 2 + 8, TRAY.w, TRAY.h, 26); ctx.fill();
+  const trayCol = mixc(LILAC, GOLD, trayGold);
+  extrude(0, 24, () => rr(TRAY.x - TRAY.w / 2, TRAY.y - TRAY.h / 2, TRAY.w, TRAY.h, 26), rgba(mixc(trayCol, INK, 0.62), 1), rgba(mixc(trayCol, INK, 0.7), 1), 10);
+  plane(24); rr(TRAY.x - TRAY.w / 2, TRAY.y - TRAY.h / 2, TRAY.w, TRAY.h, 26); ctx.strokeStyle = rgba(mixc(trayCol, WHITE, 0.25), 0.85 + 0.15 * trayGold); ctx.lineWidth = 4; ctx.stroke();
+  plane(24); rr(TRAY.x - TRAY.w / 2 + 14, TRAY.y - TRAY.h / 2 + 12, TRAY.w - 28, TRAY.h - 24, 16); ctx.fillStyle = rgba(mixc(trayCol, INK, 0.82), 1); ctx.fill();
+  for (let i = 0; i <= 8; i++) { plane(24 - 20 * i / 8); rr(TRAY.x - TRAY.w / 2 + 14, TRAY.y - TRAY.h / 2 + 12, TRAY.w - 28, TRAY.h - 24, 16); ctx.fillStyle = rgba(mixc(trayCol, INK, 0.80 + 0.12 * i / 8 - 0.25 * trayGold), 1); ctx.fill(); }
+  plane(4); rr(TRAY.x - TRAY.w / 2 + 14, TRAY.y - TRAY.h / 2 + 12, TRAY.w - 28, TRAY.h - 24, 16); ctx.fillStyle = rgba(mixc(trayCol, INK, 0.88 - 0.25 * trayGold), 1); ctx.fill();
+  if (trayGold > 0.01) { plane(6); const tg = ctx.createRadialGradient(TRAY.x, TRAY.y, 4, TRAY.x, TRAY.y, 110); tg.addColorStop(0, rgba(FOIL, 0.5 * trayGold)); tg.addColorStop(1, rgba(GOLD, 0)); ctx.fillStyle = tg; ctx.fillRect(TRAY.x - 120, TRAY.y - 50, 240, 100); }
+
+  // the four tiles; the chosen one leaves, a new one grows back
+  for (const i of [0, 2, 3, PICK]) {                                        // the chosen tile last: it passes over the others
+    const s = SLOTS[i], band = -330 - 110 + scanK * 400;                    // the band's y
+    const scan = scanA * clamp(1 - Math.abs(band - s[1]) / 95);
+    if (i !== PICK) { tile(s[0], s[1], 0, HUE[i], 1, 1, scan, KIND[i]); continue; }
+    // the empty slot
+    plane(0); rr(s[0] - TILE.w / 2, s[1] - TILE.h / 2, TILE.w, TILE.h, 20); ctx.strokeStyle = rgba(LILAC, 0.22); ctx.lineWidth = 2; ctx.setLineDash([6, 10]); ctx.stroke(); ctx.setLineDash([]);
+    if (refill > 0.01) tile(s[0], s[1], 0, HUE[i], refill, 0.86 + 0.14 * refill, 0, KIND[i]);
+    if (t < 5.3) {
+      const col = mixc(HUE[i], GOLD, goldK > 0 ? Math.max(goldK, ramp(t, 2.7, 3.4)) : 0);
+      const x = lerp(s[0], TRAY.x, moveK), y = lerp(s[1], TRAY.y, moveK), k = lerp(1, 0.34, moveK);
+      const lift = 46 * liftK * (1 - dropK) + 14 * dropK, a = 1 - ramp(t, 5.0, 5.3);
+      const gl = ramp(t, 2.7, 3.4) * a;
+      if (gl > 0.01) { plane(Math.max(0, lift - 2)); const gg = ctx.createRadialGradient(x, y, 10, x, y, 170 * k); gg.addColorStop(0, rgba(FOIL, 0.30 * gl)); gg.addColorStop(1, rgba(GOLD, 0)); ctx.fillStyle = gg; ctx.fillRect(x - 180 * k, y - 180 * k, 360 * k, 360 * k); }
+      tile(x, y, lift, col, a, k, Math.max(scan, ramp(t, 2.7, 3.4) * (1 - moveK)), KIND[i]);
+    }
+  }
+  // the scan band over the tile area
+  if (scanA > 0.01) {
+    const y = -330 - 110 + scanK * 400; plane(3); ctx.save(); rr(-SW / 2, -SH / 2, SW, SH, 40); ctx.clip();
+    const g = ctx.createLinearGradient(0, y - 46, 0, y + 14);
+    g.addColorStop(0, rgba(CYAN, 0)); g.addColorStop(0.8, rgba(CYAN, 0.20 * scanA)); g.addColorStop(1, rgba(WHITE, 0.55 * scanA));
+    ctx.fillStyle = g; ctx.fillRect(-SW / 2, y - 46, SW, 60); ctx.restore();
+  }
+  // the courier: a gold dot riding above the streets
+  if (dotA > 0.01) {
+    const p = pathAt(goK), bob = 12 + 2 * Math.sin(2 * Math.PI * t / 1.5);
+    plane(1); ctx.fillStyle = rgba(INK, 0.5 * dotA); ctx.beginPath(); ctx.ellipse(p[0] + 4, p[1] + 5, 13, 10, 0, 0, 7); ctx.fill();
+    plane(bob); const hg = ctx.createRadialGradient(p[0], p[1], 2, p[0], p[1], 44); hg.addColorStop(0, rgba(FOIL, 0.42 * dotA)); hg.addColorStop(1, rgba(GOLD, 0)); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(p[0], p[1], 44, 0, 7); ctx.fill();
+    extrude(bob, bob + 8, () => { ctx.beginPath(); ctx.arc(p[0], p[1], 12, 0, 7); }, rgba(DEEP, dotA), rgba(GOLD, dotA), 4);
+    plane(bob + 8); ctx.fillStyle = rgba(FOIL, 0.9 * dotA); ctx.beginPath(); ctx.arc(p[0] - 3, p[1] - 3, 4.5, 0, 7); ctx.fill();
+  }
+  // the courier's light on the glass around it
+  if (dotA > 0.01) { const p = pathAt(goK); plane(0.6); ctx.save(); rr(-SW / 2, -SH / 2, SW, SH, 40); ctx.clip(); const lg = ctx.createRadialGradient(p[0], p[1], 6, p[0], p[1], 130); lg.addColorStop(0, rgba(GOLD, 0.16 * dotA)); lg.addColorStop(1, rgba(GOLD, 0)); ctx.fillStyle = lg; ctx.fillRect(p[0] - 130, p[1] - 130, 260, 260); ctx.restore(); }
+  glassSheen(t);
+  foreground(t);
+}
+window.draw = draw;
+draw(0, T0);
+</script></body></html>
