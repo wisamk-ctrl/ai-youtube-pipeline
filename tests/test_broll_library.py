@@ -300,3 +300,36 @@ def test_the_legal_searches_that_failed_reach_the_clips_we_already_own():
     assert key("official documents with a stamp, close-up") == ""
     assert key("company lawyer writing a formal reply letter") == ""
     assert key("contract signing ceremony handshake") == ""
+
+
+def test_the_fifteen_failed_searches_with_a_clear_fit_reach_the_clips_we_already_own():
+    """2026-12-21: all 73 searches that found no stock between 12 and 17 December were mapped against the library.
+    Fifteen had a clear fit under other words (a "training workshop" is the trainees at laptops); the catalogue now
+    lists them (`also`). The near fits and the subjects no clip shows are left to the stock search."""
+    real = visual_assets.library_clips()
+    key = lambda q: (visual_assets.library_pick(q, real) or ("",))[0]   # noqa: E731
+    fits = {
+        "trainees at laptops from behind": ("training session with laptops in a room",
+                                            "government employees in a training workshop"),
+        "engineers and sales team at a long table": ("consultants presenting to clients in a meeting room",
+                                                     "software developers working in an office",
+                                                     "software developers working in a modern office"),
+        "empty Gulf council chamber": ("senior officials around a boardroom table with documents",
+                                       "city council meeting room with screens",
+                                       "regulators reviewing documents at a long table"),
+        "cold aisle between server racks": ("cloud data center server aisle with blue lighting",
+                                            "supercomputer cluster cabinets in a hall"),
+        "concrete vault blast door": ("secure server room with locked cabinets",
+                                      "server racks with blinking lights behind a secure glass door",
+                                      "security guard at a data center entrance"),
+        "mobile network towers over a city": ("telecommunications tower against a city skyline",),
+        "concentric voice waveform rings": ("person talking to voice assistant on smartphone",),
+    }
+    assert sum(len(v) for v in fits.values()) == 15
+    for clip, searches in fits.items():
+        for q in searches:
+            assert key(q).startswith(clip), q
+    # near fits and missing subjects stay with the stock search
+    for q in ("electricity substation with transformers", "passport and identity card close-up",
+              "city skyline at night, aerial", "lecture hall with students using laptops"):
+        assert key(q) == "", q

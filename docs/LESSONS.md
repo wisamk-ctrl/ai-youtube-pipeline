@@ -2141,6 +2141,19 @@ Merged together for one review, two faults appeared that no single branch had.
   the library does not hold are in `broll/BRIEF-2026-12-batch-4.md`.
 - **Lesson:** when a matcher must stay strict, give it a curated list of names rather than loosen it.
 
+## 2026-12-21: fifteen more failed searches had a clip under other words
+
+- **What happened:** all 73 searches that found no stock between 12 and 17 December were mapped against the 72
+  library clips. 14 already reached a clip. 15 more had a clear fit whose key uses other words ("government employees
+  in a training workshop" is the trainees at laptops). 11 are near fits, 2 name a Gulf city, 31 have no clip.
+- **Why:** the same cause as the entry above: the key describes the picture, the search describes the script line.
+- **Now enforced by:** `also` phrases on seven clips (`agent-training-room`, `team-workshop`, `regulation-chamber`,
+  `data-centre-hall`, `sovereign-data-vault`, `heygen-mobile-network-towers-over-city`, `voice-ai-core`), pinned by
+  `tests/test_broll_library.py::test_the_fifteen_failed_searches_with_a_clear_fit_reach_the_clips_we_already_own`.
+  The near fits were left out on purpose: the clip shows something close but not the same.
+- **Lesson:** map every failed search against what is owned before briefing a new clip. A listed phrase must cover
+  at least half of the search's subject words, so a two-word phrase does not reach a five-word search.
+
 ## 2026-12-21: two 4K masters were cancelled at 150 minutes, and the recording step recorded nothing
 
 - **What happened (broll-render run 50783001826, four new clips):** `phone-assistant-chat` and `code-monitors-audit`
