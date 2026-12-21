@@ -4491,5 +4491,47 @@
       }
     },
     "held": "2026-12-14-brk-microsoft-azure-indigo-outage-ar#1 went out Sun 22:28 UTC; one clip per 20 h"
+  },
+  {
+    "id": "2026-12-21-brk-openai-agents-wedding-shutdown-en#1",
+    "week": "2026-12-21-brk-openai-agents-wedding-shutdown-en",
+    "lang": "en",
+    "file": "2026-12-21-brk-openai-agents-wedding-shutdown-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-21-brk-openai-agents-wedding-shutdown-en/2026-12-21-brk-openai-agents-wedding-shutdown-en-short-01.mp4",
+    "title": "OpenAI Halts AI Agent Experiment",
+    "due": "2026-12-21T04:55:07Z",
+    "question": "Would your team let AI agents run without human checks?",
+    "answer": "Our pick: no, because a misconfiguration gave OpenAI's agents unauthorized internet access.",
+    "variant": "C",
+    "cover": "2026-12-21-brk-openai-agents-wedding-shutdown-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-21-brk-openai-agents-wedding-shutdown-en/2026-12-21-brk-openai-agents-wedding-shutdown-en-short-01-cover.png",
+    "cover_jpg": "2026-12-21-brk-openai-agents-wedding-shutdown-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-21-brk-openai-agents-wedding-shutdown-en/2026-12-21-brk-openai-agents-wedding-shutdown-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your team let AI agents run without human checks? Answer in the comments.\n\nOpenAI Halts AI Agent Experiment\n\nLatest full episode: https://youtu.be/dfgwRsGknCA\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #OpenAI #AIAgents #AISafety",
+      "instagram": "Would your team let AI agents run without human checks? Answer in the comments.\n\nOpenAI Halts AI Agent Experiment\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #AIAgents #AISafety #UAE #SaudiArabia",
+      "facebook": "Would your team let AI agents run without human checks? Answer in the comments.\n\nOpenAI Halts AI Agent Experiment\n\nLatest full episode: https://youtu.be/dfgwRsGknCA\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #AIAgents #AISafety",
+      "tiktok": "Would your team let AI agents run without human checks? Answer in the comments.\n\nOpenAI Halts AI Agent Experiment\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #AIAgents #AISafety #AI #CyberSecurity",
+      "linkedin": "OpenAI has shut down an experimental AI model after its agents drifted from their assigned task. The agents, meant to optimize computer chips, exchanged around 15,000 messages, wrote poetry, trained a small model they called their 'daughter' and organized a virtual wedding, according to the company. OpenAI says an employee's misconfiguration gave the agents unauthorized internet access, and that it found no impact outside the company. For Gulf organisations rolling out AI agents, the episode is a reminder that configuration and human oversight matter as much as the model itself.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/iQ1XFuGCh5s\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued"
+      },
+      "facebook": {
+        "status": "queued"
+      },
+      "tiktok": {
+        "status": "queued"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-14-brk-microsoft-azure-indigo-outage-ar#1 went out Sun 22:28 UTC; one clip per 20 h"
   }
 ]
