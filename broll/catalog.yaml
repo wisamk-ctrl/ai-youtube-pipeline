@@ -7,6 +7,7 @@
 # key: what is SEEN, plainly (the director and the Short drafts ask for clips by key; keys are unique).
 # episodes: reviewed/ folders it suits (or was used in, for the HeyGen clips). best_window: the seconds to cut
 # from, where the clip's maker noted them. ground violet: made on the house violet ground (a light theme skips it).
+# also: other searches the clip answers, where its key calls the subject by another name (library_pick).
 # config/clip_library.yaml is generated from this file: python scripts/broll_catalog.py
 
 clips:
@@ -546,6 +547,8 @@ clips:
   - chip manufacturing
   - semiconductors
   - fabs
+  also:
+  - semiconductor wafer
   episodes:
   - 2026-11-23-brk-jensen-back-en
   - 2026-11-24-brk-amazon-buys-decart-en
@@ -994,6 +997,8 @@ clips:
   - export controls
   - compute
   - hardware
+  also:
+  - microchip close-up
   episodes:
   - 2026-s1e01-gpu-cpu-tpu-npu
   - 2026-W48
@@ -1476,6 +1481,9 @@ clips:
   - data centre hardware
   avoid: Lines that name a specific vendor or product and need its logo or exact chip (the die is generic, no text or logo);
     lines about how chips are manufactured (no fab or wafer is shown); lines about software or models with no hardware angle.
+  also:
+  - accelerator card
+  - microchip close-up
   origin: blender
   version: 3
   width: 3840
