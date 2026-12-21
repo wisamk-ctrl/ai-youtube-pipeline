@@ -259,3 +259,28 @@ def test_brightness_is_measured_from_the_clip(tmp_path):
     assert cat.measure_luma(str(tmp_path / "dark.mp4")) < 40
     assert cat.measure_luma(str(tmp_path / "bright.mp4")) > 180
     assert cat.measure_luma(str(tmp_path / "missing.mp4")) is None
+
+
+def test_a_search_the_catalogue_lists_under_a_clip_takes_that_clip():
+    """2026-12-21: «microchip close-up under light» and «semiconductor wafer in a cleanroom» found nothing and became
+    cards (S2 ep 2, S1 ep 1 and 3) while the library held a chip macro and a wafer clip under other words."""
+    lib = [("low glide over chip surface, gold cores lighting", "https://h/die.mp4"),
+           ("silicon wafer under gold light, robotic arm", "https://h/wafer.mp4"),
+           ("cased gold chips at control gate", "https://h/gate.mp4")]
+    also = {"https://h/die.mp4": ["microchip close-up"], "https://h/wafer.mp4": ["semiconductor wafer"],
+            "https://h/gate.mp4": ["microchip close-up", "chip export licence"]}
+    pick = lambda q, **k: (visual_assets.library_pick(q, lib, also=also, **k) or (None, None))[1]   # noqa: E731
+    assert pick("microchip close-up under light") == "https://h/die.mp4"            # the earlier clip of two
+    assert pick("advanced microchip close-up under light") == "https://h/die.mp4"
+    assert pick("semiconductor wafer in a cleanroom") == "https://h/wafer.mp4"
+    assert pick("chip export licence office") == "https://h/gate.mp4"               # the longer listed phrase
+    assert pick("microchip factory aerial view at night") is None                   # one listed word of four
+    assert pick("microchip close-up under light", by_key_only={"https://h/die.mp4"}) == "https://h/gate.mp4"
+    assert visual_assets.library_pick("microchip close-up under light", lib, also={}) is None   # as before, unlisted
+    # the catalogue itself: the three clips answer the searches that failed
+    real = visual_assets.library_clips()
+    got = {q: (visual_assets.library_pick(q, real) or ("",))[0] for q in
+           ("microchip close-up under light", "semiconductor wafer in a cleanroom", "accelerator card installed in a server")}
+    assert got == {"microchip close-up under light": "low glide over chip surface, gold cores lighting",
+                   "semiconductor wafer in a cleanroom": "silicon wafer under gold light, robotic arm",
+                   "accelerator card installed in a server": "macro of AI accelerator die, memory stacks, gold capacitors"}
