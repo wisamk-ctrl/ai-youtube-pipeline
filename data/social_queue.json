@@ -4218,7 +4218,7 @@
     },
     "after": "2026-12-12-brk-oracle-ai-spending-openai-en#1",
     "after_minutes": 0,
-    "held": "2026-12-14-brk-microsoft-azure-indigo-outage-ar#1 went out Sun 22:28 UTC; one clip per 20 h"
+    "held": "2026-12-19-brk-anthropic-blocks-ai-research-en#1 went out Mon 18:29 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-12-brk-copilot-data-deadline-ar#1",
@@ -4476,22 +4476,52 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-21T18:29:34Z",
+        "url": "https://youtube.com/shorts/zhpYDUFsFWw",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs",
+          "Chips and data centres"
+        ],
+        "first_comment": "Ugy_CQGgyNk-VtIUSGt4AaABAg"
       },
       "instagram": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-21T18:29:34Z",
+        "media_id": "17980870233160993",
+        "url": "https://www.instagram.com/reel/DhOH_antWbg/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18124462292014227"
       },
       "facebook": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-21T18:29:34Z",
+        "video_id": "1108149582281508",
+        "url": "https://www.facebook.com/reel/1108149582281508",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "TikTok test until 2026-12-28: no topic, not security/money"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-21T18:29:34Z",
+        "post": "urn:li:ugcPost:7540846297285648384",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7540846297285648384",
+        "cover": "set"
       }
-    },
-    "held": "2026-12-14-brk-microsoft-azure-indigo-outage-ar#1 went out Sun 22:28 UTC; one clip per 20 h"
+    }
   },
   {
     "id": "2026-12-21-brk-openai-agents-wedding-shutdown-en#1",
@@ -4533,6 +4563,6 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-14-brk-microsoft-azure-indigo-outage-ar#1 went out Sun 22:28 UTC; one clip per 20 h"
+    "held": "2026-12-19-brk-anthropic-blocks-ai-research-en#1 went out Mon 18:29 UTC; one clip per 20 h"
   }
 ]
