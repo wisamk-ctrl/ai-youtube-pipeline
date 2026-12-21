@@ -2168,6 +2168,8 @@ clips:
   - AI governance for business leaders
   - Gulf boardrooms
   - risk review before signing
+  also:
+  - contract with standard clauses
   avoid: Lines about signing or closing a deal (nobody signs here), lines about a specific vendor, product or regulator,
     and anything about data centres, chips or model training hardware.
   origin: blender
@@ -2275,6 +2277,10 @@ clips:
   - government rules for AI
   - what the law says
   - governance and accountability
+  also:
+  - legal code book open
+  - law book open on a desk
+  - detailed rules in a printed document
   avoid: Lines that name a specific country, ruler, parliament or ministry and need that place on screen (the volume is
     deliberately generic); lines about debate, voting, hearings or people deciding (no people, no chamber); lines about
     something being broken, leaked or attacked (the mood is calm and orderly); lines about fast change, launches or hype
