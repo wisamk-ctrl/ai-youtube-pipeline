@@ -4,8 +4,8 @@ Data from YouTube's retention curves for our own episodes, not instructions. Use
 
 | Episode | Edition | Views | Length | 0:15 | 0:30 | 1:00 | First story starts | Watching then |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟ | Arabic | 126 | 23:05 | 101% | 70% | 60% | 4:15 | 39% |
-| What Is Sovereign AI? Why the Gulf Wants Its Own | English | 26 | 21:46 | 79% | 41% | 36% | 4:00 | 29% |
+| Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟ | Arabic | 128 | 23:05 | 101% | 70% | 60% | 4:15 | 39% |
+| What Is Sovereign AI? Why the Gulf Wants Its Own | English | 27 | 21:46 | 79% | 41% | 36% | 4:00 | 29% |
 | الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساء | Arabic | 141 | 13:22 | 80% | 65% | 43% | 0:38 | 53% |
 | UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed | English | 18 | 13:46 | 52% | 18% | 9% | 0:36 | 18% |
 | حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على | Arabic | 42 | 7:48 | 58% | 55% | 29% | 0:32 | 58% |
