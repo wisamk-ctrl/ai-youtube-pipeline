@@ -131,6 +131,11 @@ def finished(out: Path, slug: str, version: str) -> tuple[dict | None, str]:
     return p, ""
 
 
+def superseded(entries: list[dict], slug: str) -> bool:
+    """A code clip whose catalogue entry is now the Blender clip of the same slug (entry_for, founder 2026-12-12)."""
+    return any(e.get("slug") == slug and e.get("origin") == "blender" for e in entries)
+
+
 def entry_for(entries: list[dict], slug: str, origin: str = "code") -> dict:
     for e in entries:
         if e.get("slug") == slug:
@@ -212,6 +217,12 @@ def publish_masters(version: str, out: Path, clips: Path | None, dry: bool, repo
         print(f"  waiting: {slug}: {why}")
     failed = 0
     for slug, p in ready:
+        if superseded(entries, slug):
+            # 2026-12-21: «chip-export-gate: the catalogue already has a blender clip of that name» stopped the whole
+            # recording, so two new masters on the release never reached the catalogue. The code master of a clip
+            # Blender has since replaced stays where it is (the entry keeps it as url_v2).
+            print(f"  {slug}: a Blender clip of that name has replaced it; its {version} master is left as it is")
+            continue
         e = entry_for(entries, slug)
         uploaded = f"{slug}.mp4" in have
         if not uploaded and not dry and not blocked:
@@ -312,6 +323,9 @@ def record_release(version: str, repo: str = cat.REPO, checks: Path | None = Non
     n = 0
     for slug in sorted(p.parent.name for p in BROLL.glob("*/clip.html")):
         if f"{slug}.mp4" not in have:
+            continue
+        if superseded(entries, slug):       # the release still holds its code master; the Blender clip has the entry
+            print(f"  {slug}: a Blender clip of that name has replaced it; its {version} master is left as it is")
             continue
         e = entry_for(entries, slug)
         url = cat.release_url(TAGS[version], f"{slug}.mp4", repo)

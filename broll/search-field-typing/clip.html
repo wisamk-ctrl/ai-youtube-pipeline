@@ -11,7 +11,20 @@
 const W = 1920, H = 1080, F = 1500, CX = W / 2, CY = H / 2, T12 = 12;
 const DPR = window.devicePixelRatio || 1;
 const cv = document.getElementById('c'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-const ctx = cv.getContext('2d'); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+const MAIN = cv.getContext('2d'); MAIN.setTransform(DPR, 0, 0, DPR, 0, 0);
+let ctx = MAIN;
+// Soft layers are drawn small and blurred once. A blur filter on every sheet, each shape filtered across the whole
+// 4K canvas, made a frame take 14 s (2026-12-21: the master ran past the render job's 150 minutes).
+const SOFT = document.createElement('canvas'); const SOFT_SCALE = 0.25;
+SOFT.width = Math.round(cv.width * SOFT_SCALE); SOFT.height = Math.round(cv.height * SOFT_SCALE);
+const SOFT_CTX = SOFT.getContext('2d');
+function soft(blur, drawIt) {
+  SOFT_CTX.setTransform(1, 0, 0, 1, 0, 0); SOFT_CTX.clearRect(0, 0, SOFT.width, SOFT.height);
+  SOFT_CTX.setTransform(DPR * SOFT_SCALE, 0, 0, DPR * SOFT_SCALE, 0, 0);
+  ctx = SOFT_CTX; try { drawIt(); } finally { ctx = MAIN; }
+  MAIN.save(); MAIN.filter = 'blur(' + (blur * DPR).toFixed(1) + 'px)'; MAIN.imageSmoothingQuality = 'high';
+  MAIN.drawImage(SOFT, 0, 0, 1920, 1080); MAIN.restore();
+}
 
 const CYAN = [34, 211, 238], AZURE = [59, 130, 246], COBALT = [29, 78, 216], MAGENTA = [217, 70, 239], PINK = [255, 79, 163],
   LILAC = [185, 169, 221], GOLD = [217, 177, 59], FOIL = [243, 226, 160], DEEPGOLD = [184, 137, 43], WHITE = [255, 255, 255];
@@ -85,9 +98,9 @@ const PAN = (() => { const r = rng(2026); const o = []; for (let i = 0; i < 13; 
 const FGP = [{ x: -5.6, y: -1.2, z: 6.6, w: 4.6, h: 3.0, hue: MAGENTA, p: 0.4 }, { x: 7.4, y: 3.6, z: 5.6, w: 4.2, h: 2.6, hue: CYAN, p: 2.1 }];
 const DUST = (() => { const r = rng(9); const o = []; for (let i = 0; i < 26; i++) o.push({ x: -11 + r() * 22, y: -5 + r() * 10, z: -6 + r() * 14, p: r() * 6.28, s: 0.5 + r() * 1.2, hue: [CYAN, LILAC, FOIL, PINK][i % 4] }); return o; })();
 
-function panel(p, a, blur) {
+function panel(p, a) {
   const x = p.x + 0.9 * Math.sin(a + p.p1), y = p.y + 0.45 * Math.sin(a + p.p2);
-  ctx.save(); ctx.filter = 'blur(' + (blur * DPR).toFixed(1) + 'px)';
+  ctx.save();                                                  // blurred as one layer: see soft()
   const fr = rr(x, y, p.z, p.w, p.h, 0.5);
   path(fr); ctx.fillStyle = vgrad(fr, mixc(p.hue, WHITE, 0.25), p.a * 1.5, p.hue, p.a * 0.6); ctx.fill();
   ctx.lineWidth = 1.5; ctx.strokeStyle = rgba(mixc(p.hue, WHITE, 0.4), p.a * 2.2); ctx.stroke();
@@ -106,7 +119,8 @@ window.draw = function (t, T) {
   g = ctx.createRadialGradient(W * 0.14, H * 0.92, 0, W * 0.14, H * 0.92, W * 0.6); g.addColorStop(0, 'rgba(11,29,92,0.75)'); g.addColorStop(1, 'rgba(11,29,92,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
   // far sheets, softest first
-  for (const p of PAN) panel(p, a, 3 + (-p.z - 9) * 0.22);
+  soft(9.5, () => { for (const p of PAN) if (p.z < -27) panel(p, a); });      // far sheets, then nearer ones
+  soft(5.5, () => { for (const p of PAN) if (p.z >= -27) panel(p, a); });
 
   // a soft wash of light behind the field, so it hangs in a lit room rather than on a flat colour
   { const q = P(0, FY, -6); const rx = 900 * 14 / q[2]; const gg = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], rx);
@@ -187,7 +201,7 @@ window.draw = function (t, T) {
   }
 
   // near sheets, well out of focus, and a little dust in the light
-  for (const p of FGP) panel({ x: p.x, y: p.y, z: p.z, w: p.w, h: p.h, hue: p.hue, a: 0.13, p1: p.p, p2: p.p + 1.3, n: 2, s: 0.3 }, a, 18);
+  soft(18, () => { for (const p of FGP) panel({ x: p.x, y: p.y, z: p.z, w: p.w, h: p.h, hue: p.hue, a: 0.13, p1: p.p, p2: p.p + 1.3, n: 2, s: 0.3 }, a); });
   for (const d of DUST) {
     const q = P(d.x + 0.6 * Math.sin(a + d.p), d.y + 0.5 * Math.sin(a + d.p * 1.7), d.z); const r = d.s * 26 / q[2] * (1 + Math.abs(d.z) * 0.12);
     g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); const al = 0.1 + 0.06 * Math.sin(a + d.p * 3);
