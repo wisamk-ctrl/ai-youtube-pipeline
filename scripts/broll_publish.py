@@ -155,7 +155,7 @@ def apply_meta(e: dict, meta: dict) -> None:
     for f in CATALOG_FIELDS:
         if meta.get(f):
             e[f] = meta[f]
-    for f in ("episodes", "best_window"):
+    for f in ("episodes", "best_window", "also"):   # `also` (2026-12-21): the other searches the clip answers
         if not e.get(f) and meta.get(f):
             e[f] = meta[f]
     if meta.get("loop_score") is not None:

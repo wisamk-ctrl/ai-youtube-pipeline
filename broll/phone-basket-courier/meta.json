@@ -1,0 +1,30 @@
+{
+  "slug": "phone-basket-courier",
+  "key": "phone screen, product tiles sliding into a basket, courier dot on a route",
+  "says": "AI inside everyday shopping and delivery apps: an item is checked, chosen and sent on its way.",
+  "topics": [
+    "shopping apps",
+    "delivery apps",
+    "AI in consumer apps",
+    "e-commerce",
+    "recommendations",
+    "product safety checks",
+    "logistics and routing"
+  ],
+  "episodes": [
+    "2026-s1e05-ai-agents",
+    "2026-W50",
+    "2026-W51"
+  ],
+  "avoid": "Lines about a named app, shop or courier company (the phone and the screen are generic); payments or card fraud (nothing is paid here); self-driving vehicles or drones (the courier is a dot on a route); chips, data centres or model training.",
+  "also": [
+    "online shopping on a smartphone",
+    "delivery app on a smartphone",
+    "online shopping product safety check"
+  ],
+  "colours": ["#0B0A2A", "#1E0A47", "#2C0F66", "#0B1D5C", "#22D3EE", "#3B82F6", "#1D4ED8", "#D946EF", "#FF7A45", "#B9A9DD", "#D9B13B", "#F3E2A0", "#B8892B"],
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-21",
+  "tools": "canvas2d (orthographic tilt of one plane, solids extruded along the screen normal, blurred layers for depth)"
+}

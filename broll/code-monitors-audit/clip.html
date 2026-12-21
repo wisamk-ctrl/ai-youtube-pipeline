@@ -1,0 +1,261 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#0B0A2A;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+// code-monitors-audit: three monitors of scrolling "code" (rows of rounded bars, nothing to read). A soft scan band
+// comes down the centre screen, the scroll eases to a stop, and one row turns gold: the one finding.
+// Everything is a pure function of t. The loop closes because each screen scrolls a whole number of its 16-row
+// pattern in 12 s, the camera completes one cycle, and the scan band and the gold row are back at rest by t = 12.
+const W = 1920, H = 1080, F = 1650, CX = W / 2, CY = H / 2, T = 12;
+const DPR = window.devicePixelRatio || 1;
+const cv = document.getElementById('c'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+const ctx = cv.getContext('2d');
+function layer() { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); return x; }
+const L1 = layer(), L2 = layer();
+
+const CYAN = [34, 211, 238], AZURE = [59, 130, 246], COBALT = [29, 78, 216], MAGENTA = [217, 70, 239], PINK = [255, 79, 163],
+  LILAC = [185, 169, 221], WHITE = [255, 255, 255], GOLD = [217, 177, 59], FOIL = [243, 226, 160], AMBER = [245, 158, 11];
+
+// ---------- helpers ----------
+function rng(seed) { let a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, k) => a + (b - a) * k;
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const eio = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const mod = (a, n) => ((a % n) + n) % n;
+const rgba = (c, a) => 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + clamp(a).toFixed(3) + ')';
+const mixc = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+const span = (t, a, b) => clamp((t - a) / (b - a));
+
+// ---------- camera: a slow lateral dolly, one cycle in 12 s ----------
+const cam = { p: [0, 0, 0], r: [1, 0, 0], u: [0, 1, 0], f: [0, 0, -1] };
+function setCam(t) {
+  const a = 2 * Math.PI * t / T;
+  const p = [1.5 * Math.sin(a), 2.1 + 0.14 * Math.sin(a + 1.1), 10.3 - 0.6 * Math.cos(a)];
+  const tg = [0.35 * Math.sin(a), 1.7, 0];
+  let f = [tg[0] - p[0], tg[1] - p[1], tg[2] - p[2]]; const fl = Math.hypot(f[0], f[1], f[2]); f = f.map(v => v / fl);
+  let r = [-f[2], 0, f[0]]; const rl = Math.hypot(r[0], r[2]); r = r.map(v => v / rl);
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  cam.p = p; cam.f = f; cam.r = r; cam.u = u;
+}
+function P(q) {
+  const dx = q[0] - cam.p[0], dy = q[1] - cam.p[1], dz = q[2] - cam.p[2];
+  const zc = dx * cam.f[0] + dy * cam.f[1] + dz * cam.f[2];
+  const xc = dx * cam.r[0] + dy * cam.r[1] + dz * cam.r[2];
+  const yc = dx * cam.u[0] + dy * cam.u[1] + dz * cam.u[2];
+  const zz = Math.max(zc, 0.05);
+  return [CX + F * xc / zz, CY - F * yc / zz, zz];
+}
+function poly(g, pts, fill, mirror) {
+  g.beginPath();
+  for (let i = 0; i < pts.length; i++) { const q = mirror ? [pts[i][0], -pts[i][1], pts[i][2]] : pts[i]; const s = P(q); if (i) g.lineTo(s[0], s[1]); else g.moveTo(s[0], s[1]); }
+  g.closePath(); g.fillStyle = fill; g.fill();
+}
+
+// ---------- monitors ----------
+const NROW = 16, VIS = 12, DV = 1 / VIS;
+function monitor(cx, cz, ang, seed, rowsPerLoop, tint) {
+  const r = [Math.cos(ang), 0, -Math.sin(ang)], n = [Math.sin(ang), 0, Math.cos(ang)];
+  return { c: [cx, 1.02, cz], w: 4.3, h: 2.5, r, n, seed, rowsPerLoop, tint, rows: makeRows(seed) };
+}
+// One "line of code": an indent and a few rounded bars of different lengths. No glyphs of any kind.
+function makeRows(seed) {
+  const R = rng(seed * 9973 + 7), rows = [];
+  let indent = 0;
+  for (let i = 0; i < NROW; i++) {
+    const k = R();
+    if (k < 0.12 && i % 5 !== 0) { rows.push({ blank: true, bars: [] }); indent = Math.max(0, indent - 1); continue; }
+    if (k > 0.72) indent = Math.min(3, indent + 1); else if (k < 0.3) indent = Math.max(0, indent - 1);
+    const nb = 1 + Math.floor(R() * 3.4), bars = []; let u = 0.105 + indent * 0.052;
+    for (let b = 0; b < nb && u < 0.86; b++) {
+      const len = Math.min(0.9 - u, 0.05 + R() * (b === 0 ? 0.16 : 0.24));
+      const h = R(); const hue = h < 0.42 ? 0 : h < 0.62 ? 1 : h < 0.78 ? 2 : h < 0.9 ? 3 : 4;
+      bars.push({ u, len, hue }); u += len + 0.028;
+    }
+    rows.push({ blank: false, bars });
+  }
+  return rows;
+}
+const HUES = [LILAC, CYAN, AZURE, MAGENTA, PINK];
+const MON = [
+  monitor(-4.25, 1.15, 0.62, 11, 16, AZURE),      // left, turned in
+  monitor(0, 0, 0, 23, 16, CYAN),                // centre: the one being read
+  monitor(4.25, 1.15, -0.62, 37, 32, MAGENTA),    // right, turned in
+];
+const world = (m, u, v, lift = 0) => [m.c[0] + (u - 0.5) * m.w * m.r[0] + lift * m.n[0], m.c[1] + v * m.h, m.c[2] + (u - 0.5) * m.w * m.r[2] + lift * m.n[2]];
+
+// Centre screen: the scroll eases to a stop (t 5.0 to 8.2) and starts again; speed is the same at t = 0 and t = 12.
+const TA = 5.0, TB = 8.2, V0 = 2 * NROW / (TA + (T - TB));
+const STOP = V0 * TA / 2;
+function scrollCentre(t) {
+  if (t < TA) { const x = t / TA; return STOP * (1 - (1 - x) * (1 - x)); }
+  if (t < TB) return STOP;
+  const x = (t - TB) / (T - TB); return STOP + (NROW - STOP) * x * x;
+}
+const TARGET_SLOT = 5;                                        // the line of the screen where the finding comes to rest
+const TARGET_ROW = (() => { let id = mod(Math.floor(STOP) + TARGET_SLOT, NROW); const rows = MON[1].rows; while (rows[id].blank || rows[id].bars.length < 2) id = mod(id + 1, NROW); return id; })();
+const TARGET_V = () => { const s = STOP; for (let j = -1; j <= VIS + 1; j++) if (mod(Math.floor(s) + j, NROW) === TARGET_ROW) return 1 - (j + 0.5 - (s - Math.floor(s))) * DV; return 0.5; };
+const TV = TARGET_V();
+
+function drawBar(g, m, u0, u1, v, th, col, a, lift, mirror) {
+  let A = world(m, u0, v, lift), B = world(m, u1, v, lift);
+  if (mirror) { A = [A[0], -A[1], A[2]]; B = [B[0], -B[1], B[2]]; }
+  const a2 = P(A), b2 = P(B);
+  g.strokeStyle = rgba(col, a); g.lineWidth = Math.max(0.6, F * th * m.h / ((a2[2] + b2[2]) / 2)); g.lineCap = 'round';
+  g.beginPath(); g.moveTo(a2[0], a2[1]); g.lineTo(b2[0], b2[1]); g.stroke();
+}
+
+function drawMonitor(g, m, t, idx, mirror) {
+  const hold = smooth(span(t, TA - 0.6, TA + 0.5)) * (1 - smooth(span(t, TB, TB + 1.0)));     // 1 while the finding is held
+  const gold = smooth(span(t, TA - 0.1, TA + 0.8)) * (1 - smooth(span(t, TB + 0.1, TB + 1.1)));
+  const dim = idx === 1 ? 1 : 1 - 0.38 * hold;
+  const q = (u, v, l) => world(m, u, v, l);
+  const ma = mirror ? 0.5 : 1;
+  if (!mirror) {
+    // stand and foot
+    const sx = 0.5, fw = 0.085;
+    poly(g, [q(sx - fw * 0.5, 0, -0.1), q(sx + fw * 0.5, 0, -0.1), [m.c[0] + 0.24 * m.r[0] - 0.1 * m.n[0], 0, m.c[2] + 0.24 * m.r[2] - 0.1 * m.n[2]], [m.c[0] - 0.24 * m.r[0] - 0.1 * m.n[0], 0, m.c[2] - 0.24 * m.r[2] - 0.1 * m.n[2]]], 'rgba(44,33,108,1)');
+    const ft = (a, b) => [m.c[0] + a * m.r[0] + b * m.n[0], 0.012, m.c[2] + a * m.r[2] + b * m.n[2]];
+    poly(g, [ft(-0.85, -0.42), ft(0.85, -0.42), ft(0.7, 0.42), ft(-0.7, 0.42)], 'rgba(52,40,124,1)');
+  }
+  // bezel, then the panel
+  const bz = 0.022;
+  poly(g, [q(-bz, -bz * 1.7), q(1 + bz, -bz * 1.7), q(1 + bz, 1 + bz * 1.7), q(-bz, 1 + bz * 1.7)], mirror ? 'rgba(52,40,120,0.4)' : 'rgba(70,56,150,1)', mirror);
+  const c0 = P(mirror ? [q(0.5, 1)[0], -q(0.5, 1)[1], q(0.5, 1)[2]] : q(0.5, 1)), c1 = P(mirror ? [q(0.5, 0)[0], -q(0.5, 0)[1], q(0.5, 0)[2]] : q(0.5, 0));
+  const gr = g.createLinearGradient(c0[0], c0[1], c1[0], c1[1]);
+  const top = mixc([20, 17, 74], m.tint, 0.16 * dim), bot = mixc([12, 10, 50], m.tint, 0.07 * dim);
+  gr.addColorStop(0, rgba(top, ma)); gr.addColorStop(1, rgba(bot, ma));
+  poly(g, [q(0, 0), q(1, 0), q(1, 1), q(0, 1)], gr, mirror);
+  // gutter: a hairline and one short tick per row (never digits)
+  poly(g, [q(0.0745, 0.03), q(0.0765, 0.03), q(0.0765, 0.97), q(0.0745, 0.97)], rgba(LILAC, 0.10 * dim * ma), mirror);
+  // rows
+  const s = idx === 1 ? scrollCentre(t) : m.rowsPerLoop * t / T;
+  const base = Math.floor(s), fr = s - base, th = DV * 0.36;
+  for (let j = -1; j <= VIS; j++) {
+    const v = 1 - (j + 0.5 - fr) * DV;
+    if (v < 0.015 || v > 0.985) continue;
+    const edge = smooth(Math.min(v - 0.015, 0.985 - v) / (DV * 0.9));
+    const id = mod(base + j, NROW), row = m.rows[id];
+    const isT = idx === 1 && id === TARGET_ROW, gk = isT ? gold : 0;
+    const a = edge * dim * ma * (idx === 1 ? lerp(1, 0.62, hold * (isT ? 0 : 1)) : 1);
+    drawBar(g, m, 0.03, 0.048, v, th * 0.55, LILAC, 0.22 * a, 0, mirror);
+    if (row.blank) continue;
+    const lift = gk * 0.11;
+    if (gk > 0.01) {     // a soft gold field under the found line, and its marker in the margin: a plain upright bar
+      const hw = DV * 0.62;
+      const f0 = P(mirror ? [q(0.085, v, lift * 0.5)[0], -q(0.085, v, lift * 0.5)[1], q(0.085, v, lift * 0.5)[2]] : q(0.085, v, lift * 0.5)), f1 = P(mirror ? [q(0.97, v, lift * 0.5)[0], -q(0.97, v, lift * 0.5)[1], q(0.97, v, lift * 0.5)[2]] : q(0.97, v, lift * 0.5));
+      const fg = g.createLinearGradient(f0[0], f0[1], f1[0], f1[1]);
+      fg.addColorStop(0, rgba(AMBER, 0.30 * gk * ma)); fg.addColorStop(0.6, rgba(GOLD, 0.16 * gk * ma)); fg.addColorStop(1, rgba(GOLD, 0.03 * gk * ma));
+      poly(g, [q(0.085, v - hw, lift * 0.5), q(0.97, v - hw, lift * 0.5), q(0.97, v + hw, lift * 0.5), q(0.085, v + hw, lift * 0.5)], fg, mirror);
+      poly(g, [q(0.012, v - hw * 1.15, lift), q(0.024, v - hw * 1.15, lift), q(0.024, v + hw * 1.15, lift), q(0.012, v + hw * 1.15, lift)], rgba(FOIL, 0.95 * gk * ma), mirror);
+    }
+    for (const b of row.bars) {
+      const col = mixc(HUES[b.hue], b.hue === 0 ? FOIL : GOLD, gk);
+      const al = (b.hue === 0 ? 0.5 : 0.86) * a;
+      drawBar(g, m, b.u + 0.012, b.u + b.len - 0.012, v, th * (1 + 0.18 * gk), col, lerp(al, 0.98 * ma, gk), lift, mirror);
+    }
+  }
+  // the scan band on the centre screen: comes down, rests on the finding, fades
+  if (idx === 1) {
+    const ba = smooth(span(t, 1.6, 2.6)) * (1 - smooth(span(t, TB - 0.2, TB + 0.9)));
+    if (ba > 0.004) {
+      const bv = lerp(0.96, TV, eio(span(t, 2.0, TA + 0.1))), bh = DV * lerp(1.5, 0.95, gold);
+      const A = P(mirror ? [q(0.5, bv + bh)[0], -q(0.5, bv + bh)[1], q(0.5, bv + bh)[2]] : q(0.5, bv + bh)), B = P(mirror ? [q(0.5, bv - bh)[0], -q(0.5, bv - bh)[1], q(0.5, bv - bh)[2]] : q(0.5, bv - bh));
+      const bg = g.createLinearGradient(A[0], A[1], B[0], B[1]);
+      const bc = mixc(CYAN, FOIL, gold * 0.6), k = 0.17 * ba * (1 - 0.45 * gold) * ma;
+      bg.addColorStop(0, rgba(bc, 0)); bg.addColorStop(0.5, rgba(bc, k)); bg.addColorStop(1, rgba(bc, 0));
+      poly(g, [q(0, bv - bh), q(1, bv - bh), q(1, bv + bh), q(0, bv + bh)], bg, mirror);
+    }
+  }
+  if (!mirror) {      // a thin light along the top edge of the bezel
+    const e0 = P(q(-bz, 1 + bz * 1.7)), e1 = P(q(1 + bz, 1 + bz * 1.7));
+    g.strokeStyle = rgba(mixc(LILAC, m.tint, 0.4), 0.30 * dim); g.lineWidth = 1.2; g.beginPath(); g.moveTo(e0[0], e0[1]); g.lineTo(e1[0], e1[1]); g.stroke();
+  }
+}
+
+// ---------- room ----------
+function background(g, t) {
+  const bg = g.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0B0A2A'); bg.addColorStop(0.55, '#1E0A47'); bg.addColorStop(1, '#170B3E');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  // far wall: tall soft panels of light, well out of focus, and a few small lamps
+  const R = rng(4242);
+  for (let i = 0; i < 7; i++) {
+    const x = -15 + i * 5 + R() * 1.2, w = 1.1 + R() * 1.4, col = [COBALT, AZURE, MAGENTA, COBALT, CYAN, COBALT, MAGENTA][i];
+    const a = P([x, 7.5, -9]), b = P([x + w, 0.6, -9]);
+    const gg = g.createLinearGradient(0, a[1], 0, b[1]);
+    gg.addColorStop(0, rgba(col, 0)); gg.addColorStop(0.45, rgba(col, 0.24)); gg.addColorStop(1, rgba(col, 0));
+    g.fillStyle = gg; g.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
+  }
+  for (let i = 0; i < 16; i++) {
+    const q = P([-13 + R() * 26, 1.2 + R() * 5.5, -7 - R() * 3]), rad = 7 + R() * 16, col = [CYAN, MAGENTA, AZURE, PINK, LILAC][i % 5];
+    const breathe = 0.75 + 0.25 * Math.sin(2 * Math.PI * (t / T) * (1 + (i % 2)) + i);
+    const rg = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], rad);
+    rg.addColorStop(0, rgba(col, 0.34 * breathe)); rg.addColorStop(1, rgba(col, 0));
+    g.fillStyle = rg; g.beginPath(); g.arc(q[0], q[1], rad, 0, 6.2832); g.fill();
+  }
+}
+function desk(g) {
+  const pts = [[-16, 0, -3.5], [16, 0, -3.5], [16, 0, 7.2], [-16, 0, 7.2]];
+  const a = P([0, 0, -3.5]), b = P([0, 0, 7.2]);
+  const gr = g.createLinearGradient(0, a[1], 0, Math.min(b[1], H * 1.4));
+  gr.addColorStop(0, 'rgba(34,18,92,1)'); gr.addColorStop(0.5, 'rgba(24,14,72,1)'); gr.addColorStop(1, 'rgba(14,10,46,1)');
+  poly(g, pts, gr);
+}
+function deskSheen(g) {      // the reflections die away toward the viewer
+  const a = P([0, 0, 0.2]), b = P([0, 0, 6.5]);
+  const gr = g.createLinearGradient(0, a[1], 0, Math.min(b[1], H * 1.3));
+  gr.addColorStop(0, 'rgba(14,9,46,0)'); gr.addColorStop(0.6, 'rgba(14,9,48,0.6)'); gr.addColorStop(1, 'rgba(12,9,42,0.92)');
+  poly(g, [[-16, 0, 0.2], [16, 0, 0.2], [16, 0, 7.2], [-16, 0, 7.2]], gr);
+}
+function foreground(g) {     // out of focus, close to the lens: the back of a keyboard and a cup; no hands, no people
+  const kx = -0.9, kz = 3.9;
+  poly(g, [[kx - 2.6, 0.02, kz - 0.75], [kx + 2.6, 0.02, kz - 0.75], [kx + 2.75, 0.02, kz + 0.9], [kx - 2.75, 0.02, kz + 0.9]], 'rgba(40,30,104,0.98)');
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 13; c++) {
+    const x0 = kx - 2.42 + c * 0.375, z0 = kz - 0.6 + r * 0.36;
+    poly(g, [[x0, 0.07, z0], [x0 + 0.29, 0.07, z0], [x0 + 0.29, 0.07, z0 + 0.27], [x0, 0.07, z0 + 0.27]], (r + c) % 9 === 3 ? 'rgba(120,104,214,0.95)' : 'rgba(74,60,160,0.95)');
+  }
+  // the cup: a dark cylinder with a soft cyan rim light
+  const ux = 3.6, uz = 4.2, ur = 0.5, uh = 1.25;
+  const b0 = P([ux - ur, 0, uz]), b1 = P([ux + ur, 0, uz]), t0 = P([ux - ur, uh, uz]), t1 = P([ux + ur, uh, uz]);
+  const cg = g.createLinearGradient(t0[0], 0, t1[0], 0);
+  cg.addColorStop(0, 'rgba(46,34,116,1)'); cg.addColorStop(0.5, 'rgba(22,15,66,1)'); cg.addColorStop(1, 'rgba(34,90,150,1)');
+  g.fillStyle = cg; g.beginPath(); g.moveTo(t0[0], t0[1]); g.lineTo(t1[0], t1[1]); g.lineTo(b1[0], b1[1]); g.lineTo(b0[0], b0[1]); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(60,48,140,1)'; g.beginPath(); g.ellipse((t0[0] + t1[0]) / 2, t0[1], (t1[0] - t0[0]) / 2, (t1[0] - t0[0]) * 0.13, 0, 0, 6.2832); g.fill();
+}
+function blit(src, blurPx, alpha) {
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = alpha;
+  ctx.filter = blurPx > 0 ? 'blur(' + (blurPx * DPR).toFixed(2) + 'px)' : 'none';
+  ctx.drawImage(src.canvas, 0, 0); ctx.restore();
+}
+const clear = g => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.restore(); };
+
+window.draw = function (t) {
+  t = mod(t, T); setCam(t);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  // far room, soft
+  clear(L1); background(L1, t); blit(L1, 9, 1);
+  desk(ctx);
+  // reflections in the desk top
+  clear(L2); for (const i of [0, 2, 1]) drawMonitor(L2, MON[i], t, i, true); blit(L2, 4, 0.8);
+  deskSheen(ctx);
+  // the two side screens sit a little behind the plane of focus
+  clear(L1); drawMonitor(L1, MON[0], t, 0, false); drawMonitor(L1, MON[2], t, 2, false); blit(L1, 1.6, 1);
+  // light the centre screen throws on the desk, then the screen itself, sharp
+  const gold = smooth(span(t, TA - 0.1, TA + 0.8)) * (1 - smooth(span(t, TB + 0.1, TB + 1.1)));
+  const gp = P([0, 0, 1.6]), rg = ctx.createRadialGradient(gp[0], gp[1], 0, gp[0], gp[1], 520);
+  const gc = mixc(CYAN, GOLD, gold * 0.7);
+  rg.addColorStop(0, rgba(gc, 0.16 + 0.12 * gold)); rg.addColorStop(1, rgba(gc, 0));
+  ctx.save(); ctx.translate(gp[0], gp[1]); ctx.scale(1, 0.24); ctx.translate(-gp[0], -gp[1]); ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(gp[0], gp[1], 520, 0, 6.2832); ctx.fill(); ctx.restore();
+  drawMonitor(ctx, MON[1], t, 1, false);
+  // close to the lens
+  clear(L2); foreground(L2); blit(L2, 8, 1);
+  // vignette
+  const vg = ctx.createRadialGradient(CX, CY * 0.95, H * 0.42, CX, CY, H * 1.05);
+  vg.addColorStop(0, 'rgba(6,5,24,0)'); vg.addColorStop(1, 'rgba(6,5,24,0.5)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+};
+window.draw(0, T);
+</script></body></html>
