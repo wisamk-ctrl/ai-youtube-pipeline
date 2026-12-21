@@ -46,6 +46,9 @@ what is queued and released.
   Arabian Business; WAM still empty), and costs $0.001 a page past a free daily allowance, against Firecrawl's $19 a
   month. It runs as a fallback for the misses only (at most 40 a run, never a 401 paywall) once the founder adds the
   `TINYFISH_API_KEY` secret (agent.tinyfish.ai/api-keys). Then read the `missed pages read by TinyFish` log line.
+  Live 2026-12-21 (key added; first run): TinyFish read 24 of the 28 missed pages it was sent, so the run read 55 of
+  61 articles (90%) against 31 (51%) before. Firecrawl's free tier (1,000 pages a month) is the last resort for what
+  TinyFish still misses, 2 pages a run, regional first; it starts once the founder adds `FIRECRAWL_API_KEY`.
 - **Illustration look (founder 2026-12-20): miniature architectural model, limestone and brass.** Recraft drawings
   step away from the violet-and-gold look, which read as AI art. Recipe: a precise miniature physical model on a
   table, carved limestone with brushed brass and dark walnut, shallow depth of field, soft morning daylight; no
