@@ -164,6 +164,7 @@ jobs:
           GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           RECRAFT_API_TOKEN: ${{ secrets.RECRAFT_API_TOKEN }}   # the director offers illustration shots only with it
+          TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}   # pages the plain fetch misses (pipeline/ingestion/articles.py)
           ANTHROPIC_APPROVED_USD: ${{ inputs.claude_ok }}   # pipeline/budget.py (empty on the schedule)
         run: |
           exec > >(tee -a "$RUNNER_TEMP/phase.log") 2>&1   # the alert quotes the log's tail

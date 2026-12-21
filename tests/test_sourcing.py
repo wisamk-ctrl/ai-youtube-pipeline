@@ -303,3 +303,43 @@ def test_phase_video_and_import_refuse_on_unsourced(tmp_path, monkeypatch):
         run_pipeline.phase_video({}, out, dry_run=False, resume_id=None)
     with pytest.raises(SystemExit, match=r"phase import: Refusing"):
         run_pipeline.phase_import({}, out, "https://example.com/v.mp4")
+
+
+def test_pages_the_plain_fetch_misses_are_read_through_tinyfish(monkeypatch):
+    wam = item("WAM", "UAE news", summary="headline only", url=_gn_link("https://www.wam.ae/en/article/x"))
+    ft = item("FT", "Paywalled", summary="headline only", url=_gn_link("https://www.ft.com/a"))
+    monkeypatch.setattr(articles, "_decode_batchexecute", lambda *a: "")
+
+    def get(url, **kw):
+        if "ft.com" in url:
+            err = articles.requests.HTTPError("401")
+            err.response = type("R", (), {"status_code": 401})()
+            raise err
+        return Resp("<html><div id='app'></div></html>")          # built by script: no paragraphs
+
+    posts = []
+
+    class TF:
+        def json(self):
+            return {"results": [{"url": "https://www.wam.ae/en/article/x",
+                                 "text": "Abu Dhabi announced a new national AI programme for schools this week.\n" * 3}],
+                    "errors": []}
+
+        def raise_for_status(self):
+            pass
+
+    def post(url, headers=None, json=None, timeout=None):
+        posts.append((url, headers, json))
+        return TF()
+
+    monkeypatch.setattr(articles.requests, "get", get)
+    monkeypatch.setattr(articles.requests, "post", post)
+    monkeypatch.delenv("NO_SPEND", raising=False)
+    monkeypatch.delenv("TINYFISH_API_KEY", raising=False)
+    assert articles.enrich([wam, ft], {"enabled": True, "max_items": 5}) == 0 and posts == []   # no key: nothing sent
+    monkeypatch.setenv("TINYFISH_API_KEY", "k")
+    assert articles.enrich([wam, ft], {"enabled": True, "max_items": 5}) == 1
+    url, headers, body = posts[0]
+    assert url == articles.TINYFISH_FETCH and headers["X-API-Key"] == "k"
+    assert body["urls"] == ["https://www.wam.ae/en/article/x"]                 # the 401 paywall is never sent
+    assert "national AI programme" in wam.summary and ft.summary == "headline only"

@@ -256,6 +256,9 @@ ingestion:
       max_items: 60           # page fetches per run (two requests each at most)
       timeout_s: 8
       max_chars: 2500         # same cap as RSS bodies
+      tinyfish:               # founder 2026-12-21: pages the plain fetch misses (blocked or built by script: WAM, SPA,
+        enabled: true         # Arab News, Al Arabiya) are read in a real browser by TinyFish; needs TINYFISH_API_KEY.
+        max_per_run: 40       # Free within a daily allowance, then $0.001 a page; a 401 (paywall) is never sent
 
   # Regional outlets (Gulf + Levant), read as Google News site: searches so no feed URL has to be
   # guessed. Publisher tiers for the credit come from config/publishers.yaml.

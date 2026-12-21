@@ -54,6 +54,7 @@ jobs:
         id: brk
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}   # pages the plain fetch misses (pipeline/ingestion/articles.py)
           ANTHROPIC_APPROVED_USD: ${{ inputs.claude_ok }}   # pipeline/budget.py; empty on the schedule
         run: |
           python scripts/breaking.py | tee breaking.log
