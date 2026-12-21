@@ -11,7 +11,21 @@
 const W = 1920, H = 1080, T0 = 12;
 const DPR = window.devicePixelRatio || 1;
 const cv = document.getElementById('c'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-const ctx = cv.getContext('2d');
+const MAIN = cv.getContext('2d');
+let ctx = MAIN, K = DPR;      // K: canvas pixels per layout pixel of the canvas being drawn on
+// Soft layers are drawn small and blurred once, and the blur is in layout pixels. A blur filter on each drifting tile
+// made a 4K frame take 9 s (2026-12-21: the master was cancelled at the render job's 150 minutes), and a blur in
+// canvas pixels was half as wide at 4K as in the 1080p preview.
+const SOFT = document.createElement('canvas'); const SOFT_SCALE = 0.25;
+SOFT.width = Math.round(cv.width * SOFT_SCALE); SOFT.height = Math.round(cv.height * SOFT_SCALE);
+const SOFT_CTX = SOFT.getContext('2d');
+function soft(blur, drawIt) {
+  SOFT_CTX.setTransform(1, 0, 0, 1, 0, 0); SOFT_CTX.clearRect(0, 0, SOFT.width, SOFT.height);
+  ctx = SOFT_CTX; K = DPR * SOFT_SCALE; flat();
+  try { drawIt(); } finally { ctx = MAIN; K = DPR; }
+  flat(); MAIN.save(); MAIN.filter = 'blur(' + (blur * DPR).toFixed(1) + 'px)'; MAIN.imageSmoothingQuality = 'high';
+  MAIN.drawImage(SOFT, 0, 0, W, H); MAIN.restore();
+}
 const CYAN = [34, 211, 238], AZURE = [59, 130, 246], COBALT = [29, 78, 216], MAGENTA = [217, 70, 239], PINK = [255, 79, 163],
       CORAL = [255, 122, 69], LILAC = [185, 169, 221], WHITE = [255, 255, 255], GOLD = [217, 177, 59], FOIL = [243, 226, 160],
       DEEP = [184, 137, 43], INK = [11, 10, 42];
@@ -38,8 +52,8 @@ function setCam(t) {
   cam.a = U[0]; cam.b = U[1]; cam.c = V[0]; cam.d = V[1]; cam.nx = N[0]; cam.ny = N[1]; cam.s = s;
   cam.ox = W / 2 + 40 + 30 * Math.sin(w); cam.oy = H / 2 + 14 - 10 * Math.sin(w + 0.8);
 }
-function plane(h) { ctx.setTransform(DPR * cam.a, DPR * cam.b, DPR * cam.c, DPR * cam.d, DPR * (cam.ox + cam.nx * h), DPR * (cam.oy + cam.ny * h)); }
-function flat() { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+function plane(h) { ctx.setTransform(K * cam.a, K * cam.b, K * cam.c, K * cam.d, K * (cam.ox + cam.nx * h), K * (cam.oy + cam.ny * h)); }
+function flat() { ctx.setTransform(K, 0, 0, K, 0, 0); }
 function toScreen(x, y, h) { return [cam.ox + cam.a * x + cam.c * y + cam.nx * h, cam.oy + cam.b * x + cam.d * y + cam.ny * h]; }
 function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 
@@ -122,26 +136,28 @@ function background(t) {
   rg.addColorStop(0, 'rgba(59,130,246,0.20)'); rg.addColorStop(0.5, 'rgba(11,29,92,0.16)'); rg.addColorStop(1, 'rgba(11,10,42,0)');
   ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
   // drifting product tiles far behind the phone, out of focus
-  for (const f of FLOAT) {
-    const far = 1 - f.z, x = f.x - 60 * f.z * Math.sin(w) + 14 * Math.sin(w + f.ph), y = f.y + 12 * Math.sin(w + f.ph * 1.7);
-    ctx.save(); ctx.filter = 'blur(' + (3 + 11 * far).toFixed(1) + 'px)'; ctx.translate(x, y); ctx.rotate(f.rot + 0.05 * Math.sin(w + f.ph)); ctx.transform(1, -0.18, 0, 0.82, 0, 0);
+  const floatTile = (f) => {
+    const x = f.x - 60 * f.z * Math.sin(w) + 14 * Math.sin(w + f.ph), y = f.y + 12 * Math.sin(w + f.ph * 1.7);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(f.rot + 0.05 * Math.sin(w + f.ph)); ctx.transform(1, -0.18, 0, 0.82, 0, 0);
     const s = f.w * (0.55 + 0.6 * f.z);
     rr(-s / 2, -s * 0.42, s, s * 0.84, s * 0.14); ctx.fillStyle = rgba(mixc(f.hue, INK, 0.6), 0.34 * (0.4 + 0.6 * f.z)); ctx.fill();
     ctx.strokeStyle = rgba(f.hue, 0.30 * (0.4 + 0.6 * f.z)); ctx.lineWidth = 3; ctx.stroke();
     ctx.beginPath(); ctx.arc(0, 0, s * 0.2, 0, 7); ctx.fillStyle = rgba(f.hue, 0.30 * (0.4 + 0.6 * f.z)); ctx.fill();
     ctx.restore();
-  }
+  };
+  soft(11, () => { for (const f of FLOAT) if (f.z < 0.5) floatTile(f); });      // the far tiles, then the nearer ones
+  soft(5.5, () => { for (const f of FLOAT) if (f.z >= 0.5) floatTile(f); });
   // the surface the phone hovers over: a soft pool of light and the phone's shadow
   const c = toScreen(40, 120, -260);
-  ctx.save(); ctx.filter = 'blur(46px)'; ctx.fillStyle = 'rgba(6,5,24,0.62)'; ctx.beginPath(); ctx.ellipse(c[0], c[1], 330 * cam.s, 230 * cam.s, -0.5, 0, 7); ctx.fill(); ctx.restore();
+  soft(46, () => { ctx.fillStyle = 'rgba(6,5,24,0.62)'; ctx.beginPath(); ctx.ellipse(c[0], c[1], 330 * cam.s, 230 * cam.s, -0.5, 0, 7); ctx.fill(); });
 }
 function foreground(t) {
   const w = 2 * Math.PI * t / T0; flat();
   const big = [[150 + 70 * Math.sin(w), 930 - 16 * Math.sin(w + 1), 330, CYAN, -0.3], [1800 - 90 * Math.sin(w), 150 + 18 * Math.sin(w + 2), 290, MAGENTA, 0.35]];
-  for (const b of big) {
-    ctx.save(); ctx.filter = 'blur(26px)'; ctx.translate(b[0], b[1]); ctx.rotate(b[4]); ctx.transform(1, -0.2, 0, 0.8, 0, 0);
+  soft(26, () => { for (const b of big) {
+    ctx.save(); ctx.translate(b[0], b[1]); ctx.rotate(b[4]); ctx.transform(1, -0.2, 0, 0.8, 0, 0);
     rr(-b[2] / 2, -b[2] * 0.42, b[2], b[2] * 0.84, 40); ctx.fillStyle = rgba(mixc(b[3], INK, 0.5), 0.34); ctx.fill(); ctx.strokeStyle = rgba(b[3], 0.3); ctx.lineWidth = 6; ctx.stroke(); ctx.restore();
-  }
+  } });
   const v = ctx.createRadialGradient(W / 2, H / 2, 520, W / 2, H / 2, 1180); v.addColorStop(0, 'rgba(5,4,20,0)'); v.addColorStop(1, 'rgba(5,4,20,0.55)');
   ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
 }
@@ -173,7 +189,7 @@ function draw(t, T) {
   t = ((t % T0) + T0) % T0;
   setCam(t);
   background(t);
-  { flat(); const c = toScreen(0, 0, -40); ctx.save(); ctx.filter = 'blur(70px)'; ctx.fillStyle = 'rgba(59,130,246,0.16)'; ctx.beginPath(); ctx.ellipse(c[0], c[1], 330 * cam.s, 470 * cam.s, -0.2, 0, 7); ctx.fill(); ctx.restore(); }
+  { const c = toScreen(0, 0, -40); soft(70, () => { ctx.fillStyle = 'rgba(59,130,246,0.16)'; ctx.beginPath(); ctx.ellipse(c[0], c[1], 330 * cam.s, 470 * cam.s, -0.2, 0, 7); ctx.fill(); }); }
   phoneBody();
 
   // timeline

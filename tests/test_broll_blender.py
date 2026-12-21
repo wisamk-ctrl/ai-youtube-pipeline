@@ -245,3 +245,28 @@ def test_every_scene_folder_holds_sources_only():
             assert (d / "scene.py").exists(), d.name
             assert not list(d.glob("frame_*.png")) and not (d / "stills").exists(), d.name
             assert all(f.stat().st_size < 2_000_000 for f in d.rglob("*") if f.is_file()), d.name
+
+
+def test_a_code_master_blender_has_replaced_does_not_stop_the_recording(tmp_path, monkeypatch):
+    """2026-12-21: broll-render recorded nothing. «chip-export-gate: the catalogue already has a blender clip of that
+    name» ended `--from-release v2` at the first such slug, so two new masters on the release never reached the
+    catalogue. The workflow had not run since Blender replaced those clips (13 Dec)."""
+    for slug in ("chip-export-gate", "search-field-typing"):
+        (tmp_path / slug).mkdir()
+        (tmp_path / slug / "clip.html").write_text("")
+    (tmp_path / "search-field-typing" / "meta.json").write_text(
+        '{"key": "glowing search field", "says": "s", "also": ["search bar typing animation"]}')
+    entries = [{"slug": "chip-export-gate", "key": "gold chips at a gate", "says": "s", "origin": "blender", "version": 3,
+                "url": "https://github.com/o/r/releases/download/broll-v3/chip-export-gate.mp4"}]
+    saved = {}
+    monkeypatch.setattr(broll_publish, "BROLL", tmp_path)
+    monkeypatch.setattr(broll_publish, "release_assets", lambda tag, repo: {"chip-export-gate.mp4", "search-field-typing.mp4"})
+    monkeypatch.setattr(broll_publish, "probe", lambda u: {"width": 3840, "height": 2160, "seconds": 12.0})
+    monkeypatch.setattr(cat, "load", lambda: entries)
+    monkeypatch.setattr(cat, "save", lambda e: saved.update(entries=e))
+    monkeypatch.setattr(cat, "write_library", lambda e: None)
+    assert broll_publish.record_release("v2", "o/r") == 0
+    gate, new = saved["entries"]
+    assert (gate["origin"], gate["version"]) == ("blender", 3) and "/broll-v3/" in gate["url"]      # left as it was
+    assert (new["slug"], new["origin"], new["version"], new["width"]) == ("search-field-typing", "code", 2, 3840)
+    assert "/broll-v2/search-field-typing.mp4" in new["url"] and new["also"] == ["search bar typing animation"]

@@ -2140,3 +2140,21 @@ Merged together for one review, two faults appeared that no single branch had.
   `tests/test_broll_library.py::test_a_search_the_catalogue_lists_under_a_clip_takes_that_clip` pins it. The subjects
   the library does not hold are in `broll/BRIEF-2026-12-batch-4.md`.
 - **Lesson:** when a matcher must stay strict, give it a curated list of names rather than loosen it.
+
+## 2026-12-21: two 4K masters were cancelled at 150 minutes, and the recording step recorded nothing
+
+- **What happened (broll-render run 50783001826, four new clips):** `phone-assistant-chat` and `code-monitors-audit`
+  rendered in 15 and 27 minutes. `search-field-typing` and `phone-basket-courier` were still drawing at the job's
+  150-minute limit and were cancelled. The `record` job then failed with «chip-export-gate: the catalogue already
+  has a blender clip of that name», so the two finished masters sat on the release and none of the four reached
+  the catalogue.
+- **Why:** (1) both slow pages set `ctx.filter = blur(...)` on each soft sheet, so every shape was filtered across
+  the whole 4K canvas: 13.9 s and 9.5 s a 4K frame, against 1.8 s for the fastest clip. The 480x270 preview does
+  not show that cost. (2) `--from-release v2` stopped at the first code master whose entry Blender has replaced;
+  the workflow had not run since those replacements (13 Dec).
+- **Now enforced by:** both clips draw their soft layers into a quarter-size canvas and blur each layer once
+  (13.9 s → 2.3 s, 9.5 s → 3.4 s a 4K frame; SSIM 0.998 against the old drawing; loop scores 0.00).
+  `broll_publish.superseded` makes both recording paths leave such a master alone and carry on;
+  `tests/test_broll_blender.py::test_a_code_master_blender_has_replaced_does_not_stop_the_recording` pins it.
+- **Lesson:** time one frame at 4K before starting a master; a preview's speed says nothing about a blur's cost.
+  A step that runs rarely needs a test with the catalogue as it is now, not as it was when the step was written.
