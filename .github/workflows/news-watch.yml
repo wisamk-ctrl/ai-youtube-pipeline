@@ -41,7 +41,10 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -q -r requirements.lock
-      - run: python scripts/news_watch.py
+      - name: Watch the news
+        env:
+          TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}   # pages the plain fetch misses (pipeline/ingestion/articles.py)
+        run: python scripts/news_watch.py
       - name: Keep what the watch found
         if: always()
         run: |
