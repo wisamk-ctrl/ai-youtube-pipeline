@@ -11,6 +11,7 @@
 "Abu Dhabi": "/ˈæbu ˈðɑːbi/"
 "Wamda": "/ˈwæmdæ/"
 "Mira": "/ˈmiːrɑː/"
+"HUMAIN's": "/hjuːˈmeɪnz/"
 "HUMAIN": "/huːˈmeɪn/"
 "Mohammad Al Gergawi": "/muˈhæmæd æl ɡɝˈɡɑːwi/"
 
@@ -22,7 +23,7 @@
 "Hamad Bin Khalifa": "/ˈhæmæd bɪn kæˈliːfə/"
 "Preslav Nakov": "/ˈprɛslɑːv ˈnɑːkɑːf/"
 "Khazna": "/ˈkæznə/"
-"Salalah": "/səˈlɑːlə/"
+"Salalah": "/sæˈlɑːlæ/"
 "Dammam": "/dæˈmæm/"
 "NEOM": "/ˈniːɑːm/"
 "Oxagon": "/ˈɑːksəɡɑːn/"
@@ -104,3 +105,5 @@
 
 # W51-en draft (2026-12-18): x10 heard «Devin» as "Devon"
 "Devin": "/ˈdɛvɪn/"
+# S2E5-en draft, 2026-12-21: heard as "chi", "Salada" and "who mains"
+"Qai": "/kaɪ/"
