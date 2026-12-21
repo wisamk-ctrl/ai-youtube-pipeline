@@ -435,6 +435,6 @@ def test_a_series_episode_lists_the_earlier_ones_and_the_weekly_link():
             {"ep": 6, "title_en": "Rules", "title_ar": "ج"}]}}}}
     en = series_lines({"series_badge": "AI IN THE GULF · EP 6"}, cfg, "en")
     assert "- Sovereign AI: https://youtu.be/a" in en and "- Data centres: https://youtu.be/c" in en
-    assert en[-1] == "The weekly AI news episodes: https://www.youtube.com/@x"
+    assert en[-1] == "The weekly AI news episodes, on the channel: https://www.youtube.com/@x"
     first = series_lines({"series_badge": "AI IN THE GULF · EP 4"}, cfg, "ar")
     assert not any(line.startswith("- ") for line in first)

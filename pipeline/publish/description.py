@@ -242,17 +242,16 @@ def series_lines(plan: dict[str, Any], cfg: dict[str, Any], lang: str = "ar", li
     name, about = info.get("name_en" if en else "name_ar", ""), info.get("about_en" if en else "about_ar", "")
     if not name:
         return []
-    ep, total = int(m.group("ep")), info.get("episodes")
+    ep = int(m.group("ep"))
     channel = str(cfg.get("social", {}).get("channel_url") or p.get("channel_url") or "").rstrip("/")
     link = link or info.get("playlist_en" if en else "playlist_ar") or (f"{channel}/playlists" if channel else "")
     if en:
-        place = f"episode {ep} of {total}" if total else f"episode {ep}"
-        out = [f"This video is {place} in the series \"{name}\"" + (f": {about}." if about else ".")]
+        # No episode number or count (founder 2026-12-20: "we might want to add stuff later").
+        out = [f"This video is part of the series \"{name}\"" + (f": {about}." if about else ".")]
         if link:
             out.append(f"Watch the whole series, including the episodes already out: {link}")
     else:
-        place = f"الحلقة {ep} من {total}" if total else f"الحلقة {ep}"
-        out = [f"هذا الفيديو هو {place} من سلسلة «{name}»" + (f": {about}." if about else ".")]
+        out = [f"هذا الفيديو جزء من سلسلة «{name}»" + (f": {about}." if about else ".")]
         if link:
             out.append(f"شاهدوا السلسلة كاملة، مع الحلقات التي صدرت: {link}")
     return out + earlier_lines(info, ep, cfg, lang)
@@ -275,7 +274,8 @@ def earlier_lines(info: dict[str, Any], ep: int, cfg: dict[str, Any], lang: str 
     weekly = p.get("weekly_url_en" if en else "weekly_url_ar") or str(
         cfg.get("social", {}).get("channel_url") or p.get("channel_url") or "").rstrip("/")
     if weekly:
-        out.append(f"The weekly AI news episodes: {weekly}" if en else f"الحلقات الأسبوعية لأخبار الذكاء الاصطناعي: {weekly}")
+        out.append(f"The weekly AI news episodes, on the channel: {weekly}" if en
+                   else f"الحلقات الأسبوعية لأخبار الذكاء الاصطناعي، على القناة: {weekly}")
     return out
 
 

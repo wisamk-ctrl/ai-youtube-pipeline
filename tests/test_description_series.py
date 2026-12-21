@@ -16,14 +16,14 @@ def test_the_series_line_follows_the_hook_and_points_to_the_channel():
     plan = {"cold_open_hook_en": "Hook.", "series_badge": "AI IN THE GULF · EP 6"}
     out = d.build_description(plan, [], CFG, lang="en").splitlines()
     assert out[0] == "Hook."                                    # the first line stays the episode's own
-    assert 'This video is episode 6 of 7 in the series "AI in the Gulf": who is building AI in the Gulf.' in out
+    assert 'This video is part of the series "AI in the Gulf": who is building AI in the Gulf.' in out
     assert ("Watch the whole series, including the episodes already out: "
             "https://www.youtube.com/@AIThisWeekME/playlists") in out
 
 
 def test_arabic_uses_the_arabic_name_and_the_series_playlist_when_it_has_a_link():
     lines = d.series_lines({"series_badge": "ai in the gulf · ep 2"}, CFG, "ar")
-    assert lines[0] == "هذا الفيديو هو الحلقة 2 من 7 من سلسلة «الذكاء الاصطناعي في الخليج»: من يبني الذكاء الاصطناعي في الخليج."
+    assert lines[0] == "هذا الفيديو جزء من سلسلة «الذكاء الاصطناعي في الخليج»: من يبني الذكاء الاصطناعي في الخليج."
     assert lines[1].endswith("https://youtube.com/playlist?list=PLar")
 
 

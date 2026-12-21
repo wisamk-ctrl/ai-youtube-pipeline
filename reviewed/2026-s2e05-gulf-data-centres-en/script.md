@@ -121,7 +121,7 @@ The company describes the project as a 1-gigawatt cluster, a group of AI computi
 That cluster sits inside a much bigger plan, the 5-gigawatt UAE-US AI Campus.
 [Visual: number about 10 square miles | Campus area, per G42]
 G42, the Abu Dhabi technology group, said in 2025 that the campus covers about 10 square miles.
-[Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
+[Visual: stock solar panel farm in the desert]
 It says the campus will be powered by nuclear, solar and natural gas. [Pause]
 
 [Visual: list Who does what | Builds: G42, through Khazna | Operates: OpenAI and Oracle]
@@ -562,7 +562,7 @@ So where the power comes from, and what it costs, shapes where sites are built.
 
 [Visual: title Enormous plans]
 Two: the Gulf's plans are enormous.
-[Visual: stock huge data center campus at night, aerial]
+[Visual: number 5 gigawatts | The UAE-US AI campus]
 They include a 5-gigawatt campus in the UAE. [Pause]
 [Visual: number 6.6 gigawatts | HUMAIN's 2034 target]
 In Saudi Arabia, HUMAIN's May 2025 target reached 6.6 gigawatts by 2034.
