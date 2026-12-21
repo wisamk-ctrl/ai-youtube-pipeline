@@ -922,8 +922,13 @@
    "twin": "2026-12-21-brk-openai-agents-wedding-shutdown-ar"
   },
   "anthropic launches two new ai models  claude opus 5 6 and claude sonnet 5 6": {
-   "at": "2026-12-21T20:49+00:00",
+   "at": "2026-12-21T22:48+00:00",
    "title": "Anthropic launches two new AI models, Claude Opus 5.6 and Claude Sonnet 5.6",
+   "skipped": true
+  },
+  "introducing openai voyager": {
+   "at": "2026-12-21T22:48+00:00",
+   "title": "Introducing OpenAI Voyager",
    "skipped": true
   }
  }
