@@ -794,6 +794,11 @@ publish:
       episodes: 7
       playlist_en: "https://www.youtube.com/playlist?list=PLBwaRPUWmsyA"
       playlist_ar: "https://www.youtube.com/playlist?list=PLKHK6q2XWoRY"
+      # In release order (founder 2026-12-21): an episode's description lists the ones before it, each with its link.
+      released:
+        - {ep: 4, title_en: "Sovereign AI", title_ar: "الذكاء الاصطناعي السيادي", url_en: "https://youtu.be/pNq31I-gyOw", url_ar: "https://youtu.be/yHl2aeQ2C6Y"}
+        - {ep: 5, title_en: "Gulf data centres", title_ar: "مراكز البيانات في الخليج", url_en: "https://youtu.be/F-tgBjSeS3s", url_ar: "https://youtu.be/lZ3JjIuYjNk"}
+        - {ep: 6, title_en: "AI rules in the Gulf", title_ar: "قوانين الذكاء الاصطناعي في الخليج"}
     "AI EXPLAINED":
       name_en: "AI Explained"
       name_ar: "الذكاء الاصطناعي ببساطة"

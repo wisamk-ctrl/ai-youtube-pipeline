@@ -423,3 +423,18 @@ def test_an_arabic_episodes_english_title_says_arabic():
     assert marked({"snippet": {"defaultLanguage": "ar"}, "localizations": new}) is None          # already marked
     assert marked(dict(video, snippet={"defaultLanguage": "en"})) is None                         # an English video
     assert marked({"snippet": {"defaultLanguage": "ar"}}) is None                                 # no translation
+
+
+def test_a_series_episode_lists_the_earlier_ones_and_the_weekly_link():
+    """Founder 2026-12-21: the presenter says the links are below, so each earlier episode is listed with its link."""
+    from pipeline.publish.description import series_lines
+    cfg = {"publish": {"channel_url": "https://www.youtube.com/@x", "series": {"AI IN THE GULF": {
+        "name_en": "AI in the Gulf", "name_ar": "س", "released": [
+            {"ep": 4, "title_en": "Sovereign AI", "title_ar": "أ", "url_en": "https://youtu.be/a", "url_ar": "https://youtu.be/b"},
+            {"ep": 5, "title_en": "Data centres", "title_ar": "ب", "url_en": "https://youtu.be/c", "url_ar": "https://youtu.be/d"},
+            {"ep": 6, "title_en": "Rules", "title_ar": "ج"}]}}}}
+    en = series_lines({"series_badge": "AI IN THE GULF · EP 6"}, cfg, "en")
+    assert "- Sovereign AI: https://youtu.be/a" in en and "- Data centres: https://youtu.be/c" in en
+    assert en[-1] == "The weekly AI news episodes: https://www.youtube.com/@x"
+    first = series_lines({"series_badge": "AI IN THE GULF · EP 4"}, cfg, "ar")
+    assert not any(line.startswith("- ") for line in first)

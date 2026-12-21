@@ -22,6 +22,13 @@ Three are in the UAE alone. [Pause]
 [On-Screen Text: Recorded 29 December 2026]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
+[Visual: title The series: AI in the Gulf]
+This episode is part of the series AI in the Gulf: episodes on who is building AI in our region, and with what money, chips, models and rules.
+[Visual: list The series so far | Sovereign AI | Data centres | Today: the rules]
+We've already covered sovereign AI and data centres. Today: the rules.
+[Visual: stock low glide down desert highway into a shimmering mirage]
+Links to the earlier episodes are in the description below, one by one, along with a link to our weekly AI news episodes.
+
 [Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
 By the end, you'll have a clear map of the Gulf's AI and data rules.
 [Visual: title Information, not legal advice]

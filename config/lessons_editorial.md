@@ -150,11 +150,18 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
 - **No padding.** Cut fillers that add no fact: «باختصار»، «لحالك»، «تبعه» where the line reads without them.
   «بناء بيتك بياخد وقت أطول» beat «لمّا تبني بيتك لحالك، بياخد وقت أطول». The shorter line won every close call.
 
-## Evergreen series (founder 2026-12-17)
-- **The sign-off names the series.** In an evergreen episode, the line before the like-and-subscribe ask says the
-  episode is part of its series, by name, and that the whole series is on the channel (wording in
-  `config/monetisation_playbook.md`). It is never said at the start: half the viewers leave before the first story
-  when the opening runs long (`data/dashboard/first_minute.md`). The description carries the same, with the playlist.
+## Evergreen series (founder 2026-12-21, replaces the 17 December rule)
+- **Say what the series is, right after the welcome.** Every evergreen episode, Arabic and English, carries a short
+  segment after the host's welcome: the series by name and what it covers; what earlier episodes already covered;
+  today's topic; and that the links to each earlier episode, and to the weekly news episodes, are in the description
+  below. The founder: "very important for people to hear in the first few seconds". Keep it to about 15 seconds.
+- **No episode count.** Never say or show how many episodes the series has ("seven episodes", "5 of 7"): the series
+  may grow.
+- **Footage inside it.** One on-topic clip among its cards, never three cards in a row.
+- **The description keeps the promise.** `publish.series.<SERIES>.released` in `config/settings.yaml` lists the
+  released episodes in order with their links; add each episode when it is uploaded. The description then lists the
+  earlier ones one by one, with the weekly link (`earlier_lines` in `pipeline/publish/description.py`).
+- The 17 December rule (the series named only at the sign-off, never at the start) no longer holds.
 
 ## Story handovers (founder 2026-12-19, every episode, Arabic and English)
 - **Say out loud that a new story starts, and number it.** Each story opens with a line that names it and its

@@ -2109,3 +2109,18 @@ Merged together for one review, two faults appeared that no single branch had.
   `tests/test_visual_edit.py::test_a_third_card_in_a_row_is_sent_back_once_and_flagged_in_the_shot_list` pins it.
 - **Lesson:** a rule the plan never states cannot be kept by the planner; and count what the viewer sees (cards
   on one plate), not the kinds the plan names.
+
+## 2026-12-21: the series is introduced at the start of every evergreen episode
+- **What happened:** reviewing S2E5 and S2E6, the founder asked for a segment after the welcome saying what the series
+  is, what was already covered, and that links to each earlier episode and to the weekly news are below. This replaces
+  the 17 December rule that named the series only at the sign-off. He also ruled out stating how many episodes the
+  series has.
+- **Now enforced by:** the rule in `config/lessons_editorial.md` (Evergreen series). The description lists the earlier
+  episodes and the weekly link from `publish.series.<SERIES>.released` (`earlier_lines`, pinned by
+  `tests/test_packaging.py::test_a_series_episode_lists_the_earlier_ones_and_the_weekly_link`).
+- **Not yet done:** the description still says "episode N of 7"; the weekly link is the channel page until the weekly
+  playlist's own link is set (`publish.weekly_url_ar` / `weekly_url_en`); the evergreen scripts not yet voiced have no
+  segment.
+- **Lesson (stock footage):** `stock-diag` says a search is usable when clips pass the metadata rules, but the render
+  drops clips again after download (green screen). A search with fewer than about five passing clips can still end
+  as a blank shot; prefer a library clip, or a search with many candidates.

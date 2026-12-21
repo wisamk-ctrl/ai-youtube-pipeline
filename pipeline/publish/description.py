@@ -255,6 +255,27 @@ def series_lines(plan: dict[str, Any], cfg: dict[str, Any], lang: str = "ar", li
         out = [f"هذا الفيديو هو {place} من سلسلة «{name}»" + (f": {about}." if about else ".")]
         if link:
             out.append(f"شاهدوا السلسلة كاملة، مع الحلقات التي صدرت: {link}")
+    return out + earlier_lines(info, ep, cfg, lang)
+
+
+def earlier_lines(info: dict[str, Any], ep: int, cfg: dict[str, Any], lang: str = "ar") -> list[str]:
+    """The episodes of the series released before this one, each with its own link, then the weekly news link
+    (founder 2026-12-21: the presenter says "the links are below", so each earlier episode is listed one by one, with
+    a link to the weekly episodes). `released` in the series' settings is in release order; the episodes listed
+    before this one are its earlier episodes. [] when the series lists none."""
+    en = lang == "en"
+    rows = info.get("released") or []
+    at = next((i for i, r in enumerate(rows) if int(r.get("ep", -1)) == ep), len(rows))
+    before = [r for r in rows[:at] if r.get("url_en" if en else "url_ar")]
+    out: list[str] = []
+    if before:
+        out.append("Earlier episodes in this series:" if en else "الحلقات السابقة من السلسلة:")
+        out += [f"- {r.get('title_en' if en else 'title_ar', '')}: {r['url_en' if en else 'url_ar']}" for r in before]
+    p = cfg.get("publish", {})
+    weekly = p.get("weekly_url_en" if en else "weekly_url_ar") or str(
+        cfg.get("social", {}).get("channel_url") or p.get("channel_url") or "").rstrip("/")
+    if weekly:
+        out.append(f"The weekly AI news episodes: {weekly}" if en else f"الحلقات الأسبوعية لأخبار الذكاء الاصطناعي: {weekly}")
     return out
 
 
