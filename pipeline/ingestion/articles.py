@@ -117,6 +117,7 @@ def enrich(items: list[NewsItem], opts: dict[str, Any]) -> int:
     max_chars = int(opts.get("max_chars", 2500))
     gained = 0
     misses: dict[str, list[str]] = {}
+    second: list[NewsItem] = []          # resolved but no text: a real-browser fetch may still read them
     for item in items[:cap]:
         try:
             target = resolve_google_news(item.url, timeout)
@@ -130,12 +131,60 @@ def enrich(items: list[NewsItem], opts: dict[str, Any]) -> int:
                 gained += 1
             else:
                 misses.setdefault("no text", []).append(_domain(target))
+                second.append(item)
         except Exception as exc:  # noqa: BLE001 — paywall, 403, timeout: the headline stays
             log.debug("Article fetch failed for %s: %s", item.url, exc)
             misses.setdefault(miss_reason(exc), []).append(_domain(item.url))
+            if not _is_google(item.url) and miss_reason(exc) != "http 401":   # 401: a paywall, no fetcher helps
+                second.append(item)
     log.info("Articles: %d of %d Google News items now carry article text", gained, min(len(items), cap))
     if misses:
         log.info("Article misses: %s", miss_summary(misses))
+    if second:
+        gained += browser_fetch(second, opts.get("tinyfish") or {}, max_chars)
+    return gained
+
+
+# ── Real-browser fallback (founder 2026-12-21) ───────────────────────────────
+# Half of the pages missed above are blocked (403) or built by script (no text), above all our regional sources:
+# WAM, SPA, Arab News, Al Arabiya, Arabian Business (news-watch logs 18-21 Dec). TinyFish's fetch renders the page in
+# a browser and read 4 of 5 of them in a test; it costs $0.001 a page past a free daily allowance.
+TINYFISH_FETCH = "https://api.fetch.tinyfish.ai/"
+TINYFISH_ENV = "TINYFISH_API_KEY"
+
+
+def browser_fetch(items: list[NewsItem], opts: dict[str, Any], max_chars: int, http=requests) -> int:
+    """Read the pages the plain fetch missed through TinyFish, 10 URLs a request, at most `max_per_run`.
+    Returns how many items gained text; never raises."""
+    import os
+    key = os.environ.get(TINYFISH_ENV, "").strip()
+    if not key or not opts.get("enabled", True) or os.environ.get("NO_SPEND"):
+        return 0
+    todo = items[:int(opts.get("max_per_run", 40))]
+    by_url = {i.url: i for i in todo}
+    gained, failed = 0, 0
+    for n in range(0, len(todo), 10):
+        batch = [i.url for i in todo[n:n + 10]]
+        try:
+            r = http.post(TINYFISH_FETCH, headers={"X-API-Key": key, "Content-Type": "application/json"},
+                          json={"urls": batch, "format": "markdown",
+                                "purpose": "Read news articles to fact-check an AI news show's script"},
+                          timeout=float(opts.get("timeout_s", 90)))
+            r.raise_for_status()
+            data = r.json()
+        except Exception as exc:  # noqa: BLE001 — the headlines stay
+            log.warning("TinyFish fetch failed for %d pages: %s", len(batch), str(exc)[:200])
+            failed += len(batch)
+            continue
+        for res in data.get("results", []):
+            item = by_url.get(res.get("url")) or by_url.get(res.get("final_url"))
+            text = truncate(" ".join(p.strip() for p in str(res.get("text") or "").split("\n") if len(p.strip()) >= 40),
+                            max_chars)
+            if item and len(text) > len(item.summary) + 80:
+                item.summary = text
+                gained += 1
+        failed += len(data.get("errors", []))
+    log.info("Articles: %d of %d missed pages read by TinyFish (%d failed)", gained, len(todo), failed)
     return gained
 
 

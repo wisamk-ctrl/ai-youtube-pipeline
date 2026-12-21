@@ -41,8 +41,11 @@ what is queued and released.
   Interim read (34 news-watch runs, 18-21 Dec): 979 of 2,104 fetched (47%). Misses: blocked (403) 23%, page without
   text 21%, unresolved 4%, paywall (401 or a known paywall) under 10%. The biggest losses are our regional sources:
   WAM and SPA (no text in every run: script-built pages), Arab News and Al Arabiya (403), Arabian Business (405).
-  So most misses are recoverable by a real-browser fetch, not lost to paywalls. Next: a free-tier Firecrawl test on
-  the top missed pages once the founder adds `FIRECRAWL_API_KEY`, before any paid plan.
+  So most misses are recoverable by a real-browser fetch, not lost to paywalls. Decision (2026-12-21): TinyFish, not
+  Firecrawl. It is already connected, read 4 of 5 missed regional pages in a test (SPA, Arab News, Al Arabiya,
+  Arabian Business; WAM still empty), and costs $0.001 a page past a free daily allowance, against Firecrawl's $19 a
+  month. It runs as a fallback for the misses only (at most 40 a run, never a 401 paywall) once the founder adds the
+  `TINYFISH_API_KEY` secret (agent.tinyfish.ai/api-keys). Then read the `missed pages read by TinyFish` log line.
 - **Illustration look (founder 2026-12-20): miniature architectural model, limestone and brass.** Recraft drawings
   step away from the violet-and-gold look, which read as AI art. Recipe: a precise miniature physical model on a
   table, carved limestone with brushed brass and dark walnut, shallow depth of field, soft morning daylight; no
