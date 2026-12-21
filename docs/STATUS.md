@@ -38,13 +38,19 @@ what is queued and released.
   (`no text` = paywall or script-built page, `http 403` = blocked, `unresolved`, `timeout`). After a week of logs:
   if blocked and script-built pages outside paywalls are a large share, trial Firecrawl for those misses only
   (about $19 a month for 5,000 pages); paywalls stay out of reach either way.
+  Interim read (34 news-watch runs, 18-21 Dec): 979 of 2,104 fetched (47%). Misses: blocked (403) 23%, page without
+  text 21%, unresolved 4%, paywall (401 or a known paywall) under 10%. The biggest losses are our regional sources:
+  WAM and SPA (no text in every run: script-built pages), Arab News and Al Arabiya (403), Arabian Business (405).
+  So most misses are recoverable by a real-browser fetch, not lost to paywalls. Next: a free-tier Firecrawl test on
+  the top missed pages once the founder adds `FIRECRAWL_API_KEY`, before any paid plan.
 - **Illustration look (founder 2026-12-20): miniature architectural model, limestone and brass.** Recraft drawings
   step away from the violet-and-gold look, which read as AI art. Recipe: a precise miniature physical model on a
   table, carved limestone with brushed brass and dark walnut, shallow depth of field, soft morning daylight; no
   text, logos, flags, people or real landmarks (avoid domes). Exploration uses only Recraft's free daily credits
   (30, reset about 08:30 UTC) through the connector, and never the paid balance. Free-plan images are for choosing,
   never published. Next: day 3 tests the style on five subjects (lawsuit, outage, controls, data-centre deal, AI
-  agent) when the founder writes "Recraft day 3". The pipeline default is already this recipe (`visuals.illustrations.
+  agent): done 2026-12-21 on six subjects, one consistent look; processes need a named mechanism and "capsule" reads
+  as a pill (both now in the director prompt). The pipeline default is already this recipe (`visuals.illustrations.
   recipe: miniature`, V4.1 Pro raster, 2K PNG, $0.21 a drawing, at most 12 a render), so no episode gets the rejected
   violet drawings. Paid balance after tests: about 7,580 units.
 - **Arabic models blind test** (`experiments/arabic_models/2026-12-16/RESULTS.md`). Round 1: Claude 16 lines, Jais 3

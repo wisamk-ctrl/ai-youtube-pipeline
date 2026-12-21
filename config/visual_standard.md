@@ -116,7 +116,8 @@ shot-list check enforces its numbers. Change it here only.
   2026-12-18; look chosen 2026-12-20 over violet-and-gold drawings, which read as generic AI art), e.g.
   `[Visual: illustration a row of small server cabinets where one stands open with its lights off]`. No real person,
   company, logo, flag, landmark or written word; never a figure (a number card shows those). For ideas footage
-  cannot film; 3 to 8 an episode, never two in a row.
+  cannot film; 3 to 8 an episode, never two in a row. Describe a physical mechanism for a process, and write
+  "glass sphere" or "sealed box", not "capsule", which comes out as a medicine pill (free test 2026-12-21).
 - `[Corner: <same forms as Visual>]` — that visual with the presenter in the corner circle (full-screen while the circle is off).
 Each marker sits on its own line directly before the sentence where the shot starts. A shot
 lasts until the next shot marker.
