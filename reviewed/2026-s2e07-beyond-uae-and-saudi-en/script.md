@@ -29,7 +29,7 @@ First stop: Qatar, which writes big cheques and also builds its own Arabic model
 
 [Visual: stock research laboratory team]
 Qatar's national AI strategy started in a research lab.
-[Visual: stock research team discussing a plan around a table]
+[Visual: title October 2019: QCRI's blueprint, announced by the government]
 The Qatar Computing Research Institute, or QCRI, wrote the blueprint, and the government announced it in October 2019. [Pause]
 [Visual: title Written jointly: a government and a research institute]
 The ministry called it the first strategy of its kind written jointly by a government and a research institute.
@@ -44,7 +44,7 @@ The consultancy PwC says Qatar now aims to become a leading regional AI hub by 2
 
 [Visual: number 9 billion riyals | Qatar digital incentive package, May 2024]
 In May 2024, His Excellency Mohammed bin Ali Al Mannai, Qatar's Minister of Communications and Information Technology, pointed to a digital incentive package of 9 billion riyals. [Pause]
-[Visual: stock startup team office]
+[Visual: number 1 billion dollars | Fund for regional entrepreneurs]
 He also cited a fund of one billion dollars for regional entrepreneurs.
 
 [Pause]
@@ -134,7 +134,7 @@ Qatar also rents global capacity. PwC cites Microsoft's 2024 expansion of its Qa
 As of October 2026, ministry figures cited by PwC showed thousands of active users of Microsoft's Copilot assistant. [Pause]
 [Visual: number 96 | AI agent use cases]
 The same figures counted 96 AI agent use cases.
-[Visual: stock GPU servers being installed in racks]
+[Visual: title Azure OpenAI services in Qatar, running on GPUs]
 PwC also cites Azure OpenAI services brought to Qatar with the ministry, running on GPUs, the chips that power AI.
 [Visual: number 26 megawatts | Syntys operational IT capacity in Qatar, 2026]
 Local capacity is growing too. PwC says Syntys, Ooredoo's data-centre business, reported 26 megawatts of operating IT capacity in Qatar. [Pause]
@@ -428,7 +428,7 @@ It has 16 actions under four pillars: Recognise, Benefit, Produce and Govern.
 
 [Visual: number at least one gigawatt | Türkiye AI and data-centre capacity target]
 It targets at least one gigawatt of AI and data-centre capacity.
-[Visual: stock electricity cables feeding a data center]
+[Visual: title A gigawatt: how much electricity data centres can draw]
 Like the megawatts we met in Qatar, a gigawatt measures how much electricity those data centres can draw.
 [Visual: source 5a8eee9d7b]
 It also targets at least 10 billion dollars of mainly private investment.
@@ -557,7 +557,7 @@ And by 2030, Morocco wants to train 100,000 new people a year in AI and other di
 
 [Visual: title The scorecard]
 So, the scorecard. [Pause]
-[Visual: stock investment fund office towers in a Gulf city]
+[Visual: title Capital: Qatar and Kuwait]
 Capital: Qatar and Kuwait use wealth funds to buy into computing power.
 [Visual: stock policy papers signed on a government desk]
 Rules: Bahrain writes policy first.
@@ -610,7 +610,7 @@ Some lead with capital, some with rules, some with models or skills.
 
 [Visual: title Rent and build]
 Two: several mix both.
-[Visual: stock AI model training on GPU clusters in a data center]
+[Visual: title Rent global compute, build models in your own language]
 They rent global compute, and they build their own models in their own language and dialects.
 
 [Pause]

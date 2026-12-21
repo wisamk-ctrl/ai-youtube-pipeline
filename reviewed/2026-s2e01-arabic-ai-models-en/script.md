@@ -93,7 +93,7 @@ One Arabic word can carry what English spreads across several words, so a tokeni
 
 [Visual: title An illustration, not a measurement]
 An illustration, not a measurement. Picture a cashier who only stocks big banknotes in one currency.
-[Visual: generated a few large glowing blocks entering a neural network, slow push-in]
+[Visual: title Pay in English: a few big notes]
 Pay in English, and the bill is settled in a few big notes. [Pause]
 [Visual: generated a long line of many tiny glowing blocks entering a neural network]
 Pay in Arabic, and the cashier counts it out in small coins. More pieces, more time, more cost. [Pause]
@@ -122,7 +122,7 @@ Last, measurement. A benchmark is a standard test for models. [Pause]
 The organisers of the Open Arabic LLM Leaderboard say many early Arabic benchmarks "were direct translations from English."
 [Visual: title Version two: machine-translated tasks removed]
 So their second version removed machine-translated tasks.
-[Visual: stock exam paper with multiple choice questions]
+[Visual: title A translated test checks a translation]
 Why does that matter? A translated test checks whether a model understands a translation of an English question.
 [Visual: stock students sitting a written exam in a hall]
 It does not check Arabic as people really write it. [Pause]
@@ -286,7 +286,7 @@ Part three: Saudi Arabia, ALLaM and HUMAIN Chat.
 [Visual: title Riyadh: from a research lab to a consumer app]
 Next, Riyadh: from a research lab to a consumer app. [Pause]
 
-[Visual: stock research team computers]
+[Visual: title ALLaM: built by the National Center for AI at SDAIA]
 ALLaM is developed by the National Center for AI at SDAIA, the Saudi Data and AI Authority.
 [Visual: source 14e0232f94]
 Its paper appeared in July 2024. [Pause]
@@ -330,7 +330,7 @@ At launch in August 2025, it came on the web, iPhone and Android, first in Saudi
 
 [Pause]
 
-[Visual: stock bank employees working at computers]
+[Visual: title For a bank or a ministry: the line to notice]
 And for a bank or a ministry, this is the line to notice.
 [Visual: stock data center server racks]
 HUMAIN says the service runs entirely on its own infrastructure inside the Kingdom of Saudi Arabia. [Pause]

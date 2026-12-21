@@ -127,7 +127,7 @@ Amin's ambition, as he told CNBC: "We want to be the third-largest AI provider i
 [Visual: title Part 2 of 6: The deal sheet]
 Part two: the deal sheet.
 
-[Visual: stock business team meeting]
+[Visual: title Chips announced vs chips approved]
 Next, the partners, and the gap between chips announced and chips approved.
 
 [Pause]
@@ -199,7 +199,7 @@ For a Saudi ministry or bank already on Microsoft, that is how ALLaM could arriv
 
 [Pause]
 
-[Visual: stock telecom data center exterior]
+[Visual: number 1 gigawatt | HUMAIN and Center3 joint venture, starting at 250 megawatts]
 HUMAIN also has a joint venture with Center3, the data centre arm of the Saudi telecoms group stc, for up to 1 gigawatt, starting at 250 megawatts.
 
 [Pause]
@@ -246,7 +246,7 @@ Start with the base. Official Saudi data cited by Fortune puts national data cen
 By early 2026, it had reached 467 megawatts.
 [Visual: title Almost seven times in five years]
 That's almost seven times in five years. [Pause]
-[Visual: stock aerial view of a data center campus under construction]
+[Visual: number 1.9 gigawatts | HUMAIN's earlier 2030 target]
 Yet HUMAIN's earlier 2030 target alone, 1.9 gigawatts, is about four times that again.
 
 [On-Screen Text: HUMAIN targets: 1.9 GW (earlier) | up to 3 GW by 2030 (owners, Nov 2026) | ~6 to 6.6 GW by 2034]
@@ -285,7 +285,7 @@ On the Red Sea coast, DataVolt, a Saudi data-centre developer, plans a 1.5 gigaw
 NEOM says DataVolt's initial investment of 5 billion dollars funds phase one, with the aim of running entirely on renewable energy.
 [Visual: source 72fb6c1a00]
 HUMAIN agreed to develop about 100 megawatts of the campus's first phase, due in 2028. [Pause]
-[Visual: stock cloud servers in a data hall]
+[Visual: number 50 megawatts | Nebius, preliminary framework]
 Nebius, an AI cloud company, signed a preliminary framework for up to 50 megawatts.
 [Visual: source 72fb6c1a00]
 One caution on that site. Reuters notes that NEOM's plans have been scaled back amid cost overruns.
@@ -334,7 +334,7 @@ Debt is arriving too.
 HUMAIN signed 2.5 billion riyals of financing with the National Infrastructure Fund, including a chip facility of about 25 megawatts. [Pause]
 [Visual: source e51ed4176f]
 The larger part, up to 1.4 billion riyals, pays for substations, transmission lines and grid connections.
-[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
+[Visual: title Before the chips: a grid connection]
 That's the unglamorous part: before a single chip runs, the site has to be wired into the grid.
 [Visual: stock empty plots of desert land marked for construction]
 DCD also says HUMAIN holds more than 200 plots of land for potential data centres.
@@ -366,7 +366,7 @@ This next part is my personal view, and nothing here is investment advice.
 I've watched this region sign big partnerships for most of my career, and I'm proud to see Riyadh at the centre of a deal sheet like this. [Pause]
 [Visual: title NVIDIA, AMD, AWS, Qualcomm, Microsoft]
 HUMAIN has signed with NVIDIA, AMD, AWS, Qualcomm and Microsoft in about eighteen months. [Pause]
-[Visual: stock data center construction blueprint, digital animation]
+[Visual: title A signed partnership is where the work starts]
 But in my experience, a signed partnership is where the work starts. The scorecard I'd watch is simpler.
 [Visual: stock power switchgear in a data center]
 How many megawatts are switched on?
@@ -406,7 +406,7 @@ In August 2025, HUMAIN launched HUMAIN Chat on web, iOS and Android.
 It runs on ALLaM 34B and is hosted end to end inside the kingdom.
 [Visual: number more than 120 | AI specialists who built ALLaM 34B, per HUMAIN]
 Look at the team behind it. HUMAIN says more than 120 AI specialists built the model, 35 of them with PhDs. [Pause]
-[Visual: stock small team of engineers reviewing code together]
+[Visual: number 120 specialists | The scarce part of this story]
 Hold on to that number. A team of 120 specialists is the scarce part of this story, as you'll see in a moment.
 
 [Pause]
@@ -442,7 +442,7 @@ Three bodies ran it together: the education ministry, the human resources minist
 Of those who registered, 52 per cent were women.
 [Visual: number 70 per cent | of SAMAI participants were employees]
 Seven in ten participants were already employees. The rest were students.
-[Visual: stock office workshop team]
+[Visual: title Upskilling: training people already in jobs]
 So most of the training went to people already in jobs: upskilling, in the jargon.
 [Visual: number 50 per cent | hiring gap in AI roles]
 Yet Saudi Arabia's human resources minister has said AI roles face a 50 per cent hiring gap. [Pause]

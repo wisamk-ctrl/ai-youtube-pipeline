@@ -93,7 +93,7 @@
 
 [Visual: title مثال للتوضيح، وليس قياساً]
 هاد مثال للتوضيح، مش قياس. تخيّلوا كاشير ما عنده إلا ورقات مصاري كبيرة، وبعملة وحدة.
-[Visual: generated a few large glowing blocks entering a neural network, slow push-in]
+[Visual: title الدفع بالإنجليزية: أوراق نقدية كبيرة]
 إذا دفعت بالإنجليزي، الحساب بيخلص بكم ورقة كبيرة. [Pause]
 [Visual: generated a long line of many tiny glowing blocks entering a neural network]
 وإذا دفعت بالعربي، الكاشير بيعدّها فراطة، قطعة قطعة. قطع أكتر، ووقت أكتر، وكلفة أكتر. [Pause]
@@ -122,7 +122,7 @@
 المنظّمين تبع لوحة الترتيب العربية المفتوحة{Open Arabic LLM Leaderboard} بيقولوا إنه كتير من اختبارات العربي الأولى كانت مترجمة ترجمة مباشرة من الإنجليزي.
 [Visual: title الإصدار الثاني: حذف المهام المترجمة آلياً]
 عشان هيك، بنسختهم التانية شالوا الاختبارات المترجمة بالآلة.
-[Visual: stock exam paper with multiple choice questions]
+[Visual: title الاختبار المترجَم يفحص ترجمة]
 طيب، ليش هاد بيفرق؟ الاختبار المترجم بيفحص إذا الموديل فاهم ترجمة لسؤال إنجليزي.
 [Visual: stock students sitting a written exam in a hall]
 ما بيفحص العربي زي ما الناس بتكتبه فعلاً. [Pause]
@@ -286,7 +286,7 @@
 [Visual: title الرياض: من مختبر أبحاث إلى تطبيق للناس]
 ومن أبوظبي للرياض: من مختبر أبحاث، لتطبيق بإيد الناس. [Pause]
 
-[Visual: stock research team computers]
+[Visual: title علّام: يطوّره المركز الوطني للذكاء الاصطناعي في سدايا]
 علّام{ALLaM} بيطوّره المركز الوطني للذكاء الاصطناعي بسدايا{SDAIA}، الهيئة السعودية للبيانات والذكاء الاصطناعي.
 [Visual: source 14e0232f94]
 والورقة البحثية تبعه طلعت بتموز 2024. [Pause]
@@ -330,7 +330,7 @@
 
 [Pause]
 
-[Visual: stock bank employees working at computers]
+[Visual: title للبنوك والوزارات: الجملة الأهم]
 وإذا بتشتغل ببنك أو بوزارة، هاي الجملة اللي بتستاهل تنتبهلها.
 [Visual: stock data center server racks]
 هيوماين بتقول إنه الخدمة شغّالة بالكامل على بنيتها التحتية، جوّا المملكة العربية السعودية. [Pause]
