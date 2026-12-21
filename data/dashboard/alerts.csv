@@ -1,1 +1,2 @@
 level,message,link
+bad,The news-watch job failed on its last run (2026-12-21 18:42 UTC),https://github.com/wisamk-ctrl/ai-youtube-pipeline/actions/workflows/news-watch.yml
