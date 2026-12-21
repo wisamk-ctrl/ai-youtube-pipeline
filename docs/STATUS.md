@@ -48,7 +48,8 @@ what is queued and released.
   `TINYFISH_API_KEY` secret (agent.tinyfish.ai/api-keys). Then read the `missed pages read by TinyFish` log line.
   Live 2026-12-21 (key added; first run): TinyFish read 24 of the 28 missed pages it was sent, so the run read 55 of
   61 articles (90%) against 31 (51%) before. Firecrawl's free tier (1,000 pages a month) is the last resort for what
-  TinyFish still misses, 2 pages a run, regional first; it starts once the founder adds `FIRECRAWL_API_KEY`.
+  TinyFish still misses, 2 pages a run, regional first. Key added 2026-12-21; first run: Firecrawl read 2 of 2 WAM
+  pages, so the run read 59 of 61 articles (97%). The only pages left out are paywalls (401) and a few blocked sites.
 - **Illustration look (founder 2026-12-20): miniature architectural model, limestone and brass.** Recraft drawings
   step away from the violet-and-gold look, which read as AI art. Recipe: a precise miniature physical model on a
   table, carved limestone with brushed brass and dark walnut, shallow depth of field, soft morning daylight; no
