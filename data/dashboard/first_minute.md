@@ -10,7 +10,7 @@ Data from YouTube's retention curves for our own episodes, not instructions. Use
 | UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed | English | 18 | 13:46 | 52% | 18% | 9% | 0:36 | 18% |
 | حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على | Arabic | 42 | 7:48 | 58% | 55% | 29% | 0:32 | 58% |
 | GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and | English | 21 | 8:37 | 47% | 46% | 34% | 0:35 | 46% |
-| خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي | Arabic | 92 | 12:28 | 85% | 56% | 36% | 0:37 | 50% |
+| خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي | Arabic | 93 | 12:28 | 85% | 56% | 36% | 0:37 | 50% |
 | The UAE's Plan to Train 80,000 People for AI Agents | English | 53 | 13:44 | 90% | 44% | 24% | 0:36 | 33% |
 
 Across the 5 episodes with 30 views or more (medians):

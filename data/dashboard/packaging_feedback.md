@@ -6,7 +6,7 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
-- Neel Nanda Quits Google DeepMind (164)
+- Neel Nanda Quits Google DeepMind (165)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
 - Google Launches Gemini Titanium (91)
@@ -31,7 +31,7 @@ Watched furthest (average share viewed):
 
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 142 views, 30% viewed on average, +0 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 129 views, 29% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 92 views, 22% viewed on average, +1 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 93 views, 22% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 53 views, 7% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 42 views, 13% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 27 views, 16% viewed on average, +0 subscribers
