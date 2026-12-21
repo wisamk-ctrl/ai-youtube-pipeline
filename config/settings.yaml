@@ -259,6 +259,9 @@ ingestion:
       tinyfish:               # founder 2026-12-21: pages the plain fetch misses (blocked or built by script: WAM, SPA,
         enabled: true         # Arab News, Al Arabiya) are read in a real browser by TinyFish; needs TINYFISH_API_KEY.
         max_per_run: 40       # Free within a daily allowance, then $0.001 a page; a 401 (paywall) is never sent
+      firecrawl:              # the last resort, for pages TinyFish also missed (founder 2026-12-21); needs
+        enabled: true         # FIRECRAWL_API_KEY. Free tier: 1,000 pages a month; 2 a run x 12 runs a day stays under it
+        max_per_run: 2
 
   # Regional outlets (Gulf + Levant), read as Google News site: searches so no feed URL has to be
   # guessed. Publisher tiers for the credit come from config/publishers.yaml.

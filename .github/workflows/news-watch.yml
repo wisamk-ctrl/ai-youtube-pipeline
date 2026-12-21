@@ -44,6 +44,7 @@ jobs:
       - name: Watch the news
         env:
           TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}   # pages the plain fetch misses (pipeline/ingestion/articles.py)
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}   # last resort for pages TinyFish also missed
         run: python scripts/news_watch.py
       - name: Keep what the watch found
         if: always()

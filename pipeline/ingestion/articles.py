@@ -142,6 +142,9 @@ def enrich(items: list[NewsItem], opts: dict[str, Any]) -> int:
         log.info("Article misses: %s", miss_summary(misses))
     if second:
         gained += browser_fetch(second, opts.get("tinyfish") or {}, max_chars)
+        still = [i for i in second if len(i.summary) < 300]
+        if still:
+            gained += firecrawl_fetch(still, opts.get("firecrawl") or {}, max_chars)
     return gained
 
 
@@ -250,3 +253,45 @@ def collapse_syndicated(items: list[NewsItem], threshold: float = 0.82) -> list[
         log.info("Syndication: %d copies of %d stories collapsed", len(items) - len(kept), len(kept))
     order = {id(i): n for n, i in enumerate(items)}
     return sorted(kept, key=lambda i: order[id(i)])
+
+
+# ── Last resort: Firecrawl's free tier (founder 2026-12-21) ──────────────────
+# 1,000 pages a month free (firecrawl.dev/pricing, checked 2026-12-21; 401/403/429 answers are not charged). Only for
+# pages the plain fetch and TinyFish both missed, regional sources first, a few a run, so the free tier is never passed.
+FIRECRAWL_SCRAPE = "https://api.firecrawl.dev/v2/scrape"
+FIRECRAWL_ENV = "FIRECRAWL_API_KEY"
+_FIRECRAWL_USED = [0]          # pages sent in this process: a news-watch run calls enrich() three times
+REGIONAL = ("wam.ae", "spa.gov.sa", "arabnews.com", "alarabiya.net", "arabianbusiness.com", "thenationalnews.com",
+            "gulfnews.com", "khaleejtimes.com", "zawya.com", "gulfbusiness.com", "aawsat.com", "petra.gov.jo")
+
+
+def firecrawl_fetch(items: list[NewsItem], opts: dict[str, Any], max_chars: int, http=requests) -> int:
+    """Read up to `max_per_run` still-missed pages through Firecrawl, regional sources first; never raises."""
+    import os
+    key = os.environ.get(FIRECRAWL_ENV, "").strip()
+    if not key or not opts.get("enabled", True) or os.environ.get("NO_SPEND"):
+        return 0
+    ranked = sorted(items, key=lambda i: not any(_domain(i.url).endswith(d) for d in REGIONAL))
+    gained = 0
+    left = max(0, int(opts.get("max_per_run", 2)) - _FIRECRAWL_USED[0])
+    todo = ranked[:left]
+    if not todo:
+        return 0
+    _FIRECRAWL_USED[0] += len(todo)
+    for item in todo:
+        try:
+            r = http.post(FIRECRAWL_SCRAPE, headers={"Authorization": f"Bearer {key}"},
+                          json={"url": item.url, "formats": ["markdown"], "onlyMainContent": True},
+                          timeout=float(opts.get("timeout_s", 90)))
+            r.raise_for_status()
+            md = str((r.json().get("data") or {}).get("markdown") or "")
+        except Exception as exc:  # noqa: BLE001 — the headline stays
+            log.warning("Firecrawl fetch failed for %s: %s", _domain(item.url), str(exc)[:200])
+            continue
+        text = truncate(" ".join(p.strip() for p in md.split("\n") if len(p.strip()) >= 40), max_chars)
+        if len(text) > len(item.summary) + 80:
+            item.summary = text
+            gained += 1
+    log.info("Articles: %d of %d pages read by Firecrawl (%s)", gained, len(todo),
+             ", ".join(_domain(i.url) for i in todo))
+    return gained
