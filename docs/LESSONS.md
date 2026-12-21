@@ -2124,3 +2124,19 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Lesson (stock footage):** `stock-diag` says a search is usable when clips pass the metadata rules, but the render
   drops clips again after download (green screen). A search with fewer than about five passing clips can still end
   as a blank shot; prefer a library clip, or a search with many candidates.
+
+## 2026-12-21: a search found nothing while we owned the clip, under another word
+
+- **What happened:** «microchip close-up under light» (S2 ep 2, S1 ep 1 and 3) and «semiconductor wafer in a
+  cleanroom» (S2 ep 2) found no stock and were replaced by hand, the first with a list card. The library held a chip
+  macro, a glide over a chip surface and a wafer clip. In all, 73 distinct searches were replaced between 12 and 17
+  December; the library answers 24 of them on topic.
+- **Why:** `library_pick` wants two shared subject words (one shared word once put pills under "retail tablet"), and
+  the keys say "chip" and "silicon" where the searches say "microchip" and "semiconductor". A search of one subject
+  word can never match.
+- **Now enforced by:** catalogue field `also` (`broll/catalog.yaml`): the other searches a clip answers.
+  `library_pick` takes a clip when every subject word of a listed phrase is in the search and they are at least half
+  of the search's own. Three clips list phrases for the chip searches.
+  `tests/test_broll_library.py::test_a_search_the_catalogue_lists_under_a_clip_takes_that_clip` pins it. The subjects
+  the library does not hold are in `broll/BRIEF-2026-12-batch-4.md`.
+- **Lesson:** when a matcher must stay strict, give it a curated list of names rather than loosen it.

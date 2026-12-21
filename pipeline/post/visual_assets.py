@@ -1455,14 +1455,23 @@ def named_clips(payloads: list[str], lib: list[tuple[str, str]]) -> set[tuple[st
     return {c for c in lib if _key_words(c[0]) in asked}
 
 
-def library_pick(payload: str, lib: list[tuple[str, str]], by_key_only: set[str] = frozenset()) -> tuple[str, str] | None:
+def library_also(path: Path | None = None) -> dict[str, list[str]]:
+    """The other searches each clip answers (catalogue `also`), by link. 2026-12-21: «microchip close-up under light»
+    and «semiconductor wafer in a cleanroom» found nothing and became cards while we owned a chip macro and a wafer
+    clip: one subject word is never enough for library_pick, and the key called the same thing by another name."""
+    return {u: [str(a) for a in e.get("also") or []] for u, e in library_catalog(path).items() if e.get("also")}
+
+
+def library_pick(payload: str, lib: list[tuple[str, str]], by_key_only: set[str] = frozenset(),
+                 also: dict[str, list[str]] | None = None) -> tuple[str, str] | None:
     """The library clip a stock shot should take before any search, or None.
 
     A shot that names a clip by its key (the director may ask for one: [Visual: stock <key>]) takes it. Otherwise the
     clip whose key shares the most subject words with the search, when they share at least two and at least half of
     the search's own subject words; colours, light and "animation" do not count (LIBRARY_LOOK), and relevance()'s
     rejections (off-topic words, a named country or Gulf place the clip does not show) still apply. Ties go to the
-    earlier clip in the catalogue. A clip whose link is in `by_key_only` (catalogue `by_key_only: true`: it shows one
+    earlier clip in the catalogue. Before that, a search the catalogue lists under a clip (`also`, see library_also)
+    takes that clip. A clip whose link is in `by_key_only` (catalogue `by_key_only: true`: it shows one
     event, such as an outage or a breach) is taken only when asked for by its key."""
     import math
     words = lambda t: " ".join(re.findall(r"[a-z0-9]+", t.lower()))   # noqa: E731
@@ -1471,6 +1480,19 @@ def library_pick(payload: str, lib: list[tuple[str, str]], by_key_only: set[str]
         if words(c[0]) == asked:
             return c
     q = {_stem(w) for w in _words(payload) if w not in LIBRARY_LOOK}
+    # A search the catalogue lists under a clip (`also`): every subject word of the listed phrase is in the search,
+    # and they are at least half of the search's own. The longest listed phrase wins, then the earlier clip.
+    also = library_also() if also is None else also
+    named, most = None, 0
+    for c in lib:
+        if c[1] in by_key_only:
+            continue
+        for phrase in also.get(c[1], ()):
+            a = {_stem(w) for w in _words(phrase) if w not in LIBRARY_LOOK}
+            if a and a <= q and len(a) >= math.ceil(len(q) / 2) and len(a) > most:
+                named, most = c, len(a)
+    if named:
+        return named
     need = max(2, math.ceil(len(q) / 2))
     best, top = None, 0
     for c in lib:

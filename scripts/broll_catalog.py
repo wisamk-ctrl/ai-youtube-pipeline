@@ -31,7 +31,7 @@ LIBRARY = ROOT / "config" / "clip_library.yaml"
 REPO = os.environ.get("GITHUB_REPOSITORY") or "wisamk-ctrl/ai-youtube-pipeline"
 ORIGINS = {"code", "heygen", "blender"}
 REQUIRED = ("slug", "key", "says", "origin")
-FIELD_ORDER = ("slug", "key", "says", "topics", "episodes", "avoid", "best_window", "origin", "version", "width", "height",
+FIELD_ORDER = ("slug", "key", "says", "topics", "also", "episodes", "avoid", "best_window", "origin", "version", "width", "height",
                "seconds", "loop", "url", "url_v2", "url_1080", "source_url", "colours", "ground", "luma", "by_key_only", "loop_score", "note")
 HEADER = """# The B-roll library (catalogue: broll/catalog.yaml). A clip a script asks for by its exact key, or whose key
 # names the same subject as a stock search, is used before the search, at most once an episode; a breaking Short
