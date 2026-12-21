@@ -8,9 +8,19 @@ And they are closely linked. [Pause] By the end, you'll know who sets the rules,
 [Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
+[Visual: title The series: AI in the Gulf]
+This episode is part of the series AI in the Gulf: episodes on who is building AI in our region, and with what money, chips, models and rules.
+[Visual: list The series so far | Sovereign AI | Data centres | The rules | Today: the UAE's who's who]
+We've already covered sovereign AI, data centres and the rules. Today: who's who in the UAE.
+[Visual: stock low glide down desert highway into a shimmering mirage]
+Links to the earlier episodes are in the description below, one by one, along with a link to our weekly AI news episodes.
+
 [Pause]
 
 [Section: Two layers of government]
+
+[Visual: title Part 1 of 6: Two layers of government]
+Part one: two layers of government.
 
 [Visual: timeline building_the_system]
 To see how the three came together, start in 2017, before any of them existed. [Pause] There are two layers of government.
@@ -80,6 +90,9 @@ The Media Office says its October 2026 meeting reviewed the UAE-US AI Campus, wh
 Remember those names. You'll see them again, because they connect the institutions in this story. And roles change, so every post I mention is as of late 2026.
 
 [Section: G42, a family of companies]
+
+[Visual: title Part 2 of 6: G42, a family of companies]
+Part two: G42, a family of companies.
 
 [Visual: photo File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (01).jpg | Etihad Airways, Abu Dhabi's airline]
 Next, the builder. Picture an airline group: a board, a treasury and an operating airline. [Pause] You've met the board. G42 is the airline, and it is a family of companies. [Pause]
@@ -180,6 +193,9 @@ G42 launched them in January 2026, and Core42 runs the controls.
 So step back. One group has had a hand in cloud, data, health and space.
 
 [Section: The money and the brains]
+
+[Visual: title Part 3 of 6: The money and the brains]
+Part three: the money and the brains.
 
 [Visual: title The money, then the research]
 Now the money, including a deal worth about 40 billion dollars. Then the research. [Pause]
@@ -296,6 +312,9 @@ Peng Xiao, G42's chief executive, is on the council, the MGX board and the unive
 
 [Section: Dubai's lane]
 
+[Visual: title Part 4 of 6: Dubai's lane]
+Part four: Dubai's lane.
+
 [Visual: photo File:Emirates A380 A6-EDM.jpg | Emirates, Dubai's airline]
 So far, that's mostly Abu Dhabi. Dubai plays a different role. [Pause]
 
@@ -342,6 +361,9 @@ It says 59.4 per cent of the UAE population uses generative AI. [Pause]
 That's just ahead of Singapore, at 58.6 per cent, by Microsoft's measure.
 
 [Section: The US partnership]
+
+[Visual: title Part 5 of 6: The US partnership]
+Part five: the US partnership.
 
 [Visual: stock silicon wafer under gold light, robotic arm]
 Finally, the chips. They come from America, and they come with conditions. [Pause]
@@ -438,6 +460,9 @@ The international partnerships come with published commitments, and they are wor
 So if you want to work in this ecosystem, start by understanding how the pieces fit. And read the published terms of each partnership as closely as the press releases.
 
 [Section: The bottom line]
+
+[Visual: title Part 6 of 6: The bottom line]
+Part six: the bottom line.
 
 [Visual: stock abstract blue light particles animation]
 Three things to remember. [Pause]
