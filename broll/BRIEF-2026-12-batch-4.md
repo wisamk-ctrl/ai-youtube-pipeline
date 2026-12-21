@@ -10,6 +10,11 @@ already said it (2026-12-12: the code-drawn clips are "not realistic enough"): *
 (`broll3d/<slug>/scene.py`), real materials and light, no violet wash. The subjects, keys and searches below still
 stand; "Origin" under "Per clip" no longer does.
 
+**Status, later that day.** The founder approved the Blender look test of clip 6 ("yes this look great"); its scene
+is `broll3d/contract-seal-desk/`. All 73 failed searches were then mapped against the library: clips 7, 9 and 10 are
+not needed (`rulebook-lectern`, `regulation-chamber` and `sovereign-data-vault` now list those searches). Still to
+make in Blender: 1 to 5 and 8.
+
 ## Why this batch
 - Between 12 and 17 December, ten commits replaced stock searches that found nothing: 124 replacements in
   17 episodes, 73 distinct searches. 73 of the 124 became cards (59 title, 8 list, 6 number).

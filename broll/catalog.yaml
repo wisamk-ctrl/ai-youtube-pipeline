@@ -684,6 +684,8 @@ clips:
   - telecoms
   - 5G and mobile networks
   - connectivity
+  also:
+  - telecommunications tower over a city skyline
   episodes:
   - 2026-11-18-brk-week-of-outages-en
   - 2026-11-19-brk-tech-outages-cluster-en
@@ -829,6 +831,9 @@ clips:
   - sovereign compute
   - AI in the Gulf
   - energy demand of AI
+  also:
+  - data center server aisle
+  - supercomputer cluster cabinets
   episodes:
   - 2026-s2e05-gulf-data-centres
   - 2026-s1e01-gpu-cpu-tpu-npu
@@ -1825,6 +1830,10 @@ clips:
   - national AI strategy
   - oversight and accountability
   - public sector AI
+  also:
+  - officials around a boardroom table
+  - council meeting room
+  - regulators reviewing documents at a long table
   avoid: Lines about a specific named country, ruler, parliament or ministry (the room is generic, no flags or emblems);
     lines about debate, voting or people speaking (the chamber is empty); lines about chips, data centres or model training.
   origin: blender
@@ -2238,6 +2247,10 @@ clips:
   - security and access control
   - Gulf sovereign cloud
   - critical infrastructure
+  also:
+  - secure server room
+  - server racks behind a secure glass door
+  - guard at a data center entrance
   avoid: Lines about hacking, breaches or theft (nothing is attacked here), lines about cloud being borderless, specific
     companies, countries' flags or named facilities.
   origin: blender
@@ -2316,6 +2329,8 @@ clips:
   - companies that make AI voices
   - audio AI models
   - Arabic voice AI
+  also:
+  - talking to voice assistant
   avoid: Lines about music generation, podcasts or broadcasting, phone networks or call centres as places, a specific named
     company or product, deepfake fraud or harm (the shot is calm and positive), and lines about text chatbots with no voice
     angle.
@@ -2384,6 +2399,9 @@ clips:
   - workshops and planning
   - Gulf startups
   - knowledge work
+  also:
+  - consultants presenting to clients in a meeting room
+  - software developers working in an office
   avoid: Lines about layoffs or AI replacing people, about data centres, chips or energy, about a named company or a specific
     product launch, and about individuals (no faces are ever shown).
   origin: blender
@@ -2423,6 +2441,9 @@ clips:
   - agentic workflows
   - AI education initiatives
   - government AI skills programmes
+  also:
+  - training session with laptops
+  - employees in a training workshop
   avoid: Lines about school children or universities' lecture halls (this is an adult training room with laptops), about
     one named company, product or country, about robots or hardware, or about jobs being lost (the people are learning,
     not being replaced).

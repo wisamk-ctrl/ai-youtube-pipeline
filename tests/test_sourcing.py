@@ -343,3 +343,36 @@ def test_pages_the_plain_fetch_misses_are_read_through_tinyfish(monkeypatch):
     assert url == articles.TINYFISH_FETCH and headers["X-API-Key"] == "k"
     assert body["urls"] == ["https://www.wam.ae/en/article/x"]                 # the 401 paywall is never sent
     assert "national AI programme" in wam.summary and ft.summary == "headline only"
+
+
+def test_firecrawl_reads_what_tinyfish_missed_regional_first_within_the_run_budget(monkeypatch):
+    posts = []
+
+    class FC:
+        def __init__(self, url):
+            self.url = url
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"data": {"markdown": f"Full text of the article at {self.url}, read in a browser.\n" * 3}}
+
+    def post(url, headers=None, json=None, timeout=None):
+        posts.append((url, headers, json))
+        return FC(json["url"])
+
+    monkeypatch.setattr(articles, "_FIRECRAWL_USED", [0])
+    monkeypatch.delenv("NO_SPEND", raising=False)
+    other = item("Blog", "x", summary="headline only", url="https://example-blog.com/a")
+    wam = item("WAM", "y", summary="headline only", url="https://www.wam.ae/en/article/z")
+    spa = item("SPA", "z", summary="headline only", url="https://www.spa.gov.sa/en/N1")
+    monkeypatch.delenv("FIRECRAWL_API_KEY", raising=False)
+    assert articles.firecrawl_fetch([other, wam], {}, 2500, http=type("H", (), {"post": staticmethod(post)})) == 0
+    monkeypatch.setenv("FIRECRAWL_API_KEY", "fc")
+    http = type("H", (), {"post": staticmethod(post)})
+    assert articles.firecrawl_fetch([other, wam], {"max_per_run": 2}, 2500, http=http) == 2
+    assert posts[0][0] == articles.FIRECRAWL_SCRAPE and posts[0][1] == {"Authorization": "Bearer fc"}
+    assert posts[0][2]["url"].startswith("https://www.wam.ae")                 # regional first
+    assert articles.firecrawl_fetch([spa], {"max_per_run": 2}, 2500, http=http) == 0   # the run's budget is spent
+    assert len(posts) == 2 and spa.summary == "headline only"
