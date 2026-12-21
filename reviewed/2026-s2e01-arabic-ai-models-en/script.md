@@ -12,9 +12,19 @@ By the end, you'll know how to judge them.
 [Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
+[Visual: title The series: AI in the Gulf]
+This episode is part of the series AI in the Gulf: episodes on who is building AI in our region, and with what money, chips, models and rules.
+[Visual: list The series so far | Sovereign AI and data centres | The rules | The UAE and Saudi Arabia | Today: Arabic AI models]
+We've already covered sovereign AI and data centres, the rules, and the UAE and Saudi Arabia. Today: Arabic AI models.
+[Visual: stock low glide down desert highway into a shimmering mirage]
+Links to the earlier episodes are in the description below, one by one, along with a link to our weekly AI news episodes.
+
 [Pause]
 
 [Section: Why Arabic breaks AI]
+
+[Visual: title Part 1 of 6: Why Arabic breaks AI]
+Part one: why Arabic breaks AI.
 
 [Visual: title Five problems]
 Every model in this episode tries to solve five problems. Here they are. [Pause]
@@ -122,6 +132,9 @@ In its place, version two added tests written in Arabic, including Arabic MMLU, 
 It also dropped "saturated" tests: ones so easy that most models already scored near the top, so they no longer told models apart.
 
 [Section: The UAE's two tracks: Jais and Falcon]
+
+[Visual: title Part 2 of 6: The UAE's two tracks: Jais and Falcon]
+Part two: The UAE's two tracks, Jais and Falcon.
 
 [Visual: title Abu Dhabi: two teams, two roads]
 Now to Abu Dhabi, where two teams took two different roads. [Pause]
@@ -267,6 +280,9 @@ TII said in May 2025 that Falcon had over 55 million downloads.
 
 [Section: Saudi Arabia: ALLaM and HUMAIN Chat]
 
+[Visual: title Part 3 of 6: Saudi Arabia: ALLaM and HUMAIN Chat]
+Part three: Saudi Arabia, ALLaM and HUMAIN Chat.
+
 [Visual: title Riyadh: from a research lab to a consumer app]
 Next, Riyadh: from a research lab to a consumer app. [Pause]
 
@@ -335,6 +351,9 @@ With a service, it sends its questions to the provider, who runs the model and u
 HUMAIN's answer to the data question is location: the servers sit inside the Kingdom.
 
 [Section: Qatar's Fanar and the rest of the field]
+
+[Visual: title Part 4 of 6: Qatar's Fanar and the rest of the field]
+Part four: Qatar's Fanar and the rest of the field.
 
 [Visual: stock Doha skyline at night]
 Now to Doha, and then the rest of the field, from Abu Dhabi and beyond. [Pause]
@@ -430,6 +449,9 @@ It's a reminder that, in practice, "Arabic" means many markets, each with its ow
 
 [Section: Who is best? Reading the leaderboards]
 
+[Visual: title Part 5 of 6: Who is best? Reading the leaderboards]
+Part five: who is best? Reading the leaderboards.
+
 [Visual: title Who is actually best?]
 Now the question from the start. If almost every maker claims number one, who is actually best? [Pause]
 
@@ -500,6 +522,9 @@ Or a global model that has simply got better at Arabic?
 I don't think the answer will be the same everywhere.
 
 [Section: The bottom line]
+
+[Visual: title Part 6 of 6: The bottom line]
+Part six: the bottom line.
 
 [Visual: title Three things to remember]
 Three things to remember.

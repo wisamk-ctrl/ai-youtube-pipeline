@@ -14,9 +14,19 @@ By the end, you'll know how to tell.
 [Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
+[Visual: title The series: AI in the Gulf]
+This episode is part of the series AI in the Gulf: episodes on who is building AI in our region, and with what money, chips, models and rules.
+[Visual: list The series so far | Sovereign AI | Data centres | The rules | The UAE | Today: Saudi Arabia]
+We've already covered sovereign AI, data centres, the rules and the UAE. Today: Saudi Arabia.
+[Visual: stock low glide down desert highway into a shimmering mirage]
+Links to the earlier episodes are in the description below, one by one, along with a link to our weekly AI news episodes.
+
 [Pause]
 
 [Section: From strategy to champion]
+
+[Visual: title Part 1 of 6: From strategy to champion]
+Part one: from strategy to champion.
 
 [Visual: title Five years: from a strategy to a national company]
 Start with how the kingdom got here: five years from a strategy document to a national company.
@@ -113,6 +123,9 @@ Its chief executive is Tareq Amin.
 Amin's ambition, as he told CNBC: "We want to be the third-largest AI provider in the world, behind the United States and China."
 
 [Section: The deal sheet]
+
+[Visual: title Part 2 of 6: The deal sheet]
+Part two: the deal sheet.
 
 [Visual: stock business executives signing an agreement]
 Next, the partners, and the gap between chips announced and chips approved.
@@ -216,6 +229,9 @@ The plan uses up to 84 megawatts, starting in the last quarter of 2026. [Pause]
 Large-scale deployment is planned from mid-2027.
 
 [Section: Power, land and money]
+
+[Visual: title Part 3 of 6: Power, land and money]
+Part three: power, land and money.
 
 [Visual: stock data center building exterior]
 Chips need somewhere to live.
@@ -363,6 +379,9 @@ So the next time you see a big gigawatt headline, ask the airline question. [Pau
 
 [Section: Arabic AI and the people problem]
 
+[Visual: title Part 4 of 6: Arabic AI and the people problem]
+Part four: Arabic AI and the people problem.
+
 [Visual: stock microchip on a circuit board macro]
 Chips are only half the story.
 [Visual: stock team of engineers at computers in an office]
@@ -458,6 +477,9 @@ And it would meet the hiring gap the minister described: few specialists to make
 
 [Section: Saudi and the UAE: two playbooks]
 
+[Visual: title Part 5 of 6: Saudi and the UAE: two playbooks]
+Part five: Saudi and the UAE, two playbooks.
+
 [Visual: stock Dubai skyline aerial at dusk]
 Finally, how Saudi Arabia and the UAE compare, using only what the sources compare.
 
@@ -505,6 +527,9 @@ And on export rules, in July 2026 the US moved the UAE to a category Washington 
 That is a group with easier access to US chips.
 
 [Section: The bottom line]
+
+[Visual: title Part 6 of 6: The bottom line]
+Part six: the bottom line.
 
 [Visual: title Three things to remember]
 Three things to remember.

@@ -10,9 +10,19 @@ By the end, you'll know what each of them is betting on, and how to tell results
 [Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
+[Visual: title The series: AI in the Gulf]
+This episode is part of the series AI in the Gulf: episodes on who is building AI in our region, and with what money, chips, models and rules.
+[Visual: list The series so far | Sovereign AI and data centres | The rules | The UAE and Saudi Arabia | Arabic AI models | Today: the rest of the region]
+We've already covered sovereign AI and data centres, the rules, the UAE and Saudi Arabia, and Arabic AI models. Today: the rest of the region.
+[Visual: stock low glide down desert highway into a shimmering mirage]
+Links to the earlier episodes are in the description below, one by one, along with a link to our weekly AI news episodes.
+
 [Pause]
 
 [Section: Qatar: capital and an Arabic voice]
+
+[Visual: title Part 1 of 6: Qatar: capital and an Arabic voice]
+Part one: Qatar, capital and an Arabic voice.
 
 [Visual: stock Doha West Bay skyline at night]
 First stop: Qatar, which writes big cheques and also builds its own Arabic model.
@@ -153,6 +163,9 @@ Qatar is doing both.
 
 [Section: Kuwait, Bahrain, Oman: three playbooks]
 
+[Visual: title Part 2 of 6: Kuwait, Bahrain, Oman: three playbooks]
+Part two: Kuwait, Bahrain, Oman, three playbooks.
+
 [Visual: stock Arabian Gulf coastline city skyline aerial]
 Next, three smaller Gulf states, each with a different playbook.
 
@@ -269,6 +282,9 @@ So what changes for a company working across the Gulf? [Pause]
 It meets three starting points: a Microsoft cloud in Kuwait, a written policy in Bahrain, and home-grown pieces in Oman.
 
 [Section: Egypt and Jordan: talent and delivery]
+
+[Visual: title Part 3 of 6: Egypt and Jordan: talent and delivery]
+Part three: Egypt and Jordan, talent and delivery.
 
 [Visual: stock Cairo city skyline along the Nile]
 Now to Egypt and Jordan, where the story is people and delivery.
@@ -393,6 +409,9 @@ And Jordan counts its projects in public.
 
 [Section: Türkiye: the industrial-scale plan]
 
+[Visual: title Part 4 of 6: Türkiye: the industrial-scale plan]
+Part four: Türkiye, the industrial-scale plan.
+
 [Visual: stock Ankara city skyline]
 Next, Türkiye, with an industrial-scale plan.
 
@@ -487,6 +506,9 @@ It is the same rent-and-build choice we saw in Qatar.
 
 [Section: Morocco and the scorecard]
 
+[Visual: title Part 5 of 6: Morocco and the scorecard]
+Part five: Morocco and the scorecard.
+
 [Visual: stock Casablanca city skyline]
 Finally, Morocco, and then the scorecard.
 
@@ -574,6 +596,9 @@ So the question I'd ask of any plan is simple. [Pause] What will actually run on
 That's my view. I'd like to hear yours.
 
 [Section: The bottom line]
+
+[Visual: title Part 6 of 6: The bottom line]
+Part six: the bottom line.
 
 [Visual: title Three things to remember]
 Three things to remember.
