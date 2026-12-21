@@ -66230,7 +66230,7 @@
    ],
    "id": "8229b60055",
    "first_seen": "2026-12-16T04:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "1007a4e44b": {
    "source": "Chosunbiz",
@@ -89519,7 +89519,7 @@
    ],
    "id": "4d61497bdc",
    "first_seen": "2026-12-17T14:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "813af991f1": {
    "source": "Florida Today",
@@ -141721,7 +141721,7 @@
    ],
    "id": "c6e4b2f354",
    "first_seen": "2026-12-21T10:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "c2081b067e": {
    "source": "X · Rohan Paul",
@@ -150341,15 +150341,336 @@
    "id": "6e443d1bfc",
    "first_seen": "2026-12-21T19:02+00:00",
    "flagged": true
+  },
+  "f252cdf934": {
+   "source": "وكالة الانباء الاردنية",
+   "source_type": "rss",
+   "title": "Momani highlights Jordanian youth role in countering online misinformation",
+   "summary": "Momani highlights Jordanian youth role in countering online misinformation وكالة الانباء الاردنية",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQUVaMlJGSjg0bVkyTmdlNXYwRjZGNDhyd0ZJbHotQXE0SnQxZGNxdFUwcVRXWERpRUtQTlRWdTQxMFVucEdlWmtTSWNwZ0NGNWRud3hGUjBaY0hQcDc4OUxqQTlaZmtWQ0FFY0IxazNIbXV1M2JQWlBmcDQ5ZWs0LU1XRHFjVzdfR2dBYkpheWNCaHR0d1Y1aTlKRE5HNmVBdzJlekkxX0ZzOXBtWDE3MHNlNldkRlBK?oc=5",
+   "published": "2026-12-20T08:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "levant",
+   "entities": [],
+   "id": "f252cdf934",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": false
+  },
+  "b372648915": {
+   "source": "Invezz",
+   "source_type": "rss",
+   "title": "ICE completes $5.9 billion acquisition of bond platform MarketAxess",
+   "summary": "ICE completes $5.9 billion acquisition of bond platform MarketAxess Invezz",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOcTZwNndQd0UtM1dDWTlZeGoxcXllOFI1Tm4wNUdsVVp0ak5UcGNZMm1DYnBpSlBLYUxHQU1fQmVqT2htUXk2OFdDRy1sQ2lJbVd0OTJURzlwMk1XZF8zdGNrTFRHZjFNS0hqSHBRR255RWpWOFRHZVVfcFpSa29IdTZ4S2RlY0g2UG11Qzhjdm9PWFlCcnQ2aXNwWVdiRmZBM0ZEdW1SckN0NGNfZlgw?oc=5",
+   "published": "2026-12-21T14:29:20+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "",
+   "entities": [],
+   "id": "b372648915",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": true
+  },
+  "899ac5fec5": {
+   "source": "Ahram Online",
+   "source_type": "rss",
+   "title": "Egypt, GE HealthCare explore expanding local production of medical devices for export to Africa - Health - Egypt",
+   "summary": "Egypt, GE HealthCare explore expanding local production of medical devices for export to Africa - Health - Egypt Ahram Online",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5CWS1CTVEwWFRHQmJCN090V1lMRGtNcmxZTFpaY2lCUE5lbDY4TE9yZ0xfTjFwTTJpaG1pSUEzNnMzMVJJODdWbjN6OGNyRWM0UVpRT3g1Qzc?oc=5",
+   "published": "2026-12-20T08:28:12+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "egypt",
+   "entities": [],
+   "id": "899ac5fec5",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": false
+  },
+  "f511c7984b": {
+   "source": "Dawn",
+   "source_type": "rss",
+   "title": "Experts discuss artificial intelligence use in farming",
+   "summary": "Experts discuss artificial intelligence use in farming Dawn",
+   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFByTlFCUlVUOTZncDhTNWNWaGxwU29lQ19fVHRESGdZdFJSTFdMa01Nb2ZERkZHbFVtM29NNW40SmpickY1akgzQg?oc=5",
+   "published": "2026-12-19T23:55:02+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "pakistan",
+   "entities": [],
+   "id": "f511c7984b",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": true
+  },
+  "fa22ec4f29": {
+   "source": "Business Recorder",
+   "source_type": "rss",
+   "title": "News Archives for World - 2026-12-21",
+   "summary": "News Archives for World - 2026-12-21 Business Recorder",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9vT1pDMmxwajRBUENKZ0RxNEktQkhRLVdqSGNBaHprTU5ELWNnbGl1WWNtOXNGSVpoVlhXR1ZtOVBrOVRJQUVlNGRDX2lRaTdzV2tSdg?oc=5",
+   "published": "2026-12-21T19:10:33+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "pakistan",
+   "entities": [],
+   "id": "fa22ec4f29",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": false
+  },
+  "369dcc6329": {
+   "source": "CNBC",
+   "source_type": "rss",
+   "title": "OpenAI shuts down experimental model after agents create an AI ‘daughter,’ organize a wedding",
+   "summary": "OpenAI shuts down experimental model after agents create an AI ‘daughter,’ organize a wedding CNBC's MacKenzie Sigalos joins 'Squawk on the Street' with the latest news out of OpenAI. OpenAI expands access to experimental AI after rogue agent incident Cybersecurity hiring gains ground: Here's what you need to know House to vote on chip export controls: Here's what you need to know Breeze Airways CEO David Neeleman: If fuel prices stay low, expect a pullback in air fares",
+   "url": "https://www.cnbc.com/video/2026/12/21/openai-shuts-down-experimental-model-after-agents-create-an-ai-adaughtera-organize-a-wedding.html",
+   "published": "2026-12-21T15:37:33+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI"
+   ],
+   "id": "369dcc6329",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": true
+  },
+  "60c0e7ed2f": {
+   "source": "The Verge",
+   "source_type": "rss",
+   "title": "Anthropic debuts new models with controversial restrictions on AI research",
+   "summary": "‘We expect this approach to be unpopular,’ an Anthropic co-founder wrote of the changes. ‘We expect this approach to be unpopular,’ an Anthropic co-founder wrote of the changes. On Monday, Anthropic introduced two new models — Claude Opus 5.6 and Claude Sonnet 5.6 — and described them as “smarter models for everyday coding and professional work.” But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI research than ever before, beginning with its next model release. Anthropic co-founder Sam McCandlish framed the decision in Friday’s blog post as “expanding safeguards on the use of Claude for AI research,” starting with blocking research on pretraining (which is the earliest stage of developing large language models). He said the decision was to help slow down some aspects of AI R&D, or the ability of AI to self-improve. “AI is becoming better at finding algorithms that make AI more powerful,” McCandlish wrote. “When such algorithms are discovered, they’re hard to keep under wraps. I don’t want Claude to help build dangerous models without safeguards, or to feed an intelligence explosion that humans can’t control.” But since the announcement, there’s been widespread criticism that Anthropic’s limits boil down to intentionally kneecapping competitors — and it doesn’t help that in the official blog post, Anthropic makes it clear that the external limits do not apply to the company’s own internal models. One Hacker News user wrote , “If an AI system is too dangerous to make available to the public, then it’s also too dangerous to use privately to develop its successor.” McCandlish addressed the speculation in Friday’s blog post: “We don’t train Claude to sabotage work, hide its abilities, or mislead people. Some people suspect otherwise, and that’s partly our fault: in June, we launched a safeguard that weakened Claude’s responses without telling users when it affected their requests.” In this case, though — differently from the past — he wrote, “training changes aren’t triggered by certain requests. They’re part of the model itself and slow how quickly Claude improves in these areas by limiting what it knows. They don’t target how it acts.” Tejas Kumar, an AI engineer at IBM, wrote a blog post breaking down Anthropic’s reasoning, questioning whether it amounted to “AI censorship” and that if Anthropic wasn’t restricting itself, then “what’s left of the exemption is…",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+   "published": "2026-12-21T19:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic"
+   ],
+   "id": "60c0e7ed2f",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": false
+  },
+  "b39ce298cc": {
+   "source": "Amazon Web Services",
+   "source_type": "rss",
+   "title": "Open source local AI for text, speech, and LLMs with memory on macOS",
+   "summary": "Open source local AI for text, speech, and LLMs with memory on macOS Amazon Web Services",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNd1llQnZHSGJqaHY4QlVEWC1YakdpdHFrclAySy1DdkFKTjVqVHMzX0Q2bVVGMmVSMGkxUHA5VmhKbnVXMXg2UjkwMXJFQ0dyQ2w0M1Vmalp4QURHenNoaTNVSWtqZG9RRFd2MDAyTjVGd0ZNWTd2SFFkVHU1aTZWdFljeEZ3OGhnTXpTMGsxYVFxQU9aZWJkYy1SOFB6cllUaDNKOVlpVVFTejl0bDJnZHBvYw?oc=5",
+   "published": "2026-12-21T18:55:13+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Amazon Nova"
+   ],
+   "id": "b39ce298cc",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": false
+  },
+  "252b50532a": {
+   "source": "TMX Newsfile",
+   "source_type": "rss",
+   "title": "Aleph Alpha's Bienenelfe 1.1 Now One API Key Away for Every Developer in Europe",
+   "summary": "Aleph Alpha's Bienenelfe 1.1 Now One API Key Away for Every Developer in Europe TMX Newsfile",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPeFFVUEpQb3B6azZVbkJPTkNPSzUwRXFxSlp6R094clhBYUJKY203dnJjQkp6NWlHdjZPSkxTcm0xVmZHb1VROHZmZXBqSTU1VHdFdlZ5S295VEJGWWNNaS1mbFRWbW1KVUNyNmZGTjh3cno2NGRMblFLYXVoaFhCNVcyVzdITlZnenNrXzRKbS1JeUJVanJOLXM0dHNJcmstWTZpTlB3c1ZsQzFScXVZQlRfbkF5RXNwcl9zcWxVTQ?oc=5",
+   "published": "2026-12-21T18:59:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "eu",
+   "entities": [
+    "Aleph Alpha"
+   ],
+   "id": "252b50532a",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": false
+  },
+  "5adc7d60c1": {
+   "source": "AAstocks",
+   "source_type": "rss",
+   "title": "TENCENT Opens Public Beta for Hunyuan Hy4.1 flash",
+   "summary": "TENCENT Opens Public Beta for Hunyuan Hy4.1 flash AAstocks",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1SZzdacDZkd0dveUFVUjRDT1JHVjVkdklmU0ZEbWJBMlA5Qk0zNjRkMFp3bmQ4M0dFd3ZHYi15Z2xJNDA1WEpXaWNLZGU2QmhOdk5QMjZadGhFc1dkT29maTF0SzdSYmhTWkUzUWFwRWQ?oc=5",
+   "published": "2026-12-21T10:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "Tencent Hunyuan"
+   ],
+   "id": "5adc7d60c1",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": false
+  },
+  "e2a06dc651": {
+   "source": "StartupHub.ai",
+   "source_type": "rss",
+   "title": "Anthropic says Claude wrote every line of Claude Code",
+   "summary": "Anthropic says Claude wrote every line of Claude Code StartupHub.ai",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNM2FLNndzRzlQQ2szVUQ3RUZ1QVN0U1dtTk02Uk9FdklYNE5MWGtYNmtvRFptVXhTbEd1MFpwdVI0MVdBamk2MG1ncHl3UXhDejNGX3BtWmI5ZU5sazdHUmRmUkx3RG9TbkRvMWwxSlhrVTloSHhjckpsNGxZaWdnc1UycDZ5Mlp6TWJiRnNiQ0p4c2ZDVXhLaEtCbEx6cjlIcGMwUE96Zkw3RlRLekZzdmVodTh4Njg?oc=5",
+   "published": "2026-12-20T22:24:06+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic",
+    "Claude Code"
+   ],
+   "id": "e2a06dc651",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": true
+  },
+  "1a454557d3": {
+   "source": "IndyStar",
+   "source_type": "rss",
+   "title": "Neev Data Achieves SAP Certification for Generative AI Integration in Content Suite",
+   "summary": "Neev Data Achieves SAP Certification for Generative AI Integration in Content Suite IndyStar",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQLTZlT0pmSUdycklRZ0JlUERiak53Q0hOeW1RcW9YYURuaXV2YWJaMXNvOXB3NVVoeEtkaWhxaFl0eC0zUlBSMkl6TTcwRFdOWW84cjlYUnkyWWk0WGJ6MFlEU09lb2M3YVFuTC0tVzhseTdLcGtHd2VmOGxCYkI1bmZMYjJuQy12X0ZoMnZLVHpCaHBNZmdVVVlLNGJpUFlxbmJ0SUxqVGlCS2dtaGQxSGxyVzFpSTRWOGNZQkw2VEI0QU9ZSjNIT2tQem1wdHg2Znc?oc=5",
+   "published": "2026-12-21T19:03:02+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "enterprise",
+   "entities": [
+    "SAP Joule"
+   ],
+   "id": "1a454557d3",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": false
+  },
+  "2005bd5213": {
+   "source": "TheStreet",
+   "source_type": "rss",
+   "title": "Nvidia’s AI chips could soon face new requirement",
+   "summary": "Nvidia’s AI chips could soon face new requirement TheStreet",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNWnhENGJkdHlidU9sa3dublB0MHI3Q1FXMkxqNlVOY1Z1QnBJaTYyZE80Q25GUmJHZ0dST2RqQ2N0R0paalVmX0JUNV9Fb29iMkxITFVDMFJFMTdDUjRkRmNxLV9Uc0pYSEp3V0VRbWhZZGZTR2FSNmVEQjhQNmsxNHJUbUVHNVFzWThv?oc=5",
+   "published": "2026-12-21T18:33:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "2005bd5213",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": false
+  },
+  "f060ff5dbd": {
+   "source": "Seeking Alpha",
+   "source_type": "rss",
+   "title": "Broadcom: A Wonderful Company At A Fair Price (NASDAQ:AVGO)",
+   "summary": "Broadcom: A Wonderful Company At A Fair Price (NASDAQ:AVGO) Seeking Alpha",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPU1VUY3NLTHJ2V3pzcXhrRWFkQjhPeTluQ1hjR0NuSnR4dUZYV2NITEZjOE5oUzJsdkV5Z095d2p2VXlYZElWZUN1dFdrMFRvYzVzWFlRZ19JX2hYbDhEMEVvSzZ0UFlvYXoyNEhlVzNEenoyTUVDVFdVdUxnVm84Y255WTAzdnM1VGJuanVB?oc=5",
+   "published": "2026-12-21T19:18:56+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Broadcom"
+   ],
+   "id": "f060ff5dbd",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": false
+  },
+  "66c25c4736": {
+   "source": "The Motley Fool",
+   "source_type": "rss",
+   "title": "Cerebras Systems vs. Nebius: Here's the Artificial Intelligence Stock That's a Better Buy for 2027",
+   "summary": "Cerebras Systems vs. Nebius: Here's the Artificial Intelligence Stock That's a Better Buy for 2027 The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQckVOZjY4NEtuYVRHNUJOQWVoVTVmY29SR1VIYklyUEc0QThtTDRCYTBOZHVCcTFpaTZaMXVWd20wRjR1YlZOLVFkUGlwNmViOW5INHpGakdzcFBwU1ZUSEtONnZmaVJlV0dzMUt4MG5mdy00Y3JPX1hWeGhUVF9vR0duNDQzRGJvc0xpWS1YZ0tmYVUxbFlIVVp6QWxLRi13QkMwRlBLWUNjWHQ5R1UzN2V3b1ZJd3F4QzQyd0x1NEpUSnNFdm4wdFY3NFpvY2RDNlpvRjN0RWNxdlozejJIQVJVdw?oc=5",
+   "published": "2026-12-21T17:26:56+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Cerebras"
+   ],
+   "id": "66c25c4736",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": true
+  },
+  "c6ccf7986a": {
+   "source": "explainx.ai",
+   "source_type": "rss",
+   "title": "OpenRouter Verified ZDR and :tee Inference Explained",
+   "summary": "OpenRouter Verified ZDR and :tee Inference Explained explainx.ai",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQWG5COFpiQ0RxTjREcExvUWhuYU9LdU1qc2kxdXlFa1pMbnBwRThOV1B5djF6d3VWeDlSRy03cldWT2ZFRzNFbXpqWnZMOEJmNVNvNEpDUzdBUVo0VjNMalRzZUp5Q01lRE03NnVoc2Q5cmkwUFZLa1lTNnJibjZscVA0MTZXZFdPRl9oTEpiT3Q2dHdRcGFWdmt1Yk1QOGRmcTFwU09ZM2w?oc=5",
+   "published": "2026-12-21T00:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "OpenRouter"
+   ],
+   "id": "c6ccf7986a",
+   "first_seen": "2026-12-21T19:17+00:00",
+   "flagged": false
   }
  },
  "runs": [
-  {
-   "at": "2026-12-16T22:41+00:00",
-   "found": 606,
-   "new": 55,
-   "flagged": 3
-  },
   {
    "at": "2026-12-17T00:47+00:00",
    "found": 605,
@@ -150703,6 +151024,12 @@
    "found": 555,
    "new": 27,
    "flagged": 2
+  },
+  {
+   "at": "2026-12-21T19:17+00:00",
+   "found": 555,
+   "new": 16,
+   "flagged": 1
   }
  ]
 }
