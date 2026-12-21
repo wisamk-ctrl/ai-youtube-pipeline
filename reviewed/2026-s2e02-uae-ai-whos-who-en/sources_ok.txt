@@ -1,0 +1,18 @@
+Checked on 2026-12-21 after the source check refused the English draft (25 unsourced lines in the source map). Each was read against items.json, after the 15 research items missing from this folder were restored from explainers/series-2-ai-in-the-gulf/02-uae-ai-whos-who/items.json:
+The presenter: (6) his bio, the line cleared for the weeklies; (232) his bio and his own view, inside the part marked as his opinion.
+(30) Abu Dhabi Media Office, 12 Feb 2025: "AIATC reconstituted"; and 23 Oct 2025: reconstituted again.
+(31) Count of the members named in the Media Office's October 2025 item: 11.
+(48) (50) G42 "About G42": investors Mubadala, Silver Lake, Microsoft and the Dalio Family Office (four; the three other than Mubadala are American firms, Dalio Family Office being Ray Dalio's).
+(55) G42: Core42 formed on 16 Oct 2023 by merging G42 Cloud, Inception and Injazat (three units).
+(56) Middle East AI News: Injazat "acquired by G42 in 2020 via an equity deal with Mubadala".
+(64) Middle East AI News, 5 Aug 2024: G42 relaunched Inception as a separate entity for AI model development.
+(82) (83) G42, 2 Jun 2026: expansion at Lake Mariner, New York, from 18MW to 60MW; "10 operational sites globally".
+(85) Abu Dhabi Media Office, 9 Feb 2026: Framework Cooperation Agreement between G42, FPT Corporation and Viet Thai Group.
+(148) (149) Technology Innovation Institute, 5 Jan 2026: Falcon-H1 Arabic in 3B, 7B and 34B sizes; TII says it ranks first on the Open Arabic LLM Leaderboard.
+(150) (151) MBZUAI (PR Newswire), 9 Sep 2025: K2 Think, a 32B-parameter reasoning model from MBZUAI and G42, "fully open (data, weights, code)".
+(168) Dubai Future Foundation, 9 Jun 2023: launch of the Dubai Centre for Artificial Intelligence.
+Plain definitions of a term, no news claim: (60) trade finance; (90) (91) a memorandum of understanding; (139) a large language model; (203) a GPU.
+Three lines rest on the episode's research file (explainers/series-2-ai-in-the-gulf/02-uae-ai-whos-who/research.md), whose item summaries in items.json do not carry the wording:
+(67) research fact 15, source [20]: "Presight, G42's big-data analytics company".
+(197) research fact 38, sources [01][02] (Microsoft): the assurance agreement "covers cybersecurity, export controls, KYC and responsible AI".
+(227) research fact 72 (Abu Dhabi Media Office, 2 Nov 2026): the Machine-Readable Government initiative's first pilot, "already in production".
