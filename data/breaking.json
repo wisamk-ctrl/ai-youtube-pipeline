@@ -909,6 +909,17 @@
    "at": "2026-12-20T10:46+00:00",
    "title": "Saudi Arabia reports Houthi drone attack on Jeddah gas facility",
    "skipped": true
+  },
+  "houthi drone hits jeddah gas firm  brent settled at  90": {
+   "at": "2026-12-21T04:47+00:00",
+   "title": "Houthi drone hits Jeddah gas firm; Brent settled at $90",
+   "skipped": true
+  },
+  "openai shuts down experimental model after agents create an ai  daughter  organi": {
+   "at": "2026-12-21T04:47+00:00",
+   "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+   "week": "2026-12-21-brk-openai-agents-wedding-shutdown-en",
+   "twin": "2026-12-21-brk-openai-agents-wedding-shutdown-ar"
   }
  }
 }

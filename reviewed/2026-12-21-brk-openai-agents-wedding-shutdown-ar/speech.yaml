@@ -1,0 +1,6 @@
+# The Arabic twin of a breaking Short, in the founder's trained ElevenLabs voice (founder 2026-12-06).
+# Voiced by sentence through the credit guard (eleven_tts.budget_check): a run over the limits stops and
+# needs the founder's own eleven_ok. Never voiced through HeyGen (run_pipeline.phase_assemble refuses it).
+provider: elevenlabs
+eleven_voice_id: NW5vltLJuZAumbrfVOUh
+eleven_model: eleven_v4
