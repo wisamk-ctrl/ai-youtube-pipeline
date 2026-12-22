@@ -74,6 +74,11 @@ def parse_studio(text: str) -> dict[str, str]:
     m = re.search(r"Posted on \d{1,2}/\d{1,2}/\d{4} ([\d,.]+[KM]?) ([\d,.]+[KM]?) ([\d,.]+[KM]?) ([\d,.]+[KM]?)", text)
     if m and "views" in out:
         out.update(likes=_n(m.group(2)), comments=_n(m.group(3)), shares=_n(m.group(4)))
+    # the overview's own labelled figures, when the icon row is not in the text (TinyFish read, 2026-12-22)
+    for k, label in (("likes", "Likes"), ("comments", "Comments"), ("shares", "Shares")):
+        lm = re.search(rf"\b{label} ([\d,.]+[KM]?)\b", text)
+        if lm and k not in out:
+            out[k] = _n(lm.group(1))
     return out if "views" in out else {}
 
 
