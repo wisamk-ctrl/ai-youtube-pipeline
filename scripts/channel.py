@@ -256,9 +256,13 @@ def platform_stats(platform: str, r: dict) -> dict:
     """Views and likes of one posted reel, as numbers ({} when the platform gives none). LinkedIn and TikTok
     numbers need API permissions the apps do not have."""
     try:
-        if platform == "instagram" and r.get("media_id") and os.environ.get("INSTAGRAM_TOKEN"):
-            d = requests.get(f"https://graph.instagram.com/v23.0/{r['media_id']}/insights", timeout=30, params={
-                "metric": "views,likes", "access_token": os.environ["INSTAGRAM_TOKEN"]}).json()
+        ig_tok = os.environ.get("INSTAGRAM_TOKEN") or os.environ.get("INSTAGRAM_GRAPH_TOKEN")
+        if platform == "instagram" and r.get("media_id") and ig_tok:
+            # Our own Meta app's Facebook-login token (INSTAGRAM_GRAPH_TOKEN) is read on graph.facebook.com
+            # (2026-12-22: with only that token set, no Instagram views were ever asked for).
+            host = "graph.instagram.com" if os.environ.get("INSTAGRAM_TOKEN") else "graph.facebook.com"
+            d = requests.get(f"https://{host}/v23.0/{r['media_id']}/insights", timeout=30, params={
+                "metric": "views,likes", "access_token": ig_tok}).json()
             if "error" in d:
                 print(f"instagram numbers for {r['media_id']}: {str(d['error'].get('message', ''))[:200]}")
             vals = {m["name"]: m["values"][0]["value"] for m in d.get("data", [])}

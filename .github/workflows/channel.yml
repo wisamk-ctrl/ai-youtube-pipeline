@@ -39,6 +39,7 @@ jobs:
       WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}      # integrity alerts by WhatsApp once CallMeBot is set up
       CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
       INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      INSTAGRAM_GRAPH_TOKEN: ${{ secrets.INSTAGRAM_GRAPH_TOKEN }}
       FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
       COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}     # reel views and likes (Instagram and Facebook post through it)
       COMPOSIO_USER_ID: ${{ secrets.COMPOSIO_USER_ID }}
