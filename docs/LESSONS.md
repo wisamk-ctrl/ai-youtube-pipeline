@@ -2212,3 +2212,15 @@ Merged together for one review, two faults appeared that no single branch had.
   ones included. The approved versions (commit 446f3076) shrink each headline until its longest line fits its box.
 - **Lesson:** fit text to its box when rendering. Never trust a fixed font size. Look at every thumbnail at full size
   before sending it. A B variant needs a different angle from A, not just a different layout, plus the presenter's face.
+
+## 2026-12-22: the social queue held fresh news behind week-old twins, and TikTok's test got no posts
+
+- **What happened:** from 19 to 22 Dec no Short went to TikTok. Seven clips were waiting behind the queue-wide
+  one-clip-per-20-h rule, oldest first. That put the Arabic twins of 12-13 Dec stories ahead of 22 Dec news, and
+  none of the waiting clips passed TikTok's security/money filter for its tests.
+- **Why:** `min_gap_hours: 20` applies across the whole queue, and breaking clips go out by due time, so a backlog
+  ages. The Arabic money words had «أسهم» but not «سهم», so «السهم يهبط» (Oracle) was not seen as money.
+- **Now enforced by:** `social.topic_words.money` includes سهم. The three stale Arabic clips were retired by hand
+  (founder 2026-12-22). Nothing in code stops a backlog from aging; putting the newest news first is an open decision.
+- **Lesson:** when a platform test goes quiet, check the queue's backlog and the topic word lists before blaming
+  the platform. Test each topic word against the Arabic title as written: the singular, and the form with «ال».
