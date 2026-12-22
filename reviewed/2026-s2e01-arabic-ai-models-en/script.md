@@ -95,7 +95,7 @@ One Arabic word can carry what English spreads across several words, so a tokeni
 An illustration, not a measurement. Picture a cashier who only stocks big banknotes in one currency.
 [Visual: title Pay in English: a few big notes]
 Pay in English, and the bill is settled in a few big notes. [Pause]
-[Visual: generated a long line of many tiny glowing blocks entering a neural network]
+[Visual: title Pay in Arabic: small coins, more cost]
 Pay in Arabic, and the cashier counts it out in small coins. More pieces, more time, more cost. [Pause]
 [Visual: stock computer memory chips close-up]
 And less fits in the till.
@@ -142,7 +142,7 @@ Now to Abu Dhabi, where two teams took two different roads. [Pause]
 Jais came first. [Pause]
 [Visual: stock open source code on a laptop screen]
 Inception, part of the Abu Dhabi AI group G42, released it as open source on 30 August 2023.
-[Visual: stock silicon wafer close-up]
+[Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 Inception built Jais with MBZUAI and with Cerebras, an American AI chipmaker. [Pause]
 [Visual: title Named after the UAE's highest peak]
 The name comes from the UAE's highest peak.
@@ -250,13 +250,13 @@ TII says that is enough to take in long legal documents or medical records in on
 Picture a made-up law firm in Abu Dhabi checking a long Arabic contract: the model can read it whole, rather than in slices.
 [Visual: title Hybrid design: Mamba plus Transformer]
 TII calls it the first Arabic model with a hybrid design, mixing two model architectures, known as Mamba and Transformer.
-[Visual: generated two different glowing circuit structures joining into one, dark blue]
+[Visual: title Architecture: the model's internal blueprint]
 Architecture here means the model's internal blueprint. Falcon-H1 Arabic combines two blueprints in one model.
 [Visual: title Gulf · Levantine · North African · Egyptian]
 It covers Gulf, Levantine, North African and Egyptian dialects, and TII says it supports 18 languages.
 [Visual: title Falcon-H1 Arabic 7B vs Fanar-1-9B and ALLaM 7B]
 TII also says its seven-billion model beats Qatar's Fanar-1-9B and ALLaM 7B, two models we'll meet shortly.
-[Visual: stock small edge box, 2U server and big GPU chassis on bench]
+[Visual: stock computer hardware]
 On the Open Arabic LLM Leaderboard, TII says its largest model beats bigger rival open models, including Qwen and Llama.
 
 [On-Screen Text: Falcon-H1 Arabic 34B: 75.36% OALL average (TII, January 2026)]

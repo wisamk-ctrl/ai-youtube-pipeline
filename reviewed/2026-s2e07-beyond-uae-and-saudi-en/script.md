@@ -2,7 +2,7 @@
 Jordan has 68 AI projects, and it publishes its progress: 42 are under way or finished. [Pause]
 [Visual: title Beyond the UAE and Saudi Arabia]
 So who else, beyond the UAE and Saudi Arabia, can show results?
-[Visual: stock digital globe with network connections over the Middle East]
+[Visual: title How to tell results from plans]
 By the end, you'll know what each of them is betting on, and how to tell results from plans.
 
 [Pause]
@@ -149,7 +149,7 @@ And in PwC's own survey, 84 per cent of the Qatari chief executives it asked sai
 So Qatar does two things at once. Think of housing.
 [Visual: title Renting: fast]
 Renting a furnished flat gets you living there fast.
-[Visual: stock hyperscale cloud data center hall, wide shot]
+[Visual: stock data center servers]
 That's a giant cloud provider, or a big data-centre partner.
 
 [Pause]
@@ -577,7 +577,7 @@ This next part is my personal view.
 
 [Pause]
 
-[Visual: stock cloud servers and local servers side by side in a data hall]
+[Visual: stock network servers]
 On models, I don't think it's either-or. Renting a global cloud gets you moving quickly.
 [Visual: list A national model earns its place | When it understands how people speak | When sensitive data must stay home]
 A national model earns its place when it understands how people actually speak, and when sensitive data must stay at home.

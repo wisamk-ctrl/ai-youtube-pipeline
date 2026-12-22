@@ -166,7 +166,9 @@ In the first quarter of 2026, Presight says 30 per cent of its revenue came from
 [Visual: stock server racks in a data centre, blue light]
 Khazna builds data centres, the warehouses of servers that AI runs on. G42 calls it a subsidiary.
 [Visual: title Khazna shareholders: G42 · Silver Lake · MGX]
-Khazna lists G42, Silver Lake and MGX, an Abu Dhabi AI investor we'll meet shortly, as shareholders. Mubadala says it worked with G42 on Khazna, on M42 in health technology, and on Space42 in geospatial. [Pause]
+Khazna lists G42, Silver Lake and MGX, an Abu Dhabi AI investor we'll meet shortly, as shareholders.
+[Visual: title Mubadala and G42: Khazna · M42 · Space42]
+Mubadala says it worked with G42 on Khazna, on M42 in health technology, and on Space42 in geospatial. [Pause]
 
 [Visual: stock glowing data streams over a city at night]
 G42 is also building abroad. [Pause] Core42, its cloud arm, says it runs 10 operational sites worldwide.
@@ -280,7 +282,9 @@ It started with the medical, education and legal sectors. [Pause]
 [On-Screen Text: MBZUAI | est. 2019 | Masdar City]
 
 [Visual: title MBZUAI: set up 2019, Masdar City]
-Then there's MBZUAI, set up in 2019 in Masdar City. It calls itself the world's first graduate-level, research-based AI university. Its first cohort arrived in January 2021.
+Then there's MBZUAI, set up in 2019 in Masdar City. It calls itself the world's first graduate-level, research-based AI university.
+[Visual: title January 2021: the first cohort]
+Its first cohort arrived in January 2021.
 [Visual: photo Khaldoon Al Mubarak | Khaldoon Al Mubarak, Chair of the MBZUAI board]
 Since February 2025, Khaldoon Al Mubarak has chaired its board.
 

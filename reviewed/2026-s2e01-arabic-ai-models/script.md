@@ -95,7 +95,7 @@
 هاد مثال للتوضيح، مش قياس. تخيّلوا كاشير ما عنده إلا ورقات مصاري كبيرة، وبعملة وحدة.
 [Visual: title الدفع بالإنجليزية: أوراق نقدية كبيرة]
 إذا دفعت بالإنجليزي، الحساب بيخلص بكم ورقة كبيرة. [Pause]
-[Visual: generated a long line of many tiny glowing blocks entering a neural network]
+[Visual: title الدفع بالعربية: قطع نقدية صغيرة وكلفة أكبر]
 وإذا دفعت بالعربي، الكاشير بيعدّها فراطة، قطعة قطعة. قطع أكتر، ووقت أكتر، وكلفة أكتر. [Pause]
 [Visual: stock computer memory chips close-up]
 وصندوق الكاشير مساحته محدودة، فمع الفراطة بيوسع أقل.
@@ -142,7 +142,7 @@
 جيس إجا أول. [Pause]
 [Visual: stock open source code on a laptop screen]
 إنسبشن{Inception}، وهي شركة من جي فورتي تو{G42}، مجموعة الذكاء الاصطناعي بأبوظبي، نزّلته مفتوح المصدر بتلاتين آب، [Pause] سنة 2023.
-[Visual: stock silicon wafer close-up]
+[Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 وإنسبشن بنت جيس مع إم بي زد يو إيه آي، ومع سيريبراس{Cerebras}، شركة شرايح ذكاء اصطناعي أمريكية. [Pause]
 [Visual: title الاسم من أعلى قمّة في الإمارات]
 والاسم جاي من أعلى قمّة بالإمارات.
@@ -250,13 +250,13 @@
 تخيّلوا مكتب محاماة بأبوظبي، مكتب اخترعناه للمثال، بيراجع عقد عربي طويل: الموديل بيقدر يقرأه كله مرة وحدة، بدل ما يقرأه شقفة شقفة.
 [Visual: title تصميم هجين: Mamba مع Transformer]
 وتي آي آي بيسمّيه أول موديل عربي بتصميم هجين، بيخلط بين تصميمين للموديلات، اسمهم مامبا{Mamba} وترانسفورمر{Transformer}.
-[Visual: generated two different glowing circuit structures joining into one, dark blue]
+[Visual: title التصميم: الخريطة الداخلية للنموذج]
 والتصميم هون يعني الخريطة الداخلية للموديل. فالكون إتش ون أرابيك بيجمع خريطتين بموديل واحد.
 [Visual: title خليجي · شامي · مغاربي · مصري]
 وبيغطّي اللهجات الخليجية والشامية والمغاربية والمصرية، وتي آي آي بيقول إنه بيدعم تمنطعش لغة.
 [Visual: title Falcon-H1 Arabic 7B ضد Fanar-1-9B وALLaM 7B]
 وتي آي آي بيقول كمان إنه نسخة السبع مليار بتغلب فنار ون ناين بي{Fanar-1-9B} القطري، وعلّام سفن بي{ALLaM 7B}. وهدول موديلين رح نتعرّف عليهم بعد شوي.
-[Visual: stock small edge box, 2U server and big GPU chassis on bench]
+[Visual: stock computer hardware]
 وعلى لوحة الترتيب العربية المفتوحة، تي آي آي بيقول إنه أكبر موديل عنده بيغلب موديلات مفتوحة منافسة أكبر منه، منها كوين ولاما.
 
 [On-Screen Text: Falcon-H1 Arabic 34B: 75.36% متوسّط OALL (TII، كانون الثاني 2026)]

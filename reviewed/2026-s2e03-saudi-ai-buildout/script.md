@@ -160,7 +160,7 @@
 
 [Visual: number حتى $10 مليارات | AMD وHUMAIN]
 وإنفيديا مش لحالها. إيه إم دي وهيوماين قالوا إنهم رح يستثمروا لحدّ عشر مليار دولار.
-[Visual: stock data center construction site with cranes]
+[Visual: stock building construction site]
 والهدف خمسمية ميغاواط، [Pause] على مدى خمس سنين، بمواقع من السعودية لأمريكا.
 
 [Pause]
@@ -516,7 +516,7 @@
 والبلدين كمان بينظّموا شغلهم بطريقة مختلفة. [Pause]
 [Visual: stock Drone over a Gulf corniche at blue hour]
 بالإمارات، كذا جهة بتتقاسم الشغل: جي فورتي تو{G42} بتبني، وإم جي إكس{MGX} بتستثمر، وإم بي زد يو إيه آي{MBZUAI} وتي آي آي{TII} بيعملوا الأبحاث.
-[Visual: stock one large team gathered in an open-plan office]
+[Visual: title السعودية: شركة وطنية واحدة تبني كل الطبقات]
 وبالسعودية، المصادر بتوصف شركة وطنية وحدة، هيوماين، بتبني كل الطبقات. وهلّأ وراها صندوق الاستثمارات العامة وأرامكو مع بعض.
 
 [Pause]

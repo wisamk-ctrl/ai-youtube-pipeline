@@ -160,7 +160,7 @@ By November 2025, that had become the 600,000 chips you heard at the start, with
 
 [Visual: number up to $10 billion | AMD and HUMAIN]
 AMD and HUMAIN said they would invest up to 10 billion dollars.
-[Visual: stock data center construction site with cranes]
+[Visual: stock building construction site]
 The aim is 500 megawatts over five years, at sites from Saudi Arabia to the United States.
 
 [Pause]
@@ -512,7 +512,7 @@ S&P also expects the two countries to hold more than 80 per cent of the region's
 The two also organise differently. [Pause]
 [Visual: stock Drone over a Gulf corniche at blue hour]
 In the UAE, several bodies share the work: G42 builds, MGX invests, MBZUAI and TII do research.
-[Visual: stock one large team gathered in an open-plan office]
+[Visual: title Saudi Arabia: one national company, the whole stack]
 In Saudi Arabia, the sources describe one national company, HUMAIN, building the whole stack, now backed by PIF and Aramco together.
 
 [Pause]

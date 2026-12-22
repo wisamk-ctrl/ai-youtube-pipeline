@@ -556,7 +556,7 @@ The note says disclosures should come in Arabic and English, and customers shoul
 The note says banks stay responsible for outsourced AI and should always be able to switch a model off.
 [Visual: title Fully autonomous AI: low-risk processes only]
 Fully autonomous AI is for low-risk processes only. [Pause]
-[Visual: stock bank data center with secured racks]
+[Visual: title Personal data: retained in the country]
 It also says personal data must follow the rules on data being retained in the country.
 
 [Pause]
