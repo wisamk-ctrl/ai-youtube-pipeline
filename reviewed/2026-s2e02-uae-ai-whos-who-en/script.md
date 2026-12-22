@@ -170,7 +170,7 @@ Mubadala says it worked with G42 on Khazna, on M42 in health technology, and on 
 G42 is also building abroad. [Pause] Core42, its cloud arm, says it runs 10 operational sites worldwide.
 [Visual: stock New York City skyline at dusk]
 In June 2026, it announced an expansion of its New York site to 60 megawatts. [Pause]
-[Visual: stock high voltage power lines at sunset]
+[Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
 Megawatts and gigawatts measure electrical power, and AI data centres are now sized by the power they use.
 [Visual: stock Ho Chi Minh City skyline aerial]
 In February 2026, G42 signed a framework in Vietnam. It is backed by consumption commitments of up to one billion dollars.
@@ -259,7 +259,7 @@ They plan more than 25 billion dollars, across 25 gigawatts of projects. [Pause]
 [Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 Why power? Remember, data centres are sized by the electricity they use, and new chips need new power to run.
 
-[Visual: stock research team computers]
+[Visual: list ATRC: Advanced Technology Research Council | Set up in 2020 | 10 research centres by February 2024]
 Now the research. The Advanced Technology Research Council, or ATRC, was set up in 2020. [Pause] By February 2024 it had 10 research centres. [Pause]
 [Visual: number 851 | researchers at ATRC, February 2024]
 They employed 851 researchers, from more than 70 countries. [Pause]
@@ -344,7 +344,7 @@ Picture a made-up system integrator selling an Arabic document-search tool to a 
 It now knows whom to meet first. And the staff who'll use the tool may already have been trained by the Dubai Centre for AI.
 [Visual: title Phase one reaches schools: an AI Week]
 Phase one even reaches schools, with an AI Week.
-[Visual: stock startup team office]
+[Visual: list Also in Dubai's plan | Incubators for AI and Web3 | A commercial licence for AI | Fast-tracked land for data centres]
 There are incubators for AI and Web3, meaning blockchain-based internet services. There's a Dubai commercial licence for AI, and fast-tracked land for data centres. [Pause]
 
 [On-Screen Text: Abu Dhabi: compute, capital, research | Dubai: adoption, attraction]
@@ -403,7 +403,7 @@ Microsoft says earlier licences brought in the equivalent of 21,500 NVIDIA A100 
 [Visual: number 60,400 | more chip equivalents, licences approved September 2025]
 Licences approved in September 2025 add the equivalent of 60,400 more. [Pause]
 
-[Visual: stock servers glowing in a dark data hall, close up]
+[Visual: stock CPU, GPU, TPU and phone NPU chips on lab bench]
 According to Bloomberg, the US Commerce Department then approved chip sales to G42 itself.
 [Visual: number 35,000 | NVIDIA GB300 equivalents approved for G42]
 The volume equalled 35,000 NVIDIA GB300s, under "rigorous security and reporting requirements". [Pause]
@@ -412,7 +412,7 @@ The volume equalled 35,000 NVIDIA GB300s, under "rigorous security and reporting
 
 [Visual: generated vast glowing AI campus of server halls at night, aerial slow dolly]
 In May 2025, the UAE-US AI Campus, a five-gigawatt site, was unveiled in Abu Dhabi. G42 builds it.
-[Visual: stock wide hall of network cabinets with blinking lights]
+[Visual: stock macro of liquid-cooled server blade, glass coolant tubes, amber and cyan]
 Its computing is reserved for US hyperscalers, the giant cloud providers, and approved cloud providers. [Pause]
 [Visual: title UAE commitment: back US data centres, per White House]
 Under the agreement behind the campus, the White House says, the UAE made a commitment. It will back US data centres "at least as large and as powerful" as those in the UAE. [Pause]
@@ -430,7 +430,7 @@ OpenAI expects its first 200 megawatts to go live in 2026. [Pause] As of late No
 Two newer steps. [Pause] In July 2026, the US Commerce Department moved the UAE into a closer export-control group.
 [Visual: number 270 days | Initial approval to receive advanced chips (G42)]
 G42 says it and Core42 were approved to receive advanced chips, for an initial 270 days. [Pause]
-[Visual: stock documents being signed at a desk]
+[Visual: title Abu Dhabi and OpenAI: four agreements, 2 November 2026]
 On the second of November 2026, Abu Dhabi signed four agreements with OpenAI.
 [Visual: title ADNOC: first energy company to deploy OpenAI's frontier technology]
 Abu Dhabi's Media Office says one makes ADNOC the first energy company to deploy OpenAI's frontier technology. [Pause]
