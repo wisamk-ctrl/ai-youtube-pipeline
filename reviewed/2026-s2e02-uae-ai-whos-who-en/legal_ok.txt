@@ -1,0 +1,2 @@
+Approved by the founder on 2026-12-22 ("approve the neocloud legal answer"), after the legal check refused the English draft with one major flag:
+(53) "G42 calls itself a "neocloud", a new kind of cloud provider built specifically to rent out AI computing." The quoted word is G42's own: in G42's announcement with Microsoft, its chief executive Peng Xiao describes G42 as a "neocloud enterprise born in Abu Dhabi". The rest of the line is the episode's plain explanation of the term, not a quotation.
