@@ -14,14 +14,12 @@ Drew the most:
 Drew the least:
 - جي42 تكمل أول مرحلة 200 ميغاواط (11)
 - Jensen Huang's Pay Cut to $1 (10)
-- Microsoft Tops 2026 Outage List (8)
 - G42 Completes First 200MW Phase (3)
+- Congress Curbs AI Chip Exports (2)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
 Names in the title (in 3+ Shorts), by median views against 43 overall:
 - Anthropic: 92 over 3 Shorts
-- Microsoft: 51 over 3 Shorts
-- Outage: 35 over 3 Shorts
 
 Watched furthest (average share viewed):
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (77%)
@@ -30,12 +28,12 @@ Watched furthest (average share viewed):
 
 ## Episodes (6 with retention data)
 
-- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 143 views, 29% viewed on average, +0 subscribers
+- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 150 views, 29% viewed on average, +0 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 132 views, 26% viewed on average, +0 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 43 views, 13% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 28 views, 15% viewed on average, +0 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 23 views, 25% viewed on average, +0 subscribers
-- UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 18 views, 4% viewed on average, +0 subscribers
+- UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 20 views, 4% viewed on average, +0 subscribers
 
 ## Where views come from (28 days)
 
