@@ -12,6 +12,13 @@ By the end, you'll know how to tell those apart.
 [Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
+[Visual: title The series: AI for Decision-Makers]
+This episode is part of the series AI for Decision-Makers: episodes on what gets asked, checked and budgeted before buying or rolling out AI.
+[Visual: list The series so far | Questions for AI vendors | What AI really costs | Today: Data residency]
+We've already covered questions for AI vendors, and what AI really costs. Today: data residency.
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
+Links to the earlier episodes are in the description below, one by one, along with a link to our weekly AI news episodes.
+
 [Pause]
 
 [Visual: title Not legal advice]
@@ -23,8 +30,11 @@ Rules change, so the current official text and a qualified lawyer have the final
 
 [Section: Three words that get mixed up]
 
+[Visual: title Part 1 of 6: Three words that get mixed up]
+Part one: three words that get mixed up.
+
 [Visual: title Residency, localisation, sovereignty]
-First, three words people use as if they meant the same thing.
+People use them as if they meant the same thing.
 
 [Pause]
 
@@ -108,8 +118,11 @@ So here is a working shorthand. Residency is where it sits. Localisation is a ru
 
 [Section: What must stay home in the Gulf]
 
-[Visual: title What some Gulf rules keep in the country]
-Next, what kinds of data some Gulf rules keep in the country.
+[Visual: title Part 2 of 6: What must stay home in the Gulf]
+Part two: what must stay home in the Gulf.
+
+[Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
+That is, the kinds of data some Gulf rules keep in the country.
 
 [Pause]
 
@@ -177,9 +190,9 @@ In other words, the point is not only where the data sits. It is whether the reg
 In Qatar, the newspaper Gulf Times reports on a Qatar Central Bank regulation from February 2025, on data handling and protection.
 [Visual: title Qatar: main customer-data environment inside the country]
 Supervised financial institutions must keep their main environment for customer data inside Qatar. An environment abroad needs the central bank's explicit approval.
-[Visual: stock glass payment cards linked by gold light]
+[Visual: title Licensed payment providers: user and transaction data stored in the Emirates]
 The same report covers payments. It says the UAE central bank requires licensed payment providers to store user and transaction data in the Emirates.
-[Visual: stock smartphone with a shield of light, secure checkout]
+[Visual: stock concrete vault blast door opens onto caged server racks]
 It says the Saudi Central Bank expects customer and payment data to stay in the Kingdom.
 [Visual: title One set-up per country]
 So, the paper says, a payments firm working in several Gulf markets needs a separate set-up in each country.
@@ -241,12 +254,13 @@ As of recording, our sources do not show it adopted.
 
 [Section: Storage is not processing]
 
-[Visual: title Storage is not processing]
+[Visual: title Part 3 of 6: Storage is not processing]
+Part three: storage is not processing.
 Now the core idea. Where data sits, and where the model works on it, are two different questions.
 
 [Pause]
 
-[Visual: stock hanging glass layer planes, signals sweeping through, gold output]
+[Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
 Inference is the moment an AI model reads your request and produces an answer.
 [Visual: stock GPU chips on a server board, close-up]
 It runs on specialised chips called GPUs.
@@ -349,8 +363,9 @@ As of November 2026, neither company's processing documentation that we read lis
 
 [Section: What is actually in the region]
 
-[Visual: title What exists, and what is only announced]
-Next, a short timeline, so you know what exists and what is only announced.
+[Visual: title Part 4 of 6: What is actually in the region]
+Part four: what is actually in the region.
+A short timeline, so you know what exists and what is only announced.
 
 [Pause]
 
@@ -444,8 +459,11 @@ So the same two questions apply as with the US vendors. Where is the data stored
 
 [Section: Five questions and the resilience catch]
 
+[Visual: title Part 5 of 6: Five questions and the resilience catch]
+Part five: five questions, and the resilience catch.
+
 [Visual: stock procurement team questioning a vendor in a meeting]
-Finally, what to ask a vendor, and why in-country is not the same as safe.
+Questions worth asking any vendor, and why in-country is not the same as safe.
 
 [Pause]
 
@@ -475,7 +493,7 @@ With two of its three UAE zones impaired, even storage built to survive losing o
 
 [Visual: title Designed for one zone down, not two]
 The reason is in the design. AWS says its S3 storage service is designed to withstand the loss of one zone.
-[Visual: stock three data centers linked by bridges of light]
+[Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
 So S3 is built to survive one site failing, not two at once.
 [Visual: title March: AWS advised backups and other regions]
 In March, AWS advised customers to back up data and consider moving workloads to other regions.
@@ -531,12 +549,13 @@ What goes into a contract is a question for your lawyer.
 
 [Pause]
 
-[Visual: title Could you show them the page?]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 So my question to you is this. If your regulator asked where the model ran, not just where the data sits, could you show them the page?
 
 [Section: The bottom line]
 
-[Visual: title Three things to remember]
+[Visual: title Part 6 of 6: The bottom line]
+And the last part: the bottom line.
 Three things to remember.
 
 [Pause]

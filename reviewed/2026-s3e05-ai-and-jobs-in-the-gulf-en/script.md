@@ -9,10 +9,22 @@ By the end, you'll know what's exposed, what changes first, and what isn't known
 [Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
+[Visual: title The series: AI for Decision-Makers]
+This episode is part of the series AI for Decision-Makers: episodes on what gets asked, checked and budgeted before buying or rolling out AI.
+[Visual: list The series so far | Questions for AI vendors | What AI really costs | Data residency | Company AI policy | Today: AI and jobs in the Gulf]
+We've already covered questions for AI vendors, what AI really costs, data residency and company AI policy. Today: AI and jobs in the Gulf.
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
+Links to the earlier episodes are in the description below, one by one, along with a link to our weekly AI news episodes.
+
+[Pause]
+
 [Section: Exposure is not unemployment]
 
+[Visual: title Part 1 of 7: Exposure is not unemployment]
+Part one: exposure is not unemployment.
+
 [Visual: stock researchers studying lists of job tasks at a desk]
-First, what the word "exposed" really means.
+Let's start with what the word "exposed" really means.
 
 [Visual: stock office worker using AI software to draft a report]
 When researchers say a job is exposed to AI, they mean some of its tasks could be done, or helped, by AI.
@@ -118,7 +130,10 @@ For Gulf employers, that makes the first question practical: which tasks change,
 
 [Section: What changes first]
 
-[Visual: title What actually shifts first?]
+[Visual: title Part 2 of 7: What changes first]
+Part two: what changes first.
+
+[Visual: stock new hire learning tasks from a colleague at an office desk]
 So if jobs aren't vanishing wholesale, what actually shifts first?
 Tasks, beginners and first jobs.
 
@@ -179,7 +194,7 @@ Businesses also connect to Claude through its API, the programming connection th
 [Visual: number 77 per cent | of API uses were automation]
 As of the September 2025 report, [Pause] automation dominated there, at 77 per cent of uses.
 
-[Visual: stock open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land]
+[Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
 So on Anthropic's data, when companies build AI into their own systems, it tends to do whole tasks, not just help.
 
 [Visual: number 36 to 49 per cent | occupations using Claude for at least a quarter of their tasks]
@@ -270,7 +285,10 @@ For the Gulf, the first rung is the signal to watch: graduate hiring, more than 
 
 [Section: How leaders and workers see it]
 
-[Visual: title Leaders and staff see it differently]
+[Visual: title Part 3 of 7: How leaders and workers see it]
+Part three: how leaders and workers see it.
+
+[Visual: stock executives and employees at a company town hall meeting]
 Before the Gulf numbers, one more lens: leaders and their staff don't see this change the same way.
 
 [Visual: source 18a3a12bdb]
@@ -301,6 +319,9 @@ The OECD brief asked workers directly.
 That worry sits alongside the brief's finding that AI has not been a major driver of job loss.
 
 [Section: The Gulf starts from high adoption]
+
+[Visual: title Part 4 of 7: The Gulf starts from high adoption]
+Part four: the Gulf starts from high adoption.
 
 [Visual: stock Dubai business district aerial view]
 Now to our region, which starts from very high use.
@@ -392,6 +413,9 @@ A second phase, under Qatar Digital Academy, covers 17 entities with specialised
 
 [Section: Who is most exposed]
 
+[Visual: title Part 5 of 7: Who is most exposed]
+Part five: who is most exposed.
+
 [Visual: stock Doha skyline business towers at dusk]
 Here's the Gulf twist: who is most exposed.
 
@@ -456,6 +480,9 @@ But it tells us where reskilling matters most.
 [Pause]
 
 [Section: The skilling race and what to ask]
+
+[Visual: title Part 6 of 7: The skilling race and what to ask]
+Part six: the skilling race and what to ask.
 
 [Visual: stock trainees at laptops from behind, glowing agent graph above desks]
 Which brings us to the region's answer: skilling at scale.
@@ -571,6 +598,9 @@ One large study found AI helps beginners most.
 So the question I keep asking is this: will companies use that to hire more young people, or fewer?
 
 [Section: The bottom line]
+
+[Visual: title Part 7 of 7: The bottom line]
+And the last part: the bottom line.
 
 [Visual: stock executive writing notes on a notepad]
 Three things to remember.

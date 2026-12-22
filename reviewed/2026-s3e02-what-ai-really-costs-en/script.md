@@ -10,10 +10,19 @@ By the end, you'll know the lines an AI budget really has.
 [Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
+[Visual: title The series: AI for Decision-Makers]
+This episode is part of the series AI for Decision-Makers: episodes on what gets asked, checked and budgeted before buying or rolling out AI.
+[Visual: list The series so far | Questions for AI vendors | Today: What AI really costs]
+We've already covered the questions for AI vendors. Today: what AI really costs.
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
+Links to the earlier episodes are in the description below, one by one, along with a link to our weekly AI news episodes.
+
+[Pause]
+
 [Section: The sticker price]
 
-[Visual: title First: the showroom price]
-First, the price you see in the showroom.
+[Visual: title Part 1 of 6: The sticker price]
+Part one: the sticker price.
 
 Think of buying AI like buying cars for a company fleet.
 [Visual: list The real cost | Fuel | Insurance | Roads | Driver training | Inspections]
@@ -102,8 +111,11 @@ That usage is often measured in tokens, the small pieces of text AI is billed by
 
 [Section: The fuel: rented computing]
 
+[Visual: title Part 2 of 6: The fuel, rented computing]
+Part two: the fuel, rented computing.
+
 [Visual: stock data center server racks with blinking lights]
-Next, the fuel: the computing power underneath.
+The fuel is the computing power underneath.
 
 [Visual: stock GPU graphics card close-up]
 Most AI runs on GPUs.
@@ -198,6 +210,9 @@ And 63 per cent had a quarter or more of that budget in credits. [Pause]
 IDC said in October 2026 that those credits were due to expire by early 2027.
 
 [Section: The iceberg]
+
+[Visual: title Part 3 of 6: The iceberg]
+Part three: the iceberg.
 
 [Visual: title Below the waterline]
 Now the part of the bill that sits below the waterline.
@@ -312,8 +327,11 @@ Without inspections, nobody knows if the car is worth its running costs.
 
 [Section: People take 70 per cent of the effort]
 
+[Visual: title Part 4 of 6: People take 70 per cent of the effort]
+Part four: people take 70 per cent of the effort.
+
 [Visual: stock trainees at laptops from behind, glowing agent graph above desks]
-Now the line that takes the most effort: the drivers.
+In our fleet, these are the drivers.
 
 [On-Screen Text: BCG 10-20-70: 10% algorithms · 20% data and technology · 70% people, processes, culture]
 
@@ -398,8 +416,11 @@ So my question for you is this: in your last AI budget, what share went to peopl
 
 [Section: Where the money is lost, and found]
 
+[Visual: title Part 5 of 6: Where the money is lost, and found]
+Part five: where the money is lost, and found.
+
 [Visual: title Money lost and money made]
-Finally, what the surveys say about money lost and money made.
+So what do the surveys say about money lost and money made?
 
 [On-Screen Text: Predictions, not measurements: Gartner, 30% of GenAI projects abandoned after proof of concept (by end-2025)]
 
@@ -516,6 +537,9 @@ What happens when usage triples?
 And which credits expire, and when?
 
 [Section: The bottom line]
+
+[Visual: title Part 6 of 6: The bottom line]
+And the last part: the bottom line.
 
 Three things to remember.
 

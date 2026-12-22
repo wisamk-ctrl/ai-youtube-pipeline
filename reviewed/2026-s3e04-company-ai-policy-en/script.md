@@ -7,10 +7,22 @@ By the end, you'll know the ten building blocks of an AI policy.
 [Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
+[Visual: title The series: AI for Decision-Makers]
+This episode is part of the series AI for Decision-Makers: episodes on what gets asked, checked and budgeted before a company buys AI or rolls it out.
+[Visual: list The series so far | Questions for AI vendors | What AI really costs | Data residency | Today: Company AI policy]
+We've already covered questions for AI vendors, what AI really costs, and data residency. Today: company AI policy.
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
+Links to the earlier episodes are in the description below, one by one, along with a link to our weekly AI news episodes.
+
+[Pause]
+
 [Section: The policy you already need]
 
+[Visual: title Part 1 of 6: The policy you already need]
+Part one: the policy you already need.
+
 [Visual: stock employee typing on a laptop at an office desk]
-First, the problem an AI policy solves: AI your company never approved. [Pause]
+Start with the problem an AI policy solves: AI your company never approved. [Pause]
 
 [Visual: title Shadow AI]
 People call it "shadow AI".
@@ -97,8 +109,11 @@ The real choice is whether that use is visible.
 
 [Section: Where the building blocks come from]
 
+[Visual: title Part 2 of 6: Where the building blocks come from]
+Part two: where the building blocks come from.
+
 [Visual: stock stack of policy documents on an office desk]
-Next, where the ten building blocks come from: the frameworks most AI policies draw on.
+The ten building blocks come from the frameworks most AI policies draw on.
 
 [On-Screen Text: NIST AI RMF 1.0 · January 2023 · Govern, Map, Measure, Manage]
 
@@ -159,8 +174,11 @@ That matters, because a policy first has to say what counts as AI.
 
 [Section: The ten building blocks]
 
+[Visual: title Part 3 of 6: The ten building blocks]
+Part three: the ten building blocks.
+
 [Visual: stock business team planning with sticky notes on a glass wall]
-Now the core of the episode: the ten building blocks, each with a published example.
+Now the core of the episode: each of the ten comes with a published example.
 
 [On-Screen Text: The 10 building blocks]
 
@@ -329,6 +347,9 @@ Escalation means how a problem moves up to someone with the authority to decide.
 
 [Section: The Gulf lens]
 
+[Visual: title Part 4 of 6: The Gulf lens]
+Part four: the Gulf lens.
+
 [Visual: title What Gulf governments and regulators already ask for]
 Now, what Gulf governments and regulators already ask for.
 
@@ -395,7 +416,7 @@ Users must review and edit the outputs, and they remain responsible for the cont
 And there should be clear notice when generative AI is used in public interactions, with non-automated alternatives where appropriate.
 [Visual: number 4 risk tiers | SDAIA ethics principles, little or no risk to unacceptable]
 SDAIA's ethics principles set four risk tiers, from little or no risk to unacceptable.
-[Visual: stock gem-like cores pass four colour-lit inspection machines, gold seals]
+[Visual: stock AI model capsules at sealed amber release gate, one held]
 High-risk systems need compliance assessments both before and after use.
 [Visual: title Unacceptable: social scoring]
 The unacceptable tier is prohibited. The example given is social scoring, meaning rating people on their behaviour.
@@ -412,7 +433,7 @@ As of September 2026, Oxford's summary said a draft Responsible AI Policy, put o
 [On-Screen Text: CBUAE guidance · 23 February 2026]
 
 Take the UAE central bank's February 2026 AI guidance for licensed financial institutions. Here is what it asks inside a firm.
-[Visual: stock empty boardroom table, dark blue light]
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
 It says boards and senior management are accountable for AI outcomes.
 [Visual: list A documented framework, in proportion to | Size | Nature | Complexity]
 It asks for a documented governance framework, in proportion to an institution's size, nature and complexity.
@@ -462,8 +483,11 @@ If you listed every AI tool in your company, how many would surprise you?
 
 [Section: Keeping it alive]
 
+[Visual: title Part 5 of 6: Keeping it alive]
+Part five: keeping it alive.
+
 [Visual: stock team updating a policy document together]
-Finally, why a policy is never finished.
+This is where we come back to number ten, the review cycle: why is a policy never finished?
 
 [Visual: stock auditor reviewing a list of systems on a monitor]
 NIST's Govern function asks for an inventory of AI systems and periodic review, with the frequency decided in advance.
@@ -491,6 +515,9 @@ They put speed ahead of privacy, according to that vendor's own survey.
 That gap suggests a policy works only when leaders visibly follow it too.
 
 [Section: The bottom line]
+
+[Visual: title Part 6 of 6: The bottom line]
+And the last part: the bottom line.
 
 [Visual: stock business leader taking notes in a notebook]
 Three things to remember.

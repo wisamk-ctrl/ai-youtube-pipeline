@@ -10,12 +10,19 @@ By the end, you'll know the key questions to ask any AI vendor before you sign.
 [Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
+[Visual: title The series: AI for Decision-Makers]
+This episode is part of the series AI for Decision-Makers: what gets asked, checked and budgeted before buying or rolling out AI.
+[Visual: list In this series | Today: Questions for AI vendors | What AI really costs | Data residency | Company AI policy | AI and jobs in the Gulf]
+Today: the questions for AI vendors. Still to come: what AI really costs, data residency, company AI policy, and jobs in the Gulf.
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
+Links to the other episodes in the series will be in the description below, one by one, along with a link to our weekly AI news episodes.
+
 [Pause]
 
 [Section: Why buying AI is different]
 
-[Visual: title Why buying AI needs its own checklist]
-First, why buying AI needs its own checklist.
+[Visual: title Part 1 of 6: Why buying AI is different]
+Part one: why buying AI needs its own checklist.
 
 [On-Screen Text: Informational only. Not legal advice.]
 
@@ -140,6 +147,9 @@ Now, the scorecard.
 
 [Section: Your data]
 
+[Visual: title Part 2 of 6: Your data]
+Part two: your data.
+
 [Visual: stock database records on a computer screen]
 Questions one and two are about your data.
 
@@ -255,12 +265,15 @@ Microsoft says the work was developed with the UAE Cyber Security Council and DE
 
 [Pause]
 
-[Visual: title UAE central bank guidance]
+[Visual: stock concrete vault blast door opens onto caged server racks]
 The UAE central bank's guidance also refers to "rules on data being retained in the country".
 
 [Pause]
 
 [Section: Proof, not promises]
+
+[Visual: title Part 3 of 6: Proof, not promises]
+Part three: proof, not promises.
 
 [Visual: stock magnifying glass over printed documents]
 Questions three and four turn claims into evidence.
@@ -309,7 +322,7 @@ Back to the car. The dealer's "certified" badge might cover the showroom, not th
 Certificates have a defined scope too.
 [Visual: title SGS: first ISO 42001 certificate in Saudi Arabia]
 SGS, a certification company, says it awarded its first ISO forty-two thousand and one certificate in Saudi Arabia in November 2025.
-[Visual: stock gem-like cores pass four colour-lit inspection machines, gold seals]
+[Visual: stock signed contract on walnut desk, gold foil seal, black pen]
 It went to Unifonic.
 
 [Pause]
@@ -392,6 +405,9 @@ The UAE central bank expects bias testing once a year, or whenever a model is up
 [Pause]
 
 [Section: When things go wrong]
+
+[Visual: title Part 4 of 6: When things go wrong]
+Part four: when things go wrong.
 
 [Visual: stock error message on a computer screen]
 Questions five to seven assume something will break.
@@ -511,8 +527,11 @@ So my question to you: in your last AI purchase, who in your company held the of
 
 [Section: The exit, the bill and the risk]
 
+[Visual: title Part 5 of 6: The exit, the bill and the risk]
+Part five: the exit, the bill and the risk.
+
 [Visual: stock executives discussing a contract in a meeting]
-Finally, questions eight to ten: leaving, paying and liability.
+These are the last questions, eight to ten: leaving, paying and liability.
 
 [Visual: title Q8: How do we leave?]
 Question eight: how do we leave?
@@ -611,7 +630,8 @@ The UAE central bank says firms should remain responsible for outsourced AI. SDA
 
 [Section: The bottom line]
 
-[Visual: title Three things to remember]
+[Visual: title Part 6 of 6: The bottom line]
+And the last part: the bottom line.
 Three things to remember.
 
 [Visual: title 1. Stored is not processed]
