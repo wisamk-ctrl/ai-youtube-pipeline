@@ -804,7 +804,7 @@ publish:
       released:
         - {ep: 4, title_en: "Sovereign AI", title_ar: "الذكاء الاصطناعي السيادي", url_en: "https://youtu.be/pNq31I-gyOw", url_ar: "https://youtu.be/yHl2aeQ2C6Y"}
         - {ep: 5, title_en: "Gulf data centres", title_ar: "مراكز البيانات في الخليج", url_en: "https://youtu.be/ezpnAjj5pUg", url_ar: "https://youtu.be/lZ3JjIuYjNk"}
-        - {ep: 6, title_en: "AI rules in the Gulf", title_ar: "قوانين الذكاء الاصطناعي في الخليج"}
+        - {ep: 6, title_en: "AI rules in the Gulf", title_ar: "قوانين الذكاء الاصطناعي في الخليج", url_en: "https://youtu.be/YrxHfTzGRRI"}
     "AI EXPLAINED":
       name_en: "AI Explained"
       name_ar: "الذكاء الاصطناعي ببساطة"
