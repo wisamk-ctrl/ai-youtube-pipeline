@@ -145,3 +145,11 @@ def test_a_reading_fills_its_row_once():
     rows = tt.record(rows, {"77": PAGE}, datetime(2026, 12, 19, 14, tzinfo=timezone.utc))
     assert rows[0]["views"] == "1085" and rows[0]["read_at"] == "2026-12-19T14:00:00Z"
     assert tt.record(rows, {"77": "Log in"}, datetime(2026, 12, 20, tzinfo=timezone.utc))[0]["views"] == "1085"
+
+
+def test_the_overview_with_labelled_figures_is_parsed_too():
+    """A TinyFish read returns the overview as label-and-value lines, with no icon row (2026-12-22)."""
+    page = ("Video views\n432\nTotal play time\n0h:47m:53s\nAverage watch time\n5.84s\nWatched full video\n3.1%\n"
+            "New followers\n2\nLikes\n8\nComments\n0\nShares\n1")
+    assert _tt().parse_studio(page) == {"views": "432", "avg_watch_s": "5.84", "watched_to_end_pct": "3.1",
+                                        "follows": "2", "likes": "8", "comments": "0", "shares": "1"}
