@@ -4,7 +4,7 @@ whether a FAIL should block a publish).
 
 CLI (a stable interface: other tools, such as the x10 review, call it):
 
-    python -m pipeline.publish.packaging_check <folder> [<folder> ...] [--json] [--ai] [--strict] [--post <week>]
+    python -m pipeline.publish.packaging_check <folder> [<folder> ...] [--json] [--ai] [--look] [--strict] [--post <week>]
 
     <folder>   a week folder: reviewed/<week> (before a render) or output/<week> (after apply_reviewed). The edition
                comes from the folder name (`-en` = English, else Arabic, pipeline/language.py).
@@ -15,6 +15,10 @@ CLI (a stable interface: other tools, such as the x10 review, call it):
                the judgement calls: one story or a list, MSA or colloquial (Arabic), sensitive-event bait. Needs
                ANTHROPIC_API_KEY; without it, or when the call fails, a CONSIDER line says so. Off by default: the
                deterministic checks never need it.
+    --look     also show each thumbnail image to the aux model and ask whether its words overlap other words or the
+               face, run past the frame, or cannot be read on the picture (founder 2026-12-22: the W50/W51 B
+               thumbnails). For hand-made thumbnails, which have no layout record. Needs ANTHROPIC_API_KEY; without
+               it a CONSIDER line says so. Off by default.
     --strict   exit 1 when any FAIL is found (default: exit 0 whatever the findings; 2 for a folder that is missing).
     --post W   also post the Markdown report on week W's review issue (scripts/review_issue.py note).
 
@@ -30,7 +34,8 @@ The lessons and their sources: docs/research/2026-12-15-channels-review.md (one 
 beat launches), config/monetisation_playbook.md (title length, no conflict imagery or sensitive bait, three title
 options), the W50 thumbnails (commits a9526ce3, b16baa14, 51256604: MSA, the question on A, B for Test & Compare,
 the story's own picture, 1920x1080), W51 (PR #376: one-story title), YouTube's limits (100-character title, 2 MB
-thumbnail; pipeline/publish/description.py, youtube_upload.py).
+thumbnail; pipeline/publish/description.py, youtube_upload.py), W50/W51 B (2026-12-22: overlapping and cut-off words;
+the layout record pipeline/post/thumb_layout.py for generated thumbnails, `--look` for any).
 """
 from __future__ import annotations
 
@@ -59,6 +64,8 @@ NOT_CHECKED = [
     "Conflict imagery in the picture itself: only the words are checked.",
     "The words printed on the thumbnail image: they are not read from the picture (no OCR); the stored "
     "thumbnail_text fields are checked, and a hand-made thumbnail can differ from them.",
+    "Overlapping or cut-off words on a hand-made thumbnail: measured only on thumbnails phase post renders "
+    "(thumbnail_layout.json); a hand-made one is read only with --look.",
     "MSA against colloquial beyond a word list, and one story against a list beyond the punctuation pattern: "
     "judgement calls, made by the model only with --ai.",
 ]
@@ -464,6 +471,14 @@ def _check_image(pkg: Package, side: str, rel: str, root: Path) -> None:
     else:
         pkg.add(PASS, f"{key}_picture", f"{rel} has a picture behind the words (tone spread {f['entropy']}); whether it "
                                         "is the story's own is for a person to judge")
+    from pipeline.post import thumb_layout
+    problems = thumb_layout.load(path)
+    if problems:
+        for p in problems:
+            pkg.add(FAIL, f"{key}_layout", f"{rel}: {thumb_layout.describe(p)}")
+    elif problems is not None:
+        pkg.add(PASS, f"{key}_layout", f"{rel}: no words overlap, sit on the face or run past the frame (measured "
+                                       "at render)")
 
 
 # ── The judgement pass (optional) ────────────────────────────────────────────
@@ -515,6 +530,76 @@ def judge(pkg: Package, cfg: dict[str, Any] | None = None, client=None) -> Packa
     return pkg
 
 
+# ── The look pass (optional): the images themselves ─────────────────────────
+LOOK_SYSTEM = """You check one YouTube thumbnail image for layout faults. Answer with JSON only:
+{"overlap": {"ok": true|false, "why": "..."}, "cut_off": {"ok": true|false, "why": "..."},
+ "readable": {"ok": true|false, "why": "..."}}
+- overlap: no words sit on top of other words, and no words cover the presenter's face, a badge, a button or a logo.
+- cut_off: no word or letter is cut by the frame edge or by a box; no headline line wraps in the middle of a word.
+- readable: every word is easy to read at phone size against what is behind it (contrast, size).
+Name the words concerned in each "why", under 25 words."""
+
+
+def _image_block(path: Path) -> dict[str, Any]:
+    import base64
+    import io
+    from PIL import Image
+    with Image.open(path) as im:
+        im = im.convert("RGB")
+        im.thumbnail((1280, 720))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=85)
+    return {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                        "data": base64.b64encode(buf.getvalue()).decode()}}
+
+
+def look(pkg: Package, root: Path = ROOT, cfg: dict[str, Any] | None = None, client=None) -> Package:
+    """One aux-model call per thumbnail image: overlapping, cut-off or unreadable words. Never raises except for a
+    billing stop."""
+    from pipeline import budget
+    sides = [(s, r) for s, r in (("A", pkg.thumbnail_a), ("B", pkg.thumbnail_b)) if r]
+    if not sides:
+        return pkg
+    if client is None and not os.environ.get("ANTHROPIC_API_KEY"):
+        pkg.add(CONSIDER, "thumbnail_look", "the thumbnail look pass did not run (no ANTHROPIC_API_KEY)")
+        return pkg
+    try:
+        if cfg is None:
+            from pipeline.config import load_settings
+            cfg = load_settings()
+        s = cfg.get("scripting", {})
+        model = s.get("aux_model") or s.get("model")
+        client = client or budget.anthropic_client(max_retries=2)
+    except Exception as exc:  # noqa: BLE001
+        budget.reraise_billing(exc)
+        pkg.add(CONSIDER, "thumbnail_look", f"the thumbnail look pass did not run ({str(exc)[:120]})")
+        return pkg
+    for side, rel in sides:
+        key = f"thumbnail_{side.lower()}_look"
+        try:
+            path = Path(rel) if Path(rel).is_absolute() else root / rel
+            resp = client.messages.create(model=model, max_tokens=400, system=LOOK_SYSTEM, messages=[{
+                "role": "user", "content": [_image_block(path), {"type": "text", "text": f"Thumbnail {side}."}]}])
+            from pipeline import usage
+            usage.record("packaging_check", model, getattr(resp, "usage", None))
+            text = "".join(getattr(b, "text", "") for b in resp.content if getattr(b, "type", "") == "text")
+            m = re.search(r"\{.*\}", text, re.S)
+            data = json.loads(m.group(0) if m else text)
+        except Exception as exc:  # noqa: BLE001 — optional; only a billing stop goes up
+            budget.reraise_billing(exc)
+            pkg.add(CONSIDER, key, f"{rel} not looked at ({str(exc)[:120]})")
+            continue
+        bad = False
+        for part, level in (("overlap", FAIL), ("cut_off", FAIL), ("readable", CONSIDER)):
+            v = data.get(part) or {}
+            if v.get("ok") is False:
+                bad = True
+                pkg.add(level, key, f"{rel} (model look, {part.replace('_', ' ')}): {str(v.get('why', '')).strip()}")
+        if not bad:
+            pkg.add(PASS, key, f"{rel} (model look): no overlapping, cut-off or hard-to-read words")
+    return pkg
+
+
 # ── Report ───────────────────────────────────────────────────────────────────
 _ORDER = {FAIL: 0, CONSIDER: 1, PASS: 2}
 
@@ -546,12 +631,14 @@ def as_json(pkgs: list[Package]) -> str:
 
 
 def run(folders: list[Path], ai: bool = False, root: Path = ROOT, client=None,
-        cfg: dict[str, Any] | None = None) -> list[Package]:
+        cfg: dict[str, Any] | None = None, look_images: bool = False) -> list[Package]:
     pkgs = []
     for f in folders:
         p = check(load(f, root), root)
         if ai:
             judge(p, cfg, client)
+        if look_images:
+            look(p, root, cfg, client)
         pkgs.append(p)
     return pkgs
 
@@ -563,6 +650,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("folders", nargs="+", type=Path)
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--ai", action="store_true")
+    ap.add_argument("--look", action="store_true")
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--post", default="")
     a = ap.parse_args(argv)
@@ -570,10 +658,10 @@ def main(argv: list[str] | None = None) -> int:
     if missing:
         print(f"packaging check: no such folder: {', '.join(missing)}", file=sys.stderr)
         return 2
-    if a.ai:
+    if a.ai or a.look:
         from pipeline import budget
         budget.set_job("packaging-check")
-    pkgs = run(a.folders, ai=a.ai)
+    pkgs = run(a.folders, ai=a.ai, look_images=a.look)
     text = markdown(pkgs)
     print(as_json(pkgs) if a.json else text)
     if a.post:

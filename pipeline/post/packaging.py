@@ -187,6 +187,18 @@ def portrait_still() -> bytes | None:
     return r.stdout if r.returncode == 0 and r.stdout else None
 
 
+def _layout(r: Any, out_dir: Path, stem: str) -> None:
+    """Records whether the words just rendered overlap, sit on the face or run past the frame (thumb_layout; founder
+    2026-12-22). A finding for the packaging check, never a reason to stop the render."""
+    try:
+        from pipeline.post import thumb_layout
+        problems = thumb_layout.check(r.page)
+        for ext in (".png", ".jpg"):
+            thumb_layout.record(out_dir, stem + ext, problems)
+    except Exception as exc:  # noqa: BLE001 — the measurement is optional
+        log.warning("Thumbnail layout not measured (%s): %s", stem, exc)
+
+
 def render_thumbnail(out_dir: Path, cfg: dict[str, Any], plan: dict[str, Any] | None = None,
                      talking_head: Path | None = None) -> Path | None:
     """output/<week>/thumbnail.png from the plan's thumbnail_text_ar (never made up when missing)."""
@@ -210,6 +222,7 @@ def render_thumbnail(out_dir: Path, cfg: dict[str, Any], plan: dict[str, Any] | 
     theme, badge = theme_for(cfg, out_dir.name), series_badge(cfg, out_dir.name, lang)    # Arabic episode: Arabic badge
     with Renderer(THUMB_W, THUMB_H) as r:
         r.still(thumbnail_html(text, _show_name(cfg), face, theme=theme, badge=badge, lang=lang), dest)
+        _layout(r, out_dir, "thumbnail")
         if dest.stat().st_size > YOUTUBE_THUMB_MAX:   # a photo can push a PNG past YouTube's limit
             r.page.screenshot(path=str(out_dir / "thumbnail.jpg"), type="jpeg", quality=90)
     log.info("Thumbnail → %s (%s)", dest, "with presenter still" if face else "text only")
@@ -220,6 +233,7 @@ def render_thumbnail(out_dir: Path, cfg: dict[str, Any], plan: dict[str, Any] | 
             with Renderer(THUMB_W, THUMB_H) as r:
                 r.still(thumbnail_html(text_b, _show_name(cfg), face_b, theme=theme, badge=badge, lang=lang),
                         out_dir / "thumbnail_b.png")
+                _layout(r, out_dir, "thumbnail_b")
             log.info("Thumbnail B → thumbnail_b.png (%s, %s)", text_b, "with presenter still" if face_b else "text only")
     except Exception as exc:  # noqa: BLE001 — the B side is optional
         log.warning("Thumbnail B not made: %s", exc)
