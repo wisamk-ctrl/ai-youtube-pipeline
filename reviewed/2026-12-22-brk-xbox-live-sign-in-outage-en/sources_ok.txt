@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-22 14:50 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Microsoft confirms a major Xbox Live sign-in outage before Christmas.  ← Men's Journal (78d9f863e5), FOX40 (6a49c941be), WRIC ABC 8News (fe3c6843bd)
+- (2) Downdetector problem reports passed 3,500, Tom's Guide reports.  ← Men's Journal (78d9f863e5)
+- (3) Microsoft says features needing sign-in, like most games and apps, won't work.  ← FOX40 (6a49c941be), WRIC ABC 8News (fe3c6843bd)
+- (4) Many consoles wrongly showed a no-internet error, Men's Journal reports.  ← Men's Journal (78d9f863e5)
+- (5) Users complained they couldn't play games they own offline.  ← FOX40 (6a49c941be), WRIC ABC 8News (fe3c6843bd)
+- (6) By 8:55 a.m., Microsoft said it was close to a fix. No cause given yet.  ← FOX40 (6a49c941be)
+- (7) Gulf teams: would your company keep an offline fallback for sign-in failures?  ← regional line, no facts

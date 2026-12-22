@@ -1,0 +1,15 @@
+Arabic twin of 2026-12-22-brk-xbox-live-sign-in-outage-en, translated automatically 2026-12-22 14:50 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) شركة مايكروسوفت{Microsoft} أكّدت إنه في انقطاع كبير بتسجيل الدخول على إكس بوكس لايف{Xbox Live}، قبل عيد الميلاد.
+  EN: Microsoft confirms a major Xbox Live sign-in outage before Christmas.  ← Men's Journal (78d9f863e5), FOX40 (6a49c941be), WRIC ABC 8News (fe3c6843bd)
+- (2) حسب موقع توم'ز غايد{Tom's Guide}، عدد البلاغات عن مشاكل على موقع داون ديتيكتور{Downdetector} تعدّى تلات آلاف وخمسمية بلاغ.
+  EN: Downdetector problem reports passed 3,500, Tom's Guide reports.  ← Men's Journal (78d9f863e5)
+- (3) مايكروسوفت بتقول إنه الميزات اللي بدها تسجيل دخول، زي أغلب الألعاب والتطبيقات، ما رح تشتغل.
+  EN: Microsoft says features needing sign-in, like most games and apps, won't work.  ← FOX40 (6a49c941be), WRIC ABC 8News (fe3c6843bd)
+- (4) وحسب مجلة مينز جورنال{Men's Journal}، أجهزة إكس بوكس كتير طلّعت بالغلط رسالة إنه ما في إنترنت.
+  EN: Many consoles wrongly showed a no-internet error, Men's Journal reports.  ← Men's Journal (78d9f863e5)
+- (5) المستخدمين اشتكوا إنهم ما قدروا يلعبوا ألعاب هي ملكهم، بدون إنترنت.
+  EN: Users complained they couldn't play games they own offline.  ← FOX40 (6a49c941be), WRIC ABC 8News (fe3c6843bd)
+- (6) الساعة تمانية وخمسة وخمسين الصبح، كانت مايكروسوفت قايلة إنها قرّبت تحلّ المشكلة. ولسّا ما حكت شو السبب.
+  EN: By 8:55 a.m., Microsoft said it was close to a fix. No cause given yet.  ← FOX40 (6a49c941be)
+- (7) طيب، بعد هالخبر، يا فرق الشغل بالخليج: هل شركتكم رح تخلّي عندها بديل بيشتغل بدون إنترنت، إذا وقف تسجيل الدخول؟
+  EN: Gulf teams: would your company keep an offline fallback for sign-in failures?  ← regional line, no facts

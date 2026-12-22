@@ -951,6 +951,12 @@
    "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
    "week": "2026-12-22-brk-us-ai-chip-curbs-en",
    "twin_skipped": true
+  },
+  "is xbox live down  microsoft confirms major sign in outage days before christmas": {
+   "at": "2026-12-22T14:50+00:00",
+   "title": "Is Xbox Live Down? Microsoft Confirms Major Sign-In Outage Days Before Christmas",
+   "week": "2026-12-22-brk-xbox-live-sign-in-outage-en",
+   "twin": "2026-12-22-brk-xbox-live-sign-in-outage-ar"
   }
  }
 }

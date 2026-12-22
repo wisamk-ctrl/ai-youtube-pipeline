@@ -1,0 +1,3 @@
+3500  (number card, spoken in its line)
+45  (number card, spoken in its line)
+6  (number card, spoken in its line)

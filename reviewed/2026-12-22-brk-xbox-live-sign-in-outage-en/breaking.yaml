@@ -1,0 +1,18 @@
+title: Microsoft Xbox Live Sign-In Down
+end_text: More on this in Sunday's episode
+question: Would your company keep an offline fallback for sign-in failures?
+answer: 'Our pick: yes, because Xbox users with games they own still couldn''t play
+  offline.'
+hashtags:
+- '#Microsoft'
+- '#XboxLive'
+- '#Outage'
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: Microsoft confirmed a major Xbox Live sign-in outage on December 22, days
+  before Christmas. Downdetector problem reports passed 3,500 by about 6:45 a.m. ET,
+  according to Tom's Guide, and Microsoft said features that require sign-in, like
+  most games and apps, would not be available. Users complained they could not play
+  games they own offline, and Microsoft had not announced a cause. For Gulf organisations
+  running services behind a single sign-in, it is a reminder to ask what still works
+  when login fails.
+drafted: automatically
