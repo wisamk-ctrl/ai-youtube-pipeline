@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Congress Curbs AI Chip Exports",
+    "start": 0.0,
+    "end": 32.65,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "US House votes 331-0 to curb AI chips",
+    "hook_variant": "C",
+    "question": "Would your team still build on American AI chips: yes or no?",
+    "answer": "Our pick: yes, because the bill targets smuggling to restricted nations with tracking rules.",
+    "hashtags": [
+      "#Nvidia",
+      "#ChipExports",
+      "#ExportControls"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "security",
+    "cover_face": true
+  }
+]
