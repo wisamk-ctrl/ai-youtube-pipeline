@@ -21,6 +21,11 @@ picture, `broll3d/code-line-flagged/`: a close, angled look at one monitor whose
 line marked gold. Coloured pill bars for text and whole-device views are what read as fake; clips 1, 2, 3 and 5
 need the same treatment (type you cannot quite resolve, a low close shot, one sharp detail).
 
+**Status, later on 22 December.** `code-line-flagged` has its master. Clip 2 is made as
+`broll3d/phone-assistant-chat/`: a low macro across the phone's glass, the chat in thin-stroke marks, the newest
+answer edged gold, the black-and-gold pen beside it (the founder: "I like the pen"). Look tests of clips 5 and 8
+(the consent form, the passport and identity card) have passed as stills. Still to make: 1 and 3.
+
 ## Why this batch
 - Between 12 and 17 December, ten commits replaced stock searches that found nothing: 124 replacements in
   17 episodes, 73 distinct searches. 73 of the 124 became cards (59 title, 8 list, 6 number).
