@@ -2206,7 +2206,9 @@ Merged together for one review, two faults appeared that no single branch had.
   "very plain". The first rebuild clipped "UNCERTAIN" at the frame edge and wrapped "ORDERS FOR YOU" to three lines.
 - **Why:** headline sizes were fixed numbers chosen by eye, and the text boxes were narrower than the words.
   Nobody checked the thumbnails at full size after rendering.
-- **Now enforced by:** nothing in code. The approved versions (commit 446f3076) shrink each headline until its
-  longest line fits its box, on one line per row.
+- **Now enforced by:** `pipeline/post/thumb_layout.py` measures every thumbnail phase post renders (words over words,
+  words on the face, words cut by the frame or their box) into `thumbnail_layout.json`; the packaging check turns it
+  into FAIL lines, and its `--look` pass (on in `weekly.yml`) has the aux model read every thumbnail image, hand-made
+  ones included. The approved versions (commit 446f3076) shrink each headline until its longest line fits its box.
 - **Lesson:** fit text to its box when rendering. Never trust a fixed font size. Look at every thumbnail at full size
   before sending it. A B variant needs a different angle from A, not just a different layout, plus the presenter's face.
