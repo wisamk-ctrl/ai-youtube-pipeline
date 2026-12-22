@@ -1,0 +1,17 @@
+[
+  {
+    "title": "مايكروسوفت: انقطاع دخول إكس بوكس",
+    "start": 0.0,
+    "end": 47.92,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "بلاغات انقطاع دخول إكس بوكس تتجاوز 3,500",
+    "hook_variant": "C",
+    "question": "هل ستحتفظ شركتك ببديل يعمل دون اتصال عند تعطل تسجيل الدخول؟",
+    "answer": "اختيارنا: نعم، لأن مستخدمي إكس بوكس لم يتمكنوا من لعب ألعاب يملكونها دون اتصال.",
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "security",
+    "cover_face": false
+  }
+]
