@@ -14,7 +14,7 @@ Drew the most:
 Drew the least:
 - جي42 تكمل أول مرحلة 200 ميغاواط (11)
 - Jensen Huang's Pay Cut to $1 (10)
-- Congress Curbs AI Chip Exports (7)
+- Congress Curbs AI Chip Exports (8)
 - G42 Completes First 200MW Phase (3)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
@@ -32,7 +32,7 @@ Watched furthest (average share viewed):
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 132 views, 26% viewed on average, +0 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 43 views, 13% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 29 views, 15% viewed on average, +0 subscribers
-- GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 23 views, 25% viewed on average, +0 subscribers
+- GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 24 views, 25% viewed on average, +0 subscribers
 - UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 20 views, 4% viewed on average, +0 subscribers
 
 ## Where views come from (28 days)
