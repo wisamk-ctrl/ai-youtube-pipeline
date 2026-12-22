@@ -1,5 +1,5 @@
 {
- "next": 14,
+ "next": 16,
  "comments": {
   "youtube:UgxwLazuvvx-ISjSPr14AaABAg": {
    "platform": "youtube",
@@ -227,6 +227,48 @@
    "n": 13,
    "seen": "2026-12-20",
    "status": "answered"
+  },
+  "youtube:UgwSyoOn7JtgYU0iEzd4AaABAg": {
+   "platform": "youtube",
+   "id": "UgwSyoOn7JtgYU0iEzd4AaABAg",
+   "post": "-JWxjh1YUh8",
+   "author": "@QuantumOud",
+   "text": "GovIQ on TAMM is the one I'm watching. Abu Dhabi's government platforms already run at scale, so agent integration lands on tested infrastructure rather than a fresh build.",
+   "at": "2026-12-21T10:01:58Z",
+   "likes": 0,
+   "answered": false,
+   "held": false,
+   "url": "https://www.youtube.com/watch?v=-JWxjh1YUh8&lc=UgwSyoOn7JtgYU0iEzd4AaABAg",
+   "on": "GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules",
+   "n": 14,
+   "seen": "2026-12-22",
+   "status": "ignored",
+   "kind": "other",
+   "important": false,
+   "theme": "none",
+   "note": "",
+   "draft": ""
+  },
+  "youtube:UgyjAMiC3eL3eF_xO_B4AaABAg": {
+   "platform": "youtube",
+   "id": "UgyjAMiC3eL3eF_xO_B4AaABAg",
+   "post": "c-H3qR36iUI",
+   "author": "@QuantumOud",
+   "text": "تحويل الخدمات الحكومية إلى وكلاء ذكاء اصطناعي بنهاية 2027 جدول زمني طموح، لكن الإمارات أثبتت هذه القدرة على التنفيذ سابقًا. أعتقد أن الأهم هو بناء طبقة تقييم وتدقيق للوكلاء قبل التعميم.",
+   "at": "2026-12-21T09:59:58Z",
+   "likes": 0,
+   "answered": false,
+   "held": false,
+   "url": "https://www.youtube.com/watch?v=c-H3qR36iUI&lc=UgyjAMiC3eL3eF_xO_B4AaABAg",
+   "on": "حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد",
+   "n": 15,
+   "seen": "2026-12-22",
+   "status": "ignored",
+   "kind": "other",
+   "important": false,
+   "theme": "none",
+   "note": "",
+   "draft": ""
   }
  },
  "themes": {}
