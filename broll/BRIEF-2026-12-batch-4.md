@@ -26,6 +26,9 @@ need the same treatment (type you cannot quite resolve, a low close shot, one sh
 answer edged gold, the black-and-gold pen beside it (the founder: "I like the pen"). Look tests of clips 5 and 8
 (the consent form, the passport and identity card) have passed as stills. Still to make: 1 and 3.
 
+Clip 5 is made as `broll3d/consent-form-tablet/` (a low look across a tablet's glass: ticked boxes, the last one
+gold, a signature, the pen).
+
 ## Why this batch
 - Between 12 and 17 December, ten commits replaced stock searches that found nothing: 124 replacements in
   17 episodes, 73 distinct searches. 73 of the 124 became cards (59 title, 8 list, 6 number).
