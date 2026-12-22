@@ -9,7 +9,7 @@ Drew the most:
 - Neel Nanda Quits Google DeepMind (168)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
-- Anthropic Blocks AI Research (89)
+- Anthropic Blocks AI Research (90)
 
 Drew the least:
 - جي42 تكمل أول مرحلة 200 ميغاواط (11)
@@ -19,7 +19,7 @@ Drew the least:
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
 Names in the title (in 3+ Shorts), by median views against 43 overall:
-- Anthropic: 89 over 3 Shorts
+- Anthropic: 90 over 3 Shorts
 - Microsoft: 51 over 3 Shorts
 - Outage: 35 over 3 Shorts
 
