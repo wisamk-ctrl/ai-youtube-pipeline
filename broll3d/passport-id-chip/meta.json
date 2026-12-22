@@ -1,0 +1,32 @@
+{
+  "slug": "passport-id-chip",
+  "key": "navy passport booklet, identity card with gold chip on it",
+  "says": "Identity is a document and the data it carries: a passport, and a card whose chip a machine reads.",
+  "topics": [
+    "digital identity and ID checks",
+    "age and identity verification",
+    "biometric and personal data",
+    "border control and travel documents",
+    "privacy rules",
+    "KYC and onboarding"
+  ],
+  "avoid": "A line about one named country's passport or ID card, or a real person's identity, shown as if this were it; a line about a face or fingerprint being scanned (no face or hand is seen); a data breach shown as happening (the picture is a calm still life).",
+  "also": [
+    "passport and identity card close-up"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 313,
+  "sec_per_frame_1080_note": "Measured 2026-12-22 for frame 151 with 2 threads on a shared, loaded 4-core machine: 313.4 s. On 4 free cores the 960x540, 16-sample preview averaged 12.7 s a frame over the whole loop; 1080p at 64 samples was not measured on 4 free cores.",
+  "version": 3,
+  "colours": [
+    "navy leatherette",
+    "#D9B13B",
+    "warm white",
+    "#F59E0B",
+    "cool daylight",
+    "#22D3EE (faint, hologram)"
+  ]
+}
