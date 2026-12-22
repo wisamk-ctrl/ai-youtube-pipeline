@@ -29,7 +29,7 @@ To see how the three came together, start in 2017, before any of them existed. [
 
 [Visual: photo Omar Sultan Al Olama | Omar Sultan Al Olama, UAE Minister of State for AI]
 Go back to October 2017, years before ChatGPT. The UAE appoints His Excellency Omar Sultan Al Olama as Minister of State for Artificial Intelligence. [Pause]
-[Visual: stock government building facade with columns]
+[Visual: title First federal AI minister: US Commerce Department]
 According to the US Commerce Department, it was the first country to appoint a federal minister of AI.
 
 [Visual: stock neural network animation, glowing nodes]
@@ -39,7 +39,7 @@ That same month, the UAE announced its National Strategy for Artificial Intellig
 
 [Visual: stock code on a laptop screen in an office]
 The strategy has eight objectives, from AI across government services to training talent. The UAE AI Office runs it. [Pause]
-[Visual: stock civil servant reviewing a policy document at a desk]
+[Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
 Another objective is strong governance and effective regulation: rules for how AI is used, not only plans to use it.
 [Visual: title OECD.AI register: "not evaluated"]
 One detail worth knowing. The OECD, an international economic organisation, keeps a public register of national AI policies.
@@ -52,7 +52,7 @@ That isn't a verdict either way. It means no formal evaluation is recorded there
 The minister is also Deputy Managing Director of the Dubai Future Foundation, a link between the federal level and Dubai. [Pause]
 [Visual: title Minister of State for AI, Digital Economy and Remote Work Applications]
 In July 2020, his title widened to cover the digital economy and remote work applications.
-[Visual: stock online payment on a smartphone in a shop]
+[Visual: stock online shopping laptop hands]
 His office answers for the goals of both the AI strategy and the UAE Digital Economy Strategy.
 
 [Visual: title Layer two: the emirate of Abu Dhabi]
@@ -70,7 +70,7 @@ The council sets policy and strategy for AI research, infrastructure and investm
 [Visual: title Founding members included: Al Mubarak · Al Zaabi · Al Bannai · Peng Xiao]
 At its founding, the members included Their Excellencies Khaldoon Al Mubarak, Jassem Al Zaabi and Faisal Al Bannai, and Peng Xiao, chief executive of G42, the AI company we'll come to next.
 
-[Visual: stock modern boardroom with a long meeting table and city view]
+[Visual: number 11 people | On the AIATC, per Abu Dhabi's Media Office]
 The council has changed since then. [Pause] It was reconstituted in February 2025, and again that October. Abu Dhabi's Media Office now lists 11 people on it.
 [Visual: photo Khaldoon Al Mubarak | Khaldoon Al Mubarak, Secretary General of AIATC]
 Khaldoon Al Mubarak became its Secretary General. [Pause]
@@ -80,7 +80,7 @@ The Media Office calls it Abu Dhabi's supreme authority for AI projects, investm
 Its stated goal is what it calls the world's first fully AI-native government, by 2027.
 [Visual: title Abu Dhabi Government Digital Strategy 2025 to 2027]
 That goal comes from the Abu Dhabi Government Digital Strategy for 2025 to 2027. [Pause]
-[Visual: stock government service counter with digital screens]
+[Visual: title An AI-native government: a working example later]
 What does an AI-native government look like? You'll see a working example near the end of this episode.
 [Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 The Media Office says its October 2026 meeting reviewed the UAE-US AI Campus, which comes up later, along with AI research and open AI models. It also checked progress on that goal.
@@ -154,7 +154,7 @@ That means investors asked for 136 times more shares than were on sale.
 In September 2025, The National reports, G42 sold a 2 per cent stake for 100 million dollars.
 [Visual: number about 68.5 per cent | G42's remaining stake in Presight, September 2025]
 It kept about 68.5 per cent. [Pause]
-[Visual: stock oil and gas facility with engineers in hard hats]
+[Visual: number 4.9 billion dirhams | Presight buys 51 per cent of AIQ]
 So what does Presight actually do? It bought 51 per cent of AIQ, ADNOC's industrial AI venture, in a deal worth 4.9 billion dirhams.
 [Visual: title With the UAE Central Bank: sovereign AI payment platforms]
 The National also reports a joint venture with the UAE Central Bank in 2025, for sovereign AI payment platforms. [Pause]
@@ -165,7 +165,7 @@ In the first quarter of 2026, Presight says 30 per cent of its revenue came from
 
 [Visual: stock server racks in a data centre, blue light]
 Khazna builds data centres, the warehouses of servers that AI runs on. G42 calls it a subsidiary.
-[Visual: stock cooling systems of a server farm]
+[Visual: title Khazna shareholders: G42 · Silver Lake · MGX]
 Khazna lists G42, Silver Lake and MGX, an Abu Dhabi AI investor we'll meet shortly, as shareholders. Mubadala says it worked with G42 on Khazna, on M42 in health technology, and on Space42 in geospatial. [Pause]
 
 [Visual: stock glowing data streams over a city at night]
@@ -176,7 +176,7 @@ In June 2026, it announced an expansion of its New York site to 60 megawatts. [P
 Megawatts and gigawatts measure electrical power, and AI data centres are now sized by the power they use.
 [Visual: stock Ho Chi Minh City skyline aerial]
 In February 2026, G42 signed a framework in Vietnam. It is backed by consumption commitments of up to one billion dollars.
-[Visual: stock supercomputer cluster with glowing lights]
+[Visual: title Condor Galaxy India: terms agreed, May 2026]
 In February 2026, it announced a deal for an AI supercomputer in India. In May, it agreed terms with India's government for it: Condor Galaxy India. [Pause]
 [Visual: title October 2026: memorandums of understanding in Greece]
 In October 2026, it signed memorandums of understanding in Greece, to explore what it calls an AI factory, a large computing site for AI.
@@ -217,9 +217,9 @@ It reports 1.2 trillion dirhams in assets under management for 2024. That's a po
 
 [Visual: list MGX investments, per Mubadala | OpenAI | Anthropic | Databricks]
 Mubadala says MGX has invested in the AI labs OpenAI and Anthropic, and in the data software company Databricks. [Pause]
-[Visual: stock partners signing an agreement at a table]
+[Visual: stock signed contract on walnut desk, gold foil seal, black pen]
 MGX also helped set up the AI Infrastructure Partnership, or AIP, in September 2024.
-[Visual: stock business handshake in a glass office]
+[Visual: stock business team meeting office]
 Partners include the American asset manager BlackRock, its infrastructure arm Global Infrastructure Partners, Microsoft and NVIDIA.
 
 [On-Screen Text: AIP target: USD 30B equity | up to USD 100B with debt]
@@ -231,7 +231,7 @@ AIP aims to mobilise 30 billion dollars of equity, and up to 100 billion includi
 
 [Visual: number about 40 billion dollars | Aligned Data Centers enterprise value]
 Its first deal closed in July 2026. With MGX and Global Infrastructure Partners, it bought Aligned Data Centers at an enterprise value of about 40 billion dollars. [Pause]
-[Visual: stock data center building exterior, aerial view]
+[Visual: number more than 6.4 gigawatts | Aligned: 51 campuses, operational and planned]
 Aligned has 51 campuses, with more than 6.4 gigawatts operational and planned.
 [Visual: stock rotating digital globe, glowing connections across continents]
 Notice the pattern. Abu Dhabi's capital is also invested in the AI supply chain abroad. [Pause]
@@ -241,7 +241,7 @@ And MGX keeps investing. [Pause]
 Its board said in May 2026 that MGX co-led OpenAI's latest funding round, worth 122 billion dollars.
 [Visual: number 65 billion dollars | Anthropic funding round, May 2026]
 Its board later reported taking part in Anthropic's 65-billion-dollar round, raised in May 2026. [Pause]
-[Visual: stock engineers walking through a data center]
+[Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
 MGX also expects its portfolio companies to pass eight gigawatts of contracted capacity by the end of 2026.
 [Visual: stock Paris city skyline aerial]
 In France, it is a partner with Bpifrance, Mistral and NVIDIA in a planned AI campus near Paris. [Pause]
@@ -261,14 +261,14 @@ They plan more than 25 billion dollars, across 25 gigawatts of projects. [Pause]
 [Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 Why power? Remember, data centres are sized by the electricity they use, and new chips need new power to run.
 
-[Visual: stock researchers working at computers in a lab]
+[Visual: stock research team computers]
 Now the research. The Advanced Technology Research Council, or ATRC, was set up in 2020. [Pause] By February 2024 it had 10 research centres. [Pause]
 [Visual: number 851 | researchers at ATRC, February 2024]
 They employed 851 researchers, from more than 70 countries. [Pause]
 
 [On-Screen Text: TII → Falcon | AI71]
 
-[Visual: stock glowing text and language animation, abstract AI]
+[Visual: stock endless archive hall, cyan pulses run toward gold]
 Its applied research arm, the Technology Innovation Institute, built Falcon. Falcon is a large language model, or LLM: software trained on huge amounts of text to understand and write language.
 [Visual: stock open source code branching animation]
 TII open-sourced Falcon 40B and 180B. [Pause]
@@ -279,7 +279,7 @@ It started with the medical, education and legal sectors. [Pause]
 
 [On-Screen Text: MBZUAI | est. 2019 | Masdar City]
 
-[Visual: stock modern university campus building with students]
+[Visual: title MBZUAI: set up 2019, Masdar City]
 Then there's MBZUAI, set up in 2019 in Masdar City. It calls itself the world's first graduate-level, research-based AI university. Its first cohort arrived in January 2021.
 [Visual: photo Khaldoon Al Mubarak | Khaldoon Al Mubarak, Chair of the MBZUAI board]
 Since February 2025, Khaldoon Al Mubarak has chaired its board.
@@ -288,7 +288,7 @@ Since February 2025, Khaldoon Al Mubarak has chaired its board.
 These labs keep releasing models. [Pause] In January 2026, TII released Falcon-H1 Arabic, in three sizes. At launch, TII said it ranked first on the Open Arabic LLM Leaderboard. [Pause]
 [Visual: stock light pulses travelling through fibre optic cables]
 In September 2025, MBZUAI and G42 released K2 Think, a reasoning model with 32 billion parameters. They say it is fully open, from training data to code. [Pause]
-[Visual: stock first-year university students arriving on a campus]
+[Visual: title First undergraduates: August 2025]
 Its first undergraduates arrived in August 2025, so it's no longer only a graduate school.
 [Visual: number 653 students | MBZUAI, February 2026]
 By February 2026, MBZUAI reported 653 students, from 59 nationalities.
@@ -320,7 +320,7 @@ So far, that's mostly Abu Dhabi. Dubai plays a different role. [Pause]
 
 [On-Screen Text: Dubai Centre for AI | June 2023]
 
-[Visual: stock Dubai skyline at night]
+[Visual: stock Drone over a Gulf corniche at blue hour]
 In June 2023, Dubai launched the Dubai Centre for Artificial Intelligence. It sits under the Dubai Future Foundation.
 [Visual: stock trainees at laptops from behind, glowing agent graph above desks]
 It aimed to train 1,000 government employees from more than 30 entities in generative AI. [Pause]
@@ -334,7 +334,7 @@ In spring 2024, Dubai unveiled the Dubai Universal Blueprint for AI, a yearly pl
 [Visual: number 100 billion dirhams a year | Digital economy target]
 The target is 100 billion dirhams a year from the digital economy. It also seeks a 50 per cent rise in productivity. [Pause]
 
-[Visual: stock administrative office employees at desks]
+[Visual: stock office employees working]
 Phase one has practical steps. Every Dubai government entity gets a Chief AI Officer, with candidates assessed by the Dubai Centre for AI.
 [Visual: title A named AI counterpart in every entity]
 For anyone working with Dubai government, that is a named counterpart for AI in every entity. [Pause]
@@ -342,9 +342,9 @@ For anyone working with Dubai government, that is a named counterpart for AI in 
 Picture a made-up system integrator selling an Arabic document-search tool to a Dubai government department.
 [Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 It now knows whom to meet first. And the staff who'll use the tool may already have been trained by the Dubai Centre for AI.
-[Visual: stock school children using tablets in a classroom]
+[Visual: title Phase one reaches schools: an AI Week]
 Phase one even reaches schools, with an AI Week.
-[Visual: stock startup team working in a shared office]
+[Visual: stock startup team office]
 There are incubators for AI and Web3, meaning blockchain-based internet services. There's a Dubai commercial licence for AI, and fast-tracked land for data centres. [Pause]
 
 [On-Screen Text: Abu Dhabi: compute, capital, research | Dubai: adoption, attraction]
@@ -396,7 +396,7 @@ More than 7.9 billion follows from 2026 to 2029.
 [Visual: source f501401186]
 Microsoft has also committed to train one million people in the UAE by 2027.
 
-[Visual: stock GPU graphics card close-up]
+[Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 The chips are GPUs, the processors that do the heavy maths of AI. [Pause]
 [Visual: number 21,500 | NVIDIA A100 chip equivalents, earlier licences]
 Microsoft says earlier licences brought in the equivalent of 21,500 NVIDIA A100 chips.
@@ -414,7 +414,7 @@ The volume equalled 35,000 NVIDIA GB300s, under "rigorous security and reporting
 In May 2025, the UAE-US AI Campus, a five-gigawatt site, was unveiled in Abu Dhabi. G42 builds it.
 [Visual: stock wide hall of network cabinets with blinking lights]
 Its computing is reserved for US hyperscalers, the giant cloud providers, and approved cloud providers. [Pause]
-[Visual: stock Washington DC skyline at dusk]
+[Visual: title UAE commitment: back US data centres, per White House]
 Under the agreement behind the campus, the White House says, the UAE made a commitment. It will back US data centres "at least as large and as powerful" as those in the UAE. [Pause]
 
 [Visual: source b33ba03bcd]
@@ -423,7 +423,7 @@ Inside the campus sits Stargate UAE, a 1-gigawatt cluster. Khazna builds it, Ope
 OpenAI calls it its first "OpenAI for Countries" partnership, and says the UAE will be the first country to enable ChatGPT nationwide. [Pause]
 [Visual: number 30 billion dollars | Stargate UAE first phase, per Reuters]
 Reuters puts the first phase at 30 billion dollars. [Pause]
-[Visual: stock construction site with cranes building a large facility]
+[Visual: stock construction cranes site]
 As of late November 2026, we found no official announcement that Stargate's first 200 megawatts are live. [Pause]
 
 [Visual: timeline what_they_did_next]
@@ -432,9 +432,9 @@ Two newer steps. [Pause] In July 2026, the US Commerce Department moved the UAE 
 G42 says it and Core42 were approved to receive advanced chips, for an initial 270 days. [Pause]
 [Visual: stock documents being signed at a desk]
 On the second of November 2026, Abu Dhabi signed four agreements with OpenAI.
-[Visual: stock industrial energy plant at dusk]
+[Visual: title ADNOC: first energy company to deploy OpenAI's frontier technology]
 Abu Dhabi's Media Office says one makes ADNOC the first energy company to deploy OpenAI's frontier technology. [Pause]
-[Visual: stock rows of servers answering requests, blue light]
+[Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
 It will run on inference infrastructure inside the country. Inference means using a trained model to answer questions, rather than training it.
 [Visual: title Machine-Readable Government]
 A second agreement launched what Abu Dhabi calls a Machine-Readable Government initiative.
@@ -447,16 +447,16 @@ The third covers AI for Mubadala's investment analysis. The fourth is a five-yea
 
 [On-Screen Text: Wissam's view]
 
-[Visual: stock professional working at a laptop by an office window with city view]
+[Visual: stock hands typing laptop]
 This next part is my personal view, and nothing here is investment advice.
 
-[Visual: stock enterprise software team collaborating in an office]
+[Visual: stock employees working computers]
 I've spent 25 years in enterprise software across this region, and I'm proud of what the UAE has built. [Pause]
 [Visual: stock interlocking gears animation]
 The council, the fund, the operator and the university are closely aligned. I think that alignment is a big part of why projects of this size moved so quickly. [Pause]
-[Visual: stock person reading a document at a desk]
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
 The international partnerships come with published commitments, and they are worth reading. [Pause]
-[Visual: stock professionals collaborating around a table with laptops]
+[Visual: stock team meeting laptops]
 So if you want to work in this ecosystem, start by understanding how the pieces fit. And read the published terms of each partnership as closely as the press releases.
 
 [Section: The bottom line]
