@@ -3,7 +3,7 @@
 [Face]
 In late 2025, HUMAIN, Saudi Arabia's national AI company, said its NVIDIA project would include about 600,000 chips. [Pause]
 [Visual: number up to 35,000 | chips covered by US approvals so far]
-US approvals so far cover up to 35,000.
+US approvals, in November 2025, covered up to 35,000.
 [Visual: stock GPU server racks being installed in a data center]
 So how much is actually plugged in?
 [Visual: stock technician checking cables in a server room]
@@ -222,7 +222,7 @@ In November 2025, Fortune reports, the US authorised exports of up to 35,000 GB3
 [Visual: stock engineers installing servers in a data center]
 The next concrete step came in October 2026.
 [Visual: number around 27,000 GPUs | HUMAIN and NVIDIA, October 2026]
-HUMAIN announced plans with NVIDIA for around 27,000 GPUs. [Pause]
+HUMAIN announced plans with NVIDIA for around 27,000 GPUs. [Pause] The sources don't say whether these are part of the 35,000 approved. [Pause]
 [Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 The plan uses up to 84 megawatts, starting in the last quarter of 2026. [Pause]
 [Visual: stock long data center corridor with server racks]
@@ -407,7 +407,7 @@ It runs on ALLaM 34B and is hosted end to end inside the kingdom.
 [Visual: number more than 120 | AI specialists who built ALLaM 34B, per HUMAIN]
 Look at the team behind it. HUMAIN says more than 120 AI specialists built the model, 35 of them with PhDs. [Pause]
 [Visual: number 120 specialists | The scarce part of this story]
-Hold on to that number. A team of 120 specialists is the scarce part of this story, as you'll see in a moment.
+A team of 120 specialists is the scarce part of this story.
 
 [Pause]
 
@@ -520,11 +520,11 @@ In Saudi Arabia, the sources describe one national company, HUMAIN, building the
 [Visual: generated vast glowing AI campus of server halls in the desert at night, aerial slow dolly]
 The UAE's 5 gigawatt AI campus is anchored by Stargate UAE, a 1 gigawatt cluster. [Pause]
 [Visual: number up to 35,000 each | GB300 chips authorised for G42 and HUMAIN, November 2025]
-On chips, the two started level. The November 2025 approvals you heard earlier covered up to 35,000 GB300 chips each, for G42 as well as HUMAIN. [Pause]
+On chips, the approval ceiling was the same for both. The November 2025 approvals you heard earlier covered up to 35,000 GB300 chips each, for G42 as well as HUMAIN. [Pause]
 [Visual: title Category A-five]
 And on export rules, in July 2026 the US moved the UAE to a category Washington calls A-five.
 [Visual: stock AI chips on a production line]
-That is a group with easier access to US chips.
+That is a group with easier access to US chips. [Pause] Saudi Arabia has not been moved to it, according to the Middle East Institute in September 2026.
 
 [Section: The bottom line]
 
@@ -542,9 +542,13 @@ Since November 2026, it's majority PIF-owned, with Aramco holding 49 per cent.
 [Pause]
 
 [Visual: title 2. Targets versus approvals]
-Two: the targets are large, up to 3 gigawatts by 2030 according to its owners.
+Two: the targets are large. Its owners cite 3 gigawatts by 2030; [Pause] the earlier published target was 1.9.
 [Visual: stock empty server racks in a new data center]
 But announced chips run far ahead of approved ones.
+[Visual: list The opening question | Announced: about 600,000 chips | Approved: up to 35,000]
+Back to the opening question: how much is actually plugged in? [Pause] Announced: about 600,000 chips. Approved: up to 35,000. [Pause]
+[Visual: stock technician inspecting a server rack with a tablet]
+And running? None of the sources we checked confirms that the two sites have gone live.
 
 [Pause]
 
