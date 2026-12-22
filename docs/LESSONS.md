@@ -2224,3 +2224,10 @@ Merged together for one review, two faults appeared that no single branch had.
   (founder 2026-12-22). Nothing in code stops a backlog from aging; putting the newest news first is an open decision.
 - **Lesson:** when a platform test goes quiet, check the queue's backlog and the topic word lists before blaming
   the platform. Test each topic word against the Arabic title as written: the singular, and the form with «ال».
+
+## 2026-12-22, S2E3 English draft: a named library clip that never reached its shot
+- The campus shot (17:06) was given our campus clip by its exact key and still rendered blank. An earlier loose search
+  («desert construction site aerial») had already taken it: named clips were held back only from the last-resort
+  fallback, not from the first library pick.
+- **Now enforced by:** `unreserved` in `pipeline/post/visual_assets.py`, used by both picks and the stock prefetch
+  (test: `test_a_loose_search_leaves_a_named_clip_for_the_shot_that_named_it`).

@@ -1455,6 +1455,13 @@ def named_clips(payloads: list[str], lib: list[tuple[str, str]]) -> set[tuple[st
     return {c for c in lib if _key_words(c[0]) in asked}
 
 
+def unreserved(payload: str, lib: list[tuple[str, str]], reserved: set[tuple[str, str]]) -> list[tuple[str, str]]:
+    """The library clips this search may take: every one but those another shot asks for by key. 2026-12-22: a loose
+    desert search took the campus clip before the shot that named it, which then went blank (S2E3 draft)."""
+    asked = _key_words(payload)
+    return [c for c in lib if c not in reserved or _key_words(c[0]) == asked]
+
+
 def library_also(path: Path | None = None) -> dict[str, list[str]]:
     """The other searches each clip answers (catalogue `also`), by link. 2026-12-21: «microchip close-up under light»
     and «semiconductor wafer in a cleanroom» found nothing and became cards while we owned a chip macro and a wafer
@@ -1668,7 +1675,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     if search:
         with TIMER.detail("visuals: stock search + parallel download"):
             prefetch_stock([(s.payload, s.seconds + 0.5) for s in shots if s.mode != "face" and s.kind in ("stock", "generated")
-                            and not (s.kind == "stock" and library_pick(s.payload, lib_left, by_key_only))],
+                            and not (s.kind == "stock" and library_pick(s.payload, unreserved(s.payload, lib_left, reserved), by_key_only))],
                            stock_dir, used, search[1], w, workers=int(v.get("stock", {}).get("download_workers", 8)))
     renderer = Renderer(w, h, theme) if cards_needed else None
     if renderer:
@@ -1739,8 +1746,8 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
         # A deliberate house shot (kind motion, "house animation") names no subject, so no library clip fits it: it
         # once matched "coins falling, dark background, animation" on the word "animation" and put that clip (a desk
         # bell in a hall) over the s3e03 sign-off (2026-12-02).
-        fits = [] if s.kind == "motion" else [c for c in lib_left if relevance(s.payload, c[0]) is not None
-                                                 and (c not in reserved or _key_words(c[0]) == _key_words(s.payload))]
+        fits = [] if s.kind == "motion" else [c for c in unreserved(s.payload, lib_left, reserved)
+                                                 if relevance(s.payload, c[0]) is not None]
         while fits:
             key, url = fits.pop(0)
             lib_left.remove((key, url))
@@ -1772,7 +1779,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
             s.notes.append("our own library clip, continued from the part before")
             lib_served[s.payload] = (src, until + s.seconds)
             return stock_clip(src, secs, dest, w, h, fps, offset=until)
-        pick = library_pick(s.payload, lib_left, by_key_only)
+        pick = library_pick(s.payload, unreserved(s.payload, lib_left, reserved), by_key_only)
         while pick:
             lib_left.remove(pick)
             key, url = pick
@@ -1787,7 +1794,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                                      "search": s.payload, "key": key, "url": url})
                 lib_served[s.payload] = (src, s.seconds)
                 return stock_clip(src, secs, dest, w, h, fps)
-            pick = library_pick(s.payload, lib_left, by_key_only)
+            pick = library_pick(s.payload, unreserved(s.payload, lib_left, reserved), by_key_only)
         return None
 
     try:

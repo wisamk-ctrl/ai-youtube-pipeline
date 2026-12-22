@@ -343,3 +343,15 @@ def test_retired_clips_stay_in_the_catalogue_and_leave_the_library():
     lib = cat.library(entries)
     assert lib and all(e["origin"] == "blender" for e in entries if e["key"] in lib)
     assert cat.library([{"key": "a", "url": "u", "retired": True}, {"key": "b", "url": "v"}]) == {"b": "v"}
+
+
+def test_a_loose_search_leaves_a_named_clip_for_the_shot_that_named_it():
+    """S2E3 draft 2026-12-22: «desert construction site aerial» took the campus clip, and the later shot that asked for
+    it by key went blank."""
+    key = "aerial desert AI data-centre campus at golden hour, pylons, solar"
+    lib = [(key, "https://h/campus.mp4"), ("low drone pass over data-hall steel frame rising in Saudi desert", "https://h/build.mp4")]
+    loose = "desert construction site aerial"
+    reserved = visual_assets.named_clips([loose, key], lib)
+    assert visual_assets.library_pick(loose, lib)[0] == key   # what went wrong
+    assert visual_assets.library_pick(loose, visual_assets.unreserved(loose, lib, reserved)) is None
+    assert visual_assets.library_pick(key, visual_assets.unreserved(key, lib, reserved))[0] == key
