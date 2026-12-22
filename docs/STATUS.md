@@ -60,6 +60,11 @@ what is queued and released.
   as a pill (both now in the director prompt). The pipeline default is already this recipe (`visuals.illustrations.
   recipe: miniature`, V4.1 Pro raster, 2K PNG, $0.21 a drawing, at most 12 a render), so no episode gets the rejected
   violet drawings. Paid balance after tests: about 7,580 units.
+- **TikTok test numbers (2026-12-22).** TikTok's API gives no view counts, so the 72-hour reads come from TikTok
+  Studio through a TinyFish browser profile signed in to @aithisweek ("TikTok - AI This Week",
+  `prof_08635462f58c46a8`, about $0.10 a read). The page text goes through `scripts/tiktok_tracker.py --record`,
+  which takes the figures in code. First read: 3 posts in `data/tiktok_tests.csv`. Re-read every few days until the
+  test ends on 4 Jan; if the sign-in expires, the founder signs in again on a TinyFish setup link.
 - **Arabic models blind test** (`experiments/arabic_models/2026-12-16/RESULTS.md`). Round 1: Claude 16 lines, Jais 3
   7B 8, Jais Chat 4, Falcon 0. Round 2 puts Jais Chat on all 30 lines and waits for the founder's picks on the page.
   Claude stays the writer; the wording lessons are in `config/lessons_editorial.md`.

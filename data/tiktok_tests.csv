@@ -1,4 +1,4 @@
 posted_at,id,video_id,lang,variant,topic,title,read_at,views,avg_watch_s,watched_to_end_pct,likes,comments,shares,follows,note
-2026-12-17T14:26:00Z,2026-12-15-brk-ai-encryption-weaknesses-en#1,7720280213258587444,en,A,security,Anthropic Finds Encryption Flaws,,,,,,,,,
-2026-12-18T20:26:24Z,2026-12-16-brk-google-gemini-titanium-en#1,7720743048384236821,en,C,security,Google Launches Gemini Titanium,,,,,,,,,
-2026-12-19T17:26:26Z,2026-12-15-brk-ai-encryption-weaknesses-ar#1,7721067819386801428,ar,A,security,أنثروبيك تكتشف ثغرات بالتشفير,,,,,,,,,
+2026-12-17T14:26:00Z,2026-12-15-brk-ai-encryption-weaknesses-en#1,7720280213258587444,en,A,security,Anthropic Finds Encryption Flaws,2026-12-22T13:21:48Z,432,5.84,3.1,8,0,1,2,
+2026-12-18T20:26:24Z,2026-12-16-brk-google-gemini-titanium-en#1,7720743048384236821,en,C,security,Google Launches Gemini Titanium,2026-12-22T13:21:48Z,181,6.91,2.8,2,0,0,1,
+2026-12-19T17:26:26Z,2026-12-15-brk-ai-encryption-weaknesses-ar#1,7721067819386801428,ar,A,security,أنثروبيك تكتشف ثغرات بالتشفير,2026-12-22T13:21:48Z,317,8.8,2.6,4,0,0,0,
