@@ -1,0 +1,32 @@
+{
+  "slug": "consent-form-tablet",
+  "key": "consent form on a tablet, gold ticked box, signature, pen",
+  "says": "A person agrees to how their data is used: the boxes are ticked and the form is signed.",
+  "topics": [
+    "consent and data privacy",
+    "terms and conditions",
+    "data protection rules",
+    "customer onboarding and sign-up",
+    "AI training on personal data",
+    "opt-in and opt-out choices"
+  ],
+  "avoid": "A named company's or government's real form or app shown as if this were it; a line about consent being refused, withdrawn or never asked (the picture shows it given); a paper contract or a court document; a line about a phone.",
+  "also": [
+    "customer filling in a consent form on a tablet",
+    "filling in an online form in a web browser close-up"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 240,
+  "sec_per_frame_1080_note": "Measured 2026-12-22 with --threads 2 on the 4-core machine while two other render jobs ran (load average about 5): 239.4 s for frame 226 at 1920x1080, 64 samples (an earlier version of the same frame took 281.4 s). 960x540 at 16 samples: 22 to 31 s a frame. Not measured on 4 free cores.",
+  "version": 3,
+  "colours": [
+    "cool white screen",
+    "#D9B13B",
+    "warm white",
+    "#F59E0B",
+    "cool daylight"
+  ]
+}
