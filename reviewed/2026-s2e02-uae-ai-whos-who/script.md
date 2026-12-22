@@ -410,7 +410,7 @@
 
 [On-Screen Text: مجمّع الذكاء الاصطناعي الإماراتي الأمريكي | 5 غيغاواط | Stargate UAE 1 غيغاواط]
 
-[Visual: generated vast glowing AI campus of server halls at night, aerial slow dolly]
+[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 بأيار 2025، [Pause] انعلن بأبوظبي عن مجمّع الذكاء الاصطناعي الإماراتي الأمريكي، موقع بخمسة غيغاواط. وجي فورتي تو هي اللي بتبنيه.
 [Visual: stock macro of liquid-cooled server blade, glass coolant tubes, amber and cyan]
 وقوة الحوسبة فيه محجوزة لمزوّدين الكلاود الأمريكان الكبار، ولمزوّدين كلاود تانيين معتمدين. [Pause]

@@ -410,7 +410,7 @@ The volume equalled 35,000 NVIDIA GB300s, under "rigorous security and reporting
 
 [On-Screen Text: UAE-US AI Campus | 5GW | Stargate UAE 1GW]
 
-[Visual: generated vast glowing AI campus of server halls at night, aerial slow dolly]
+[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 In May 2025, the UAE-US AI Campus, a five-gigawatt site, was unveiled in Abu Dhabi. G42 builds it.
 [Visual: stock macro of liquid-cooled server blade, glass coolant tubes, amber and cyan]
 Its computing is reserved for US hyperscalers, the giant cloud providers, and approved cloud providers. [Pause]
