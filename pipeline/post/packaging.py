@@ -273,7 +273,7 @@ def opening_backdrop(out_dir: Path, cfg: dict[str, Any], clip_w: int, w: int, h:
 
 
 # ── End card ────────────────────────────────────────────────────────────────
-PRESENTER = Path(__file__).resolve().parents[2] / "assets" / "brand" / "presenter" / "look_c_navy_blazer.png"
+PRESENTER = Path(__file__).resolve().parents[2] / "assets" / "brand" / "presenter" / "look_c_navy_blazer_v2.png"   # v2: the same photo with a natural lip colour (founder 2026-12-22: the lips looked white on the end card)
 
 
 def end_card_html(show: str, w: int = 1920, h: int = 1080, portrait: bool = True, theme: Theme | None = None,

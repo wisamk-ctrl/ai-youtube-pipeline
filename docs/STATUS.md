@@ -88,6 +88,12 @@ what is queued and released.
 8. **Old English upload of S2 ep 5** (`1SD89f8BNWI`): replaced, private, not deleted. Nothing is deleted without
    the founder's word.
 9. **Optional, for a bigger Arabic model:** accept Jais 2's terms on Hugging Face and add an `HF_TOKEN` secret.
+10. **Regional explainers, for a later series** (founder 2026-12-22, after the S2 English drafts): one episode per
+    region, for example Africa, Europe and Asia. The founder floated Europe as English only, or English and Arabic.
+    Not started; scope and editions are the founder's to set.
+11. **Purple library clips** (founder 2026-12-22: "look like AI slop"): the 16 clips made in code on the violet ground
+    and the 20 HeyGen clips are still offered to the director beside the 36 Blender ones. Retiring either group is
+    the founder's call; the contact sheet went to the founder on 22 December.
 
 ## How an episode is checked now
 
