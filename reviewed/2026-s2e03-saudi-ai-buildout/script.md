@@ -46,7 +46,7 @@
 
 [Pause]
 
-[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
+[Visual: title المركز الوطني للذكاء الاصطناعي: بنى النموذج العربي للمملكة]
 وذراعها للأبحاث، المركز الوطني للذكاء الاصطناعي، هو اللي بنى الموديل العربي تبع المملكة. ورح نرجعله بعدين.
 
 [Visual: source d0e06c04f4]
@@ -112,7 +112,7 @@
 والصندوق بيقول إنه هيوماين شغلها تبني كل طبقات الذكاء الاصطناعي: الداتا سنترات، والبنية التحتية للكلاود، والموديلات، والتطبيقات. [Pause]
 [Visual: title شرائح · سحابة · نماذج · تطبيقات]
 وكل طبقة من هدول هي بزنس لحالها. إنفيديا بتبيع شرايح، وإيه دبليو إس بتأجّر كلاود، وأوبن إيه آي{OpenAI} بتبني موديلات.
-[Visual: stock exploded isometric tower of four slabs, gold cables]
+[Visual: stock low drone pass over data-hall steel frame rising in Saudi desert]
 ومهمّة هيوماين بتغطّي كل هاد، من البناية والكهربا تبعتها، للتطبيق اللي عالموبايل.
 [Visual: photo Tareq Amin | طارق أمين، الرئيس التنفيذي لـHUMAIN]
 والرئيس التنفيذي فيها طارق أمين{Tareq Amin}.
@@ -135,7 +135,7 @@
 بالأول، مصطلحين.
 [Visual: stock graphics card GPU close-up]
 الـGPU هي شريحة رسوميات.
-[Visual: stock GPU server racks close-up, violet and gold]
+[Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 وهي اللي بتعمل الحسابات التقيلة اللي بتدرّب الذكاء الاصطناعي وبتشغّله.
 [Visual: stock electrical substation power lines]
 وحجم الداتا سنتر بينقاس بالكهربا، بالميغاواط والغيغاواط. والغيغاواط هو ألف ميغاواط.
@@ -212,7 +212,7 @@
 هاد قرار واشنطن.
 [Visual: stock shipping containers at a port terminal]
 الشرايح الأمريكية المتقدّمة بدها موافقة تصدير.
-[Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
+[Visual: title قيود التصدير: من يُسمح له باستلام التكنولوجيا الحساسة]
 وقيود التصدير هي قوانين حكومية بتحدّد مين مسموحله يستلم تكنولوجيا حساسة. [Pause]
 [Visual: number حتى 35,000 | شريحة GB300 وُوفق عليها لـHUMAIN، حسب Fortune]
 بتشرين التاني 2025، [Pause] وحسب مجلة فورتشن{Fortune}، أمريكا وافقت على تصدير لحدّ خمسة وتلاتين ألف شريحة لهيوماين، [Pause] من نوع جي بي ثري هندرد.
@@ -298,9 +298,9 @@
 
 [Visual: title كيف نقرأ الأرقام]
 وهاي أسهل طريقة نقرأ فيها كل هالأرقام. هدف الميغاواط زي لمّا شركة طيران تطلب ميّات الطيّارات. بيحكيلك شو الخطة. [Pause]
-[Visual: stock server hall with one dark row of racks]
+[Visual: title المهم: كهرباء موصولة، وشرائح موافَق عليها ومركَّبة]
 بس المهم: قدّيش طيّارة وصلت، وانسمحلها تطير؟ يعني كهربا موصولة، وشرايح انوافق عليها وانركّبت. [Pause]
-[Visual: stock machined model core, request capsules, gold coins stacking on conveyor]
+[Visual: title ثم: زبائن مثل xAI ونيبيوس]
 وبعدين، قدّيش مقعد انباع؟ يعني زباين متل إكس إيه آي أو نيبيوس.
 
 [On-Screen Text: الملكية منذ 1 تشرين الثاني 2026: صندوق الاستثمارات العامة 51% | أرامكو 49%]
@@ -366,7 +366,7 @@
 
 [Pause]
 
-[Visual: stock dotted globe, gold Gulf hubs, arcs fanning outward]
+[Visual: stock signed contract on walnut desk, gold foil seal, black pen]
 أغلب سنين شغلي وأنا بتابع هالمنطقة وهي بتوقّع شراكات كبيرة. وأنا فخور أشوف الرياض بقلب صفقات متل هاي. [Pause]
 [Visual: title NVIDIA، AMD، AWS، Qualcomm، Microsoft]
 هيوماين وقّعت مع إنفيديا، وإيه إم دي، وإيه دبليو إس، وكوالكوم، ومايكروسوفت، بحوالي تمنطعش شهر. [Pause]

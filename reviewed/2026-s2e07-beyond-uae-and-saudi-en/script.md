@@ -64,7 +64,7 @@ It covers Qatar and some international markets. [Pause]
 Brookfield's chief executive, Bruce Flatt, called it the firm's first AI infrastructure investment in the Middle East.
 [Visual: title Integrated Compute center]
 The plans include fully integrated AI facilities, and an "Integrated Compute center" to widen the region's access to high-performance computing.
-[Visual: stock GPU server racks close-up, violet and gold]
+[Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
 High-performance computing means large clusters of chips that train and run AI models. [Pause]
 [Visual: number up to 100 billion dollars | Brookfield's global AI infrastructure programme]
 Brookfield calls the deal a cornerstone of a global programme that aims to mobilise up to 100 billion dollars.
@@ -295,7 +295,7 @@ Now to Egypt and Jordan, where the story is people and delivery.
 Egypt's National Council for AI launched the second edition of its national strategy, covering 2025 to 2030.
 [Visual: title Six pillars, 21 initiatives]
 The strategy has six pillars, from governance and data to infrastructure and talent, and 21 initiatives.
-[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
+[Visual: stock endless archive hall, cyan pulses run toward gold]
 Its initiatives include national AI models and Arabic datasets.
 [Visual: stock data center building under construction]
 They also include a national data centre for AI, and a national AI certification system.
@@ -327,7 +327,7 @@ Then came the model. In February 2026, Egypt launched Karnak, which officials ca
 
 [Pause]
 
-[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
+[Visual: title Officials: top of the 30-40 billion parameter class]
 Officials said Karnak tops Arabic models in the 30-to-40-billion-parameter class.
 [Visual: title Named after Karnak, in Luxor]
 It is named after the Karnak Temple in Luxor.
@@ -448,7 +448,7 @@ A National AI Board, chaired by the President, sits on top.
 The plan also creates a National AI Research Fund of at least 10 billion lira, and an AI Growth Fund of 15 billion lira.
 [Visual: title Sandboxes in at least five sectors]
 It plans regulatory sandboxes in at least five sectors.
-[Visual: stock gem-like cores pass four colour-lit inspection machines, gold seals]
+[Visual: stock AI model capsules at sealed amber release gate, one held]
 A sandbox lets companies test new AI under a regulator's supervision, before it goes to market.
 
 [Pause]
@@ -464,7 +464,7 @@ The plan also looks outward. It calls for foundation models built for specific s
 
 [Visual: stock programmers writing code in a Turkish tech office]
 Türkiye also builds its own models, some with defence firms involved.
-[Visual: stock bead lattice in glass vault beside open lattice sharing gold beads]
+[Visual: title T3 AI: open-source beta, July 2025]
 T3 AI, from the T3 Foundation and defence firm Baykar, came out as an open-source beta in July 2025.
 [Visual: number 1,792 volunteers | Contributed to T3 AI]
 It drew on 1,792 volunteers.
@@ -561,7 +561,7 @@ So, the scorecard. [Pause]
 Capital: Qatar and Kuwait use wealth funds to buy into computing power.
 [Visual: stock policy papers signed on a government desk]
 Rules: Bahrain writes policy first.
-[Visual: stock glowing sphere of connections, AI model]
+[Visual: title National models: Qatar · Egypt · Oman · Türkiye · Morocco]
 National models, built or planned: Qatar, Egypt, Oman, Türkiye and Morocco.
 [Visual: stock trainees at laptops from behind, glowing agent graph above desks]
 Skills at scale: Egypt, Türkiye and Morocco.

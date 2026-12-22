@@ -57,6 +57,7 @@ clips:
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a4-2f2b-707b-adab-367d1d7c0b78.mp4
   luma: 44.0
   by_key_only: true
+  retired: true
 - slug: heygen-data-center-server-racks-blue
   key: data center server racks, blue light, animation
   says: 'Where AI runs: rows of servers in a data centre.'
@@ -107,6 +108,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-data-center-server-racks-blue.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-8f29-72fa-beae-7a775b0f3379.mp4
   luma: 42.4
+  retired: true
 - slug: heygen-desk-bell-table-empty-dark
   key: desk bell on a table in an empty dark hall, blue light
   says: A desk bell waiting in an empty hall (filed until 2026-12-02 as falling coins; not about money).
@@ -131,6 +133,7 @@ clips:
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-9695-7d91-a362-362ac669bcfd.mp4
   luma: 29.1
   by_key_only: true
+  retired: true
   note: 'Relabelled 2026-12-02 (founder): filed as "coins falling, dark background, animation", but the clip is a desk
 
     bell on a table in an empty dark hall (seen over the s3e03 sign-off). Earlier weeks'' visuals.yaml still use it
@@ -162,6 +165,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-data-center-construction-blueprint-digital.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-9e92-73e3-b192-a43969252d56.mp4
   luma: 29.9
+  retired: true
 - slug: heygen-data-center-corridor-blue-light
   key: data center corridor, blue light
   says: 'Inside a data centre: the aisle between the racks.'
@@ -221,6 +225,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-data-center-corridor-blue-light.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-a23e-7e66-9637-6f2902bdcd19.mp4
   luma: 29.7
+  retired: true
 - slug: heygen-digital-payment-animation-glowing-cards
   key: digital payment animation, glowing cards and network
   says: Digital payments moving over a network.
@@ -241,6 +246,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-digital-payment-animation-glowing-cards.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-aa15-7798-bb1a-1fa304621816.mp4
   luma: 33.7
+  retired: true
 - slug: heygen-layered-technology-stack-animation-chips
   key: layered technology stack animation, chips and data centers
   says: The AI stack in layers, from chips to data centres.
@@ -272,6 +278,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-layered-technology-stack-animation-chips.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-ae38-775b-a188-a93b5fb3fff5.mp4
   luma: 48.2
+  retired: true
 - slug: heygen-open-model-library-glowing-data
   key: open model library, glowing data cubes
   says: Open models offered as a library anyone can take from.
@@ -298,6 +305,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-open-model-library-glowing-data.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea03-9828-71fa-a9da-3ef2772e6932.mp4
   luma: 76.1
+  retired: true
 - slug: heygen-gpu-server-racks-close-up
   key: GPU server racks close-up, violet and gold
   says: GPU servers, the compute behind AI.
@@ -332,6 +340,7 @@ clips:
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-72e4-73d6-a6e9-9a65e1e79889.mp4
   ground: violet
   luma: 32.2
+  retired: true
 - slug: heygen-glass-payment-cards-linked-gold
   key: glass payment cards linked by gold light
   says: 'Payment cards linked together: a payments network.'
@@ -351,6 +360,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-glass-payment-cards-linked-gold.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-7afb-796c-9018-047c326b343a.mp4
   luma: 44.6
+  retired: true
 - slug: heygen-office-tower-night-floors-going
   key: office tower at night, floors going dark
   says: 'An outage: a building''s floors going dark one by one.'
@@ -400,6 +410,7 @@ clips:
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-82b1-72ea-aa07-093b0a148a59.mp4
   luma: 25.1
   by_key_only: true
+  retired: true
 - slug: heygen-network-traffic-jamming-gateway-ring
   key: network traffic jamming at a gateway ring
   says: 'Network congestion: traffic stuck at a gateway.'
@@ -448,6 +459,7 @@ clips:
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-8a6a-7ad5-bbfa-85bc53a87368.mp4
   luma: 71.5
   by_key_only: true
+  retired: true
 - slug: heygen-server-hall-one-dark-row
   key: server hall with one dark row of racks
   says: 'A failure inside a data centre: one row of racks goes dark.'
@@ -503,6 +515,7 @@ clips:
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-9348-7d34-aa0a-7633af3cfbc0.mp4
   luma: 57.5
   by_key_only: true
+  retired: true
 - slug: heygen-three-data-centers-linked-bridges
   key: three data centers linked by bridges of light
   says: 'Data centres connected to each other: cloud regions, links, redundancy.'
@@ -540,6 +553,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-three-data-centers-linked-bridges.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-9a42-7605-9a6d-324c97409a15.mp4
   luma: 36.2
+  retired: true
 - slug: heygen-silicon-wafer-under-gold-light
   key: silicon wafer under gold light, robotic arm
   says: 'Chip manufacturing: a wafer handled by a robot arm.'
@@ -565,6 +579,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-silicon-wafer-under-gold-light.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-cc9c-7a9e-86d8-778f68f97625.mp4
   luma: 60.5
+  retired: true
 - slug: heygen-chips-linked-beams-gold-light
   key: chips linked by beams of gold light
   says: 'Chips working together: interconnect and clusters.'
@@ -596,6 +611,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-chips-linked-beams-gold-light.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-cc5e-7e9f-90a7-52231fdabf65.mp4
   luma: 104.0
+  retired: true
 - slug: heygen-glowing-sphere-connections-ai-model
   key: glowing sphere of connections, AI model
   says: An AI model as a sphere of connections.
@@ -653,6 +669,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-glowing-sphere-connections-ai-model.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-d834-7e9f-bbb0-0f45f1b03b5c.mp4
   luma: 46.9
+  retired: true
 - slug: heygen-smartphone-shield-light-secure-checkout
   key: smartphone with a shield of light, secure checkout
   says: A secure payment or login on a phone.
@@ -677,6 +694,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-smartphone-shield-light-secure-checkout.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea7f-9232-7d52-ac44-6bf53aa80157.mp4
   luma: 68.7
+  retired: true
 - slug: heygen-mobile-network-towers-over-city
   key: mobile network towers over a city at night, gold signal waves
   says: Mobile networks and telecoms over a city.
@@ -702,6 +720,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-mobile-network-towers-over-city.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea7f-96a9-7a7a-8321-3136e534b85b.mp4
   luma: 57.5
+  retired: true
 - slug: heygen-card-glass-vault-gold-tokens
   key: card in a glass vault, gold tokens leaving
   says: 'Value or data leaving a vault: a breach or a drain on funds.'
@@ -723,6 +742,7 @@ clips:
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ebd4-6cb0-73be-a560-609cac500b8c.mp4
   luma: 59.1
   by_key_only: true
+  retired: true
 - slug: agent-loop
   key: courier cart circling stations around a crystal core, gold barrier and hand lever
   says: 'An AI agent acts rather than just answers: it plans a route, picks up a tool, uses it, checks the result and reports
@@ -754,6 +774,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/agent-loop.mp4
   ground: violet
   luma: 65.8
+  retired: true
   loop_score: 0.0
 - slug: arabic-letters-vectors
   key: gold Arabic letters dissolving into a point-cloud embedding space
@@ -780,6 +801,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/arabic-letters-vectors.mp4
   ground: violet
   luma: 34.1
+  retired: true
   loop_score: 0.02
 - slug: chip-export-gate
   key: cased gold chips at control gate, cyan lanes open, orange lane shuttered
@@ -907,6 +929,7 @@ clips:
   - '#0B0A2A'
   ground: violet
   luma: 95.5
+  retired: true
 - slug: gigawatt-campus
   key: aerial desert AI data-centre campus at golden hour, pylons, solar
   says: 'AI capacity is now measured in power: high-voltage lines cross the dunes into a substation and on into the data
@@ -986,6 +1009,7 @@ clips:
   - '#1E0A47'
   ground: violet
   luma: 41.0
+  retired: true
   loop_score: 0.0
 - slug: gpu-die-traces
   key: low glide over chip surface, gold cores lighting
@@ -1019,6 +1043,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/gpu-die-traces.mp4
   ground: violet
   luma: 51.2
+  retired: true
   loop_score: 0.0
 - slug: gulf-network-globe
   key: dotted globe, gold Gulf hubs, arcs fanning outward
@@ -1045,6 +1070,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/gulf-network-globe.mp4
   ground: violet
   luma: 50.9
+  retired: true
   loop_score: 0.0
 - slug: hallucination-bridge
   key: bridge laid plank by plank past its gold pillars
@@ -1078,6 +1104,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/hallucination-bridge.mp4
   ground: violet
   luma: 85.4
+  retired: true
   loop_score: 0.0
 - slug: inference-meter
   key: machined model core, request capsules, gold coins stacking on conveyor
@@ -1106,6 +1133,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/inference-meter.mp4
   ground: violet
   luma: 61.0
+  retired: true
   loop_score: 0.0
 - slug: liquid-cooling
   key: macro of liquid-cooled server blade, glass coolant tubes, amber and cyan
@@ -1177,6 +1205,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/neural-layers.mp4
   ground: violet
   luma: 44.5
+  retired: true
   loop_score: 0.0
 - slug: open-closed-weights
   key: bead lattice in glass vault beside open lattice sharing gold beads
@@ -1205,6 +1234,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/open-closed-weights.mp4
   ground: violet
   luma: 66.1
+  retired: true
   loop_score: 0.0
 - slug: prompt-injection
   key: document pages on conveyor, gold scanner, dark tendril, glass core
@@ -1241,6 +1271,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/prompt-injection.mp4
   ground: violet
   luma: 59.3
+  retired: true
   loop_score: 0.01
 - slug: rag-retrieval
   key: curved archive, gold-edged pages fan beside faceted core
@@ -1269,6 +1300,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/rag-retrieval.mp4
   ground: violet
   luma: 59.8
+  retired: true
   loop_score: 0.0
 - slug: sovereign-ai-layers
   key: exploded isometric tower of four slabs, gold cables
@@ -1303,6 +1335,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/sovereign-ai-layers.mp4
   ground: violet
   luma: 40.0
+  retired: true
   loop_score: 0.0
 - slug: token-stream
   key: row of glyph tiles extended by gold-picked candidate tile
@@ -1330,6 +1363,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/token-stream.mp4
   ground: violet
   luma: 53.6
+  retired: true
   loop_score: 0.0
 - slug: training-descent
   key: height-coloured contour terrain, marbles rolling into a cyan basin
@@ -1371,6 +1405,7 @@ clips:
   - '#1E0A47'
   ground: violet
   luma: 58.1
+  retired: true
   loop_score: 0.0
 - slug: work-tasks-shift
   key: open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land
@@ -1412,6 +1447,7 @@ clips:
   - '#2C0F66'
   ground: violet
   luma: 51.8
+  retired: true
 - slug: automated-port
   key: automated container port at dusk, cranes and driverless carriers
   says: 'Gulf trade runs on automated terminals: cranes and driverless straddle carriers move boxes with few people on the

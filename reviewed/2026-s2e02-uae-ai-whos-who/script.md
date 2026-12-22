@@ -67,7 +67,7 @@
 [Visual: stock government officials entering a modern office building]
 المجلس بيحطّ السياسات والاستراتيجية لأبحاث الذكاء الاصطناعي وبنيته التحتية والاستثمار فيه، بأبوظبي. [Pause]
 
-[Visual: stock empty boardroom table, dark blue light]
+[Visual: title من الأعضاء المؤسسين: المبارك · الزعابي · البناي · بينغ شياو]
 ولما تأسّس، كان من أعضائه أصحاب المعالي خلدون المبارك، وجاسم الزعابي، وفيصل البناي. ومعهم بينغ شياو{Peng Xiao}، الرئيس التنفيذي لجي فورتي تو{G42}، شركة الذكاء الاصطناعي اللي رح نحكي عنها بعد شوي.
 
 [Visual: stock modern boardroom with a long meeting table and city view]
@@ -156,7 +156,7 @@
 وضلّ معها حوالي تمانية وستين ونص بالمية. [Pause]
 [Visual: stock oil and gas facility with engineers in hard hats]
 طيب، شو بتعمل بريسايت فعلاً؟ اشترت واحد وخمسين بالمية من إيه آي كيو{AIQ}، مشروع الذكاء الاصطناعي الصناعي تبع أدنوك{ADNOC}. [Pause] والصفقة كانت قيمتها أربعة مليار وتسعمية مليون درهم.
-[Visual: stock glass payment cards linked by gold light]
+[Visual: title مع المصرف المركزي الإماراتي: منصّات دفع سيادية بالذكاء الاصطناعي]
 وذا ناشونال بتحكي كمان عن مشروع مشترك مع المصرف المركزي الإماراتي سنة 2025، لمنصّات دفع سيادية بالذكاء الاصطناعي. [Pause]
 [Visual: number 30 بالمئة | إيرادات Presight من الخارج، الربع الأول 2026]
 وبالربع الأول من 2026، [Pause] بريسايت بتقول إنه تلاتين بالمية من إيراداتها إجت من برّا. وعندها مشاريع بالأردن، وكازاخستان، وألبانيا.
@@ -365,7 +365,7 @@
 [Visual: title الجزء 5 من 6: الشراكة مع أمريكا]
 الجزء الخامس: الشراكة مع أمريكا.
 
-[Visual: stock silicon wafer under gold light, robotic arm]
+[Visual: stock cased gold chips at control gate, cyan lanes open, orange lane shuttered]
 وبالآخر، الشرايح. جاية من أمريكا، وجاية معها شروط. [Pause]
 
 [Visual: stock cargo containers at a port]

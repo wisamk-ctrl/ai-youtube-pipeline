@@ -64,7 +64,7 @@
 والرئيس التنفيذي لبروكفيلد، بروس فلات{Bruce Flatt}، سمّاه أول استثمار للشركة بالبنية التحتية للذكاء الاصطناعي بالشرق الأوسط.
 [Visual: title مركز الحوسبة المتكاملة]
 والخطط فيها منشآت ذكاء اصطناعي متكاملة تماماً، و"مركز حوسبة متكاملة" عشان يفتح للمنطقة وصول أوسع للحوسبة عالية الأداء.
-[Visual: stock GPU server racks close-up, violet and gold]
+[Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
 والحوسبة عالية الأداء يعني مجموعات كبيرة من الشرايح، بتدرّب موديلات الذكاء الاصطناعي وبتشغّلها. [Pause]
 [Visual: number حتى 100 مليار دولار | برنامج Brookfield العالمي للبنية التحتية للذكاء الاصطناعي]
 وبروكفيلد بتسمّي الصفقة حجر أساس ببرنامج عالمي، هدفه يجمع لحد مية مليار دولار.
@@ -295,7 +295,7 @@
 المجلس الوطني للذكاء الاصطناعي بمصر أطلق النسخة التانية من استراتيجيته الوطنية. [Pause] وبتغطّي من 2025، [Pause] لحد 2030.
 [Visual: title ست ركائز، 21 مبادرة]
 الاستراتيجية فيها ست ركائز، من الحوكمة والبيانات، للبنية التحتية والمواهب. [Pause] وفيها واحد وعشرين مبادرة.
-[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
+[Visual: stock endless archive hall, cyan pulses run toward gold]
 ومن مبادراتها موديلات ذكاء اصطناعي وطنية، ومجموعات بيانات عربية.
 [Visual: stock data center building under construction]
 وفيها كمان داتا سنتر وطني للذكاء الاصطناعي، ونظام وطني لشهادات الذكاء الاصطناعي.
@@ -327,7 +327,7 @@
 
 [Pause]
 
-[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
+[Visual: title مسؤولون: يتصدّر فئة 30 إلى 40 مليار باراميتر]
 والمسؤولين قالوا إنه كرنك بيتصدّر الموديلات العربية بفئة الموديلات اللي حجمها من تلاتين لأربعين مليار باراميتر.
 [Visual: title سُمّي على اسم معبد الكرنك في الأقصر]
 واسمه جاي من معبد الكرنك بالأقصر.
@@ -448,7 +448,7 @@
 والخطة بتعمل كمان صندوق وطني لأبحاث الذكاء الاصطناعي، بعشر مليار ليرة على الأقل. [Pause] وصندوق نمو للذكاء الاصطناعي بخمسطعش مليار ليرة.
 [Visual: title بيئات تجريبية في خمسة قطاعات على الأقل]
 وناوية تعمل بيئات تجريبية معزولة، بخمس قطاعات على الأقل.
-[Visual: stock gem-like cores pass four colour-lit inspection machines, gold seals]
+[Visual: stock AI model capsules at sealed amber release gate, one held]
 والبيئة التجريبية المعزولة بتخلّي الشركات تجرّب ذكاء اصطناعي جديد تحت إشراف الجهة المنظّمة، قبل ما ينزل عالسوق.
 
 [Pause]
@@ -464,7 +464,7 @@
 
 [Visual: stock programmers writing code in a Turkish tech office]
 وتركيا كمان بتبني موديلاتها، وبعضها بتشارك فيه شركات دفاع.
-[Visual: stock bead lattice in glass vault beside open lattice sharing gold beads]
+[Visual: title T3 AI: نسخة تجريبية مفتوحة المصدر، تموز 2025]
 تي ثري إيه آي{T3 AI}، من مؤسسة تي ثري{T3 Foundation} وشركة الدفاع بايكار{Baykar}، نزل كنسخة تجريبية مفتوحة المصدر، بتموز 2025.
 [Visual: number 1,792 متطوّعاً | ساهموا في T3 AI]
 واشتغل عليه ألف وسبعمية واتنين وتسعين متطوّع.
@@ -561,7 +561,7 @@
 رأس المال: قطر والكويت بيستخدموا صناديق الثروة عشان يشتروا حصص بقوة الحوسبة.
 [Visual: stock policy papers signed on a government desk]
 القوانين: البحرين بتكتب السياسة بالأول.
-[Visual: stock glowing sphere of connections, AI model]
+[Visual: title نماذج وطنية: قطر · مصر · عُمان · تركيا · المغرب]
 موديلات وطنية، مبنية أو مخطّطة: قطر، ومصر، وسلطنة عُمان، وتركيا، والمغرب.
 [Visual: stock trainees at laptops from behind, glowing agent graph above desks]
 تدريب الناس بأعداد كبيرة: مصر، وتركيا، والمغرب.

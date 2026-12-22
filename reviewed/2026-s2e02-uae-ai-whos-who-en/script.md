@@ -67,7 +67,7 @@ On 22 January 2024, an Abu Dhabi law created the Artificial Intelligence and Adv
 [Visual: stock government officials entering a modern office building]
 The council sets policy and strategy for AI research, infrastructure and investment in Abu Dhabi. [Pause]
 
-[Visual: stock empty boardroom table, dark blue light]
+[Visual: title Founding members included: Al Mubarak · Al Zaabi · Al Bannai · Peng Xiao]
 At its founding, the members included Their Excellencies Khaldoon Al Mubarak, Jassem Al Zaabi and Faisal Al Bannai, and Peng Xiao, chief executive of G42, the AI company we'll come to next.
 
 [Visual: stock modern boardroom with a long meeting table and city view]
@@ -156,7 +156,7 @@ In September 2025, The National reports, G42 sold a 2 per cent stake for 100 mil
 It kept about 68.5 per cent. [Pause]
 [Visual: stock oil and gas facility with engineers in hard hats]
 So what does Presight actually do? It bought 51 per cent of AIQ, ADNOC's industrial AI venture, in a deal worth 4.9 billion dirhams.
-[Visual: stock glass payment cards linked by gold light]
+[Visual: title With the UAE Central Bank: sovereign AI payment platforms]
 The National also reports a joint venture with the UAE Central Bank in 2025, for sovereign AI payment platforms. [Pause]
 [Visual: number 30 per cent | Presight revenue from abroad, Q1 2026]
 In the first quarter of 2026, Presight says 30 per cent of its revenue came from abroad, with projects in Jordan, Kazakhstan and Albania.
@@ -365,7 +365,7 @@ That's just ahead of Singapore, at 58.6 per cent, by Microsoft's measure.
 [Visual: title Part 5 of 6: The US partnership]
 Part five: the US partnership.
 
-[Visual: stock silicon wafer under gold light, robotic arm]
+[Visual: stock cased gold chips at control gate, cyan lanes open, orange lane shuttered]
 Finally, the chips. They come from America, and they come with conditions. [Pause]
 
 [Visual: stock cargo containers at a port]

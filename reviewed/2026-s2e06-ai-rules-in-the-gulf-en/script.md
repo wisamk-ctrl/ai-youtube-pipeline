@@ -151,7 +151,7 @@ Penalty amounts come separately. The law leaves them to a Cabinet decision, and 
 
 [Visual: title Consent, unless an exception applies]
 The law's text already lists duties. You need consent, unless an exception applies.
-[Visual: stock curved archive, gold-edged pages fan beside faceted core]
+[Visual: title Keep a record of the data you process]
 You keep a record of the data you process.
 [Visual: stock concrete vault blast door opens onto caged server racks]
 You secure it, with measures such as encryption. [Pause]
@@ -317,7 +317,7 @@ Now the rule behind that opening example: moving data across borders.
 Think of personal data as a passenger with a passport.
 [Visual: title The adequacy list]
 Some destinations are visa-free. That's the "adequacy list," places a regulator trusts.
-[Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
+[Visual: stock signed contract on walnut desk, gold foil seal, black pen]
 Everywhere else needs a visa, meaning a contract or safeguard.
 
 [Pause]
@@ -328,11 +328,11 @@ Everywhere else needs a visa, meaning a contract or safeguard.
 In January 2026, the Qatar Financial Centre, or QFC, ADGM and DIFC put each other on their adequacy lists. [Pause]
 [Visual: title Qatar Financial Centre: its own data rules]
 The Qatar Financial Centre has data rules of its own, separate from Qatar's national law, as the DIFC and ADGM do in the UAE.
-[Visual: stock bead lattice in glass vault beside open lattice sharing gold beads]
+[Visual: title QFC: each centre added the others after assessment]
 According to the QFC, each centre added the others after an assessment process.
 [Visual: title Daniel Patterson, QFC Data Protection Commissioner]
 The QFC's Data Protection Commissioner, Daniel Patterson, said it "reduces compliance burden and cost while maintaining strong rights, accountability and enforcement." [Pause]
-[Visual: stock three data centers linked by bridges of light]
+[Visual: title Centre to centre: no extra safeguards needed]
 In practice, a firm in one centre can send personal data to a firm in another without extra safeguards, such as a transfer contract.
 
 [Visual: list Not on the DIFC or ADGM lists | Onshore UAE | Saudi Arabia]
@@ -415,7 +415,7 @@ They also sort AI into four risk levels.
 
 [Visual: list Unacceptable risk: not allowed | Social profiling | Child exploitation]
 The top level, unacceptable risk, includes social profiling and child exploitation. Those are "not allowed."
-[Visual: stock gem-like cores pass four colour-lit inspection machines, gold seals]
+[Visual: title High risk: conformity assessments before and after deployment]
 Under the principles, high-risk systems are to undergo conformity assessments, meaning formal checks, before and after deployment.
 
 [Pause]
@@ -536,9 +536,9 @@ The Central Bank of the UAE published an AI guidance note in February 2026, for 
 
 [Pause]
 
-[Visual: stock empty boardroom table, dark blue light]
+[Visual: title Boards and senior management: accountable for AI outcomes]
 The note says boards and senior management are accountable for AI outcomes.
-[Visual: stock server hall with one dark row of racks]
+[Visual: title No AI models outside the bank's control]
 Banks "should not employ AI models that they have no control over."
 [Visual: title Model inventory: purpose and risk rating]
 They should keep an inventory of every model, with its purpose and risk rating.
@@ -554,7 +554,7 @@ The note says disclosures should come in Arabic and English, and customers shoul
 
 [Visual: title Always able to switch a model off]
 The note says banks stay responsible for outsourced AI and should always be able to switch a model off.
-[Visual: stock open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land]
+[Visual: title Fully autonomous AI: low-risk processes only]
 Fully autonomous AI is for low-risk processes only. [Pause]
 [Visual: stock bank data center with secured racks]
 It also says personal data must follow the rules on data being retained in the country.
@@ -694,7 +694,7 @@ Three things to remember.
 
 [Visual: title No single Gulf AI law]
 One: there is no single Gulf AI law.
-[Visual: stock dotted globe, gold Gulf hubs, arcs fanning outward]
+[Visual: title In the UAE: where your company sits decides]
 Several data regimes apply, and in the UAE, where your company sits decides which one.
 
 [Visual: list Most specific on AI | DIFC Regulation 10 | Central bank guidance note]

@@ -57,7 +57,7 @@ TII, Abu Dhabi's Technology Innovation Institute, says it is used mainly in writ
 Everyday conversation happens in regional dialects.
 [Visual: stock binary data stream animation]
 They are underrepresented in training data. [Pause]
-[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
+[Visual: title TII: every word understood, the intended meaning missed]
 In TII's words, a model trained mainly on MSA "may understand every word of an Emirati sentence while still missing its intended meaning."
 
 [On-Screen Text: MSA at the centre | Gulf · Levantine · Egyptian · North African]
@@ -73,7 +73,7 @@ Egyptian Arabic is often typed in Latin letters, called Arabizi.
 Put those two problems together: picture a made-up bank in Dubai with a customer-service chatbot.
 [Visual: stock hands typing smartphone]
 A customer writes the way she speaks: Emirati dialect, with a few English words dropped in. [Pause]
-[Visual: stock glowing sphere of connections, AI model]
+[Visual: stock empty marble bank hall at night, one terminal glowing]
 A model trained mostly on formal Arabic may read every word, and still miss what she is asking for.
 [Visual: title Not a translation problem: a meaning problem]
 That is not a translation problem. It's a meaning problem, and it's the one TII describes.
@@ -113,7 +113,7 @@ One study cut tokens per word by 18 per cent just by normalising spelling, such 
 The same clean-up also covered Arabic-Indic numerals, the second way digits are written in Arabic text.
 
 [Pause]
-[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
+[Visual: title Full diacritics: more tokens, weaker performance]
 A 2026 study found models cope with the light marks of everyday text, but fully marked text "leads to substantially increased token fragmentation and degraded performance."
 
 [Visual: stock programmer running software tests on a laptop]
@@ -206,7 +206,7 @@ The same card shows Jais 2 trailing both on English instruction-following.
 
 [On-Screen Text: AraGen (self-reported): Jais-2-70B 70.71% | Qwen2.5-72B 62.58% | Llama-3.3-70B 61.29%]
 
-[Visual: stock open model library, glowing data cubes]
+[Visual: number 6 open models | Jais 3, October 2026]
 Jais 3 arrived in October 2026, as a fleet of six open models.
 [Visual: number 900 million | parameters, smallest Jais 3]
 The smallest has 900 million parameters. [Pause]
@@ -336,7 +336,7 @@ And for a bank or a ministry, this is the line to notice.
 HUMAIN says the service runs entirely on its own infrastructure inside the Kingdom of Saudi Arabia. [Pause]
 [Visual: stock data protection padlock animation]
 It says it operates under the PDPL, the Saudi personal data protection law. [Pause]
-[Visual: stock bead lattice in glass vault beside open lattice sharing gold beads]
+[Visual: title HUMAIN Chat: a service, unlike the 7B]
 One difference from the 7B: HUMAIN Chat is a service.
 [Visual: title No open weights for ALLaM 34B]
 The sources we checked show no open release of the 34B weights, the trained files anyone can download and run.
@@ -381,7 +381,7 @@ Jais 2 and ALLaM 7B were built from scratch. Fanar 2 and Jais 3 were adapted fro
 [Pause]
 
 Fanar is a platform, not just a model.
-[Visual: stock curved archive, gold-edged pages fan beside faceted core]
+[Visual: title Islamic retrieval: trusted sources first, then the answer]
 It includes an Islamic retrieval system for religious questions, meaning it looks things up in trusted sources before answering.
 [Visual: stock robot shuttle pulls glowing gold bin from storage aisle]
 A second retrieval system handles recent events, because a model only knows what it read before its training ended.

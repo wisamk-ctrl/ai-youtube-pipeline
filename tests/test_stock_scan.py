@@ -13,7 +13,7 @@ def test_scan_sorts_stock_shots_into_library_found_and_nothing(tmp_path, monkeyp
     week = tmp_path / "reviewed" / "wk"
     week.mkdir(parents=True)
     (week / "script.md").write_text(
-        "[Visual: stock empty boardroom table, dark blue light]\nOne.\n"
+        "[Visual: stock Drone over a Gulf corniche at blue hour]\nOne.\n"
         "[Visual: stock engineer soldering a circuit board]\nTwo.\n"
         "[Visual: stock inspector reviewing files at a desk]\nThree.\n"
         "[Visual: stock inspector reviewing files at a desk]\nFour.\n"

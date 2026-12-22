@@ -19,6 +19,8 @@ explainers, breaking Shorts) can use them. No AI image or video service, no stoc
 - A stock shot whose search names one of these clips' subjects takes the clip before any stock search, each clip at
   most once an episode (`library_pick` in `pipeline/post/visual_assets.py`). A pinned clip, or the clip the last
   render gave that shot, stays. The director sees every key and may ask for one: `[Visual: stock <its key>]`.
+- Clips marked `retired: true` (founder 2026-12-22: every clip made in code on the violet ground and every HeyGen
+  clip) stay catalogued and on their releases, and are left out of `config/clip_library.yaml`: nothing picks them.
 - Clips marked `by_key_only` (they show one event: an outage, a breach) are used only when asked for by key.
 - A light theme (the explainers' `paper`) plays every dark clip as a full-screen shot, never framed on the page:
   - the clips made on the house violet ground (`ground: violet`, founder 2026-12-13, option C);

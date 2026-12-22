@@ -57,7 +57,7 @@
 بس الحكي اليومي كله باللهجات.
 [Visual: stock binary data stream animation]
 واللهجات حصّتها قليلة ببيانات التدريب. [Pause]
-[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
+[Visual: title TII: يفهم كل كلمة، ويفوته المعنى المقصود]
 وبكلام تي آي آي: موديل أغلب تدريبه عالفصحى ممكن يفهم كل كلمة بجملة إماراتية، ومع هيك يفوته المعنى المقصود.
 
 [On-Screen Text: الفصحى في الوسط | خليجي · شامي · مصري · مغاربي]
@@ -73,7 +73,7 @@
 خلّينا نجمع آخر مشكلتين مع بعض: اللهجات، وخلط اللغات. تخيّلوا بنك بدبي، بنك اخترعناه للمثال، عنده شات بوت لخدمة الزباين.
 [Visual: stock hands typing smartphone]
 زبونة بتكتب متل ما بتحكي: لهجة إماراتية، وكم كلمة إنجليزي بالنص. [Pause]
-[Visual: stock glowing sphere of connections, AI model]
+[Visual: stock empty marble bank hall at night, one terminal glowing]
 موديل أغلب تدريبه عالفصحى ممكن يقرأ كل كلمة، ويضل مش فاهم شو بدها.
 [Visual: title ليست مشكلة ترجمة: مشكلة معنى]
 هاي مش مشكلة ترجمة. هاي مشكلة معنى، وهي نفس المشكلة اللي بيحكي عنها تي آي آي.
@@ -113,7 +113,7 @@
 ونفس التنظيف وحّد الأرقام كمان، لأنه الأرقام بالعربي بتنكتب بشكلين.
 
 [Pause]
-[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
+[Visual: title التشكيل الكامل: توكنات أكثر، وأداء أضعف]
 ودراسة من 2026 لاقت إنه الموديلات بتدبّر حالها مع التشكيل الخفيف تبع الكتابة اليومية. بس الكلام المشكّل تشكيل كامل بيتكسّر لتوكنات أكتر بكتير، والأداء بيضعف.
 
 [Visual: stock programmer running software tests on a laptop]
@@ -206,7 +206,7 @@
 
 [On-Screen Text: AraGen (بأرقام الصانع): Jais-2-70B 70.71% | Qwen2.5-72B 62.58% | Llama-3.3-70B 61.29%]
 
-[Visual: stock open model library, glowing data cubes]
+[Visual: number 6 موديلات مفتوحة | جيس 3، تشرين الأول 2026]
 جيس ثري{Jais 3} وصل بتشرين الأول 2026. وإجا عيلة كاملة: ستة موديلات مفتوحة.
 [Visual: number 900 مليون | باراميتر، أصغر جيس 3]
 أصغرهم فيه تسعمية مليون باراميتر. [Pause]
@@ -336,7 +336,7 @@
 هيوماين بتقول إنه الخدمة شغّالة بالكامل على بنيتها التحتية، جوّا المملكة العربية السعودية. [Pause]
 [Visual: stock data protection padlock animation]
 وبتقول إنها بتشتغل حسب نظام حماية البيانات الشخصية السعودي، بي دي بي إل{PDPL}. [Pause]
-[Visual: stock bead lattice in glass vault beside open lattice sharing gold beads]
+[Visual: title هيوماين تشات: خدمة، بخلاف علّام 7B]
 وفي فرق واحد عن موديل السبع مليار: هيوماين تشات خدمة.
 [Visual: title لا أوزان مفتوحة لعلّام 34B]
 المصادر اللي فحصناها ما بتبيّن أي إطلاق مفتوح لأوزان علّام ثيرتي فور بي. والأوزان هي الملفات المدرّبة اللي أي حدا بيقدر ينزّلها ويشغّلها.
@@ -381,7 +381,7 @@
 [Pause]
 
 وفنار منصة، مش بس موديل.
-[Visual: stock curved archive, gold-edged pages fan beside faceted core]
+[Visual: title بحث إسلامي: مصادر موثوقة أولاً، ثم الجواب]
 فيه نظام بحث إسلامي للأسئلة الدينية، يعني بيدوّر بمصادر موثوقة قبل ما يجاوب.
 [Visual: stock robot shuttle pulls glowing gold bin from storage aisle]
 وفي نظام بحث تاني للأحداث الجديدة، لأنه الموديل بيعرف بس اللي قرأه قبل ما يخلص تدريبه.

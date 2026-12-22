@@ -32,7 +32,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY") or "wisamk-ctrl/ai-youtube-pipeline"
 ORIGINS = {"code", "heygen", "blender"}
 REQUIRED = ("slug", "key", "says", "origin")
 FIELD_ORDER = ("slug", "key", "says", "topics", "also", "episodes", "avoid", "best_window", "origin", "version", "width", "height",
-               "seconds", "loop", "url", "url_v2", "url_1080", "source_url", "colours", "ground", "luma", "by_key_only", "loop_score", "note")
+               "seconds", "loop", "url", "url_v2", "url_1080", "source_url", "colours", "ground", "luma", "by_key_only", "retired", "loop_score", "note")
 HEADER = """# The B-roll library (catalogue: broll/catalog.yaml). A clip a script asks for by its exact key, or whose key
 # names the same subject as a stock search, is used before the search, at most once an episode; a breaking Short
 # picks from these by key. A light theme plays the dark clips (the house violet ground, or `luma` under 70 in the
@@ -110,14 +110,16 @@ def problems(entries: list[dict]) -> list[str]:
 
 
 def library(entries: list[dict]) -> dict[str, str]:
-    """key → url, in catalogue order, for the clips that have a url."""
-    return {str(e["key"]): str(e["url"]) for e in entries if e.get("url")}
+    """key → url, in catalogue order, for the clips that have a url and are not retired (`retired: true`, founder
+    2026-12-22: the clips made in code on the violet ground and the HeyGen clips "look like AI slop"; they stay in the
+    catalogue and on their releases, and are no longer offered to the pipeline)."""
+    return {str(e["key"]): str(e["url"]) for e in entries if e.get("url") and not e.get("retired")}
 
 
 def library_text(entries: list[dict]) -> str:
     lines = [HEADER.rstrip("\n"), "clips:"]
     for e in entries:
-        if not e.get("url"):
+        if not e.get("url") or e.get("retired"):
             continue
         for note in str(e.get("note") or "").strip().splitlines():
             lines.append(f"  # {note.strip()}")

@@ -281,8 +281,10 @@ def test_a_search_the_catalogue_lists_under_a_clip_takes_that_clip():
     real = visual_assets.library_clips()
     got = {q: (visual_assets.library_pick(q, real) or ("",))[0] for q in
            ("microchip close-up under light", "semiconductor wafer in a cleanroom", "accelerator card installed in a server")}
-    assert got == {"microchip close-up under light": "low glide over chip surface, gold cores lighting",
-                   "semiconductor wafer in a cleanroom": "silicon wafer under gold light, robotic arm",
+    # 2026-12-22: the HeyGen wafer clip and the code-made chip glide are retired; the Blender die answers the chip
+    # searches and the wafer search goes to stock.
+    assert got == {"microchip close-up under light": "macro of AI accelerator die, memory stacks, gold capacitors",
+                   "semiconductor wafer in a cleanroom": "",
                    "accelerator card installed in a server": "macro of AI accelerator die, memory stacks, gold capacitors"}
 
 
@@ -321,10 +323,9 @@ def test_the_fifteen_failed_searches_with_a_clear_fit_reach_the_clips_we_already
         "concrete vault blast door": ("secure server room with locked cabinets",
                                       "server racks with blinking lights behind a secure glass door",
                                       "security guard at a data center entrance"),
-        "mobile network towers over a city": ("telecommunications tower against a city skyline",),
         "concentric voice waveform rings": ("person talking to voice assistant on smartphone",),
     }
-    assert sum(len(v) for v in fits.values()) == 15
+    assert sum(len(v) for v in fits.values()) == 14   # the towers clip (HeyGen) was retired on 2026-12-22
     for clip, searches in fits.items():
         for q in searches:
             assert key(q).startswith(clip), q
@@ -332,3 +333,13 @@ def test_the_fifteen_failed_searches_with_a_clear_fit_reach_the_clips_we_already
     for q in ("electricity substation with transformers", "passport and identity card close-up",
               "city skyline at night, aerial", "lecture hall with students using laptops"):
         assert key(q) == "", q
+
+
+def test_retired_clips_stay_in_the_catalogue_and_leave_the_library():
+    """Founder 2026-12-22: the clips made in code on the violet ground and the HeyGen clips "look like AI slop". Both
+    groups are retired: still catalogued and on their releases, no longer offered to the director or the renders."""
+    entries = cat.load()
+    assert all(e.get("retired") for e in entries if e["origin"] in ("code", "heygen"))
+    lib = cat.library(entries)
+    assert lib and all(e["origin"] == "blender" for e in entries if e["key"] in lib)
+    assert cat.library([{"key": "a", "url": "u", "retired": True}, {"key": "b", "url": "v"}]) == {"b": "v"}

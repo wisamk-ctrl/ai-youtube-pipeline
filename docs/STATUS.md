@@ -91,9 +91,10 @@ what is queued and released.
 10. **Regional explainers, for a later series** (founder 2026-12-22, after the S2 English drafts): one episode per
     region, for example Africa, Europe and Asia. The founder floated Europe as English only, or English and Arabic.
     Not started; scope and editions are the founder's to set.
-11. **Purple library clips** (founder 2026-12-22: "look like AI slop"): the 16 clips made in code on the violet ground
-    and the 20 HeyGen clips are still offered to the director beside the 36 Blender ones. Retiring either group is
-    the founder's call; the contact sheet went to the founder on 22 December.
+11. **Purple library clips retired** (founder 2026-12-22: "look like AI slop", "retire both groups"): the 16 clips
+    made in code on the violet ground and the 20 HeyGen clips are marked `retired: true` in `broll/catalog.yaml`.
+    They stay in the catalogue and on their releases; the library the director and the renders read holds the
+    Blender clips only. Scripts that name a retired clip by key need that shot re-pointed before their next render.
 
 ## How an episode is checked now
 

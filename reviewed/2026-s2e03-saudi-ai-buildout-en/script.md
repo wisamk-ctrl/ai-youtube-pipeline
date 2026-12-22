@@ -46,7 +46,7 @@ So one authority writes data rules, runs government platforms, and builds Arabic
 
 [Pause]
 
-[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
+[Visual: title NCAI built the kingdom's Arabic model]
 Its research arm, the National Center for AI, known as NCAI, built the kingdom's Arabic model. More on that later.
 
 [Visual: source d0e06c04f4]
@@ -112,7 +112,7 @@ The next day, 13 May, NVIDIA, AMD and AWS each announced deals with the new comp
 The fund says HUMAIN's job is to build the entire AI stack: data centres, cloud infrastructure, models and applications. [Pause]
 [Visual: title Chips · cloud · models · apps]
 Each of those layers is a business in its own right. NVIDIA sells chips, AWS rents cloud, OpenAI builds models.
-[Visual: stock exploded isometric tower of four slabs, gold cables]
+[Visual: stock low drone pass over data-hall steel frame rising in Saudi desert]
 HUMAIN's mandate covers all of it, from the building and its power to the app on a phone.
 [Visual: photo Tareq Amin | Tareq Amin, CEO of HUMAIN]
 Its chief executive is Tareq Amin.
@@ -135,7 +135,7 @@ Next, the partners, and the gap between chips announced and chips approved.
 First, two terms.
 [Visual: stock graphics card GPU close-up]
 A GPU is a graphics chip.
-[Visual: stock GPU server racks close-up, violet and gold]
+[Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 It does the heavy maths that trains and runs AI.
 [Visual: stock electrical substation power lines]
 Data centre size is measured in power, in megawatts and gigawatts. In short, a gigawatt is a thousand megawatts.
@@ -210,7 +210,7 @@ So how many of those chips can actually ship? [Pause]
 That's Washington's call.
 [Visual: stock shipping containers at a port terminal]
 Advanced US chips need export approval.
-[Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
+[Visual: title Export controls: who may receive sensitive technology]
 Export controls are government rules on who may receive sensitive technology. [Pause]
 [Visual: number up to 35,000 | GB300 chips authorised for HUMAIN, per Fortune]
 In November 2025, Fortune reports, the US authorised exports of up to 35,000 GB300 chips to HUMAIN. Announced plans are far larger than approved exports.
@@ -294,9 +294,9 @@ One caution on that site. Reuters notes that NEOM's plans have been scaled back 
 
 [Visual: title How to read the numbers]
 Here's the easiest way to read all these numbers. A megawatt target is like an airline ordering hundreds of planes. It tells you the plan. [Pause]
-[Visual: stock server hall with one dark row of racks]
+[Visual: title What counts: power connected, chips approved and installed]
 What counts is how many are delivered and cleared to fly: power connected, chips approved and installed. [Pause]
-[Visual: stock machined model core, request capsules, gold coins stacking on conveyor]
+[Visual: title Then: customers, such as xAI or Nebius]
 Then, how many seats are sold: customers like xAI or Nebius.
 
 [On-Screen Text: Ownership since Nov 1, 2026: PIF 51% | Aramco 49%]
@@ -362,7 +362,7 @@ This next part is my personal view, and nothing here is investment advice.
 
 [Pause]
 
-[Visual: stock dotted globe, gold Gulf hubs, arcs fanning outward]
+[Visual: stock signed contract on walnut desk, gold foil seal, black pen]
 I've watched this region sign big partnerships for most of my career, and I'm proud to see Riyadh at the centre of a deal sheet like this. [Pause]
 [Visual: title NVIDIA, AMD, AWS, Qualcomm, Microsoft]
 HUMAIN has signed with NVIDIA, AMD, AWS, Qualcomm and Microsoft in about eighteen months. [Pause]
