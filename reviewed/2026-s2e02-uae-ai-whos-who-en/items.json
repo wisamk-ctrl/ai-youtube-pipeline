@@ -926,15 +926,6 @@
     "source_type": "primary"
   },
   {
-    "id": "02-uae-ai-whos-who-59",
-    "title": "H.E. Khaldoon Khalifa Al Mubarak (leadership profile)",
-    "source": "MBZUAI",
-    "url": "https://mbzuai.ac.ae/about-us/leadership/he-khaldoon-khalifa-al-mubarak",
-    "published": "",
-    "summary": "Chairman of the Executive Affairs Authority; Secretary General of the AIATC; ATRC member; MD and Group CEO of Mubadala; joined G42's board when Mubadala announced its G42 investment in November 2020; MGX Vice-Chair since March 2024; Chairman of MBZUAI's Board of Trustees.",
-    "source_type": "primary"
-  },
-  {
     "id": "02-uae-ai-whos-who-60",
     "title": "TII Launches Two New AI Models: Falcon Arabic and Falcon-H1",
     "source": "Technology Innovation Institute",
@@ -951,50 +942,5 @@
     "published": "2026-01-05",
     "summary": "Falcon-H1 Arabic in 3B, 7B and 34B sizes, up to 256K-token context; TII says it ranks first on the Open Arabic LLM Leaderboard.",
     "source_type": "primary"
-  },
-  {
-    "id": "02-uae-ai-whos-who-62",
-    "title": "Tahnoon bin Zayed: Martyrs' sacrifices inspire generations, drive UAE's progress",
-    "source": "WAM",
-    "url": "https://wam.ae/en/article/17juxzl-tahnoon-bin-zayed-martyrs%E2%80%99-sacrifices-inspire",
-    "published": "2026-11-29",
-    "summary": "SNIPPET ONLY (not opened): styles him 'H.H. Sheikh Tahnoon bin Zayed Al Nahyan, Deputy Ruler of Abu Dhabi and National Security Adviser'. Used only for the title.",
-    "source_type": "government"
-  },
-  {
-    "id": "02-uae-ai-whos-who-63",
-    "title": "Microsoft and G42 announce $1 billion comprehensive digital ecosystem initiative for Kenya",
-    "source": "Microsoft",
-    "url": "https://news.microsoft.com/source/2024/05/22/microsoft-and-g42-announce-1-billion-comprehensive-digital-ecosystem-initiative-for-kenya/",
-    "published": "2024-05-22",
-    "summary": "SNIPPET ONLY (not opened): US$1bn initiative including a geothermal-powered data-centre campus in Olkaria, Kenya.",
-    "source_type": "primary"
-  },
-  {
-    "id": "02-uae-ai-whos-who-64",
-    "title": "G42's Inception rebrands as Inception42",
-    "source": "Arabian Business",
-    "url": "https://www.arabianbusiness.com/abnews/g42s-inception-rebrands-as-inception42-to-accelerate-uaes-sovereign-ai-ambitions-exclusive",
-    "published": "2026-06-23",
-    "summary": "SNIPPET ONLY (not opened): Inception rebranded as Inception42, shifting toward sovereign agentic AI.",
-    "source_type": "press"
-  },
-  {
-    "id": "02-uae-ai-whos-who-65",
-    "title": "U.S. Department of Commerce Grants the UAE Additional License Exception Eligibility ...",
-    "source": "Covington & Burling",
-    "url": "https://cov.com/en/news-and-insights/insights/2026/07/us-department-of-commerce-grants-the-uae-additional-license-exception-eligibility-and-authorizes-certain-uae-parties-to-receive-advanced-computing-items-without-a-license",
-    "published": "2026-07-17",
-    "summary": "SNIPPET ONLY (not opened): BIS rule (effective 10 July 2026, per other law-firm snippets) moves the UAE to Country Group A:5 and lists G42 and Core42 in Supplement No. 8 to Part 740; their authorization expires after 270 days absent further BIS notice.",
-    "source_type": "press"
-  },
-  {
-    "id": "02-uae-ai-whos-who-66",
-    "title": "Khaled bin Mohamed bin Zayed attends Abu Dhabi Infrastructure Summit",
-    "source": "Abu Dhabi Media Office",
-    "url": "https://mediaoffice.abudhabi/en/crown-prince-news/khaled-bin-mohamed-bin-zayed-attends-abu-dhabi-infrastructure-summit-2026",
-    "published": "2026-05-14",
-    "summary": "SNIPPET ONLY (not opened): styles Jassem Mohamed Bu Ataba Al Zaabi 'Chairman of the Department of Finance – Abu Dhabi'.",
-    "source_type": "government"
   }
 ]
