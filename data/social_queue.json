@@ -4222,7 +4222,8 @@
       }
     },
     "after": "2026-12-12-brk-oracle-ai-spending-openai-en#1",
-    "after_minutes": 0
+    "after_minutes": 0,
+    "held": "2026-12-22-brk-us-ai-chip-curbs-en#1 went out Tue 15:27 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-12-brk-copilot-data-deadline-ar#1",
@@ -4577,7 +4578,7 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-19-brk-anthropic-blocks-ai-research-en#1 went out Mon 18:29 UTC; one clip per 20 h"
+    "held": "2026-12-22-brk-us-ai-chip-curbs-en#1 went out Tue 15:27 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-22-brk-us-ai-chip-curbs-en#1",
@@ -4604,21 +4605,50 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-22T15:27:04Z",
+        "url": "https://youtube.com/shorts/aN0QX_tNRFA",
+        "cover": "refused: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=aN0QX_tNRFA&alt=json&uploadType=media returned \"The thumbnail can't be set for the speci",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Chips and data centres"
+        ],
+        "first_comment": "UgyxJWkAnghkv8OE-_l4AaABAg"
       },
       "instagram": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-22T15:27:04Z",
+        "media_id": "17914958775566925",
+        "url": "https://www.instagram.com/reel/DhQX4jYthyS/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18012077958007538"
       },
       "facebook": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-22T15:27:04Z",
+        "video_id": "1649356659728288",
+        "url": "https://www.facebook.com/reel/1649356659728288",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "TikTok test until 2026-12-28: no topic, not security/money"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-22T15:27:04Z",
+        "post": "urn:li:ugcPost:7541162774039621633",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541162774039621633",
+        "cover": "set"
       }
-    },
-    "held": "2026-12-19-brk-anthropic-blocks-ai-research-en#1 went out Mon 18:29 UTC; one clip per 20 h"
+    }
   }
 ]
