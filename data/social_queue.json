@@ -4564,5 +4564,47 @@
       }
     },
     "held": "2026-12-19-brk-anthropic-blocks-ai-research-en#1 went out Mon 18:29 UTC; one clip per 20 h"
+  },
+  {
+    "id": "2026-12-22-brk-us-ai-chip-curbs-en#1",
+    "week": "2026-12-22-brk-us-ai-chip-curbs-en",
+    "lang": "en",
+    "file": "2026-12-22-brk-us-ai-chip-curbs-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-22-brk-us-ai-chip-curbs-en/2026-12-22-brk-us-ai-chip-curbs-en-short-01.mp4",
+    "title": "Congress Curbs AI Chip Exports",
+    "due": "2026-12-22T06:58:57Z",
+    "question": "Would your team still build on American AI chips: yes or no?",
+    "answer": "Our pick: yes, because the bill targets smuggling to restricted nations with tracking rules.",
+    "variant": "C",
+    "cover": "2026-12-22-brk-us-ai-chip-curbs-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-22-brk-us-ai-chip-curbs-en/2026-12-22-brk-us-ai-chip-curbs-en-short-01-cover.png",
+    "cover_jpg": "2026-12-22-brk-us-ai-chip-curbs-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-22-brk-us-ai-chip-curbs-en/2026-12-22-brk-us-ai-chip-curbs-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your team still build on American AI chips: yes or no? Answer in the comments.\n\nCongress Curbs AI Chip Exports\n\nLatest full episode: https://youtu.be/dfgwRsGknCA\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: 總統府, CC BY 2.0, via Wikimedia Commons\n\n#Shorts #ChipExports #ExportControls #UAE",
+      "instagram": "Would your team still build on American AI chips: yes or no? Answer in the comments.\n\nCongress Curbs AI Chip Exports\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: 總統府, CC BY 2.0, via Wikimedia Commons\n\n#ChipExports #ExportControls #UAE #SaudiArabia #GCC",
+      "facebook": "Would your team still build on American AI chips: yes or no? Answer in the comments.\n\nCongress Curbs AI Chip Exports\n\nLatest full episode: https://youtu.be/dfgwRsGknCA\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: 總統府, CC BY 2.0, via Wikimedia Commons\n\n#ChipExports #ExportControls #UAE",
+      "tiktok": "Would your team still build on American AI chips: yes or no? Answer in the comments.\n\nCongress Curbs AI Chip Exports\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: 總統府, CC BY 2.0, via Wikimedia Commons\n\n#ChipExports #ExportControls #AI #CyberSecurity #UAE",
+      "linkedin": "The US House voted 331-0 to curb AI chip exports, a day after the Senate passed the bill unanimously. The Export Controls Modernization Act imposes controls on countries that manufacture equipment using American-made AI chips and requires firms to track semiconductors to prevent smuggling, Saudi Gazette reports. It comes after Nvidia CEO Jensen Huang revealed an affair with a businesswoman suspected of being a Chinese spy, and it is unclear whether Donald Trump will sign it. For Gulf organisations building AI capacity, chip tracking and equipment controls are now a question to raise with every supplier.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/iQ1XFuGCh5s\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued"
+      },
+      "facebook": {
+        "status": "queued"
+      },
+      "tiktok": {
+        "status": "queued"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-19-brk-anthropic-blocks-ai-research-en#1 went out Mon 18:29 UTC; one clip per 20 h"
   }
 ]
