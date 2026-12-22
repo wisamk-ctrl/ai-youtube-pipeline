@@ -146,7 +146,7 @@ def test_the_facebook_sign_in_link_asks_only_for_permissions_the_app_has(monkeyp
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from scripts import connect
-    assert connect.FB_SCOPES == "pages_show_list,pages_manage_posts,pages_read_engagement"
+    assert connect.FB_SCOPES == "pages_show_list,pages_manage_posts,pages_read_engagement,read_insights"
 
 
 def test_a_plain_refusal_at_the_finish_call_is_marked_as_not_published():
