@@ -42,11 +42,9 @@ The strategy has eight objectives, from AI across government services to trainin
 [Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
 Another objective is strong governance and effective regulation: rules for how AI is used, not only plans to use it.
 [Visual: title OECD.AI register: "not evaluated"]
-One detail worth knowing. The OECD, an international economic organisation, keeps a public register of national AI policies.
-[Visual: stock person reading an official report on a tablet]
-As of late 2025, its entry for the UAE strategy says it has not been evaluated. [Pause]
+The OECD's public register of national AI policies records no formal evaluation of the strategy as of late 2025. [Pause]
 [Visual: title Track the strategy through its projects]
-That isn't a verdict either way. It means no formal evaluation is recorded there, so the clearest way to follow the strategy is through the projects it produces.
+So the clearest way to follow it is through the projects it produces.
 
 [Visual: stock Dubai skyline aerial]
 The minister is also Deputy Managing Director of the Dubai Future Foundation, a link between the federal level and Dubai. [Pause]
@@ -95,7 +93,7 @@ Remember those names. You'll see them again, because they connect the institutio
 Part two: G42, a family of companies.
 
 [Visual: photo File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (01).jpg | Etihad Airways, Abu Dhabi's airline]
-Next, the builder. Picture an airline group: a board, a treasury and an operating airline. [Pause] You've met the board. G42 is the airline, and it is a family of companies. [Pause]
+Next, the builder. Picture an airline group: a board, a treasury and an operating airline. It is a picture of the roles, not of who owns whom. [Pause] You've met the board. G42 is the airline, and it is a family of companies. [Pause]
 
 [On-Screen Text: G42 | founded 2018, per Fortune]
 
@@ -122,8 +120,6 @@ Start with Core42. In October 2023, G42 merged three units into it.
 The three were G42 Cloud, the AI lab Inception, and Injazat, which G42 acquired in 2020 through a deal with Mubadala.
 [Visual: stock secure data vault digital animation]
 Core42 offers sovereign cloud, meaning computing kept under national control, for government and regulated industries. [Pause]
-[Visual: stock office workers at desks with computers]
-If you work in a bank, a ministry or a telecoms company here, this is the part of G42 you are most likely to meet. [Pause]
 [Visual: number 550 million dollars | Core42 trade finance from HSBC, 2026]
 In 2026, Core42 raised 550 million dollars from HSBC, through two trade finance facilities, to fund AI computing in the US and Europe.
 [Visual: title Trade finance: borrowing, not selling shares]
@@ -428,7 +424,7 @@ OpenAI calls it its first "OpenAI for Countries" partnership, and says the UAE w
 [Visual: number 30 billion dollars | Stargate UAE first phase, per Reuters]
 Reuters puts the first phase at 30 billion dollars. [Pause]
 [Visual: stock construction cranes site]
-As of late November 2026, we found no official announcement that Stargate's first 200 megawatts are live. [Pause]
+OpenAI expects its first 200 megawatts to go live in 2026. [Pause] As of late November 2026, we found no official announcement that they are. [Pause]
 
 [Visual: timeline what_they_did_next]
 Two newer steps. [Pause] In July 2026, the US Commerce Department moved the UAE into a closer export-control group.
@@ -469,24 +465,27 @@ So if you want to work in this ecosystem, start by understanding how the pieces 
 Part six: the bottom line.
 
 [Visual: stock abstract blue light particles animation]
-Three things to remember. [Pause]
+Four answers to the opening questions. [Pause]
 
-[On-Screen Text: 1. Two layers]
+[On-Screen Text: 1. Who sets the rules?]
 
 [Visual: title Two layers]
-One: there are two layers. A federal minister and strategy since 2017, and Abu Dhabi's AIATC since 2024, with several of the same people on more than one board. [Pause]
+Who sets the rules? Two layers: a federal minister and strategy since 2017, and Abu Dhabi's AIATC since 2024, with several of the same people on more than one board. [Pause]
 
-[On-Screen Text: 2. Clear roles]
+[On-Screen Text: 2. Who holds the money?]
 
-[Visual: title Clear roles]
-Two: each player has a role. G42 builds and operates. Mubadala and MGX hold the money.
-[Visual: list Research and adoption | ATRC, TII, MBZUAI: research | Dubai: adoption]
-ATRC, TII and MBZUAI do the research. Dubai drives adoption. [Pause]
+[Visual: title Mubadala and MGX]
+Who holds the money? Mubadala and MGX.
 
-[On-Screen Text: 3. The US partnership]
+[On-Screen Text: 3. Who builds?]
+
+[Visual: list Who builds? | G42: builds and operates | ATRC, TII, MBZUAI: research | Dubai: adoption]
+Who builds? G42 builds and operates. ATRC, TII and MBZUAI do the research. Dubai drives adoption. [Pause]
+
+[On-Screen Text: 4. Where is America?]
 
 [Visual: title Chips with conditions]
-Three: American chips and partnerships arrive with security conditions attached.
+And where does America fit? American chips and partnerships arrive with security conditions attached.
 
 [Pause 2s]
 
