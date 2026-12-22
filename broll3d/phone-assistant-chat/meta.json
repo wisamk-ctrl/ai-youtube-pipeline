@@ -1,0 +1,32 @@
+{
+  "slug": "phone-assistant-chat",
+  "key": "macro across phone glass, chat text, black gold pen",
+  "says": "An assistant on a phone answers in turns.",
+  "topics": [
+    "AI assistants and chatbots",
+    "AI on phones",
+    "consumer AI apps",
+    "people asking an AI questions",
+    "notifications and messages",
+    "customer support bots"
+  ],
+  "avoid": "A named assistant, app or phone maker shown as if this were its product; a line about a voice call or a spoken assistant; a claim about what a particular answer said.",
+  "also": [
+    "smartphone app ai assistant chat",
+    "smartphone notification alert animation"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 105,
+  "version": 3,
+  "colours": [
+    "warm white",
+    "#F59E0B",
+    "#D9B13B",
+    "#3B82F6 (muted)",
+    "cool daylight"
+  ],
+  "variant": "a"
+}
