@@ -35,6 +35,17 @@ def test_post_due_holds_a_clip_and_posts_breaking_news_first():
     assert queue[0]["posts"]["instagram"]["status"] == "queued" and "waits" in "\n".join(lines)
 
 
+def test_the_newest_breaking_news_goes_first():
+    # founder 2026-12-22: a backlog sent 12 Dec stories ahead of 22 Dec news; now the newest breaking Short leads,
+    # and weekly clips still go oldest first after every breaking one
+    queue = [_e("2026-12-12-brk-old-en#1", due="2026-12-12T15:00:00Z"), _e("2026-W51#1", due="2026-12-14T10:00:00Z"),
+             _e("2026-12-15-brk-new-en#1", due="2026-12-15T07:00:00Z"), _e("2026-12-13-brk-mid-en#1", due="2026-12-13T15:00:00Z")]
+    sent = []
+    social.post_due(queue, {"social": {"min_gap_hours": 0, "twin_gap_hours": 0}}, lambda e: None,
+                    {"instagram": lambda e, local: sent.append(e["id"]) or {}}, now=NOW)
+    assert sent == ["2026-12-15-brk-new-en#1", "2026-12-13-brk-mid-en#1", "2026-12-12-brk-old-en#1", "2026-W51#1"]
+
+
 def test_the_plan_gives_each_clip_its_own_day():
     taken = {"2026-12-15", "2026-12-16"}
     got = social.due_times(datetime(2026, 12, 14, 16, tzinfo=timezone.utc), 3, [0, 1, 2, 3, 4, 5], 15, taken)

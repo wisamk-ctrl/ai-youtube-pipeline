@@ -1102,8 +1102,10 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
     now = now or datetime.now(timezone.utc)
     lines, passed_over = [], []
     s = cfg.get("social", {})
-    # Breaking Shorts first (news goes stale), then by due time: with one clip a day, the oldest weekly clip waits.
-    order = sorted(queue, key=lambda e: ("-brk-" not in e["id"], e.get("due", "")))
+    # Breaking Shorts first (news goes stale), the NEWEST first (founder 2026-12-22: oldest-first let a backlog send
+    # 12 Dec stories ahead of 22 Dec news); other clips by due time, so with one clip a day the oldest weekly one waits.
+    brk = sorted((e for e in queue if "-brk-" in e["id"]), key=lambda e: e.get("due", ""), reverse=True)
+    order = brk + sorted((e for e in queue if "-brk-" not in e["id"]), key=lambda e: e.get("due", ""))
     for e in order:
         if only and e["id"] != only:
             continue
