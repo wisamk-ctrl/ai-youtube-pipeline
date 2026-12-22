@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Microsoft headquarters",
+  "start": 0.0,
+  "end": 4.94,
+  "seconds": 4.94,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "5fd7aaef37e40311d0514ce3.mp4",
+  "line": "Microsoft confirms a major Xbox Live sign-in outage before Christmas"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "3,500 | Downdetector problem reports by 6:45 a.m. ET",
+  "start": 4.94,
+  "end": 10.0,
+  "seconds": 5.06,
+  "notes": [],
+  "asset": "00254ab65129eed09a721d35.mp4",
+  "line": "Downdetector problem reports passed 3,500 Tom's Guide reports"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cased gold chips at control gate, cyan lanes open, orange lane shuttered",
+  "start": 10.0,
+  "end": 14.82,
+  "seconds": 4.82,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Microsoft says features needing sign-in, like most games and apps, won't work"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro patch cords, one pulse stopped at an inline filter",
+  "start": 14.82,
+  "end": 19.16,
+  "seconds": 4.34,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Many consoles wrongly showed a no-internet error, Men's Journal reports"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty marble bank hall at night, one terminal glowing",
+  "start": 19.16,
+  "end": 22.58,
+  "seconds": 3.42,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Users complained they couldn't play games they own offline"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cold aisle between server racks, cyan and magenta LED strips, haze",
+  "start": 22.58,
+  "end": 27.75,
+  "seconds": 5.17,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "By 8:55 a.m., Microsoft said it was close to a fix No cause given yet"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 27.75,
+  "end": 32.72,
+  "seconds": 4.97,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Gulf teams: would your company keep an offline fallback for sign-in failures?"
+ }
+]
