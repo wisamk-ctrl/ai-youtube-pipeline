@@ -4201,24 +4201,28 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "retired 2026-12-22 (founder): story 9-10 days old by its turn; cleared from the backlog so fresh news goes out"
       },
       "instagram": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "retired 2026-12-22 (founder): story 9-10 days old by its turn; cleared from the backlog so fresh news goes out"
       },
       "facebook": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "retired 2026-12-22 (founder): story 9-10 days old by its turn; cleared from the backlog so fresh news goes out"
       },
       "tiktok": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "retired 2026-12-22 (founder): story 9-10 days old by its turn; cleared from the backlog so fresh news goes out"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "retired 2026-12-22 (founder): story 9-10 days old by its turn; cleared from the backlog so fresh news goes out"
       }
     },
     "after": "2026-12-12-brk-oracle-ai-spending-openai-en#1",
-    "after_minutes": 0,
-    "held": "2026-12-19-brk-anthropic-blocks-ai-research-en#1 went out Mon 18:29 UTC; one clip per 20 h"
+    "after_minutes": 0
   },
   {
     "id": "2026-12-12-brk-copilot-data-deadline-ar#1",
@@ -4244,19 +4248,24 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "retired 2026-12-22 (founder): story 9-10 days old by its turn; cleared from the backlog so fresh news goes out"
       },
       "instagram": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "retired 2026-12-22 (founder): story 9-10 days old by its turn; cleared from the backlog so fresh news goes out"
       },
       "facebook": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "retired 2026-12-22 (founder): story 9-10 days old by its turn; cleared from the backlog so fresh news goes out"
       },
       "tiktok": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "retired 2026-12-22 (founder): story 9-10 days old by its turn; cleared from the backlog so fresh news goes out"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "retired 2026-12-22 (founder): story 9-10 days old by its turn; cleared from the backlog so fresh news goes out"
       }
     },
     "after": "2026-12-12-brk-copilot-data-deadline-en#1",
@@ -4286,19 +4295,24 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "retired 2026-12-22 (founder): story 9-10 days old by its turn; cleared from the backlog so fresh news goes out"
       },
       "instagram": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "retired 2026-12-22 (founder): story 9-10 days old by its turn; cleared from the backlog so fresh news goes out"
       },
       "facebook": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "retired 2026-12-22 (founder): story 9-10 days old by its turn; cleared from the backlog so fresh news goes out"
       },
       "tiktok": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "retired 2026-12-22 (founder): story 9-10 days old by its turn; cleared from the backlog so fresh news goes out"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "retired 2026-12-22 (founder): story 9-10 days old by its turn; cleared from the backlog so fresh news goes out"
       }
     },
     "after": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",

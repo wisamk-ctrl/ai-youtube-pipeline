@@ -912,7 +912,7 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
                security, patch, exploit,   # founder 2026-12-18: 'Would your security team let AI write its patches?' was missed
                اختراق, قراصنة, هجوم, ثغر, تسريب, سيبران, برمجيات خبيثة]
     money: [ipo, revenue, valuation, funding, raises, billion, million, "$", pay, salary, shares, stock, acqui, buys,
-            deal, اكتتاب, إيرادات, تقييم, تمويل, مليار, مليون, رواتب, أسهم, استحواذ, صفقة]
+            deal, اكتتاب, إيرادات, تقييم, تمويل, مليار, مليون, رواتب, أسهم, سهم, استحواذ, صفقة]   # سهم: «السهم يهبط» (Oracle AR, 2026-12-22) was missed
 
 keywords:                     # the episode's keyword list (pipeline/publish/keywords.py; founder 2026-12-07)
   regions: [AE, SA]           # YouTube search suggestions as typed in these countries
