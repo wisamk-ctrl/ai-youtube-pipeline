@@ -133,6 +133,34 @@ def post(only: str | None) -> int:
     return 1 if any(x.startswith(("❌", "⚠️")) for x in lines) else 0
 
 
+def cover(only: str) -> int:
+    """Send a posted Short's YouTube cover again (2026-12-22: YouTube refused the chip-curbs cover once, after 38 set
+    since 3 Dec). Only the cover: the Short itself is not touched. The record's `cover` says how it went."""
+    from pipeline.google_auth import client
+    from pipeline.publish import youtube_upload as yu
+    queue = social.load_queue(QUEUE)
+    e = next((x for x in queue if x["id"] == only), None)
+    r = ((e or {}).get("posts") or {}).get("youtube") or {}
+    if not e or r.get("status") != "posted" or "/shorts/" not in str(r.get("url", "")):
+        print(f"{only}: no posted YouTube Short to set a cover on")
+        return 1
+    if not e.get("cover"):
+        print(f"{only}: the entry has no cover image")
+        return 1
+    work = ROOT / "output" / "social"
+    work.mkdir(parents=True, exist_ok=True)
+    for name in (e.get("cover"), e.get("cover_jpg")):
+        if name and not (work / name).exists():
+            gh("release", "download", f"social-{e['week']}", "--repo", repo(), "--pattern", name,
+               "--dir", str(work), "--clobber")
+    vid = str(r["url"]).rstrip("/").split("/")[-1]
+    got = yu.set_short_cover(client("youtube"), vid, work / e["cover"])
+    r["cover"] = got
+    social.save_queue(QUEUE, queue)
+    print(f"{only} youtube {vid}: cover {got}")
+    return 0 if got == "set" else 1
+
+
 def merge(ours: str) -> None:
     """Lay this run's posting results (a saved copy of the queue) over the queue now on disk."""
     mine = json.loads(Path(ours).read_text(encoding="utf-8"))
@@ -159,7 +187,7 @@ def status() -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=["plan", "replan", "post", "approve", "status", "merge"])
+    ap.add_argument("action", choices=["plan", "replan", "post", "approve", "status", "merge", "cover"])
     ap.add_argument("week", nargs="?")
     ap.add_argument("--id")
     a = ap.parse_args()
@@ -172,6 +200,8 @@ if __name__ == "__main__":
         plan(a.week, a.action == "replan")
     elif a.action == "post":
         sys.exit(post(a.id))
+    elif a.action == "cover":
+        sys.exit(cover(a.id) if a.id else "--id required")
     elif a.action == "approve":
         approve(a.week)
     else:
