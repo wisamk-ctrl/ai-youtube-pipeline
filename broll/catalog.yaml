@@ -2566,3 +2566,35 @@ clips:
   - cool daylight
   luma: 153.6
   loop_score: 1.41
+- slug: code-line-flagged
+  key: close-up of code on a monitor, one line marked gold
+  says: Software is checked line by line; one finding stands out.
+  topics:
+  - code review and audits
+  - security vulnerabilities
+  - software bugs
+  - AI writing or checking code
+  - developer tools
+  - compliance checks on software
+  also:
+  - security vulnerability code highlighted on a screen
+  - lines of code on monitors, close-up
+  - close-up of code on a monitor at night
+  avoid: A named company's real code, product or breach shown as if this were it; a line about hardware, chips or data centres;
+    a claim that the flaw is already fixed or exploited (the picture only shows it found); a line about scrolling logs or
+    many screens (one still screen is seen).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/code-line-flagged.mp4
+  colours:
+  - '#C9D1D9'
+  - muted blue, teal and sand tokens
+  - '#D9B13B'
+  - warm white
+  - '#F59E0B'
+  luma: 43.8
+  loop_score: 0.86
