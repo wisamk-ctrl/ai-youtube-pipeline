@@ -9,30 +9,32 @@ Drew the most:
 - Neel Nanda Quits Google DeepMind (168)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
-- Anthropic Blocks AI Research (93)
+- Anthropic Blocks AI Research (96)
 
 Drew the least:
 - جي42 تكمل أول مرحلة 200 ميغاواط (11)
-- Congress Curbs AI Chip Exports (10)
 - Jensen Huang's Pay Cut to $1 (10)
+- Congress Curbs AI Chip Exports (9)
 - G42 Completes First 200MW Phase (3)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
 Names in the title (in 3+ Shorts), by median views against 43 overall:
-- Anthropic: 93 over 3 Shorts
+- Anthropic: 96 over 3 Shorts
 
 Watched furthest (average share viewed):
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (77%)
 - Microsoft Sets Copilot Deadline (76%)
 - Mira Lab: Testing Government Agents in Public (75%)
 
-## Episodes (6 with retention data)
+## Episodes (8 with retention data)
 
-- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 150 views, 29% viewed on average, +0 subscribers
-- Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 132 views, 26% viewed on average, +0 subscribers
+- Why Anthropic Is Delaying Its Next AI Model: 223 views, 32% viewed on average, +0 subscribers
+- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 151 views, 28% viewed on average, +0 subscribers
+- Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 133 views, 26% viewed on average, +0 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 43 views, 13% viewed on average, +1 subscribers
-- What Is Sovereign AI? Why the Gulf Wants Its Own: 29 views, 15% viewed on average, +0 subscribers
+- What Is Sovereign AI? Why the Gulf Wants Its Own: 30 views, 14% viewed on average, +0 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 24 views, 25% viewed on average, +0 subscribers
+- لماذا أجّلت أنثروبيك نموذجها القادم؟: 22 views, 12% viewed on average, +0 subscribers
 - UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 20 views, 4% viewed on average, +0 subscribers
 
 ## Where views come from (28 days)

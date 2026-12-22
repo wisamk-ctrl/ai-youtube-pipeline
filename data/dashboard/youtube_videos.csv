@@ -1,10 +1,10 @@
 type,origin,title,url,views,views_7d,likes,comments,subscribers_gained,avg_viewed_pct,views_first_2_days,impressions,ctr_pct
-Episode,,Why Anthropic Is Delaying Its Next AI Model,https://youtu.be/dfgwRsGknCA,220,202,2,0,0,,,1,0.0
-Episode,,لماذا أجّلت أنثروبيك نموذجها القادم؟,https://youtu.be/iQ1XFuGCh5s,17,9,2,0,0,,,1,0.0
-Episode,,الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة,https://youtu.be/D6PsiGxf1a4,150,9,1,0,0,29.4,,13,0.0
-Episode,,Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟,https://youtu.be/yHl2aeQ2C6Y,132,3,1,0,0,25.7,,5,0.0
+Episode,,Why Anthropic Is Delaying Its Next AI Model,https://youtu.be/dfgwRsGknCA,223,205,2,0,0,32.2,,1,0.0
+Episode,,لماذا أجّلت أنثروبيك نموذجها القادم؟,https://youtu.be/iQ1XFuGCh5s,22,14,2,0,0,11.8,,1,0.0
+Episode,,الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة,https://youtu.be/D6PsiGxf1a4,151,10,1,0,0,27.9,,13,0.0
+Episode,,Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟,https://youtu.be/yHl2aeQ2C6Y,133,4,1,0,0,25.6,,5,0.0
+Episode,,What Is Sovereign AI? Why the Gulf Wants Its Own,https://youtu.be/pNq31I-gyOw,30,3,1,0,0,13.9,,6,0.0
 Episode,,"GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules",https://youtu.be/-JWxjh1YUh8,24,3,1,2,0,25.2,,47,0.0
-Episode,,What Is Sovereign AI? Why the Gulf Wants Its Own,https://youtu.be/pNq31I-gyOw,29,2,1,0,0,15.0,,6,0.0
 Episode,,"UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed",https://youtu.be/sTbbYVGVeFk,20,2,1,0,0,4.5,,13,0.0
 Episode,,حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد,https://youtu.be/c-H3qR36iUI,43,1,1,2,1,13.4,,11,0.0
 Episode,,AI Regulation in the Gulf: Which Law Covers Your AI Tool?,https://youtu.be/YrxHfTzGRRI,0,0,0,0,0,,,,
@@ -12,12 +12,12 @@ Episode,,AI Data Centers Explained: The Gulf's Gigawatt Build-Out,https://youtu.
 Episode,,AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج,https://youtu.be/lZ3JjIuYjNk,0,0,0,0,0,,,,
 Episode,,قوانين الذكاء الاصطناعي في الخليج: أي قانون يحكم أداتك؟,https://youtu.be/hA4XMpL2iDA,0,0,0,0,0,,,,
 Episode,,AI Data Centers Explained: The Gulf's Gigawatt Build-Out,https://youtu.be/1SD89f8BNWI,0,0,0,0,0,,,,
-Short,Breaking,Anthropic Blocks AI Research,https://youtu.be/zhpYDUFsFWw,93,93,1,0,0,,,,
-Short,Breaking,Congress Curbs AI Chip Exports,https://youtu.be/aN0QX_tNRFA,10,10,0,0,0,,,,
-Short,Breaking,Neel Nanda Quits Google DeepMind,https://youtu.be/LRqPZ8H_sB4,168,8,0,0,0,59.5,,66,0.0
-Short,Breaking,عطل مايكروسوفت يوقف رحلات إنديغو,https://youtu.be/JC_yg0d1mDk,26,6,0,0,0,,,1,0.0
-Short,Breaking,ميتا: انقطاع واتساب في الإمارات,https://youtu.be/jFMyYwFJmOc,46,4,0,0,0,40.0,43,9,0.0
-Short,Breaking,Anthropic Finds Encryption Flaws,https://youtu.be/hazR1i93BuU,121,2,0,3,0,28.6,118,11,9.09
+Short,Breaking,Anthropic Blocks AI Research,https://youtu.be/zhpYDUFsFWw,96,96,1,0,0,,,,
+Short,Breaking,Congress Curbs AI Chip Exports,https://youtu.be/aN0QX_tNRFA,9,9,0,0,0,,,,
+Short,Breaking,Neel Nanda Quits Google DeepMind,https://youtu.be/LRqPZ8H_sB4,168,8,0,0,0,55.6,,66,0.0
+Short,Breaking,عطل مايكروسوفت يوقف رحلات إنديغو,https://youtu.be/JC_yg0d1mDk,27,7,0,0,0,13.6,,1,0.0
+Short,Breaking,ميتا: انقطاع واتساب في الإمارات,https://youtu.be/jFMyYwFJmOc,48,6,0,0,0,40.0,43,9,0.0
+Short,Breaking,Anthropic Finds Encryption Flaws,https://youtu.be/hazR1i93BuU,121,2,0,3,0,25.3,118,11,9.09
 Short,Breaking,أنثروبيك تكتشف ثغرات بالتشفير,https://youtu.be/iej4DoLraeA,43,1,0,2,0,53.3,,4,0.0
 Short,Breaking,Meta Outage Hits WhatsApp in UAE,https://youtu.be/vaahaVvDQ9M,39,1,0,1,0,74.6,35,23,0.0
 Short,Episode clip,مختبر ميرا: وكلاء الحكومة أمام الجمهور,https://youtu.be/u0lEd_kZ3e4,262,1,1,0,1,77.1,257,15,0.0
