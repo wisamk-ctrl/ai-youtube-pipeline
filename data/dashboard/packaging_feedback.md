@@ -9,17 +9,17 @@ Drew the most:
 - Neel Nanda Quits Google DeepMind (168)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
-- Anthropic Blocks AI Research (91)
+- Anthropic Blocks AI Research (93)
 
 Drew the least:
 - جي42 تكمل أول مرحلة 200 ميغاواط (11)
+- Congress Curbs AI Chip Exports (10)
 - Jensen Huang's Pay Cut to $1 (10)
-- Congress Curbs AI Chip Exports (8)
 - G42 Completes First 200MW Phase (3)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
 Names in the title (in 3+ Shorts), by median views against 43 overall:
-- Anthropic: 91 over 3 Shorts
+- Anthropic: 93 over 3 Shorts
 
 Watched furthest (average share viewed):
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (77%)
@@ -37,4 +37,4 @@ Watched furthest (average share viewed):
 
 ## Where views come from (28 days)
 
-- YouTube search: 424 of 3074 views (14%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 468 of 3272 views (14%). A title that names what people type (the keyword list on the review issue) is what search can find.
