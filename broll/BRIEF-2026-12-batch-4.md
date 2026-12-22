@@ -15,6 +15,12 @@ is `broll3d/contract-seal-desk/`. All 73 failed searches were then mapped agains
 not needed (`rulebook-lectern`, `regulation-chamber` and `sovereign-data-vault` now list those searches). Still to
 make in Blender: 1 to 5 and 8.
 
+**Status, 2026-12-22.** Clip 6 is made: its master is on `broll-v3` and in the catalogue. Clip 4 was tried as
+briefed (three monitors of coloured bars) and rejected twice: "it looks ai slop". What passed is a different
+picture, `broll3d/code-line-flagged/`: a close, angled look at one monitor whose "code" is glyph-sized marks, one
+line marked gold. Coloured pill bars for text and whole-device views are what read as fake; clips 1, 2, 3 and 5
+need the same treatment (type you cannot quite resolve, a low close shot, one sharp detail).
+
 ## Why this batch
 - Between 12 and 17 December, ten commits replaced stock searches that found nothing: 124 replacements in
   17 episodes, 73 distinct searches. 73 of the 124 became cards (59 title, 8 list, 6 number).

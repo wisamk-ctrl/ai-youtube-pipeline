@@ -2186,3 +2186,16 @@ Merged together for one review, two faults appeared that no single branch had.
   stay on the `broll-v2` release, unlisted: with no `broll/<slug>/` folder the recording step does not pick them up.
 - **Lesson:** before making an asset, read every README of the library it joins, and find the newest decision on
   how such assets are made. "Flatter than the standard" is a reason to stop and show one, not a caveat on eight.
+
+## 2026-12-22: a rendered screen read as "AI slop" until its text looked like type
+
+- **What happened:** the Blender look tests for the phone chat and the code monitors were rejected twice, the
+  second time after every listed weak spot had been fixed ("no it looks ai slop"). The founder passed a third
+  version of the code clip (`broll3d/code-line-flagged/`) that is a different picture.
+- **Why:** the screens showed fat coloured pill bars standing in for text, and the shots were whole-device views
+  (three monitors in a dark room, a phone seen from above). Better light and props did not change that. The
+  contract clip he had approved draws its "type" as glyph-sized cells and is a low, close shot with one sharp detail.
+- **Now enforced by:** nothing in code. `broll/BRIEF-2026-12-batch-4.md` records it for the screen clips still to make.
+- **Lesson:** when a look is rejected, compare it with the look that was approved before fixing a list of weak
+  spots. For anything with text on it: marks the size of letters, in words and lines, never bars.
+
