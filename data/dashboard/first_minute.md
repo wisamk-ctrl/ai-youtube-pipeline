@@ -10,10 +10,9 @@ Data from YouTube's retention curves for our own episodes, not instructions. Use
 | UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed | English | 18 | 13:46 | 52% | 18% | 9% | 0:36 | 18% |
 | حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على | Arabic | 43 | 7:48 | 58% | 55% | 29% | 0:32 | 58% |
 | GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and | English | 23 | 8:37 | 47% | 46% | 34% | 0:35 | 46% |
-| خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي | Arabic | 103 | 12:28 | 86% | 61% | 42% | 0:37 | 55% |
 
-Across the 4 episodes with 30 views or more (medians):
-- 84% still watching at 0:15
-- 62% still watching at 0:30
+Across the 3 episodes with 30 views or more (medians):
+- 81% still watching at 0:15
+- 63% still watching at 0:30
 - 42% still watching at 1:00
-- The first story starts at 0:37; 47% of viewers have left by then
+- The first story starts at 0:38; 48% of viewers have left by then

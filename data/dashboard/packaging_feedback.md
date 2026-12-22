@@ -9,7 +9,7 @@ Drew the most:
 - Neel Nanda Quits Google DeepMind (168)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
-- Anthropic Blocks AI Research (90)
+- Anthropic Blocks AI Research (92)
 
 Drew the least:
 - جي42 تكمل أول مرحلة 200 ميغاواط (11)
@@ -19,7 +19,7 @@ Drew the least:
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
 Names in the title (in 3+ Shorts), by median views against 43 overall:
-- Anthropic: 90 over 3 Shorts
+- Anthropic: 92 over 3 Shorts
 - Microsoft: 51 over 3 Shorts
 - Outage: 35 over 3 Shorts
 
@@ -28,11 +28,10 @@ Watched furthest (average share viewed):
 - Microsoft Sets Copilot Deadline (76%)
 - Mira Lab: Testing Government Agents in Public (75%)
 
-## Episodes (7 with retention data)
+## Episodes (6 with retention data)
 
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 143 views, 29% viewed on average, +0 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 131 views, 26% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 103 views, 29% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 43 views, 13% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 28 views, 15% viewed on average, +0 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 23 views, 25% viewed on average, +0 subscribers
