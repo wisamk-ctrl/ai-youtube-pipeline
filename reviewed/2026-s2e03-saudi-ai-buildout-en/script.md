@@ -317,7 +317,7 @@ A term sheet sets out a deal's main terms. Non-binding means either side could s
 PIF said the two would combine their AI programmes and assets inside HUMAIN.
 [Visual: title Saudi Company for AI moved into HUMAIN]
 At the same time, PIF said another of its companies, the Saudi Company for Artificial Intelligence, had been moved into HUMAIN.
-[Visual: stock business handshake hands]
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 So PIF and Aramco are putting their AI efforts under one roof. The deal took a year to close.
 [Visual: source 0747961151]
 On 1 November 2026, Aramco completed its purchase of 49 per cent.
@@ -517,7 +517,7 @@ In Saudi Arabia, the sources describe one national company, HUMAIN, building the
 
 [Pause]
 
-[Visual: generated vast glowing AI campus of server halls in the desert at night, aerial slow dolly]
+[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 The UAE's 5 gigawatt AI campus is anchored by Stargate UAE, a 1 gigawatt cluster. [Pause]
 [Visual: number up to 35,000 each | GB300 chips authorised for G42 and HUMAIN, November 2025]
 On chips, the approval ceiling was the same for both. The November 2025 approvals you heard earlier covered up to 35,000 GB300 chips each, for G42 as well as HUMAIN. [Pause]
@@ -547,7 +547,7 @@ Two: the targets are large. Its owners cite 3 gigawatts by 2030; [Pause] the ear
 But announced chips run far ahead of approved ones.
 [Visual: list The opening question | Announced: about 600,000 chips | Approved: up to 35,000]
 Back to the opening question: how much is actually plugged in? [Pause] Announced: about 600,000 chips. Approved: up to 35,000. [Pause]
-[Visual: stock technician inspecting a server rack with a tablet]
+[Visual: title Running? Not confirmed by the sources we checked]
 And running? None of the sources we checked confirms that the two sites have gone live.
 
 [Pause]
