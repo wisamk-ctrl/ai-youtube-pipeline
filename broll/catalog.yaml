@@ -2598,3 +2598,33 @@ clips:
   - '#F59E0B'
   luma: 43.8
   loop_score: 0.86
+- slug: phone-assistant-chat
+  key: macro across phone glass, chat text, black gold pen
+  says: An assistant on a phone answers in turns.
+  topics:
+  - AI assistants and chatbots
+  - AI on phones
+  - consumer AI apps
+  - people asking an AI questions
+  - notifications and messages
+  - customer support bots
+  also:
+  - smartphone app ai assistant chat
+  - smartphone notification alert animation
+  avoid: A named assistant, app or phone maker shown as if this were its product; a line about a voice call or a spoken
+    assistant; a claim about what a particular answer said.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/phone-assistant-chat.mp4
+  colours:
+  - warm white
+  - '#F59E0B'
+  - '#D9B13B'
+  - '#3B82F6 (muted)'
+  - cool daylight
+  luma: 58.7
+  loop_score: 1.34
