@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-22 06:51 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) US Congress passes AI chip curbs after the Nvidia scandal.  ← Saudi Gazette (ad195fc47e), Bloomberg.com (25b170eddc), PBS (dfe4b69b7b)
+- (2) The House voted 331-0, a day after the Senate passed it unanimously.  ← Saudi Gazette (ad195fc47e)
+- (3) Saudi Gazette reports it controls countries making equipment with American AI chips.  ← Saudi Gazette (ad195fc47e)
+- (4) Firms must also track semiconductors to stop smuggling to restricted nations.  ← Saudi Gazette (ad195fc47e)
+- (5) It follows Nvidia CEO Jensen Huang revealing an affair with a suspected Chinese spy.  ← Saudi Gazette (ad195fc47e)
+- (6) Whether Donald Trump will sign it remains unclear.  ← Saudi Gazette (ad195fc47e)
+- (7) Would your team still build on American AI chips: yes or no?  ← regional line, no facts
