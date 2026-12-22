@@ -2,7 +2,6 @@
 
 [Face]
 Building an AI model is a bill you pay once.
-[Visual: stock machined model core, request capsules, gold coins stacking on conveyor]
 Using it is a bill that never stops. [Pause]
 [Visual: title Using AI is overtaking building it]
 By one major forecast, using AI is overtaking building it.
@@ -16,11 +15,22 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek.
 [Visual: stock Middle East at night seen from orbit, dawn limb]
 I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
+[Visual: title The series: AI Explained]
+This episode is part of the series AI Explained: episodes on the ideas behind AI, in plain language.
+[Visual: list The series so far | The chips | What an LLM is | Today: Training vs inference]
+We've already covered the chips, and what a large language model is. Today: training and inference.
+[Visual: stock robot shuttle pulls glowing gold bin from storage aisle]
+Links to the earlier episodes are in the description below, one by one, along with a link to our weekly AI news episodes.
+
+[Pause]
+
 [Section: Two phases, two bills]
+
+[Visual: title Part 1 of 7: Two phases, two bills]
+Part one: two phases, two bills.
 
 [On-Screen Text: Training: once, months, hardware + staff | Inference: every request, forever, per token]
 
-[Visual: stock height-coloured contour terrain, marbles rolling into a cyan basin]
 The first phase is training. Training is how a model learns.
 [Visual: source df0c168cd3]
 NVIDIA, the AI chipmaker, describes it as a model learning a task by adjusting its "weights" using training data.
@@ -37,9 +47,9 @@ That gap between the prediction and the right answer has a name: the loss.
 [Visual: stock digital computation animation, blue]
 Training is one long effort to make the loss smaller, one round of examples at a time.
 
-[Visual: stock glowing sphere of connections, AI model]
+[Visual: title After training: the dials are fixed]
 [Pause] Once training ends, the dials are fixed. That clears up a common misconception.
-[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
+[Visual: title Inference: applying what it already learned]
 The model answering you is not adjusting its dials as you chat. It is applying what it already learned, and that is inference, the second phase.
 
 [Visual: stock endless archive hall, cyan pulses run toward gold]
@@ -49,9 +59,9 @@ NVIDIA calls this first big stage "pretraining". It says pretraining is "highly 
 [Visual: generated faceted glass AI core receiving glowing skill modules on rails, slow dolly]
 A later stage, post-training, adds specialist skills. NVIDIA compares it to job training after school.
 
-[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 For a company, post-training is the part it may actually do itself. Picture a made-up ministry in Riyadh adapting an existing model to its own Arabic documents. [Pause]
-[Visual: stock data center server racks, blue light, animation]
+[Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
 That is post-training on someone else's base model. The pretraining, the costly first stage, was already paid for by the model's maker.
 
 [Visual: title What does training cost?]
@@ -64,7 +74,7 @@ It estimates their training cost has grown three and a half times a year since 2
 [Visual: number 5x | Frontier training compute growth per year]
 The computing behind those runs grows even faster. Epoch says training compute for frontier models has grown five times a year since 2020.
 
-[Visual: stock GPU server racks close-up, violet and gold]
+[Visual: stock AI model capsules at sealed amber release gate, one held]
 Where does that money go? Epoch's 2024 study looked at models like GPT-4 and Gemini Ultra. [Pause]
 [Visual: list Where training money goes | Hardware | Research staff | Energy]
 Hardware: 47 to 67 per cent. [Pause] Research staff: 29 to 49. [Pause] And energy, the part everyone asks about? Just 2 to 6.
@@ -74,8 +84,9 @@ Energy is a small share of the cost, but the power draw is still large. [Pause]
 [Visual: number 35 MW | Power to train Gemini Ultra]
 Epoch estimated that training Gemini Ultra, a Google model, needed about 35 megawatts of power.
 
-[Visual: stock three data centers linked by bridges of light]
-[Pause] One more detail from that study matters for any company. Epoch says that renting the hardware in the cloud, instead of owning it, gives cost estimates about twice as high on average.
+[Pause] One more detail from that study matters for any company.
+[Visual: number About twice | Hardware cost estimates when rented in the cloud, not owned]
+Epoch says that renting the hardware in the cloud, instead of owning it, gives cost estimates about twice as high on average.
 
 [Visual: number $1 billion+ | Largest training runs by 2027]
 [Pause] Epoch also projected that, if the trend continues, the largest training runs would cost more than a billion dollars by 2027.
@@ -83,6 +94,9 @@ Epoch estimated that training Gemini Ultra, a Google model, needed about 35 mega
 [On-Screen Text: Largest training runs: over $1 billion by 2027, if the trend continues (Epoch AI, 2024)]
 
 [Section: Every question costs something]
+
+[Visual: title Part 2 of 7: Every question costs something]
+Part two: every question costs something.
 
 [Visual: stock receipt printer beside server rack feeding blank paper onto a floor pile]
 Now the second phase, the one that never ends.
@@ -112,8 +126,10 @@ Here's an illustration, a made-up bank in Dubai. Its customer chatbot must answe
 [Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
 Summarising the previous day's call-centre recordings can run overnight, as one big batch. Same model, very different cost: one job needs speed, the other needs volume.
 
-[Visual: stock data center corridor, blue light]
-There are hidden costs as well. Google says serving AI uses energy beyond the chips doing the work: idle machines kept ready for traffic spikes, supporting processors and memory, plus cooling and power overhead in the data centre.
+[Visual: title Hidden costs]
+There are hidden costs as well.
+[Visual: stock concrete vault blast door opens onto caged server racks]
+Google says serving AI uses energy beyond the chips doing the work: idle machines kept ready for traffic spikes, supporting processors and memory, plus cooling and power overhead in the data centre.
 
 [Visual: title Idle capacity is still paid for]
 Think of a call centre that keeps extra agents on shift for the evening rush. Some sit idle much of the time, but they are paid anyway.
@@ -136,6 +152,9 @@ Deloitte predicted that the market for chips built for inference would pass 50 b
 [On-Screen Text: Inference-optimised chips: over $50 billion in 2026 (Deloitte prediction)]
 
 [Section: The flip: why inference is overtaking]
+
+[Visual: title Part 3 of 7: The flip: why inference is overtaking]
+Part three: the flip, and why inference is overtaking.
 
 [Visual: stock glowing data streams flowing through fibre cables]
 So why is the never-ending bill becoming the bigger one?
@@ -172,7 +191,7 @@ Over 3.2 quadrillion. A quadrillion is a thousand trillion. Google calls it a se
 
 [On-Screen Text: Google monthly tokens: 9.7 trillion, 480 trillion, 3.2 quadrillion (Google, May 2026)]
 
-[Visual: stock hanging glass layer planes, signals sweeping through, gold output]
+[Visual: title Reasoning models: several steps before answering]
 Then there are reasoning models. These "think" through several steps before answering. [Pause]
 [Visual: number 100x | Computing for reasoning vs a quick answer]
 NVIDIA says reasoning can require over 100 times more computing than a single quick answer.
@@ -184,7 +203,7 @@ NVIDIA says this "moves the compute burden from the training phase to the moment
 [Visual: stock artificial intelligence digital brain animation]
 In plain words, the longer a model thinks at answer time, the more of the cost lands on the inference side.
 
-[Visual: stock mobile network towers over a city at night, gold signal waves]
+[Visual: stock lantern-lit dhows moored before a Gulf skyline at night]
 [Pause] Here's how the flip shows up in a single project. Picture a made-up Gulf telecom company launching an AI assistant for customer care. In the first months, the bill is mostly set-up: adapting a model, connecting systems, testing. [Pause]
 [Visual: stock servers processing requests, blinking lights close-up]
 Once customers start using it, the meter takes over. Every chat, every summary and every reasoning step adds tokens. If the assistant is popular, the running bill keeps climbing long after the set-up is paid.
@@ -196,8 +215,11 @@ For a company that only uses AI, the meter is almost all inference.
 
 [Section: Energy: tiny per question, huge in total]
 
+[Visual: title Part 4 of 7: Energy]
+Part four: energy.
+
 [Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
-Next, electricity: small for each question, very large in total.
+Electricity: small for each question, very large in total.
 
 [On-Screen Text: Data centres: 485 TWh (2025) to 950 TWh (2030) (IEA, April 2026)]
 
@@ -219,7 +241,7 @@ And growth is speeding up. The IEA says data-centre electricity grew 17 per cent
 In its report a year earlier, the IEA gave a sense of scale.
 [Visual: number 100,000 households | Electricity of a typical AI data centre]
 It said a typical AI-focused data centre uses as much electricity as 100,000 households.
-[Visual: stock data center construction blueprint, digital animation]
+[Visual: stock low drone pass over data-hall steel frame rising in Saudi desert]
 [Pause] The largest ones under construction will use 20 times as much.
 
 [Visual: source c20b88c35d]
@@ -260,7 +282,7 @@ Epoch's middle case helps. A 10,000-token input, a long report, takes about 2.5 
 [Pause] The pattern is simple: the more text you send, the more the model must process, and the more energy each answer takes.
 [Visual: list Energy-hungry uses | Video | Reasoning | Agents]
 And the IEA says video, reasoning and agents can use hundreds or thousands of times more energy per query.
-[Visual: stock courier cart circling stations around a crystal core, gold barrier and hand lever]
+[Visual: stock three robot arms pick, inspect and place parcels]
 Agents are AI systems that carry out multi-step tasks on their own.
 
 [Visual: title Training comes in big bursts]
@@ -284,11 +306,13 @@ So: tiny per answer, huge in total. As new AI capacity is built across the Gulf,
 
 [Section: Cheaper per token, bigger bill]
 
-[Visual: title What it means for your budget]
-Finally, what this means for your budget.
+[Visual: title Part 5 of 7: Cheaper per token, bigger bill]
+Part five: cheaper per token, bigger bill.
+Now, what this means for your budget.
 
 [On-Screen Text: $20 to $0.07 per million tokens, Nov 2022 to Oct 2024 (Stanford AI Index)]
 
+[Visual: title The price per token is falling]
 The price per token is falling fast. Stanford University's AI Index tracked models at the level of GPT-3.5, priced per million tokens.
 [Visual: number $20 | Per million tokens, November 2022]
 In November 2022, the price was 20 dollars. [Pause] By October 2024? [Pause]
@@ -352,10 +376,12 @@ Google claims a company at the trillion-tokens-a-day scale could move 80 per cen
 
 [Section: Inference at work in our region]
 
-[Visual: stock dotted globe, gold Gulf hubs, arcs fanning outward]
-Now, where this is happening across our region.
+[Visual: title Part 6 of 7: Inference at work in our region]
+Part six: inference at work in our region.
 
 [Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
+Now, where this is happening across our region.
+
 [Pause] Our region is buying inference capacity.
 [Visual: title Aramco Digital + Groq: Dammam]
 In September 2024, Aramco Digital, Aramco's technology arm, announced an inference data centre in Dammam with Groq, a US company that designs chips for running AI. [Pause]
@@ -414,6 +440,9 @@ And who reads the bill each month? [Pause]
 My question for you: where you work, is AI planned as a one-off purchase, or as a meter that keeps running?
 
 [Section: The bottom line]
+
+[Visual: title Part 7 of 7: The bottom line]
+And the last part: the bottom line.
 
 [Visual: list Three takeaways | Training is paid once | Inference is overtaking | Tokens cheaper, bills higher]
 Three things to remember.

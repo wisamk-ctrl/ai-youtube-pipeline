@@ -14,13 +14,22 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek.
 [Visual: stock Middle East at night seen from orbit, dawn limb]
 I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
+[Visual: title The series: AI Explained]
+This episode is part of the series AI Explained: episodes on the ideas behind AI, in plain language.
+[Visual: list The series so far | The chips | What an LLM is | Training vs inference | Open vs closed models | Today: AI agents]
+We've already covered the chips, what an LLM is, training versus inference, and open versus closed models. Today: AI agents.
+[Visual: stock CPU, GPU, TPU and phone NPU chips on lab bench]
+Links to the earlier episodes are in the description below, one by one, along with a link to our weekly AI news episodes.
+
 [Pause]
 
 [Section: From chatbot to agent]
 
-[Visual: title Chatbot to agent]
-First, what turns a chatbot into an agent.
-[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
+[Visual: title Part 1 of 7: From chatbot to agent]
+Part one: from chatbot to agent.
+
+So what turns a chatbot into an agent?
+[Visual: title Large language model (LLM)]
 Both usually run on a large language model, or LLM.
 [Visual: stock endless archive hall, cyan pulses run toward gold]
 In short, it's an AI trained on huge amounts of text.
@@ -29,7 +38,7 @@ In short, it's an AI trained on huge amounts of text.
 
 [Visual: source deb334f0ed]
 Anthropic, the AI company behind the Claude models, says the building block is an LLM "enhanced with augmentations such as retrieval, tools, and memory".
-[Visual: stock curved archive, gold-edged pages fan beside faceted core]
+[Visual: title Retrieval: looking things up]
 Retrieval means looking things up.
 [Visual: stock data pipeline animation, glowing connected nodes]
 Tools let the model act: search, send an email, update a record.
@@ -40,7 +49,7 @@ Memory keeps track of what it has done.
 
 [On-Screen Text: Goal → Plan → Use tool → Check result → Repeat or Stop · Human checkpoint]
 
-[Visual: stock courier cart circling stations around a crystal core, gold barrier and hand lever]
+[Visual: stock three robot arms pick, inspect and place parcels]
 Then comes the loop. Anthropic says agents "are typically just LLMs using tools based on environmental feedback in a loop".
 [Visual: list The agent loop | Plan a step | Take it | Check the result | Choose the next]
 In plain words: plan a step, take it, check the result, choose the next one.
@@ -90,7 +99,10 @@ It also recommends "extensive testing in sandboxed environments". A sandbox is a
 
 [Section: Inside the loop: one errand, step by step]
 
-[Visual: title One errand, step by step]
+[Visual: title Part 2 of 7: Inside the loop, one errand step by step]
+Part two: inside the loop, step by step.
+
+[Visual: stock slow motion light trails over a circuit board]
 Let's slow the loop down, and follow one errand from start to finish.
 
 [On-Screen Text: Illustration: an agent renewing a company's trade licence]
@@ -118,7 +130,7 @@ If there's an error, the loop goes round again. It reads the message, fixes the 
 
 [On-Screen Text: High-impact step → pause for human approval]
 
-[Visual: stock glass payment cards linked by gold light]
+[Visual: stock AI model capsules at sealed amber release gate, one held]
 Step four is the fee. Paying is a high-impact action, so a well-built agent stops here and asks a person to approve. The UAE's guide says an agent should "ask for your approval when needed".
 
 [Visual: title Check, save the receipt, stop]
@@ -138,7 +150,7 @@ First, the wrong record. If it picks last year's licence, every later step build
 [Visual: stock network nodes branching animation]
 Second, length. Each extra step is one more chance to slip. That's why long tasks fail more often, as the tests in the next chapter show.
 
-[Visual: stock document pages on conveyor, gold scanner, dark tendril, glass core]
+[Visual: title Hidden instructions inside a document]
 Third, the documents themselves. If an uploaded file carries hidden instructions, the agent may treat them as orders. That's the security hole we'll come to.
 
 [Pause]
@@ -152,8 +164,11 @@ And, as we'll see, one emirate has already done this kind of renewal for real.
 
 [Section: How good are they really?]
 
+[Visual: title Part 3 of 7: How good are they really?]
+Part three: how good are they really?
+
 [Visual: stock CMM probe checks a row of machined parts; one stopped]
-So how well do agents perform when researchers test them carefully?
+Let's see what the tests say, when researchers check agents carefully.
 
 Researchers use benchmarks: standard test sets for comparing systems fairly.
 [Visual: source 6bc47f6f7f]
@@ -190,7 +205,7 @@ Every call is one more chance for a small error to compound. Their verdict: agen
 
 [Visual: number 13% | OpenAI's GPT-5.5 plateau]
 They also found that OpenAI's GPT-5.5 plateaus near 13 per cent.
-[Visual: stock machined model core, request capsules, gold coins stacking on conveyor]
+[Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 It is far more efficient with tokens, the chunks of text a model reads and writes, which drive the bill.
 
 [Pause]
@@ -248,9 +263,8 @@ That measures the past. It is not a forecast.
 
 [Pause]
 
-[Visual: stock glowing sphere of connections, AI model]
+[Visual: stock hologram scanning a data cube animation]
 One more finding matters to anyone planning to let one AI check another. METR found AI judges overrated work from models as strong as, or stronger than, themselves.
-[Visual: title AI checker is not a human reviewer]
 So an AI checker is no full substitute for a human reviewer.
 
 [Pause]
@@ -259,6 +273,9 @@ So an AI checker is no full substitute for a human reviewer.
 Think of Mira, submitting residents' documents. Long, on-screen work like that is exactly where every large deployment, here and elsewhere, has to manage the gap.
 
 [Section: The new security hole]
+
+[Visual: title Part 4 of 7: The new security hole]
+Part four: the new security hole.
 
 [Visual: stock digital padlock cybersecurity animation]
 Now for the risk security teams worry about most.
@@ -316,7 +333,7 @@ Attacks designed for that model worked 81 per cent of the time.
 [Visual: title Old defences, new attacks]
 NIST chose that model for its test; it is not a ranking. The lesson: a model that resists old attacks can still fall to new ones.
 
-[Visual: stock digital payment animation, glowing cards and network]
+[Visual: stock empty marble bank hall at night, one terminal glowing]
 NIST ran those tests in simulated settings, including a mock bank, using an open-source test kit called AgentDojo. [Pause]
 [Visual: title The sandbox idea again]
 It's the sandbox idea again: the agent is attacked in a safe copy first, before a real attacker gets the chance.
@@ -356,15 +373,18 @@ Layers matter because, in NIST's competition, every model tested was broken at l
 
 [On-Screen Text: "Cybersecurity cannot be an afterthought in the adoption of AI" (DESC)]
 
-[Visual: title Dubai Electronic Security Center (DESC)]
+[Visual: stock concrete vault blast door opens onto caged server racks]
 In Dubai, the Dubai Electronic Security Center is the emirate's cybersecurity body.
 [Visual: title Yousuf Hamad Al Shaibani, CEO of Dubai Electronic Security Center]
 Its chief executive, Yousuf Hamad Al Shaibani, puts it plainly: "Cybersecurity cannot be an afterthought in the adoption of AI."
 
 [Section: Where agents work, and the bill]
 
-[Visual: stock open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land]
-Next, where companies use agents, and what that costs.
+[Visual: title Part 5 of 7: Where agents work, and the bill]
+Part five: where agents work, and the bill.
+
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
+So where do companies actually use agents, and what does that cost?
 
 [On-Screen Text: McKinsey, Nov 2025: 23% scaling · 39% experimenting · no more than 10% in any function]
 
@@ -427,15 +447,17 @@ It estimated only about 130 of the thousands of agentic AI vendors were real. [P
 [Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
 So when a vendor pitches an agent, it's fair to ask: what can it actually do on its own?
 
-[Visual: title McKinsey's definition of an agent]
 McKinsey's definition makes a useful filter.
 [Visual: list McKinsey's filter | Acting in the real world | Planning | Executing multiple steps]
 Agents are systems "capable of acting in the real world, planning and executing multiple steps in a workflow". A chatbot that only answers questions doesn't pass that test.
 
 [Section: Keeping a human hand on the wheel]
 
+[Visual: title Part 6 of 7: Keeping a human hand on the wheel]
+Part six: keeping a human hand on the wheel.
+
 [Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
-Finally, how to keep control, and what governments in the region are building.
+So how do you keep control, and what are governments in the region building?
 
 [On-Screen Text: Before you give an agent the keys: least privilege · approval for big actions · audit log · stop button]
 
@@ -563,10 +585,15 @@ Then an audit log, a stop button, and results measured before anyone hands over 
 
 [Pause]
 
-[Visual: title Which action would you never let an agent take alone?]
+[On-Screen Text: Which action would you never let an agent take alone?]
+
+[Visual: stock trainees at laptops from behind, glowing agent graph above desks]
 My question for you: in your organisation, which action would you never let an agent take alone?
 
 [Section: The bottom line]
+
+[Visual: title Part 7 of 7: The bottom line]
+And the last part: the bottom line.
 
 [Visual: list Three things to remember | Agents act | Long tasks still fail | Limit keys, add approval]
 Three things to remember.
@@ -575,7 +602,7 @@ One: a chatbot answers, an agent acts. An agent is a language model with tools, 
 
 [Pause]
 
-[Visual: title Improving fast, still failing long]
+[Visual: stock slow data stream light trails on dark glass]
 Two: agents are improving fast. But on long, on-screen work they still fail often, and their judgment is weaker without clear feedback.
 
 [Pause]

@@ -12,7 +12,19 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek.
 [Visual: stock Middle East at night seen from orbit, dawn limb]
 I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
+[Visual: title The series: AI Explained]
+This episode opens the series AI Explained: episodes on the ideas behind AI, in plain language.
+[Visual: list In this series, after the chips | What an LLM is | Training vs inference | Open vs closed models | AI agents | Hallucinations | RAG and fine-tuning]
+Today: the chips. Still to come: what an LLM is, training versus inference, open and closed models, AI agents, hallucinations, and RAG and fine-tuning.
+[Visual: stock trainees at laptops from behind, glowing agent graph above desks]
+Links to the other episodes in the series will be in the description below, one by one, along with a link to our weekly AI news episodes.
+
+[Pause]
+
 [Section: The CPU, the generalist]
+
+[Visual: title Part 1 of 7: The CPU, the generalist]
+Part one: the CPU, the generalist.
 
 [Visual: stock processor chip on motherboard close-up]
 CPU stands for central processing unit. Arm, a company that designs processors, calls it "the core engine of a computing system".
@@ -54,13 +66,12 @@ That makes the CPU good at if-this-then-that work: checking a login, applying a 
 
 [Visual: stock artificial intelligence digital brain animation]
 Does AI still need it? Yes. Arm says that in AI work, the CPU coordinates inference and data pipelines.
-[Visual: stock height-coloured contour terrain, marbles rolling into a cyan basin]
+[Visual: title Training: teaching a model from data]
 Training means teaching a model from data.
-[Visual: stock glowing sphere of connections, AI model]
+[Visual: title Inference: using the trained model]
 Inference means using the trained model to produce an answer. [Pause]
 [Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 The CPU works alongside accelerators, chips built to do one kind of work faster.
-[Visual: stock chips linked by beams of gold light]
 The accelerators get the headlines, but a CPU is still coordinating the work.
 
 [Pause]
@@ -81,8 +92,11 @@ The CPU is one brilliant professor, marking them one at a time. Fast, and able t
 
 [Section: The GPU, thousands of hands]
 
+[Visual: title Part 2 of 7: The GPU, thousands of hands]
+Part two: the GPU, thousands of hands.
+
 [Visual: stock graphics card close-up]
-Next, the chip that powered the AI boom: the GPU, or graphics processing unit. [Pause]
+This is the chip that powered the AI boom: the GPU, or graphics processing unit. [Pause]
 [Visual: stock 3D rendering computer graphics animation]
 NVIDIA, the chip company at the centre of this story, says the GPU was born as a special-purpose processor for 3D graphics, and that it invented the GPU in 1999.
 
@@ -91,7 +105,7 @@ NVIDIA, the chip company at the centre of this story, says the GPU was born as a
 Here's the key difference, in NVIDIA's own words. A CPU runs a sequence of steps, called a thread, as fast as possible.
 [Visual: title CPU: a few tens of threads]
 It can run a few tens of these threads side by side. [Pause]
-[Visual: stock low glide over chip surface, gold cores lighting]
+[Visual: number Thousands | of threads a GPU runs in parallel]
 A GPU is built to run thousands of threads in parallel.
 [Visual: stock thousands of glowing data streams animation]
 It gives up speed on any single task to get far more work done in total.
@@ -166,8 +180,11 @@ And its own TPUs, which we meet next, for big, matrix-heavy models that train fo
 
 [Section: TPU and NPU, the specialists]
 
+[Visual: title Part 3 of 7: TPU and NPU, the specialists]
+Part three: TPU and NPU, the specialists.
+
 [Visual: stock specialized AI chip animation, circuit glow]
-Now, two chips built for AI and little else: the TPU and the NPU.
+Two chips built for AI and little else.
 
 [Pause]
 [Visual: title TPU: rented, not sold]
@@ -293,8 +310,11 @@ For companies here, TPUs mean renting from Google Cloud, while NPUs arrive in th
 
 [Section: One project, four chips]
 
+[Visual: title Part 4 of 7: One project, four chips]
+Part four: one project, four chips.
+
 [Visual: stock CPU, GPU, TPU and phone NPU chips on lab bench]
-Let's put all four chips into one project, to see how they fit together.
+Let's see how they fit together.
 
 [Pause]
 [Visual: stock Drone over a Gulf corniche at blue hour]
@@ -306,9 +326,9 @@ Step one, the prototype. A small team tests whether the idea works at all.
 Google's rule of thumb says CPUs suit quick prototypes and simple models. So the first weeks may need nothing more than ordinary servers.
 
 [Pause]
-[Visual: stock hanging glass layer planes, signals sweeping through, gold output]
+[Visual: title Step two: adapting a model]
 Step two, adapting a model. Say the bank teaches an existing model about its own products and its customers' questions.
-[Visual: stock GPU server racks close-up, violet and gold]
+[Visual: stock macro of liquid-cooled server blade, glass coolant tubes, amber and cyan]
 That is training work: heavy, parallel matrix maths, over and over.
 [Visual: stock remote servers connected over the internet, animation]
 This is where GPUs, or Google's TPUs, come in. For most companies that means renting capacity from a cloud provider, not buying chips.
@@ -316,7 +336,7 @@ This is where GPUs, or Google's TPUs, come in. For most companies that means ren
 [Pause]
 [Visual: stock empty marble bank hall at night, one terminal glowing]
 Step three, going live. Now every customer question is inference.
-[Visual: stock machined model core, request capsules, gold coins stacking on conveyor]
+[Visual: stock receipt printer beside server rack feeding blank paper onto a floor pile]
 The model answers, around the clock, and speed and cost per answer start to matter most.
 [Visual: stock server blade being installed in a rack]
 GPUs do this work, and Google built TPU 8i for exactly this job.
@@ -327,7 +347,7 @@ And the CPU is still there. Arm's point applies: it coordinates the pipeline. It
 [Pause]
 [Visual: stock open laptop on a desk in a bright office]
 Step four, the staff. The branch teams get new laptops with NPUs. As we saw, small models can run on the NPU itself.
-[Visual: stock data center corridor, blue light]
+[Visual: title Small task: the laptop · Main assistant: the data centre]
 So a small task can stay on the laptop, while the main assistant runs in the data centre.
 
 [On-Screen Text: Prototype: CPU · Train and serve: GPU or TPU · Laptops: NPU]
@@ -340,12 +360,15 @@ And steps two and three, the accelerators in the data centre, are where one comp
 
 [Section: Why NVIDIA sits at the centre]
 
+[Visual: title Part 5 of 7: Why NVIDIA sits at the centre]
+Part five: NVIDIA, at the centre.
+
 [Visual: source ad29d763f4]
 So why does one GPU maker sit at the centre of all this? NVIDIA's own annual filing points to three reasons.
 
 [On-Screen Text: Explainer only. This is not investment advice.]
 
-[Visual: stock data center server racks, blue light, animation]
+[Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
 First, demand. NVIDIA's fiscal year runs ahead of the calendar, and fiscal 2026 ended in January 2026. [Pause]
 [Visual: number 47.5 billion dollars | Data Center revenue, fiscal 2024]
 In fiscal 2024, its Data Center revenue was 47.5 billion dollars.
@@ -394,8 +417,11 @@ And as of the filing, made in February 2026, US licensing rules covered exports 
 
 [Section: What this means in our region]
 
-[Visual: stock dotted globe, gold Gulf hubs, arcs fanning outward]
-Finally, what this means across the Gulf, Türkiye and Africa.
+[Visual: title Part 6 of 7: What this means in our region]
+Part six: our region.
+
+[Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
+What does all this mean across the Gulf, Türkiye and Africa?
 
 [Pause]
 [Visual: number 18,000 | NVIDIA GB300 chips in HUMAIN's first phase]
@@ -487,6 +513,9 @@ Google says power, not just chip supply, is a binding constraint. [Pause]
 So here's my question: will our region's real advantage be the chips it buys, or the electricity behind them? Tell me in the comments.
 
 [Section: The bottom line]
+
+[Visual: title Part 7 of 7: The bottom line]
+And the last part: the bottom line.
 
 [Visual: list Three takeaways | CPU: the generalist | Others: specialists | NVIDIA: the centre]
 Three things to remember.

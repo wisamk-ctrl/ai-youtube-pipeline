@@ -14,9 +14,21 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek.
 [Visual: stock Middle East at night seen from orbit, dawn limb]
 I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
+[Visual: title The series: AI Explained]
+This episode is part of the series AI Explained: episodes on the ideas behind AI, in plain language.
+[Visual: list The series so far | The chips: GPU, CPU, TPU and NPU | Today: What an LLM is]
+We've already covered the chips. Today: what a large language model is.
+[Visual: stock trainees at laptops from behind, glowing agent graph above desks]
+Links to the earlier episodes are in the description below, one by one, along with a link to our weekly AI news episodes.
+
+[Pause]
+
 [Section: What a language model actually learns]
 
-[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
+[Visual: title Part 1 of 6: What a language model actually learns]
+Part one: what a language model actually learns.
+
+[Visual: title A system that predicts the next piece of text]
 Google describes a large language model, or LLM, as a system that predicts the next piece of text. Sometimes that is one word. Sometimes it is many paragraphs.
 
 [Visual: stock neural network animation, glowing nodes]
@@ -32,7 +44,7 @@ So a long answer is not fetched in one go. It is built, piece by piece.
 
 [Visual: stock endless archive hall, cyan pulses run toward gold]
 How does it learn? Google says it reads an enormous amount of text. Some pieces are hidden, and the model tries to guess them. [Pause]
-[Visual: stock height-coloured contour terrain, marbles rolling into a cyan basin]
+[Visual: title Every wrong guess nudges the internal settings]
 Every wrong guess nudges its internal settings. Slowly, it picks up the patterns and structures of language.
 [Visual: stock smartphone keyboard typing close-up]
 Think of the autocomplete on your phone, scaled up enormously.
@@ -63,20 +75,24 @@ Google's example is this sentence: "The animal didn't cross the street because i
 [Visual: title Change "tired" to "wide": "it" is the street]
 [Pause] Change "tired" to "wide", and "it" should mean the street.
 
-[Visual: stock hanging glass layer planes, signals sweeping through, gold output]
-That's the whole idea of attention: each word is read in the light of every other word. It's how the model keeps track of who did what, across a long sentence or a long document.
+[Visual: title Each word, read in the light of every other word]
+That's the whole idea of attention: each word is read in the light of every other word.
+[Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
+It's how the model keeps track of who did what, across a long sentence or a long document.
 
 [Visual: stock circuit board macro, parallel traces]
 Why did the Transformer take over? Its authors said it was more parallelizable, and needed significantly less time to train.
-[Visual: stock GPU server racks close-up, violet and gold]
+[Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 Parallel means many calculations at once, which is exactly what GPUs, the chips that most AI runs on, are built for. [Pause]
 [Visual: number 3.5 days | Translation model training time on eight GPUs]
 Their English-to-French translation model trained in three and a half days, on eight GPUs.
 
-[Visual: stock bridge laid plank by plank past its gold pillars]
+[Visual: stock low glide down desert highway into a shimmering mirage]
 Now the catch. A predictor is built to sound plausible, not to be right. [Pause]
 [Visual: list Three problems | Hallucinations | Heavy compute and power | Bias]
-Google lists the problems plainly. LLMs hallucinate, meaning they confidently state things that are false. They consume enormous computing power and electricity. And they can show bias.
+Google lists the problems plainly. LLMs hallucinate, meaning they confidently state things that are false.
+[Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
+They consume enormous computing power and electricity. And they can show bias.
 
 [Pause]
 [Visual: source 89cd3126ce]
@@ -84,13 +100,13 @@ Trendyol, a Turkish e-commerce company, says so on its own model's card. The mod
 
 [Visual: stock empty marble bank hall at night, one terminal glowing]
 What does this mean for a business? Picture a made-up bank in Riyadh using an assistant to draft replies to customer emails. Every draft is a prediction of what a good reply looks like. [Pause]
-[Visual: title A person or system still checks]
+[Visual: stock CMM probe checks a row of machined parts; one stopped]
 Most drafts may read well. But the model itself does not check them against the bank's records, so a person or a system still has to.
 
 [Section: Tokens, the unit you pay for]
 
-[Visual: title Tokens: the unit you pay for]
-Next: tokens, the unit every AI bill is counted in.
+[Visual: title Part 2 of 6: Tokens, the unit you pay for]
+Part two: tokens, the unit every AI bill is counted in.
 
 [Visual: source b776422e51]
 A token is the small chunk of text a model reads and writes.
@@ -129,7 +145,7 @@ Meta says over 5 per cent of the training data for its Llama 3 model was non-Eng
 [Visual: title Not the same performance as in English]
 It said it did not expect the same performance in those languages as in English.
 
-[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
+[Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
 Here's what that means in practice. Picture a made-up government call centre in the Gulf, answering in Arabic and English. [Pause]
 [Visual: title Same service, a different bill by language]
 If Arabic text becomes more tokens on a given model, each Arabic conversation costs more, runs slower and fills the model's memory sooner. Same service, a different bill by language.
@@ -170,8 +186,9 @@ So a price per token only means something once you know how many tokens your own
 
 [Section: Parameters, and why bigger isn't better]
 
-[Visual: title Parameters]
-Now the number every vendor pitch leads with: parameters.
+[Visual: title Part 3 of 6: Parameters, and why bigger isn't better]
+Part three: parameters, and why bigger isn't better.
+Parameters are the number every vendor pitch leads with.
 
 [Visual: source cd48384a97]
 AGBI, a Gulf business news outlet, defines parameters as "learnable variables" that a model adjusts during training.
@@ -216,10 +233,14 @@ Meta says the Chinchilla rule pointed to about 200 billion training tokens for i
 Why train a small model far longer than the rule says? Because training is paid once, while a smaller model is cheaper every time it runs.
 
 [Pause]
+[Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
+Our region has been building its own models too.
 [Visual: source 7e2676bf7a]
-Our region has been building its own models too. For Arabic, a 2023 research paper introduced Jais, an Arabic-centric open model with 13 billion parameters.
+For Arabic, a 2023 research paper introduced Jais, an Arabic-centric open model with 13 billion parameters.
 [Visual: list Jais training data | Arabic text | English text | Code]
-It was trained on a mix of Arabic and English text, plus code. [Pause] Its authors say it beat existing open Arabic and multilingual models in Arabic, by a sizable margin.
+It was trained on a mix of Arabic and English text, plus code. [Pause]
+[Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
+Its authors say it beat existing open Arabic and multilingual models in Arabic, by a sizable margin.
 
 [Visual: source 1051d1aa31]
 In the Gulf, the headline number came from Saudi Aramco. It launched METABRAIN at the LEAP technology event in Riyadh, in March 2024. [Pause]
@@ -264,7 +285,7 @@ It says over 490 people from 61 countries took part.
 
 [On-Screen Text: InkubaLM: up to 75% smaller (Lelapa AI, 2025)]
 
-[Visual: stock mobile network towers over a city at night, gold signal waves]
+[Visual: list Small models suit | Basic phones | Patchy connections | Limited cloud access]
 Lelapa's reason is practical. It argues small models suit places where phones are basic, connections are patchy and cloud access is limited.
 [Visual: list Who small models serve | Farmers | Students | Call centres | Clinics]
 It names farmers, students on budget smartphones, call centres and clinics.
@@ -282,7 +303,7 @@ So DeepSeek-V3 holds a lot of learned knowledge, but uses only a slice of it for
 [Pause]
 [Visual: title One specification among several]
 So how should a business read a parameter count? As one specification among several.
-[Visual: title A ministry chooses a model]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 Picture a made-up ministry choosing a model to answer staff questions about internal policy. [Pause]
 [Visual: list What to ask | Performance on the task | Arabic and English | Where it can run]
 The questions that matter are how the model performs on that task, in Arabic and English, and where it can run.
@@ -291,7 +312,8 @@ A smaller model that runs on the ministry's own servers may answer them better t
 
 [Section: The context window, the model's radar]
 
-[Visual: title Context window: what it can see]
+[Visual: title Part 4 of 6: The context window, the model's radar]
+Part four: the context window, the model's radar.
 Parameters are what a model knows. The context window is what it can see while answering.
 
 [Visual: source 3727624b41]
@@ -329,7 +351,9 @@ Anthropic says a larger window handles longer prompts. [Pause]
 It also caps what comes out: as of late 2026, one request to its million-token models can write up to 128,000 tokens.
 
 [Visual: title Match the window to the job]
-For a Turkish retailer summarising product reviews, a smaller window may be enough. A Gulf bank reading long contracts may need far more room on the screen.
+For a Turkish retailer summarising product reviews, a smaller window may be enough.
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
+A Gulf bank reading long contracts may need far more room on the screen.
 
 [Pause]
 [Visual: title Bigger isn't automatically better]
@@ -337,15 +361,16 @@ Bigger is not automatically better. Put too many blips on the screen, and even a
 [Visual: title Context rot]
 Anthropic says accuracy and recall degrade as the token count grows. It calls this "context rot".
 
-[Visual: title Choose what goes on the screen]
+[Visual: stock robot shuttle pulls glowing gold bin from storage aisle]
 In practice, that means choosing what goes on the screen: the few pages that matter, not the whole manual.
 [Visual: stock receipt printer beside server rack feeding blank paper onto a floor pile]
 That is more likely to be accurate, and it costs less, because every token in the window is billed.
 
 [Section: How per-token pricing works]
 
-[Visual: stock machined model core, request capsules, gold coins stacking on conveyor]
-Finally, how the bill is actually built.
+[Visual: title Part 5 of 6: How per-token pricing works]
+Part five: how per-token pricing works.
+So how is the bill actually built?
 
 [Visual: list Two kinds of tokens | Input: what you send | Output: what comes back]
 Google says the cost of a call depends partly on input and output tokens. Input is what you send. Output is what the model writes back. [Pause]
@@ -380,7 +405,7 @@ OpenAI describes that cheapest model as built for focused, high-volume tasks.
 So matching the model to the job is one lever on the bill. A small model takes routine work, and a large one takes hard problems.
 
 [Pause]
-[Visual: stock glowing sphere of connections, AI model]
+[Visual: title Hidden costs: thinking tokens]
 Some costs hide. Models that "reason" produce thinking tokens you never see, and OpenAI and Google bill them as output.
 [Visual: title Thinking tokens: the model's working-out]
 Thinking tokens are the model's working-out: steps it writes for itself before the final answer, a bit like a student's rough notes. [Pause]
@@ -407,7 +432,7 @@ Even location can change the price. As of late 2026, Anthropic applies a 1.1 tim
 So where a model runs is a cost question too.
 
 [Pause]
-[Visual: stock dotted globe, gold Gulf hubs, arcs fanning outward]
+[Visual: stock Drone over a Gulf corniche at blue hour]
 That brings us to the region.
 [Visual: title Inference: running a model]
 Running a model to get answers is called inference.
@@ -422,7 +447,6 @@ The bank says it will be the first in the Middle East and North Africa to run GP
 The bank plans to use them for customer service, risk and compliance, workflow automation and staff productivity.
 [Visual: list Why in-country | Data residency | Privacy | Operational resilience]
 It says running inside the UAE supports data residency, privacy and operational resilience.
-[Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
 Data residency means keeping data inside a chosen region.
 
 [Visual: list A CIO's three questions | Which size? | Where does it run? | Cost per million tokens?]
@@ -440,12 +464,15 @@ I'm proud of that list, because it shows builders here thinking about their own 
 In my view, the token count of your own documents tells you more than any price list.
 [Visual: list One page, three languages | Arabic | Turkish | English]
 A useful test is simple: the same page in Arabic, Turkish and English, through each model you're considering. [Pause]
-[Visual: stock three data centers linked by bridges of light]
+[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 And where the model runs is now part of the conversation. [Pause]
-[Visual: title Have you counted your tokens?]
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 So my question for you: has anyone in your team counted how many tokens your own documents become?
 
 [Section: The bottom line]
+
+[Visual: title Part 6 of 6: The bottom line]
+And the last part: the bottom line.
 
 [Visual: list Three takeaways | Predicts the next token | Tokens: the unit you pay | Parameters are a specification]
 Three things to remember.

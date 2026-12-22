@@ -6,9 +6,19 @@ The AI behind your company's chatbot never read your company's policies. So how 
 
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
+[Visual: title The series: AI Explained]
+This episode is part of the series AI Explained: episodes on the ideas behind AI, in plain language.
+[Visual: list The series so far | Chips and language models | Training vs inference | Open vs closed models | Agents and hallucinations | Today: RAG and fine-tuning]
+We've already covered the chips, what a large language model is, training versus inference, open versus closed models, AI agents and hallucinations. Today: RAG and fine-tuning.
+[Visual: stock endless archive hall, cyan pulses run toward gold]
+Links to the earlier episodes are in the description below, one by one, along with a link to our weekly AI news episodes.
+
 [Pause]
 
 [Section: A new hire who never read your files]
+
+[Visual: title Part 1 of 7: A new hire who never read your files]
+Part one: a new hire who never read your files.
 
 Tools like ChatGPT run on a large language model, or LLM: software trained on huge amounts of text to understand and write language. What it learned is stored inside the model, in settings called parameters, also known as weights. [Pause] Your leave policy and your price list were never part of that learning.
 
@@ -51,6 +61,9 @@ And even when everything fits, more is not always better. A 2023 research paper 
 [Pause] Models did best when the useful passage sat at the start or the end. They did significantly worse when it sat in the middle, even models built for long inputs. [Pause] So handing the model the right few pages usually beats handing it the whole library.
 
 [Section: RAG: the right pages first]
+
+[Visual: title Part 2 of 7: RAG, the right pages first]
+Part two: RAG, and the right pages first.
 
 So how does RAG find the right pages in seconds?
 
@@ -104,6 +117,9 @@ So Microsoft recommends hybrid search, combining keyword and meaning search, plu
 
 [Section: Fine-tuning: training habits]
 
+[Visual: title Part 3 of 7: Fine-tuning, training habits]
+Part three: fine-tuning, and training habits.
+
 The second method changes the model itself.
 
 Fine-tuning means continuing to train a model on a smaller, specialised set of examples. Google says it adapts the model's weights to your task and data.
@@ -156,7 +172,8 @@ Platforms change, though. As of late 2026, OpenAI says it is winding down its ow
 
 [Section: Which one, what cost, who sees]
 
-Now the practical questions: which method, at what cost, and who sees the data.
+[Visual: title Part 4 of 7: Which one, what cost, who sees]
+Part four: the practical questions. Which method, at what cost, and who sees the data.
 
 OpenAI calls prompting, RAG and fine-tuning "levers that solve different things," not steps in a fixed order.
 
@@ -195,6 +212,9 @@ Location matters too. In a Microsoft case study, RAKBANK, a UAE lender, indexed 
 What would that give back to your team each week?
 
 [Section: A worked example: a bank in Dubai]
+
+[Visual: title Part 5 of 7: A worked example, a bank in Dubai]
+Part five: a worked example, a bank in Dubai.
 
 Let's put it all together, step by step, for one organisation.
 
@@ -242,7 +262,8 @@ Step seven: measure. A Turkish bank shows what to count. In a Microsoft case stu
 
 [Section: Where it breaks, and the region]
 
-Finally, where these systems fail, and how organisations in the region use them.
+[Visual: title Part 6 of 7: Where it breaks, and the region]
+Part six: where these systems fail, and how organisations in the region use them.
 
 OpenAI says retrieval can bring back the wrong text, or so much irrelevant text that it "drowns out the real information." That can cause hallucinations: confident but false answers.
 
@@ -325,6 +346,9 @@ Most of all, I'd write down who may see what, before the assistant goes live. In
 So my question: if your assistant can read every document in the company, who decides what each employee sees, and is that rule written down yet?
 
 [Section: The bottom line]
+
+[Visual: title Part 7 of 7: The bottom line]
+And the last part: the bottom line.
 
 Three things to remember.
 

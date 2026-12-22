@@ -2,19 +2,31 @@
 
 [Face]
 OpenAI, the company behind ChatGPT, has released AI models anyone can download and use commercially. [Pause]
-[Visual: stock open model library, glowing data cubes]
+[Visual: list What open weights means for | Your data | Your costs | Your lawyers]
 So what is being given away? By the end, you'll know what "open weights" means for your data, costs and lawyers.
 
 [Pause]
 
 [Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek.
-[Visual: stock dotted globe, gold Gulf hubs, arcs fanning outward]
+[Visual: stock Drone over a Gulf corniche at blue hour]
 I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
+
+[Visual: title The series: AI Explained]
+This episode is part of the series AI Explained: episodes on the ideas behind AI, in plain language.
+[Visual: list The series so far | The chips | Language models | Training vs inference | Today: Open vs closed models]
+We've already covered the chips, what a large language model is, and training versus inference. Today: open versus closed models.
+[Visual: stock robot shuttle pulls glowing gold bin from storage aisle]
+Links to the earlier episodes are in the description below, one by one, along with a link to our weekly AI news episodes.
+
+[Pause]
 
 [Section: What is actually being opened]
 
-[Visual: stock hanging glass layer planes, signals sweeping through, gold output]
+[Visual: title Part 1 of 7: What is actually being opened]
+Part one: what is actually being opened.
+
+[Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
 When an AI model learns, it adjusts billions of internal numbers. Each one is called a parameter.
 [Visual: title The weights]
 Together, they're called the weights.
@@ -34,7 +46,7 @@ That's the difference between renting access and holding a copy.
 
 [Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
 With a closed model, you never see the weights. You rent access. Your question travels to the vendor's servers, and the answer comes back. [Pause]
-[Visual: stock bead lattice in glass vault beside open lattice sharing gold beads]
+[Visual: stock macro of liquid-cooled server blade, glass coolant tubes, amber and cyan]
 With an open-weight model, you get the file itself, and you can run it on your own machines.
 
 [Pause]
@@ -70,7 +82,7 @@ A common mix-up is to think open weights show you what a model was trained on. T
 So why would a company care about the rest? Training data information tells you what went into the model.
 [Visual: stock laptop with code on screen, close up]
 Training code lets engineers repeat and audit the work. [Pause]
-[Visual: stock empty boardroom table, dark blue light]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 Both help when a regulator, or your own board, asks how a model was made.
 
 [On-Screen Text: Closed API → Open weights → Fully open (data, code, weights)]
@@ -95,13 +107,16 @@ MBZUAI's own comparison chart makes the same split. It sorts models into "only o
 [Visual: title K2-65B (2024): fully reproducible]
 It also says an earlier model, K2-65B, from 2024, was "the world's first fully reproducible open-source foundation model."
 [Pause]
-[Visual: stock GPU server racks close-up, violet and gold]
+[Visual: stock CMM probe checks a row of machined parts; one stopped]
 Reproducible means outsiders can rerun the training and check the result. That's MBZUAI's claim.
 
 [Section: Read the licence, not the label]
 
+[Visual: title Part 2 of 7: Read the licence, not the label]
+Part two: read the licence, not the label.
+
 [Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
-Next: the word "open" tells you little. The licence tells you much more.
+The word "open" tells you little. The licence tells you much more.
 
 [On-Screen Text: This is not legal advice]
 
@@ -209,7 +224,7 @@ Cohere, an AI model maker, calls its Command R+ model "an open weights research 
 [Pause] Anyone can download the weights of this 104-billion-parameter model. But the licence is CC-BY-NC, a Creative Commons licence for non-commercial use, plus Cohere's use policy. [Pause]
 [Visual: number 23 | languages, including Arabic and Turkish]
 Its card says it was trained on 23 languages, including Arabic and Turkish.
-[Visual: title Open, but not licensed for business use]
+[Visual: stock concentric voice waveform rings flowing into a glass AI core]
 So a model can speak your customers' language, carry the word open, and still not be licensed for business use.
 
 [Pause]
@@ -224,10 +239,13 @@ And it says newer Llama licences exclude "any persons in the European Union" fro
 
 [Section: Running it yourself]
 
+[Visual: title Part 3 of 7: Running it yourself]
+Part three: running it yourself.
+
 [Visual: stock rack servers with blinking lights]
 Now, what it takes to run a model on your own servers.
 Self-hosting means the model runs on hardware you control.
-[Visual: stock low glide over chip surface, gold cores lighting]
+[Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 The key part is the GPU, the chip that does huge numbers of calculations at once.
 
 [On-Screen Text: gpt-oss-120b: 117B parameters, 5.1B active · one 80GB GPU, e.g. NVIDIA H100 or AMD MI300X (OpenAI)]
@@ -255,7 +273,7 @@ Fewer active parameters means less calculation for every word.
 Its smaller sibling, gpt-oss-20b, has 21 billion parameters, with 3.6 billion active.
 [Visual: title Lower latency, local use]
 OpenAI aims it at "lower latency, and local or specialized use cases." Latency is the wait before an answer arrives. [Pause]
-[Visual: stock height-coloured contour terrain, marbles rolling into a cyan basin]
+[Visual: title Fine-tuning: trained further on a company's own examples]
 OpenAI also says both models can be fine-tuned, meaning trained further on a company's own examples.
 
 [Visual: number 1 billion to 10 billion | parameters across Falcon 3's four sizes]
@@ -304,15 +322,14 @@ And customers can choose to opt in to training if they wish.
 [On-Screen Text: OpenAI data residency: 10 regions incl. UAE · in-region model processing: US or Europe (as of late 2025)]
 
 [Pause]
-[Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
+[Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
 It also offers data residency, meaning your content is stored inside a chosen region.
 [Visual: source 6715cb68fe]
 As of late 2025, OpenAI listed 10 regions for storage, including the United Arab Emirates.
-[Visual: stock three data centers linked by bridges of light]
+[Visual: stock armoured subsea fibre cable on Gulf seabed, cyan pulse]
 Running the model itself in-region was then offered only in the US or Europe. [Pause]
 [Visual: title Emirates NBD: in-country inference in the UAE]
 Since then, the bank Emirates NBD has announced in-country inference with OpenAI in the UAE.
-[Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
 Inference means running a model to get answers.
 
 [Pause]
@@ -324,6 +341,9 @@ So storage and processing are two separate questions. A regulated company asks b
 Plenty of companies accept the closed route. In November 2025, OpenAI said more than 1 million business customers were using it directly.
 
 [Section: The trade-offs for a regulated company]
+
+[Visual: title Part 4 of 7: The trade-offs for a regulated company]
+Part four: the trade-offs for a regulated company.
 
 [Visual: title The regulated-company scorecard]
 For a bank, an insurer or a ministry, it comes down to a scorecard.
@@ -339,7 +359,9 @@ Cost: with open weights, you buy and run the hardware. With closed models, you p
 
 [Pause]
 [Visual: title Support: "AS IS" or a counterparty]
-Support: the Apache licence provides the model "AS IS," without warranties. A vendor contract gives you a counterparty, someone on the other side of the agreement.
+Support: the Apache licence provides the model "AS IS," without warranties.
+[Visual: stock signed contract on walnut desk, gold foil seal, black pen]
+A vendor contract gives you a counterparty, someone on the other side of the agreement.
 
 [Pause]
 [Visual: source 448aea28d5]
@@ -352,7 +374,7 @@ It says loading one can enable "arbitrary code execution attacks." Put simply, o
 [Pause]
 [Visual: title Scanned, but "not 100 per cent foolproof"]
 Hugging Face scans uploads, but says this "is not 100 per cent foolproof."
-[Visual: stock gem-like cores pass four colour-lit inspection machines, gold seals]
+[Visual: stock macro patch cords, one pulse stopped at an inline filter]
 It suggests loading models only from people and organisations you trust, and points to a safer format called safe-tensors.
 
 [Pause]
@@ -369,7 +391,7 @@ If you ran a bank here, which of those four would you check first?
 [Pause]
 [Visual: source 264be67d7d]
 The Central Bank of the UAE and Core42, a G42 company, announced a sovereign financial cloud in February 2026, on "dedicated and isolated infrastructure".
-[Visual: stock exploded isometric tower of four slabs, gold cables]
+[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 Sovereign here means computing kept under national control. The announcement concerns infrastructure, and names no model.
 
 [Pause]
@@ -394,6 +416,9 @@ And the exemption never applies to models the Act classes as carrying systemic r
 
 [Section: One bank, two routes]
 
+[Visual: title Part 5 of 7: One bank, two routes]
+Part five: one bank, two routes.
+
 [Visual: title The scorecard in practice]
 Let's put the scorecard to work. The example is made up, but every rule in it comes from the sources we've quoted.
 
@@ -402,7 +427,7 @@ Let's put the scorecard to work. The example is made up, but every rule in it co
 [Pause]
 [Visual: stock empty marble bank hall at night, one terminal glowing]
 Picture a bank in Dubai.
-[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
+[Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
 It wants an assistant that drafts replies to customer emails, in Arabic and English. Those emails contain account details.
 
 [On-Screen Text: Route 1: closed model via a vendor's API]
@@ -411,7 +436,6 @@ It wants an assistant that drafts replies to customer emails, in Arabic and Engl
 Route one is a closed model, reached through a vendor's API. [Pause]
 [Visual: list Vendor data checks | No training by default | Encryption | How long requests kept]
 The bank checks the vendor's data commitments: no training on its data by default, encryption, and how long requests are kept. [Pause]
-[Visual: stock data center corridor, blue light]
 Then it asks where the data sits.
 [Visual: title Stored in the UAE, processed in US or Europe]
 As of late 2025, OpenAI could store content in the UAE, while in-region processing was offered in the US or Europe. [Pause]
@@ -453,8 +477,11 @@ And the UAE central bank's AI guidelines were issued to licensed institutions li
 
 [Section: The region's open models]
 
+[Visual: title Part 6 of 7: The region's open models]
+Part six: the region's open models.
+
 [Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
-Finally, a one-minute map of the region's open models, and the licence each one carries.
+A one-minute map of the region's open models, and the licence each one carries.
 
 [On-Screen Text: UAE: Falcon · Jais · K2 Think | Saudi Arabia: ALLaM | Qatar: Fanar | Nigeria: N-ATLaS | Türkiye: T3 AI]
 
@@ -540,7 +567,9 @@ My question for you: could your company name the licence behind every AI model i
 
 [Section: The bottom line]
 
-[Visual: title Three things to remember]
+[Visual: title Part 7 of 7: The bottom line]
+And the last part: the bottom line.
+
 Three things to remember.
 
 [On-Screen Text: 1. Open weights ≠ open source · 2. Read the licence, not the label · 3. Self-hosting means more control, and more responsibility]
