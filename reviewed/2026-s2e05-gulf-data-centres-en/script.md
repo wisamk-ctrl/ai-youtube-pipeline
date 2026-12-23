@@ -26,7 +26,7 @@ You'll find every episode in the series playlist on the channel.
 [Visual: title Part 1 of 7: What a gigawatt of AI means]
 Part one: what a gigawatt of AI means.
 
-[Visual: stock walking down a data center aisle between server racks]
+[Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
 First, the basics. A data centre is a building full of computers that run websites, apps and AI. [Pause]
 [Visual: title How is a data centre measured?]
 So how do you measure one? Not by floor space, but by power.
@@ -46,7 +46,7 @@ So 100,000 homes is one hyperscale AI site. 2 million is the very largest now be
 So what is a megawatt here?
 [Visual: number 1 million watts | One megawatt, per Knight Frank]
 The consultancy Knight Frank defines it as one million watts.
-[Visual: stock GPU servers in a rack, close-up]
+[Visual: stock small edge box, 2U server and big GPU chassis on bench]
 In a data centre, it usually means the IT load. That is the amount of computing equipment the site can power. [Pause]
 [Visual: number 1,000 megawatts | One gigawatt]
 A gigawatt is 1,000 megawatts.
@@ -73,10 +73,10 @@ By 2030, in its base case, that rises to about 3 per cent. [Pause]
 In energy terms, the agency puts that at around 950 terawatt-hours.
 [Visual: title Gigawatts versus terawatt-hours]
 A gigawatt measures how much power flows at one moment. A terawatt-hour measures how much is used over time.
-[Visual: stock Tokyo city lights at night, aerial view]
+[Visual: title Slightly more than Japan uses today]
 The agency says 950 terawatt-hours is slightly more than Japan's total electricity consumption today. [Pause]
 
-[Visual: stock fibre optic cables with pulses of light]
+[Visual: stock armoured subsea fibre cable on Gulf seabed, cyan pulse]
 One more idea: distance. Latency is the delay as data travels between a user and a computer.
 [Visual: title Training: delay matters little, per JLL]
 The property firm JLL says AI training, the process of teaching a model, does not need low latency.
@@ -182,7 +182,7 @@ The goal is the full 5 gigawatts.
 
 [Visual: number more than 1 gigawatt | New Khazna capacity planned over five years]
 Beyond Stargate, Khazna plans more than 1 gigawatt of new capacity over five years.
-[Visual: stock data center construction blueprint, digital animation]
+[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 It announced that plan in October 2025.
 [Visual: number more than 400 megawatts | Khazna capacity planned abroad]
 More than 400 megawatts of it is abroad, in markets such as Saudi Arabia and Italy. [Pause]
@@ -334,7 +334,7 @@ O2 Global Energy will develop 400 megawatts of solar with battery storage.
 The batteries matter because the sun sets, and an AI data centre runs all night. [Pause]
 [Visual: number 3 billion dollars | Initial investment, Salalah AI data centre]
 The consortium puts the initial investment at 3 billion dollars.
-[Visual: stock small edge box, 2U server and big GPU chassis on bench]
+[Visual: title Servers and chips: typically provided by tenants]
 And Mubbadrah's chief executive made a point many people miss. Servers and chips, he said, are typically provided by tenants, as an extra investment.
 [Visual: title Building and power first. Chips on top.]
 So the price of the building and the power is only part of the bill.
@@ -369,7 +369,7 @@ Part five: heat, water and resilience.
 [Visual: title What can go wrong?]
 Now the hard part: what can go wrong. [Pause]
 
-[Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
+[Visual: title Computers like it cool]
 Computers like it cool.
 [Visual: number 18 to 27 degrees Celsius | ASHRAE recommended range]
 ASHRAE, the engineering body, recommends keeping them between 18 and 27 degrees Celsius. [Pause]
@@ -515,7 +515,7 @@ In the report's figures, the planned number is far larger than the live one. Onl
 
 [Visual: title Residency versus resilience]
 There is a tension here. Residency rules ask you to keep data in the country. [Pause]
-[Visual: stock armoured subsea fibre cable on Gulf seabed, cyan pulse]
+[Visual: stock robot shuttle pulls glowing gold bin from storage aisle]
 After the strikes, AWS advised customers to back up data and consider moving workloads to other regions.
 [Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 Every regulated business has to square those two.
@@ -531,7 +531,7 @@ This next part is my personal view, and nothing here is investment advice.
 I've worked in this region's technology business for most of my career, and I'm proud to see the Gulf become a place where serious AI computing gets built. [Pause]
 [Visual: title "In the country" is not "in a safe place"]
 Here is what I take from 2026. "In the country" is not the same as "in a safe place."
-[Visual: stock long data center corridor with server racks]
+[Visual: title The starting line, not the finish line]
 A local cloud region is the starting line, not the finish line. [Pause]
 [Visual: title One zone: a single point of failure]
 If your systems live in one zone, that zone is a single point of failure.
