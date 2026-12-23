@@ -76,8 +76,8 @@ what is queued and released.
 - **Cover changes (founder 17 Dec), from the next breaking Short.** The footage cover goes to TikTok too (Buffer
   `thumbnailUrl`; a refusal posts without it). One accent per topic (security orange-red, money green, else gold),
   an EN / عربي tag, and the presenter on one story in three (`post.shorts.cover.face_every`; `cover_face: yes/no` in
-  `reviewed/<week>/shorts.yaml` decides one story). Whether TikTok shows the Buffer cover is checked on the first
-  post's tile: if not, the next step is in `config/platform_playbook.md`.
+  `reviewed/<week>/shorts.yaml` decides one story). Buffer refuses a TikTok cover (checked live 18 Dec); the two
+  routes left are in `config/platform_playbook.md`, waiting on the founder.
 
 ## Waiting on the founder
 

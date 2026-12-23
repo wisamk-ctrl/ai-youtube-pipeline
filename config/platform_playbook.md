@@ -55,9 +55,13 @@ no cover. The For You feed autoplays (99% of views), so covers matter on the pro
 |---|---|
 | The 15 Dec footage cover is the TikTok cover too, so it no longer depends on the opening under test | `buffer_tiktok_poster` sends `cover_jpg_url` as Buffer's `thumbnailUrl`; refused, the post goes without it |
 
-To check on the first post: does the TikTok tile show the cover? If Buffer's `thumbnailUrl` does not reach TikTok,
-the next step is a cover frame inside the end card with TikTok pointed at it (never the first frame, the opening
-under test). Measure: TikTok Studio profile views against new followers, two weeks before and after. The cover's
+Checked live 18 Dec (Gemini titanium Short, 20:26 UTC): Buffer refuses `thumbnailUrl` for TikTok ("social networks do
+not accept custom video thumbnail images"), so the post went out without it, as built, and the tile is still the first
+frame. Buffer cannot set a TikTok cover. Two routes are left, for the founder to choose: (a) our own TikTok app, which
+sets the cover frame (`video_cover_timestamp_ms`) but needs TikTok's app review, rejected 17 Dec until the website and
+privacy policy sit on one domain we own; (b) a single cover frame placed first in the clip (one frame, about 1/30 s),
+so TikTok's default cover is the designed one while the opening under test starts on the next frame. Measure: TikTok
+Studio profile views against new followers, two weeks before and after. The cover's
 design (accent, tag, presenter) is under "Every platform" above.
 
 ## YouTube
