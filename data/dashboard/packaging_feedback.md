@@ -28,15 +28,15 @@ Watched furthest (average share viewed):
 
 ## Episodes (8 with retention data)
 
-- Why Anthropic Is Delaying Its Next AI Model: 235 views, 32% viewed on average, +0 subscribers
+- Why Anthropic Is Delaying Its Next AI Model: 238 views, 32% viewed on average, +0 subscribers
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 153 views, 28% viewed on average, +0 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 133 views, 26% viewed on average, +0 subscribers
-- حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 43 views, 13% viewed on average, +1 subscribers
+- حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 44 views, 13% viewed on average, +1 subscribers
+- What Is Sovereign AI? Why the Gulf Wants Its Own: 32 views, 14% viewed on average, +0 subscribers
 - لماذا أجّلت أنثروبيك نموذجها القادم؟: 31 views, 12% viewed on average, +0 subscribers
-- What Is Sovereign AI? Why the Gulf Wants Its Own: 31 views, 14% viewed on average, +0 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 24 views, 25% viewed on average, +0 subscribers
-- UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 20 views, 4% viewed on average, +0 subscribers
+- UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 21 views, 4% viewed on average, +0 subscribers
 
 ## Where views come from (28 days)
 
-- YouTube search: 451 of 3160 views (14%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 452 of 3157 views (14%). A title that names what people type (the keyword list on the review issue) is what search can find.
