@@ -2628,3 +2628,63 @@ clips:
   - cool daylight
   luma: 58.7
   loop_score: 1.34
+- slug: consent-form-tablet
+  key: consent form on a tablet, gold ticked box, signature, pen
+  says: 'A person agrees to how their data is used: the boxes are ticked and the form is signed.'
+  topics:
+  - consent and data privacy
+  - terms and conditions
+  - data protection rules
+  - customer onboarding and sign-up
+  - AI training on personal data
+  - opt-in and opt-out choices
+  also:
+  - customer filling in a consent form on a tablet
+  - filling in an online form in a web browser close-up
+  avoid: A named company's or government's real form or app shown as if this were it; a line about consent being refused,
+    withdrawn or never asked (the picture shows it given); a paper contract or a court document; a line about a phone.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/consent-form-tablet.mp4
+  colours:
+  - cool white screen
+  - '#D9B13B'
+  - warm white
+  - '#F59E0B'
+  - cool daylight
+  luma: 175.9
+- slug: passport-id-chip
+  key: navy passport booklet, identity card with gold chip on it
+  says: 'Identity is a document and the data it carries: a passport, and a card whose chip a machine reads.'
+  topics:
+  - digital identity and ID checks
+  - age and identity verification
+  - biometric and personal data
+  - border control and travel documents
+  - privacy rules
+  - KYC and onboarding
+  also:
+  - passport and identity card close-up
+  avoid: A line about one named country's passport or ID card, or a real person's identity, shown as if this were it; a
+    line about a face or fingerprint being scanned (no face or hand is seen); a data breach shown as happening (the picture
+    is a calm still life).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/passport-id-chip.mp4
+  colours:
+  - navy leatherette
+  - '#D9B13B'
+  - warm white
+  - '#F59E0B'
+  - cool daylight
+  - '#22D3EE (faint, hologram)'
+  luma: 89.9
+  loop_score: 0.82
