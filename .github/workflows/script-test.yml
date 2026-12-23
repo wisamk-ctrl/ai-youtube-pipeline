@@ -1,0 +1,51 @@
+name: script-test
+# A blind script test between Claude models (scripts/model_test.py, founder 2026-12-23): past weeks' ranked stories,
+# one shared plan, one draft per model. Prints the drafts to the log; changes no episode. About $5 for two weeks.
+on:
+  workflow_dispatch:
+    inputs:
+      weeks:
+        description: "ranked weeks (data/ranking/<week>.json), space separated"
+        default: "2026-W51 2026-W48"
+      arms:
+        description: "model:effort, comma separated; the first also writes the plan"
+        default: "claude-opus-5-5:high,claude-opus-5-6:medium,claude-opus-5-6:high"
+      claude_ok:
+        description: "USD this run may spend"
+        default: "10"
+permissions:
+  contents: write
+concurrency:
+  group: script-test
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ANTHROPIC_APPROVED_USD: ${{ inputs.claude_ok }}
+      WEEKS: ${{ inputs.weeks }}
+      ARMS: ${{ inputs.arms }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: pip install -q -r requirements.lock
+      - name: Write and score the drafts
+        run: |
+          case "$WEEKS$ARMS" in *[!A-Za-z0-9.:,\ _-]*) echo "bad weeks or arms"; exit 1 ;; esac
+          python scripts/model_test.py $WEEKS --arms "$ARMS"
+      - name: Save the spend ledger to main
+        if: always()
+        run: |
+          git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
+          git add data/spend && git diff --cached --quiet && exit 0
+          git commit -q -m "script-test: spend ledger"
+          bash scripts/push_main.sh || echo "::warning::Could not save the script test's spend ledger"
