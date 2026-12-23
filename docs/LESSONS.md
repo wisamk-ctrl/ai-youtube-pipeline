@@ -2241,3 +2241,15 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Now enforced by:** nothing new. The test now names a subject we do not plan to make (an embassy entrance).
 - **Lesson:** when a clip is about to be made, look for tests that expect its search to find nothing, and change them
   in the clip's own pull request.
+
+## 2026-12-23: a finished clip was left out of the library because its run had waited in a queue
+
+- **What happened:** the consent form's master rendered and was published, then the `broll-blender` run failed at its
+  last step («push_main: main was not updated after 3 tries»). The clip was missing from the catalogue until the next
+  clip's run recorded both.
+- **Why:** the workflow renders one run at a time. This run was queued before the phone clip's entry reached main, and
+  a checkout without a `ref` takes the commit the run was queued on. It added its entry to the old catalogue at the
+  same place in the file, so every rebase conflicted.
+- **Now enforced by:** the `record` job checks out `main`;
+  `tests/test_broll_blender.py::test_the_recording_starts_from_main_as_it_is_now` pins it.
+- **Lesson:** a job that writes to main after a long wait must start from main as it is then.
