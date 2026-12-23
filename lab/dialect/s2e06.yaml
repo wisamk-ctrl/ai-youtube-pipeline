@@ -1,0 +1,36 @@
+vowelled, one request, opening:
+  file: B.mp3
+  start: 44
+  seconds: 78
+vowelled, sentence by sentence, opening:
+  file: V.mp3
+  start: 44
+  seconds: 78
+plain, sentence by sentence, opening:
+  file: P.mp3
+  start: 44
+  seconds: 78
+vowelled, sentence by sentence, 420s:
+  file: V.mp3
+  start: 420
+  seconds: 75
+plain, sentence by sentence, 420s:
+  file: P.mp3
+  start: 387
+  seconds: 75
+vowelled, sentence by sentence, 900s:
+  file: V.mp3
+  start: 900
+  seconds: 75
+plain, sentence by sentence, 900s:
+  file: P.mp3
+  start: 829
+  seconds: 75
+vowelled, sentence by sentence, 1260s:
+  file: V.mp3
+  start: 1260
+  seconds: 75
+plain, sentence by sentence, 1260s:
+  file: P.mp3
+  start: 1161
+  seconds: 75
