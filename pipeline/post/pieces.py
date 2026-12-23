@@ -26,7 +26,7 @@ from pathlib import Path
 
 log = logging.getLogger(__name__)
 
-VERSION = 2            # bump when a piece's picture would change for the same inputs (the graph, the style)
+VERSION = 3            # bump when a piece's picture would change for the same inputs (the graph, the style); 3: figures with a comma, colon or slash (2026-12-23)
 MIN_SECONDS = 1.0      # no piece shorter than this; a closer cut is skipped
 MANIFEST = "final_pieces.json"
 

@@ -2271,3 +2271,14 @@ Merged together for one review, two faults appeared that no single branch had.
   royals need a hand-checked pin. The visual check flagged the shot but does not block an edit.
 - **Now enforced by:** nothing yet. The line in that script is now a `title` card.
 - **Lesson:** a name match is not an identity check. A private person's name is shared by many others.
+
+## 2026-12-23: Arabic captions showed 100,000 as 000,100
+
+- **What happened:** two captions of the Arabic Gemini testers Short read «000,100». The spoken line, the number card
+  and the caption file were right; only the burned-in captions were wrong. Times («8:55») and «24/7» flipped too.
+- **Why:** `isolate_latin` kept names and decimals together inside an Arabic line, but not a figure with a comma, a
+  colon or a slash: its two halves became separate items, which a right-to-left line lays out in reverse. No check
+  reads the captions as drawn.
+- **Now enforced by:** `isolate_latin` keeps such a figure whole; `tests/test_caption_direction.py` compares the
+  drawn picture. `pieces.VERSION` went up, so an episode's kept pieces are encoded again.
+- **Lesson:** look at an Arabic frame with a figure in it, not only at the caption file.

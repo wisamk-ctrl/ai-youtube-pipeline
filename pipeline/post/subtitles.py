@@ -358,7 +358,10 @@ def _font() -> str:
 # its closing bracket or quote at the front (W51 draft, 2026-12-16). Part of every burned-in caption style.
 TEXT_DIRECTION = "Encoding=-1"
 
-_LATIN_RUN = re.compile(r"[A-Za-z0-9][A-Za-z0-9.%+\-]*(?:[ .\-][A-Za-z0-9][A-Za-z0-9.%+\-]*)*")
+# A comma, colon or slash between two digits belongs to the figure: «100,000» was isolated as 100 and 000, and the
+# Arabic line laid them out as 000,100 (2026-12-23). After a word they stay outside, as punctuation of the sentence.
+_LATIN_CH = r"(?:[A-Za-z0-9.%+\-]|(?<=[0-9])[,:/](?=[0-9]))"
+_LATIN_RUN = re.compile(rf"[A-Za-z0-9]{_LATIN_CH}*(?:[ .\-][A-Za-z0-9]{_LATIN_CH}*)*")
 
 
 def isolate_latin(text: str) -> str:

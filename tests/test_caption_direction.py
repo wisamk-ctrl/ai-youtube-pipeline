@@ -31,7 +31,7 @@ def test_the_shorts_captions_take_their_direction_from_the_text(tmp_path):
 
 
 def test_pieces_kept_from_before_the_fix_are_encoded_again():
-    assert pieces.VERSION >= 2
+    assert pieces.VERSION >= 3
 
 
 @pytest.mark.skipif(not _has_libass(), reason="needs ffmpeg with libass")
@@ -55,3 +55,28 @@ def test_a_quoted_phrase_stays_on_one_line_of_a_title_card():
     assert "«غير مؤكد»" in page and "من «منخفض» إلى" in page
     long = "«" + "كلمة " * 8 + "كلمة»"
     assert " " not in title_html(long, 1280, 720)       # a long quote may still wrap
+
+
+@pytest.mark.parametrize("figure", ["100,000", "1,234,567", "1,234.5", "10:30", "24/7", "2.5%"])
+def test_a_figure_is_one_unit_inside_an_arabic_line(figure):
+    """2026-12-23: «100,000» was isolated as 100 and 000, and two Arabic captions showed 000,100."""
+    assert subtitles.isolate_latin(f"تحوّل {figure} مهندس") == f"تحوّل \u2068{figure}\u2069 مهندس"
+
+
+def test_punctuation_after_a_figure_or_a_name_stays_with_the_sentence():
+    assert subtitles.isolate_latin("في 2026, ثم OpenAI: خبر") == "في \u20682026\u2069, ثم \u2068OpenAI\u2069: خبر"
+
+
+@pytest.mark.skipif(not _has_libass(), reason="needs ffmpeg with libass")
+@pytest.mark.parametrize("figure", ["100,000", "10:30", "24/7"])
+def test_a_figure_is_drawn_left_to_right_in_an_arabic_caption(tmp_path, figure):
+    """The same picture as the line with every character of the figure forced left to right (LRO)."""
+    def frame(name: str, line: str) -> bytes:
+        srt = tmp_path / f"{name}.srt"
+        srt.write_text(f"1\n00:00:00,000 --> 00:00:02,000\n{line}\n", encoding="utf-8")
+        vf = subtitles._subs_filter(str(srt), 700, 80, "PlayResX=700,PlayResY=80,FontSize=32,Alignment=2," + subtitles.TEXT_DIRECTION)
+        return subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=700x80:d=1", "-vf", vf,
+                               "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, check=True).stdout
+    drawn = frame("drawn", subtitles.isolate_latin(f"تحوّل {figure} مهندس"))
+    assert max(drawn) > 100
+    assert drawn == frame("forced", f"تحوّل \u2068\u202d{figure}\u202c\u2069 مهندس")
