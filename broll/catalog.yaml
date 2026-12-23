@@ -2688,3 +2688,33 @@ clips:
   - '#22D3EE (faint, hologram)'
   luma: 89.9
   loop_score: 0.82
+- slug: search-field-typing
+  key: gold caret typing in a laptop prompt field, dark keyboard
+  says: A question is put to a system and an answer begins.
+  topics:
+  - AI assistants and chatbots
+  - people asking an AI questions
+  - search engines and AI search
+  - prompts and prompting
+  - language models answering
+  - looking something up online
+  also:
+  - search bar typing animation
+  - typing cursor on a glowing blue screen, words appearing one by one
+  avoid: A named search engine, assistant or company shown as if this were its product; a line about what a particular question
+    or answer said (the script is invented and nothing can be read); a line about a phone, a voice assistant, code or a
+    person at work (no hands are seen); a line about pressing a send button (it is outside the frame).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/search-field-typing.mp4
+  colours:
+  - muted deep blue
+  - cool white
+  - '#E2A01C (the caret only)'
+  - warm practical light on the laptop's edge and keys
+  luma: 30.0
+  loop_score: 0.4
