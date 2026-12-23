@@ -330,7 +330,7 @@ def test_the_fifteen_failed_searches_with_a_clear_fit_reach_the_clips_we_already
         for q in searches:
             assert key(q).startswith(clip), q
     # near fits and missing subjects stay with the stock search
-    for q in ("electricity substation with transformers", "passport and identity card close-up",
+    for q in ("electricity substation with transformers", "embassy building entrance with security gate",
               "city skyline at night, aerial", "lecture hall with students using laptops"):
         assert key(q) == "", q
 

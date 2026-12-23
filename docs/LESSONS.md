@@ -2231,3 +2231,13 @@ Merged together for one review, two faults appeared that no single branch had.
   fallback, not from the first library pick.
 - **Now enforced by:** `unreserved` in `pipeline/post/visual_assets.py`, used by both picks and the stock prefetch
   (test: `test_a_loose_search_leaves_a_named_clip_for_the_shot_that_named_it`).
+
+## 2026-12-23: recording a finished clip turned a test on main red
+
+- **What happened:** the passport clip's master was recorded in the catalogue by the `broll-blender` workflow, and
+  `tests/test_broll_library.py` failed on main: it still expected «passport and identity card close-up» to find nothing.
+- **Why:** the test pinned a missing subject that was already on the list of clips to make. The workflow saves the
+  catalogue straight to main, so no pull request check ran on it.
+- **Now enforced by:** nothing new. The test now names a subject we do not plan to make (an embassy entrance).
+- **Lesson:** when a clip is about to be made, look for tests that expect its search to find nothing, and change them
+  in the clip's own pull request.
