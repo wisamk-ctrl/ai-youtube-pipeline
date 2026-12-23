@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Google headquarters",
+  "start": 0.0,
+  "end": 5.62,
+  "seconds": 5.62,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "12a3eb60baa83ca77d93855b.mp4",
+  "line": "Google turns 100,000 engineers into daily Gemini testers"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Melvin Johnson | Melvin Johnson, Gemini post-training lead",
+  "start": 5.62,
+  "end": 9.73,
+  "seconds": 4.11,
+  "notes": [
+   "no reusable photo found on Wikimedia Commons; name card instead"
+  ],
+  "asset": "1fd85077a5bc7b3454e04f4c.mp4",
+  "line": "Melvin Johnson, who leads Gemini post-training revealed the rebuild"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "trainees at laptops from behind, glowing agent graph above desks",
+  "start": 9.73,
+  "end": 13.62,
+  "seconds": 3.89,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Post-training decides if a model is useful the report says"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "close-up of code on a monitor, one line marked gold",
+  "start": 13.62,
+  "end": 17.64,
+  "seconds": 4.02,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "\"We had to rebuild the entire post-training stack,\" Johnson said"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "100,000 | Google employees testing Gemini daily",
+  "start": 17.64,
+  "end": 22.86,
+  "seconds": 5.22,
+  "notes": [],
+  "asset": "0fac770ebc4d7d9c6e851371.mp4",
+  "line": "Every day, 100,000 employees flag issues that feed straight into training"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+  "start": 22.86,
+  "end": 26.74,
+  "seconds": 3.88,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "OpenAI leans more on contracted labelers, the report says"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 26.74,
+  "end": 31.08,
+  "seconds": 4.34,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Your own staff or outside labelers: who would test your team's AI?"
+ }
+]

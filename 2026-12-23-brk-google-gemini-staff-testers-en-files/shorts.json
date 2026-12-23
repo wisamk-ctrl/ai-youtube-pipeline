@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Google Taps 100K Gemini Testers",
+    "start": 0.0,
+    "end": 31.02,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "Google puts 100,000 engineers on daily Gemini tests",
+    "hook_variant": "C",
+    "question": "Own staff or outside labelers: who would test your team's AI?",
+    "answer": "Our pick: own staff, because Google's 100,000 employees flag issues that feed straight into training.",
+    "hashtags": [
+      "#Google",
+      "#Gemini",
+      "#DeepMind"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "money",
+    "cover_face": false
+  }
+]
