@@ -2261,3 +2261,13 @@ Merged together for one review, two faults appeared that no single branch had.
   `reviewed/<week>/reading_script.txt` on the same words. Entries in `config/pronunciation_eleven.yaml` and Latin names
   still win. The run stops, with nothing spent, when the two texts do not say the same words.
 - Vowel marks are billed as characters: about 26,000 to 29,000 per episode, against 18,000 to 20,000 without.
+
+## 2026-12-23: a photo search put a stranger under a named person
+
+- **What happened:** the Arabic Short about Google's Gemini testers showed a black-and-white press photo of two men, one
+  with a rifle, for five seconds under the name «Melvin Johnson, Gemini post-training lead». The founder had not
+  posted it yet. The English version, built from the same tag, found no photo and showed a name card.
+- **Why:** a `photo` tag takes the first reusable Wikimedia Commons result for the name; only heads of state and
+  royals need a hand-checked pin. The visual check flagged the shot but does not block an edit.
+- **Now enforced by:** nothing yet. The line in that script is now a `title` card.
+- **Lesson:** a name match is not an identity check. A private person's name is shared by many others.
