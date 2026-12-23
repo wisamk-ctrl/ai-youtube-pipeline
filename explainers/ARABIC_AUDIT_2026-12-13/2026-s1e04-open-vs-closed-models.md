@@ -1,0 +1,15 @@
+# 2026-s1e04-open-vs-closed-models — Arabic by-ear audit
+
+**Verdict: a few fixes.** The script is clear overall. The main issue is «لغاية» used for "as of" (three times), which turns a dated fact into "until". There are also a few lines where the referent slips.
+
+| # | where | current | proposed | why | severity |
+|---|---|---|---|---|---|
+| 1 | L53 «وشو بتطلب الرخصة…» | رخصة براءات الاختراع بتنتهي لأي حدا بيرفع قضية إنه الشغل بيتعدّى على براءة اختراع. | الحق اللي بتعطيه الرخصة ببراءات الاختراع بيسقط عن أي حدا بيرفع قضية إنه الشغل بيتعدّى على براءة اختراع. | "The patent licence ends for…" sounds like a separate licence. It's the patent grant inside Apache, and the legal phrasing is too dense to catch at once. | should |
+| 2 | L61 «ميتا{Meta}…» | وأي موديل بينبنى عليها، اسمه بيبلّش بكلمة "لاما". | وأي موديل بينبنى على لاما، اسمه بيبلّش بكلمة "لاما". | «عليها» points back to «الرخصة» ("built on the licence"), not to Llama. | should |
+| 3 | L81 «ميسترال{Mistral}…» | ميسترال{Mistral}، شركة بتعمل موديلات AI، بتقول إنه أغلب موديلاتها المفتوحة ماشية على أباتشي تو، لغاية آب 2026. | ميسترال{Mistral}، شركة بتعمل موديلات AI، بتقول، بآب 2026، إنه أغلب موديلاتها المفتوحة ماشية على أباتشي تو. | "As of August 2026" came out as «لغاية» ("until"). That tells the listener Mistral stopped using Apache in August, which is a factual distortion. | must |
+| 4 | L91 «وحتى اليافطة…» | [Pause] وحتى اليافطة نفسها عليها خلاف. | [Pause] وحتى يافطة "مفتوح" نفسها عليها خلاف. | First spoken use of "the label" metaphor; «اليافطة» alone means a shop sign. It's the word "open" that is contested. | should |
+| 5 | L103 «الموديل المفتوح الأكبر…» | ورغم الاسم، فيه مية وسبعطعش مليار باراميتر. | ورغم إنه الاسم بيحكي مية وعشرين، فيه مية وسبعطعش مليار باراميتر. | "Despite the name" only works if you know "one-twenty-B" means 120 billion. The listener heard an English code, not a number. | should |
+| 6 | L129 «وبتعرض كمان توطين البيانات…» | لغاية أواخر 2025، أوبن إيه آي كانت معدّدة [Pause] عشر مناطق للتخزين، | بأواخر 2025، أوبن إيه آي كانت معدّدة [Pause] عشر مناطق للتخزين، | "As of" again. «لغاية» implies the UAE storage option ended in late 2025. | should |
+| 7 | L131 «يعني التخزين والمعالجة…» | والشركة اللي عليها رقابة بتسأل الاتنين، لأي شركة، مفتوح أو مسكّر. | والشركة اللي عليها رقابة بتسأل السؤالين لأي مزوّد، موديله مفتوح أو مسكّر. | Two different «شركة» in one breath, so the listener loses who asks whom. "Vendor" → «مزوّد». | should |
+| 8 | L175 «…وزي ما حكينا» | وزي ما حكينا، لغاية أواخر 2025، أوبن إيه آي كانت بتقدر تخزّن المحتوى بالإمارات، | وزي ما حكينا، بأواخر 2025، أوبن إيه آي كانت بتقدر تخزّن المحتوى بالإمارات، | Same as row 6: it reads as "could store in the UAE until late 2025 (and not after)". | should |
+| 9 | L211 «وبتركيا، جريدة ديلي صباح…» | وبتركيا، جريدة ديلي صباح{Daily Sabah} بتقول إنه تي ثري إيه آي{T3 AI}، من مؤسسة تي ثري{T3 Foundation}، صار بمرحلة التجربة بتموز 2025. | وبتركيا، جريدة ديلي صباح{Daily Sabah} بتقول إنه موديل تي ثري إيه آي{T3 AI}، من مؤسسة تي ثري{T3 Foundation}، صار بمرحلة التجربة بتموز 2025. | Never says T3 AI is a model. Every other entry in the map says what it is. | should |
