@@ -1,0 +1,31 @@
+{
+  "slug": "parcel-delivery-phone",
+  "key": "kraft parcel close-up, corrugated edge, phone route, gold dot",
+  "says": "Something ordered on a phone is on its way.",
+  "topics": [
+    "online shopping",
+    "delivery apps",
+    "AI inside everyday apps",
+    "parcels and logistics",
+    "e-commerce",
+    "order tracking"
+  ],
+  "avoid": "A named shop, courier, app or phone maker shown as if this were its product; a line about a specific city or address (the map is invented); drones, vans or warehouses; a late, lost or damaged delivery (the box has a small dent); a claim about what the AI in an app decided.",
+  "also": [
+    "online shopping on a smartphone",
+    "delivery app on a smartphone"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 245,
+  "version": 3,
+  "colours": [
+    "kraft brown",
+    "warm white",
+    "#D9B13B",
+    "warm grey",
+    "cool daylight"
+  ]
+}

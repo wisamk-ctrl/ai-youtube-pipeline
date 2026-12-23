@@ -33,7 +33,9 @@ Clip 8 is made as `broll3d/passport-id-chip/` (a plain navy passport booklet wit
 card's gold chip sharp). Of the ten briefed clips, 1 and 3 remain (the search field; shopping and delivery).
 
 **Status, 23 December.** Clip 1 is made as `broll3d/search-field-typing/` (a macro of a laptop: a question typed into a
-prompt field behind a gold caret). Clip 3 is in work as a parcel with a phone against it, not as product tiles on a screen.
+prompt field behind a gold caret). Clip 3 is made as `broll3d/parcel-delivery-phone/` (a kraft parcel, a phone
+against it, a gold dot on a route), not as product tiles on a screen. With it the batch is complete: seven clips made in
+Blender (1 to 6 and 8), three not needed (7, 9 and 10).
 
 ## Why this batch
 - Between 12 and 17 December, ten commits replaced stock searches that found nothing: 124 replacements in
