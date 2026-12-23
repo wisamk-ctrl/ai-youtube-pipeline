@@ -2718,3 +2718,34 @@ clips:
   - warm practical light on the laptop's edge and keys
   luma: 30.0
   loop_score: 0.4
+- slug: parcel-delivery-phone
+  key: kraft parcel close-up, corrugated edge, phone route, gold dot
+  says: Something ordered on a phone is on its way.
+  topics:
+  - online shopping
+  - delivery apps
+  - AI inside everyday apps
+  - parcels and logistics
+  - e-commerce
+  - order tracking
+  also:
+  - online shopping on a smartphone
+  - delivery app on a smartphone
+  avoid: A named shop, courier, app or phone maker shown as if this were its product; a line about a specific city or address
+    (the map is invented); drones, vans or warehouses; a late, lost or damaged delivery (the box has a small dent); a claim
+    about what the AI in an app decided.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/parcel-delivery-phone.mp4
+  colours:
+  - kraft brown
+  - warm white
+  - '#D9B13B'
+  - warm grey
+  - cool daylight
+  luma: 139.1
+  loop_score: 0.63
