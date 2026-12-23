@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Google headquarters",
+  "start": 0.0,
+  "end": 5.87,
+  "seconds": 5.87,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "d581ebde6b05fa58fabdb8ea.mp4",
+  "line": "شركة غوغل (Google) حوّلت مية ألف مهندس عندها لناس بيجرّبوا موديل جيميناي (Gemini) كل يوم"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Melvin Johnson | ملفن جونسون, قائد التدريب اللاحق لجيميناي",
+  "start": 5.87,
+  "end": 11.6,
+  "seconds": 5.73,
+  "notes": [
+   "photo: File:Gen. Marshall, right, & Melvin Johnson LCCN2016877574.jpg (Public domain)"
+  ],
+  "asset": "shot_001_photo.mp4",
+  "line": "ملفن جونسون (Melvin Johnson)، اللي بيقود التدريب اللاحق لجيميناي، كشف إنهم أعادوا بناء النظام"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "trainees at laptops from behind, glowing agent graph above desks",
+  "start": 11.6,
+  "end": 17.08,
+  "seconds": 5.48,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "حسب التقرير، التدريب اللاحق هو اللي بيقرّر إذا الموديل بيفيد أو ما بيفيد"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "close-up of code on a monitor, one line marked gold",
+  "start": 17.08,
+  "end": 21.76,
+  "seconds": 4.68,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "جونسون قال: «اضطرّينا نعيد بناء منظومة التدريب اللاحق كلها»"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "100,000 | موظف في غوغل يختبرون جيميناي يوميًا",
+  "start": 21.76,
+  "end": 28.04,
+  "seconds": 6.28,
+  "notes": [],
+  "asset": "116f03d0614e48bd226af405.mp4",
+  "line": "كل يوم، مية ألف موظف بيبلّغوا عن مشاكل، وهالبلاغات بتروح مباشرة عالتدريب"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+  "start": 28.04,
+  "end": 34.88,
+  "seconds": 6.84,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "وحسب التقرير، شركة أوبن إيه آي (OpenAI) بتعتمد أكتر على ناس متعاقدين من برّا بيصنّفوا البيانات"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 34.88,
+  "end": 42.8,
+  "seconds": 7.92,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "طيب، بعد هالخبر، مين بتخلّي يجرّب الذكاء الاصطناعي تبع فريقك: موظفينك، ولا ناس من برّا بيصنّفوا البيانات؟"
+ }
+]
