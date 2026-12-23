@@ -27,7 +27,7 @@ Part one: Qatar, capital and an Arabic voice.
 [Visual: stock Doha West Bay skyline at night]
 First stop: Qatar, which writes big cheques and also builds its own Arabic model.
 
-[Visual: stock research laboratory team]
+[Visual: stock close-up of code on a monitor, one line marked gold]
 Qatar's national AI strategy started in a research lab.
 [Visual: title October 2019: QCRI's blueprint, announced by the government]
 The Qatar Computing Research Institute, or QCRI, wrote the blueprint, and the government announced it in October 2019. [Pause]
@@ -577,7 +577,7 @@ This next part is my personal view.
 
 [Pause]
 
-[Visual: stock network servers]
+[Visual: title Global cloud or national model? Not either-or]
 On models, I don't think it's either-or. Renting a global cloud gets you moving quickly.
 [Visual: list A national model earns its place | When it understands how people speak | When sensitive data must stay home]
 A national model earns its place when it understands how people actually speak, and when sensitive data must stay at home.
