@@ -66,7 +66,7 @@ def write(out: Path, cfg: dict[str, Any], url: str, client=None) -> tuple[str, l
     msgs = [{"role": "user", "content": f"<script>\n{spoken}\n</script>\n\nEpisode link: {url}"}]
     issue, bad = "", []
     for attempt in range(2):
-        resp = client.messages.create(model=model, max_tokens=4000, system=SYSTEM.replace("{url}", url), messages=msgs)
+        resp = client.messages.create(model=model, max_tokens=16000, system=SYSTEM.replace("{url}", url), messages=msgs)
         from pipeline import usage
         usage.record("newsletter", model, getattr(resp, "usage", None))   # 2026-12-09: logged
         issue = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text").strip()

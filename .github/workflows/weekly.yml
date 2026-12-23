@@ -338,7 +338,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python -m pipeline.publish.packaging_check "$WEEK_DIR" --look --post "$WEEK_ID"
+        run: |
+          pip install -q pillow      # the look opens the image; requirements.lock has no Pillow (2026-12-23: it never ran)
+          python -m pipeline.publish.packaging_check "$WEEK_DIR" --look --post "$WEEK_ID"
       - name: Describe the failure
         # run_pipeline.py's top-level handler writes output/<week>/error.txt; with the log's tail it
         # becomes the job output the alert quotes (random heredoc delimiter: the text is untrusted).
@@ -706,7 +708,9 @@ jobs:
         env:
           WEEK: ${{ inputs.week }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python -m pipeline.publish.packaging_check "output/$WEEK" --look | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          pip install -q pillow      # as above: without it the look never opens an image
+          python -m pipeline.publish.packaging_check "output/$WEEK" --look | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         # A publish of the Mac's render (local_video) uploads the whole week: its 4K final exists only in this run's
         # output/, and announce posts the video it finds in the week's artifact (2026-12-11).

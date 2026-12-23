@@ -509,7 +509,7 @@ def judge(pkg: Package, cfg: dict[str, Any] | None = None, client=None) -> Packa
         client = client or budget.anthropic_client(max_retries=2)
         user = (f"Edition: {'Arabic' if pkg.language == 'ar' else 'English'}\nTitle: {pkg.title}\n"
                 f"Thumbnail A words: {pkg.thumbnail_text_a}\nThumbnail B words: {pkg.thumbnail_text_b}")
-        resp = client.messages.create(model=model, max_tokens=400, system=AI_SYSTEM,
+        resp = client.messages.create(model=model, max_tokens=8000, system=AI_SYSTEM,
                                       messages=[{"role": "user", "content": user}])
         from pipeline import usage
         usage.record("packaging_check", model, getattr(resp, "usage", None))
@@ -578,7 +578,7 @@ def look(pkg: Package, root: Path = ROOT, cfg: dict[str, Any] | None = None, cli
         key = f"thumbnail_{side.lower()}_look"
         try:
             path = Path(rel) if Path(rel).is_absolute() else root / rel
-            resp = client.messages.create(model=model, max_tokens=400, system=LOOK_SYSTEM, messages=[{
+            resp = client.messages.create(model=model, max_tokens=8000, system=LOOK_SYSTEM, messages=[{
                 "role": "user", "content": [_image_block(path), {"type": "text", "text": f"Thumbnail {side}."}]}])
             from pipeline import usage
             usage.record("packaging_check", model, getattr(resp, "usage", None))

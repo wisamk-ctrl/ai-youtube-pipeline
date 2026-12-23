@@ -107,7 +107,7 @@ def write(week_dir: Path, cfg: dict[str, Any], lang: str, client=None) -> dict[s
     msgs = [{"role": "user", "content": f"<script>\n{script}\n</script>"}]
     data, bad = {}, []
     for _ in range(2):
-        resp = client.messages.create(model=model, max_tokens=3000, system=system, messages=msgs)
+        resp = client.messages.create(model=model, max_tokens=16000, system=system, messages=msgs)
         from pipeline import usage
         usage.record("carousel", model, getattr(resp, "usage", None))   # 2026-12-09: logged
         answer = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text").strip()
