@@ -1,7 +1,7 @@
 # Hand-checked Wikimedia Commons files, one per subject as the director writes it ("<Full name>" or
 # "<Company> headquarters"). Buildings are shown ONLY from this list (founder 2026-11-28: HUMAIN went out as a
-# Paris street); people use it first and otherwise a strict name search. Rulers, royals and ministers are shown ONLY
-# from this list (pipeline/post/photos.py needs_pin); without a pin they get a name card. Honorifics ("Sheikh",
+# Paris street), and so is every person (founder 2026-12-23: a name search showed two strangers as a Google lead;
+# pipeline/post/photos.py needs_pin); without a pin a person gets a name card. Honorifics ("Sheikh",
 # "His Highness", "Crown Prince") are ignored when matching. Check each file by eye before adding it: the right
 # person, a reusable licence, at least 1200 px wide.
 #

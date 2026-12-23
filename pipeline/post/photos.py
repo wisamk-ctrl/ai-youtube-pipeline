@@ -3,7 +3,8 @@ more animations… digital, then real, then digital").
 
 photo      [Visual: photo <subject>] — a real photo of a named person, building or product from Wikimedia Commons,
            taken only under a licence that allows reuse with credit (CC0, public domain, CC BY, CC BY-SA). The
-           author and licence go into the episode's credits. No such photo: a card with the person's name and role,
+           author and licence go into the episode's credits. A person or building is shown only from a hand-checked
+           file (needs_pin, config/photo_pins.yaml). No such photo: a card with the person's name and role,
            or the company's name for a building (visual_assets.photo_card_text; 2026-12-11).
            Never news-agency or press photos (rights unknown), never a generated likeness of a real person.
 generated  [Visual: generated <scene>] — a clip we generate (HeyGen video, Higgsfield models): concept scenes only,
@@ -78,17 +79,13 @@ def names_person(title: str, need: list[str]) -> bool:
     return False
 
 
-# Heads of state, royals and ministers are shown only from a hand-checked pin (config/photo_pins.yaml): an
-# automatic search put the wrong man on screen twice (W48: Sheikh Hamdan as his father; the 2026-11-30 drafts
-# showed unchecked portraits). Without a pin the shot becomes a name card.
-_PIN_ONLY = re.compile(r"\b(sheikh|shaikh|sheikha|prince|princess|king|queen|emir|amir|sultan|crown|minister|"
-                       r"president|al nahyan|al maktoum|al saud|al thani|al sabah|al khalifa|al said|bin zayed|"
-                       r"bin rashid|bin salman|bin mohammed|bin hamad)\b", re.IGNORECASE)
-
-
 def needs_pin(subject: str) -> bool:
-    """True for a subject that may only be shown from a hand-checked pin."""
-    return bool(_PIN_ONLY.search(subject or ""))
+    """True for a person: anyone is shown only from a hand-checked file, a pin in config/photo_pins.yaml or an exact
+    `File:`/`Local:` photo in the script; otherwise the shot is a name card. First the rule for heads of state and
+    royals (W48: Sheikh Hamdan shown as his father); for everyone since 2026-12-23 (founder), when a name search put
+    a vintage photo of two strangers under a Google lead's name. A name is not an identity: namesakes exist."""
+    s = (subject or "").strip()
+    return bool(s) and not s.startswith(("File:", "Local:")) and not is_place(s)
 
 
 def pinned(subject: str, path: Path | None = None) -> str | None:

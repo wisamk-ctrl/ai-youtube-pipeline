@@ -2269,7 +2269,9 @@ Merged together for one review, two faults appeared that no single branch had.
   posted it yet. The English version, built from the same tag, found no photo and showed a name card.
 - **Why:** a `photo` tag takes the first reusable Wikimedia Commons result for the name; only heads of state and
   royals need a hand-checked pin. The visual check flagged the shot but does not block an edit.
-- **Now enforced by:** nothing yet. The line in that script is now a `title` card.
+- **Now enforced by:** `needs_pin` (`pipeline/post/photos.py`): every person is shown only from a hand-checked file
+  (`config/photo_pins.yaml`, or an exact `File:`/`Local:` photo in the script), otherwise a name card, and nothing is
+  searched (founder, the same day). `tests/test_photo_fallback.py` draws this case in both languages.
 - **Lesson:** a name match is not an identity check. A private person's name is shared by many others.
 
 ## 2026-12-23: Arabic captions showed 100,000 as 000,100
