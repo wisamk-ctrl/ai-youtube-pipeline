@@ -15,7 +15,7 @@ founder's word.
 | One story, one payoff: no side-story line, even from the same article | TikTok review 2026-12-14 (DoorDash: the encryption-guidance line) | `breaking.SHAPE` |
 | First line straight to the point, with the concrete consequence and a named company | Instagram review 2026-12-13 | `breaking.SHAPE` |
 | One clip per 20 h across the queue; the other language 24 h later | Instagram review 2026-12-13 | `social.min_gap_hours`, `twin_gap_hours` |
-| The opening (A/B/C) is under test until 23 Dec; the winner becomes `post.shorts.hook_variant` | TikTok review, test 1 | `post.shorts.hook_test` |
+| The opening (A/B/C) is under test until 28 Dec (extended from 23 Dec, founder 2026-12-23); the winner becomes `post.shorts.hook_variant` | TikTok review, test 1 | `post.shorts.hook_test` |
 | Breaking Shorts on security and money stories first; another topic needs 3 outlets | Channel review 2026-12-15: 2-10x the views of launches on TikTok, Facebook, YouTube Shorts (founder: "shift the mix") | `breaking.prefer_topics`, `other_topics_min_sources` |
 | Footage covers carry one accent per topic (security orange-red, money green, else gold), an EN / عربي tag, and the presenter on one story in three | Founder 2026-12-17 from the TikTok grid; one cover file serves every platform, so it is listed here | `short_cover.ACCENTS`, `post.shorts.cover.{topic_accent,lang_tag,face_every}` |
 
@@ -35,8 +35,8 @@ Role: awareness and pulling viewers to YouTube. TikTok's per-view pay is not ope
 
 | Test | Dates | Variants | Metric | Adopt when |
 |---|---|---|---|---|
-| 1. Opening | 16-23 Dec | A current (2) · B presenter speaking from 0:00 (3) · C one bold line over moving footage (3) | average watch time | the variant's median beats A's by 50% (about 8 s vs 4 s) |
-| 2. Ending | 22-28 Dec, after test 1 | winning opening + caption question · + question spoken at 0:02 and at the end | comments + shares per 100 views | 1 comment per 100 views |
+| 1. Opening | 16-28 Dec (extended from 23 Dec: 3 reads by then) | A current (2) · B presenter speaking from 0:00 (3) · C one bold line over moving footage (3) | average watch time | the variant's median beats A's by 50% (about 8 s vs 4 s) |
+| 2. Ending | after test 1; not run in Dec (test 1 extended to 28 Dec) | winning opening + caption question · + question spoken at 0:02 and at the end | comments + shares per 100 views | 1 comment per 100 views |
 | 3. Topic and language | 29 Dec-4 Jan | same story EN and AR 3 h apart (3 pairs) + 2 non-security controls | views at 72 h, viewers by country | median within 20% of the security EN baseline |
 
 The samples are small (2-3 posts a variant): a result is directional. Variant B costs about $0.30 a Short (HeyGen face

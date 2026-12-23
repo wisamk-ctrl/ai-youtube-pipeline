@@ -704,7 +704,7 @@ post:
     # `order`, the other language keeps its twin's. B = the presenter speaking from 0:00 (HeyGen face clip, ~$0.30 a
     # Short), C = one bold line over the moving picture, nothing else, for hook_seconds. B and C need hook_mode overlay.
     # The variant goes into the social queue (`variant`); results go in data/tiktok_tests.csv.
-    hook_test: {from: "2026-12-16", until: "2026-12-23", order: [B, C, A, B, C, B, C, A]}
+    hook_test: {from: "2026-12-16", until: "2026-12-28", order: [B, C, A, B, C, B, C, A]}   # was 23 Dec; extended (founder 2026-12-23): 3 reads by then, too few
     max_seconds: 32           # + the end card (TikTok review 2026-12-14: 25-32 s drew 245 median views vs 162 longer; was 35, before that 30-58 s)
     target_seconds: 28
 
