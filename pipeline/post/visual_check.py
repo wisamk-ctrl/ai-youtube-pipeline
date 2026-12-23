@@ -82,7 +82,8 @@ Problems to report:
 - not_the_subject: the line is about a named person, company or place and the picture is plainly a different KIND
   of thing (a street under a person's name, a different company's logo or building sign).
 - invented_chart: stock or generated footage showing charts, tickers, dashboards or numbers that are not one of
-  the show's own cards.
+  the show's own cards. Never for a shot marked `our own library clip`: we drew its screens. Look at that shot for
+  every other problem.
 - blank: an empty, near-black or single-colour screen with nothing to look at. A `photo` shot whose frame shows
   only the show's plain background (violet or paper, with faint lines, dots or a network) and no picture and no
   name is blank too: the photo that was asked for is missing.
@@ -175,8 +176,19 @@ def _image(path: Path) -> dict[str, Any]:
                                         "data": base64.standard_b64encode(path.read_bytes()).decode("ascii")}}
 
 
+def ours(r: dict[str, Any]) -> bool:
+    """The shot shows a clip of our own active library (broll/catalog.yaml), by the edit's own notes. A chart on a
+    screen in it was drawn by us, so it is never an `invented_chart`: the office clip's dashboard held an English
+    Short that would have posted on its own (2026-12-23). Every other problem is still looked for."""
+    return r.get("kind") in ("stock", "generated") and any("our own library clip" in str(x) for x in r.get("notes") or [])
+
+
+def _not_a_fault(r: dict[str, Any], problem: str) -> bool:
+    return problem == "invented_chart" and ours(r)
+
+
 def _note(r: dict[str, Any]) -> str:
-    return (f"Shot {r['n']} ({r['kind'] or r['mode']}), {r['seconds']:.1f} s. "
+    return (f"Shot {r['n']} ({r['kind'] or r['mode']}{', our own library clip' if ours(r) else ''}), {r['seconds']:.1f} s. "
             f"Asked for: {r['payload'] or 'the presenter'}. Line: {r['line'] or '(no words)'}")
 
 
@@ -477,7 +489,8 @@ def check_records(out: Path, video: Path, recs: list[dict[str, Any]], cfg: dict[
     # changed since its last check keeps that verdict.
     store, seen = _verdicts()
     keys = {r["n"]: _key(r, lang, fingerprint(frames[r["n"]])) for r in recs if looked_at(r) and r["n"] in frames}
-    reused = {n for n, k in keys.items() if k in seen}
+    by = {r["n"]: r for r in recs}     # a verdict from before our clips were known to be ours is looked at again
+    reused = {n for n, k in keys.items() if k in seen and not _not_a_fault(by[n], (seen[k] or {}).get("problem", ""))}
     res["reused"] = len(reused)
     fresh = [r for r in recs if looked_at(r) and r["n"] not in reused]
     if client is None:
@@ -492,6 +505,7 @@ def check_records(out: Path, video: Path, recs: list[dict[str, Any]], cfg: dict[
         workers = int(vcfg.get("workers", 4))
         doubts, unchecked = find(fresh, frames, client, finder, lang, batch=int(vcfg.get("batch", 16)), workers=workers) \
             if fresh else ([], [])
+        doubts = [f for f in doubts if not _not_a_fault(by[f.shot], f.problem)]
         new = verify(doubts, recs, frames, client, verifier, lang, workers=workers, confirm_model=confirm)
         prior = [dict(seen[keys[n]], n=n) for n in sorted(reused) if seen.get(keys[n])]
         res.update(ran=not fresh or len(unchecked) < len(fresh), unchecked=unchecked, doubted=len(doubts), flags=flags + prior + new)

@@ -85,3 +85,44 @@ def test_the_instructions_are_marked_for_the_prompt_cache(tmp_path):
     system = c.calls[0]["system"]
     assert isinstance(system, list) and system[0]["cache_control"] == {"type": "ephemeral"}
     assert "English" in system[0]["text"]
+
+
+# ── A chart drawn in our own clip (2026-12-23) ───────────────────────────────
+def _office(note):
+    return [Shot("visual", "stock", "blue-hour Gulf office, blue task tiles leave screen, gold arrives", 6.0, 14.0, [note])]
+
+
+OURS = "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
+
+
+def _look(tmp_path, note, *problems):
+    c = Client([[F(1, p)] for p in problems])
+    res = vc.check(tmp_path, tmp_path / "final.mp4", _office(note), {}, CAPTIONS, CFG, c, "en", sting=None)
+    return [f["problem"] for f in res["flags"]], c
+
+
+def test_a_chart_in_our_own_library_clip_is_not_a_fault_and_the_model_is_told_it_is_ours(tmp_path, monkeypatch):
+    """The office clip's dashboard was flagged as someone else's chart and held an English breaking Short."""
+    monkeypatch.setenv("MEDIA_CACHE", str(tmp_path / "cache"))
+    _fake_frames(monkeypatch)
+    flags, c = _look(tmp_path, OURS, "invented_chart")
+    assert flags == [] and len(c.calls) == 1                                  # no second look paid for
+    assert "our own library clip" in c.calls[0]["messages"][0]["content"][0]["text"]
+    assert vc.gate(tmp_path, tmp_path, mode="block")[0] is True
+
+
+def test_every_other_problem_in_our_own_clip_and_every_chart_in_a_stranger_s_still_count(tmp_path, monkeypatch):
+    monkeypatch.setenv("MEDIA_CACHE", str(tmp_path / "cache"))
+    _fake_frames(monkeypatch)
+    assert _look(tmp_path, OURS, "off_topic")[0] == ["off_topic"]
+    for k, note in enumerate(("pixabay 123", "our own generated clip", "no stock result; house network animation")):
+        _fake_frames(monkeypatch, pixels=bytes([k + 1]) * 256)
+        assert _look(tmp_path, note, "invented_chart")[0] == ["invented_chart"], note
+
+
+def test_a_chart_flag_remembered_from_before_is_looked_at_again(tmp_path, monkeypatch):
+    monkeypatch.setenv("MEDIA_CACHE", str(tmp_path / "cache"))
+    _fake_frames(monkeypatch)
+    assert _look(tmp_path, "pixabay 123", "invented_chart")[0] == ["invented_chart"]
+    flags, c = _look(tmp_path, OURS, "none")
+    assert flags == [] and len(c.calls) == 1

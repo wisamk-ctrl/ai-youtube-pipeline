@@ -2290,3 +2290,14 @@ Merged together for one review, two faults appeared that no single branch had.
   MSA, Ammani and Lebanese mixed in three of four stretches (3 to 6 on the worst passes). So the fault is full marks
   together with one request per sentence. Mark only the words that were misread (`config/pronunciation_eleven.yaml`).
 - The council's readers contradict each other on single words (هَلَّأ, هُون, عَم): take none without the founder's ear.
+
+## 2026-12-23: the visual check took our own office clip for a stranger's chart
+
+- **What happened:** the English Gemini testers Short and the Arabic Xbox Short were held for «chart or figure that is
+  not ours»: the dashboard on the screen in `office-ai-work`, a Blender clip of our own library.
+- **Why:** the model sees one frame and the word `stock`; nothing told it whose clip it was.
+- **Now enforced by:** the edit's note names every shot that shows an active library clip, also one listed in
+  `visuals.yaml`; the check passes that on and drops an `invented_chart` flag on such a shot, a remembered one too.
+  Every other problem still counts, and so does a chart in stock footage or in a clip from another link
+  (`tests/test_visual_check_cost.py`).
+- **Lesson:** tell a checker what the code already knows.
