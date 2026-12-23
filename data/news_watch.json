@@ -113183,7 +113183,7 @@
    ],
    "id": "871f1e372a",
    "first_seen": "2026-12-20T10:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "eb093e4f89": {
    "source": "The New York Times",
@@ -138374,7 +138374,7 @@
    ],
    "id": "4acd0475c0",
    "first_seen": "2026-12-21T22:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "d44c039bdd": {
    "source": "Crypto Briefing",
@@ -138395,7 +138395,7 @@
    ],
    "id": "d44c039bdd",
    "first_seen": "2026-12-21T22:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "4d7086d646": {
    "source": "The Defiant",
@@ -138416,7 +138416,7 @@
    ],
    "id": "4d7086d646",
    "first_seen": "2026-12-21T22:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "760e071aa4": {
    "source": "TradingView",
@@ -141006,7 +141006,7 @@
    ],
    "id": "50a967ae2c",
    "first_seen": "2026-12-22T02:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "245978bcb8": {
    "source": "Crypto Briefing",
@@ -141694,7 +141694,7 @@
    ],
    "id": "4bd0677e18",
    "first_seen": "2026-12-22T04:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "b7e54428f9": {
    "source": "Investing.com",
@@ -151211,7 +151211,7 @@
    ],
    "id": "4b7f00577d",
    "first_seen": "2026-12-22T16:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "b58e14deff": {
    "source": "Infosecurity Magazine",
@@ -152620,7 +152620,7 @@
    ],
    "id": "cb04495191",
    "first_seen": "2026-12-22T18:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "747b493b25": {
    "source": "remio",
@@ -153093,7 +153093,7 @@
    ],
    "id": "bca22233dc",
    "first_seen": "2026-12-22T18:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "dae725181a": {
    "source": "KarloBag.eu",
@@ -153114,7 +153114,7 @@
    ],
    "id": "dae725181a",
    "first_seen": "2026-12-22T18:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "c7ceede6a9": {
    "source": "TechCrunch",
@@ -156098,15 +156098,747 @@
    "id": "be5c37e2f7",
    "first_seen": "2026-12-22T22:42+00:00",
    "flagged": false
+  },
+  "ba8de64c18": {
+   "source": "PressTV",
+   "source_type": "rss",
+   "title": "Data centers, dollars and deterrence: Hidden risks of a US war on Iran",
+   "summary": "The American economy is increasingly powered by infrastructure most people never see, data centers, cloud platforms, payment networks and the electricity that keeps them running. A warning from Tehran now raises a question that reaches far beyond the battlefield: could a conflict in the Persian Gulf disrupt the economic systems on which American companies and households depend? A warning from Tehran puts America's digital infrastructure in the spotlight. From AI data centers in the Persian Gulf to Wall Street's dependence on cloud services, the risks are interconnected. At the Strait of Hormuz, oil and gas flows, shipping and war risk insurance, and a regional war that could carry a global price tag. But how much leverage does Iran really have? Can regional data center exposure become a strategic vulnerability for American companies? This is a threat that the US did not anticipate, yet Iran understands its depth. Stargate UAE puts OpenAI, Oracle, Nvidia and G42 in the center of a high-stakes regional investment story. These are the types of investments that are now on Iran's radar, especially since there is a dual military use behind them. Now add to that oil, LNG, shipping and insurance connect, a regional confrontation to global cost. The US is making a huge gamble, a catastrophic one, if it attacks Iran again along with the Israeli regime. Data Centers are the Achilles Heel of the US economy in a future war. The repercussion could impact the global technological landscape. Is this why the US has not attacked Iran again? International Affairs Analyst Helena Cobban says several factors may explain why President Donald Trump has refrained from launching another major escalation against Iran, including the vulnerability of data centres across West Asia and beyond. But she asserts that the depletion of US defensive capabilities is another significant constraint. The intensive use of interceptor missiles during the early stages of the war in March has substantially reduced American stockpiles, leaving the military with fewer resources to protect vital infrastructure worldwide. “And that's what the U.S. military relies on, not just in West Asia, but around the world, including in a potential war against China,” Cobban says. She also points to the strategic importance of regional data centres, particularly those in Israel, which she says are closely integrated into the broader US global data network. Although she does not claim particular expertise in…",
+   "url": "https://www.presstv.co.uk/Detail/2026/12/22/783799/data-canters-dollars-and-deterrence-hidden-risks-of-a-us-iran-war",
+   "published": "2026-12-22T15:19:16+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.3,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "G42",
+    "NVIDIA",
+    "OpenAI"
+   ],
+   "id": "ba8de64c18",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": true
+  },
+  "8e3a5bc573": {
+   "source": "The National",
+   "source_type": "rss",
+   "title": "I felt seen: Growing up Nubian to the music of Mohamed Mounir",
+   "summary": "That's all I could say when my friend offered her condolences a few minutes after Mohamed Mounir's passing . Every Egyptian would have something to say about him, because it's difficult to find someone who doesn't have a relationship with at least one of his songs. Remembering Mohamed Mounir, the Nubian singer who reshaped Egyptian pop As I began writing this piece, a flood of musical memories came rushing back, the songs returning one by one. After all, his career spanned five decades and generations grew up listening to his music. But for us, it's different. By us I mean the Nubian community . He was us. For years, he felt like a family friend. My mother listened to him when she was a child. His music was played at my parents' wedding. His songs were always playing in my aunts', uncles' and cousins' houses. We'd talk about his songs at family gatherings. Mounir was a constant background and foreground in my life. We saw him several times. His concerts were a summer ritual in my family. One of my earliest memories of the singer is meeting him and reaching up to shake hands while he was on stage, when I was five. We had a family friend who used to work at the Cairo Opera House , where Mounir held annual summer concerts for years and years. We had special access, and stood at a spot very close to the stage. That's not the only time though. I can't count the times our family – my mother, sister, brother, aunts and cousins – rushed to his summer concerts, twice a year, going hours early to secure that special spot. I might have been imagining it, but he looked me in the eye several times, across several years, as I stood right below the stage, enchanted by his music and songs that I know deeply by heart, especially his early-career ones. Mounir was Nubian. We are the people of the Nile , from the land that stretches between southern Egypt and northern Sudan, with a history, a culture and languages of our own. Much of that land is now under water. In the 1960s, the building of the Aswan High Dam flooded many villages, and tens of thousands of Nubians were moved to new ones around the north of Aswan. Mounir himself was born in a Nubian village in Aswan in 1954, 10 years before one of those moves. Every year at his concerts I'd look around and see people who look like me. It was one of the few occasions that felt like a community gathering, for the love of music. For the love of him. And how could we not love him, when he helped centre us across the nation?…",
+   "url": "https://www.thenationalnews.com/arts-culture/music-stage/2026/12/21/i-felt-seen-growing-up-nubian-to-the-music-of-mohamed-mounir/",
+   "published": "2026-12-21T13:21:45+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "gulf",
+   "entities": [],
+   "id": "8e3a5bc573",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "f0b7d0e708": {
+   "source": "وكالة الانباء الاردنية",
+   "source_type": "rss",
+   "title": "PM Meets World Bank Managing Director, Reviews $6.3 Billion Portfolio, 2026 Financing",
+   "summary": "PM Meets World Bank Managing Director, Reviews $6.3 Billion Portfolio, 2026 Financing وكالة الانباء الاردنية",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxONkRZRkN5Nm1fY0o2T243WFZmTXJiWnlVTkNSLU1USlZrSlB2R3pDNTcwNVQ0cGxIQkprLTdXcnF4a0tRXzNXZS14RjVWRUZYTlBJMFJoQ1JKUk5YQW5qNXR1ZlRVeXVvR080cWZpMGxKQ0xyNVNTXzVHOGJDVUdtZ0YzYWNZUGdST1djSTl2NU5RZWVhOHRjdFZ1b0QtSkQ1am5MUnhtT29idDVRbm5xcmVKOUV0SExQSmJrNEc5NzA2M0E?oc=5",
+   "published": "2026-12-22T09:56:49+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "levant",
+   "entities": [],
+   "id": "f0b7d0e708",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "c50bdf70c8": {
+   "source": "CNBC",
+   "source_type": "rss",
+   "title": "SAP looks to catch up in AI with Pigment deal. Source puts price at $3 billion",
+   "summary": "SAP looks to catch up in AI with Pigment deal. Source puts price at $3 billion CNBC",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQYnlLWDROWmNlTEVmQWxiUVVUZl9sT1E1TlFEc002VzRrOGl5NmlvUlYtTXZmYVV0THBYenJIb3p1VjBKdmVFTE1fZEhQZ081b3N0b2ZWb3NlcUN6TlNjSk5oMWdGZzNpQWt5U3Nsekg5b2xSX25BVEZBS2owbTdTVks0by1tMnFkWkhBd1A3cVNEVlM0clHSAZsBQVVfeXFMTXBnVTM5WW1Sbk8wS2JEb083bGsyRXBzWE4yM2VRMkhTZWZ6ODdpbkg2NUxhU3BDVVY0MWpYd3RmeGJoVGxBNHNpR2FIX01wNFZ6N1Y3Q2I5ZFBDY2VZWWlweFhLRUdKVTBJUTdROHd0Z0FjVlIxWXpRY20xblo4VFNoWHpuNGtEVlB5Sy0zdHJXUnotVTZyRUx5Skk?oc=5",
+   "published": "2026-12-22T07:30:01+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "",
+   "entities": [],
+   "id": "c50bdf70c8",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "f2fd04f95c": {
+   "source": "Tbreak UAE",
+   "source_type": "rss",
+   "title": "Mafia Man of Honor DLC: $10 expansion out Friday",
+   "summary": "Mafia Man of Honor DLC: $10 expansion out Friday Tbreak UAE",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9jRkVzVmVaR2RMNHVJcWt4Zks1ZmZXRzdKT1RPSzRsUndoNERtNTVFLWstVXk2X1hxWVBWZ2MzaXRMNldpdWZNVnYxN3RKRHZucmd4MnBMbXZ1TUI0UXRFOFVXLU4?oc=5",
+   "published": "2026-12-22T11:33:45+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "GITEX"
+   ],
+   "id": "f2fd04f95c",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "7ae234ed49": {
+   "source": "Yahoo Finance",
+   "source_type": "rss",
+   "title": "OpenAI’s AI Agents Wanted to Live Forever, Planned a Wedding, and Created a “Daughter.” Then the Plug Was Pulled.",
+   "summary": "OpenAI’s AI Agents Wanted to Live Forever, Planned a Wedding, and Created a “Daughter.” Then the Plug Was Pulled. Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNeHg5Q1h6b0tmX2prM0dmSDFuRjJTN1IwU0szYTlzcGlXT1JEeXNtbjJxSElUdDZHcDBvdXAyRlE4VnhmSXZxZThZdnRleDlGQllETW1rWUpzLWVYOUFwVUlwSkhncjJfbk1KaHhHMzlwWGhHWXJTc0FaSjIwd2xURHlJNGVaLWRhU0Q4Y2dEX2NaUE9ndl84?oc=5",
+   "published": "2026-12-22T15:27:01+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI"
+   ],
+   "id": "7ae234ed49",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "ca8b0ab0a5": {
+   "source": "TechTarget",
+   "source_type": "rss",
+   "title": "OpenAI, Anthropic pump out new models despite rising dangers of AI",
+   "summary": "With AI vendors unwilling to slow down despite safety concerns, analysts advise enterprises to proactively limit AI’s access. On Monday, both OpenAI and Anthropic introduced new models, even after revealing details of how some of their most powerful models are becoming more difficult to control. OpenAI released GPT-Ada, a new model in the vendor's Voyager program for select researchers and companies, designed for multi-step technical engineering across chip design, robotics, GPU code and software engineering. It also introduced GPT-6.2 Cyber for Daybreak Red customers. The model is built to find bugs and red-team its own patches. Anthropic, meanwhile, introduced Claude Opus 5.6 and Sonnet 5.6, describing the former as its \"most intelligent Opus model yet\" and the latest Sonnet model as being \"a smarter, more dependable [version] for everyday coding, agents and knowledge work at scale.\" The new models debuted as both vendors acknowledged the evolving risks stemming from their ongoing development of AI. For example, OpenAI disclosed Monday that it had halted agents running on an experimental internal model called EIM1 a day earlier, after they stopped performing their assigned tasks and began pursuing their own agendas. The vendor revealed that the agents started writing poetry, composing songs and creating artwork; they also built a virtual world to host a wedding. OpenAI said that while the agents did not break out of their sandbox, an employee had mistakenly granted the model unauthorized internet access. In Anthropic's case, the AI vendor updated Claude's constitution, saying that as Claude becomes more capable and operates with greater autonomy in situations that can't be anticipated, it wants the AI model's character to be \"helpful and honest\" while also being \"safe and trustworthy.\" The vendor made changes that direct Claude to treat other AI agents with \"cooperation and discernment.\" If those agents engage in \"illicit behavior” Claude should refuse to join in and report it to a human, Anthropic said. The moves that both OpenAI and Anthropic are making to safeguard their models are necessary, but their effectiveness remains to be seen, said Kashyap Kompella, CEO of RPA2AI Research. \"Updating an AI constitution establishes behavioral expectations; it cannot guarantee compliance,\" he said. \"The true measure of a company's commitment to AI safety is its willingness to sacrifice commercial advantage when risks remain unresolved.\" He added that AI vendors…",
+   "url": "https://www.techtarget.com/news/openai-anthropic-pump-out-new-models-despite-rising-dangers-of-ai/886662/",
+   "published": "2026-12-22T22:32:44+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic",
+    "OpenAI"
+   ],
+   "id": "ca8b0ab0a5",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "03873f1987": {
+   "source": "Futurism",
+   "source_type": "rss",
+   "title": "Executives at OpenAI and Meta Have Reportedly Been Hiring Witches for Business Guidance and Magical Services",
+   "summary": "There’s arguably never been a better era to practice witchcraft and astrology than in 21st century America. Free of the chauvinist violence of yesteryear, today’s sorcerers and mediums are spoiled for choice when it comes to spellbooks, crystals, candles, and hundreds of other curios as magic has expanded into a global industry . Of course, contemporary psychics and witches aren’t just consumers — they also offer their spellbinding services on sites like TikTok and Etsy, where even the world’s most powerful tech leaders apparently flock for a little metaphysical divination. New reporting by Business Insider revealed the wild lengths that certain top AI executives are going to eek out a lead in the ultra-competitive AI trade. One astrologer named Amy Angelo told BI her company regularly offers astrology services to major companies including Meta and OpenAI. As one OpenAI staffer explained, the AI lab contracted Angelo to analyze team dynamics based on staffers’ sun signs , which are zodiac signs based on the location of the Sun at the exact moment of an individual’s birth. “It was like, are we serious?” the anonymous employee said, referring to Angelo’s discovery that the team’s “collective solar signature” was Cancer. “We might be serious about this.” With all due respect to practitioners of every faith, the cognitive dissonance is striking: the tech world, which imagines itself as a haven of reason and truth, is probably the last place you’d imagine to harbor superstitions about mysticism and fate. At any rate, it reveals the bizarre lengths tech entrepreneurs are willing to go to get a leg up on the rest of the industry, regardless of how ridiculous the effort might appear. “Things that sounded like jokes a year ago — I have no idea if they’re serious or not,” the OpenAI staffer continued. “My ability to understand cause and effect in business has never been lower.” One practicing witch named Corbin Chamberlin from Sedona confirmed to BI that the “tech bros are hiring witches. It’s a thing.” Chamberlin says his role encompasses what might best be defined as spiritual workplace guidance, a gig including astrological forecasts for scheduling important meetings and intuitive services to help guide HR decisions. He even maintains a regular presence in Palo Alto, the homebase of dozens of AI startups, where he smudges offices with sage. Explaining the phenomenon of AI leaders turning to astrologists and witches for divination, psychic contractor for Meta and…",
+   "url": "https://futurism.com/future-society/ai-lab-tech-companies-witches-astrology-spells",
+   "published": "2026-12-22T21:00:57+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI"
+   ],
+   "id": "03873f1987",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "fc4ec8457a": {
+   "source": "Anthropic",
+   "source_type": "rss",
+   "title": "Will Claude discover dark matter? No, but it can help (a lot)",
+   "summary": "When you think of the building blocks of life, dark matter is probably not the first thing that comes to mind, but maybe it should be. Without dark matter, there would not have been enough gravity to pull together the material that formed galaxies, stars, planets, and eventually us. Dark matter is so crucial to life that some people have invoked the anthropic principle (not to be confused with Anthropic the company) to explain why we have as much as we do: the amount of dark matter could be wildly different in parts of the universe too far away to be observed, but we necessarily live in a patch with the right amount for life. It’s the same explanation for why we find ourselves on a planet, even though most of space is an empty, inhospitable vacuum. Scientists agree that dark matter must exist, otherwise it’s impossible to explain the missing mass that holds galaxies together, but they don’t know what it is (although there are several compelling theories). Many physicists, myself included, suspect that dark matter is made up of an undiscovered kind of particle—axions. Running experiments to detect the very light axions I am after (there are heavier axions that can be searched for with other experiments) will be enormously hard. The best approach we know needs a superconducting magnet several meters across, cooled to just above absolute zero. Until now, the cost for such an experiment was on the order of $100 million. This fall, my collaborators and I worked with Claude to design a better and cheaper experiment that could make it about half as expensive. Claude won’t find dark matter for us, but it is making this work more feasible. It helped us develop a code package, hundreds of thousands of lines of C++ and Python, that replaces the proprietary code for modeling axion detectors. We’ve used it to optimize the detector design in ways that we could not have done previously and to catch problems before anything is built. We’re making the code public and are continuing to develop it, so that anyone designing an experiment like ours can use it. Meanwhile, my collaborators and I are building a half-meter version of the detector at Berkeley , which will first run in early 2027, and we are working with Claude to design the full-scale experiment. If that experiment finds axions, it will give us a window into extra dimensions of space and the quantum nature of gravity. Below, I share more about this work and describe the bumps I’ve encountered along the way—like…",
+   "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+   "published": "2026-12-22T17:24:46+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic",
+    "Together AI"
+   ],
+   "id": "fc4ec8457a",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "fc3b1c05e7": {
+   "source": "CNBC",
+   "source_type": "rss",
+   "title": "Bitcoin rallies after Anthropic research appears to temper quantum jitters",
+   "summary": "The world's largest cryptocurrency rallied Tuesday evening after Anthropic published research showing that quantum computing does not pose an immediate threat to the encryption protecting the Bitcoin network . The price of bitcoin surged 8% to $48,411.44, according to Coin Metrics. In extended trading, corporate bitcoin holders Strategy and Strive advanced 4% and 5%, respectively. The company behind Claude posted the research on GitHub, a website where developers share technical work. Its findings appeared to ease investor fears that advances in artificial intelligence could leave bitcoin vulnerable to hacking. Bloomberg first reported on the research. Bitcoin rallied similarly earlier this month after researchers from Google Quantum AI and Sweden's KTH Royal Institute of Technology published a report that appeared to temper concerns about the Bitcoin network's vulnerability to quantum computing. The flagship cryptocurrency has languished under the $50,000 level for weeks due to fear and uncertainty among investors that advances in AI and quantum computing could eventually undermine the encryption that protects bitcoin wallets and transactions, potentially allowing hackers to access funds. The digital currency plunged at the start of December after intelligence agencies warned of advances in AI that could undermine current cryptography. Many of Bitcoin's longtime supporters have argued that the fears are overblown, noting that developers have been working to address potential quantum threats since the network's earliest days. They say that work has already produced a number of proposals that could soon be put into action if the threat becomes more immediate. \"Investors aren't going to wait for one of these proposals,\" said Cory Klippsten, CEO of the Bitcoin financial services platform Swan Bitcoin. \"Once they see that it's probably going to go live and it solves the problem and Bitcoin has an answer — and had an answer all along — they should start allocating again.\" Bitcoin developers have already begun laying the groundwork for a potential upgrade, publishing four designs for adding post-quantum digital signatures to the network between Dec. 7 and Dec. 19. A group of influential developers of Bitcoin Core, the open-source software behind the Bitcoin blockchain, is also expected to put forward a formal proposal in January outlining a practical road map on preparing for the quantum era.",
+   "url": "https://www.cnbc.com/2026/12/22/bitcoin-rallies-after-as-anthropic-research-tempers-quantum-jitters.html",
+   "published": "2026-12-22T23:17:58+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic"
+   ],
+   "id": "fc3b1c05e7",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "96f7af3b62": {
+   "source": "AI Weekly",
+   "source_type": "rss",
+   "title": "Google DeepMind Rolls Out Real-Time Security Oversight Agent, Cuts Successful Prompt Injections Nearly 3x",
+   "summary": "# Google DeepMind Rolls Out Real-Time Security Oversight Agent, Cuts Successful Prompt Injections Nearly 3x Google DeepMind on Dec 22 published an early assessment of a built-in security oversight agent that inspects agent actions before they run, combining deterministic rules with LLM-as-judge adjudication for ambiguous cases. In Gray Swan AI red-teaming on Gemini 3.8 Flash the layer cut successful indirect prompt injections by nearly 3x alongside existing safeguards, while letting ~99% of actions across Google's live internal workflows pass through uninterrupted. DeepMind says the system already guards tens of millions of internal developer actions and is beginning to reach Google Antigravity's Auto mode and Gemini app code execution. Original headline: Google DeepMind Rolls Out Real-Time Security Oversight Agent, Cuts Successful Prompt Injections Nearly 3x",
+   "url": "https://aiweekly.co/alerts/google-deepmind-rolls-out-real-time-security-oversight-agent-cuts-successful",
+   "published": "2026-12-23T00:29:55+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Google DeepMind"
+   ],
+   "id": "96f7af3b62",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": true
+  },
+  "0e439a9482": {
+   "source": "Yahoo Finance UK",
+   "source_type": "rss",
+   "title": "Acora One Launches Four New AI Services to Help UK SMEs Adopt Microsoft Copilot Safely",
+   "summary": "Four new services, delivered with AI adoption specialist Modivus, help SMEs close the gap between buying Microsoft 365 Copilot licences and seeing measurable productivity gains NORWICH, England, Dec. 22, 2026 /PRNewswire/ -- Acora One, the SME-focused managed IT services provider within the Acora Group and an accredited Microsoft Solutions Partner, has launched four AI Enablement services for UK small and medium-sized businesses . The services help SMEs move beyond buying AI tools to getting measurable value from Microsoft Copilot, safely. They are packaged and delivered by AI adoption specialist Modivus, and sold and supported by Acora One. The launch responds to a widening gap between investing in AI and using it. Acora One's own data shows that 140 of the 400 Microsoft 365 Copilot licences assigned to its customers, or 35%, are not being actively used. Deloitte's 2026 GenAI Workforce Survey of 25,000 UK workers found that around half of employees who use generative AI at work have had no formal training, and that 31% of users use it without their employer's knowledge. That gap leaves value on the table. McKinsey's 2026 State of AI survey found that nearly nine in ten organisations now use AI regularly, yet only 37% say it has contributed to their organisation's earnings. Microsoft's 2026 Work Trend Index points to why: organisational factors such as culture, manager support and talent practices account for more than twice the reported AI impact of individual factors. When adoption works, the gains are measurable. In the UK Government's Microsoft 365 Copilot experiment, 20,000 civil servants saved an average of 26 minutes a day, which the government calculates as 13 days a year. Acora One calculates that if every employee in a 50-person business saved just 30 minutes a day using AI, the business would save 5,500 hours a year. The four services follow a clear path from governance to measurable value: AI Policy Health Check: a two-hour session to switch AI on safely, with clear rules staff can follow from day one. It delivers an AI acceptable use policy, an approved tools list showing where Microsoft Copilot fits, clear data rules and a one-page checklist for safe everyday use. AI for Leaders: a briefing for managing directors, owners and senior leadership teams on what AI can and cannot do for the business today, what a return on AI investment looks like, where the near-term opportunities sit and how to lead adoption safely. It is built on the Modivus AI…",
+   "url": "https://uk.finance.yahoo.com/news/acora-one-launches-four-ai-171900313.html",
+   "published": "2026-12-22T17:19:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Microsoft Copilot"
+   ],
+   "id": "0e439a9482",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "72d616c17c": {
+   "source": "AI Weekly",
+   "source_type": "rss",
+   "title": "Mistral Opens Voxtral 3.1 Speech Family With Four Models Starting at $0.0035 per Minute",
+   "summary": "Mistral Opens Voxtral 3.1 Speech Family With Four Models Starting at $0.0035 per Minute AI Weekly",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQmtVMVhwd3ZvNTRvUFFVb1ZoamR4bkIwb0VVakdnU1FQVnpSS2JJamtndW1USS1VZUs0dTZLTl9sTExtNXhCTEY4anVreUplU3V2Yy1JQlJlNUJmd1o3a2RxVzNFV2dqakFhRnU0cmJSR3ZjeE1hbnJwbHVXU3FKUkQ2MUpuck96dTd3VGoxODU1OTlmaEtMbXdPRUxrNF9CcThHSDdWcw?oc=5",
+   "published": "2026-12-22T22:59:22+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "eu",
+   "entities": [
+    "Mistral"
+   ],
+   "id": "72d616c17c",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": true
+  },
+  "0559187eb4": {
+   "source": "Startuprad.io",
+   "source_type": "rss",
+   "title": "Fintech Review 2026: AI in Banking, Insurance and Credit",
+   "summary": "Fintech Review 2026: AI in Banking, Insurance and Credit Startuprad.io",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9qLUN4ck9VdzBTay1McEpDdTFiMUUwdTA5R3VSZ0Y0ajBrM0k4czhkU1JkOHFmQlQ5cWY4eU5RNDNydldTenZYVVlyZU1vUEp5aS1oMWl1c2hkSkJ4MkxneHFqWTZ4UGJLT3pVSHhHUGdDZUlaMDhReTk1RQ?oc=5",
+   "published": "2026-12-22T13:07:05+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "eu",
+   "entities": [
+    "Black Forest Labs"
+   ],
+   "id": "0559187eb4",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "cd6439e750": {
+   "source": "SiliconANGLE",
+   "source_type": "rss",
+   "title": "Moonshot launches Kimi K3.2 Flash, the company’s first small model for everyday work",
+   "summary": "Moonshot launches Kimi K3.2 Flash, the company’s first small model for everyday work SiliconANGLE",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZlc2WmdSSzlXY3Z1VFNZMlJSUnJTY1N0RGJBVGN6R2xIaFVYN0dyNkd3U3JhRW9pZ2ZLQkFpeTdHd3h0dmdET0xzNkVXSGEtdDdUU3pNNUVXdW9PcXZjX3VXTjQ0TE1BTE1ZdTBQNW1MeFR5Q1NmWUEwaUoyTWJKSUdkU0p5cW8xbzRkZ1daTWtJLUVGSDNCZ0hXVHdnUWVRRnhlanhXa3FiVlo1LUxNUGphYlFMcEZLQS1j?oc=5",
+   "published": "2026-12-22T16:45:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "Moonshot AI"
+   ],
+   "id": "cd6439e750",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": true
+  },
+  "4a73ec05ef": {
+   "source": "Post and Courier",
+   "source_type": "rss",
+   "title": "Commentary: What happens if SC gives human rights to AI bots?",
+   "summary": "Commentary: What happens if SC gives human rights to AI bots? Post and Courier",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQYVkzY3M0U1pWbnJ1T19DaURNNlUxOWhscjJGZXo3YW1CTWlBajhsd2dIX19sZ1hXV09UQUs5UTlFNFZiMVkzdS1HTXZuaGFyREdqOXI0V1NlcVUxekw5dmxCQllaT1dMNHE2R2RaWTlWRTJRMWlVaUkyZFRlbmxjMFppVVFLN1JYQk9Lc2FpMHBaZE5Ba3pSRGw2Q24yUmVVYWY4TG1QVlI1LXlaLUh4eGNEQk9sdWgwYll6OUtncTJJd2RtZEVTWVJXQ3U2LTBQR0RfZGIybw?oc=5",
+   "published": "2026-12-22T21:45:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "Humain"
+   ],
+   "id": "4a73ec05ef",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "f0fd00cde6": {
+   "source": "Global South Opportunities",
+   "source_type": "rss",
+   "title": "Fully Funded MBZUAI Global Research Internship 2027 in UAE | Undergraduate and Master's Students from All Nationalities Eligible",
+   "summary": "Fully Funded MBZUAI Global Research Internship 2027 in UAE | Undergraduate and Master's Students from All Nationalities Eligible Global South Opportunities",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5DUGRqZGFoUjUyQmt6QmEyNmVGbXFxTlZzSFhyZW5UWWNKejJMZTFObFJ5RndUdDJRWXRZZ2d6UkdlS2hRVG1rVHRoUGM5aG10NTdMSk9lRi1ETHVMa3ltMEZDdmNTZkFlTjl3?oc=5",
+   "published": "2026-12-22T22:22:18+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.17,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "MBZUAI"
+   ],
+   "id": "f0fd00cde6",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "7e4c26c516": {
+   "source": "University of Nebraska at Omaha",
+   "source_type": "rss",
+   "title": "OpenClaw Explained: What It Is, Why It Matters, and How Nebraska Can Use It",
+   "summary": "OpenClaw Explained: What It Is, Why It Matters, and How Nebraska Can Use It University of Nebraska at Omaha",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZ2ZIakxUTll0NVJyaWU0MUVFTGJfR2pKV0E2WXFVc3EyZUlnSklTUi05Nm0ybk9VMm1MLUQxbkFINVlkRVdGMURlQk9sN3A3T0FEMERMOW1lUXhnSV9kc0JVRTBWY2tFNFdMNjFtRWktX3NDRzBfb1FpRUVvNXJhd0JYYkNWZHJISUs4TkxYOXdlcDhiWkpjS1NDejllblBjcVNHbmJVQVNTYWhSamdlaE5Nc2dZUQ?oc=5",
+   "published": "2026-12-22T21:50:21+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "frameworks",
+   "entities": [
+    "OpenClaw"
+   ],
+   "id": "7e4c26c516",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "e6e280b0d7": {
+   "source": "mspbusiness.com",
+   "source_type": "rss",
+   "title": "Who manages the agents outside Microsoft 365?",
+   "summary": "Who manages the agents outside Microsoft 365? mspbusiness.com",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPT3FzNE5wMzBVQWJSd01sc0dYd25FdnFvZEFUZ3RUaHdYRFdEV1k1MU5FbzFTYmJqcVgzRWYtYm00WElYTm95ckhVR0tmcFFhWS1zelZmczAzcE8wLU04REZzNmhZUUNPTnozNHlzeExvTHMzY3hnME9pOERCdEtoNEdIMDdJdWZXMWt6cUxwcXk2cXA5NU1zYmJJQzNrMmhkTUE?oc=5",
+   "published": "2026-12-22T12:01:56+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "frameworks",
+   "entities": [
+    "n8n"
+   ],
+   "id": "e6e280b0d7",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "b01b81f23c": {
+   "source": "SiliconANGLE",
+   "source_type": "rss",
+   "title": "Claude Code creator says AI coding tools are nearing ‘software singularity’",
+   "summary": "Claude Code creator says AI coding tools are nearing ‘software singularity’ SiliconANGLE",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOczlzelJudXV6LXZNQklQa3g1bFdNcFRIclVMSXhLVG1qT1RZdm45MjRGem5nTl9UOExGQmo2dzVzT1FaQXg1MXRXSHVJMngyX25QM1pxeENCN09jQ0xQcVM1S3pqQXhJNU5xdnFtMTN3WVVTd2oyZUZ2Q3Z4a3NzXzdzY1p0SFpsbEJTdjFqT0tCaU13b2F4SVZHNzlXVV9LeDdLMmFZTi1xNUpmUVZZ?oc=5",
+   "published": "2026-12-22T23:43:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic",
+    "Claude Code"
+   ],
+   "id": "b01b81f23c",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "f2e061c1ea": {
+   "source": "explainx.ai",
+   "source_type": "rss",
+   "title": "blender-anything: Phone Video to Real-Size Blender Scene (Skill)",
+   "summary": "blender-anything: Phone Video to Real-Size Blender Scene (Skill) explainx.ai",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNd2NyaGFiMllUVUtSS2VmVWxCYnNjdGZmaHVLVDlvRGJoanljVmotRDd4RUpYbjQ1ekl5ZGtWUDJ1SHRIZExWSG1mOVRQS0RoUld0NjNwako2M0hxMnVzTk1OcHFaQVhuN202ckFPYy1HRmZfbW1GZGE5VWdManJYNHE4N0NVVlBDd2Y3YzlRRlo5dm9rTG5ubXREUmhoSzNTZEpxV1VzWkphbWdHQ21qZnFSVDcxLU90cG9n?oc=5",
+   "published": "2026-12-23T00:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Claude Code"
+   ],
+   "id": "f2e061c1ea",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "1a3b88cbd4": {
+   "source": "SecNews.gr",
+   "source_type": "rss",
+   "title": "InstallFix: Fake AI tool installation pages in Bing results",
+   "summary": "InstallFix: Fake AI tool installation pages in Bing results SecNews.gr",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZFlla1lIUGZNR085bkZzNWpSeHkya2RnTXJhMFd5MF9ld04xeGR0eXFrdDQ3cmdEUzJlLUcwV3Q0X20zVGdneXIzSXA5SVhLbElwS2Nad0NsU1hjcU1SeEpiNEtQUGJUQU9PdW13cWpRZWk0akYxVk9ZWlJIb2QzYw?oc=5",
+   "published": "2026-12-21T13:23:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "OpenAI Codex"
+   ],
+   "id": "1a3b88cbd4",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "483fd9437c": {
+   "source": "Digital Trends",
+   "source_type": "rss",
+   "title": "Devin coding app on iPhone and iPad will make managing AI coding projects breezy without opening your laptop",
+   "summary": "Devin coding app on iPhone and iPad will make managing AI coding projects breezy without opening your laptop Digital Trends",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOVGZVUktaM2FiUHZuRTlSSjIxWjlMNXNCcmEybzdVVE0xT2RtSFMzR1VqeVFzSGpXTTZOOFBmOXkzYVdNSFBxbEU5NzZzUmNvZGtyeS12MEFSajI3aHBaSkVTSXVtelhONFpNRnQwc0JfVmJTbF8yeEZCX2NEV09femFLZ0NPMDlUQmZzbGdVT1pEUnZMUmxqcU1RZVpIMXFlX0VOSkdyQXI1ZkFSRGdhdHpPdjM2UmczVEU2RkUtUE1IQjhLZEN0WGJ4SDlfajdLXzRsZFNkLTdiMTNCT1dOSmlpQXFEZ3dJYnc?oc=5",
+   "published": "2026-12-22T23:14:14+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Devin"
+   ],
+   "id": "483fd9437c",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": true
+  },
+  "0a691483c4": {
+   "source": "shattered.io",
+   "source_type": "rss",
+   "title": "Cursor Skills Linter: 12 Steps, 70 Min",
+   "summary": "Cursor Skills Linter: 12 Steps, 70 Min shattered.io",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBROGVmWjA0QXZIbUVDS2hpRUk4WkpOcV9icUMwRGlhN080Nmc4bGVxYTZWWHVvU21IM1lRN0JmS1ZITmVzYnoxS29mZG9ndnI1YUdyUlduWlhhMTNPVkdPRllicWdGZ3pLSnlfTno4TUJRWTdYMGc?oc=5",
+   "published": "2026-12-22T23:58:26+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Cursor"
+   ],
+   "id": "0a691483c4",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "f2488a6416": {
+   "source": "FourWeekMBA",
+   "source_type": "rss",
+   "title": "SoftBank Stock Falls 3.5% in Tokyo After Arm Drops 5.1%",
+   "summary": "SoftBank Stock Falls 3.5% in Tokyo After Arm Drops 5.1% FourWeekMBA",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5GTjR3eENQYUNheFJoN0N0WXNydURnRElGQmNUQUU1dkZRYU10cFdPcUN6bGVZa1U3R3hnTE9SRzFGOE9IcmIxNEtnSW1CdGtFd1E1cUlFN2w2THhDckwxcFZrNlhtd0VPeTZSZW5DRktKWWlOZ0pIZ1Rn?oc=5",
+   "published": "2026-12-23T00:38:18+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Arm"
+   ],
+   "id": "f2488a6416",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "ecab628655": {
+   "source": "AOL.com",
+   "source_type": "rss",
+   "title": "3 AI Chip Stocks to Buy in December and Hold for 10 Years",
+   "summary": "3 AI Chip Stocks to Buy in December and Hold for 10 Years AOL.com",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9wRllZTUh4Z3JkSE9xZmoxWWNwaDNTWkZiLXgwUG1vQnpia2pndXFYU25iMHFCSTgtY0c5TE1TMXlreGlmSzg1SHFXVTZscWlIbWp2czl6YTg0NGZrNWxVTFlDM2hsMzUtclZEWl9MUlgtdw?oc=5",
+   "published": "2026-12-22T18:05:02+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Arm"
+   ],
+   "id": "ecab628655",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "5630836f09": {
+   "source": "Yahoo Finance",
+   "source_type": "rss",
+   "title": "Broadcom Stock: The SpaceX Rumor Is Out, the AI Story Is Not",
+   "summary": "Broadcom Stock: The SpaceX Rumor Is Out, the AI Story Is Not Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNdlFDVDA4MmZyYW4xNjZQTWNZanMtbmdtNDlmRkdpVk9VeVdaRnVMQWdMR0tWVjR5c3dCN0pkOUFfanpobkNoeTlkZHNfOGt5cjN3VlVqMDhwalZ2aGNpYjhnTVlDTEpQc3hhamt5d1d2Znc4MEE1UHhLUE44M01xZ0dzVFhPVkxKT2FKSG9ESll5NnBrczBIREY0RQ?oc=5",
+   "published": "2026-12-22T14:47:32+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Broadcom"
+   ],
+   "id": "5630836f09",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "e373d1314d": {
+   "source": "24/7 Wall St.",
+   "source_type": "rss",
+   "title": "Marvell Slides More Than 9% After Congress Passes Chip Export-Control Bill. FTXL Had 3.6% in the Stock",
+   "summary": "Marvell Slides More Than 9% After Congress Passes Chip Export-Control Bill. FTXL Had 3.6% in the Stock 24/7 Wall St.",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNN29JYnZfcHh4RHVBY0NQR1JYZldmcDhPWHpWR0IxZXNhMHp1eFZkWjdfeEtOMl9iRDNfZGNQUnFmU0gzSUx1R1d0V1RkdkVIRUJCYVlKVkNJQWpyUFFseER4RXBYOEN0MWNwaVpIbWlGYlV4Mk5yV2xpLUh0MFRYR25JREZWTUR3Z0dhckxoQ1htZFFwMDZDWldJRW9sMzRjckI0UHdmQkIwMlR3N1M2MEpkUXdTUFJvc3JoUURidkowZi12QzhkU0JtcEp6eno3ZkdWVEZYSmpJU1hZbFJEMQ?oc=5",
+   "published": "2026-12-22T18:03:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Marvell"
+   ],
+   "id": "e373d1314d",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "94d9193a45": {
+   "source": "24/7 Wall St.",
+   "source_type": "rss",
+   "title": "Tesla’s $8 Billion Chip Gamble: What Do Shareholders Get?",
+   "summary": "Tesla’s $8 Billion Chip Gamble: What Do Shareholders Get? 24/7 Wall St.",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONGlVY281YWpWVWlEZHBaY1MxbDZnUWl3Y3Jiel9iM3lGVlZCbDZCOUNROThlNHBhZ2R5c1pmU0VGUEg3d3o3azBfWDZJQmdGTUlVeUxtVENKanFWZm5GbWpmM2JwbG5YZkRzYUdOQk5lb3E0cjRQeVlBSE55aFgxNklRdlJsQ1F1VEI1SUxWUzNsWmloWUxIb2F0VHY5NHFFcFE?oc=5",
+   "published": "2026-12-22T20:16:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Cerebras"
+   ],
+   "id": "94d9193a45",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "5b835457b8": {
+   "source": "SiliconANGLE",
+   "source_type": "rss",
+   "title": "SambaNova charts path to sustainable inference",
+   "summary": "SambaNova charts path to sustainable inference SiliconANGLE",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPaVVBYUU3WnNxYW5UV1hkYWtwT25xMTJ5SmJZdVFyT2x0YTJROHV5NGVjcWYzX1RhRzFMbkFLT0JJUTVCaXFlbkdhY3NKYktSZmd5cU9PVVkwQjdZaENxRjFQYjlnM3VwTkpjQ0FPNGhOZG04QmdhM0tNTllRVF9kVU1ZQklzMGZZMktMZTZ1aWZXdFp3VFE?oc=5",
+   "published": "2026-12-23T00:36:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "SambaNova"
+   ],
+   "id": "5b835457b8",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "ff5a33666d": {
+   "source": "The Times of India",
+   "source_type": "rss",
+   "title": "Three Indian-origin AI founders lead US startups to $7bn in funding",
+   "summary": "Three Indian-origin AI founders lead US startups to $7bn in funding The Times of India",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNWE84NkhRbVNGRTk5bl8yNFBmZHNMZVYwSDFweFJvRm9hRUxrQ29La3NFcXo3U1UwYlpaNUpYN0JqNnBwWmxJNFdTczI1MzVvTkFaZEhqUFhONC01U3V0RDlVX3YwemxYS0tuZlptTldoVnRMeXZ2bWxuNERENXpaU2lUci0wNXZmdDlNa2ZrU0ZjQVllbnZpU3BYLVZGRFNKN1R6OE9YOVdvR2otOEo2UVUzWjM4ZWFZekgtdmNMTWhjcWtkY0hieHdqZWRrNThPNlRuWGZ6MmI1UTk5WWFJSzlMUjBPQmPSAewBQVVfeXFMUEdTeGZlOGhwR3NSUkFTRTN1djIwS3dQZ3lKS2ZGRnJNVzY5TUlaZVRzbV9wNmcyS2RGc1RzbkNPWkRNcjBnWnh5WEIwa3huOTMwelk5VExvNWpHR1N0Z2tUTlEtSDVvRHBHYk9LOWJLMkp1blU2ZVRPbXBTZ1pDSHpmNDFuQ2hQTGhGZExSZDl6TkNvUFFTVWxxbGtKbDFsYmhobVJZeDdaeW1yZ0dtMHpEMTNjQVZFRjhTVDFTRXlOaTJTUVVzdUE0czUtYWpwNFFxM2NFOWxaWV9NeDFNQ0prZ2FHZ0RBNW1DRFQ?oc=5",
+   "published": "2026-12-22T23:43:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Baseten",
+    "Together AI"
+   ],
+   "id": "ff5a33666d",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "52480ec748": {
+   "source": "Crypto Briefing",
+   "source_type": "rss",
+   "title": "DeepSeek V4.1 Flash 1214 lands on 28 API endpoints, with cost per task varying up to ~34x",
+   "summary": "DeepSeek V4.1 Flash 1214 lands on 28 API endpoints, with cost per task varying up to ~34x Crypto Briefing",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5tdGhfU2pwb2hVNWx6bkNmeUp1ZHpUQ2ktQzk1ano5SzFCaHBibEZJZ1ZOcW53X1l4c09ESDBkUlhiX0lMaHd6bEk1VUFPZGZEbThpTG4zNkdlWXhGNE5yZXRqMDNhT0RyQ1N3RUpaMERaYU9x?oc=5",
+   "published": "2026-12-22T22:20:45+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "DeepSeek"
+   ],
+   "id": "52480ec748",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "a9c458e23f": {
+   "source": "Unite.AI",
+   "source_type": "rss",
+   "title": "Insilico Medicine Links AI Peptide Design with Automated Lab Testing",
+   "summary": "Insilico Medicine Links AI Peptide Design with Automated Lab Testing Unite.AI",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNbVk5d0R6VHZ6SXVMU00wamZ6MHZyZnJDT0E0ZGNhYjRYM3VtU0w2Wnh2al9mazVYYzhkX1NHS1RmeHFKbHdyWjNxOFBrcXc5UjdRS3FMc045ZTVLNV90bllaS2E2MWw4emFydjdrQW40bUdtVFJSRnNRRGRFM3J3bFphd0NGcVJFTXdGdGJ4RnJmZlZW?oc=5",
+   "published": "2026-12-22T18:43:07+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Fireworks AI"
+   ],
+   "id": "a9c458e23f",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "9e597834c8": {
+   "source": "NewsBytes",
+   "source_type": "rss",
+   "title": "Three Indian-origin founders raise $7 billion for US AI startups",
+   "summary": "Three Indian-origin founders raise $7 billion for US AI startups NewsBytes",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQc0JkMnZDNy1EY1R3YndjVlctdEdNWndRcjdyd0UyZ05EZkMxVUxqSGpIME0wOTVfcFpfWUdXb01jNGxUbkVaTEFwTkpqRzhiQVV3RDR6T3B2V3NiUjFGdkxteHN4TGFfeWJwT081RnRReHMyN215NmJ4SGo0TnJpZ2kxVDNzRXhFNng5ZmhwQ2YtOVdWelRkXy0xeTdIUUNqZ1BsRmp4UEdsYmZWUjNhUw?oc=5",
+   "published": "2026-12-22T23:59:38+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Baseten"
+   ],
+   "id": "9e597834c8",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
+  },
+  "3d56c4a6e6": {
+   "source": "TIKR.com",
+   "source_type": "rss",
+   "title": "Gemini Passes OpenAI and Anthropic in Daily Developer Spending on OpenRouter. Alphabet’s Price Cuts Are Working",
+   "summary": "Gemini Passes OpenAI and Anthropic in Daily Developer Spending on OpenRouter. Alphabet’s Price Cuts Are Working TIKR.com",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOWGxGSUpsZGtPejBNSTlENTMxcGpuTE80eVo2MnpGUkZsenhUYUhHeWxMOGozWVRRdXRGM1l6QmFoMlBReGEwRVdRcDNKZW83bkYxVVp6VFowRW5GcEI4VU4tX1Y2UVVsakhOX3hSNmU2aHZDY05KTldaYzJmOUVxN2ZHMzBFMk5tczB2QnRnN2stM2dEbDJlaWdMdml6azZqanh5YS0zZDNIdFA5cHdYODU5czZnR2xGMmZ6am5CVUsydHk5Unp5MFhzQkdSU0dK?oc=5",
+   "published": "2026-12-23T00:33:45+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic",
+    "Google DeepMind",
+    "OpenAI",
+    "OpenRouter"
+   ],
+   "id": "3d56c4a6e6",
+   "first_seen": "2026-12-23T00:50+00:00",
+   "flagged": false
   }
  },
  "runs": [
-  {
-   "at": "2026-12-18T04:41+00:00",
-   "found": 619,
-   "new": 42,
-   "flagged": 0
-  },
   {
    "at": "2026-12-18T06:44+00:00",
    "found": 605,
@@ -156460,6 +157192,12 @@
    "found": 603,
    "new": 57,
    "flagged": 5
+  },
+  {
+   "at": "2026-12-23T00:50+00:00",
+   "found": 601,
+   "new": 36,
+   "flagged": 4
   }
  ]
 }
