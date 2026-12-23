@@ -1,0 +1,62 @@
+[
+  {
+    "source": "The Tech Buzz",
+    "source_type": "rss",
+    "title": "Google DeepMind Rebuilds Gemini Training With 100K Engineers",
+    "summary": "Google DeepMind just pulled back the curtain on how it rebuilt Gemini's post-training infrastructure from scratch, turning 100,000 Google engineers into daily testers and reshaping how the company builds AI agents. In a rare technical deep-dive, Melvin Johnson, who leads post-training for Gemini models, detailed the engineering sprint that brought Google's flagship AI back to competitive parity with rivals like OpenAI and Anthropic , while embedding safety protocols directly into the model's core architecture. Google is betting its AI comeback on a massive internal testing army and a complete rethink of how it teaches models to behave. Melvin Johnson, the engineer steering post-training for Google DeepMind's Gemini models, revealed the company now runs daily evaluations with 100,000 Google employees, transforming its workforce into the world's largest AI quality assurance team. The scale is staggering but necessary. Post-training, the phase where raw AI models learn to follow instructions and avoid harmful outputs, has become the critical battleground in the race against OpenAI and Anthropic . While pre-training requires enormous compute clusters and months of processing, post-training determines whether a model is actually useful or just technically impressive. \"We had to rebuild the entire post-training stack,\" Johnson explained in the interview published on Google's Keyword blog . The admission confirms what industry observers suspected: Google's initial Gemini releases struggled not because of insufficient pre-training compute, but because the company hadn't cracked the post-training methodology that makes models reliable in production. The overhaul comes as Google DeepMind recently deployed new security measures that cut prompt injection attacks by three times, addressing one of the most persistent vulnerabilities in large language models. That security work ties directly into Johnson's team's broader mission: building AI agents that can safely take actions in the real world, not just answer questions. Google's approach differs from competitors in a crucial way. While OpenAI relies heavily on reinforcement learning from human feedback (RLHF) and contracted labelers, Google is tapping its own engineering workforce for continuous feedback loops. Every day, 100,000 Google employees interact with Gemini builds, flagging issues and edge cases that feed directly back into training pipelines. The strategy addresses a fundamental challenge in AI development:…",
+    "url": "https://www.techbuzz.ai/articles/google-deepmind-rebuilds-gemini-training-with-100k-engineers",
+    "published": "2026-12-22T20:00:28+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "Google DeepMind",
+      "OpenAI"
+    ],
+    "id": "3602c0059c"
+  },
+  {
+    "source": "Windows Forum",
+    "source_type": "rss",
+    "title": "Google Workspace Gemini Agent Rolls Out to Eligible Business Plans With Separate Controls",
+    "summary": "Google Workspace Gemini Agent Rolls Out to Eligible Business Plans With Separate Controls Windows Forum",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUVNvN2gtQkZjSWh5ZGtfWW5LMTVrcUlqQ3Z2THVjdDFQX1dOeXRReGhpVVpaajhpNXo0d3dsNlgxRmFqRHpwMmdFNVlXMmluQzFjcjYybnFjdmNXV0Z6dEZYYzRIeGpxam1DeG05RnlnOWoxZE1XNk5TRXRWOFFJbG1lNjFLRTRjNjZmenNEQ3FhWWVBNFp5WnhGUmdoVGVjNG5zSWlpTWZWTXZudE03bkFFVXNhMGdpbGRVbzRLZld6N0hrdFE?oc=5",
+    "published": "2026-12-22T00:52:36+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Gemini Agent",
+      "Google DeepMind"
+    ],
+    "id": "e1b0eb0080"
+  },
+  {
+    "source": "The Tech Buzz",
+    "source_type": "rss",
+    "title": "Google DeepMind Cuts AI Prompt Attacks by 3x With New Agent",
+    "summary": "Google DeepMind Cuts AI Prompt Attacks by 3x With New Agent The Tech Buzz",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOMVp6dEUwa3lvQjlCcU5YTmZRWVh4LVhBNkl4cFI0b1l2d1p1ZDYwRVZqTlBhN1dkUUJ0RHItWWdZbGh2X1hQTGE3OXpreDRzVlh6enEtMDBENmQyckRsa3hzS25KdG9pZUxKeDBCbVp2czhkZ043ejBEbWFPS3FNWUZLazQ3aVg3NnMxNzBIVGEzVDJuQnBj?oc=5",
+    "published": "2026-12-22T14:59:49+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "005648a340"
+  }
+]

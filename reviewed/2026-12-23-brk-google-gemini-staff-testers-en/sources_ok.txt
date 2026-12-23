@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-23 00:57 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Google turns 100,000 engineers into daily Gemini testers.  ← The Tech Buzz (3602c0059c)
+- (2) Melvin Johnson, who leads Gemini post-training, revealed the rebuild.  ← The Tech Buzz (3602c0059c)
+- (3) Post-training decides if a model is useful, the report says.  ← The Tech Buzz (3602c0059c)
+- (4) "We had to rebuild the entire post-training stack," Johnson said.  ← The Tech Buzz (3602c0059c)
+- (5) Every day, 100,000 employees flag issues that feed straight into training.  ← The Tech Buzz (3602c0059c)
+- (6) OpenAI leans more on contracted labelers, the report says.  ← The Tech Buzz (3602c0059c)
+- (7) Your own staff or outside labelers: who would test your team's AI?  ← regional line, no facts

@@ -1,0 +1,15 @@
+Arabic twin of 2026-12-23-brk-google-gemini-staff-testers-en, translated automatically 2026-12-23 00:57 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) شركة غوغل{Google} حوّلت مية ألف مهندس عندها لناس بيجرّبوا موديل جيميناي{Gemini} كل يوم.
+  EN: Google turns 100,000 engineers into daily Gemini testers.  ← The Tech Buzz (3602c0059c)
+- (2) ملفن جونسون{Melvin Johnson}، اللي بيقود التدريب اللاحق لجيميناي، كشف إنهم أعادوا بناء النظام.
+  EN: Melvin Johnson, who leads Gemini post-training, revealed the rebuild.  ← The Tech Buzz (3602c0059c)
+- (3) حسب التقرير، التدريب اللاحق هو اللي بيقرّر إذا الموديل بيفيد أو ما بيفيد.
+  EN: Post-training decides if a model is useful, the report says.  ← The Tech Buzz (3602c0059c)
+- (4) جونسون قال: «اضطرّينا نعيد بناء منظومة التدريب اللاحق كلها».
+  EN: "We had to rebuild the entire post-training stack," Johnson said.  ← The Tech Buzz (3602c0059c)
+- (5) كل يوم، مية ألف موظف بيبلّغوا عن مشاكل، وهالبلاغات بتروح مباشرة عالتدريب.
+  EN: Every day, 100,000 employees flag issues that feed straight into training.  ← The Tech Buzz (3602c0059c)
+- (6) وحسب التقرير، شركة أوبن إيه آي{OpenAI} بتعتمد أكتر على ناس متعاقدين من برّا بيصنّفوا البيانات.
+  EN: OpenAI leans more on contracted labelers, the report says.  ← The Tech Buzz (3602c0059c)
+- (7) طيب، بعد هالخبر، مين بتخلّي يجرّب الذكاء الاصطناعي تبع فريقك: موظفينك، ولا ناس من برّا بيصنّفوا البيانات؟
+  EN: Your own staff or outside labelers: who would test your team's AI?  ← regional line, no facts

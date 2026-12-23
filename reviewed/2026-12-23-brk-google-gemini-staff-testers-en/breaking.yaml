@@ -1,0 +1,17 @@
+title: Google Taps 100K Gemini Testers
+end_text: More on this in Sunday's episode
+question: 'Own staff or outside labelers: who would test your team''s AI?'
+answer: 'Our pick: own staff, because Google''s 100,000 employees flag issues that
+  feed straight into training.'
+hashtags:
+- '#Google'
+- '#Gemini'
+- '#DeepMind'
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: 'Google now has 100,000 engineers testing Gemini every day. Melvin Johnson,
+  who leads post-training for Gemini at Google DeepMind, says the company had to rebuild
+  the entire post-training stack. Employees flag issues and edge cases daily, which
+  feed directly back into training, while OpenAI relies more on contracted labelers,
+  The Tech Buzz reports. For Gulf organisations rolling out AI, it raises a practical
+  choice: who inside the business should be testing the models before they reach customers.'
+drafted: automatically
