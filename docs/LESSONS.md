@@ -2253,3 +2253,11 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Now enforced by:** the `record` job checks out `main`;
   `tests/test_broll_blender.py::test_the_recording_starts_from_main_as_it_is_now` pins it.
 - **Lesson:** a job that writes to main after a long wait must start from main as it is then.
+
+## 2026-12-23, the vowelled reading scripts never reached the voice
+
+- The voice text comes from `script.md`, and `speakable` strips vowel marks, so no Arabic episode had been voiced with
+  its vowels. A week's `speech.yaml` can now say `vowels: true`: `eleven_tts.vowelled` puts the marks of
+  `reviewed/<week>/reading_script.txt` on the same words. Entries in `config/pronunciation_eleven.yaml` and Latin names
+  still win. The run stops, with nothing spent, when the two texts do not say the same words.
+- Vowel marks are billed as characters: about 26,000 to 29,000 per episode, against 18,000 to 20,000 without.

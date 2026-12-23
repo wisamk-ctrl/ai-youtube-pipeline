@@ -1029,12 +1029,12 @@ def _heygen_preflight(cfg: dict, out: Path, chunks: list, style: dict | None, he
         entries = yaml.safe_load(dest.read_text(encoding="utf-8")) or {}
     elif eleven:
         from pipeline.script_format import latin_name_map
-        from pipeline.video.eleven_tts import eleven_fixes, respell
+        from pipeline.video.eleven_tts import eleven_fixes, voice_text
         script = out / "script.md"
         fixes = {**(latin_name_map(script.read_text(encoding="utf-8")) if script.exists() else {}), **eleven_fixes()}
         old = tts._previous(dest)
-        for c in chunks:
-            sha = tts.text_sha(respell(c["text"], fixes), style)
+        for c, said in zip(chunks, voice_text(chunks, fixes, style, out.name)):
+            sha = tts.text_sha(said["text"], style)
             entries[c["id"]] = old.get(sha) or {"text_sha": sha, "duration": guess(c["text"])}
     secs = 0.0
     if faces_on and cfg["video"]["heygen"].get("face_image"):

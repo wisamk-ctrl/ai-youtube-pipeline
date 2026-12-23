@@ -114,17 +114,84 @@ def eleven_fixes(path: Path | None = None) -> dict[str, str]:
     return {str(k): str(v) for k, v in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).items()}
 
 
+def _fix_rx(fixes: dict[str, str]) -> re.Pattern[str]:
+    # An Arabic word can carry a one-letter prefix (و ب ل ف): «وكلود» is «و» + «كلود»
+    return re.compile(r"(?<![\w-])([وبلف]?)(" + "|".join(re.escape(k) for k in sorted(fixes, key=len, reverse=True))
+                      + r")(?![\w-])")
+
+
 def respell(text: str, fixes: dict[str, str]) -> str:
     """Whole-word replacements, longest first."""
     if not fixes:
         return text
-    # An Arabic word can carry a one-letter prefix (و ب ل ف): «وكلود» is «و» + «كلود»
-    rx = re.compile(r"(?<![\w-])([وبلف]?)(" + "|".join(re.escape(k) for k in sorted(fixes, key=len, reverse=True))
-                    + r")(?![\w-])")
+    rx = _fix_rx(fixes)
     def sub(m: re.Match[str]) -> str:
         pre, new = m.group(1), fixes[m.group(2)]
         return pre + (" " if pre and re.match(r"[A-Za-z]", new) else "") + new
     return rx.sub(sub, text)
+
+
+_MARKS = re.compile("[\u064B-\u0652\u0670]")
+
+
+def _bare(word: str) -> str:
+    """A word without vowel marks, punctuation or hamza seats: what the script and the reading script share."""
+    return re.sub("[أإآٱ]", "ا", re.sub(r"[^\w]|ـ", "", _MARKS.sub("", word)))
+
+
+def reading_words(text: str) -> list[str]:
+    """The words of reviewed/<week>/reading_script.txt as spoken: no headings, pause signs or (Latin) glosses."""
+    body = "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith("#"))
+    body = re.sub(r"\([A-Za-z0-9 .+&'\-]+\)|⏸", " ", body)
+    return [w for w in body.split() if _bare(w)]
+
+
+def vowelled(chunks: list[dict[str, Any]], reading: str, fixes: dict[str, str]) -> list[dict[str, Any]]:
+    """The chunks as the voice is given them, with the vowel marks of the reading script (founder 2026-12-23: "do one
+    episode voweled"). Words are matched in order over the whole episode; a year or number written in digits takes the
+    reading script's words. A word with an entry in `fixes` (a Latin name, a founder's correction) keeps that entry.
+    Raises when the two texts do not say the same words, so a stale reading script never reaches the voice."""
+    from difflib import SequenceMatcher
+    said = reading_words(reading)
+    toks = [(n, m) for n, c in enumerate(chunks)
+            for m in re.finditer(r"\S+", _BREAK.sub(lambda b: " " * len(b.group(0)), c["text"])) if _bare(m.group(0))]
+    a, b = [_bare(m.group(0)) for _, m in toks], [_bare(w) for w in said]
+    marked: dict[tuple[int, int], str] = {}
+    off = []
+    for tag, i1, i2, j1, j2 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag == "equal":
+            for i, j in zip(range(i1, i2), range(j1, j2)):
+                marked[toks[i][0], toks[i][1].start()] = said[j]
+            continue
+        mine, theirs = a[i1:i2], b[j1:j2]
+        if "".join(mine) == "".join(theirs) or (mine and theirs and all(re.fullmatch(r"\d+", x) for x in mine)):
+            for k, i in enumerate(range(i1, i2)):   # «أبوظبي» / «أبو ظبي», or a number in digits
+                marked[toks[i][0], toks[i][1].start()] = " ".join(said[j1:j2]) if k == 0 else ""
+        elif not any(re.search(r"[A-Za-z]", x) for x in mine):   # a Latin name in the script stays as it is
+            off.append(f"«{' '.join(mine)}» / «{' '.join(theirs)}»")
+    if off:
+        raise ValueError(f"reading_script.txt does not say what the script says in {len(off)} place(s): "
+                         + "; ".join(off[:8]))
+    out = []
+    for n, c in enumerate(chunks):
+        text, parts, at = c["text"], [], 0
+
+        def plain(start: int, end: int) -> str:
+            return re.sub(r"\S+", lambda m: marked.get((n, start + m.start()), m.group(0)), text[start:end])
+        for m in _fix_rx(fixes).finditer(text) if fixes else ():
+            parts += [plain(at, m.start()), respell(m.group(0), fixes)]
+            at = m.end()
+        out.append({**c, "text": re.sub(r"[ \t]+", " ", "".join([*parts, plain(at, len(text))]))})
+    return out
+
+
+def voice_text(chunks: list[dict[str, Any]], fixes: dict[str, str], style: dict[str, Any] | None,
+               week: str) -> list[dict[str, Any]]:
+    """The chunks as this voice is given them: respelled, and vowelled when speech.yaml says `vowels: true`."""
+    if not (style or {}).get("vowels"):
+        return [{**c, "text": respell(c["text"], fixes)} for c in chunks]
+    reading = Path(__file__).resolve().parents[2] / "reviewed" / week / "reading_script.txt"
+    return vowelled(chunks, reading.read_text(encoding="utf-8"), fixes)
 
 
 GAP = 0.12   # seconds between two sentences voiced apart
@@ -241,7 +308,7 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, we
     from pipeline.video.tts import _previous
     old, kept = _previous(dest), {}
     fixes = {**(names or {}), **eleven_fixes()}   # Latin names from the script's braces; the voice's own file wins
-    chunks = [{**c, "text": respell(c["text"], fixes)} for c in chunks]
+    chunks = voice_text(chunks, fixes, style, week)
     todo = [c for c in chunks if not old.get(text_sha(c["text"], style))]
     for c in chunks:
         if c not in todo:   # unchanged line: keep its audio and face clip (founder 2026-11-29)
