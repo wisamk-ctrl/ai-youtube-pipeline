@@ -1671,6 +1671,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     lib_named = {s.payload for s in shots if s.mode != "face" and s.kind == "stock" and named_clips([s.payload], lib_left)}
     by_key_only = {u for u, e in lib_info.items() if e.get("by_key_only")}
     library_used: list[dict] = []        # which library clip went on which shot (library_used.json)
+    lib_urls = {url for _, url in library_clips()}   # the active library, whatever this episode may still use
     lib_served: dict[str, tuple[Path, float]] = {}   # search → (library clip, seconds shown so far)
     if search:
         with TIMER.detail("visuals: stock search + parallel download"):
@@ -2009,9 +2010,11 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         clips[n] = still_clip(png, secs, dest, w, h, fps, push=0.06)
                         s.notes.append("illustration (Recraft)" + (", bought" if paid else ", from the cache"))
                 elif s.kind in ("stock", "generated"):
+                    link = (own.get(" ".join(s.payload.lower().split())) or [""])[0]   # own_clip takes it off the list
                     got = own_clip(s.payload, own, work / "own")
                     if got:
-                        s.notes.append("our own generated clip")
+                        # named for the visual check: a chart drawn in a library clip is ours (2026-12-23)
+                        s.notes.append(f"our own library clip «{s.payload}»" if link in lib_urls else "our own generated clip")
                         clips[n] = stock_clip(got, secs, dest, w, h, fps)
                         continue
                     pin, why = next_pin(s.payload, pins, last, used)

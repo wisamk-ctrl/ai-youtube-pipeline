@@ -150,7 +150,7 @@ def _build(tmp_path, monkeypatch, shots, lib, pins=None, theme=None):
 
     def own_clip(payload, table, cache):
         urls = table.get(" ".join(payload.lower().split()))
-        return tmp_path / Path(urls[0]).name if urls else None
+        return tmp_path / Path(urls.pop(0)).name if urls else None     # takes the link off the list, as the real one
     monkeypatch.setattr(visual_assets, "own_clip", own_clip)
     monkeypatch.setattr(visual_assets, "stock_clip", lambda src, secs, dest, w, h, fps: (dest.write_bytes(src.name.encode()), dest)[1])
     cfg = {"visuals": {"width": 320, "height": 180, "fps": 25, **({"theme": theme} if theme else {})}}
@@ -355,3 +355,14 @@ def test_a_loose_search_leaves_a_named_clip_for_the_shot_that_named_it():
     assert visual_assets.library_pick(loose, lib)[0] == key   # what went wrong
     assert visual_assets.library_pick(loose, visual_assets.unreserved(loose, lib, reserved)) is None
     assert visual_assets.library_pick(key, visual_assets.unreserved(key, lib, reserved))[0] == key
+
+
+def test_a_library_clip_listed_in_visuals_yaml_is_named_as_ours_at_every_use(tmp_path, monkeypatch):
+    """2026-12-23: a breaking Short lists its library clips in visuals.yaml; the visual check has to know they are ours,
+    also when the last link listed is used up. A link that is not in the active library is not named so."""
+    key, url = LIB[0]
+    listed = {key.lower(): [url, url], "a clip from elsewhere": ["https://x/other.mp4"]}
+    monkeypatch.setattr(visual_assets, "own_clips", lambda out: {k: list(v) for k, v in listed.items()})
+    shots = [stock(key, 0), stock(key, 2), stock("a clip from elsewhere", 4)]
+    _build(tmp_path, monkeypatch, shots, LIB[:1])
+    assert [s.notes[0] for s in shots] == [f"our own library clip «{key}»"] * 2 + ["our own generated clip"]
