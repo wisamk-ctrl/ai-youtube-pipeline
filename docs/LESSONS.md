@@ -2282,3 +2282,9 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Now enforced by:** `isolate_latin` keeps such a figure whole; `tests/test_caption_direction.py` compares the
   drawn picture. `pieces.VERSION` went up, so an episode's kept pieces are encoded again.
 - **Lesson:** look at an Arabic frame with a figure in it, not only at the caption file.
+- Founder, on the full S2E6 recording: it shifts between classical Arabic, Ammani and Lebanese. Blind listen
+  (`dialect-check.yml`, Gemini, two passes a clip): no marks, voiced by sentence: one dialect in all four stretches
+  (consistency 9 to 10). Marks, one request: Ammani (9), heard on the two-minute opening only. Marks, voiced by sentence:
+  MSA, Ammani and Lebanese mixed in three of four stretches (3 to 6 on the worst passes). So the fault is full marks
+  together with one request per sentence. Mark only the words that were misread (`config/pronunciation_eleven.yaml`).
+- The council's readers contradict each other on single words (هَلَّأ, هُون, عَم): take none without the founder's ear.
