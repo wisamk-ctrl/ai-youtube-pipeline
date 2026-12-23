@@ -87,8 +87,8 @@ EDITOR_USER = """\
 Choose between {stories_min} and {stories_max} stories for this week's ~{target_minutes}-minute episode
 (week of {week_label}). Order them for retention: strongest story first, then vary pace and topic.
 
-Represent the region: when the source items have AI news from Africa or from Türkiye, include at least one of
-each, as a story or in the radar slot.
+Look for AI news from Africa and Türkiye in the source items: major news there earns a segment, a lesser item a
+radar line. There is no quota.
 Do not repeat a story from an earlier episode (listed below) unless something substantially new happened; if you
 take one, the segment must lead with what is new.
 
@@ -138,13 +138,13 @@ House style — follow it to the letter; it overrides your defaults:
 
 Structure:
 - Cold open hook (≤20 seconds) → the host introduces himself in ONE line right after the hook, as a [Face] shot
-  («أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي». معكم وسام كيشك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق
+  («أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي». معكم وسام كِشِّك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق
   الأوسط وتركيا وأفريقيا.»: the wording of the earlier episodes; founder 2026-11-29) → straight into the first story's facts → after that story's "why it matters",
   ONE sentence on this episode's theme. No second welcome or introduction later, the sign-off included → the remaining segments in the
-  plan's order, each opened with
-  a short spoken signpost («خلّينا نبلّش بالموديلات…»، «هلّأ نروح عالوكلاء…»، «وبعالم الشرائح…»، «رادار الأسبوع…»)
+  plan's order, each opened with a line that names the story and its number («الخبر التالت: …») and its
+  numbered title card; the story's first fact, its hook, comes straight after that line
   → quick-fire round (optional) → the bottom line («خلاصة الأسبوع», 45-60 s: the week's three conclusions and the
-  questions to watch, no new facts or figures) → outro with a call to subscribe and comment.
+  questions to watch, no new facts or figures) → outro asking viewers to like the video, subscribe and comment.
 - In every deep story, mark the switch from fact to analysis: one spoken line, with [Visual: title شو يعني؟].
 - The cold-open hook (before the greeting) is at most 45 words: one story, one number, one question. It may end
   with one sentence on what else is coming, with no title cards for the other stories. The first words are the

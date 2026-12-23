@@ -45,11 +45,9 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   hook. Steepest drop 0:13-0:18; half gone by 1:37. `lint_opening` (pipeline/script_format.py) now flags all four
   for the critic in both languages, and the writer's structure no longer puts the channel intro before the first story.
 
-- **Arabic voice: English stays English (founder voice test, 2026-11-19).** The Arabic voice read Arabised
-  names and spelled-out numbers badly. Write company, product and tech names in Latin letters as people say
-  them in Amman offices (OpenAI, ADNOC, G42, NVIDIA, AI agents, CPU, CTO, data sovereignty), and figures as
-  digits (5 سنين، 2.6 مليار دولار). Names the voice still gets wrong go in config/pronunciation.yaml as a
-  spoken spelling (ADNOC → Adnok, HUMAIN → Humane, G42 → G forty-two); captions keep the real name.
+- **Foreign names: Arabic letters in the script, English in the voice (founder 2026-12-06).** Write the name in Arabic
+  letters with the Latin in braces at first mention («أوبن إيه آي{OpenAI}»), then the Arabic alone. The software gives
+  the voice the Latin spelling every time. Names the voice still gets wrong go in config/pronunciation.yaml.
 
 - **Thumbnail words: a plain fact of scale, not a metaphor (YouTube's own suggestions on W47-en, founder
   2026-11-23).** W47's thumbnail said "Microsoft Goes Dark". YouTube's suggested wordings for the same episode
@@ -73,7 +71,7 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   this is AI This Week») went out in W48-en and he rejected it: "use the one we previously used". So: right after
   the cold-open hook, on camera, the host says «Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've
   spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.» (Arabic: «أهلاً فيكم بـ«أسبوع
-  الذكاء الاصطناعي». معكم وسام كيشك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا.»).
+  الذكاء الاصطناعي». معكم وسام كِشِّك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا.»).
   Those words, once. No other greeting and no second introduction anywhere later, the sign-off included.
 - **The English edition speaks to the region, not to one country (founder, W48-en, 2026-11-29).** "Any Jordanian
   company selling to Gulf governments" became "any system integrator selling to Gulf governments", and "Jordan
@@ -116,7 +114,7 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   is my personal view" with no "not my employer's" clause.
 
 ## Scripts and Shorts (W51 x10 and council, 2026-12-14)
-- **Each story's first sentence is a hook on its own.** It is also the Short's first line. Open on the fact
+- **Each story's first sentence after its numbered line is a hook on its own.** It is also the Short's first line. Open on the fact
   («أنثروبيك نشرت تحديث لتقرير المخاطر…»), never on a hand-over («خلّينا نبلّش بالخبر نفسه»، «طيب، والخبر التاني؟»،
   «وهلّأ نروح للاستثمارات»). Hand-overs may close the story before it instead.
 - **The "why it matters" line comes within the first ~40 seconds of a story**, so a Short cut from it ends on meaning,

@@ -37,7 +37,10 @@ Shape, in this order:
    hook on one person.
 2. Right after the cold open, before the first [Section:], the host's introduction, once, exactly: "Hi everyone,
    welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East,
-   Türkiye and Africa." (founder 2026-11-29). Never introduce him again later.
+   Türkiye and Africa." (founder 2026-11-29). Never introduce him again later. Straight after it, about 15 seconds on
+   the series: its name and what it covers, what earlier episodes covered (only those named in the research notes),
+   today's topic, and that links to the earlier episodes and the weekly news are in the description. Never say how
+   many episodes the series has (founder 2026-12-21).
 3. 4 to 5 chapters, each opened with [Section: <short English title>] and a one-line spoken signpost. Follow the
    approved outline's chapters.
 4. Explain every term the moment it appears, in plain words. Use the outline's everyday analogy for the hardest idea

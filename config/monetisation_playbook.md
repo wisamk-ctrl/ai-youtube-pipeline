@@ -25,7 +25,8 @@ CLAUDE.md (facts traced to a source, no invented figures, no investment advice, 
 - The stories and their order come from the week's approved ranking (founder 2026-11-22): about three deep
   stories of 60 to 180 seconds, three quick ones of 30 to 45 seconds, three radar lines with a reason each.
   A deep story ends on what to ask or watch next: a question for a vendor or a team, never what to buy or sell.
-  One sentence, the week's thesis, ties the episode together, and the cold open teases the first three stories.
+  One sentence, the week's thesis, ties the episode together, and the cold open
+  hooks on one story; it may end with one sentence on what else is coming.
 - At least half of the spoken words are analysis and explanation, not a reading of the source. YouTube
   does not pay for "readings of other materials".
 - A clear break between stories (the title card, key change and chime already mark it): YouTube places
@@ -62,7 +63,8 @@ CLAUDE.md (facts traced to a source, no invented figures, no investment advice, 
   An evergreen series episode says one more line just before it (founder 2026-12-17): that the episode is part of
   its series, by name, and that the whole series is on the channel. English: "This episode is part of our series,
   AI in the Gulf. You'll find the whole series on the channel." Arabic: «هاي الحلقة جزء من سلسلة "الذكاء الاصطناعي
-  بالخليج". والسلسلة كلها بتلاقوها عالقناة.» Never at the start of the episode: the first story comes first.
+  بالخليج". والسلسلة كلها بتلاقوها عالقناة.» It also names the series right after the
+  welcome (founder 2026-12-21, config/lessons_editorial.md, "Evergreen series").
 - The description carries the digital-twin disclosure and "informational only, not financial advice".
 
 ## Shorts

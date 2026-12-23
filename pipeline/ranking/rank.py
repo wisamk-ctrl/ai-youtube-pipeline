@@ -573,7 +573,7 @@ def brief(r: dict[str, Any], cfg: dict[str, Any]) -> str:
              "reorder stories; it replaces the story count and the ordering instruction above. Set each segment's",
              "story_id to the id given.",
              f"Weekly thesis (one sentence the episode keeps returning to; sharpen the wording, keep the point): {r.get('thesis') or '(write one)'}",
-             "The cold open teases the first three stories.",
+             "The cold open hooks on the first story; it may end with one sentence on what else is coming.",
              f"\nDEEP stories, one segment each, {lo}-{hi} s, in this order. Each follows the same arc: the fact (attributed)",
              "→ what it means for the region → what to ask or watch next (a question for a vendor or a team; information",
              "only, never investment advice). Put that last beat in watch_next.",
