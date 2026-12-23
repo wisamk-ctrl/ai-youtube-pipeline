@@ -3,7 +3,7 @@
 [Visual: photo Google headquarters]
 شركة غوغل{Google} حوّلت مية ألف مهندس عندها لناس بيجرّبوا موديل جيميناي{Gemini} كل يوم.
 
-[Visual: photo Melvin Johnson | ملفن جونسون, قائد التدريب اللاحق لجيميناي]
+[Visual: title ملفن جونسون، قائد التدريب اللاحق لجيميناي]
 ملفن جونسون{Melvin Johnson}، اللي بيقود التدريب اللاحق لجيميناي، كشف إنهم أعادوا بناء النظام.
 
 [Visual: stock trainees at laptops from behind, glowing agent graph above desks]
