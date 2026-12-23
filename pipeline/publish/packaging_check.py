@@ -541,16 +541,14 @@ Name the words concerned in each "why", under 25 words."""
 
 
 def _image_block(path: Path) -> dict[str, Any]:
+    """The image as it is: thumbnails are under 2 MB, so nothing is resized and no image library is needed
+    (2026-12-23: the first version needed Pillow, which the workflows do not have, so no image was ever opened)."""
     import base64
-    import io
-    from PIL import Image
-    with Image.open(path) as im:
-        im = im.convert("RGB")
-        im.thumbnail((1280, 720))
-        buf = io.BytesIO()
-        im.save(buf, "JPEG", quality=85)
-    return {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
-                                        "data": base64.b64encode(buf.getvalue()).decode()}}
+    raw = path.read_bytes()
+    kind = "image/png" if raw.startswith(b"\x89PNG") else "image/jpeg" if raw.startswith(b"\xff\xd8") else ""
+    if not kind:
+        raise ValueError("not a JPG or PNG")
+    return {"type": "image", "source": {"type": "base64", "media_type": kind, "data": base64.b64encode(raw).decode()}}
 
 
 def look(pkg: Package, root: Path = ROOT, cfg: dict[str, Any] | None = None, client=None) -> Package:

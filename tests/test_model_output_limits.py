@@ -31,9 +31,14 @@ def test_no_model_call_has_a_limit_too_small_to_think_in():
     assert small == []
 
 
-def test_the_thumbnail_look_has_its_image_library():
-    yml = (ROOT / ".github" / "workflows" / "weekly.yml").read_text(encoding="utf-8")
-    for step in re.findall(r"run: \|\n((?:          .*\n)+)", yml):
-        if "--look" in step:
-            assert "pip install -q pillow" in step
-    assert yml.count("--look ") >= 2
+def test_the_thumbnail_look_needs_no_image_library(tmp_path, monkeypatch):
+    import base64
+    import sys
+
+    from pipeline.publish import packaging_check as pc
+    monkeypatch.setitem(sys.modules, "PIL", None)          # as on the workflows' machines
+    for raw, kind in ((b"\xff\xd8\xff\xe0jpg", "image/jpeg"), (b"\x89PNG\r\n\x1a\npng", "image/png")):
+        f = tmp_path / "thumbnail.jpg"
+        f.write_bytes(raw)
+        src = pc._image_block(f)["source"]
+        assert src["media_type"] == kind and base64.b64decode(src["data"]) == raw
