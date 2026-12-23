@@ -4222,8 +4222,7 @@
       }
     },
     "after": "2026-12-12-brk-oracle-ai-spending-openai-en#1",
-    "after_minutes": 0,
-    "held": "2026-12-22-brk-us-ai-chip-curbs-en#1 went out Tue 15:27 UTC; one clip per 20 h"
+    "after_minutes": 0
   },
   {
     "id": "2026-12-12-brk-copilot-data-deadline-ar#1",
@@ -4270,8 +4269,7 @@
       }
     },
     "after": "2026-12-12-brk-copilot-data-deadline-en#1",
-    "after_minutes": 0,
-    "held": "2026-12-22-brk-us-ai-chip-curbs-en#1 went out Tue 15:27 UTC; one clip per 20 h"
+    "after_minutes": 0
   },
   {
     "id": "2026-12-13-brk-ai-safety-insiders-lawmakers-ar#1",
@@ -4564,22 +4562,52 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-23T12:32:01Z",
+        "url": "https://youtube.com/shorts/7inC-cRSQEw",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs",
+          "Chips and data centres"
+        ],
+        "first_comment": "UgyAWcyxrLLbBfBghI54AaABAg"
       },
       "instagram": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-23T12:32:01Z",
+        "media_id": "17987310776908021",
+        "url": "https://www.instagram.com/reel/DhSoqlxyiw_/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18143117794629608"
       },
       "facebook": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-23T12:32:01Z",
+        "video_id": "1511589044400218",
+        "url": "https://www.facebook.com/reel/1511589044400218",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "TikTok test until 2026-12-28: no topic, not security/money"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-23T12:32:01Z",
+        "post": "urn:li:ugcPost:7541481175714971648",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541481175714971648",
+        "cover": "set"
       }
-    },
-    "held": "2026-12-22-brk-us-ai-chip-curbs-en#1 went out Tue 15:27 UTC; one clip per 20 h"
+    }
   },
   {
     "id": "2026-12-22-brk-us-ai-chip-curbs-en#1",
