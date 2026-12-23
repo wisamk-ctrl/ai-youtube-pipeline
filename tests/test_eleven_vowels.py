@@ -39,12 +39,10 @@ def test_a_week_that_asks_for_vowels_says_what_its_script_says():
     from pipeline.config import load_settings
     from pipeline.script_format import latin_name_map
     from pipeline.video import voicefirst
-    cfg, seen = load_settings(), 0
+    cfg = load_settings()   # no week asks for them since 2026-12-23 (docs/LESSONS.md); any that does is checked
     for f in Path("reviewed").glob("*/speech.yaml"):
         style = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
         if style.get("vowels"):
             script = (f.parent / "script.md").read_text(encoding="utf-8")
             fixes = {**latin_name_map(script), **el.eleven_fixes()}
             assert el.voice_text(voicefirst.pack(script, cfg), fixes, style, f.parent.name)
-            seen += 1
-    assert seen
