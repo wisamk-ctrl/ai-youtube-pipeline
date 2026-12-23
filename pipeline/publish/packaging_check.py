@@ -509,7 +509,7 @@ def judge(pkg: Package, cfg: dict[str, Any] | None = None, client=None) -> Packa
         client = client or budget.anthropic_client(max_retries=2)
         user = (f"Edition: {'Arabic' if pkg.language == 'ar' else 'English'}\nTitle: {pkg.title}\n"
                 f"Thumbnail A words: {pkg.thumbnail_text_a}\nThumbnail B words: {pkg.thumbnail_text_b}")
-        resp = client.messages.create(model=model, max_tokens=400, system=AI_SYSTEM,
+        resp = client.messages.create(model=model, max_tokens=8000, system=AI_SYSTEM,
                                       messages=[{"role": "user", "content": user}])
         from pipeline import usage
         usage.record("packaging_check", model, getattr(resp, "usage", None))
@@ -541,16 +541,14 @@ Name the words concerned in each "why", under 25 words."""
 
 
 def _image_block(path: Path) -> dict[str, Any]:
+    """The image as it is: thumbnails are under 2 MB, so nothing is resized and no image library is needed
+    (2026-12-23: the first version needed Pillow, which the workflows do not have, so no image was ever opened)."""
     import base64
-    import io
-    from PIL import Image
-    with Image.open(path) as im:
-        im = im.convert("RGB")
-        im.thumbnail((1280, 720))
-        buf = io.BytesIO()
-        im.save(buf, "JPEG", quality=85)
-    return {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
-                                        "data": base64.b64encode(buf.getvalue()).decode()}}
+    raw = path.read_bytes()
+    kind = "image/png" if raw.startswith(b"\x89PNG") else "image/jpeg" if raw.startswith(b"\xff\xd8") else ""
+    if not kind:
+        raise ValueError("not a JPG or PNG")
+    return {"type": "image", "source": {"type": "base64", "media_type": kind, "data": base64.b64encode(raw).decode()}}
 
 
 def look(pkg: Package, root: Path = ROOT, cfg: dict[str, Any] | None = None, client=None) -> Package:
@@ -578,7 +576,7 @@ def look(pkg: Package, root: Path = ROOT, cfg: dict[str, Any] | None = None, cli
         key = f"thumbnail_{side.lower()}_look"
         try:
             path = Path(rel) if Path(rel).is_absolute() else root / rel
-            resp = client.messages.create(model=model, max_tokens=400, system=LOOK_SYSTEM, messages=[{
+            resp = client.messages.create(model=model, max_tokens=8000, system=LOOK_SYSTEM, messages=[{
                 "role": "user", "content": [_image_block(path), {"type": "text", "text": f"Thumbnail {side}."}]}])
             from pipeline import usage
             usage.record("packaging_check", model, getattr(resp, "usage", None))

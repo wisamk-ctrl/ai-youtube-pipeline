@@ -282,7 +282,7 @@ def name_check(cands: list[str], client: Any, model: str) -> list[dict]:
     class Verdicts(BaseModel):
         names: list[Verdict]
     listing = "\n".join(f"{i + 1}. {c}" for i, c in enumerate(cands[:40]))
-    resp = client.messages.parse(model=model, max_tokens=3000, system=NAMES_SYSTEM, output_config={"effort": "low"},
+    resp = client.messages.parse(model=model, max_tokens=8000, system=NAMES_SYSTEM, output_config={"effort": "low"},
                                  output_format=Verdicts, messages=[{"role": "user", "content": listing}])
     usage.record("x10_names", model, getattr(resp, "usage", None))
     if resp.parsed_output is None:

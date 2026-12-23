@@ -103,13 +103,18 @@ def _opts(cfg: dict[str, Any]) -> dict[str, Any]:
 
 
 def _ask(client: Any, model: str, effort: str, system: str | None, prompt: str) -> str:
-    kw: dict[str, Any] = {"model": model, "max_tokens": 4000, "output_config": {"effort": effort},
+    # 16000, not 4000: thinking counts against the limit. At 4000 none of the 26 saved verdicts was complete: two were
+    # empty and none reached all five sections (audit 2026-12-23).
+    kw: dict[str, Any] = {"model": model, "max_tokens": 16000, "output_config": {"effort": effort},
                           "messages": [{"role": "user", "content": prompt}]}
     if system:
         kw["system"] = system
     resp = client.messages.create(**kw)
     usage.record("council", model, getattr(resp, "usage", None))
-    return "".join(b.text for b in resp.content if getattr(b, "type", "") == "text").strip()
+    text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text").strip()
+    if text and getattr(resp, "stop_reason", "") == "max_tokens":     # never pass a cut-off answer off as a whole one
+        text += "\n\n⚠️ This answer was cut off by the length limit."
+    return text
 
 
 def _safe(fn, *a) -> tuple[str, str]:
