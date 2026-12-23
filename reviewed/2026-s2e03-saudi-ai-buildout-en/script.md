@@ -145,7 +145,7 @@ Data centre size is measured in power, in megawatts and gigawatts. In short, a g
 [Pause]
 [Visual: source f7e66de6d9]
 In May 2025, NVIDIA and HUMAIN announced AI factories of up to 500 megawatts.
-[Visual: stock huge data center hall aerial]
+[Visual: title AI factory: a data centre built to run AI]
 An AI factory is NVIDIA's name for a data centre built to run AI.
 [Visual: stock rows of GPU servers in a data hall]
 They would run on several hundred thousand NVIDIA GPUs over five years.
@@ -309,7 +309,7 @@ It had announced pieces, though: 23 billion dollars for technology partnerships,
 And a venture fund of 10 billion dollars, meaning money invested in young companies in exchange for a stake.
 [Visual: title Term sheet: the main terms, on paper]
 The Aramco stake shows how long a deal takes to go from paper to done.
-[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
+[Visual: title October 2025: PIF and Aramco sign a term sheet]
 In October 2025, PIF and Aramco signed a non-binding term sheet. [Pause]
 [Visual: title Non-binding: either side can still walk away]
 A term sheet sets out a deal's main terms. Non-binding means either side could still walk away.
@@ -389,7 +389,7 @@ The other half is models and people.
 
 [Visual: title Who builds and runs the models]
 Here, the question is who builds and runs the models. [Pause]
-[Visual: stock neural network connections animation]
+[Visual: number 7 billion parameters | ALLaM 7B, the public version]
 Take ALLaM 7B, the public version with seven billion parameters, a rough measure of a model's size.
 [Visual: source 0fbaf8ce67]
 Notice where it lives. It was built at SDAIA's research centre, yet its public model page sits under HUMAIN's name.
@@ -492,7 +492,7 @@ The consultancy Alvarez and Marsal estimates about 12 watts of data centre capac
 Watts per person is total data-centre power divided by population. It lets countries of very different sizes be compared.
 [Visual: title About four times as much per person]
 That's about four times as much per person in the UAE.
-[Visual: stock data center construction in the desert]
+[Visual: title Saudi capacity: growing from an earlier stage]
 So Saudi capacity is growing from an earlier stage.
 
 [Pause]

@@ -85,7 +85,7 @@ Training sites of 100 megawatts and above follow available power.
 [Visual: stock busy city center traffic at night]
 Work that needs fast answers stays near major cities. [Pause]
 
-[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
+[Visual: stock macro across phone glass, chat text, black gold pen]
 That second kind of work has a name: inference. It means using a trained model to answer.
 Every time someone asks a chatbot a question, that is inference.
 [Visual: list Two kinds of AI site | Training follows power | Inference follows people]
@@ -112,7 +112,7 @@ Now to the biggest single plan in the region, in Abu Dhabi.
 Stargate UAE was announced on 22 May 2025.
 [Visual: title Stargate's first deployment outside the US]
 OpenAI called it the first international deployment of Stargate, its programme of very large AI data centres. [Pause]
-[Visual: stock chips linked by beams of gold light]
+[Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
 The company describes the project as a 1-gigawatt cluster, a group of AI computing buildings working together. [Pause]
 
 [On-Screen Text: 200 MW inside 1 GW Stargate UAE inside 5 GW UAE-US AI Campus]
@@ -127,7 +127,7 @@ It says the campus will be powered by nuclear, solar and natural gas. [Pause]
 [Visual: list Who does what | Builds: G42, through Khazna | Operates: OpenAI and Oracle]
 Who does what? According to the same group, it builds the cluster through its company Khazna Data Centers.
 OpenAI and Oracle operate it.
-[Visual: stock low glide over chip surface, gold cores lighting]
+[Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 NVIDIA, the chipmaker, supplies AI computing systems called Grace Blackwell GB300.
 [Visual: stock macro patch cords, one pulse stopped at an inline filter]
 Cisco provides security and networking, and SoftBank is a partner.
@@ -138,7 +138,7 @@ Cisco provides security and networking, and SoftBank is a partner.
 The split between building and operating is worth a moment.
 [Visual: stock engineers commissioning electrical equipment in a new data hall]
 The builder delivers the shell: the land, the power connection, the cooling and the halls.
-[Visual: stock GPU server racks close-up, violet and gold]
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 The operator runs the computers inside and sells the computing to customers. [Pause]
 
 [Visual: number 200 megawatts | First stage of Stargate UAE]
@@ -197,7 +197,7 @@ It is part of the 15.2 billion dollars Microsoft says it is investing in the UAE
 
 [Visual: title Due online before the end of 2026]
 The company said in November 2025 that this capacity should start coming online before the end of 2026.
-[Visual: stock exploded isometric tower of four slabs, gold cables]
+[Visual: title Sovereign cloud services in the UAE]
 It also said it strengthens its "sovereign cloud services" in the UAE. We come back to that term later. [Pause]
 
 [Visual: source d9c3043a1f]
@@ -206,7 +206,7 @@ Buildings also need people. Microsoft says it has committed to skill one million
 [Visual: number 544 million dollars | Microsoft and du hyperscale facility, Dubai (Knight Frank)]
 In Dubai, Knight Frank notes a hyperscale facility worth 544 million dollars, announced by Microsoft and du, the telecoms operator.
 
-[Visual: stock data center server racks, blue light, animation]
+[Visual: stock glass order wall filling with gold allocation bars, trading hall]
 How tight is the market?
 [Visual: number 376 megawatts | UAE live capacity, October 2025 (Knight Frank)]
 In October 2025, UAE live capacity had passed 376 megawatts. [Pause]
@@ -334,7 +334,7 @@ O2 Global Energy will develop 400 megawatts of solar with battery storage.
 The batteries matter because the sun sets, and an AI data centre runs all night. [Pause]
 [Visual: number 3 billion dollars | Initial investment, Salalah AI data centre]
 The consortium puts the initial investment at 3 billion dollars.
-[Visual: stock layered technology stack animation, chips and data centers]
+[Visual: stock small edge box, 2U server and big GPU chassis on bench]
 And Mubbadrah's chief executive made a point many people miss. Servers and chips, he said, are typically provided by tenants, as an extra investment.
 [Visual: title Building and power first. Chips on top.]
 So the price of the building and the power is only part of the bill.
@@ -421,22 +421,22 @@ It also says its modular building method reduces the use of drinking water.
 All of this assumes the buildings stay standing. This year, that was tested. [Pause] Then came the strikes. [Pause] In March 2026, AWS said two of its UAE facilities were "directly struck" by drones.
 [Visual: title Physical impacts in Bahrain]
 A strike near a Bahrain facility also caused physical impacts.
-[Visual: stock server hall with one dark row of racks]
+[Visual: title Fires set off sprinklers, which damaged equipment]
 Fires set off sprinklers, which damaged equipment. [Pause]
 
 [Visual: title Availability zone: separate data centres in a region]
 To understand the damage, you need one term. An availability zone is a separate group of data centres within a region.
-[Visual: stock three data centers linked by bridges of light]
+[Visual: stock endless archive hall, cyan pulses run toward gold]
 Clouds spread copies across zones, so losing one should not lose your data. [Pause]
 
 [Visual: source d7c53a0530]
 According to AWS updates reported by The Register, one UAE zone was hit and the disruption spread to a second.
-[Visual: stock network traffic jamming at a gateway ring]
+[Visual: stock close-up of code on a monitor, one line marked gold]
 The company said customers of S3, its main storage service, were seeing high failure rates. [Pause]
 
 [Visual: title AWS statement, September 2026]
 In September 2026, the company said it could not restore data held only in one UAE zone.
-[Visual: stock office tower at night, floors going dark]
+[Visual: title Bahrain: more damage than the design allows for]
 In Bahrain, it said the damage exceeded what its services spread across several zones are designed to withstand. [Pause]
 
 [Visual: number early 2027 | AWS's promised update on Bahrain]
@@ -463,7 +463,7 @@ So what does all this mean if you run a business here?
 
 [Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
 Local cloud regions bring two promises.
-[Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
+[Visual: title Local data residency: your data stays in the country]
 Microsoft describes them as "local data residency," meaning your data stays in the country, and "low-latency access." [Pause]
 [Visual: number 3 availability zones | Microsoft's Saudi Arabia East region]
 The company said its Saudi Arabia East region would have three availability zones.
@@ -515,7 +515,7 @@ In the report's figures, the planned number is far larger than the live one. Onl
 
 [Visual: title Residency versus resilience]
 There is a tension here. Residency rules ask you to keep data in the country. [Pause]
-[Visual: stock dotted globe, gold Gulf hubs, arcs fanning outward]
+[Visual: stock armoured subsea fibre cable on Gulf seabed, cyan pulse]
 After the strikes, AWS advised customers to back up data and consider moving workloads to other regions.
 [Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 Every regulated business has to square those two.
@@ -531,7 +531,7 @@ This next part is my personal view, and nothing here is investment advice.
 I've worked in this region's technology business for most of my career, and I'm proud to see the Gulf become a place where serious AI computing gets built. [Pause]
 [Visual: title "In the country" is not "in a safe place"]
 Here is what I take from 2026. "In the country" is not the same as "in a safe place."
-[Visual: stock data center corridor, blue light]
+[Visual: stock long data center corridor with server racks]
 A local cloud region is the starting line, not the finish line. [Pause]
 [Visual: title One zone: a single point of failure]
 If your systems live in one zone, that zone is a single point of failure.
@@ -539,7 +539,7 @@ If your systems live in one zone, that zone is a single point of failure.
 Spreading critical systems across zones and regions costs money.
 [Visual: title Less than the cost of rebuilding trust]
 In my experience, it costs far less than rebuilding customers' trust. [Pause]
-[Visual: stock empty boardroom table, dark blue light]
+[Visual: title If one building goes dark, does your business keep running?]
 So the question for every board is simple: if one building goes dark, does your business keep running?
 
 [Section: The bottom line]

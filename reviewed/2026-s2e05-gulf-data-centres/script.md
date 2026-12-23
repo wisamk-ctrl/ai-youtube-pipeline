@@ -85,7 +85,7 @@
 [Visual: stock busy city center traffic at night]
 والشغل اللي بدّه جواب سريع بيضل قريب من المدن الكبيرة. [Pause]
 
-[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
+[Visual: stock macro across phone glass, chat text, black gold pen]
 والنوع التاني من الشغل إله اسم: تشغيل الموديل. يعني نستخدم موديل متدرّب عشان يجاوب.
 كل مرة حدا بيسأل شات بوت سؤال، هاد تشغيل الموديل.
 [Visual: list نوعان من المواقع | التدريب يتبع الكهرباء | التشغيل يتبع الناس]
@@ -112,7 +112,7 @@
 ستارغيت الإمارات أُعلن عنه باتنين وعشرين أيار، [Pause] سنة 2025.
 [Visual: title أول مشروع لـStargate خارج أمريكا]
 وأوبن إيه آي سمّته أول مشروع لستارغيت برّا أمريكا، وستارغيت هو برنامجها للداتا سنترز الضخمة جداً. [Pause]
-[Visual: stock chips linked by beams of gold light]
+[Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
 والشركة بتوصف المشروع إنه مجموعة حوسبة بغيغاواط واحد: بنايات حوسبة كتير بتشتغل مع بعض. [Pause]
 
 [On-Screen Text: 200 ميغاواط داخل ستارغيت الإمارات (1 غيغاواط) داخل مشروع الإمارات وأمريكا للذكاء الاصطناعي (5 غيغاواط)]
@@ -128,7 +128,7 @@
 طيب، مين بيعمل شو؟ حسب المجموعة نفسها، هي بتبني ستارغيت الإمارات عن طريق شركتها خزنة للداتا سنترز{Khazna Data Centers}.
 [Visual: title التشغيل: OpenAI وOracle]
 وأوبن إيه آي وأوراكل{Oracle} بيشغّلوه.
-[Visual: stock low glide over chip surface, gold cores lighting]
+[Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 وإنفيديا{NVIDIA}، شركة الشرايح، بتورّد أنظمة حوسبة للذكاء الاصطناعي اسمها غريس بلاكويل{Grace Blackwell}.
 [Visual: stock macro patch cords, one pulse stopped at an inline filter]
 وسيسكو{Cisco} عليها الأمن والشبكات، وسوفت بانك{SoftBank} شريك.
@@ -139,7 +139,7 @@
 والفرق بين اللي بيبني واللي بيشغّل بيستاهل نوقف عنده شوي.
 [Visual: stock engineers commissioning electrical equipment in a new data hall]
 اللي بيبني بيسلّم الهيكل: الأرض، وخط الكهربا، والتبريد، والقاعات.
-[Visual: stock GPU server racks close-up, violet and gold]
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 واللي بيشغّل بيدير الكمبيوترات اللي جوّا، وبيبيع قوة الحوسبة للزباين. [Pause]
 
 [Visual: number 200 ميغاواط | أول مرحلة من ستارغيت الإمارات]
@@ -198,7 +198,7 @@
 
 [Visual: title تشغيل متوقّع قبل نهاية 2026]
 والشركة قالت بتشرين التاني 2025، [Pause] إنه هالقدرة المفروض تبلّش تشتغل قبل آخر 2026. ولحد نص كانون الأول، ولا مصدر من اللي فحصناهم أكّد إنها اشتغلت.
-[Visual: stock exploded isometric tower of four slabs, gold cables]
+[Visual: title خدمات سحابية سيادية في الإمارات]
 وقالت كمان إنها بتقوّي "خدمات الكلاود السيادية" تبعها بالإمارات. ورح نرجع لهالمصطلح بعدين. [Pause]
 
 [Visual: source d9c3043a1f]
@@ -207,7 +207,7 @@
 [Visual: number 544 مليون دولار | منشأة ضخمة لمايكروسوفت ودو في دبي (Knight Frank)]
 وبدبي، نايت فرانك بتذكر منشأة ضخمة بقيمة خمسمية وأربعة وأربعين مليون دولار، أعلنت عنها مايكروسوفت ودو{du}، شركة الاتصالات.
 
-[Visual: stock data center server racks, blue light, animation]
+[Visual: stock glass order wall filling with gold allocation bars, trading hall]
 طيب، قديش السوق مزحوم؟
 [Visual: number 376 ميغاواط | القدرة العاملة في الإمارات، تشرين الأول 2025 (Knight Frank)]
 وبتشرين الأول 2025، [Pause] القدرة الشغّالة بالإمارات تعدّت تلاتمية وستة وسبعين ميغاواط. [Pause]
@@ -335,7 +335,7 @@
 والبطاريات مهمة لأنه الشمس بتغيب، والداتا سنتر تبع الذكاء الاصطناعي شغّال طول الليل. [Pause]
 [Visual: number 3 مليارات دولار | الاستثمار الأولي، مركز بيانات صلالة للذكاء الاصطناعي]
 والتحالف بيحط الاستثمار الأولي بتلات مليارات دولار.
-[Visual: stock layered technology stack animation, chips and data centers]
+[Visual: stock small edge box, 2U server and big GPU chassis on bench]
 والرئيس التنفيذي للشركة العُمانية حكى نقطة كتير ناس بتفوتهم. قال إنه السيرفرات والشرايح عادةً بيجيبها المستأجرين، يعني استثمار زيادة عليهم.
 [Visual: title البناء والكهرباء أولاً. والشرائح فوقهما.]
 يعني سعر البناية والكهربا جزء بس من الفاتورة.
@@ -422,22 +422,22 @@
 وكل هاد على فرض إنه البنايات بتضل واقفة. وهالسنة، هالفرض انحطّ عالمحك. [Pause] وبعدين إجت الضربات. [Pause] بآذار 2026، إيه دبليو إس قالت إنه منشأتين إلها بالإمارات "انضربوا مباشرة" بطيارات مسيّرة.
 [Visual: title أضرار مادية في البحرين]
 وقالت كمان إنه ضربة قريبة من منشأة إلها بالبحرين سبّبت أضرار مادية.
-[Visual: stock server hall with one dark row of racks]
+[Visual: title الحرائق شغّلت رشاشات المياه فتضررت المعدات]
 وحسب الشركة، الحرايق شغّلت رشّاشات المي، والرشّاشات خرّبت معدّات. [Pause]
 
 [Visual: title الزون (Availability Zone): مراكز بيانات منفصلة داخل المنطقة السحابية]
 وعشان نفهم الضرر، بدنا مصطلح واحد. كل منطقة كلاود مقسومة لكذا زون. والزون هو مجموعة داتا سنترز منفصلة عن الباقي، جوّا منطقة الكلاود.
-[Visual: stock three data centers linked by bridges of light]
+[Visual: stock endless archive hall, cyan pulses run toward gold]
 والكلاود بيوزّع نسخ على أكتر من زون، فإذا راح واحد، المفروض ما تروح بياناتك. [Pause]
 
 [Visual: source d7c53a0530]
 وحسب تحديثات إيه دبليو إس اللي نقلتها ذا ريجستر{The Register}، زون واحد بالإمارات انضرب، والانقطاع امتدّ لزون تاني.
-[Visual: stock network traffic jamming at a gateway ring]
+[Visual: stock close-up of code on a monitor, one line marked gold]
 والشركة قالت إنه زباين إس ثري{S3}، خدمة التخزين الرئيسية تبعها، كانوا عم يشوفوا نسب فشل عالية. [Pause]
 
 [Visual: title بيان AWS، أيلول 2026]
 وبأيلول 2026، الشركة قالت إنها ما بتقدر ترجّع البيانات اللي كانت محفوظة بس بزون واحد بالإمارات.
-[Visual: stock office tower at night, floors going dark]
+[Visual: title البحرين: ضرر أكبر مما صُمّمت الخدمات لتحمّله]
 وبالبحرين، قالت إنه الضرر كان أكبر من اللي خدماتها الموزّعة على كذا زون مصمّمة تتحمّله. [Pause]
 
 [Visual: number أوائل 2027 | التحديث الذي وعدت به AWS بشأن البحرين]
@@ -464,7 +464,7 @@
 
 [Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
 مناطق الكلاود المحلية بتيجي بوعدين.
-[Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
+[Visual: title توطين محلي للبيانات: بياناتك تبقى داخل البلد]
 مايكروسوفت بتوصفها إنها "توطين محلي للبيانات"، يعني بياناتك بتضل جوّا البلد، و"وصول بتأخير قليل". [Pause]
 [Visual: number 3 زونات | منطقة مايكروسوفت شرق السعودية]
 والشركة قالت إنه منطقة شرق السعودية تبعها رح يكون فيها تلات زونات.
@@ -516,7 +516,7 @@
 
 [Visual: title توطين البيانات أم الصمود؟]
 وفي هون شد بين شغلتين. قوانين توطين البيانات بتطلب منك تخلّي بياناتك جوّا البلد. [Pause]
-[Visual: stock dotted globe, gold Gulf hubs, arcs fanning outward]
+[Visual: stock armoured subsea fibre cable on Gulf seabed, cyan pulse]
 وبعد الضربات، إيه دبليو إس نصحت زباينها ياخدوا نسخ احتياطية من بياناتهم، ويفكّروا ينقلوا شغلهم لمناطق كلاود تانية.
 [Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 وكل شركة عليها رقابة مضطرّة توفّق بين الاتنين. وإنتو، كيف بتوفّقوا بيناتهم؟
@@ -532,7 +532,7 @@
 اشتغلت أغلب عمري ببزنس التكنولوجيا بهالمنطقة، وأنا فخور إني أشوف الخليج صار مكان بتنبنى فيه حوسبة ذكاء اصطناعي جدّية. [Pause]
 [Visual: title «داخل البلد» ليس «في مكان آمن»]
 وهاد اللي طلعت فيه من 2026: "جوّا البلد" مش نفس "بمكان آمن".
-[Visual: stock data center corridor, blue light]
+[Visual: stock long data center corridor with server racks]
 منطقة الكلاود المحلية هي خط البداية، مش خط النهاية. [Pause]
 [Visual: title زون واحد: نقطة إخفاق وحيدة]
 إذا أنظمتك كلها بزون واحد، هاد الزون نقطة ضعف، إذا وقع بيوقع كل إشي.
@@ -540,7 +540,7 @@
 وتوزيع الأنظمة المهمة على كذا زون وكذا منطقة كلاود بيكلّف مصاري.
 [Visual: title أقلّ كلفة من استعادة ثقة العملاء]
 بس من خبرتي، بيكلّف أقل بكتير من إنك ترجّع ثقة زباينك. [Pause]
-[Visual: stock empty boardroom table, dark blue light]
+[Visual: title إذا انطفأ مبنى واحد، هل يستمر عملك؟]
 فالسؤال لكل مجلس إدارة بسيط: إذا بناية وحدة انطفت، شغلك بيضل ماشي؟
 
 [Section: الخلاصة]
