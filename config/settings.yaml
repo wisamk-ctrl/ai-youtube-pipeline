@@ -712,6 +712,7 @@ post:
 # when a model id changes: the cost in the review issue is only as right as these. cache_write is the 5-minute
 # write, cache_write_1h the 1-hour one. Haiku's prices are for prompts up to 100,000 tokens (ours are far below).
 pricing:
+  claude-opus-5-6:   {input: 4,    output: 20,  cache_read: 0.20, cache_write: 5,     cache_write_1h: 8}   # read 2026-12-23; used by the script test only
   claude-opus-5-5:   {input: 4,    output: 20,  cache_read: 0.20, cache_write: 5,     cache_write_1h: 8}
   claude-sonnet-5-5: {input: 2,    output: 10,  cache_read: 0.10, cache_write: 2.50,  cache_write_1h: 4}
   claude-haiku-5-5:  {input: 0.10, output: 0.50, cache_read: 0.01, cache_write: 0.125, cache_write_1h: 0.20}
