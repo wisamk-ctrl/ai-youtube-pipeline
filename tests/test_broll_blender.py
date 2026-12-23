@@ -63,6 +63,14 @@ def test_assembly_publishes_to_broll_v3_and_one_job_records_the_catalogue():
     assert jobs["record"]["needs"] == ["plan", "assemble"]
 
 
+def test_the_recording_starts_from_main_as_it_is_now():
+    """2026-12-22: the consent form's run was queued while the phone clip rendered. Its record job checked out the
+    commit it was queued on, from before the phone clip's entry, so its catalogue conflicted with main three times
+    and the finished master was left out of the library."""
+    out = [s for s in wf()["jobs"]["record"]["steps"] if str(s.get("uses", "")).startswith("actions/checkout@")]
+    assert len(out) == 1 and out[0]["with"]["ref"] == "main"
+
+
 def test_the_health_check_watches_it():
     doc = yaml.safe_load((WF.parent / "health.yml").read_text(encoding="utf-8"))
     assert "broll-blender" in doc[True]["workflow_run"]["workflows"]
