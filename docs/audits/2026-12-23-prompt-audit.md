@@ -21,7 +21,7 @@ settings) 3 · for the founder to decide 6.
 | # | Where | What is wrong | Evidence | Action |
 |---|---|---|---|---|
 | 1 | `council.py` `_ask` | 4,000 output tokens, thinking included | None of 26 saved verdicts is complete; W51's is empty | Fixed in PR #478 |
-| 2 | `weekly.yml`, `packaging_check.py` | The thumbnail look (#457) never opened an image: no Pillow in the step, and 400 tokens to answer in | Four run logs of 23 Dec: "No module named 'PIL'" | Fixed in PR #478 |
+| 2 | `weekly.yml`, `packaging_check.py` | The thumbnail look (#457) never opened an image: no Pillow in the step, and 400 tokens to answer in | Two run logs of 23 Dec: "No module named 'PIL'" | Fixed in PR #478 |
 | 3 | `prompts.py` editor | "Include at least one" story from Africa and Türkiye, against "No quota" | Both reach the same call | Rewrite: no quota |
 | 4 | `lessons_editorial.md` "English stays English" (19 Nov) | Write names in Latin, against Arabic with the Latin in braces (6 Dec, style guide §3) | W51 has 60 braced names; the critic marks bare Latin down | Rewrite to the 6 Dec rule |
 | 5 | Writer prompt, style guide §4, critic rubric | Soft signposts («هلّأ نروح عالوكلاء») are asked for; since 19 Dec they are not enough | W51 opens each story «الخبر الأول: …» | Rewrite to the numbered line |
