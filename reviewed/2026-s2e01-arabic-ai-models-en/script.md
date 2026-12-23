@@ -531,7 +531,7 @@ Three things to remember.
 
 [Visual: title 1. Arabic is hard for AI]
 First, Arabic is hard for AI.
-[Visual: stock lines of code on a dark screen]
+[Visual: stock macro across phone glass, chat text, black gold pen]
 There's little data, many dialects, mixed languages, and tokenisers built for English. [Pause]
 
 [Visual: title 2. Different roads]

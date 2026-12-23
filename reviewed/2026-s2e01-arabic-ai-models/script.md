@@ -531,7 +531,7 @@
 
 [Visual: title 1. العربية صعبة على الذكاء الاصطناعي]
 أولاً، العربي صعب عالذكاء الاصطناعي.
-[Visual: stock lines of code on a dark screen]
+[Visual: stock macro across phone glass, chat text, black gold pen]
 البيانات قليلة، واللهجات كتير، واللغات مخلوطة، والتوكنايزرات معمولة للإنجليزي. [Pause]
 
 [Visual: title 2. طرق مختلفة]

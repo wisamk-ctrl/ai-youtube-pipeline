@@ -171,7 +171,7 @@
 
 [Visual: source 8cf58f0536]
 الكويت اختارت الشراكة. بآذار 2025، [Pause] مايكروسوفت وقّعت شراكة استراتيجية مع حكومة الكويت. والتوقيع كان عن طريق الجهاز المركزي لتكنولوجيا المعلومات، وسيترا{CITRA}، الجهة المنظّمة. [Pause]
-[Visual: stock server racks in a new cloud data center]
+[Visual: stock macro of liquid-cooled server blade, glass coolant tubes, amber and cyan]
 ومايكروسوفت قالت إنها ناوية تبني هناك منطقة أزور{Azure} شغّالة بالذكاء الاصطناعي، يعني مجموعة داتا سنترات لمايكروسوفت جوّا البلد.
 
 [Pause]
@@ -245,7 +245,7 @@
 
 [Visual: title عُمان: قطع وطنية، قطعة قطعة]
 وسلطنة عُمان بتبني قطع وطنية إلها، قطعة قطعة.
-[Visual: stock officials meeting table]
+[Visual: stock signed contract on walnut desk, gold foil seal, black pen]
 بأيلول 2024، [Pause] أطلقت برنامج وطني للذكاء الاصطناعي، بيمشي لحد 2026.
 [Visual: number أول 50 | هدف سلطنة عُمان في مؤشر جاهزية الحكومات للذكاء الاصطناعي]
 وهدفه يحطّ السلطنة بين أول خمسين دولة بمؤشر جاهزية الحكومات للذكاء الاصطناعي. وهاد المؤشر بيقيس قديش الحكومات جاهزة للذكاء الاصطناعي.

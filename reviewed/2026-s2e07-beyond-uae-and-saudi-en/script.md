@@ -171,7 +171,7 @@ Next, three smaller Gulf states, each with a different playbook.
 
 [Visual: source 8cf58f0536]
 Kuwait chose partnership. In March 2025, Microsoft signed a strategic partnership with Kuwait's government, through its Central Agency for IT and the regulator CITRA. [Pause]
-[Visual: stock server racks in a new cloud data center]
+[Visual: stock macro of liquid-cooled server blade, glass coolant tubes, amber and cyan]
 Microsoft said it intends to build an AI-powered Azure region there, a cluster of Microsoft data centres in the country.
 
 [Pause]
@@ -245,7 +245,7 @@ The authority's chief executive described the aim as responsible, secure AI use 
 
 [Visual: title Oman: building national pieces]
 Oman is building national pieces.
-[Visual: stock officials meeting table]
+[Visual: stock signed contract on walnut desk, gold foil seal, black pen]
 In September 2024, it launched a national AI programme running to 2026.
 [Visual: number top 50 | Oman's target, Government AI Readiness Index]
 It aims to put Oman in the top 50 of the Government AI Readiness Index, which measures how prepared governments are for AI.

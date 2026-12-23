@@ -239,7 +239,7 @@
 
 [Visual: stock data center building exterior]
 الشرايح بدها مكان تقعد فيه.
-[Visual: stock desert construction site aerial]
+[Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
 فقدّيش المفروض يكبر هالإشي؟ ووين بينبنى؟ ومين بيدفع؟
 
 [On-Screen Text: قدرة مراكز البيانات في السعودية: 68 ميغاواط (2021) ← 467 ميغاواط (الربع الأول 2026)]
@@ -549,7 +549,7 @@
 
 [Visual: title 2. الأهداف مقابل الموافقات]
 تانياً: الأهداف كبيرة. المالكين بيحكوا عن تلات غيغاواط لـ2030، [Pause] والهدف المنشور قبل كان واحد فاصلة تسعة.
-[Visual: stock empty server racks in a new data center]
+[Visual: stock macro of liquid-cooled server blade, glass coolant tubes, amber and cyan]
 بس الشرايح اللي انعلن عنها أكتر بكتير من اللي انوافق عليها.
 [Visual: list سؤال البداية | أُعلن: نحو 600,000 شريحة | وُوفق: حتى 35,000]
 نرجع لسؤال البداية: قدّيش منهم شغّال فعلاً؟ [Pause] اللي انعلن عنه حوالي ستمية ألف شريحة. واللي انوافق عليه لحدّ خمسة وتلاتين ألف. [Pause]

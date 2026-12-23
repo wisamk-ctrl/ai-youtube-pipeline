@@ -235,7 +235,7 @@ Part three: power, land and money.
 
 [Visual: stock data center building exterior]
 Chips need somewhere to live.
-[Visual: stock desert construction site aerial]
+[Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
 So how big is it meant to get, where is it being built, and who pays?
 
 [On-Screen Text: Saudi data centre capacity: 68 MW (2021) → 467 MW (Q1 2026)]
@@ -543,7 +543,7 @@ Since November 2026, it's majority PIF-owned, with Aramco holding 49 per cent.
 
 [Visual: title 2. Targets versus approvals]
 Two: the targets are large. Its owners cite 3 gigawatts by 2030; [Pause] the earlier published target was 1.9.
-[Visual: stock empty server racks in a new data center]
+[Visual: stock macro of liquid-cooled server blade, glass coolant tubes, amber and cyan]
 But announced chips run far ahead of approved ones.
 [Visual: list The opening question | Announced: about 600,000 chips | Approved: up to 35,000]
 Back to the opening question: how much is actually plugged in? [Pause] Announced: about 600,000 chips. Approved: up to 35,000. [Pause]
