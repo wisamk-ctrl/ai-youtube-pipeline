@@ -32,6 +32,9 @@ gold, a signature, the pen).
 Clip 8 is made as `broll3d/passport-id-chip/` (a plain navy passport booklet with an identity card lying on it, the
 card's gold chip sharp). Of the ten briefed clips, 1 and 3 remain (the search field; shopping and delivery).
 
+**Status, 23 December.** Clip 1 is made as `broll3d/search-field-typing/` (a macro of a laptop: a question typed into a
+prompt field behind a gold caret). Clip 3 is in work as a parcel with a phone against it, not as product tiles on a screen.
+
 ## Why this batch
 - Between 12 and 17 December, ten commits replaced stock searches that found nothing: 124 replacements in
   17 episodes, 73 distinct searches. 73 of the 124 became cards (59 title, 8 list, 6 number).
