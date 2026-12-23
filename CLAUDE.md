@@ -5,8 +5,8 @@ Weekly Arabic AI-news YouTube show, «أسبوع الذكاء الاصطناعي
 ## Channel standards (founder decisions — follow them in every change)
 - **Language:** Jordanian colloquial Arabic (urban Ammani), never formal MSA. Source of truth:
   `config/style_guide.md`; the critic rubric (`config/critic_rubric.md`) enforces it.
-- **Look:** premium explainer, not a talking head. Face only at the open and the sign-off
-  (`visuals.face_mode: minimal`, 2026-11-07, because of the avatar's lip sync); no corner circle;
+- **Look:** premium explainer, not a talking head. Face at the open, each story's start and
+  the sign-off (`visuals.face_mode: openers`, 2026-11-21; short, because of the avatar's lip sync); no corner circle;
   tech/AI/computer animation is the house look (Pixabay animations, generated tech motion,
   source/number/title cards); our own generated music only, never licensed. Source of truth:
   `config/visual_standard.md`; the director pass and the shot-list check enforce it.

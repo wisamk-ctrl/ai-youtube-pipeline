@@ -5,11 +5,11 @@ tech, AI and computers"): the channel looks like a premium YouTube explainer, no
 This file is the single source of truth. The director pass reads it on every run and the
 shot-list check enforces its numbers. Change it here only.
 
-## Screen time (minimal-face mode — founder, 2026-11-07)
-- **The face is on screen only at the open and at the sign-off** (`visuals.face_mode: minimal`,
-  up to `face_keep_seconds`, 8 s, at each end). Lip sync is visible on a full-frame face, so the
-  face is kept to where it earns trust: the greeting and the goodbye. Everywhere else a visual is
-  on screen with the presenter's voice over it.
+## Screen time (openers mode — founder, 2026-11-21)
+- **The face is on screen at the open, at each story's start and at the sign-off** (`visuals.face_mode: openers`,
+  about 8 s at most each time), and for the host's view and the question beats (founder 2026-11-29). Lip sync is
+  visible on a full-frame face, so each appearance is short. Everywhere else a visual is on screen with the
+  presenter's voice over it.
 - The old 10–20 % face share (`visuals.face_share`) applies only when `face_mode` is `normal`.
 - **No single visual shot longer than 12 seconds**: a long passage gets several visuals in a row.
 - **No card holds still longer than 5 seconds** (`visuals.max_card_seconds`): a longer source, number
@@ -22,12 +22,12 @@ shot-list check enforces its numbers. Change it here only.
 
 ## When the face is on screen (full frame)
 - The cold open's first sentence, and the greeting.
+- Each story's start, «رأي وسام» / "Wissam's view", and the question beats.
 - The sign-off.
-- Nowhere else: a `[Face]` marker mid-episode becomes a visual from the house stock queries.
 
 ## The presenter's presence elsewhere
-- The voice carries the presence. The first sentence of each story and every «ليش بيهمّنا؟» answer
-  are the presenter's voice over a visual (the `[Corner: …]` markers, rendered full-screen).
+- The voice carries the presence. Every «ليش بيهمّنا؟» answer
+  is the presenter's voice over a visual (the `[Corner: …]` markers, rendered full-screen).
 
 ## Sound and the sting
 - The intro sting (`assets/intro_sting.mp4`, our own code-rendered sting) plays after the cold open.

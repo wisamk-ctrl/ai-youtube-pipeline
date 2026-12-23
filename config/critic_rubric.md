@@ -33,7 +33,6 @@ Each one names a rule below; count it under that rule only if the quoted script 
 - MINOR: the question to the audience is missing or comes after the greeting.
 - MINOR: the hook (everything before the greeting) exceeds 45 spoken words.
 - MINOR: the hook carries more than one story, one number or one question.
-- Not a defect: a pause placed before a number, even mid-sentence; that is the house style (§4).
 - MAJOR: the host's introduction is missing right after the hook, comes before the hook, or appears again later
   (founder 2026-11-29: the hook first, then the introduction once, in the channel's own wording, then the first
   story; the introduction is never a defect for coming before the first story).
@@ -55,10 +54,10 @@ Each one names a rule below; count it under that rule only if the quoted script 
 - MINOR: [Pause 2s] used inside a segment rather than between segments.
 - MINOR: three consecutive sentences under 6 words, or three over 20.
 - MINOR: a pause between a one-letter preposition and its number («لـ [Pause] خمس سنين»; right: «[Pause] لخمس سنين»).
-- Not a defect: a pause between a verb and its subject or object when the pause precedes a number.
+- MINOR: a pause between a sentence and its number («مجموعها [Pause] 6 تريليون»); the pause goes before the sentence.
 
 ## flow — signposts and transitions
-- MAJOR: a segment starts with no spoken transition (§4 list or equivalent).
+- MAJOR: a story starts without a spoken line that names it and its number («الخبر التالت: …», §4).
 - MAJOR: a story appears in two segments without a cross-reference.
 - MAJOR: no «خلاصة الأسبوع» segment before the outro, or one that brings a new fact or figure (playbook, founder 2026-11-23).
 - MINOR: a deep story moves from the reported fact to the analysis with no spoken line marking the switch.
