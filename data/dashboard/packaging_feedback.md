@@ -6,13 +6,13 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
-- Neel Nanda Quits Google DeepMind (168)
+- Neel Nanda Quits Google DeepMind (169)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
 - Anthropic Blocks AI Research (96)
 
 Drew the least:
-- Congress Curbs AI Chip Exports (15)
+- Mira Lab: Testing Government Agents in Public (16)
 - جي42 تكمل أول مرحلة 200 ميغاواط (11)
 - Jensen Huang's Pay Cut to $1 (10)
 - G42 Completes First 200MW Phase (3)
@@ -28,12 +28,12 @@ Watched furthest (average share viewed):
 
 ## Episodes (8 with retention data)
 
-- Why Anthropic Is Delaying Its Next AI Model: 231 views, 32% viewed on average, +0 subscribers
+- Why Anthropic Is Delaying Its Next AI Model: 235 views, 32% viewed on average, +0 subscribers
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 153 views, 28% viewed on average, +0 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 133 views, 26% viewed on average, +0 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 43 views, 13% viewed on average, +1 subscribers
 - لماذا أجّلت أنثروبيك نموذجها القادم؟: 31 views, 12% viewed on average, +0 subscribers
-- What Is Sovereign AI? Why the Gulf Wants Its Own: 30 views, 14% viewed on average, +0 subscribers
+- What Is Sovereign AI? Why the Gulf Wants Its Own: 31 views, 14% viewed on average, +0 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 24 views, 25% viewed on average, +0 subscribers
 - UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 20 views, 4% viewed on average, +0 subscribers
 
