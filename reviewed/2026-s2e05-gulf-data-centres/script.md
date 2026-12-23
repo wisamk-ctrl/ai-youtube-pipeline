@@ -137,7 +137,7 @@
 
 [Visual: title البناء غير التشغيل]
 والفرق بين اللي بيبني واللي بيشغّل بيستاهل نوقف عنده شوي.
-[Visual: stock engineers commissioning electrical equipment in a new data hall]
+[Visual: list ماذا يسلّم من يبني؟ | الأرض | خط الكهرباء | التبريد | القاعات]
 اللي بيبني بيسلّم الهيكل: الأرض، وخط الكهربا، والتبريد، والقاعات.
 [Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 واللي بيشغّل بيدير الكمبيوترات اللي جوّا، وبيبيع قوة الحوسبة للزباين. [Pause]
