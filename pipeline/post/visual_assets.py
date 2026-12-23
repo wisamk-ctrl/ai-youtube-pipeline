@@ -1818,10 +1818,10 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                 if hit.exists() and hit.stat().st_size > 0 and long_enough(meta_f, need):
                     meta = json.loads(meta_f.read_text(encoding="utf-8"))
                     # a kept fallback (no clip id, no credit) is made again: the house budget may now pick otherwise;
-                    # so is an unpinned leader's photo from before the pin-only rule
+                    # so is an unpinned person's photo from before the pin-only rule
                     from pipeline.post.photos import needs_pin, pinned as _pinned
                     subj = photo_parts(s.payload)[0] if s.kind == "photo" else ""
-                    stale = bool(subj) and needs_pin(subj) and not subj.startswith("File:") and not _pinned(subj)
+                    stale = needs_pin(subj) and not _pinned(subj)
                     # a stock pick made under older footage rules is chosen again (2026-11-30: cartoon students and a
                     # chalkboard came back from the cache after the NEVER words were added)
                     stale = stale or (s.kind == "stock" and meta.get("rules") != STOCK_RULES)
@@ -1932,11 +1932,13 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     subject, who, role = photo_parts(s.payload)
                     exact = subject.startswith(("File:", "Local:"))
                     avoid = set() if exact else used_elsewhere(ROOT / "data" / "photos_used.json", out_dir.name)
-                    if needs_pin(subject) and not exact and not pinned(subject):
-                        # a head of state or royal is never a search pick (W48: the Crown Prince shown as his father)
+                    if needs_pin(subject) and not pinned(subject):
+                        # a person is never a search pick (W48: the Crown Prince shown as his father; 2026-12-23: two
+                        # strangers under a Google lead's name)
                         s.notes.append(f"{subject}: no hand-checked photo pinned; name card instead")
-                        log.warning("Shot %d (photo %s): no hand-checked photo pinned; name card instead", n, subject[:60])
-                        page = title_html(", ".join(x for x in (who or subject, role) if x), w, h, theme)
+                        log.warning("Shot %d (photo %s): no hand-checked photo in config/photo_pins.yaml; name card instead",
+                                    n, subject[:60])
+                        page = title_html(photo_card_text(s.payload, lang, arabic_names())[0], w, h, theme)
                         fdir = work / f"shot_{n:03d}_frames"
                         clips[n] = cached(("card", page), need, made_frames,
                                           lambda r, page=page, fdir=fdir, secs=secs, dest=dest: card_clip(

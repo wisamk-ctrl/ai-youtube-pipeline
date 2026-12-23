@@ -163,7 +163,15 @@ def test_heads_of_state_and_royals_need_a_hand_checked_pin():
     for who in ("Sheikh Mohamed bin Zayed Al Nahyan", "Sheikh Tahnoon bin Zayed", "Mohammed bin Salman",
                 "Crown Prince Mohammed bin Salman", "Sheikh Hamdan bin Mohammed"):
         assert needs_pin(who), who
-    assert not needs_pin("Jensen Huang")
+
+
+def test_every_person_needs_a_hand_checked_photo():
+    """2026-12-23: «photo Melvin Johnson» showed two men in a vintage press photo as Google's Gemini lead."""
+    from pipeline.post.photos import needs_pin
+    for who in ("Melvin Johnson", "Jensen Huang", "Dario Amodei", "Sam Altman"):
+        assert needs_pin(who), who
+    for other in ("NVIDIA headquarters", "File:Brad Smith 2023.jpg", "Local:wissam.jpg", ""):
+        assert not needs_pin(other), other
 
 
 def test_a_pin_matches_the_name_however_it_is_styled(tmp_path):

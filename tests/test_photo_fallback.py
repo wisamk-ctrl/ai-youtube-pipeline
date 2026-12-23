@@ -241,6 +241,7 @@ def test_the_four_amodei_shots_never_fall_to_an_empty_backdrop(tmp_path, monkeyp
             return None
         raise RuntimeError("429 Client Error: Too Many Requests for url: https://upload.wikimedia.org/x.jpg")
     monkeypatch.setattr(photos, "fetch_photo", refused)
+    monkeypatch.setattr(photos, "pinned", lambda who, path=None: None if photos.is_place(who) else "File:X.jpg")
     out = tmp_path / f"2026-12-11-brk-amodei-time-person-year-{lang}"
     out.mkdir()
     if lang == "ar":
@@ -262,3 +263,22 @@ def test_the_four_amodei_shots_never_fall_to_an_empty_backdrop(tmp_path, monkeyp
     warned = [r.getMessage() for r in caplog.records if r.levelno == logging.WARNING]
     assert len(warned) == 4 and all(f"Shot {k} " in warned[k] for k in range(4))
     assert "429" in warned[0] and "photo_pins.yaml" in warned[1] and "429" in warned[3]
+
+
+@needs_tools
+@pytest.mark.parametrize("lang,payload,card", [
+    ("en", "Melvin Johnson | Melvin Johnson, Gemini post-training lead", "Melvin Johnson, Gemini post-training lead"),
+    ("ar", "Melvin Johnson | ملفن جونسون, قائد التدريب اللاحق لجيميناي", "ملفن جونسون، قائد التدريب اللاحق لجيميناي")])
+def test_a_person_without_an_approved_photo_is_a_name_card_and_nothing_is_searched(tmp_path, monkeypatch, lang, payload, card):
+    """2026-12-23: the search found a photo of two strangers for this name."""
+    monkeypatch.setenv("MEDIA_CACHE", str(tmp_path / "cache"))
+    pages, asked = [], []
+    real = visual_assets.title_html
+    monkeypatch.setattr(visual_assets, "title_html", lambda text, *a, **k: (pages.append(text), real(text, *a, **k))[1])
+    monkeypatch.setattr(photos, "fetch_photo", lambda *a, **k: asked.append(a))
+    out = tmp_path / f"2026-12-23-brk-x-{lang}"
+    out.mkdir()
+    shots = [Shot("visual", "photo", payload, 0.0, 4.0)]
+    clips, credits = visual_assets.build(shots, [], {"language": lang, "visuals": {"width": 320, "height": 180, "fps": 25}}, out)
+    assert pages == [card] and asked == [] and credits == []
+    assert vc.photo_fallback(vc.records(shots, clips, [])[0]) == "card"
