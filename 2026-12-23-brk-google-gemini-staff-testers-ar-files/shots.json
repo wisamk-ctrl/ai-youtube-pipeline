@@ -16,15 +16,13 @@
  {
   "n": 2,
   "mode": "visual",
-  "kind": "photo",
-  "payload": "Melvin Johnson | ملفن جونسون, قائد التدريب اللاحق لجيميناي",
+  "kind": "title",
+  "payload": "ملفن جونسون، قائد التدريب اللاحق لجيميناي",
   "start": 5.87,
   "end": 11.6,
   "seconds": 5.73,
-  "notes": [
-   "photo: File:Gen. Marshall, right, & Melvin Johnson LCCN2016877574.jpg (Public domain)"
-  ],
-  "asset": "shot_001_photo.mp4",
+  "notes": [],
+  "asset": "716c02d9df835365bc5cb237.mp4",
   "line": "ملفن جونسون (Melvin Johnson)، اللي بيقود التدريب اللاحق لجيميناي، كشف إنهم أعادوا بناء النظام"
  },
  {
