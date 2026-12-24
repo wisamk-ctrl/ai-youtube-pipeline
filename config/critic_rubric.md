@@ -81,6 +81,7 @@ Each one names a rule below; count it under that rule only if the quoted script 
 - MAJOR: an imperative or recommendation («لازم», «عليكم», «اشتروا», «استثمروا») outside a quotation. «اشتركوا بالقناة» in the outro is not a recommendation.
 - MAJOR: a forecast stated as fact with no attribution and no conditional («رح يغيّر» rather than «ممكن يغيّر» / «في محللين شايفين»).
 - MAJOR: a vendor figure (the company's own claim about its product) or a figure from a tier-C publisher with no spoken caveat in the same sentence («حسب الشركة نفسها», «بأرقامهم هم»).
+- MAJOR: the presenter praises or criticises a named company or person from the region (Gulf, Levant, wider region), inside «رأي وسام» too; or gives his opinion on a global one outside «رأي وسام» (founder 2026-12-24). Reported facts and attributed opinions are not a defect.
 - MINOR: the regional implication is generic and could be pasted under any story (no named sector, buyer type or regulation).
 - MINOR: more than four vendor figures in one segment (one defect per segment).
 - Not a defect: an implication in the conditional («ممكن», «يمكن», «قد») or framed as a question to watch; §7 asks for attribution of *opinions*, and a hedged implication is not an opinion.
