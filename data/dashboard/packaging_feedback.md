@@ -1,4 +1,4 @@
-# What this channel's own numbers say about packaging (2026-12-23)
+# What this channel's own numbers say about packaging (2026-12-24)
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
@@ -6,10 +6,10 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
-- Neel Nanda Quits Google DeepMind (169)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
 - Anthropic Blocks AI Research (102)
+- Neel Nanda Quits Google DeepMind (98)
 
 Drew the least:
 - Mira Lab: Testing Government Agents in Public (16)
@@ -29,7 +29,7 @@ Watched furthest (average share viewed):
 
 ## Episodes (8 with retention data)
 
-- Why Anthropic Is Delaying Its Next AI Model: 253 views, 24% viewed on average, +0 subscribers
+- Why Anthropic Is Delaying Its Next AI Model: 254 views, 24% viewed on average, +0 subscribers
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 154 views, 28% viewed on average, +0 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 134 views, 25% viewed on average, +0 subscribers
 - لماذا أجّلت أنثروبيك نموذجها القادم؟: 78 views, 17% viewed on average, +0 subscribers
@@ -40,4 +40,4 @@ Watched furthest (average share viewed):
 
 ## Where views come from (28 days)
 
-- YouTube search: 465 of 3451 views (13%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 446 of 3336 views (13%). A title that names what people type (the keyword list on the review issue) is what search can find.
