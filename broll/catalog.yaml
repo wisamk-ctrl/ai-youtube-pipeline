@@ -2782,3 +2782,34 @@ clips:
   - pale amber and cool white, out of focus
   luma: 65.3
   loop_score: 0.55
+- slug: gpu-rack-status-lights
+  key: GPU server rack front, steel pull handle, green status lights
+  says: The machines behind AI are running, right now, in a rack.
+  topics:
+  - GPU servers and AI compute
+  - cloud computing
+  - data centres
+  - training and running AI models
+  - AI infrastructure spending
+  - compute shortage and demand
+  also:
+  - cloud gpu server racks with blinking status lights
+  - server rack blinking lights close up
+  avoid: A named cloud, chip or server maker shown as if this were its product (the hardware is invented); a count of GPUs
+    or racks; a line about a fault, outage or breach (the gold light is an accent, not an alarm); a line about liquid cooling,
+    a locked or secured site, a building or a long hall; a line about people at work.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/gpu-rack-status-lights.mp4
+  colours:
+  - graphite
+  - satin aluminium
+  - soft green and cool white (lights)
+  - dull copper (a few cables)
+  - '#E8A030 (one light only)'
+  luma: 58.1
+  loop_score: 1.43
