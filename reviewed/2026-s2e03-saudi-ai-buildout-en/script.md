@@ -147,7 +147,7 @@ Data centre size is measured in power, in megawatts and gigawatts. In short, a g
 In May 2025, NVIDIA and HUMAIN announced AI factories of up to 500 megawatts.
 [Visual: title AI factory: a data centre built to run AI]
 An AI factory is NVIDIA's name for a data centre built to run AI.
-[Visual: stock rows of GPU servers in a data hall]
+[Visual: stock data center servers with led lights]
 They would run on several hundred thousand NVIDIA GPUs over five years.
 [Visual: number 18,000 | GB300 chips in the first phase]
 The first phase is a supercomputer with 18,000 GB300 chips, NVIDIA's high-end AI processors.
