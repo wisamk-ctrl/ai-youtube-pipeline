@@ -293,7 +293,9 @@ One caution on that site. Reuters notes that NEOM's plans have been scaled back 
 [Pause]
 
 [Visual: title How to read the numbers]
-Here's the easiest way to read all these numbers. A megawatt target is like an airline ordering hundreds of planes. It tells you the plan. [Pause]
+Here's the easiest way to read all these numbers.
+[Visual: photo Riyadh Air Boeing 787 | Riyadh Air, a Saudi airline]
+A megawatt target is like an airline ordering hundreds of planes. It tells you the plan. [Pause]
 [Visual: title What counts: power connected, chips approved and installed]
 What counts is how many are delivered and cleared to fly: power connected, chips approved and installed. [Pause]
 [Visual: title Then: customers, such as xAI or Nebius]
@@ -334,7 +336,7 @@ Debt is arriving too.
 HUMAIN signed 2.5 billion riyals of financing with the National Infrastructure Fund, including a chip facility of about 25 megawatts. [Pause]
 [Visual: source e51ed4176f]
 The larger part, up to 1.4 billion riyals, pays for substations, transmission lines and grid connections.
-[Visual: title Before the chips: a grid connection]
+[Visual: stock high voltage substation transformers]
 That's the unglamorous part: before a single chip runs, the site has to be wired into the grid.
 [Visual: number more than 200 | plots of land held for potential data centres, per DCD]
 DCD also says HUMAIN holds more than 200 plots of land for potential data centres.
@@ -417,7 +419,9 @@ It was first announced at LEAP 2024 at 250 billion parameters, trained on public
 In February 2025, Aramco said a 70-billion-parameter version was in service. It said a one-trillion-parameter model was in development.
 [Visual: title Learns from Aramco's own operations]
 That's what makes it industrial: it learns from the company's own operations, not just from the web.
-[Visual: title Plant METABRAIN: a time-series model]
+[On-Screen Text: Plant METABRAIN | a time-series model]
+
+[Visual: stock pressure gauges on industrial pipes]
 At LEAP 2025, Aramco also introduced Plant METABRAIN, a time-series model, meaning it reads sensor measurements taken over time.
 [Visual: number 10 billion | data points Aramco collects daily, per the company]
 Aramco said it collects 10 billion data points a day. [Pause]
@@ -467,7 +471,9 @@ The same report described a programme called NTDP, worth 266 million dollars.
 It aims for 20 to 25 AI foundation models in five years, meaning large base models others can build on.
 
 [Visual: title An illustration: a start-up in Riyadh]
-Put it together from a founder's side. Picture a made-up start-up in Riyadh building an Arabic customer-service tool.
+Put it together from a founder's side.
+[Visual: photo Riyadh skyline | Riyadh, Saudi Arabia]
+Picture a made-up start-up in Riyadh building an Arabic customer-service tool.
 [Visual: stock developer downloading files to a laptop in a small office]
 It could test ALLaM 7B from its public model page, checking the licence first. Or it could use HUMAIN Chat, a finished service hosted inside the kingdom.
 [Visual: title The hiring gap: few specialists to make the tool work]
