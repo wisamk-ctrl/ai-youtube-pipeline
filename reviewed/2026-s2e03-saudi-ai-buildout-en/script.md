@@ -76,7 +76,7 @@ It also targets over 300 startups.
 Two targets get less attention: a top-10 place in open data, and top 20 in scientific contribution.
 [Visual: title Open data: government data anyone can use]
 Open data means government data published for anyone to use, from researchers to start-ups.
-[Visual: stock doctors using tablets in a modern hospital]
+[Visual: list Priority sectors | Education | Government | Healthcare | Energy | Mobility]
 Its priority sectors are education, government, healthcare, energy and mobility.
 [Visual: source d101e283f6]
 Why does this matter so much to the kingdom? Amazon, announcing its own investment, cites an estimate from the consultancy PwC.
@@ -87,7 +87,7 @@ That would be more than 40 per cent of its estimate for the whole Middle East.
 
 [Visual: stock people typing Arabic on a laptop keyboard]
 Then came Arabic AI.
-[Visual: stock neural network animation, glowing nodes]
+[Visual: title ALLaM: large language models for Arabic and English]
 NCAI developed ALLaM, a family of large language models.
 [Visual: stock endless archive hall, cyan pulses run toward gold]
 A large language model is software trained on huge amounts of text, so it can read and write.
@@ -108,7 +108,7 @@ It was launched under the Public Investment Fund, or PIF.
 CNBC notes the launch came a day before the US President's visit to the kingdom. [Pause]
 [Visual: title 13 May 2025: NVIDIA · AMD · AWS]
 The next day, 13 May, NVIDIA, AMD and AWS each announced deals with the new company.
-[Visual: generated layered stack of glowing server, cloud and network blocks rising, dark blue]
+[Visual: list HUMAIN's job: the entire AI stack | Data centres | Cloud infrastructure | Models | Applications]
 The fund says HUMAIN's job is to build the entire AI stack: data centres, cloud infrastructure, models and applications. [Pause]
 [Visual: title Chips · cloud · models · apps]
 Each of those layers is a business in its own right. NVIDIA sells chips, AWS rents cloud, OpenAI builds models.
@@ -160,7 +160,7 @@ By November 2025, that had become the 600,000 chips you heard at the start, with
 
 [Visual: number up to $10 billion | AMD and HUMAIN]
 AMD and HUMAIN said they would invest up to 10 billion dollars.
-[Visual: stock building construction site]
+[Visual: number 500 megawatts | AMD and HUMAIN's aim over five years]
 The aim is 500 megawatts over five years, at sites from Saudi Arabia to the United States.
 
 [Pause]
@@ -225,7 +225,7 @@ The next concrete step came in October 2026.
 HUMAIN announced plans with NVIDIA for around 27,000 GPUs. [Pause] The sources don't say whether these are part of the 35,000 approved. [Pause]
 [Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 The plan uses up to 84 megawatts, starting in the last quarter of 2026. [Pause]
-[Visual: stock long data center corridor with server racks]
+[Visual: title Large-scale deployment: planned from mid-2027]
 Large-scale deployment is planned from mid-2027.
 
 [Section: Power, land and money]
@@ -262,9 +262,9 @@ Further out, several outlets report about 6 gigawatts by 2034. S&P gives a range
 
 [Visual: source f4acd892cd]
 On the ground, HUMAIN broke ground in Riyadh and Dammam in August 2025.
-[Visual: stock data center under construction with steel frame]
+[Visual: gulfmap 100 megawatts planned at each site | Riyadh | Dammam]
 Each site was planned at 100 megawatts. [Pause]
-[Visual: stock construction workers at a data center site]
+[Visual: title Both expected to open in the second quarter of 2026]
 Both were expected to open in the second quarter of 2026.
 [Visual: source aa9b6ea111]
 That same month, CNBC reported the planned pace: 50 megawatts built by the fourth quarter of 2025, then 50 more each quarter into 2026.
@@ -279,7 +279,7 @@ DCD, a data-centre trade publication, reported at the time that chip delivery de
 
 [On-Screen Text: NEOM / Oxagon: HUMAIN ~100 MW, due 2028]
 
-[Visual: stock Red Sea coastline aerial]
+[Visual: gulfmap Planned: a 1.5 gigawatt AI campus | NEOM]
 On the Red Sea coast, DataVolt, a Saudi data-centre developer, plans a 1.5 gigawatt AI campus at Oxagon, in NEOM.
 [Visual: title DataVolt: 5 billion dollars for phase one]
 NEOM says DataVolt's initial investment of 5 billion dollars funds phase one, with the aim of running entirely on renewable energy.
@@ -336,7 +336,7 @@ HUMAIN signed 2.5 billion riyals of financing with the National Infrastructure F
 The larger part, up to 1.4 billion riyals, pays for substations, transmission lines and grid connections.
 [Visual: title Before the chips: a grid connection]
 That's the unglamorous part: before a single chip runs, the site has to be wired into the grid.
-[Visual: stock empty plots of desert land marked for construction]
+[Visual: number more than 200 | plots of land held for potential data centres, per DCD]
 DCD also says HUMAIN holds more than 200 plots of land for potential data centres.
 [Visual: number at least 20 billion riyals | Goldman Sachs mandate, May 2026, per Arab News]
 Earlier, in May 2026, Arab News, citing Reuters, reported that HUMAIN had hired Goldman Sachs to arrange at least 20 billion riyals. [Pause]
@@ -470,7 +470,7 @@ It aims for 20 to 25 AI foundation models in five years, meaning large base mode
 Put it together from a founder's side. Picture a made-up start-up in Riyadh building an Arabic customer-service tool.
 [Visual: stock developer downloading files to a laptop in a small office]
 It could test ALLaM 7B from its public model page, checking the licence first. Or it could use HUMAIN Chat, a finished service hosted inside the kingdom.
-[Visual: stock team working laptops]
+[Visual: title The hiring gap: few specialists to make the tool work]
 And it would meet the hiring gap the minister described: few specialists to make the tool work.
 
 [Section: Saudi and the UAE: two playbooks]
