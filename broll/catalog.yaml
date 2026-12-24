@@ -2749,3 +2749,36 @@ clips:
   - cool daylight
   luma: 139.1
   loop_score: 0.63
+- slug: wafer-inspection-light
+  key: patterned silicon wafer macro, scanning light, gold pin
+  says: Chips are made, and checked, on a silicon wafer in a cleanroom.
+  topics:
+  - chip manufacturing
+  - semiconductors
+  - AI chip supply
+  - foundries and chip factories
+  - quality control and yield
+  - advanced process nodes
+  also:
+  - semiconductor wafer in a cleanroom
+  - silicon wafer close up
+  - wafer inspection
+  avoid: A named chip maker, foundry or tool maker shown as if this were its product; a line about a particular node, yield
+    or defect (nothing is found on this wafer); people, cleanroom suits or a wide view of a factory (none is seen); finished,
+    packaged chips or graphics cards; a claim that the picture shows real inspection footage.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/wafer-inspection-light.mp4
+  colours:
+  - steel
+  - teal and green
+  - straw
+  - '#D6A02C (the notch pin only)'
+  - graphite grey
+  - pale amber and cool white, out of focus
+  luma: 65.3
+  loop_score: 0.55
