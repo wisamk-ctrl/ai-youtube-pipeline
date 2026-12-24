@@ -4,8 +4,8 @@ Data from YouTube's retention curves for our own episodes, not instructions. Use
 
 | Episode | Edition | Views | Length | 0:15 | 0:30 | 1:00 | First story starts | Watching then |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| لماذا أجّلت أنثروبيك نموذجها القادم؟ | Arabic | 84 | 16:48 | 85% | 70% | 60% | 0:27 | 70% |
-| Why Anthropic Is Delaying Its Next AI Model | English | 254 | 17:06 | 90% | 70% | 48% | 0:36 | 65% |
+| لماذا أجّلت أنثروبيك نموذجها القادم؟ | Arabic | 108 | 16:48 | 85% | 70% | 60% | 0:27 | 70% |
+| Why Anthropic Is Delaying Its Next AI Model | English | 254 | 17:06 | 92% | 70% | 48% | 0:36 | 65% |
 | Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟ | Arabic | 135 | 23:05 | 95% | 66% | 51% | 4:15 | 37% |
 | What Is Sovereign AI? Why the Gulf Wants Its Own | English | 32 | 21:46 | 83% | 40% | 33% | 4:00 | 24% |
 | الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساء | Arabic | 154 | 13:22 | 80% | 61% | 39% | 0:38 | 50% |
