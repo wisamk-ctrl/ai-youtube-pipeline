@@ -55,7 +55,7 @@ In July 2020, the National Strategy for Data and AI was approved.
 It was unveiled that October, at the first Global AI Summit in Riyadh.
 [Visual: title National enabler 2021 · Specialist 2025 · Industry leader 2030]
 SDAIA's page sets out three phases: national enabler by 2021, specialist by 2025, and industry leader by 2030. [Pause]
-[Visual: stock project timeline sticky notes on an office wall]
+[Visual: title 2026: between specialist and industry leader]
 By that timetable, 2026 sits between the second phase and the last one.
 
 [Pause]
@@ -294,7 +294,7 @@ One caution on that site. Reuters notes that NEOM's plans have been scaled back 
 
 [Visual: title How to read the numbers]
 Here's the easiest way to read all these numbers.
-[Visual: photo Riyadh Air Boeing 787 | Riyadh Air, a Saudi airline]
+[Visual: stock passenger planes at airport]
 A megawatt target is like an airline ordering hundreds of planes. It tells you the plan. [Pause]
 [Visual: title What counts: power connected, chips approved and installed]
 What counts is how many are delivered and cleared to fly: power connected, chips approved and installed. [Pause]
@@ -309,13 +309,13 @@ Now the money. As of August 2025, CNBC reported that HUMAIN did not disclose an 
 It had announced pieces, though: 23 billion dollars for technology partnerships, CNBC said. [Pause]
 [Visual: number 10 billion dollars | HUMAIN venture fund, per CNBC]
 And a venture fund of 10 billion dollars, meaning money invested in young companies in exchange for a stake.
-[Visual: title Term sheet: the main terms, on paper]
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
 The Aramco stake shows how long a deal takes to go from paper to done.
 [Visual: title October 2025: PIF and Aramco sign a term sheet]
 In October 2025, PIF and Aramco signed a non-binding term sheet. [Pause]
 [Visual: title Non-binding: either side can still walk away]
 A term sheet sets out a deal's main terms. Non-binding means either side could still walk away.
-[Visual: stock two teams merging around one conference table]
+[Visual: title PIF and Aramco: AI programmes combined inside HUMAIN]
 PIF said the two would combine their AI programmes and assets inside HUMAIN.
 [Visual: title Saudi Company for AI moved into HUMAIN]
 At the same time, PIF said another of its companies, the Saudi Company for Artificial Intelligence, had been moved into HUMAIN.
@@ -336,7 +336,7 @@ Debt is arriving too.
 HUMAIN signed 2.5 billion riyals of financing with the National Infrastructure Fund, including a chip facility of about 25 megawatts. [Pause]
 [Visual: source e51ed4176f]
 The larger part, up to 1.4 billion riyals, pays for substations, transmission lines and grid connections.
-[Visual: stock high voltage substation transformers]
+[Visual: stock electricity transmission lines substation]
 That's the unglamorous part: before a single chip runs, the site has to be wired into the grid.
 [Visual: number more than 200 | plots of land held for potential data centres, per DCD]
 DCD also says HUMAIN holds more than 200 plots of land for potential data centres.
@@ -348,7 +348,7 @@ Debt is borrowed money that must be repaid. Equity means selling part of the own
 Why now? Fortune frames it as HUMAIN turning to outside investment while the kingdom reins in its own spending.
 [Visual: number up to 42 billion dollars | project capital needed by 2030, per Alvarez & Marsal]
 Fortune cites Alvarez and Marsal, which estimates up to 42 billion dollars of project capital needed by 2030. [Pause]
-[Visual: stock construction cranes over a large industrial site]
+[Visual: stock low drone pass over data-hall steel frame rising in Saudi desert]
 And that's if only about half of the announced capacity is delivered.
 [Visual: photo Tareq Amin | Tareq Amin, CEO of HUMAIN]
 And Fortune says Amin is preparing for a stock market listing, an IPO.
@@ -359,7 +359,7 @@ He has spoken of listing in Riyadh and New York by 2029. No timetable or size ha
 
 [On-Screen Text: Wissam's view]
 
-[Visual: stock consultant at a desk with a laptop]
+[Visual: title My personal view, not investment advice]
 This next part is my personal view, and nothing here is investment advice.
 
 [Pause]
@@ -402,7 +402,7 @@ That's the handover in one detail: from a government authority's lab to a nation
 
 [Visual: source 7cd6885b57]
 In August 2025, HUMAIN launched HUMAIN Chat on web, iOS and Android.
-[Visual: stock data center server racks]
+[Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
 It runs on ALLaM 34B and is hosted end to end inside the kingdom.
 [Visual: number more than 120 | AI specialists who built ALLaM 34B, per HUMAIN]
 Look at the team behind it. HUMAIN says more than 120 AI specialists built the model, 35 of them with PhDs. [Pause]
@@ -421,7 +421,7 @@ In February 2025, Aramco said a 70-billion-parameter version was in service. It 
 That's what makes it industrial: it learns from the company's own operations, not just from the web.
 [On-Screen Text: Plant METABRAIN | a time-series model]
 
-[Visual: stock pressure gauges on industrial pipes]
+[Visual: stock industrial plant pipeline valve]
 At LEAP 2025, Aramco also introduced Plant METABRAIN, a time-series model, meaning it reads sensor measurements taken over time.
 [Visual: number 10 billion | data points Aramco collects daily, per the company]
 Aramco said it collects 10 billion data points a day. [Pause]
@@ -472,7 +472,7 @@ It aims for 20 to 25 AI foundation models in five years, meaning large base mode
 
 [Visual: title An illustration: a start-up in Riyadh]
 Put it together from a founder's side.
-[Visual: photo Riyadh skyline | Riyadh, Saudi Arabia]
+[Visual: gulfmap An illustration, not a real company | Riyadh]
 Picture a made-up start-up in Riyadh building an Arabic customer-service tool.
 [Visual: stock developer downloading files to a laptop in a small office]
 It could test ALLaM 7B from its public model page, checking the licence first. Or it could use HUMAIN Chat, a finished service hosted inside the kingdom.
@@ -527,7 +527,7 @@ The UAE's 5 gigawatt AI campus is anchored by Stargate UAE, a 1 gigawatt cluster
 On chips, the approval ceiling was the same for both. The November 2025 approvals you heard earlier covered up to 35,000 GB300 chips each, for G42 as well as HUMAIN. [Pause]
 [Visual: title Category A-five]
 And on export rules, in July 2026 the US moved the UAE to a category Washington calls A-five.
-[Visual: stock AI chips on a production line]
+[Visual: stock CPU, GPU, TPU and phone NPU chips on lab bench]
 That is a group with easier access to US chips. [Pause] Saudi Arabia has not been moved to it, according to the Middle East Institute in September 2026.
 
 [Section: The bottom line]
