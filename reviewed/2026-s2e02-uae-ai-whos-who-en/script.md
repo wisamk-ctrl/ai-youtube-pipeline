@@ -157,7 +157,7 @@ In the first quarter of 2026, Presight says 30 per cent of its revenue came from
 
 [On-Screen Text: Khazna | M42 | Space42]
 
-[Visual: stock long data center corridor with server racks]
+[Visual: stock data center corridor]
 Khazna builds data centres, the warehouses of servers that AI runs on. G42 calls it a subsidiary.
 [Visual: title Khazna shareholders: G42 · Silver Lake · MGX]
 Khazna lists G42, Silver Lake and MGX, an Abu Dhabi AI investor we'll meet shortly, as shareholders.
