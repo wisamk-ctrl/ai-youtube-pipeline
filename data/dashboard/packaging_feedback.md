@@ -15,7 +15,7 @@ Drew the least:
 - Mira Lab: Testing Government Agents in Public (16)
 - OpenAI Halts AI Agent Experiment (15)
 - جي42 تكمل أول مرحلة 200 ميغاواط (11)
-- Jensen Huang's Pay Cut to $1 (10)
+- Sam Altman Wants AI Regulator (6)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
 Names in the title (in 3+ Shorts), by median views against 42 overall:
@@ -32,7 +32,7 @@ Watched furthest (average share viewed):
 - Why Anthropic Is Delaying Its Next AI Model: 254 views, 24% viewed on average, +0 subscribers
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 154 views, 28% viewed on average, +0 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 135 views, 24% viewed on average, +0 subscribers
-- لماذا أجّلت أنثروبيك نموذجها القادم؟: 108 views, 17% viewed on average, +0 subscribers
+- لماذا أجّلت أنثروبيك نموذجها القادم؟: 109 views, 17% viewed on average, +0 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 44 views, 18% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 32 views, 13% viewed on average, +0 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 25 views, 24% viewed on average, +0 subscribers
