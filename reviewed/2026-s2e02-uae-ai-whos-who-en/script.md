@@ -32,8 +32,10 @@ Go back to October 2017, years before ChatGPT. The UAE appoints His Excellency O
 [Visual: title First federal AI minister: US Commerce Department]
 According to the US Commerce Department, it was the first country to appoint a federal minister of AI.
 
-[Visual: stock neural network animation, glowing nodes]
-That same month, the UAE announced its National Strategy for Artificial Intelligence 2031. [Pause] The aim is for the UAE to be one of the world's AI leaders by 2031.
+[Visual: stock abu dhabi skyline]
+That same month, the UAE announced its National Strategy for Artificial Intelligence 2031. [Pause]
+[Visual: title The goal: one of the world's AI leaders by 2031]
+The aim is for the UAE to be one of the world's AI leaders by 2031.
 
 [Visual: list National AI Strategy 2031: 8 objectives, including | AI across government services | Training talent]
 The strategy has eight objectives, from AI across government services to training talent. The UAE AI Office runs it. [Pause]
@@ -58,7 +60,7 @@ Now the second layer: the emirate of Abu Dhabi.
 
 [On-Screen Text: AIATC | Artificial Intelligence and Advanced Technology Council | 22 January 2024]
 
-[Visual: stock executives in a boardroom meeting]
+[Visual: photo File:Abu dhabi skylines 2014.jpg |]
 On 22 January 2024, an Abu Dhabi law created the Artificial Intelligence and Advanced Technology Council, or AIATC.
 [Visual: stock government officials entering a modern office building]
 The council sets policy and strategy for AI research, infrastructure and investment in Abu Dhabi. [Pause]
