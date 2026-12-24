@@ -35,9 +35,7 @@ According to the US Commerce Department, it was the first country to appoint a f
 [Visual: stock neural network animation, glowing nodes]
 That same month, the UAE announced its National Strategy for Artificial Intelligence 2031. [Pause] The aim is for the UAE to be one of the world's AI leaders by 2031.
 
-[On-Screen Text: National AI Strategy 2031 | 8 objectives]
-
-[Visual: stock code on a laptop screen in an office]
+[Visual: list National AI Strategy 2031: 8 objectives, including | AI across government services | Training talent]
 The strategy has eight objectives, from AI across government services to training talent. The UAE AI Office runs it. [Pause]
 [Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
 Another objective is strong governance and effective regulation: rules for how AI is used, not only plans to use it.
@@ -159,7 +157,7 @@ In the first quarter of 2026, Presight says 30 per cent of its revenue came from
 
 [On-Screen Text: Khazna | M42 | Space42]
 
-[Visual: stock server racks in a data centre, blue light]
+[Visual: stock long data center corridor with server racks]
 Khazna builds data centres, the warehouses of servers that AI runs on. G42 calls it a subsidiary.
 [Visual: title Khazna shareholders: G42 · Silver Lake · MGX]
 Khazna lists G42, Silver Lake and MGX, an Abu Dhabi AI investor we'll meet shortly, as shareholders.
