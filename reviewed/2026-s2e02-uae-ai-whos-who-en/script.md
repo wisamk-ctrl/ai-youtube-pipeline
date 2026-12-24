@@ -104,12 +104,12 @@ Fortune reports that G42 was founded in 2018, and that it's named after The Hitc
 G42 lists four investors. One is from home: Mubadala, one of Abu Dhabi's state investment funds. [Pause]
 [Visual: list G42's American investors | Silver Lake | Microsoft | Ray Dalio's family office]
 The other three are American: the technology investor Silver Lake, Microsoft, and the family office of the investor Ray Dalio. [Pause]
-[Visual: stock data center corridor with servers]
+[Visual: photo File:Building92microsoft.jpg | Microsoft headquarters, Redmond, Washington]
 In November 2025, Abu Dhabi's Media Office described Microsoft as a minority shareholder.
 [Visual: photo Brad Smith | Brad Smith, Vice Chair and President of Microsoft]
 Microsoft's Brad Smith sits on G42's board.
 
-[Visual: stock cloud computing server room]
+[Visual: title Neocloud: a cloud built to rent out AI computing]
 G42 calls itself a "neocloud", a new kind of cloud provider built specifically to rent out AI computing. [Pause]
 
 [On-Screen Text: Core42 | cloud and compute]
@@ -159,7 +159,7 @@ In the first quarter of 2026, Presight says 30 per cent of its revenue came from
 
 [On-Screen Text: Khazna | M42 | Space42]
 
-[Visual: stock data center corridor]
+[Visual: stock cloud computing server room]
 Khazna builds data centres, the warehouses of servers that AI runs on. G42 calls it a subsidiary.
 [Visual: title Khazna shareholders: G42 · Silver Lake · MGX]
 Khazna lists G42, Silver Lake and MGX, an Abu Dhabi AI investor we'll meet shortly, as shareholders.
