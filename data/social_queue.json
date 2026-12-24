@@ -4679,5 +4679,47 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-24-brk-altman-federal-ai-agency-en#1",
+    "week": "2026-12-24-brk-altman-federal-ai-agency-en",
+    "lang": "en",
+    "file": "2026-12-24-brk-altman-federal-ai-agency-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-24-brk-altman-federal-ai-agency-en/2026-12-24-brk-altman-federal-ai-agency-en-short-01.mp4",
+    "title": "Sam Altman Wants AI Regulator",
+    "due": "2026-12-24T07:00:54Z",
+    "question": "Would your team build on capability-limited frontier AI models?",
+    "answer": "Our pick: yes, because Altman says limits keep people in control and can rise over time.",
+    "variant": "C",
+    "cover": "2026-12-24-brk-altman-federal-ai-agency-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-24-brk-altman-federal-ai-agency-en/2026-12-24-brk-altman-federal-ai-agency-en-short-01-cover.png",
+    "cover_jpg": "2026-12-24-brk-altman-federal-ai-agency-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-24-brk-altman-federal-ai-agency-en/2026-12-24-brk-altman-federal-ai-agency-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your team build on capability-limited frontier AI models? Answer in the comments.\n\nSam Altman Wants AI Regulator\n\nLatest full episode: https://youtu.be/dfgwRsGknCA\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #SamAltman #AISafety #UAE",
+      "instagram": "Would your team build on capability-limited frontier AI models? Answer in the comments.\n\nSam Altman Wants AI Regulator\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#SamAltman #AISafety #UAE #SaudiArabia #GCC",
+      "facebook": "Would your team build on capability-limited frontier AI models? Answer in the comments.\n\nSam Altman Wants AI Regulator\n\nLatest full episode: https://youtu.be/dfgwRsGknCA\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#SamAltman #AISafety #UAE",
+      "tiktok": "Would your team build on capability-limited frontier AI models? Answer in the comments.\n\nSam Altman Wants AI Regulator\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#SamAltman #AISafety #AI #CyberSecurity #UAE",
+      "linkedin": "Sam Altman wants a US federal agency to regulate the most powerful AI. The OpenAI CEO wrote on X that models are now smarter than people in some important ways. He says the agency should focus only on the handful of companies building the most advanced systems, and eventually limit how smart AI can be relative to people. For Gulf organisations building on frontier models, rules written in Washington could shape the tools they rely on.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/iQ1XFuGCh5s\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued"
+      },
+      "facebook": {
+        "status": "queued"
+      },
+      "tiktok": {
+        "status": "queued"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-21-brk-openai-agents-wedding-shutdown-en#1 went out Wed 12:32 UTC; one clip per 20 h"
   }
 ]
