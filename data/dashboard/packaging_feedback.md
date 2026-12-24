@@ -12,15 +12,15 @@ Drew the most:
 - Neel Nanda Quits Google DeepMind (98)
 
 Drew the least:
-- OpenAI Halts AI Agent Experiment (20)
 - OpenAI, Anthropic Labs Exposed (20)
+- OpenAI Halts AI Agent Experiment (18)
 - Mira Lab: Testing Government Agents in Public (16)
 - جي42 تكمل أول مرحلة 200 ميغاواط (11)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
 Names in the title (in 3+ Shorts), by median views against 42 overall:
 - Anthropic: 104 over 3 Shorts
-- OpenAI: 20 over 3 Shorts
+- OpenAI: 18 over 3 Shorts
 
 Watched furthest (average share viewed):
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (77%)
