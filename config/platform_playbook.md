@@ -70,6 +70,11 @@ Unchanged by the TikTok review. Captions link the latest episode and the channel
 own-language episode; the first comment carries the channel's answer and is pinned. YouTube Studio's "viewed vs
 swiped away" figure is a free second read on test 1's openings.
 
+| Rule | Source | Enforced in |
+|---|---|---|
+| Shorts send no subscriber alert, so episodes get YouTube's 3 alerts a day (Shorts also leave the Subscriptions feed) | Founder 2026-12-24: subscribers got no alerts; 45 of 4,310 views came from them, mostly on Shorts | `social.youtube_shorts_notify` |
+| At most 3 uploads in any 24 h, episodes included; a Short waits, an episode never does | Founder 2026-12-24 (YouTube Help 7389684) | `social.per_platform.youtube.max_per_24h` |
+
 ## Instagram
 
 Review 2026-12-15 (`docs/research/2026-12-15-channels-review.md`): median 23 views (EN), average play 4 s, 2 follows

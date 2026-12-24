@@ -84,7 +84,7 @@ def _week(tmp_path, covers=("short_01_cover.png", "")):
 def test_an_episodes_shorts_each_get_their_cover_and_say_how_it_went(tmp_path, monkeypatch):
     monkeypatch.setattr(yu, "_media", lambda path, *a, **k: str(path))
     ids = iter(["A", "B"])
-    monkeypatch.setattr(yu, "_insert", lambda yt, body, f: next(ids))
+    monkeypatch.setattr(yu, "_insert", lambda yt, body, f, **_k: next(ids))
     yt, out = FakeYT(), _week(tmp_path)
     done = yu.upload_shorts(out, "EP", CFG, datetime(2026, 11, 15, 14, tzinfo=timezone.utc), yt)
     assert [d["cover"] for d in done] == ["set", "no cover"]

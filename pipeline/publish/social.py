@@ -1060,11 +1060,38 @@ def topic_of(e: dict[str, Any], s: dict[str, Any]) -> str:
     return ""
 
 
+RELEASES = Path(__file__).resolve().parents[2] / "data" / "releases.json"
+
+
+def episode_times(now: datetime, path: Path | None = None) -> list[datetime]:
+    """When each full episode went public or is due to (data/releases.json). One that is late counts as now."""
+    path = path or RELEASES
+    out = []
+    for r in json.loads(path.read_text(encoding="utf-8")) if path.exists() else []:
+        if r.get("status") == "public" and r.get("at"):
+            out.append(_ts(r["at"]))
+        elif r.get("status") == "waiting" and r.get("release_at"):
+            out.append(max(_ts(r["release_at"]), now))
+    return out
+
+
+def daily_cap_ok(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: datetime, cap: int,
+                 episodes: list[datetime]) -> bool:
+    """True when posting `e` now leaves at most `cap` uploads in every 24 h stretch, counting the episodes still to
+    come, so a Short never takes an episode's place (YouTube sends a viewer 3 alerts per channel in 24 h)."""
+    day = timedelta(hours=24)
+    times = [_ts(r["at"]) for x in queue if x is not e for r in [(x.get("posts") or {}).get(p) or {}]
+             if r.get("status") in ("posted", "sending", "unconfirmed") and r.get("at")]
+    near = sorted(t for t in [*times, *episodes, now] if now - day < t < now + day)
+    return all(sum(start <= t < start + day for t in near) <= cap for start in near if start <= now)
+
+
 def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: datetime,
                   s: dict[str, Any]) -> tuple[str, str]:
     """A platform's own rules (social.per_platform.<p>) for one clip: ("skip", why), ("wait", why) or ("", "").
     topics + topics_until: while the tests run, only those topics go there; hour_utc: not before that hour on or
-    after the clip's due day; min_gap_hours: that far after the platform's last post."""
+    after the clip's due day; min_gap_hours: that far after the platform's last post; max_per_24h: at most that many
+    uploads in any 24 h, the episodes of data/releases.json included."""
     pp = (s.get("per_platform") or {}).get(p) or {}
     if not pp:
         return "", ""
@@ -1086,6 +1113,8 @@ def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: d
             r = (x.get("posts") or {}).get(p) or {}
             if x is not e and r.get("status") == "posted" and r.get("at") and now - _ts(r["at"]) < gap:
                 return "wait", f"{p} posted {x['id']} at {_ts(r['at']):%a %H:%M} UTC; {pp['min_gap_hours']} h apart"
+    if pp.get("max_per_24h") and not daily_cap_ok(e, p, queue, now, int(pp["max_per_24h"]), episode_times(now)):
+        return "wait", f"{NAMES.get(p, p)} already has {pp['max_per_24h']} uploads within 24 h, episodes included"
     return "", ""
 
 
@@ -1270,7 +1299,7 @@ def youtube_poster(cfg: dict[str, Any]):
                             "defaultAudioLanguage": e["lang"]},
                 "status": {"privacyStatus": cfg.get("social", {}).get("youtube_privacy", "public"),
                            "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
-        vid = yu._insert(yt, body, local)
+        vid = yu._insert(yt, body, local, notify=cfg.get("social", {}).get("youtube_shorts_notify", True))
         cover = yu.set_short_cover(yt, vid, local.with_name(e["cover"]) if e.get("cover") else None)
         from pipeline.publish import playlists
         lists = playlists.place(yt, vid, e.get("title", ""), e["captions"].get("linkedin", ""), "short", cfg)
