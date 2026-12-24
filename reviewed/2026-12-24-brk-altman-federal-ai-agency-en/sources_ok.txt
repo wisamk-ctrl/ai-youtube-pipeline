@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-24 06:52 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Sam Altman wants a US agency to regulate frontier AI.  ← SiliconANGLE (b58f2790bf), Anadolu Ajansı (c59ca27d07)
+- (2) OpenAI's CEO says models are now smarter than people in some ways.  ← SiliconANGLE (b58f2790bf), Anadolu Ajansı (c59ca27d07)
+- (3) He says it should give people everywhere abundant access to AI.  ← SiliconANGLE (b58f2790bf), Anadolu Ajansı (c59ca27d07)
+- (4) It would oversee only the handful of most advanced AI labs.  ← Anadolu Ajansı (c59ca27d07)
+- (5) Eventually, it would limit how smart AI can be relative to people.  ← SiliconANGLE (b58f2790bf), Anadolu Ajansı (c59ca27d07)
+- (6) Altman says OpenAI has substantially slowed its capability improvements.  ← Anadolu Ajansı (c59ca27d07)
+- (7) Gulf teams: would you build on capability-limited frontier AI models?  ← regional line, no facts

@@ -1,0 +1,60 @@
+[
+  {
+    "source": "SiliconANGLE",
+    "source_type": "rss",
+    "title": "OpenAI CEO Sam Altman wants US government to create federal agency to regulate AI systems",
+    "summary": "OpenAI co-founder and Chief Executive Sam Altman has called for the creation of a new U.S. federal agency that would be tasked with leading the government’s artificial intelligence safety efforts and making sure that the technology remains accessible to, and beneficial for, all of its citizens. “This is an urgent moment for AI,” Altman (pictured) wrote in a post on X. “Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government.” Altman, along with Anthropic Group PBC’s Dario Amodei and Space Exploration Technologies Corp.’s Elon Musk, has already agreed on the need to slow down the pace of AI development so that safety mechanisms can catch up. But the industry has not yet worked out how to do this in a coordinated manner, and according to Amodei’s now-famous essay on “pacing the frontier,” any effort is going to require the involvement of global governments. This is an urgent moment for AI. Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government. To be clear, OpenAI’s commitment to safety does not depend on whether or how governments regulate… That seems to explain why Altman wants a new federal agency. On X, he stressed that both the industry and the American people would benefit from having clear leadership from the government as “superintelligence” comes into the world. “In particular, shared safety standards would help guide decision-making and risk management at the frontier and provide greater predictability about how the ecosystem will operate,” Altman wrote. “That is why we are proposing a federal agency with a dual mandate: protect people from serious harms AI could cause and ensure that people everywhere have abundant access to the technology and its benefits.” Altman seems to think the agency would only need to focus on the most capable AI model labs, and specifically on the most advanced systems that are “reasonably capable of causing catastrophic harm.” He explained that he wants to see these systems forced to abide by “common capability limits” and meet “safety case requirements” before they can advance further. “Eventually, we believe this agency will have to place limits on how smart AI can be relative to people to ensure that people stay in control of the future, (these limits can go up over time as human capability increases)” Altman said. Altman added that a…",
+    "url": "https://siliconangle.com/2026/12/23/sam-altman-wants-the-us-government-to-create-a-federal-agency-to-regulate-ai-systems/",
+    "published": "2026-12-23T23:24:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "id": "b58f2790bf"
+  },
+  {
+    "source": "Anadolu Ajansı",
+    "source_type": "rss",
+    "title": "OpenAI CEO calls for federal agency to regulate most powerful AI systems",
+    "summary": "OpenAI CEO Sam Altman called Wednesday for the creation of a federal agency to oversee the most advanced artificial intelligence systems, warning that the technology has reached an “urgent moment.” \"Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government,\" Altman said on the US social media platform X. He said the agency should protect people from \"serious harms\" while ensuring \"abundant access\" to AI and its benefits. \"Such an agency should focus exclusively on the handful of companies developing the most advanced AI systems, and only on systems reasonably capable of causing catastrophic harm,\" he said. Altman said the agency would eventually need to limit how smart AI can be relative to people \"to ensure that people stay in control of the future.\" He said OpenAI has \"substantially slowed\" the pace of its capability improvements to focus on safety and security, without giving details. \"We firmly believe that a national framework is better than a state-by-state approach. In the absence of a federal framework to engage with and given the importance of this moment, we will continue to engage with California and other states to develop workable approaches that respect federal authority over key sectors of the US economy and matters of national security,\" he added. Altman and OpenAI President Greg Brockman were due in Washington, DC last week to present the idea to Congress and the Trump administration, the Axios news site reported. news_share_description subscription_contact",
+    "url": "https://www.aa.com.tr/en/world/openai-ceo-calls-for-federal-agency-to-regulate-most-powerful-ai-systems/4169268",
+    "published": "2026-12-23T23:40:33+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "c59ca27d07"
+  },
+  {
+    "source": "Dawn",
+    "source_type": "rss",
+    "title": "OpenAI CEO calls for federal agency to regulate most powerful AI systems",
+    "summary": "OpenAI CEO calls for federal agency to regulate most powerful AI systems Dawn",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVEtkbFlrUG5VS01iTmU1bDRseGZMTGpIMWFSLUN4ODludWdoVlB1RnVnT1dLM3BCT2QtQk9rSWF1cmJid2J5WnpFaFJQYlBUdXZhYUE1RXd1eHl2Ri0yQkE3cnV3RUQwZEE1LWVpc1h3YVlNMjBmTG1nWWtSQWxWdzUtaUF3MmFRSm82TVdNVWFhMUVHTlpwTnZtVkF1RjVnb1NtQk95WW1kUQ?oc=5",
+    "published": "2026-12-24T06:20:47+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "eadd318ea6"
+  }
+]
