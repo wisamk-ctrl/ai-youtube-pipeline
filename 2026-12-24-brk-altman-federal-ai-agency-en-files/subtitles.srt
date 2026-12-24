@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:05,490
+Sam Altman wants a US agency to regulate frontier AI
+
+2
+00:00:05,540 --> 00:00:08,150
+OpenAI's CEO says models are now smarter than
+
+3
+00:00:08,200 --> 00:00:09,790
+people in some ways
+
+4
+00:00:09,840 --> 00:00:12,010
+He says it should give people everywhere abundant
+
+5
+00:00:12,060 --> 00:00:13,610
+access to AI
+
+6
+00:00:13,660 --> 00:00:17,430
+It would oversee only the handful of most advanced AI labs
+
+7
+00:00:17,480 --> 00:00:19,910
+Eventually, it would limit how smart AI can
+
+8
+00:00:19,960 --> 00:00:21,570
+be relative to people
+
+9
+00:00:21,620 --> 00:00:24,170
+Altman says OpenAI has substantially slowed
+
+10
+00:00:24,220 --> 00:00:25,430
+its capability improvements
+
+11
+00:00:25,480 --> 00:00:29,170
+Gulf teams: would you build on capability-limited
+
+12
+00:00:29,220 --> 00:00:30,330
+frontier AI models?
