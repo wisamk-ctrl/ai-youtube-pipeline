@@ -1,0 +1,32 @@
+{
+  "slug": "server-hall-locked-door",
+  "key": "worn steel lock on a mesh cage door, soft server hall behind it",
+  "says": "The machines are behind a locked door.",
+  "topics": [
+    "data centre security",
+    "where data is kept and who can reach it",
+    "access control and permissions",
+    "data protection and privacy",
+    "cloud and hosting providers",
+    "sovereign and in-country data"
+  ],
+  "avoid": "A named data centre, cloud or lock maker shown as if this were its hall or product; a line about a door opening, a break-in or a breach (the door stays shut and nothing happens to it); a line about a person, a guard, a camera, a card or a fingerprint (none is seen); a line about GPUs or a count of servers (the racks are out of focus).",
+  "also": [
+    "rows of servers in a secure data center hall",
+    "locked server cage in a data center",
+    "server room behind a mesh security door"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 155,
+  "sec_per_frame_1080_note": "Measured 2026-12-24 with 4 threads on the 4-core machine, one render at a time (155.4 s, frame 76).",
+  "version": 2,
+  "colours": [
+    "charcoal powder coat",
+    "bare steel edges under a warm lamp",
+    "cool grey-blue hall light, near-black racks",
+    "#E2A01C (the lock's status light only)"
+  ]
+}
