@@ -99,9 +99,11 @@ def video_body(plan: dict[str, Any], description: str, cfg: dict[str, Any], publ
     return body
 
 
-def _insert(yt, body: dict[str, Any], video: Path) -> str:
+def _insert(yt, body: dict[str, Any], video: Path, notify: bool = True) -> str:
+    """notify=False: no subscriber alert, and the video stays out of the Subscriptions feed (YouTube ties the two)."""
     part = ",".join(k for k in ("snippet", "status", "localizations") if k in body)
-    request = yt.videos().insert(part=part, body=body, media_body=_media(video, "video/mp4", resumable=True))
+    request = yt.videos().insert(part=part, body=body, media_body=_media(video, "video/mp4", resumable=True),
+                                  **({} if notify else {"notifySubscribers": False}))
     response = None
     while response is None:  # resumable upload: loop until the final chunk is acknowledged
         status, response = request.next_chunk()
@@ -221,7 +223,7 @@ def upload_shorts(out_dir: Path, episode_id: str, cfg: dict[str, Any], publish_a
                             "categoryId": CATEGORY_SCIENCE_TECH,
                             "defaultLanguage": _week_language(out_dir), "defaultAudioLanguage": _week_language(out_dir)},
                 "status": _status(cfg, publish_at)}
-        vid = _insert(yt, body, f)
+        vid = _insert(yt, body, f, notify=cfg.get("social", {}).get("youtube_shorts_notify", True))
         cover = set_short_cover(yt, vid, out_dir / "shorts" / s["cover"] if s.get("cover") else None)
         log.info("Short uploaded https://youtu.be/%s (%s), cover: %s", vid, s["file"], cover)
         done.append({"file": s["file"], "video_id": vid, "url": f"https://youtu.be/{vid}", "cover": cover})
