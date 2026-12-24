@@ -282,9 +282,9 @@ def test_a_search_the_catalogue_lists_under_a_clip_takes_that_clip():
     got = {q: (visual_assets.library_pick(q, real) or ("",))[0] for q in
            ("microchip close-up under light", "semiconductor wafer in a cleanroom", "accelerator card installed in a server")}
     # 2026-12-22: the HeyGen wafer clip and the code-made chip glide are retired; the Blender die answers the chip
-    # searches and the wafer search goes to stock.
+    # searches. The wafer search goes to stock until the master of broll3d/wafer-inspection-light is recorded.
+    assert got.pop("semiconductor wafer in a cleanroom") in ("", "patterned silicon wafer macro, scanning light, gold pin")
     assert got == {"microchip close-up under light": "macro of AI accelerator die, memory stacks, gold capacitors",
-                   "semiconductor wafer in a cleanroom": "",
                    "accelerator card installed in a server": "macro of AI accelerator die, memory stacks, gold capacitors"}
 
 
