@@ -40,6 +40,10 @@ CLAUDE.md (facts traced to a source, no invented figures, no investment advice, 
   voice (responsibility of the builders, practical regional angle, a fair counterpoint) and mark the section
   «[DRAFT VIEW: founder to confirm]» in the script so the review shows it. No figures or legal claims inside the view
   unless they are sourced.
+- **The view never judges a company or a person from our region** (founder 2026-12-24): no praise and no criticism of a
+  named one, in the Gulf, the Levant or the wider region. Global companies and figures may be judged there. When the
+  week's biggest story is about a regional company or person, the view speaks about the issue, the practice or the
+  question for companies here, not about them. Pride in the region as a whole is fine.
 - The twin reports and explains, and it may also give the founder's own view (founder 2026-11-17: "I want to keep
   posting my view through my digital twin since I will not be earning any money from YouTube anyway. We will
   reconsider this later"). A view is always the founder's own words or approved by him, is labelled on screen

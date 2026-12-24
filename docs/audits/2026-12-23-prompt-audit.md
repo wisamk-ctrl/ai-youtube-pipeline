@@ -45,7 +45,8 @@ settings) 3 · for the founder to decide 6.
 ## For the founder to decide (not in the diff)
 
 1. **Personal view.** Style guide §7 bans the presenter's opinion on companies or people; the playbook requires «رأي وسام» in
-   every episode. Suggested: "no opinion outside «رأي وسام»".
+   every episode. **Decided 24 December:** the ban stays for the region's companies and people, inside the view too; an
+   opinion on global ones is allowed inside «رأي وسام».
 2. **Share prices.** Style guide §7 bans them. The Oracle Short's title was its 61% fall. Suggested: allow a reported past
    move with its source, never a forecast.
 3. **Thumbnail A.** The lesson of 23 November pairs two stories with a slash; since W50 the packaging check asks for the

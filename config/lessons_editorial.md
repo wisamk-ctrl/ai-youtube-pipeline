@@ -110,6 +110,10 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
 - **Royal names (founder 2026-11-30).** Do not name royals (above all Abu Dhabi's) in explainers or charts unless it
   is truly essential to the story. Say what the institution did ("an Abu Dhabi law created…", "Saudi Arabia
   announced HUMAIN"); who chairs a company is rarely the point.
+- **No opinion on our region's companies or people (founder 2026-12-24).** The host never praises or criticises a named
+  company or person from the Gulf, the Levant or the wider region, in «رأي وسام» / "Wissam's view" either: say what
+  they did and who reported it. An opinion on a global company or figure is fine, inside the view only. Pride in the
+  region as a whole is fine.
 - **No employer line (founder 2026-12-01).** The host is not employed at the moment, so a view opens "This next part
   is my personal view" with no "not my employer's" clause.
 

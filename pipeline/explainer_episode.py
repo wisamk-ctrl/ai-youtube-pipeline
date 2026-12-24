@@ -50,7 +50,8 @@ Shape, in this order:
    [On-Screen Text: Wissam's view] and a spoken line saying it is his view; mark it «[DRAFT VIEW: founder to confirm]».
    It opens "This next part is my personal view" (the host is not employed: never "not my employer's"; add "and nothing here is investment advice" when
    money, shares or deals come up). Pride in the region said once, as his own feeling; no superlative verdicts ("the
-   region is leading the world", "very few could"), no legal or investment advice, then something practical, then a
+   region is leading the world", "very few could"), no praise or criticism of a named company or person from the region
+   (founder 2026-12-24; a view on a global one is fine), no legal or investment advice, then something practical, then a
    closing question. It carries no figure that is not in the sources.
 6. [Section: The bottom line]: 30 to 45 seconds recapping the three things to remember. No new facts.
 7. Sign-off: what the next episode in the series explains (given below), and one short line asking viewers to like
