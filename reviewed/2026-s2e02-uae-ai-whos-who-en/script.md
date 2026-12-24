@@ -32,7 +32,7 @@ Go back to October 2017, years before ChatGPT. The UAE appoints His Excellency O
 [Visual: title First federal AI minister: US Commerce Department]
 According to the US Commerce Department, it was the first country to appoint a federal minister of AI.
 
-[Visual: stock abu dhabi skyline]
+[Visual: gulfmap October 2017: a national AI strategy for 2031 | UAE]
 That same month, the UAE announced its National Strategy for Artificial Intelligence 2031. [Pause]
 [Visual: title The goal: one of the world's AI leaders by 2031]
 The aim is for the UAE to be one of the world's AI leaders by 2031.
@@ -124,12 +124,12 @@ Core42 offers sovereign cloud, meaning computing kept under national control, fo
 In 2026, Core42 raised 550 million dollars from HSBC, through two trade finance facilities, to fund AI computing in the US and Europe.
 [Visual: title Trade finance: borrowing, not selling shares]
 Trade finance is borrowing tied to buying equipment. Unlike selling shares, it doesn't give away any ownership. [Pause]
-[Visual: stock Dublin city skyline along the river]
+[Visual: list Core42 in Europe | Headquarters: Dublin | Computing: Italy and France]
 Core42's European headquarters is in Dublin, with computing in Italy and France.
 
 [On-Screen Text: Inception | AI models | Jais]
 
-[Visual: stock abstract AI brain made of light particles]
+[Visual: title August 2024: G42 spins Inception back out]
 Inception didn't stay merged. In August 2024, G42 spun it back out to build AI models.
 [Visual: stock open laptop with a colourful programming interface]
 Inception has released 20 open-source Jais models, Arabic AI models that anyone can download and use. [Pause]
@@ -166,13 +166,13 @@ Khazna lists G42, Silver Lake and MGX, an Abu Dhabi AI investor we'll meet short
 [Visual: title Mubadala and G42: Khazna · M42 · Space42]
 Mubadala says it worked with G42 on Khazna, on M42 in health technology, and on Space42 in geospatial. [Pause]
 
-[Visual: stock glowing data streams over a city at night]
+[Visual: number 10 | Core42 operational sites worldwide, per the company]
 G42 is also building abroad. [Pause] Core42, its cloud arm, says it runs 10 operational sites worldwide.
 [Visual: stock New York City skyline at dusk]
 In June 2026, it announced an expansion of its New York site to 60 megawatts. [Pause]
 [Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
 Megawatts and gigawatts measure electrical power, and AI data centres are now sized by the power they use.
-[Visual: stock Ho Chi Minh City skyline aerial]
+[Visual: number up to $1 billion | consumption commitments behind the Vietnam framework]
 In February 2026, G42 signed a framework in Vietnam. It is backed by consumption commitments of up to one billion dollars.
 [Visual: title Condor Galaxy India: terms agreed, May 2026]
 In February 2026, it announced a deal for an AI supercomputer in India. In May, it agreed terms with India's government for it: Condor Galaxy India. [Pause]
@@ -208,7 +208,7 @@ It focuses on AI infrastructure, semiconductors, and core AI technologies and ap
 [Visual: photo Khaldoon Al Mubarak | Khaldoon Al Mubarak, Vice-Chair of MGX]
 MGX's vice-chair is Khaldoon Al Mubarak, a name from the council. [Pause]
 
-[Visual: stock modern glass skyscraper seen from below]
+[Visual: title How big is Mubadala?]
 And how big is Mubadala itself? [Pause]
 [Visual: number 1.2 trillion dirhams | Mubadala assets under management, 2024]
 It reports 1.2 trillion dirhams in assets under management for 2024. That's a portfolio of 330 billion dollars. [Pause]
@@ -231,7 +231,7 @@ AIP aims to mobilise 30 billion dollars of equity, and up to 100 billion includi
 Its first deal closed in July 2026. With MGX and Global Infrastructure Partners, it bought Aligned Data Centers at an enterprise value of about 40 billion dollars. [Pause]
 [Visual: number more than 6.4 gigawatts | Aligned: 51 campuses, operational and planned]
 Aligned has 51 campuses, with more than 6.4 gigawatts operational and planned.
-[Visual: stock rotating digital globe, glowing connections across continents]
+[Visual: title Abu Dhabi's capital in the AI supply chain abroad]
 Notice the pattern. Abu Dhabi's capital is also invested in the AI supply chain abroad. [Pause]
 
 And MGX keeps investing. [Pause]
@@ -241,7 +241,7 @@ Its board said in May 2026 that MGX co-led OpenAI's latest funding round, worth 
 Its board later reported taking part in Anthropic's 65-billion-dollar round, raised in May 2026. [Pause]
 [Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
 MGX also expects its portfolio companies to pass eight gigawatts of contracted capacity by the end of 2026.
-[Visual: stock Paris city skyline aerial]
+[Visual: gulfmap A planned AI campus near Paris | Abu Dhabi → France]
 In France, it is a partner with Bpifrance, Mistral and NVIDIA in a planned AI campus near Paris. [Pause]
 [Visual: stock programmable circuit board on a lab bench]
 Semiconductors have a deal too. In September 2025, MGX joined Silver Lake in buying 51 per cent of Altera, which makes programmable chips.
@@ -250,7 +250,7 @@ Intel kept the other 49 per cent.
 [Visual: title Data centres · chips · AI models]
 So each of MGX's three focus areas has money behind it. Data centres through AIP and Aligned, chips through Altera, AI models through OpenAI and Anthropic. [Pause]
 
-[Visual: stock power plant with cooling towers at dusk]
+[Visual: title ADQ: another Abu Dhabi state investor]
 Mubadala isn't the only Abu Dhabi state investor in this story. ADQ, another one, comes in through electricity.
 [Visual: title ADQ and Energy Capital Partners: 50-50]
 In March 2025, ADQ agreed a 50-50 partnership with Energy Capital Partners, a power investor. Together they will build generation for data centres, mainly in the US.
@@ -268,9 +268,9 @@ They employed 851 researchers, from more than 70 countries. [Pause]
 
 [Visual: stock endless archive hall, cyan pulses run toward gold]
 Its applied research arm, the Technology Innovation Institute, built Falcon. Falcon is a large language model, or LLM: software trained on huge amounts of text to understand and write language.
-[Visual: stock open source code branching animation]
+[Visual: stock close-up of code on a monitor, one line marked gold]
 TII open-sourced Falcon 40B and 180B. [Pause]
-[Visual: stock padlock over a digital circuit]
+[Visual: title AI71: clients host Falcon and keep control of their data]
 In November 2023, ATRC launched AI71 to sell Falcon to businesses, letting clients host it themselves and keep control of their data.
 [Visual: list It started with | Medicine | Education | Law]
 It started with the medical, education and legal sectors. [Pause]
@@ -286,7 +286,7 @@ Since February 2025, Khaldoon Al Mubarak has chaired its board.
 
 [Visual: stock typing code on a keyboard, close up]
 These labs keep releasing models. [Pause] In January 2026, TII released Falcon-H1 Arabic, in three sizes. At launch, TII said it ranked first on the Open Arabic LLM Leaderboard. [Pause]
-[Visual: stock light pulses travelling through fibre optic cables]
+[Visual: number 32 billion | parameters, K2 Think (MBZUAI and G42)]
 In September 2025, MBZUAI and G42 released K2 Think, a reasoning model with 32 billion parameters. They say it is fully open, from training data to code. [Pause]
 [Visual: title First undergraduates: August 2025]
 Its first undergraduates arrived in August 2025, so it's no longer only a graduate school.
@@ -329,7 +329,7 @@ It also set out to support more than 20 startups.
 
 [On-Screen Text: Dubai Universal Blueprint for AI | spring 2024]
 
-[Visual: stock futuristic city skyline animation with light trails]
+[Visual: gulfmap A yearly AI plan tied to the D33 agenda | Dubai]
 In spring 2024, Dubai unveiled the Dubai Universal Blueprint for AI, a yearly plan tied to Dubai's D33 economic agenda.
 [Visual: number 100 billion dirhams a year | Digital economy target]
 The target is 100 billion dirhams a year from the digital economy. It also seeks a 50 per cent rise in productivity. [Pause]
@@ -380,7 +380,7 @@ G42 agreed to run its AI applications on Microsoft's Azure cloud.
 
 [Visual: title Intergovernmental Assurance Agreement: US and UAE]
 The deal sits under an Intergovernmental Assurance Agreement with the US and UAE governments.
-[Visual: stock data center server racks]
+[Visual: list What the agreement covers | Cybersecurity | Export controls | Responsible AI | Customer checks]
 Microsoft says it covers cybersecurity, export controls, responsible AI, and checks on who the customers are. [Pause]
 
 [On-Screen Text: Microsoft UAE investment 2023–2029: USD 15.2B]
@@ -419,7 +419,7 @@ Under the agreement behind the campus, the White House says, the UAE made a comm
 
 [Visual: source b33ba03bcd]
 Inside the campus sits Stargate UAE, a 1-gigawatt cluster. Khazna builds it, OpenAI and Oracle operate it, and NVIDIA supplies the chips.
-[Visual: stock people using smartphones on a city street]
+[Visual: title The first "OpenAI for Countries" partnership]
 OpenAI calls it its first "OpenAI for Countries" partnership, and says the UAE will be the first country to enable ChatGPT nationwide. [Pause]
 [Visual: number 30 billion dollars | Stargate UAE first phase, per Reuters]
 Reuters puts the first phase at 30 billion dollars. [Pause]
@@ -452,7 +452,7 @@ This next part is my personal view, and nothing here is investment advice.
 
 [Visual: stock employees working computers]
 I've spent 25 years in enterprise software across this region, and I'm proud to see AI being built here. [Pause]
-[Visual: stock interlocking gears animation]
+[Visual: list Before the technology, look at | Who decides | Who pays | Who runs it]
 In my experience, big technology projects move at the speed of the decisions behind them. So before you look at the technology, look at who decides, who pays and who runs it. [Pause]
 [Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
 The international partnerships come with published commitments, and they are worth reading. [Pause]
