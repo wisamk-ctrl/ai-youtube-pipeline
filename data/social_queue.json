@@ -4222,7 +4222,8 @@
       }
     },
     "after": "2026-12-12-brk-oracle-ai-spending-openai-en#1",
-    "after_minutes": 0
+    "after_minutes": 0,
+    "held": "2026-12-21-brk-openai-agents-wedding-shutdown-en#1 went out Wed 12:32 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-12-brk-copilot-data-deadline-ar#1",
@@ -4269,7 +4270,8 @@
       }
     },
     "after": "2026-12-12-brk-copilot-data-deadline-en#1",
-    "after_minutes": 0
+    "after_minutes": 0,
+    "held": "2026-12-21-brk-openai-agents-wedding-shutdown-en#1 went out Wed 12:32 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-13-brk-ai-safety-insiders-lawmakers-ar#1",
@@ -4316,7 +4318,8 @@
       }
     },
     "after": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",
-    "after_minutes": 0
+    "after_minutes": 0,
+    "held": "2026-12-21-brk-openai-agents-wedding-shutdown-en#1 went out Wed 12:32 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-16-brk-google-gemini-titanium-en#1",
