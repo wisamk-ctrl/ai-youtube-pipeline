@@ -451,9 +451,9 @@ The third covers AI for Mubadala's investment analysis. The fourth is a five-yea
 This next part is my personal view, and nothing here is investment advice.
 
 [Visual: stock employees working computers]
-I've spent 25 years in enterprise software across this region, and I'm proud of what the UAE has built. [Pause]
+I've spent 25 years in enterprise software across this region, and I'm proud to see AI being built here. [Pause]
 [Visual: stock interlocking gears animation]
-The council, the fund, the operator and the university are closely aligned. I think that alignment is a big part of why projects of this size moved so quickly. [Pause]
+In my experience, big technology projects move at the speed of the decisions behind them. So before you look at the technology, look at who decides, who pays and who runs it. [Pause]
 [Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
 The international partnerships come with published commitments, and they are worth reading. [Pause]
 [Visual: stock team meeting laptops]

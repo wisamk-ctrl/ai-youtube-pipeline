@@ -363,19 +363,17 @@ This next part is my personal view, and nothing here is investment advice.
 [Pause]
 
 [Visual: stock signed contract on walnut desk, gold foil seal, black pen]
-I've watched this region sign big partnerships for most of my career, and I'm proud to see Riyadh at the centre of a deal sheet like this. [Pause]
-[Visual: title NVIDIA, AMD, AWS, Qualcomm, Microsoft]
-HUMAIN has signed with NVIDIA, AMD, AWS, Qualcomm and Microsoft in about eighteen months. [Pause]
-[Visual: title A signed partnership is where the work starts]
-But in my experience, a signed partnership is where the work starts. The scorecard I'd watch is simpler.
+I've watched this region sign big partnerships for most of my career, and I'm proud to see it at the centre of the AI build-out. [Pause]
+[Visual: title The signed contract is where the work starts]
+In my experience, with any big technology project, anywhere in the world, the signed contract is where the work starts. The questions I'd ask are simple.
 [Visual: stock power switchgear in a data center]
 How many megawatts are switched on?
 [Visual: stock server racks with blinking lights]
-How many approved chips are racked and running? [Pause]
+How many chips are racked and running? [Pause]
 [Visual: stock developers using cloud computing at laptops]
-And which paying customers are using them? [Pause]
+And who is using them? [Pause]
 [Visual: title The airline question]
-So the next time you see a big gigawatt headline, ask the airline question. [Pause] How many planes are flying, and how many seats are sold?
+So the next time you see a big gigawatt headline, from any company in the world, ask the airline question. [Pause] How many planes are flying, and how many seats are sold?
 
 [Section: Arabic AI and the people problem]
 
