@@ -2301,3 +2301,12 @@ Merged together for one review, two faults appeared that no single branch had.
   Every other problem still counts, and so does a chart in stock footage or in a clip from another link
   (`tests/test_visual_check_cost.py`).
 - **Lesson:** tell a checker what the code already knows.
+
+## 2026-12-24: two faults in B-roll loops that a still cannot show, or that nobody had looked for
+
+- **What happened:** in `search-field-typing` the older text lost half its brightness in one frame (57); the look-test
+  stills were fine. For `wafer-inspection-light`, a test still expected the wafer search to find nothing, which
+  would have turned `main` red once the master was recorded, as the passport clip did on 23 December.
+- **Lesson:** measure the difference between every pair of neighbouring frames of a motion test, over the whole frame and
+  in tiles, and look at any step far above both its neighbours. Before a clip's pull request, search `tests/` for the
+  searches it answers: the catalogue changes on `main` after the render, when no pull request is there to fail.

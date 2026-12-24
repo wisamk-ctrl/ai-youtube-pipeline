@@ -1,0 +1,34 @@
+{
+  "slug": "wafer-inspection-light",
+  "key": "patterned silicon wafer macro, scanning light, gold pin",
+  "says": "Chips are made, and checked, on a silicon wafer in a cleanroom.",
+  "topics": [
+    "chip manufacturing",
+    "semiconductors",
+    "AI chip supply",
+    "foundries and chip factories",
+    "quality control and yield",
+    "advanced process nodes"
+  ],
+  "avoid": "A named chip maker, foundry or tool maker shown as if this were its product; a line about a particular node, yield or defect (nothing is found on this wafer); people, cleanroom suits or a wide view of a factory (none is seen); finished, packaged chips or graphics cards; a claim that the picture shows real inspection footage.",
+  "also": [
+    "semiconductor wafer in a cleanroom",
+    "silicon wafer close up",
+    "wafer inspection"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 117,
+  "sec_per_frame_1080_note": "Measured 2026-12-24 with 4 threads, one render at a time on the machine: 117.3 s and 116.4 s, frame 104.",
+  "version": 1,
+  "colours": [
+    "steel",
+    "teal and green",
+    "straw",
+    "#D6A02C (the notch pin only)",
+    "graphite grey",
+    "pale amber and cool white, out of focus"
+  ]
+}
