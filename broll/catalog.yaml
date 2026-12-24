@@ -2813,3 +2813,34 @@ clips:
   - '#E8A030 (one light only)'
   luma: 58.1
   loop_score: 1.43
+- slug: server-hall-locked-door
+  key: worn steel lock on a mesh cage door, soft server hall behind it
+  says: The machines are behind a locked door.
+  topics:
+  - data centre security
+  - where data is kept and who can reach it
+  - access control and permissions
+  - data protection and privacy
+  - cloud and hosting providers
+  - sovereign and in-country data
+  also:
+  - rows of servers in a secure data center hall
+  - locked server cage in a data center
+  - server room behind a mesh security door
+  avoid: A named data centre, cloud or lock maker shown as if this were its hall or product; a line about a door opening,
+    a break-in or a breach (the door stays shut and nothing happens to it); a line about a person, a guard, a camera, a
+    card or a fingerprint (none is seen); a line about GPUs or a count of servers (the racks are out of focus).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/server-hall-locked-door.mp4
+  colours:
+  - charcoal powder coat
+  - bare steel edges under a warm lamp
+  - cool grey-blue hall light, near-black racks
+  - '#E2A01C (the lock''s status light only)'
+  luma: 58.0
+  loop_score: 2.54
