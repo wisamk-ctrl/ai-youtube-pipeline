@@ -210,7 +210,7 @@ So how many of those chips can actually ship? [Pause]
 That's Washington's call.
 [Visual: stock shipping containers at a port terminal]
 Advanced US chips need export approval.
-[Visual: title Export controls: who may receive sensitive technology]
+[Visual: stock concrete vault blast door opens onto caged server racks]
 Export controls are government rules on who may receive sensitive technology. [Pause]
 [Visual: number up to 35,000 | GB300 chips authorised for HUMAIN, per Fortune]
 In November 2025, Fortune reports, the US authorised exports of up to 35,000 GB300 chips to HUMAIN. Announced plans are far larger than approved exports.
@@ -348,7 +348,7 @@ Debt is borrowed money that must be repaid. Equity means selling part of the own
 Why now? Fortune frames it as HUMAIN turning to outside investment while the kingdom reins in its own spending.
 [Visual: number up to 42 billion dollars | project capital needed by 2030, per Alvarez & Marsal]
 Fortune cites Alvarez and Marsal, which estimates up to 42 billion dollars of project capital needed by 2030. [Pause]
-[Visual: stock low drone pass over data-hall steel frame rising in Saudi desert]
+[Visual: title Even if only about half is delivered]
 And that's if only about half of the announced capacity is delivered.
 [Visual: photo Tareq Amin | Tareq Amin, CEO of HUMAIN]
 And Fortune says Amin is preparing for a stock market listing, an IPO.
@@ -368,11 +368,9 @@ This next part is my personal view, and nothing here is investment advice.
 I've watched this region sign big partnerships for most of my career, and I'm proud to see it at the centre of the AI build-out. [Pause]
 [Visual: title The signed contract is where the work starts]
 In my experience, with any big technology project, anywhere in the world, the signed contract is where the work starts. The questions I'd ask are simple.
-[Visual: stock power switchgear in a data center]
+[Visual: stock small edge box, 2U server and big GPU chassis on bench]
 How many megawatts are switched on?
-[Visual: stock server racks with blinking lights]
 How many chips are racked and running? [Pause]
-[Visual: stock developers using cloud computing at laptops]
 And who is using them? [Pause]
 [Visual: title The airline question]
 So the next time you see a big gigawatt headline, from any company in the world, ask the airline question. [Pause] How many planes are flying, and how many seats are sold?
@@ -402,7 +400,7 @@ That's the handover in one detail: from a government authority's lab to a nation
 
 [Visual: source 7cd6885b57]
 In August 2025, HUMAIN launched HUMAIN Chat on web, iOS and Android.
-[Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
+[Visual: stock macro across phone glass, chat text, black gold pen]
 It runs on ALLaM 34B and is hosted end to end inside the kingdom.
 [Visual: number more than 120 | AI specialists who built ALLaM 34B, per HUMAIN]
 Look at the team behind it. HUMAIN says more than 120 AI specialists built the model, 35 of them with PhDs. [Pause]
@@ -512,7 +510,7 @@ In Saudi Arabia, it's about 13 million dollars.
 [Visual: source dcd76ba6a4]
 S&P also expects the two countries to hold more than 80 per cent of the region's data-centre capacity by 2030.
 
-[Visual: title Two ways to organise]
+[Visual: stock Middle East at night seen from orbit, dawn limb]
 The two also organise differently. [Pause]
 [Visual: stock Drone over a Gulf corniche at blue hour]
 In the UAE, several bodies share the work: G42 builds, MGX invests, MBZUAI and TII do research.

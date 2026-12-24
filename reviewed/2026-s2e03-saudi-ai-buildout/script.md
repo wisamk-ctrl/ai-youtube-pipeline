@@ -212,7 +212,7 @@
 هاد قرار واشنطن.
 [Visual: stock shipping containers at a port terminal]
 الشرايح الأمريكية المتقدّمة بدها موافقة تصدير.
-[Visual: title قيود التصدير: من يُسمح له باستلام التكنولوجيا الحساسة]
+[Visual: stock concrete vault blast door opens onto caged server racks]
 وقيود التصدير هي قوانين حكومية بتحدّد مين مسموحله يستلم تكنولوجيا حساسة. [Pause]
 [Visual: number حتى 35,000 | شريحة GB300 وُوفق عليها لـHUMAIN، حسب Fortune]
 بتشرين التاني 2025، [Pause] وحسب مجلة فورتشن{Fortune}، أمريكا وافقت على تصدير لحدّ خمسة وتلاتين ألف شريحة لهيوماين، [Pause] من نوع جي بي ثري هندرد.
@@ -352,7 +352,7 @@
 ليش هلّأ؟ فورتشن بتفسّرها هيك: هيوماين بتدوّر على استثمار من برّا، والمملكة نفسها عم تخفّف صرفها.
 [Visual: number حتى 42 مليار دولار | رأس مال مشاريع مطلوب بحلول 2030، حسب Alvarez & Marsal]
 وفورتشن بتنقل عن شركة الاستشارات ألفاريز آند مارسال{Alvarez & Marsal}، اللي بتقدّر إنه المشاريع بدها رأس مال لحدّ اتنين وأربعين مليار دولار، [Pause] لحدّ 2030. [Pause]
-[Visual: stock low drone pass over data-hall steel frame rising in Saudi desert]
+[Visual: title حتى لو سُلّم نحو النصف فقط]
 وهالمبلغ مطلوب حتى لو تسلّم بس حوالي نص القدرة المعلنة.
 [Visual: photo Tareq Amin | طارق أمين، الرئيس التنفيذي لـHUMAIN]
 وفورتشن بتقول إنه أمين بيجهّز لطرح بالبورصة، يعني اكتتاب عام.
@@ -372,11 +372,9 @@
 أغلب سنين شغلي وأنا بتابع هالمنطقة وهي بتوقّع شراكات كبيرة. وأنا فخور أشوفها اليوم بقلب بناء الذكاء الاصطناعي. [Pause]
 [Visual: title توقيع العقد بداية العمل]
 وبخبرتي، بأي مشروع تقني كبير، وبأي بلد بالعالم، توقيع العقد هو بداية الشغل. والأسئلة اللي بسألها بسيطة.
-[Visual: stock power switchgear in a data center]
+[Visual: stock small edge box, 2U server and big GPU chassis on bench]
 قدّيش ميغاواط شغّال؟
-[Visual: stock server racks with blinking lights]
 وقدّيش شريحة مركّبة وشغّالة؟ [Pause]
-[Visual: stock developers using cloud computing at laptops]
 ومين عم يستعملها؟ [Pause]
 [Visual: title سؤال شركة الطيران]
 فأنا، كل ما بشوف عنوان كبير عن غيغاواط، من أي شركة بالعالم، بسأل سؤال شركة الطيران. [Pause] قدّيش طيّارة بتطير؟ وقدّيش مقعد انباع؟
@@ -406,7 +404,7 @@
 
 [Visual: source 7cd6885b57]
 بآب 2025، هيوماين نزّلت هيوماين تشات{HUMAIN Chat}، عالويب والآيفون والأندرويد.
-[Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
+[Visual: stock macro across phone glass, chat text, black gold pen]
 وهو شغّال على علّام ثيرتي فور بي{ALLaM 34B}، ومستضاف بالكامل جوّا المملكة.
 [Visual: number أكثر من 120 | متخصّصاً في الذكاء الاصطناعي بنوا ALLaM 34B، حسب HUMAIN]
 وشوفوا الفريق اللي وراه. هيوماين بتقول إنه أكتر من مية وعشرين متخصّص بالذكاء الاصطناعي بنوا الموديل، [Pause] منهم خمسة وتلاتين معهم دكتوراه. [Pause]
@@ -516,7 +514,7 @@
 [Visual: source dcd76ba6a4]
 وإس آند بي متوقّعة كمان إنه البلدين رح يمسكوا أكتر من تمانين بالمية من قدرة الداتا سنترات بالمنطقة، [Pause] لحدّ 2030.
 
-[Visual: title طريقتان في التنظيم]
+[Visual: stock Middle East at night seen from orbit, dawn limb]
 والبلدين كمان بينظّموا شغلهم بطريقة مختلفة. [Pause]
 [Visual: stock Drone over a Gulf corniche at blue hour]
 بالإمارات، كذا جهة بتتقاسم الشغل: جي فورتي تو{G42} بتبني، وإم جي إكس{MGX} بتستثمر، وإم بي زد يو إيه آي{MBZUAI} وتي آي آي{TII} بيعملوا الأبحاث.
