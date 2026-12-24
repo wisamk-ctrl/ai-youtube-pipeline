@@ -2,7 +2,7 @@
 
 [Face]
 Three institutions sit at the centre of the UAE's AI plans: a council, a company and an investment firm. [Pause]
-[Visual: generated three glowing nodes merging into one bright central hub, slow push-in]
+[Visual: list By the end, you'll know | Who sets the rules | Who holds the money | Who builds | Where America fits]
 And they are closely linked. [Pause] By the end, you'll know who sets the rules, who holds the money, who builds, and where America fits.
 
 [Face]

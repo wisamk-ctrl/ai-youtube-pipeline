@@ -157,3 +157,53 @@ def test_the_show_renders_faces_on_avatar_6_at_its_measured_price():
     h = load_settings()["video"]["heygen"]
     assert h["face_engine"] == "heygen-avatar-6"
     assert h["face_usd_per_second"] >= 0.098, "Avatar 6 was charged up to $0.098 a second (2026-11-23): the wallet guard must not undercount"
+
+
+def test_a_motion_note_remakes_that_clip_alone_and_only_once(tmp_path, monkeypatch):
+    """S2 ep 2, 2026-12-24: four fingers held up on "Three institutions". The old clip, still linked in voice.yaml and
+    kept in the store, is not taken for the new one; the other clips are not bought again."""
+    monkeypatch.setattr(faces, "ROOT", tmp_path / "repo")
+    p = voice_file(tmp_path)
+    db, made = {}, []
+
+    def run(wallet=5.0):
+        made.clear()
+        faces.face_week(p, CHUNKS, CFG, "https://raw/x/main", key="k", balance_fn=lambda k: wallet,
+                        make_fn=lambda img, audio, key, **kw: made.append((audio, kw)) or f"https://v/{audio[-5]}{len(kw)}.mp4",
+                        keep_fn=lambda url, dest, tag: url, store_fn=lambda f, tag: dict(db),
+                        upload_fn=lambda *a, **k: {})
+        import yaml as y
+        f = faces.store_path(p)
+        db.update(y.safe_load(f.read_text(encoding="utf-8")) or {} if f.exists() else {})
+        return y.safe_load(p.read_text(encoding="utf-8"))
+
+    first = run()["01-face"]["video"]
+    assert len(made) == 2
+    note = tmp_path / "repo" / "reviewed" / p.parent.name / "face_motion.yaml"
+    note.parent.mkdir(parents=True)
+    note.write_text("01-face: Hands stay\n  together.\n", encoding="utf-8")
+    entries = yaml.safe_load(p.read_text(encoding="utf-8"))
+    secs = faces.pending_seconds(entries, CHUNKS, CFG, "https://raw/x/main", p, store_fn=lambda f, tag: dict(db),
+                                 shared_fn=lambda f, tag: {})
+    assert secs == float(entries["01-face"]["duration"])
+    data = run()
+    assert made == [("https://a/1.wav", {"motion": "Hands stay together."})]
+    assert data["01-face"]["video"] != first
+    run(wallet=0.0)
+    assert made == []
+    note.unlink()      # without the note the first clip comes back from the store, not bought
+    assert run(wallet=0.0)["01-face"]["video"] == first and made == []
+
+
+def test_make_face_sends_the_motion_and_asks_for_a_new_clip():
+    sent = []
+
+    class Post(Http):
+        def post(self, url, **kw):
+            sent.append(kw)
+            return super().post(url, **kw)
+    for kw in ({}, {"motion": "Hands stay together."}):
+        http = Post(posts=[R(200, {"data": {"video_id": "v"}})], gets=[R(200, {"data": {"status": "completed", "video_url": "u"}})])
+        faces.make_face("i", "a", "k", http=http, sleep=lambda s: None, **kw)
+    assert "motion_prompt" not in sent[0]["json"] and sent[1]["json"]["motion_prompt"] == "Hands stay together."
+    assert sent[0]["headers"]["Idempotency-Key"] != sent[1]["headers"]["Idempotency-Key"]

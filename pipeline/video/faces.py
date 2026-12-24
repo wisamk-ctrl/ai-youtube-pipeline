@@ -55,19 +55,22 @@ def cost(seconds: float, cfg: dict[str, Any]) -> float:
 
 
 def make_face(image_url: str, audio_url: str, key: str, http=requests, sleep: Callable[[float], None] = time.sleep,
-              wait_s: int = 1800, every_s: int = 20, engine: str | None = None, usd: float | None = None) -> str:
+              wait_s: int = 1800, every_s: int = 20, engine: str | None = None, usd: float | None = None,
+              motion: str | None = None) -> str:
     """One face clip: the still picture speaking the sound file. Returns the finished clip's link.
     `engine` names HeyGen's model (heygen-avatar-6); left out, HeyGen uses Avatar IV. `usd` is the clip's expected
-    price, counted against the run's HeyGen cap (face_week counts it itself before calling)."""
+    price, counted against the run's HeyGen cap (face_week counts it itself before calling). `motion` is HeyGen's
+    motion_prompt: how the presenter moves (motion_notes)."""
     spend.guard("HeyGen face clip")
     from pipeline import budget
     budget.heygen_spend(usd or 0.0, "HeyGen face clip")
     h = {"X-Api-Key": key, "Accept": "application/json"}
-    once = "face-" + hashlib.sha256(f"{image_url}|{audio_url}{'|' + engine if engine else ''}".encode("utf-8")).hexdigest()[:40]
+    once = "face-" + hashlib.sha256(f"{image_url}|{audio_url}{'|' + engine if engine else ''}{'|' + motion if motion else ''}".encode("utf-8")).hexdigest()[:40]
     r = http.post(f"{BASE}/v3/videos", timeout=120, headers={**h, "Content-Type": "application/json", "Idempotency-Key": once},
                   json={"type": "image", "image": {"type": "url", "url": image_url}, "audio_url": audio_url,
                         "resolution": "1080p", "aspect_ratio": "auto", "title": "AI This Week face clip",
-                        **({"engine": {"type": engine}} if engine else {})})
+                        **({"engine": {"type": engine}} if engine else {}),
+                        **({"motion_prompt": motion} if motion else {})})
     if r.status_code != 200:
         raise RuntimeError(f"HeyGen face clip: HTTP {r.status_code}: {str(r.text)[:300]}")
     vid = ((r.json() or {}).get("data") or {}).get("video_id")
@@ -88,7 +91,27 @@ def face_key(entry: dict[str, Any], image: str, engine: str | None) -> str:
     """What a face clip is: the line's text (its text_sha, the same key that keeps its audio), the picture and the
     engine. Founder 2026-12-09: keyed on the audio link, any re-voice of an unchanged line bought a new face."""
     what = str(entry.get("text_sha") or entry.get("audio") or "")
-    return hashlib.sha256(f"{what}|{image}|{engine or ''}".encode("utf-8")).hexdigest()[:20]
+    motion = f"|{entry['motion']}" if entry.get("motion") else ""     # a new motion note is a new clip
+    return hashlib.sha256(f"{what}|{image}|{engine or ''}{motion}".encode("utf-8")).hexdigest()[:20]
+
+
+def motion_notes(entries: dict[str, Any], voice: Path, root: Path | None = None) -> None:
+    """Puts each line of reviewed/<week>/face_motion.yaml (chunk id: how the presenter moves) on its voice entry, and
+    takes off one that is gone. A clip with a wrong gesture is remade alone this way (S2 ep 2, 2026-12-24: four
+    fingers held up on "Three institutions"); the other clips keep their key and are not bought again."""
+    import yaml
+    f = (root or ROOT) / "reviewed" / voice.parent.name / "face_motion.yaml"
+    notes = (yaml.safe_load(f.read_text(encoding="utf-8")) or {}) if f.is_file() else {}
+    for i, e in entries.items():
+        if not isinstance(e, dict):
+            continue
+        note = " ".join(str(notes.get(i) or "").split())
+        if note == str(e.get("motion") or ""):
+            continue
+        for k in ("motion", "video", "video_at"):     # the clip on the entry was made with the other motion
+            e.pop(k, None)
+        if note:
+            e["motion"] = note
 
 
 def store_path(voice: Path) -> Path:
@@ -167,6 +190,7 @@ def adopt_shared_file(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, 
         return []
     text = voice.read_text(encoding="utf-8")
     data = yaml.safe_load(text) or {}
+    motion_notes(data, voice)
     image, engine = f"{raw_base.rstrip('/')}/{str(h['face_image']).lstrip('/')}", h.get("face_engine") or None
     st = (store_fn or store.load)(store_path(voice), f"voice-{voice.parent.name}")
     took = adopt_shared(data, [c for c in chunks if not _own_clip(data.get(c["id"]), st, image, engine)],
@@ -207,6 +231,7 @@ def pending_seconds(entries: dict[str, dict[str, Any]], chunks: list[dict[str, A
     now = now or datetime.now(timezone.utc)
     oldest = (now - timedelta(days=float(h.get("face_link_days", 5)))).strftime("%Y-%m-%dT%H:%M:%SZ")
     total = 0.0
+    motion_notes(entries, voice)
     for c in chunks:
         e = entries.get(c["id"])
         if c["role"] != "face" or not isinstance(e, dict):
@@ -253,6 +278,7 @@ def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], ra
     oldest = (now - timedelta(days=float(h.get("face_link_days", 5)))).strftime("%Y-%m-%dT%H:%M:%SZ")
     text = voice.read_text(encoding="utf-8")
     data = yaml.safe_load(text) or {}
+    motion_notes(data, voice)
     head = "".join(line + "\n" for line in text.splitlines() if line.startswith("#"))
     image = f"{raw_base.rstrip('/')}/{str(h['face_image']).lstrip('/')}"
     engine = h.get("face_engine") or None
@@ -341,7 +367,8 @@ def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], ra
     for i in todo:
         secs = float(data[i].get("duration") or 0)
         budget.heygen_spend(cost(secs, cfg), f"the face clip {i}")
-        url = make_fn(image, data[i]["audio"], key, **how)
+        url = make_fn(image, data[i]["audio"], key, **how,
+                      **({"motion": data[i]["motion"]} if data[i].get("motion") else {}))
         fk = face_key(data[i], image, engine)
         kept = keep_fn(url, work / f"face-{fk}.mp4", tag)
         data[i].update(video=kept or url, video_at=stamp)
