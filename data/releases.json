@@ -187,8 +187,11 @@
     "week": "2026-s2e05-gulf-data-centres",
     "video_id": "lZ3JjIuYjNk",
     "release_at": "2026-12-24T14:00:00Z",
-    "status": "waiting",
-    "last_check": "2026-12-24T13:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "status": "public",
+    "last_check": "2026-12-24T13:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "at": "2026-12-24T14:10:32Z",
+    "note": "released on time, YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "first_comment": "UgwqC9mv2p3W9cBFZXd4AaABAg"
   },
   {
     "week": "2026-s2e05-gulf-data-centres-en",
@@ -205,13 +208,13 @@
     "video_id": "YrxHfTzGRRI",
     "release_at": "2026-12-31T13:00:00Z",
     "status": "waiting",
-    "last_check": "2026-12-24T13:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "last_check": "2026-12-24T14:10Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
   },
   {
     "week": "2026-s2e06-ai-rules-in-the-gulf",
     "video_id": "VsPL5dNKw_M",
     "release_at": "2026-12-31T14:00:00Z",
     "status": "waiting",
-    "last_check": "2026-12-24T13:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "last_check": "2026-12-24T14:10Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
   }
 ]
