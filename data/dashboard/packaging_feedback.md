@@ -13,14 +13,14 @@ Drew the most:
 
 Drew the least:
 - Mira Lab: Testing Government Agents in Public (16)
-- OpenAI Halts AI Agent Experiment (14)
+- OpenAI Halts AI Agent Experiment (15)
 - جي42 تكمل أول مرحلة 200 ميغاواط (11)
 - Jensen Huang's Pay Cut to $1 (10)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
 Names in the title (in 3+ Shorts), by median views against 42 overall:
 - Anthropic: 102 over 3 Shorts
-- OpenAI: 14 over 3 Shorts
+- OpenAI: 15 over 3 Shorts
 
 Watched furthest (average share viewed):
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (77%)
