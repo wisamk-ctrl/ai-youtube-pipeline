@@ -3493,7 +3493,7 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok slot Fri 13:00 UTC"
+        "note": "waits: tiktok posted 2026-12-25-brk-windows-smb-flaw-en#1 at Fri 13:26 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "queued",
@@ -4813,8 +4813,12 @@
         "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued",
-        "note": "waits: tiktok slot Fri 13:00 UTC"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-25T13:26:29Z",
+        "via": "buffer",
+        "buffer_id": "6b2e6f092b0a871074d2c61b",
+        "url": "https://tiktok.com/@aithisweek/video/7723232480102223124"
       },
       "linkedin": {
         "status": "posted",
