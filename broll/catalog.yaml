@@ -2844,3 +2844,101 @@ clips:
   - '#E2A01C (the lock''s status light only)'
   luma: 58.0
   loop_score: 2.54
+- slug: graphics-card-board
+  key: graphics card seated in motherboard slot, gold contacts, copper heat pipes
+  says: This is the part that does the AI work, plugged into an ordinary computer.
+  topics:
+  - graphics cards and GPUs
+  - running AI models on your own computer
+  - PC hardware and upgrades
+  - GPU prices and shortages
+  - AI chips in consumer machines
+  also:
+  - gpu graphics card close-up on a motherboard
+  - graphics card gpu board close-up
+  avoid: A named card, chip or board maker shown as if this were its product (the hardware is invented); a data-centre accelerator,
+    server or rack (this is a desktop card); a line about the bare chip or its memory (neither is seen); a line about overheating,
+    failure or a loose card; a line about installing or removing a card (nobody touches it); a count of cards or a speed
+    figure.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/graphics-card-board.mp4
+  colours:
+  - dark green solder mask
+  - graphite
+  - brushed steel
+  - dark brown copper (heat pipes)
+  - '#F6BF55 (the edge contacts only)'
+  - neutral charcoal background
+  luma: 67.3
+  loop_score: 2.38
+- slug: log-lines-monitor
+  key: log rows scrolling on a server-room monitor, one row gold
+  says: Every action leaves a line in the log; one of them matters.
+  topics:
+  - audit logs and traceability
+  - monitoring AI systems in production
+  - security incidents and detection
+  - compliance and record keeping
+  - AI agents and what they did
+  - server operations and outages
+  also:
+  - log entries scrolling on a monitor in a server room
+  - audit log code scrolling on a monitor
+  - system log on a server rack console screen
+  avoid: A named company's real log, product or breach shown as if this were it; a line about writing or reviewing source
+    code; a line quoting what a log entry says (the marks are unreadable); a claim that the flagged entry is an attack or
+    is resolved (the picture only shows it marked); a line about people at work or a whole data hall.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/log-lines-monitor.mp4
+  colours:
+  - dark worn steel
+  - slate blue-black screen
+  - '#D3D8DA'
+  - muted steel blue and grey-green marks
+  - '#E3B23C (one row only)'
+  - warm white
+  luma: 67.5
+  loop_score: 1.43
+- slug: processor-tray
+  key: trays of finished processors, smoke-grey anti-static bag, gold contacts
+  says: Finished processors are packed in trays, ready to ship.
+  topics:
+  - chip supply and shipments
+  - AI chip orders and deliveries
+  - semiconductors
+  - chip exports and trade
+  - chip packaging
+  - processor prices and shortages
+  also:
+  - trays of processors in cleanroom packaging
+  - tray of processors
+  - computer processors close up
+  avoid: A named chip maker or processor model shown as if this were its product (the parts are invented); a count of chips
+    shipped; a line about graphics cards, bare dies or wafers (none is seen); a line about a faulty or rejected part (one
+    part only lies face down to show its contacts); an export ban or seizure shown as if this were the goods; people or
+    cleanroom suits (none is seen).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/processor-tray.mp4
+  colours:
+  - brushed nickel
+  - black
+  - smoke grey
+  - cool white and faint warm grey light
+  - gold (the contacts of one part only)
+  luma: 54.3
+  loop_score: 0.66
