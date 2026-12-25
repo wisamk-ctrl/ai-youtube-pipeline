@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24T03:17:43Z",
+ "checked": "2026-12-25T03:17:08Z",
  "identities": {
   "LinkedIn": [
    "Wissam Kishek"
@@ -21,6 +21,12 @@
   ]
  },
  "problems": [
-  "People posts: People posts: 27 followed accounts went quiet (the Mac task may be skipping them; names folded below)"
+  "HeyGen wallet: HeyGen's API wallet holds $12.90, under the $15 floor: top it up at app.heygen.com (API)",
+  "People posts: People posts: 29 followed accounts went quiet (the Mac task may be skipping them; names folded below)",
+  "Posting queue: 2026-12-11-gitex-wrap-en#3 on facebook: approved and due since 2026-12-24T15:00:00Z, still waiting",
+  "Posting queue: 2026-12-11-gitex-wrap-en#3 on instagram: approved and due since 2026-12-24T15:00:00Z, still waiting",
+  "Posting queue: 2026-12-11-gitex-wrap-en#3 on linkedin: approved and due since 2026-12-24T15:00:00Z, still waiting",
+  "Posting queue: 2026-12-11-gitex-wrap-en#3 on tiktok: approved and due since 2026-12-24T15:00:00Z, still waiting",
+  "Posting queue: 2026-12-11-gitex-wrap-en#3 on youtube: approved and due since 2026-12-24T15:00:00Z, still waiting"
  ]
 }
