@@ -114,20 +114,20 @@ class Page:
 
 def test_the_record_is_saved_before_the_call_and_a_doubtful_publish_is_never_sent_again():
     saved, ledger, p = [], {}, Page("publish", RuntimeError("timeout"))
-    line = fp.send("story:a", ledger, p, p.go, lambda: saved.append(json.dumps(ledger)), NOW)
+    line = fp.send("story:a", ledger, p, p.go, lambda k: saved.append(json.dumps(ledger)), NOW)
     assert json.loads(saved[0])["story:a"]["status"] == "sending"
     assert ledger["story:a"]["status"] == "unconfirmed" and line.startswith("⚠️")
 
 
 def test_a_refusal_before_publishing_is_a_plain_failure():
     ledger, p = {}, Page("upload", RuntimeError("bad file"))
-    assert fp.send("story:a", ledger, p, p.go, lambda: None, NOW).startswith("❌")
+    assert fp.send("story:a", ledger, p, p.go, lambda k: None, NOW).startswith("❌")
     assert ledger["story:a"]["status"] == "failed" and ledger["story:a"]["attempts"] == 1
 
 
 def test_a_post_that_went_out_keeps_its_link():
     ledger, p = {}, Page()
-    fp.send("2026-W51-en/slides", ledger, p, p.go, lambda: None, NOW)
+    fp.send("2026-W51-en/slides", ledger, p, p.go, lambda k: None, NOW)
     r = ledger["2026-W51-en/slides"]
     assert r["status"] == "posted" and r["url"] == "https://www.facebook.com/77_9" and "error" not in r
 
@@ -204,10 +204,10 @@ def test_captions_link_the_episode_and_keep_the_tag_limit():
 
 
 # --- switches and wiring ---------------------------------------------------------------------------------------------
-def test_both_parts_ship_switched_off():
+def test_both_parts_have_a_switch():
     import yaml
     s = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))["social"]
-    assert s["facebook_stories"] is False and s["facebook_posts"] is False
+    assert isinstance(s["facebook_stories"], bool) and isinstance(s["facebook_posts"], bool)
 
 
 def test_only_the_owner_can_approve_and_the_reply_never_reaches_the_shell():
@@ -217,9 +217,192 @@ def test_only_the_owner_can_approve_and_the_reply_never_reaches_the_shell():
     cond = jobs["approve"]["if"]
     assert "author_association == 'OWNER'" in cond and "github.repository_owner" in cond
     assert "'Facebook posts:'" in cond and "!github.event.issue.pull_request" in cond
+    assert "github.event.issue.user.login == 'github-actions[bot]'" in cond
+    for j in jobs.values():      # a queued or re-run job must read the record as it is now, not as it was when it was asked
+        assert j["steps"][0]["with"]["ref"] == "main"
+        assert "FACEBOOK_PAGE_TOKEN" not in j["env"]                # only the step that posts sees it
     runs = "\n".join(str(st.get("run", "")) for j in jobs.values() for st in j["steps"])
     assert "github.event.comment" not in runs and "github.event.issue" not in runs and "inputs." not in runs
 
 
 def test_the_record_merges_entry_by_entry():
     assert "data/facebook.json merge=jsonq" in (ROOT / ".gitattributes").read_text(encoding="utf-8")
+
+
+# --- the independent review of 2026-12-25 ------------------------------------------------------------------------------
+def test_a_token_quoted_in_an_error_never_reaches_the_public_record(tmp_path):
+    f = tmp_path / "facebook.json"
+    exc = RuntimeError("Max retries: /v23.0/V1?fields=status&access_token=EAAsecretsecret " + "x" * 600)
+    ledger, p = {}, Page("upload", exc)
+    line = fp.send("story:a", ledger, p, p.go, lambda k: None, NOW)
+    fp.put(f, "story:a", {**ledger["story:a"], "note": str(exc)})
+    text = f.read_text() + line + json.dumps(ledger)
+    assert "EAAsecret" not in text and text.count("access_token=***") == 4
+
+
+def test_saving_one_record_keeps_what_another_job_added_meanwhile(tmp_path):
+    f = tmp_path / "facebook.json"
+    f.write_text(json.dumps({"2026-W51/slides": {"status": "approved"}}))
+    fp.put(f, "story:a", {"status": "posted"})
+    assert set(json.loads(f.read_text())) == {"2026-W51/slides", "story:a"}
+
+
+def test_nothing_is_published_when_the_record_cannot_be_saved_first():
+    def no_save(_k):
+        raise RuntimeError("push failed")
+    ledger, p = {"2026-W51/slides": {"status": "approved", "due": "2026-12-28T06:00:00Z"}}, Page()
+    line = fp.send("2026-W51/slides", ledger, p, p.go, no_save, NOW)
+    assert line.startswith("❌") and p.stage == "" and ledger["2026-W51/slides"]["status"] == "approved"
+
+
+def test_an_answer_without_an_id_after_publishing_is_doubtful():
+    ledger, p = {}, Page("done", KeyError("id"))
+    assert fp.send("x/slides", ledger, p, p.go, lambda k: None, NOW).startswith("⚠️")
+    assert ledger["x/slides"]["status"] == "unconfirmed"
+
+
+def test_facebook_saying_no_success_is_not_recorded_as_posted():
+    class No(Http):
+        def post(self, url, data=None, **kw):
+            r = super().post(url, data, **kw)
+            return R(data={"success": False}) if (data or {}).get("upload_phase") == "finish" else r
+    fb = page(No())
+    with pytest.raises(RuntimeError):
+        fb.post_story("https://x/clip.mp4")
+    assert fb.stage == "publish"
+
+
+def test_overdue_posts_still_go_out_a_day_apart():
+    ledger = {"a/slides": {"status": "posted", "due": "2026-12-25T06:00:00Z", "at": "2026-12-28T05:00:00Z"},
+              "b/slides": {"status": "approved", "due": "2026-12-26T06:00:00Z"}}
+    assert fp.due_posts(ledger, NOW) == []
+    assert fp.due_posts(ledger, NOW + timedelta(hours=24)) == ["b/slides"]
+
+
+def test_a_late_approval_never_replaces_a_post_that_went_out():
+    import json_merge
+    base, out, ours = {}, {"k": {"status": "posted"}}, {"k": {"status": "approved"}}
+    assert json_merge.merge(base, out, ours) == out and json_merge.merge(base, ours, out) == out
+
+
+@pytest.fixture
+def script(tmp_path, monkeypatch):
+    """scripts/facebook.py on a small folder of its own: one public week in both languages, no network."""
+    import facebook as f
+    monkeypatch.setattr(f, "ROOT", tmp_path)
+    for name, file in (("LEDGER", "facebook"), ("QUEUE", "social_queue"), ("RELEASES", "releases")):
+        monkeypatch.setattr(f, name, tmp_path / "data" / f"{file}.json")
+    (tmp_path / "data").mkdir()
+    f.RELEASES.write_text(json.dumps([{"week": w, "status": "public", "video_id": w} for w in ("2026-W51-en", "2026-W51")]))
+    for w in ("2026-W51-en", "2026-W51"):
+        d = tmp_path / "reviewed" / w
+        d.mkdir(parents=True)
+        (d / "script.md").write_text("It cost $49B. w1 w2", encoding="utf-8")
+        (d / "carousel.json").write_text(json.dumps(DATA), encoding="utf-8")
+    monkeypatch.setattr(f, "settings", lambda: {"social": {"facebook_stories": True, "facebook_posts": True}})
+    monkeypatch.setattr(f, "claim", lambda key, r: fp.put(f.LEDGER, key, r))
+    monkeypatch.setattr(f, "pictures", lambda ed, kind, data, dest: [Path("1.jpg"), Path("2.jpg")])
+    monkeypatch.setattr(f, "upload", lambda files: [f"https://x/{x}" for x in files])
+    monkeypatch.setattr(f, "seconds", lambda url: 40.0)
+    monkeypatch.setenv("FACEBOOK_PAGE_ID", "77")
+    monkeypatch.setenv("FACEBOOK_PAGE_TOKEN", "tok")
+    f.sent = []
+    monkeypatch.setattr(FacebookPage, "post_photos", lambda self, urls, text, alts: f.sent.append(text) or "77_1")
+    monkeypatch.setattr(FacebookPage, "post_story", lambda self, url: f.sent.append(url) or "77_2")
+    return f
+
+
+def reply(f, monkeypatch, body="facebook slides en", title="Facebook posts: 2026-W51"):
+    monkeypatch.setenv("TITLE", title)
+    monkeypatch.setenv("REPLY", body)
+    return f.approve()
+
+
+def test_an_approved_post_goes_out_once(script, monkeypatch):
+    reply(script, monkeypatch)
+    assert script.run() == 0 and script.run() == 0
+    assert len(script.sent) == 1 and fp.load(script.LEDGER)["2026-W51-en/slides"]["status"] == "posted"
+
+
+def test_switching_posts_off_holds_what_was_approved(script, monkeypatch):
+    reply(script, monkeypatch)
+    monkeypatch.setattr(script, "settings", lambda: {"social": {"facebook_posts": False}})
+    assert script.run() == 0 and script.sent == []
+
+
+def test_words_changed_after_the_approval_need_a_new_one(script, monkeypatch):
+    reply(script, monkeypatch)
+    f = script.ROOT / "reviewed" / "2026-W51-en" / "carousel.json"
+    f.write_text(json.dumps({**DATA, "post": "Other words."}), encoding="utf-8")
+    assert script.run() == 1 and script.sent == []
+    assert fp.load(script.LEDGER)["2026-W51-en/slides"]["status"] == "skipped"
+    reply(script, monkeypatch)
+    assert script.run() == 0 and script.sent[0].startswith("Other words.")
+
+
+def test_missing_secrets_use_up_no_attempt(script, monkeypatch):
+    reply(script, monkeypatch)
+    monkeypatch.setenv("FACEBOOK_PAGE_TOKEN", "")
+    assert script.run() == 1
+    assert fp.load(script.LEDGER)["2026-W51-en/slides"]["status"] == "approved"
+
+
+def test_a_broken_slides_file_stops_after_three_tries(script, monkeypatch):
+    reply(script, monkeypatch)
+    monkeypatch.setattr(script.fp, "text", lambda *a: {}["post"])
+    for _ in range(4):
+        script.run()
+    assert fp.load(script.LEDGER)["2026-W51-en/slides"]["attempts"] == 3
+
+
+def test_an_invented_figure_or_an_unreleased_episode_cannot_be_approved(script, monkeypatch, capsys):
+    f = script.ROOT / "reviewed" / "2026-W51-en" / "carousel.json"
+    f.write_text(json.dumps({**DATA, "post": "It cost $77B."}), encoding="utf-8")
+    reply(script, monkeypatch)
+    script.RELEASES.write_text(json.dumps([{"week": "2026-W51", "status": "waiting", "video_id": "v"}]))
+    reply(script, monkeypatch, "facebook slides ar")
+    assert not fp.load(script.LEDGER) and "77" in capsys.readouterr().out
+
+
+def test_a_short_over_a_minute_is_skipped_as_a_story(script, monkeypatch):
+    at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    script.QUEUE.write_text(json.dumps([{"id": "a#1", "url": "https://x/a.mp4", "posts": {"facebook": {"status": "posted", "at": at}}}]))
+    monkeypatch.setattr(script, "seconds", lambda url: 75.0)
+    assert script.run() == 0 and script.sent == []
+    assert fp.load(script.LEDGER)["story:a#1"]["status"] == "skipped"
+
+
+def test_sending_is_on_main_before_anything_is_published_and_a_failed_push_leaves_no_trace(tmp_path, monkeypatch):
+    import shutil
+    import subprocess
+
+    import facebook as f
+    for who in ("AUTHOR", "COMMITTER"):
+        monkeypatch.setenv(f"GIT_{who}_NAME", "t")
+        monkeypatch.setenv(f"GIT_{who}_EMAIL", "t@example.com")
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("PUSH_RETRY_SLEEP", "0")
+    origin, work = tmp_path / "o.git", tmp_path / "w"
+
+    def git(*a, cwd=work):
+        return subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True).stdout
+    git("init", "-q", "--bare", "-b", "main", str(origin), cwd=tmp_path)
+    git("clone", "-q", str(origin), str(work), cwd=tmp_path)
+    git("checkout", "-q", "-B", "main")
+    (work / "scripts").mkdir()
+    (work / "data").mkdir()
+    for name in ("push_main.sh", "json_merge.py"):
+        shutil.copy(ROOT / "scripts" / name, work / "scripts" / name)
+    (work / ".gitattributes").write_text("data/facebook.json merge=jsonq\n")
+    (work / "data" / "facebook.json").write_text("{}\n")
+    git("add", "-A")
+    git("commit", "-qm", "init")
+    git("push", "-q", "origin", "main")
+    monkeypatch.setattr(f, "ROOT", work)
+    monkeypatch.setattr(f, "LEDGER", work / "data" / "facebook.json")
+    f.claim("story:a", {"status": "sending"})
+    assert json.loads(git("show", "main:data/facebook.json", cwd=origin)) == {"story:a": {"status": "sending"}}
+    git("remote", "set-url", "origin", str(tmp_path / "gone.git"))
+    with pytest.raises(RuntimeError):
+        f.claim("story:b", {"status": "sending"})
+    assert set(fp.load(f.LEDGER)) == {"story:a"} and git("status", "--porcelain") == ""

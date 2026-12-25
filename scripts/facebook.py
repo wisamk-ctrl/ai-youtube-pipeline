@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -47,7 +48,20 @@ def seconds(url: str) -> float:
 def todo(cfg: dict, ledger: dict, now: datetime) -> tuple[list[dict], list[str]]:
     s = cfg.get("social", {})
     return (fp.due_stories(_json(QUEUE), ledger, now) if s.get("facebook_stories") else [],
-            fp.due_posts(ledger, now))
+            fp.due_posts(ledger, now) if s.get("facebook_posts") else [])
+
+
+def claim(key: str, r: dict) -> None:
+    """Write "sending" to main before anything is published: a runner that dies afterwards leaves its mark there."""
+    fp.put(LEDGER, key, r)
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    bot = ["-c", "user.name=weekly-roundup[bot]", "-c", "user.email=bot@users.noreply.github.com"]
+    subprocess.run(["git", "add", str(LEDGER)], cwd=ROOT, check=True)
+    subprocess.run(["git", *bot, "commit", "-q", "-m", f"facebook: sending {key}"], cwd=ROOT, check=True)
+    if subprocess.run(["bash", "scripts/push_main.sh"], cwd=ROOT).returncode:
+        subprocess.run(["git", "reset", "-q", "--hard", "HEAD~1"], cwd=ROOT, check=True)
+        raise RuntimeError("could not push data/facebook.json to main")
 
 
 def send_story(e: dict, ledger: dict, fb, now: datetime) -> str:
@@ -55,15 +69,20 @@ def send_story(e: dict, ledger: dict, fb, now: datetime) -> str:
     length = seconds(e["url"])
     if not 3 <= length <= fp.MAX_STORY_S:
         ledger[key] = {"status": "skipped", "note": f"{length:.0f} s: a Story takes 3 to {fp.MAX_STORY_S} s"}
-        fp.save(LEDGER, ledger)
         return f"⏭️ {key}: {ledger[key]['note']}"
-    return fp.send(key, ledger, fb, lambda: fb.post_story(e["url"]), lambda: fp.save(LEDGER, ledger), now)
+    return fp.send(key, ledger, fb, lambda: fb.post_story(e["url"]), lambda k: claim(k, ledger[k]), now)
+
+
+def words_id(edition: str) -> str:
+    return hashlib.sha256((ROOT / "reviewed" / edition / "carousel.json").read_bytes()).hexdigest()[:16]
 
 
 def week_data(edition: str) -> dict:
-    """The edition's slides, refused when a figure on them is not in its script."""
+    """The edition's slides; refused before its episode is public or when a figure on them is not in its script."""
     from pipeline.publish import carousel
     from pipeline.script_format import spoken_text
+    if not link(edition):
+        raise ValueError(f"{edition}: its episode is not public yet")
     d = ROOT / "reviewed" / edition
     data = json.loads((d / "carousel.json").read_text(encoding="utf-8"))
     script = spoken_text((d / "script.md").read_text(encoding="utf-8")) + "\n" + carousel.twin_script(d)
@@ -97,29 +116,36 @@ def upload(files: list[Path]) -> list[str]:
 
 def send_post(key: str, ledger: dict, fb, cfg: dict, now: datetime) -> str:
     from pipeline.language import week_language
+    from pipeline.publish.social import scrub
     edition, kind = key.split("/")
+    r = ledger[key]
     try:
+        if words_id(edition) != r.get("words"):
+            r.update(status="skipped", note="the slides changed after the approval")
+            return f"❌ {key}: not sent, its slides changed after you approved them; reply again on the issue to approve"
         data = week_data(edition)
+        words = fp.text(data, cfg, week_language(edition), link(edition), kind)
         with tempfile.TemporaryDirectory() as tmp:
             urls = upload(pictures(edition, kind, data, Path(tmp)))
+        alts = fp.alt_texts(data, kind, len(urls))
     except Exception as exc:  # noqa: BLE001 — counted like a refusal, so a broken post cannot fail every hour for ever
-        r = ledger[key]
-        r.update(status="failed", attempts=int(r.get("attempts", 0)) + 1, error=str(exc)[:500])
-        fp.save(LEDGER, ledger)
-        return f"❌ {key}: {exc}"
-    words = fp.text(data, cfg, week_language(edition), link(edition), kind)
-    return fp.send(key, ledger, fb, lambda: fb.post_photos(urls, words, fp.alt_texts(data, kind, len(urls))),
-                   lambda: fp.save(LEDGER, ledger), now)
+        r.update(status="failed", attempts=int(r.get("attempts", 0)) + 1, error=scrub(repr(exc))[:500])
+        return f"❌ {key}: {r['error']}"
+    return fp.send(key, ledger, fb, lambda: fb.post_photos(urls, words, alts), lambda k: claim(k, ledger[k]), now)
 
 
 def run(only_story: str = "") -> int:
     from pipeline.publish.social import FacebookPage, scrub
+    page_id, token = os.environ.get("FACEBOOK_PAGE_ID"), os.environ.get("FACEBOOK_PAGE_TOKEN")
+    if not page_id or not token:       # before the record is touched: a missing secret must not use up the attempts
+        print("❌ FACEBOOK_PAGE_ID or FACEBOOK_PAGE_TOKEN is missing: nothing sent, everything still queued")
+        return 1
     cfg, now, ledger = settings(), datetime.now(timezone.utc), fp.load(LEDGER)
-    lines = fp.settle(ledger)
-    if lines:
-        fp.save(LEDGER, ledger)
-    fb = FacebookPage(os.environ["FACEBOOK_PAGE_ID"], os.environ["FACEBOOK_PAGE_TOKEN"],
-                      cfg.get("social", {}).get("facebook_api_version", "v23.0"))
+    fb = FacebookPage(page_id, token, cfg.get("social", {}).get("facebook_api_version", "v23.0"))
+    settled = fp.settle(ledger)
+    lines = list(settled.values())
+    for key in settled:
+        fp.put(LEDGER, key, ledger[key])
     if only_story:
         e = next((x for x in _json(QUEUE) if x["id"] == only_story), None)
         if not e or ((e.get("posts") or {}).get("facebook") or {}).get("status") != "posted":
@@ -131,15 +157,19 @@ def run(only_story: str = "") -> int:
         stories, posts = [e], []
     else:
         stories, posts = todo(cfg, ledger, now)
-    for e in stories[:1]:
+        # Due only since the workflow's check: its tools (ffprobe, the browser) are not installed, so next hour.
+        stories = stories if os.environ.get("STORY_READY", "true") == "true" else []
+        posts = posts if os.environ.get("POST_READY", "true") == "true" else []
+    jobs = [(f"story:{e['id']}", lambda e=e: send_story(e, ledger, fb, now)) for e in stories[:1]]
+    jobs += [(k, lambda k=k: send_post(k, ledger, fb, cfg, now)) for k in posts[:1]]
+    for key, job in jobs:
         try:
-            lines.append(send_story(e, ledger, fb, now))
-        except (RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:      # the length could not be read: next run
-            lines.append(f"❌ story:{e['id']}: {exc}")
-    for key in posts[:1]:
-        lines.append(send_post(key, ledger, fb, cfg, now))
-    lines = [scrub(x) for x in lines]
-    print("\n".join(lines) or "nothing due")
+            lines.append(job())
+        except (RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:      # a clip's length not read: next run
+            lines.append(f"❌ {key}: {exc}")
+        if ledger.get(key):
+            fp.put(LEDGER, key, ledger[key])
+    print("\n".join(scrub(x) for x in lines) or "nothing due")
     return 1 if any(x.startswith(("❌", "⚠️")) for x in lines) else 0
 
 
@@ -154,6 +184,13 @@ def draft(week: str) -> int:
     if any(k.split("/")[0] in (week, f"{week}-en") for k in ledger if not k.startswith("story:")):
         print(f"{week}: already approved, nothing to draft")
         return 0
+    if os.environ.get("SCHEDULED") == "true":
+        seen = subprocess.run(["gh", "issue", "list", "--repo", os.environ["GITHUB_REPOSITORY"], "--state", "all", "--limit", "200",
+                               "--search", f'"{fp.issue_title(week)}" in:title', "--json", "title"],
+                              capture_output=True, text=True, check=True).stdout
+        if any(x["title"] == fp.issue_title(week) for x in json.loads(seen)):
+            print(f"{week}: its issue is open or was handled already")
+            return 0
     parts = [f"Slides and one picture from {week}, in English and Arabic. Nothing is posted until you reply here with one of:",
              "- `facebook slides`: the slides, English first and Arabic a day later\n"
              "- `facebook picture`: the single picture, the same way\n"
@@ -164,16 +201,17 @@ def draft(week: str) -> int:
     for lang in fp.LANGS:
         ed = fp.edition(week, lang)
         d = ROOT / "reviewed" / ed
-        if not (d / "script.md").exists():
+        if not (d / "script.md").exists() or not link(ed):
             continue
-        if not (d / "carousel.json").exists():
-            budget.set_job("carousel", cfg=cfg)
-            carousel.write(d, cfg, lang)
-            usage.write(d, cfg.get("pricing"))
         parts.append(f"## {'English' if lang == 'en' else 'Arabic'}")
         try:
+            if not (d / "carousel.json").exists():
+                budget.set_job("carousel", cfg=cfg)
+                usage.reset()
+                carousel.write(d, cfg, lang)
+                usage.write(d, cfg.get("pricing"))
             data = week_data(ed)
-        except ValueError as exc:
+        except ValueError as exc:      # one language's draft must not cost the other its own
             parts.append(f"❌ Not usable until corrected. {exc}")
             continue
         for kind in fp.KINDS:
@@ -197,19 +235,23 @@ def approve() -> int:
         print("Nothing approved. Reply `facebook slides` or `facebook picture`, with `en` or `ar` for one language.")
         return 0
     ledger, (kind, langs) = fp.load(LEDGER), reply
-    usable = []
+    digests = {}
     for lang in langs:
+        ed = fp.edition(week, lang)
         try:
-            week_data(fp.edition(week, lang))
-            usable.append(lang)
+            week_data(ed)
+            digests[lang] = words_id(ed)
         except (OSError, ValueError) as exc:
             print(f"- {lang}: not approved, {exc if isinstance(exc, ValueError) else 'no slides are drafted for it'}")
-    new = fp.approve(ledger, week, kind, usable, datetime.now(timezone.utc))
-    fp.save(LEDGER, ledger)
-    for lang in usable:
+    new = fp.approve(ledger, week, kind, list(digests), datetime.now(timezone.utc), digests)
+    for key in new:
+        fp.put(LEDGER, key, ledger[key])
+    for lang in digests:
         key = f"{fp.edition(week, lang)}/{kind}"
         r = ledger[key]
         print(f"- {key}: " + (f"approved, goes out from {r['due']}" if key in new else f"already {r['status']}, unchanged"))
+    if new and not settings().get("social", {}).get("facebook_posts"):
+        print("\nPosting is switched off (`social.facebook_posts`): these wait until it is on.")
     return 0
 
 

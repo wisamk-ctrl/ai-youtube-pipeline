@@ -31,7 +31,8 @@ def _pick(b, c, o):
         return c
     if c is _GONE or o is _GONE:          # changed on one side, removed on the other: keep the change
         return o if c is _GONE else c
-    waiting = lambda v: isinstance(v, dict) and v.get("status") == "waiting"  # noqa: E731
+    waiting = lambda v: isinstance(v, dict) and v.get("status") in ("waiting", "approved")  # noqa: E731
+    # "approved" (data/facebook.json, 2026-12-25): a late approval must not turn a post that went out back into a queued one
     if waiting(o) and not waiting(c):
         return c
     return o

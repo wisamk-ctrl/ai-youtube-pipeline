@@ -35,9 +35,13 @@ def load(path: Path) -> Ledger:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def save(path: Path, ledger: Ledger) -> None:
+def put(path: Path, key: str, r: dict[str, Any]) -> None:
+    """Save one record into the file as it is on disk now: an approval that arrived meanwhile stays. The file is
+    public, so tokens are taken out (requests quotes the whole URL when a connection fails)."""
+    from pipeline.publish.social import _scrubbed
+    data = {**load(path), key: _scrubbed(r)}
     tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(ledger, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     os.replace(tmp, path)
 
 
@@ -59,38 +63,47 @@ def due_stories(queue: list[dict[str, Any]], ledger: Ledger, now: datetime) -> l
 
 
 def due_posts(ledger: Ledger, now: datetime) -> list[str]:
-    keys = [k for k, r in ledger.items() if not k.startswith("story:") and r.get("due") and _open(r) and _ts(r["due"]) <= now]
-    return sorted(keys, key=lambda k: ledger[k]["due"])
+    """Approved posts whose time has come, oldest first; none within a day of the last one sent."""
+    posts = {k: r for k, r in ledger.items() if not k.startswith("story:")}
+    if any(r.get("status") in ("posted", "sending", "unconfirmed") and r.get("at")
+           and now - _ts(r["at"]) < timedelta(hours=GAP_H) for r in posts.values()):
+        return []
+    return sorted((k for k, r in posts.items() if r.get("due") and _open(r) and _ts(r["due"]) <= now),
+                  key=lambda k: posts[k]["due"])
 
 
-def settle(ledger: Ledger) -> list[str]:
-    """A run that died mid-post left `sending`: it may be live, so it is never sent again."""
-    lines = []
+def settle(ledger: Ledger) -> dict[str, str]:
+    """A run that died mid-post left `sending`: it may be live, so it is never sent again. {key: what to report}"""
+    lines = {}
     for k, r in ledger.items():
         if r.get("status") == "sending":
             r.update(status="unconfirmed", error="the run stopped while posting; it may be live")
-            lines.append(f"⚠️ {k}: the run stopped mid-post; check the Page, not sent again")
+            lines[k] = f"⚠️ {k}: the run stopped mid-post; check the Page, not sent again"
     return lines
 
 
-def send(key: str, ledger: Ledger, page, call: Callable[[], str], persist: Callable[[], None], now: datetime) -> str:
-    """Run `call` (which returns the post's id) once and record it: on disk before the call, so a killed run can
-    never lead to a second post. Only a failure at the publish call is doubtful."""
-    r = ledger.setdefault(key, {})
-    r.update(status="sending", attempts=int(r.get("attempts", 0)) + 1, at=now.strftime(_FMT))
-    persist()
+def send(key: str, ledger: Ledger, page, call: Callable[[], str], persist: Callable[[str], None], now: datetime) -> str:
+    """Run `call` (which returns the post's id) once and record it. The record is saved before the call, and nothing
+    is sent when that fails, so a lost run can never lead to a second post. Once the publish call was made, any
+    failure is doubtful."""
+    from pipeline.publish.social import scrub
+    before = dict(ledger.get(key) or {})
+    r = ledger[key] = {**before, "status": "sending", "attempts": int(before.get("attempts", 0)) + 1, "at": now.strftime(_FMT)}
     page.stage = ""
+    try:
+        persist(key)
+    except Exception as exc:  # noqa: BLE001 — not saved, so not sent
+        ledger[key] = before
+        return f"❌ {key}: not sent, its record could not be saved first ({scrub(str(exc))[:300]})"
     try:
         ref = call()
     except Exception as exc:  # noqa: BLE001 — recorded and reported; the run goes on to the next one
-        doubtful = page.stage == "publish"
-        r.update(status="unconfirmed" if doubtful else "failed", error=str(exc)[:500])
-        persist()
-        return (f"⚠️ {key}: may already be live, not sent again; check the Page ({exc})" if doubtful
-                else f"❌ {key}: {exc}")
+        doubtful, said = page.stage in ("publish", "done"), scrub(str(exc) or repr(exc))[:500]
+        r.update(status="unconfirmed" if doubtful else "failed", error=said)
+        return (f"⚠️ {key}: may already be live, not sent again; check the Page ({said})" if doubtful
+                else f"❌ {key}: {said}")
     r.pop("error", None)
     r.update(status="posted", ref=ref, url=f"https://www.facebook.com/{ref}")
-    persist()
     return f"✅ {key}: {r['url']}"
 
 
@@ -122,17 +135,19 @@ def parse_reply(body: str) -> tuple[str, list[str]] | None:
     return (m.group(1), [m.group(2)] if m.group(2) else list(LANGS)) if m else None
 
 
-def approve(ledger: Ledger, week: str, kind: str, langs: list[str], now: datetime) -> list[str]:
-    """Queue the approved posts a day apart after whatever is already sent or queued. Returns the new keys."""
+def approve(ledger: Ledger, week: str, kind: str, langs: list[str], now: datetime,
+            digests: dict[str, str] | None = None) -> list[str]:
+    """Queue the approved posts a day apart after whatever is already sent or queued. Returns the new keys. `digests`
+    (by language) ties the approval to the words the founder saw; a post skipped since can be approved again."""
     new = []
     for lang in langs:
         key = f"{edition(week, lang)}/{kind}"
-        if key in ledger:
+        if key in ledger and ledger[key].get("status") != "skipped":
             continue
         times = [_ts(r.get("at") or r["due"]) for k, r in ledger.items()
-                 if not k.startswith("story:") and (r.get("at") or r.get("due"))]
+                 if not k.startswith("story:") and r.get("status") != "skipped" and (r.get("at") or r.get("due"))]
         at = max([now, *(t + timedelta(hours=GAP_H) for t in times)])
-        ledger[key] = {"status": "approved", "due": at.strftime(_FMT)}
+        ledger[key] = {"status": "approved", "due": at.strftime(_FMT), "words": (digests or {}).get(lang, "")}
         new.append(key)
     return new
 

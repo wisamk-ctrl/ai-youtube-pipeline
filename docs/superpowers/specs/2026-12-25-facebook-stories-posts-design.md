@@ -19,12 +19,15 @@ median 17 views, 11 shares in 30 days on 15 Dec), so this must cost almost no at
   (`carousel.json`, the LinkedIn slides) and (b) one picture with one number, or the question if no story has a number.
   The founder replies `facebook slides` or `facebook picture` (add `en` or `ar` for one language). Approved posts go
   out one per 24 h, English first.
-- **Facts.** A post whose figures are not in the script is refused, not only flagged.
-- **Never twice.** `data/facebook.json` is written before each call. A failure at the publish call is `unconfirmed`
+- **Facts.** A post with a number that is not in the script is refused, not only flagged. The check reads digits, not
+  units, so the founder's look at the samples still counts. An approval covers the words shown: slides changed
+  afterwards need a new reply.
+- **Never twice.** `data/facebook.json` is pushed to main before each publish, and nothing is sent if that fails. A
+  failure at or after the publish call is `unconfirmed`
   and never sent again; an earlier failure is retried, three times at most.
 - **Kept apart.** Own workflow (`facebook.yml`) and record, so a fault cannot touch the Reels queue.
 - **Switches.** `social.facebook_stories` and `social.facebook_posts` in `config/settings.yaml`, both `false`. A
-  manual run (`story` with an id, `draft` with a week) works while they are off.
+  manual run (`story` with an id, `draft` with a week) works while they are off; approved posts wait for the switch.
 
 ## Limits known from Meta's pages (read 2026-12-25)
 - Stories: 3-60 s, 9:16. "Can not have been used in a previously published post": each Story is a fresh upload of the

@@ -722,6 +722,8 @@ class FacebookPage:
             if ": HTTP 4" in str(exc):
                 self.stage = "refused"
             raise
+        if out.get("success") is False:
+            raise RuntimeError(f"Facebook did not confirm the post: {str(out)[:200]}")
         self.stage = "done"
         return out
 
