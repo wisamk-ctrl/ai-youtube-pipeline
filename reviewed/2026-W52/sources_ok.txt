@@ -1,0 +1,7 @@
+Claims flagged by score run 51808052024 (2026-12-25), each checked against the source text in data/ranking/2026-W52.json:
+(8) the presenter's own bio, as cleared for W50 and W51.
+(14) "three provisions that matter to us" is our own count of the three the script then names: chip security mechanisms, remote access, the higher civil penalty. All three are in the Covington analysis (item 6157d84279).
+(19) four times: the maximum civil penalty goes from $300,000 to $1.2 million (Covington 6157d84279; Al Jazeera 7fa19527aa). 1.2 million / 300,000 = 4. Spoken as conditional on signature.
+(27) up to 35,000 chips each for G42 and HUMAIN: Alhurra (item a8e8b45b32), "each buy up to 35,000 of Nvidia's top Blackwell chips".
+(78) Khazna, up to $1.3 billion, most of it for Ajman: Middle East AI News (item 529465c813), AED 4.9 billion ($1.3b) in total, of which AED 4.25 billion ($1.16b) is for Ajman.
+(118) our reading, not news: it follows from 70 deals in 2025 and 84% of deals at pre-seed or seed (SPA, item f3b7d1f98f).
