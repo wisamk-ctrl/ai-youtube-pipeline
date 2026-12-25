@@ -145,7 +145,9 @@ def request(stories: list[dict[str, Any]], covered: list[str], model: str, body:
             + ("\n".join(f"- {_clean(t, 200)}" for t in covered) or "(none)")
             + f"\n</already_covered>\n\n<stories>\n{_block(stories, body)}\n</stories>")
     content: Any = [{"type": "text", "text": user, "cache_control": {"type": "ephemeral"}}] if shared else user
-    return dict(model=model, max_tokens=16000, system=SYSTEM, messages=[{"role": "user", "content": content}],
+    # Room for every story: a reply cut off by the limit is thrown away and the week falls back to keyword scores.
+    # 16,000 was set for 20 stories; the list is up to 36 since 2026-12-25 (ranking.wide_seats).
+    return dict(model=model, max_tokens=32000, system=SYSTEM, messages=[{"role": "user", "content": content}],
                 output_format=Judgement)
 
 
