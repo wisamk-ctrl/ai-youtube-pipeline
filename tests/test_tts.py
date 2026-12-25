@@ -293,3 +293,20 @@ def test_a_new_english_respelling_makes_an_already_voiced_week_stale(tmp_path, m
     assert tts.is_current(f, chunks, None, cfg)
     monkeypatch.setattr(tts, "pronounced", lambda t: t.replace("Koç", "Kotch"))   # the respelling is added
     assert not tts.is_current(f, chunks, None, cfg)
+
+
+def test_a_line_on_heygens_own_link_is_copied_to_the_release(tmp_path):
+    """HeyGen's link lasts a week (S2 ep 2 4K, 2026-12-25). A copy that fails keeps the link and the run goes on."""
+    out = {"01-face": {"audio": "https://resource2.heygen.ai/x/id=1.wav", "text_sha": "a" * 16},
+           "02-voice": {"audio": "https://github.com/o/r/releases/download/t/b.wav", "text_sha": "b" * 16},
+           "03-voice": {"audio": "https://heygen-resources-prod.s3.amazonaws.com/3.wav?X-Amz-Expires=604800", "text_sha": "c" * 16}}
+
+    def fetch(url, dest):
+        if "/3.wav" in url:
+            raise OSError("403")
+        dest.write_bytes(b"x")
+        return dest
+    sent = []
+    tts.keep_lines(out, tmp_path / "w", "W", "voice-W", lambda fs, tag: sent.append((fs[0].name, tag)) or {fs[0].name: "https://rel/1"}, fetch)
+    assert sent == [("W-01-face-aaaaaaaa.wav", "voice-W")] and out["01-face"]["audio"] == "https://rel/1"
+    assert out["02-voice"]["audio"].endswith("b.wav") and "amazonaws" in out["03-voice"]["audio"]

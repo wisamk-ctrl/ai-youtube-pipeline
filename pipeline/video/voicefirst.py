@@ -44,6 +44,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+import requests
+
 from pipeline.script_format import (MARKER_RE, SENTENCE_END_RE, chunk_text, parse_shot, spoken_words,
                                     to_tts_text)
 from pipeline.video.common import download
@@ -572,6 +574,39 @@ def level_gains(measured: list[tuple[float, float] | None], most: float = 8.0, l
     return out
 
 
+def _last_takes(entries: list[dict[str, Any]], out_dir: Path, lead: float) -> dict[str, tuple[float, float]]:
+    """Chunk id -> (start, end) in the last render's narration.wav, for the chunks it took from the same audio link."""
+    try:
+        said = dict(ln.split(": ", 1) for ln in (out_dir / "talking_head.source.txt").read_text(encoding="utf-8").splitlines()
+                    if ": http" in ln)
+        joins = json.loads((out_dir / "voice_joins.json").read_text(encoding="utf-8"))
+        ends = [(j["after"], float(j["at"]), float(j["gap"])) for j in joins]
+        ends.append((list(said)[-1], _duration(out_dir / "narration.wav"), 0.0))
+    except (OSError, ValueError, KeyError, IndexError, TypeError, subprocess.CalledProcessError):
+        return {}
+    now, out, t = {e["id"]: e["audio"] for e in entries}, {}, lead
+    for i, at, gap in ends[:-1]:         # the last chunk's end also holds the lead-out: not taken
+        if said.get(i, "").split(" ")[0] == now.get(i):
+            out[i] = (t, at)
+        t = at + gap
+    return out
+
+
+def _retake(e: dict[str, Any], takes: dict[str, tuple[float, float]], out_dir: Path, dest: Path, tempo: float) -> bool:
+    """A line whose audio link has died, cut from the last render's narration: the very take that was heard, already at
+    its tempo. HeyGen's links last a week (S2 ep 2 4K, 2026-12-25). Only when its length is the line's own."""
+    if e.get("clean") or not e.get("duration") or e["id"] not in takes:
+        return False
+    a, b = takes[e["id"]]
+    if abs((b - a) - float(e["duration"]) / tempo) > 0.15:
+        return False
+    _run("-i", str(out_dir / "narration.wav"), "-af", f"atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS",
+         "-ar", "48000", "-ac", "2", str(dest))
+    log.warning("Chunk %s: its audio link is dead; the same take cut from the last render's narration (%.1f-%.1f s)",
+                e["id"], a, b)
+    return True
+
+
 def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, spoken: str | None = None) -> Path:
     """narration.wav + talking_head.mp4 (+ face_spans.json, talking_head.source.txt) from the chunks."""
     v, vf = cfg.get("visuals", {}), _cfg(cfg)
@@ -582,17 +617,26 @@ def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, 
     wavs, faces, tops, srcs, t = [], [], [], [], lead
     joins: list[dict[str, Any]] = []   # where one voice chunk ends and the next begins (the x10 review listens there)
     known: list | None = []            # every word of the narration with its time, when all chunks know theirs
+    takes = _last_takes(entries, out_dir, lead) if ends == 1.0 else {}
     for n, e in enumerate(entries):
-        src = download(e["audio"], work / f"{e['id']}.audio")
+        wav, retaken = work / f"{e['id']}.wav", False
+        try:
+            src = download(e["audio"], work / f"{e['id']}.audio")
+        except requests.HTTPError as exc:
+            if exc.response is None or exc.response.status_code not in (403, 404, 410) \
+                    or not _retake(e, takes, out_dir, wav, tempo):
+                raise
+            src, retaken = wav, True
         srcs.append(src)
-        wav = work / f"{e['id']}.wav"
         slow = [] if e.get("clean") or tempo == 1.0 else ["-af", f"atempo={tempo:.3f}"]   # never the founder's own read
         plan = None
         if ends != 1.0 and e["role"] == "voice" and not e.get("clean"):
             # A Short: the opening and the closing line slower than the middle (a face clip keeps one tempo: its lips).
             plan = pace_plan(_pauses(src), _duration(src), tempo, ends)
             plan = plan if len(plan) > 1 else None
-        if plan:
+        if retaken:
+            pass
+        elif plan:
             cut = "".join(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,atempo={x:.3f}[p{k}];" for k, (a, b, x) in enumerate(plan))
             _run("-i", str(src), "-vn", "-filter_complex",
                  cut + "".join(f"[p{k}]" for k in range(len(plan))) + f"concat=n={len(plan)}:v=0:a=1[a]",

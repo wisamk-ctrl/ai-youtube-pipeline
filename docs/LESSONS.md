@@ -2316,3 +2316,10 @@ Merged together for one review, two faults appeared that no single branch had.
   to be unreadable. They read as mirrored Latin, runes or handwriting, and both clips had to be drawn again.
 - **Lesson:** make unreadable text from plain upright strokes and dots, one weight, on straight baselines at one pitch, as in
   `code-line-flagged`. Look at it at 200% before the still is shown.
+
+- **2026-12-25 — HeyGen's audio links die after a week.** The S2 ep 2 4K stopped (403) on two one-sentence lines voiced
+  eight days earlier: only lines of several sentences were copied to the week's release. Now every line is
+  (`tts.keep_lines`), and a dead link takes the same take from the last render's `narration.wav`
+  (`voicefirst._retake`), only when the link and the length match its record.
+- **2026-12-24 — a face clip can count wrong on its fingers.** Four fingers on "Three institutions". Check the hands
+  against any number said in a face clip; `reviewed/<week>/face_motion.yaml` remakes that clip alone (`faces.motion_notes`).

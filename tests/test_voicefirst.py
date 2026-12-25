@@ -291,3 +291,56 @@ def test_levelling_measures_real_audio(tmp_path):
         paths.append(p)
     gains = level_gains([_loudness(p) for p in paths])
     assert gains[0] == 0.0 and gains[1] == 0.0 and 5.5 <= gains[2] <= 6.5
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+def test_a_dead_audio_link_takes_the_same_line_from_the_last_render(tmp_path, monkeypatch):
+    """S2 ep 2 4K, 2026-12-25: HeyGen's link had expired. The take the founder heard is cut from narration.wav, at its
+    tempo once; a line that changed, or whose length does not fit, still stops the render."""
+    import requests
+    media = tmp_path / "media"
+    media.mkdir()
+    for name, hz, secs in (("a", 300, 2.0), ("b", 500, 3.0), ("c", 700, 1.5)):
+        _media(media / f"{name}.wav", f"sine=frequency={hz}", secs)
+    dead = set()
+
+    def fake_download(url, dest):
+        if url in dead:
+            r = requests.Response()
+            r.status_code = 403
+            raise requests.HTTPError("403", response=r)
+        shutil.copy(media / f"{url[-1]}.wav", dest)
+        return dest
+    monkeypatch.setattr(voicefirst, "download", fake_download)
+    cfg = load_settings()
+    cfg["visuals"].update(width=320, height=180)
+    cfg["video"]["voicefirst"].update(tempo=1.1, lead_in=0.5)
+    cfg["video"]["voicefirst"].pop(f"tempo_{cfg.get('language', 'ar')}", None)
+    out = tmp_path / "week"
+    out.mkdir()
+
+    def entries():
+        return [{"id": f"0{n}-voice", "role": "voice", "audio": f"https://r/{x}", "video": "", "duration": d}
+                for n, (x, d) in enumerate((("a", 2.0), ("b", 3.0), ("c", 1.5)), 1)]
+
+    def pcm():
+        return subprocess.run(["ffmpeg", "-v", "error", "-i", str(out / "narration.wav"), "-ac", "1", "-ar", "8000", "-f",
+                               "s16le", "-"], capture_output=True, check=True).stdout
+    voicefirst.assemble(entries(), cfg, out)
+    first, joins = pcm(), (out / "voice_joins.json").read_text()
+    dead.update({"https://r/a", "https://r/b"})
+    for _ in range(2):                                  # and again: the next render finds it the same way
+        voicefirst.assemble(entries(), cfg, out)
+        again = pcm()
+        assert abs(len(again) - len(first)) <= 160
+        old = [json.loads(joins)[k]["at"] for k in (0, 1)]
+        assert all(abs(j["at"] - x) < 0.01 for j, x in zip(json.loads((out / "voice_joins.json").read_text()), old))
+    changed = entries()
+    changed[1]["audio"] = "https://r/other-b"
+    dead.add("https://r/other-b")
+    with pytest.raises(requests.HTTPError):
+        voicefirst.assemble(changed, cfg, out)
+    longer = entries()
+    longer[1]["duration"] = 4.0
+    with pytest.raises(requests.HTTPError):
+        voicefirst.assemble(longer, cfg, out)

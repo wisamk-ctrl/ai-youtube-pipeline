@@ -419,6 +419,25 @@ def join_audio(parts: list[Path], dest: Path, gap: float = GAP) -> float:
         return 0.0
 
 
+def keep_lines(out: dict[str, dict[str, Any]], work: Path, week: str, tag: str, publish_fn, fetch_fn) -> None:
+    """Every line still on HeyGen's own link gets a copy on the week's release. That link lasts a week: the S2 ep 2 4K
+    stopped on two one-sentence lines voiced eight days before (2026-12-25). A failed copy keeps the link."""
+    from pipeline import local
+    if local.on():
+        return
+    for cid, e in out.items():
+        url = str(e.get("audio") or "")
+        if not re.match(r"https://[^/]*(heygen\.ai|heygen-resources)", url):
+            continue
+        try:
+            work.mkdir(parents=True, exist_ok=True)
+            f = fetch_fn(url, work / f"{week}-{cid}-{str(e['text_sha'])[:8]}{Path(url.split('?')[0]).suffix or '.wav'}")
+            e["audio"] = publish_fn([f], tag)[f.name]
+            log.info("Kept %s on the release %s", cid, tag)
+        except Exception as exc:  # noqa: BLE001 — the line is voiced and in voice.yaml; only its copy failed
+            log.warning("Line %s not copied to the release: %s", cid, str(exc)[:200])
+
+
 def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, key: str | None = None,
                speak_fn: Callable[..., tuple[str, float]] = speak, style: dict[str, Any] | None = None,
                names: dict[str, str] | None = None, publish_fn: Callable[[list[Path], str], dict[str, str]] | None = None,
@@ -431,7 +450,7 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
     is kept in the week's store (heygen_sentences.yaml, copied to the voice-<week> release after every chunk and when
     the run fails), so a one-line edit, a change of tone on one stretch or a run that died half-way buys only the
     sentences it has not got. A chunk of several sentences is joined with short gaps and published on the release; a
-    one-sentence chunk keeps HeyGen's own link, as before."""
+    one-sentence chunk is copied there too (keep_lines): HeyGen's own link dies after a week."""
     from pipeline.video import store as store_mod
     from pipeline import local
     key = key or os.environ.get("HEYGEN_API_KEY", "")
@@ -506,6 +525,7 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
         for cid, (f, e) in joined.items():
             out[cid] = {"audio": urls[f.name], **e}
     out = {c["id"]: out[c["id"]] for c in chunks}
+    keep_lines(out, work, week, tag, publish_fn, fetch_fn)
     import yaml
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text("# Voiced automatically through the HeyGen API (pipeline/video/tts.py).\n"
