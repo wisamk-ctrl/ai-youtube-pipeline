@@ -3659,13 +3659,14 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
+        "note": "waits: tiktok slot Sat 13:00 UTC"
       },
       "linkedin": {
         "status": "queued",
         "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
       }
-    }
+    },
+    "held": "2026-12-25-brk-windows-smb-flaw-en#1 went out Fri 06:34 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",
