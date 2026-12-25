@@ -400,8 +400,23 @@ def test_sending_is_on_main_before_anything_is_published_and_a_failed_push_leave
     git("push", "-q", "origin", "main")
     monkeypatch.setattr(f, "ROOT", work)
     monkeypatch.setattr(f, "LEDGER", work / "data" / "facebook.json")
+    # main moves on meanwhile, and the runner has no git name of its own: the first test Story (2026-12-25, run
+    # 51801966792) stopped here, "Committer identity unknown", because only the commit was given one, not the rebase
+    other = tmp_path / "other"
+    git("clone", "-q", str(origin), str(other), cwd=tmp_path)
+    (other / "news.txt").write_text("x")
+    git("add", "-A", cwd=other)
+    git("commit", "-qm", "news", cwd=other)
+    git("push", "-q", "origin", "main", cwd=other)
+    for who in ("AUTHOR", "COMMITTER"):
+        monkeypatch.delenv(f"GIT_{who}_NAME")
+        monkeypatch.delenv(f"GIT_{who}_EMAIL")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", "/dev/null")
+    monkeypatch.setenv("GIT_CONFIG_SYSTEM", "/dev/null")
+    git("config", "user.useConfigOnly", "true")
     f.claim("story:a", {"status": "sending"})
     assert json.loads(git("show", "main:data/facebook.json", cwd=origin)) == {"story:a": {"status": "sending"}}
+    assert "news.txt" in git("ls-tree", "--name-only", "main", cwd=origin)
     git("remote", "set-url", "origin", str(tmp_path / "gone.git"))
     with pytest.raises(RuntimeError):
         f.claim("story:b", {"status": "sending"})
