@@ -1,0 +1,32 @@
+{
+  "slug": "substation-insulators",
+  "key": "wet high-voltage transformer bushing in an electricity substation at dusk, brass clamp",
+  "says": "All of this runs on electricity, and it has to come from somewhere.",
+  "topics": [
+    "the power AI data centres need",
+    "electricity demand and the grid",
+    "grid connections and substations",
+    "energy costs of AI",
+    "power supply and infrastructure"
+  ],
+  "avoid": "A named utility, grid operator or equipment maker shown as if this were its site; a line about a blackout, fault, fire or failure (the equipment stands intact and nothing happens to it); a line about solar, wind, nuclear or any one source of power (none is seen); a line about workers or repairs (nobody is there); a line about the data centre building itself; a voltage, a power figure or a price.",
+  "also": [
+    "electricity substation with transformers",
+    "high voltage power transformer close-up",
+    "electrical substation at dusk",
+    "power grid insulators and lines"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 148,
+  "sec_per_frame_1080_note": "Measured 2026-12-25 on the v2 look, frame 226, --threads 4, renders taking turns on the shared 4-core machine: 148.1 s (120.4 s for a near-identical version, frame 26).",
+  "version": 2,
+  "colours": [
+    "dark brown glazed porcelain, wet",
+    "weathered grey enamel, cast aluminium, zinc bolts",
+    "dark slate-blue dusk sky with a dull amber-grey horizon",
+    "#D8AB58, tarnished (the brass terminal clamp only)"
+  ]
+}
