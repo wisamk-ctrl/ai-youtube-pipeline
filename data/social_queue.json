@@ -4754,5 +4754,47 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-25-brk-windows-smb-flaw-en#1",
+    "week": "2026-12-25-brk-windows-smb-flaw-en",
+    "lang": "en",
+    "file": "2026-12-25-brk-windows-smb-flaw-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-25-brk-windows-smb-flaw-en/2026-12-25-brk-windows-smb-flaw-en-short-01.mp4",
+    "title": "Microsoft Warns of Windows Flaw",
+    "due": "2026-12-25T01:05:28Z",
+    "question": "Encrypt now or wait for the patch: what would your team pick?",
+    "answer": "Our pick: encrypt now, because Microsoft says no fix is out yet for the flaw.",
+    "variant": "C",
+    "cover": "2026-12-25-brk-windows-smb-flaw-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-25-brk-windows-smb-flaw-en/2026-12-25-brk-windows-smb-flaw-en-short-01-cover.png",
+    "cover_jpg": "2026-12-25-brk-windows-smb-flaw-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-25-brk-windows-smb-flaw-en/2026-12-25-brk-windows-smb-flaw-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Encrypt now or wait for the patch: what would your team pick? Answer in the comments.\n\nMicrosoft Warns of Windows Flaw\n\nLatest full episode: https://youtu.be/ezpnAjj5pUg\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #Microsoft #WindowsSecurity #SMB",
+      "instagram": "Encrypt now or wait for the patch: what would your team pick? Answer in the comments.\n\nMicrosoft Warns of Windows Flaw\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Microsoft #WindowsSecurity #SMB #UAE #SaudiArabia",
+      "facebook": "Encrypt now or wait for the patch: what would your team pick? Answer in the comments.\n\nMicrosoft Warns of Windows Flaw\n\nLatest full episode: https://youtu.be/ezpnAjj5pUg\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Microsoft #WindowsSecurity #SMB",
+      "tiktok": "Encrypt now or wait for the patch: what would your team pick? Answer in the comments.\n\nMicrosoft Warns of Windows Flaw\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Microsoft #WindowsSecurity #SMB #AI #CyberSecurity",
+      "linkedin": "Microsoft has flagged a Windows file-sharing flaw with no patch available yet. The SMB weakness, tied to the AES-GMAC signing method, could let an attacker who intercepts traffic read, change or delete files on a server; it affects several Windows 11 versions plus Windows Server 2022 and 2025. Microsoft lists it as publicly known but not exploited, and offers workarounds, noting that full encryption carries a notable performance cost. For Gulf organisations running shared drives on these systems, it is a timely prompt to check which Windows versions their file servers use.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/lZ3JjIuYjNk\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued"
+      },
+      "facebook": {
+        "status": "queued"
+      },
+      "tiktok": {
+        "status": "queued"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-24-brk-altman-federal-ai-agency-en#1 went out Thu 09:28 UTC; one clip per 20 h"
   }
 ]
