@@ -1,0 +1,110 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Microsoft headquarters",
+  "start": 0.0,
+  "end": 4.92,
+  "seconds": 4.92,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "5fd7aaef37e40311d0514ce3.mp4",
+  "line": "Microsoft warns of an unpatched Windows file-sharing flaw"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro patch cords, one pulse stopped at an inline filter",
+  "start": 4.92,
+  "end": 9.48,
+  "seconds": 4.56,
+  "notes": [
+   "our own library clip «macro patch cords, one pulse stopped at an inline filter»"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Attackers intercepting traffic could read change or delete server files"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 9.48,
+  "end": 15.3,
+  "seconds": 5.82,
+  "notes": [
+   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "It hits shared folders on Windows 11 and Windows Server 2022, 2025"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "close-up of code on a monitor, one line marked gold",
+  "start": 15.3,
+  "end": 20.3,
+  "seconds": 5.0,
+  "notes": [
+   "our own library clip «close-up of code on a monitor, one line marked gold»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "The weak spot is one signing method, AES-GMAC picked automatically"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Known, Not Yet Exploited",
+  "start": 20.3,
+  "end": 24.42,
+  "seconds": 4.12,
+  "notes": [],
+  "asset": "d46d905118c15bd7491b5a4b.mp4",
+  "line": "Microsoft calls it publicly known but not yet exploited"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "3 | workarounds from Microsoft",
+  "start": 24.42,
+  "end": 27.64,
+  "seconds": 3.22,
+  "notes": [],
+  "asset": "23d8a30a9e98168a54fc0ad2.mp4",
+  "line": "No fix is out, so Microsoft lists 3 workarounds"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cold aisle between server racks, cyan and magenta LED strips, haze",
+  "start": 27.64,
+  "end": 32.6,
+  "seconds": 4.96,
+  "notes": [
+   "our own library clip «cold aisle between server racks, cyan and magenta LED strips, haze»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Microsoft says full encryption has a notable performance cost"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "worn steel lock on a mesh cage door, soft server hall behind it",
+  "start": 32.6,
+  "end": 36.11,
+  "seconds": 3.51,
+  "notes": [
+   "our own library clip «worn steel lock on a mesh cage door, soft server hall behind it»"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "Encrypt now or wait for the patch: what would your team pick?"
+ }
+]

@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-25-brk-windows-smb-flaw-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Microsoft warns of an unpatched Windows file-sharing flaw. Attackers intercepting traffic could read, change or delete server files. It hits shared folders on Windows 11 and Windows Server 2022, 2025. The weak spot is one signing method, AES-GMAC, picked automatically. Microsoft calls it publicly known but not yet exploited. No fix is out, so Microsoft lists 3 workarounds. Microsoft says full encryption has a notable performance cost. Encrypt now or wait for the patch: what would your team pick?"
+    }
+  ]
+}
