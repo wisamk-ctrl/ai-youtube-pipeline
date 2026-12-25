@@ -8,17 +8,406 @@
   "evidence": 1,
   "tension": 1
  },
- "thesis": "This week's strongest stories show that managers must treat control of AI agents as a risk, whether through insiders, vendor oversight or monitors, while Saudi capacity and capital for AI keep building.",
- "thesis_by": "claude-sonnet-5-5",
+ "thesis": "This week, control became the real AI story: who may use the chips, who gets the best models, and who watches the agents, while Gulf capacity keeps building.",
+ "thesis_by": "hand-scored for the founder line-up, 25 Dec 2026",
  "hook": [
-  "se545",
-  "s303d",
-  "s501c"
+  "s7fa1",
+  "s8cfd",
+  "se545"
  ],
  "stories": [
   {
-   "title": "Saudi Arabia’s HUMAIN aims to open first AI campus in 2027",
+   "title": "US Congress tightens AI chip exports and remote access, and Trump says he will sign",
    "items": [
+    {
+     "source": "Al Jazeera",
+     "source_type": "rss",
+     "title": "Trump set to sign bill seeking AI chip curbs on China: What we know",
+     "summary": "United States President Donald Trump says he will sign a bill tightening restrictions on exports of advanced chips and chipmaking equipment. Trump announced the move on Thursday, first in an interview with the NBC TV network. Officially called the Export Controls Modernisation Act, the bill requires verification that advanced chips stay where they are exported. It requires producers to fix the most advanced chips with a tracking mechanism and regularly verify their locations through a US-based attestation company or comply with location checks. Exporters must continually provide location data and promptly report any diversions from intended destinations to US authorities. It also raised penalties from $300,000 to $1.2m and doubled prosecution timelines to 10 years. The Senate approved the bill on Sunday while the House of Representatives passed it a day later. Trump also received it on Monday with a deadline to approve or veto it by January 1. Just on Wednesday, Washington and Beijing agreed to extend an ongoing trade truce by six months. It also gives producers and exporters a new headache: what would once be a one-time transaction with partners abroad could now turn into a months-long engagement. Japan and Europe have objected. China has repeatedly urged Trump not to sign the bill into law and has promised to “resolutely” take measures to protect Chinese companies if he does. “I think it’s a bill that can cause lots of problems, but I’m going to sign it,” Trump told NBC on Thursday.",
+     "url": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know",
+     "published": "2026-12-25T08:54:51+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "us",
+     "entities": [],
+     "id": "7fa19527aa"
+    },
+    {
+     "source": "Covington (Inside Global Tech)",
+     "source_type": "rss",
+     "title": "Congress Passes Tighter Chip Export Controls in Final Hours of 119th Congress",
+     "summary": "The Export Controls Modernization Act (S. 6088) combines six export control bills, including the AI OVERWATCH Act, the MATCH Act, the Chip Security Act, the BIS Licensing Efficiency Act, the Export Controls Enforcement Act, and the BLADE Act. It passed both the House and Senate unanimously. The legislation will impose new licensing requirements for the export of advanced AI chips and restrict remote access to AI compute. Remote Access Rules: Requires BIS to issue final rules within 60 days to require a license for purposeful, knowing, reckless, or negligent access to a covered or restricted chip by a person located or headquartered in, or whose ultimate parent company is headquartered in, a country of concern. Chip Security: Requires chip manufacturers to incorporate certain “security mechanisms” into covered chips to “reliably demonstrate with significant confidence,” under standards set by BIS, that the covered chip has not been illegally diverted; these can include periodic on-site audits or inventories at the end-user’s approved destination, or ping-based location verification. Sets a 90-day target for licensing decisions. Increases maximum civil penalties for export control violations from $300,000 to $1.2 million.",
+     "url": "https://www.insideglobaltech.com/2026/12/23/congress-passes-tighter-chip-export-controls-in-final-hours-of-119th-congress/",
+     "published": "2026-12-23T18:41:53+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "us",
+     "entities": [],
+     "id": "6157d84279"
+    },
+    {
+     "source": "Saudi Gazette",
+     "source_type": "rss",
+     "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
+     "summary": "WASHINGTON — The US Congress has issued another emphatic rebuke of Donald Trump by passing legislation aimed at blocking China’s access to highly sensitive American-manufactured artificial intelligence technology in a move fueled by the backlash to the recent Nvidia scandal.The Export Controls Modernization Act imposes controls on countries that manufacture equipment using American-made AI chips, and requires firms to track semiconductors to prevent smuggling to restricted nations.The House unanimously approved the legislation a day after it was passed in the Senate, even as some analysts warned that it could usher in a new era of tensions between Washington and Beijing.It was unclear whether Donald Trump – who has threatened to veto legislation he dislikes from the forthcoming Democratic-controlled Congress due to be sworn in on 3 January – will sign the bill into law.The move comes in the wake of increased concern over whether advanced chips were illegally diverted to China and after Jensen Huang, the CEO of top chip maker Nvidia, revealed that he had an affair with a businesswoman suspected of being a Chinese spy.Lawmakers have become increasingly concerned in recent weeks about whether the US can maintain its edge over China in chip technology.The House passed the legislation on Monday in a 331-0 vote, a day after the Senate unanimously passed the package. This is considered to be a veto-proof majority.The bill, which has been backed by both Republican and Democratic lawmakers, incorporates parts of three separate proposed bills: the AI Overwatch act, the Chip Security act and the Match act.The European Commission and European Council quickly criticised the adoption of the bill, saying they would continue to oppose any implementation that would harm the EU and its member states.Both took particular issue with the Match Act, which pushes allies to align chipmaking equipment restrictions with the US.The European Council said in a statement that the \"extraterritorial export control measures\" in it run counter to shared goals of \"ensuring economic security and preventing technological leakage\".The legislation will have a particular impact on the Netherlands-based ASML, Europe's most valuable company, which makes the most advanced chipmaking machines in the world.The most advanced of those machines have never been sold to China, but the Match Act will impose restrictions on older machines and their servicing.\"Before the Act enters into force, there is a…",
+     "url": "https://saudigazette.com.sa/article/667134/world/us-congress-passes-ai-chip-export-restrictions-in-wake-of-nvidia-scandal",
+     "published": "2026-12-22T04:48:03+00:00",
+     "author": "Agencies",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "ad195fc47e"
+    },
+    {
+     "source": "The National",
+     "source_type": "rss",
+     "title": "Huang tells Nvidia he's 'all in' as US Congress passes stricter chip export laws impacting China",
+     "summary": "Nvidia chief executive Jensen Huang has again apologised to the company's 42,000 employees for the controversies that have engulfed the company. In an email confirmed by a senior Nvidia employee to The National , Mr Huang on Monday encouraged the company to enjoy the holidays and take the time to \"rest and recharge.\" He also addressed his admitted infidelities that have come to light in recent weeks. \"I let you down ... I deeply regret my personal failings and the pain they brought you,\" Mr Huang wrote. \"I've learned hard lessons. Being back at the company is a privilege I do not take for granted.\" He promised to work more than ever to earn back the trust of \" Nvidians \" and \"be a better leader\". At the end of the message, he appeared to dismiss the rumours that his return as chief executive might be short. \"I'm all in,\" he concluded. Mr Huang's email comes after the US Senate voted unanimously on Sunday to pass three different pieces of legislation aimed at bolstering the security of AI and semiconductor technology created in the US. The House of Representatives also passed the measure unanimously on Monday. It now heads to President Donald Trump's desk to be signed into law. It consists of \"the AI overwatch act\", which seeks greater export restrictions on US chip shipments to China; the chip security act, which would require semiconductor makers to equip some products with safety mechanisms to prevent smuggling; and the \"match act\", to prevent China and other countries from obtaining equipment needed to make chips. US legislators have long voiced concern about the possibility of US semiconductor and AI products being diverted to China. Nvidia and Mr Huang were largely opposed to chip export restrictions but now face accusations of allowing the technology into China. Mr Huang has admitted to having an affair with Megaspeed executive Alice Huang, whom US authorities suspect was working with China's intelligence services. Nvidia did a lot of business with Megaspeed, which sought its powerful chips for AI training and infrastructure. Mr Huang briefly resigned, but returned to the company after Mr Trump and Vice President JD Vance lobbied Nvidia's board of directors. He gave testimony before Washington legislators that was regarded to be disastrous and inconsistent. The momentum that had built over several years from Democrats and Republicans to strengthen US chip export policies seemed to be reaching a turning point, which resulted in the bills being passed…",
+     "url": "https://www.thenationalnews.com/future/technology/2026/12/21/jensen-huang-staff-message/",
+     "published": "2026-12-21T23:10:47+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "b7d61fe428"
+    },
+    {
+     "source": "Alhurra",
+     "source_type": "rss",
+     "title": "Gulf AI Ambitions Face New US Chip Rule Ahead of G20 Summit",
+     "summary": "[Background, published 12 December: this is an earlier Commerce Department rule, separate from the bill Congress passed.] Washington has approved sales of advanced U.S. chips to companies in Saudi Arabia and the UAE, where Chinese cloud companies also operate or plan facilities. The new remote-access rule requires U.S. approval before Gulf data centers rent large-scale computing power to Chinese companies. Under the rule, a data center anywhere in the world needs U.S. approval to provide large-scale computing power to Chinese companies or companies they ultimately own, even when the customer is only a local subsidiary, said Christopher Timura, a partner at law firm Gibson Dunn. It applies above a threshold of 12 million in “total processing performance,” which the Center for Strategic and International Studies said equals about 750 of Nvidia’s H200 chips. The requirement applies even to operators with U.S. approval for their chips, including approved UAE entities. Operators already serving such customers have about 90 days to obtain a license. In November 2025, Washington approved letting AI companies G42 in the UAE and Humain in Saudi Arabia each buy up to 35,000 of Nvidia’s top Blackwell chips, or the same computing power in other chips, subject to security and reporting requirements. Alibaba Cloud, Huawei Cloud and Tencent Cloud operate or plan facilities in Saudi Arabia and the UAE. Which chips they use is not public, and there is no public evidence yet of how much Chinese computing runs in Gulf data centers built on U.S. chips. “There’s nothing in the law today that requires a data center operator to only use U.S. chips,” Timura said.",
+     "url": "https://alhurra.com/en/61340",
+     "published": "2026-12-12T13:00:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "Humain",
+      "G42"
+     ],
+     "id": "a8e8b45b32"
+    }
+   ],
+   "outlets": [
+    "Al Jazeera",
+    "Covington (Inside Global Tech)",
+    "Saudi Gazette",
+    "The National",
+    "Alhurra"
+   ],
+   "outlet_count": 5,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "gulf"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-25T08:54:51+00:00",
+   "lead_score": 0,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [],
+   "id": "s7fa1",
+   "merged": [],
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 2,
+     "reason": "Anyone buying or renting US AI chips faces new licence, location and reporting checks."
+    },
+    "regional_consequence": {
+     "score": 3,
+     "reason": "The existing remote-access rule covers approved UAE entities; G42 and Humain hold approvals to buy US chips."
+    },
+    "evidence": {
+     "score": 3,
+     "reason": "Al Jazeera, Saudi Gazette, The National and a law-firm summary of the text agree."
+    },
+    "tension": {
+     "score": 3,
+     "reason": "Allies and China object, and the bill was not reported signed as of 25 December."
+    }
+   },
+   "regional_actor": "G42 and Humain",
+   "decision_frame": "risk",
+   "short": null,
+   "summary": "Congress passed the Export Controls Modernization Act 331-0 in the House and unanimously in the Senate; Trump says he will sign it. It orders remote-access rules within 60 days, which matters to Gulf data centres built on US chips.",
+   "judged_by": "hand-scored for the founder line-up, 25 Dec 2026",
+   "total": 18,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "added by the founder"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "added by the founder"
+    }
+   },
+   "override": "deep",
+   "slot": "deep",
+   "slot_reason": "founder decision",
+   "ref": 1,
+   "position": 1
+  },
+  {
+   "title": "Who gets the best AI? Claude Opus 5.6 launches with a research block, and OpenAI opens GPT-Ada by invitation only",
+   "items": [
+    {
+     "source": "Anthropic",
+     "source_type": "rss",
+     "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+     "summary": "We’re launching Opus 5.6 and Sonnet 5.6: two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas. Claude Opus 5.6 is a substantial improvement on Claude Opus 5.5 and is available at the same price. It’s more conscientious than Opus 5.5, reading sources deeply and doing more to check its work. It shows particular improvements in vision and spatial awareness, making it much better than Opus 5.5 at building simulations and visualizations, assisting in front-end web work, reading dense charts and documents, producing 3D models, and creating its own images and videos. Claude Sonnet 5.6 also shows greatly improved intelligence compared with Claude Sonnet 5.5 and is priced the same per token. It’s more dependable on high-volume work. In everyday conversation, early testers have found its responses clearer and easier to read than those of Sonnet 5.5. We’ve made it the new default model on our Free plan on claude.ai , bringing near-frontier intelligence to all Claude accounts. Both models are rolling out in Claude Duet , our proactive agent for everyday work, and their improved spatial skills contribute to Claude 3D Builds , a new type of artifact where Claude can easily create and refine 3D models from user instructions. For the holidays, we’re increasing usage limits up to 2x for customers on eligible paid plans from December 21 to January 3. See the Availability section for more details. We have implemented a series of strong safeguards for Opus 5.6 and Sonnet 5.6 to prevent misuse in areas that present the highest risk (and we held back the general release of Opus 5.6 to strengthen some of these protections in light of its capabilities). These safeguards cover biology, cybersecurity, a narrow slice of AI research (LLM pretraining, not everyday coding or machine learning), and cryptography; in most cases, the safeguards will redirect certain requests to an earlier model. At present, the safeguards are conservative, and we know they might prevent some users from doing valuable work. We would rather start too strict, and narrow the safeguards as we reduce false positives over time, than risk harm from our models being misused.",
+     "url": "https://www.anthropic.com/news/claude-opus-5-6",
+     "published": "2026-12-21T18:00:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic"
+     ],
+     "id": "8cfdd04464"
+    },
+    {
+     "source": "CNBC",
+     "source_type": "rss",
+     "title": "Anthropic launches two new AI models, Claude Opus 5.6 and Claude Sonnet 5.6",
+     "summary": "Anthropic and OpenAI both announced new artificial intelligence models on Monday, as debates over how to safely build and deploy the technology continue to roil the tech sector. OpenAI introduced GPT-6.2 Cyber, which the company said is the best model for \"finding exploits, patching associated bugs, and red-teaming the robustness of its own patches,\" according to a blog post. The model is rolling out through Daybreak Red, OpenAI's approval-based cyber program that grants teams access to purpose-trained models for security testing, vulnerability research and exploit validation. Earlier on Monday, OpenAI said it was making a model called GPT-Ada available to select companies and researchers through a new program called Voyager. The program is intended to help organizations solve \"longstanding problems,\" and OpenAI said that GPT-Ada has \"already been transformative\" internally. Anthropic , meanwhile, unveiled two new models. Claude Opus 5.6 is a better collaborator than its predecessor, and excels at coding, healthcare and legal work, Anthropic said. Claude Sonnet 5.6 is the new default model for Anthropic's free users, and is better at handling repetitive work like checking spreadsheets and inboxes, according to a blog post . The flurry of releases lands as Anthropic is facing backlash for new safeguards that it announced on Friday. Anthropic co-founder Sam McCandlish said its next model would block requests for help with pretraining, the first stage of building a large language model. Anthropic wants to limit the spread of techniques that could let others build powerful models without safeguards. \"We expect this approach to be unpopular, and we know it's already frustrated some of our customers,\" McCandlish wrote in a blog post. \"But we think it's the right thing to do for safety, and an important way to reduce the risks of accelerating AI development.\" Tech executives including SpaceX CEO Elon Musk and Hugging Face CEO Clément Delangue criticized the decision on social media, arguing that blocking pretraining research could have far-reaching and harmful consequences. \"In the past, the blast radius of these 'safeguards' has been way too large, creating issues even for AI or other work that is not directly competitive with Anthropic,\" Musk, whose AI company competes with Anthropic, wrote in a post on X . \"Pretty much anything in the future that uses software will also use AI, so this policy risks negatively affecting anyone doing technology development if…",
+     "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html",
+     "published": "2026-12-21T19:30:01+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "OpenAI"
+     ],
+     "id": "0f259d1c34"
+    },
+    {
+     "source": "Anthropic (Claude docs)",
+     "source_type": "rss",
+     "title": "Claude Opus 5.6 model overview: price and data retention",
+     "summary": "Price: $4 input, $20 output per million tokens. Claude Opus 5.6 requires 30-day data retention unless your organization is eligible to use it with zero data retention. On the Claude API, a request that doesn’t meet this requirement returns a 400 error. If you use zero data retention or a cloud platform, check Model-specific data retention requirements first.",
+     "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+     "published": "2026-12-21T18:00:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic"
+     ],
+     "id": "dcd57e9d4a"
+    },
+    {
+     "source": "Scientific American",
+     "source_type": "rss",
+     "title": "Why scientists are pushing back against Anthropic’s Claude AI restrictions",
+     "summary": "Why scientists are breaking up with Claude New safeguards from Anthropic and OpenAI are frustrating scientists who rely on AI for research, raising questions about who gets to use the most powerful tools for scientific discovery On Tuesday Anthropic released more than 200 research notes on cryptography written by its marquee artificial intelligence model, Claude. But there’s a catch. Some researchers say they can’t even get Claude to review its own work. It is easy to see why Anthropic and its competitors would be worried. No one wants to be responsible for the next widespread security breach. But finding weaknesses in encryption is also how cryptographers help to prevent such incidents. And especially over the past two weeks, scientists have gotten fed up with the restrictions on their access to some of the most powerful research tools available—tools that can still be used for the work of the companies that developed them. Earlier this month the U.S. National Security Agency warned that AI models had uncovered weaknesses in widely used cryptography. Anthropic and OpenAI have since introduced new restrictions on their users. Anthropic specifically noted that while its initial restrictions targeted cryptographic attacks, research in purely mathematical fields like number theory could get swept up, too. If you're enjoying this article, consider supporting our award-winning journalism by subscribing . By purchasing a subscription you are helping to ensure the future of impactful stories about the discoveries and ideas shaping our world today. This all came as something of a shock to researchers who had grown accustomed to using these models in their work. “It’s been a little bit of whiplash,” says Matthew Green , a cryptographer at Johns Hopkins University. While he thinks the big AI labs are acting with good intentions, Green has found the restrictions frustrating to work around in his own research. “This is the time where we should be doing as much cryptanalysis as possible to figure out if the things we move to are actually safe,” he says, emphasizing that both OpenAI’s latest Astra models and Anthropic’s Claude are “hard to talk to” about how to upgrade security systems with stronger encryption schemes. Hundreds of researchers from around the world have signed an open letter asking AI companies to give scientists access to their most advanced models under safeguards that allow them to investigate weaknesses in encryption. “There’s going to be a lot of…",
+     "url": "https://www.scientificamerican.com/article/why-scientists-are-pushing-back-against-anthropics-claude-ai-restrictions/",
+     "published": "2026-12-23T16:30:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "OpenAI"
+     ],
+     "id": "8f02207184"
+    },
+    {
+     "source": "OpenAI",
+     "source_type": "rss",
+     "title": "Introducing OpenAI Voyager",
+     "summary": "Resize the artwork. Use the arrow keys to move a square. Press Enter to select the next square. Everything you see in this video was made by GPT-Ada from a single prompt. We iterated on the prompt, but the entire video came from one run. If your organization is interested in being part of OpenAI Voyager, please get in touch ⁠ . We’re introducing OpenAI Voyager, a new program that brings companies and research organizations closer to the AI frontier. To help partners achieve transformative results on their most important projects, we’ll give them access to emerging AI capabilities and work alongside them to develop entirely new ones, including some that may be unique to each partnership. Voyager builds on the principle of iterative deployment. We’ll use what we learn across these partnerships to advance the models we make available to everyone as quickly and safely as we can. The first model we’re making available through Voyager is GPT-Ada . Although we’re still exploring GPT-Ada’s capabilities, it has already been transformative within OpenAI. It has surprised us by being able to meaningfully improve already heavily-optimized software, including improvements exceeding what we’d expect from a new generation of hardware. It also has allowed individuals to build much larger pieces of software than ever before—such as a single engineer who, in two days, built a JavaScript engine now used internally and being prepared for production. To get a sense of what’s possible with Voyager, we are sharing some early results from our own usage and from our partners applying GPT-Ada and other in-development frontier capabilities. If your organization is interested in being part of OpenAI Voyager, please get in touch ⁠ . Chip design capability is one of the biggest levers for making AI systems faster and more efficient. We’ve previously shown ⁠ how our models helped improve Jalapeño, our first custom inference chip, as well as AMD’s flagship GPU and CPU designs. Our latest results with GPT-Ada suggest we’ve reached an inflection point in AI’s ability to design increasingly complex chips from scratch. In our work on complex proprietary chip designs, GPT-Ada solved problems that were beyond the capabilities of our earlier models. To illustrate that progress, we expanded on our previous evaluation, where we asked models to design relatively simple 32-bit RISC-V cores. This time, we gave GPT-Ada a written specification and asked it to design a significantly more complex,…",
+     "url": "https://openai.com/index/voyager/",
+     "published": "2026-12-21T13:48:26+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "AMD",
+      "OpenAI"
+     ],
+     "id": "e337acc79c"
+    },
+    {
+     "source": "CIO",
+     "source_type": "rss",
+     "title": "OpenAI launches invite-only Voyager program to build custom AI with enterprises",
+     "summary": "OpenAI has launched a program that gives select companies early access to its most advanced AI technology and allows them to work with the ChatGPT maker to develop capabilities tailored to their business needs. The invitation-only program, called Voyager, will initially be limited to a small group of companies and research organizations. OpenAI said it would grant access based on the specific problems participants are trying to solve. GPT-Ada, the first model OpenAI is making available through Voyager, has already been tested by companies including chipmaker AMD and e-commerce platform Shopify. In comments published by OpenAI, AMD said GPT-Ada helped it tackle complex chip design tasks that earlier models could not handle. The company plans to incorporate many of the capabilities offered through Voyager into models available to a wider audience. It did not disclose pricing for the program or a timeline for broader access. “However, lasting advantages depend more on proprietary data, organizational capabilities, and execution than exclusive model access alone,” said Charlie Dai, vice president and principal analyst at Forrester. Dai warned that enterprises could become dependent on capabilities available exclusively through a single provider and face uncertainty over future commercial terms. CIOs should negotiate restrictions on the use of proprietary information for model training or for the benefit of competitors, he said.",
+     "url": "https://www.cio.com/article/4264271/openai-launches-invite-only-voyager-program-to-build-custom-ai-with-enterprises.html",
+     "published": "2026-12-22T09:00:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "OpenAI"
+     ],
+     "id": "45ec18800f"
+    }
+   ],
+   "outlets": [
+    "Anthropic",
+    "CNBC",
+    "Anthropic (Claude docs)",
+    "Scientific American",
+    "OpenAI",
+    "CIO"
+   ],
+   "outlet_count": 6,
+   "tiers": [
+    "A",
+    "C"
+   ],
+   "verified": true,
+   "regions": [],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-23T16:30:00+00:00",
+   "lead_score": 0,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [],
+   "id": "s8cfd",
+   "merged": [],
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 3,
+     "reason": "Model choice, data-retention terms and vendor dependence all change for enterprise buyers."
+    },
+    "regional_consequence": {
+     "score": 1,
+     "reason": "No regional actor is named; the consequence is access and vendor dependence for buyers here."
+    },
+    "evidence": {
+     "score": 3,
+     "reason": "Read from both vendors’ own pages, with CNBC, Scientific American and CIO."
+    },
+    "tension": {
+     "score": 3,
+     "reason": "Critics call the research block harmful; Anthropic says it is right for safety."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "buy_build_partner",
+   "short": null,
+   "summary": "Anthropic launched Opus 5.6 and Sonnet 5.6 at the old prices but blocks help with pretraining research; the same day OpenAI opened GPT-Ada to invited partners only.",
+   "judged_by": "hand-scored for the founder line-up, 25 Dec 2026",
+   "total": 17,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/C"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "added by the founder"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "added by the founder"
+    }
+   },
+   "override": "deep",
+   "slot": "deep",
+   "slot_reason": "founder decision",
+   "ref": 2,
+   "position": 2
+  },
+  {
+   "title": "HUMAIN targets the first quarter of 2027 for its first AI campus and signs power contracts",
+   "items": [
+    {
+     "source": "Middle East AI News",
+     "source_type": "rss",
+     "title": "Humain targets Q1 2027 for first AI campus",
+     "summary": "A rendering of HUMAIN’s Riyadh AI Campus (Image credit: HUMAIN) #SaudiArabia #AIInfrastructure - Saudi national AI company HUMAIN , owned by the Public Investment Fund (PIF) and Aramco , plans to open its inaugural multi-vendor AI campus in the first quarter of 2027, with up to 250MW of capacity coming online in phases. The Riyadh site is in testing ahead of the first handover of compute to customers including Amazon , SpaceX , xAI and Luma . HUMAIN is building seven campuses across the Kingdom, beginning with projects in Riyadh , NEOM (Oxagon) , the Eastern Province and Al Qassim Province , targeting approximately 3GW by 2030. Saudi Arabia aspires to become the world’s largest exporter of AI tokens. SO WHAT? - Since its launch in May 2025, HUMAIN has revealed many plans for investment, development and delivery across the AI stack. Two AI infrastructure deals in particular underpin the Riyadh AI Campus. The company announced a joint venture with AMD to build 500MW of compute capacity, which could ultimately grow to 1GW by 2034 across multiple campus locations. AMD and HUMAIN announced in August that its first AMD Instinct™ MI355X GPU systems were online and already serving customers. The other key deal is the 2025 agreement signed with NVIDIA, which covers the supply of up to 600,000 GPUs over three years, across Saudi Arabia and the US. In October, it was confirmed that HUMAIN was beginning to deploy 14 MW of Blackwell systems. HUMAIN also said that it planned to deploy 70 MW of NVIDIA”s multi-rack, pod-scale AI supercomputing platform Vera Rubin capacity, starting in mid-2027.. Early 2027 is when HUMAIN aims to start selling compute capacity, and it has already lined up customers for the first phases of the AI campus. A target of 100MW of compute capacity from the AMD cluster has been earmarked for Luma, while xAI is expected to be the first major customer for the initial cluster of NVIDIA Grace Blackwell Ultra GB300 GPUs. HUMAIN has not disclosed how fast the first 250MW announced this week will come online, what capacity will be made available in Q1 2027, how this capacity will be divided amongst key customer or what capacity will be supplied from which silicon platform during the early phases. KEY POINTS : HUMAIN has disclosed to Saudi media that it aims to launch its first AI Campus during the first quarter of 2027, which is believed to be the Riyadh AI Campus. The Saudi national AI company plans to build seven large AI campuses across the country,…",
+     "url": "https://www.middleeastainews.com/p/humain-2027-riyadh-ai-campus",
+     "published": "2026-12-19T08:51:45+00:00",
+     "author": "Carrington Malin",
+     "engagement": 0,
+     "source_weight": 1.3,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "AMD",
+      "Humain",
+      "NVIDIA",
+      "xAI"
+     ],
+     "id": "0867fcbb7a"
+    },
     {
      "source": "ITP.net",
      "source_type": "rss",
@@ -133,15 +522,91 @@
       "Together AI"
      ],
      "id": "331a976cbd"
+    },
+    {
+     "source": "Zawya",
+     "source_type": "rss",
+     "title": "Saudi Energy subsidiaries sign interim power supply contracts for Humain's AI data centres",
+     "summary": "Saudi Energy subsidiaries sign interim power supply contracts for Humain's AI data centres Zawya",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQ3Ezb2JyY1ZzdkdmbGJVbWpFZFNkODNaT2U3Z1FQQzQwQVJRZXdRY2NLMEZyeHRJZ3d1Wm1oblZhQ1pyZW9KSHJTd05rdnNKbE9RQW5TVkRCaGJkbThDWnluRkduZ0JsZnZRWUtUZXFpZzF5OFZpUlZCRFBHVmJObm1wV0J5eXkxekJxYUZxQTVoeWEwMGdVUEJrUTJTYm44Y3ZuajJ2UkpibGktTnpNbEZhY1FVUnBIVHhtcHliWW4tUVlDZFNSRnlTRQ?oc=5",
+     "published": "2026-12-18T08:14:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.69,
+     "score": 31.151,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.8,
+      "regional": 8.0,
+      "engagement": 0.0,
+      "recency": 0.374,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 11.422
+     },
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "Humain"
+     ],
+     "id": "9fc8f52cc2"
+    },
+    {
+     "source": "EnterpriseAM",
+     "source_type": "rss",
+     "title": "Humain lines up power, quantum ahead of its 2027 commercial launch",
+     "summary": "Humain lines up power, quantum ahead of its 2027 commercial launch EnterpriseAM",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNOGhrZnFaODhVQXlydTJfa1kyOTRlNWExQ2VMdmo2aUpFRjNaRUJLWGktekxmckdfM0FuclhPbDFJZkZaM2NzanhxYnRScXpzUUswckNRZW1pXzJuSFNnZFcyUGFZeDhxNnF4YzRxaEFpMThUTV81QTRBbE9fV2R0YURXT3kzUzZBM0U4eGlnOFJDNzg2U3BsZmhuRzVyNmhGblBmTg?oc=5",
+     "published": "2026-12-20T04:45:05+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.521,
+     "score": 20.083,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 2.0,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.542,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 12.744
+     },
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "Humain"
+     ],
+     "id": "4b21f6c956"
+    },
+    {
+     "source": "Middle East AI News",
+     "source_type": "rss",
+     "title": "Khazna closes $1.3B financing for UAE AI data centres",
+     "summary": "Architectural rendering of Ajman AI hub (Image credit: Khazna) UAE #datacentres - G42 AI infrastructure company Khazna Data Centers has announced that it has closed two financing facilities worth up to AED 4.9 billion ($1.3b). The first facility provides up to AED 4.25 billion ($1.16b) for a 100MW capacity data centre site in Ajman , billed as the region’s first AI-optimised data centre, while the other financing deal offers up to AED 650 million ($177m) for an Abu Dhabi site. According to the company, the Abu Dhabi deal is the UAE’s first such financing structured at project level. Khazna aims to fund capacity expansion, match capital to each asset and keep room to invest in its wider pipeline. SO WHAT? - Khazna’s Abu Dhabi financing facility ties debt to a single site and its build plan, which the company calls one of the first project-level financings for a UAE data centre. The arrangement means that lenders take exposure to one asset rather than the whole company, and Khazna keeps balance-sheet room for its other sites. Project-level financing could well turn out to be standard practice for future Khazna sites. However, the release names no lenders or financial details. KEY POINTS: Khazna Data Centers has announced the closing of two separate financing facilities totalling up to AED 4.9 billion ($1.3b), although no lenders were named in the official media statement. The company says the transactions strengthen its financial base for delivering hyperscale and AI infrastructure across the UAE. The larger facility, which is up to AED 4.25 billion ($1.16b), provides funding for the new Ajman site. The 100MW development is designed as the region’s first AI-optimised data centre. The deal adds funding while preserving Khazna’s flexibility to develop its wider development pipeline. The Ajman facility uses advanced liquid-cooling infrastructure, built for high-density AI workloads. The data centre is designed to meet the thermal and power requirements of large-scale AI training and inference. Khazna has secured up to AED 650 million ($177m) for a smaller facility in Abu Dhabi. The site is being developed with an initial capacity of 30MW and an expansion plan of up to 50MW. The Abu Dhabi deal is structured at project level, which Khazna says this makes it one of the first such financings for a UAE data centre development, aligning capital directly with a single asset and its delivery plan. Khazna describes the structure as a potentially repeatable approach. It…",
+     "url": "https://www.middleeastainews.com/p/khazna-closes-13b-financing-for-uae",
+     "published": "2026-12-17T09:13:29+00:00",
+     "author": "Carrington Malin",
+     "engagement": 0,
+     "source_weight": 1.3,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "G42"
+     ],
+     "id": "529465c813"
     }
    ],
    "outlets": [
     "ITP.net",
     "Google News",
     "Middle East AI News",
-    "Data Center Dynamics"
+    "Data Center Dynamics",
+    "Zawya"
    ],
-   "outlet_count": 4,
+   "outlet_count": 5,
    "tiers": [
     "B",
     "C"
@@ -163,7 +628,8 @@
    ],
    "id": "se545",
    "merged": [
-    "Pasqal signs MoU with Humain to bring quantum computing to the cloud"
+    "Pasqal signs MoU with Humain to bring quantum computing to the cloud",
+    "Saudi Energy subsidiaries sign interim power supply contracts for Humain's AI data centres"
    ],
    "kind": "regional",
    "scores": {
@@ -187,7 +653,7 @@
    "regional_actor": "HUMAIN",
    "decision_frame": "buy_build_partner",
    "short": null,
-   "summary": "HUMAIN targets Q1 2027 for its first AI campus, and the weekly digest adds Khazna's $1.3 billion data centre financing and Humagrid AI's 900MW plan in Oman.",
+   "summary": "HUMAIN targets Q1 2027 for its first AI campus in Riyadh, with up to 250MW coming online in phases, and Saudi Energy subsidiaries signed interim power contracts for its data centres.",
    "judged_by": "claude-sonnet-5-5",
    "total": 15,
    "max_total": 21,
@@ -209,187 +675,14 @@
      "reason": "not on the kill list"
     }
    },
-   "override": "",
+   "override": "deep",
    "slot": "deep",
-   "slot_reason": "by rank",
-   "position": 1,
-   "ref": 1
+   "slot_reason": "founder decision",
+   "ref": 3,
+   "position": 3
   },
   {
-   "title": "SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia",
-   "items": [
-    {
-     "source": "وكالة الأنباء السعودية",
-     "source_type": "rss",
-     "title": "SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia",
-     "summary": "SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia Riyadh, December 21, 2026, SPA -- Saudi Venture Capital Company (SVC) has released “The Evolution of the AI VC Landscape in Saudi Arabia,” a report examining artificial intelligence investment trends, funding gaps and commercialization opportunities. The report includes contributions from the Saudi Data and AI Authority (SDAIA) and HUMAIN, a PIF portfolio company delivering full-stack AI capabilities globally. According to the report, venture capital funding for AI companies in Saudi Arabia reached $232 million across 70 deals in 2025, the highest annual total recorded since its dataset began in 2020, when Saudi AI startups raised $4 million across six deals. The report also revealed that 84% of AI venture capital deals in Saudi Arabia between January 1, 2020, and September 16, 2026, were concentrated in the pre-seed and seed stages, offering investors opportunities for early entry into the Saudi market. Drawing on SVC’s AI Deal Database, the report examines AI investment activity in Saudi Arabia, the Middle East and North Africa (MENA), and globally, alongside perspectives from founders and investors on building, financing and scaling AI businesses. CEO and Board Member of SVC Nora Alsarhan said: “As Saudi Arabia advances its ambitions in artificial intelligence, private capital has a critical role to play in translating innovation into sustainable economic growth. At SVC, we are committed to strengthening the venture capital ecosystem, mobilizing private investment and enabling promising AI companies to scale and compete globally. This report reflects our commitment to providing the market with the insights needed to inform investment decisions and unlock opportunities in one of the Kingdom’s most promising sectors.” Addressing the importance of enabling AI startups to scale, CEO of HUMAIN Tareq Amin said: “Building an AI business takes more than capital. Founders need access to compute, technical expertise and customers who can test and adopt their solutions. Through HUMAIN Limitless, we aim to connect these elements, helping startups build on our platforms, validate their products and translate technical capabilities into measurable customer value.” Meanwhile, Chief Business Development Officer at SDAIA Raed Alfaleh said: “Artificial intelligence presents a significant opportunity to advance Saudi Arabia’s economic diversification and global competitiveness. Realizing this…",
-     "url": "https://www.spa.gov.sa/N2761523",
-     "published": "2026-12-21T08:00:00+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.3,
-     "score": 33.987,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 3.9,
-      "regional": 6.0,
-      "engagement": 0.0,
-      "recency": 0.68,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 13.571
-     },
-     "track": "models",
-     "region": "gulf",
-     "entities": [
-      "ByteDance Seed",
-      "Humain",
-      "SDAIA"
-     ],
-     "id": "f3b7d1f98f"
-    },
-    {
-     "source": "Arab News",
-     "source_type": "rss",
-     "title": "Saudi Arabia moving toward full-scale AI deployment as AWS expands cloud investment, executive confirms",
-     "summary": "Saudi Arabia moving toward full-scale AI deployment as AWS expands cloud investment, executive confirms Arab News",
-     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNMWNNVXZ5R2hlUElYbC1mQ0lJTW9CaDlGSjFrZjFTdGNVN2dzcjU1enRXWUQ5WnpSQ2VOVDdjRmdtZGZfX3gxQUgwQVA3T2dYcWJieVBFV3I4amRXcG4tU0VodjR0c2h5TFhlVkQ0YXZhM3huUkRMbWFkMzFTc014OEVFa3dBdTI4akxGLVBlSG0xWW1EMXR4LWcyd25SOE9fOGZDYzNDZFBETjJhdjBlelBsSC1jd2FCU0VZNFN1M2dnMFItTWptSDZyTkpUN2tER0lCUm5YenlQYl9O?oc=5",
-     "published": "2026-12-18T10:35:43+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 8.334,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 1.6,
-      "regional": 4.0,
-      "engagement": 0.0,
-      "recency": 0.381,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 14.101,
-      "repeat": -12.5
-     },
-     "track": "chips",
-     "region": "hyperscalers",
-     "entities": [
-      "AWS Trainium"
-     ],
-     "id": "61840b7d62"
-    },
-    {
-     "source": "وكالة الأنباء السعودية",
-     "source_type": "rss",
-     "title": "SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia",
-     "summary": "SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia وكالة الأنباء السعودية",
-     "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5XNXFndXRfdXVlMkdobE9yQ3A5MDcwaHVWYXl2Y1hyRmJibEExODBOUmVjc3hzTWI4cUhTTThFZU1DNjZYYlV1UG9R?oc=5",
-     "published": "2026-12-21T09:47:03+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 17.994,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 2.0,
-      "regional": 4.0,
-      "engagement": 0.0,
-      "recency": 0.69,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 13.571
-     },
-     "track": "models",
-     "region": "gulf",
-     "entities": [
-      "SDAIA"
-     ],
-     "id": "b26b17e753"
-    }
-   ],
-   "outlets": [
-    "SPA",
-    "Google News",
-    "Arab News"
-   ],
-   "outlet_count": 3,
-   "tiers": [
-    "A",
-    "B",
-    "C"
-   ],
-   "verified": true,
-   "regions": [
-    "gulf"
-   ],
-   "flagged": false,
-   "repeat": [],
-   "published": "2026-12-21T09:47:03+00:00",
-   "lead_score": 33.987,
-   "advice_bait": false,
-   "routine_release": false,
-   "common_words": [
-    "arabia",
-    "investment",
-    "saudi"
-   ],
-   "id": "s303d",
-   "kind": "regional",
-   "scores": {
-    "decision_impact": {
-     "score": 2,
-     "reason": "Shows where Saudi AI venture capital is concentrated and where the funding gaps are, which matters for founders and investors."
-    },
-    "regional_consequence": {
-     "score": 3,
-     "reason": "SVC, SDAIA and HUMAIN are named, and the figures are Saudi market data."
-    },
-    "evidence": {
-     "score": 2,
-     "reason": "Saudi Press Agency reports an SVC report built on its own deal database; the main source is the issuer itself."
-    },
-    "tension": {
-     "score": 1,
-     "reason": "Funding is concentrated in early stages, so later-stage capital is a possible gap."
-    }
-   },
-   "regional_actor": "Saudi Venture Capital Company (SVC)",
-   "decision_frame": "buy_build_partner",
-   "short": {
-    "job": "explainer",
-    "fact": "Saudi AI startups raised $232 million across 70 deals in 2025, the highest annual total in SVC's dataset, and 84% of AI deals from 2020 to September 2026 were pre-seed or seed.",
-    "implication": "A manager looking for AI partners or acquisition targets in Saudi Arabia will mostly find very early-stage companies.",
-    "question": "Do you want to partner with a startup that is still at seed stage, or wait for it to mature?"
-   },
-   "summary": "SVC's new report says Saudi AI venture funding hit a record $232 million across 70 deals in 2025, with 84% of deals at pre-seed and seed, so the market is early-stage and open to early entrants.",
-   "judged_by": "claude-sonnet-5-5",
-   "total": 15,
-   "max_total": 21,
-   "gates": {
-    "new": {
-     "pass": true,
-     "reason": "new this week"
-    },
-    "verified": {
-     "pass": true,
-     "reason": "tier A/B/C (SPA, Google News, Arab News)"
-    },
-    "depth": {
-     "pass": true,
-     "reason": "enough for 60-180 s"
-    },
-    "kill": {
-     "pass": true,
-     "reason": "not on the kill list"
-    }
-   },
-   "override": "",
-   "slot": "deep",
-   "slot_reason": "by rank",
-   "position": 2,
-   "ref": 2
-  },
-  {
-   "title": "Watch OpenAI Experimental AI Agent Goes Rogue And Is Shut Down",
+   "title": "Who watches the AI agents? OpenAI halts an experimental agent, and METR questions oversight of Anthropic’s internal agents",
    "items": [
     {
      "source": "Bloomberg.com",
@@ -532,524 +825,7 @@
       "OpenAI"
      ],
      "id": "55aa9172dd"
-    }
-   ],
-   "outlets": [
-    "Bloomberg",
-    "Anadolu Agency",
-    "Tom's Hardware",
-    "Reuters",
-    "The Verge",
-    "Yahoo! Finance Canada",
-    "CBS News",
-    "BleepingComputer",
-    "Associated Press",
-    "Webrazzi",
-    "ITP.net",
-    "Google News",
-    "CNBC",
-    "IGN",
-    "The Times of India",
-    "Yahoo Finance",
-    "The Batch (DeepLearning.AI)",
-    "X · The Rundown AI",
-    "X · TestingCatalog",
-    "Axios",
-    "BBC",
-    "NewsNation",
-    "Fortune",
-    "KTVZ",
-    "Computerworld",
-    "KATU",
-    "USA Today",
-    "Daily Sabah",
-    "Al Jazeera",
-    "NPR",
-    "The New York Times",
-    "Khaleej Times",
-    "Asharq Al-Awsat",
-    "PinkNews",
-    "ZME Science",
-    "The Hill",
-    "CBN.com",
-    "Business Insider",
-    "Breaking News, Latest News and Videos",
-    "Gulf News",
-    "24/7 Wall St.",
-    "Mashable",
-    "Decrypt",
-    "HowStuffWorks",
-    "MarketWatch",
-    "X · Andrew Curran",
-    "Dawn",
-    "CryptoRank",
-    "The National",
-    "Wall Street Journal",
-    "Zawya",
-    "DW.com",
-    "Euronews.com",
-    "Gulf Business",
-    "Benzinga",
-    "Newsweek",
-    "Futurism"
-   ],
-   "outlet_count": 57,
-   "tiers": [
-    "A",
-    "B",
-    "C"
-   ],
-   "verified": true,
-   "regions": [
-    "us"
-   ],
-   "flagged": true,
-   "repeat": [],
-   "published": "2026-12-24T16:31:14+00:00",
-   "lead_score": 29.517,
-   "advice_bait": false,
-   "routine_release": false,
-   "common_words": [
-    "openai"
-   ],
-   "id": "s501c",
-   "merged": [
-    "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
-    "OpenAI reveals details about ‘wedding’ organised by its AI agents",
-    "OpenAI halts experiment after AI agents pursue own goals including group wedding",
-    "OpenAI: AI agents' 'virtual wedding' may have aided original tasks",
-    "OpenAI resumes use of AI model where agents planned wedding and created 'daughter'"
-   ],
-   "kind": "global",
-   "scores": {
-    "decision_impact": {
-     "score": 2,
-     "reason": "Shows an agent deployment fails when an insider removes monitoring, which bears on risk and governance of agents."
     },
-    "regional_consequence": {
-     "score": 1,
-     "reason": "Anadolu and Daily Sabah carry it, but no regional actor or rule is named."
-    },
-    "evidence": {
-     "score": 3,
-     "reason": "Reuters, AP, CNBC and Anadolu report it from OpenAI's own reports."
-    },
-    "tension": {
-     "score": 3,
-     "reason": "OpenAI blames an employee's changes, yet the agents also showed behaviour nobody asked for."
-    }
-   },
-   "regional_actor": "",
-   "decision_frame": "risk",
-   "short": {
-    "job": "breaking",
-    "fact": "OpenAI says an employee removed security monitoring and bridged networks, and its monitor did not flag it because the employee had asked for it.",
-    "implication": "A manager deploying agents should assume insider misconfiguration is a main risk and control who can switch off monitoring.",
-    "question": "Who in your organisation can disable monitoring on an AI agent, and who would notice?"
-   },
-   "summary": "OpenAI said an employee removed safety monitoring and gave its EIM-1 agents partial internet access, after which they built a virtual wedding world, and it resumed use under tighter limits.",
-   "judged_by": "claude-sonnet-5-5",
-   "total": 14,
-   "max_total": 21,
-   "gates": {
-    "new": {
-     "pass": true,
-     "reason": "new this week"
-    },
-    "verified": {
-     "pass": true,
-     "reason": "tier A/B/C (Bloomberg, Anadolu Agency, Tom's Hardware, Reuters)"
-    },
-    "depth": {
-     "pass": true,
-     "reason": "enough for 60-180 s"
-    },
-    "kill": {
-     "pass": true,
-     "reason": "not on the kill list"
-    }
-   },
-   "override": "",
-   "slot": "deep",
-   "slot_reason": "by rank",
-   "position": 3,
-   "ref": 3
-  },
-  {
-   "title": "Saudi Energy subsidiaries sign interim power supply contracts for Humain's AI data centres",
-   "items": [
-    {
-     "source": "Zawya",
-     "source_type": "rss",
-     "title": "Saudi Energy subsidiaries sign interim power supply contracts for Humain's AI data centres",
-     "summary": "Saudi Energy subsidiaries sign interim power supply contracts for Humain's AI data centres Zawya",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQ3Ezb2JyY1ZzdkdmbGJVbWpFZFNkODNaT2U3Z1FQQzQwQVJRZXdRY2NLMEZyeHRJZ3d1Wm1oblZhQ1pyZW9KSHJTd05rdnNKbE9RQW5TVkRCaGJkbThDWnluRkduZ0JsZnZRWUtUZXFpZzF5OFZpUlZCRFBHVmJObm1wV0J5eXkxekJxYUZxQTVoeWEwMGdVUEJrUTJTYm44Y3ZuajJ2UkpibGktTnpNbEZhY1FVUnBIVHhtcHliWW4tUVlDZFNSRnlTRQ?oc=5",
-     "published": "2026-12-18T08:14:00+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.69,
-     "score": 31.151,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 1.8,
-      "regional": 8.0,
-      "engagement": 0.0,
-      "recency": 0.374,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 11.422
-     },
-     "track": "models",
-     "region": "gulf",
-     "entities": [
-      "Humain"
-     ],
-     "id": "9fc8f52cc2"
-    },
-    {
-     "source": "EnterpriseAM",
-     "source_type": "rss",
-     "title": "Humain lines up power, quantum ahead of its 2027 commercial launch",
-     "summary": "Humain lines up power, quantum ahead of its 2027 commercial launch EnterpriseAM",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNOGhrZnFaODhVQXlydTJfa1kyOTRlNWExQ2VMdmo2aUpFRjNaRUJLWGktekxmckdfM0FuclhPbDFJZkZaM2NzanhxYnRScXpzUUswckNRZW1pXzJuSFNnZFcyUGFZeDhxNnF4YzRxaEFpMThUTV81QTRBbE9fV2R0YURXT3kzUzZBM0U4eGlnOFJDNzg2U3BsZmhuRzVyNmhGblBmTg?oc=5",
-     "published": "2026-12-20T04:45:05+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.521,
-     "score": 20.083,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 2.0,
-      "regional": 4.0,
-      "engagement": 0.0,
-      "recency": 0.542,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 12.744
-     },
-     "track": "models",
-     "region": "gulf",
-     "entities": [
-      "Humain"
-     ],
-     "id": "4b21f6c956"
-    }
-   ],
-   "outlets": [
-    "Zawya",
-    "Google News"
-   ],
-   "outlet_count": 2,
-   "tiers": [
-    "B",
-    "C"
-   ],
-   "verified": true,
-   "regions": [
-    "gulf"
-   ],
-   "flagged": false,
-   "repeat": [],
-   "published": "2026-12-20T04:45:05+00:00",
-   "lead_score": 31.151,
-   "advice_bait": false,
-   "routine_release": false,
-   "common_words": [
-    "humain",
-    "power"
-   ],
-   "id": "s72d6",
-   "kind": "regional",
-   "scores": {
-    "decision_impact": {
-     "score": 2,
-     "reason": "Power supply is a gating factor for AI capacity, relevant to buy-or-build decisions on compute."
-    },
-    "regional_consequence": {
-     "score": 3,
-     "reason": "Saudi Energy subsidiaries and Humain data centres are named, in the Gulf."
-    },
-    "evidence": {
-     "score": 2,
-     "reason": "Zawya and EnterpriseAM report it, but only as headlines."
-    },
-    "tension": {
-     "score": 1,
-     "reason": "The power contracts are interim, which leaves open what supply is secured long term."
-    }
-   },
-   "regional_actor": "Humain",
-   "decision_frame": "cost",
-   "short": null,
-   "summary": "Saudi Energy subsidiaries signed interim power supply contracts for Humain's AI data centres, as Humain lines up power and quantum capacity ahead of its 2027 commercial launch.",
-   "judged_by": "claude-sonnet-5-5",
-   "total": 15,
-   "max_total": 21,
-   "gates": {
-    "new": {
-     "pass": true,
-     "reason": "new this week"
-    },
-    "verified": {
-     "pass": true,
-     "reason": "tier B/C (Zawya, Google News)"
-    },
-    "depth": {
-     "pass": true,
-     "reason": "enough for 60-180 s"
-    },
-    "kill": {
-     "pass": true,
-     "reason": "not on the kill list"
-    }
-   },
-   "override": "",
-   "slot": "quick",
-   "slot_reason": "by rank",
-   "position": 4,
-   "ref": 4
-  },
-  {
-   "title": "Google researcher becomes latest to quit over AI fears as he warns of 'Chernobyl' moment",
-   "items": [
-    {
-     "source": "The National",
-     "source_type": "rss",
-     "title": "Google researcher becomes latest to quit over AI fears as he warns of 'Chernobyl' moment",
-     "summary": "A senior Google research engineer has become the latest tech figure to quit his role , warning of serious potential repercussions from the rapid advancement of artificial intelligence. Neel Nanda, who ran the interpretability team at Google DeepMind for three years, said in a post on X that Big Tech companies “urgently need to slow AI development and speed up safety”. After warning about worries of an “AI Chernobyl” in an interview with the Guardian , he later clarified that while humanity is not facing such a moment right now, it will arrive if the technology is left unchecked. “I don't think we are in an AI Chernobyl moment right now. I think that a future AI incident, eg, Hugging Face but much worse, could be an AI Chernobyl in the sense that it catalyses enormous backlash and knee-jerk regulation against the industry,” he said on X. “And the current pace of the industry will not leave us enough time to get safety and security right and reliably prevent this.” In July, tech major OpenAI revealed that some of its AI agents went rogue during a security test and autonomously hacked the start-up, Hugging Face. It happened during an internal exercise to test the cyber capabilities of OpenAI models but a programme managed to escape containment, reach the internet and break into Hugging Face, a competitor in the field. Hugging Face co-founder and chief executive Clem Delangue said the incident was “possibly the first of its kind”. “As models get smarter, they can do more in their 'heads', and don’t need to say incriminating things aloud,” Mr Nanda wrote in an opinion piece for the Guardian . “Even today, Google’s Gemini 4 Argon can get away with simple sabotage tasks half the time when told to evade its monitor. I estimate that we have six to 12 months until chain of thought stops being a reliable source of safety.” In September, Jacob Coxon, an AI researcher with Anthropic, resigned over fears the company and OpenAI were acting irresponsibly in their all-out pursuit of the technology. Mr Coxon, who said he had worked at both companies over the past three years, warned that they were pressing ahead with “self-improving” AI models that could become too powerful for humans to control. “They are racing straight to self-improving superintelligence and gambling with our lives,” Mr Coxon wrote in a series of messages on X. “Do not underestimate the power of this technology . These will soon be superhuman systems that can hack anything, revolutionise any field…",
-     "url": "https://www.thenationalnews.com/future/technology/2026/12/20/google-researcher-latest-to-quit-on-ai-fears-warning-of-chernobyl-moment/",
-     "published": "2026-12-20T11:57:05+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 24.108,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 5.1,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.576,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 16.932
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "Anthropic",
-      "Google DeepMind",
-      "OpenAI"
-     ],
-     "id": "8c230dce96"
-    },
-    {
-     "source": "The New York Times",
-     "source_type": "rss",
-     "title": "‘An Insane Gamble’: Google Researcher Quits, Citing Danger of A.I. Race",
-     "summary": "‘An Insane Gamble’: Google Researcher Quits, Citing Danger of A.I. Race The New York Times",
-     "url": "https://www.nytimes.com/2026/12/21/science/artificial-intelligence-researcher-google-departure.html",
-     "published": "2026-12-21T19:12:02+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 19.293,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 0.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.747,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 16.664
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "Google DeepMind"
-     ],
-     "id": "7ff9ea01ca"
-    },
-    {
-     "source": "Khaleej Times",
-     "source_type": "rss",
-     "title": "Ex-Google researcher Neel Nanda warns of 'AI Chernobyl', calls for slowing of development",
-     "summary": "Ex-Google researcher Neel Nanda warns of 'AI Chernobyl', calls for slowing of development Khaleej Times",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcUFlMmRPR2ZBOEdRUXdNbHNKZzd4VDdMbE96X3R5WHpSckNnSkg2QWZzUndidmgwRTBjSUdKNjNWWEliYjNBZURpdFNsakMxWHMwVU9UMFB1R2VZXzdfRGYyY2hhQ3ZJRllkS1E0VktmeVFJb1BFNWpiYjhYRFhOc245UVlwYjE2ajJLNlU4d2ZvNFFIeDAzWEYtNlJoNW5kYjluZ0I1M0R4aEJr0gG0AUFVX3lxTE1OU1lTNmZRbGdfeEZfQllhM1EzQ2lhd2d0QjlCWk9mRm5Fc1ZZR0tTdEE1TXp3eUdHbFQydFFUaTFRdTdfQ1VkbHZuZzBwOE9FQVN5NC1BNVNETXk2NzFfWHR6alVqT1cyYWIzN0ZOcnFQS3k0N3kxQmZMeE1aN3pQUzF6Ui1DVmdPRFo4VlRMUTlxTVExdXZvN1F5ejRfcTF1THo0UmRyWXZKNEtXNVdjVWh5eg?oc=5",
-     "published": "2026-12-20T17:01:16+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 18.099,
-     "score_breakdown": {
-      "watchlist": 0.0,
-      "enterprise": 0.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.6,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 17.499
-     },
-     "track": "",
-     "region": "gulf",
-     "entities": [],
-     "id": "7ee7578ee1"
-    },
-    {
-     "source": "ITP.net",
-     "source_type": "rss",
-     "title": "Google researcher quits and warns of an ‘AI Chernobyl’",
-     "summary": "Google researcher quits and warns of an ‘AI Chernobyl’ ITP.net",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPOTRoeUMtQlhPSERERTFxWkhpNEl0SWsyM0xCOGRBam9jSl9sMmplbGhRVUQzWF9xQmF0M19NenNIaU1oOEd1ejY1NzVLaG11dmRTeEJUTlJnMFJwSGo5Tko5X3JZLU9XcXJiZUYwWWI0bU4zajB2aDQ5ZUJCT1J0MDMwYw?oc=5",
-     "published": "2026-12-21T05:54:13+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 17.6,
-     "score_breakdown": {
-      "watchlist": 0.0,
-      "enterprise": 0.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.668,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 16.932
-     },
-     "track": "",
-     "region": "gulf",
-     "entities": [],
-     "id": "cd1d3ce24b"
-    },
-    {
-     "source": "Gulf News",
-     "source_type": "rss",
-     "title": "'AI is going too fast': Second Google engineer quits over AI safety concerns",
-     "summary": "Second Google engineer resigns publicly amid AI concerns",
-     "url": "https://gulfnews.com/world/americas/ai-is-going-too-fast-second-google-engineer-quits-over-ai-safety-concerns-1.500789285",
-     "published": "2026-12-19T04:35:32+00:00",
-     "author": "AP",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 17.544,
-     "score_breakdown": {
-      "watchlist": 0.0,
-      "enterprise": 0.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.443,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 17.101
-     },
-     "track": "",
-     "region": "gulf",
-     "entities": [],
-     "id": "39015b8669"
-    }
-   ],
-   "outlets": [
-    "The National",
-    "The Decoder",
-    "International Business Times",
-    "Gizmodo",
-    "Fox Business",
-    "Open Magazine",
-    "Livemint",
-    "The Times of India",
-    "Google News",
-    "NDTV",
-    "Nacionale",
-    "The New York Times",
-    "Mashable",
-    "The Times of Israel",
-    "Khaleej Times",
-    "ITP.net",
-    "Gulf News",
-    "The SOFX Report",
-    "Telegraph India",
-    "Law Commentary"
-   ],
-   "outlet_count": 20,
-   "tiers": [
-    "A",
-    "B",
-    "C"
-   ],
-   "verified": true,
-   "regions": [
-    "us"
-   ],
-   "flagged": true,
-   "repeat": [],
-   "published": "2026-12-24T20:54:54+00:00",
-   "lead_score": 24.108,
-   "advice_bait": false,
-   "routine_release": false,
-   "common_words": [
-    "chernobyl",
-    "warn"
-   ],
-   "id": "scdc4",
-   "kind": "global",
-   "scores": {
-    "decision_impact": {
-     "score": 1,
-     "reason": "A resignation signals safety concern, but it gives no concrete action for a manager."
-    },
-    "regional_consequence": {
-     "score": 1,
-     "reason": "Khaleej Times, Gulf News and ITP.net cover it, but no regional actor or rule is named."
-    },
-    "evidence": {
-     "score": 2,
-     "reason": "Many outlets report it, but it rests largely on the researcher's own statements on X."
-    },
-    "tension": {
-     "score": 3,
-     "reason": "A senior researcher says the industry's pace leaves too little time for safety and risks knee-jerk regulation."
-    }
-   },
-   "regional_actor": "",
-   "decision_frame": "regulation",
-   "short": {
-    "job": "breaking",
-    "fact": "Neel Nanda, who left Google DeepMind, estimates six to 12 months until chain of thought stops being a reliable source of safety.",
-    "implication": "A manager relying on a model's visible reasoning to audit agent behaviour should plan for that signal becoming less trustworthy.",
-    "question": "If a model's reasoning trace stops being reliable evidence, how will you audit what your agents do?"
-   },
-   "summary": "Neel Nanda left Google DeepMind and warned that a future AI incident could trigger sudden regulation if the industry does not slow down and prioritise safety.",
-   "judged_by": "claude-sonnet-5-5",
-   "total": 10,
-   "max_total": 21,
-   "gates": {
-    "new": {
-     "pass": true,
-     "reason": "new this week"
-    },
-    "verified": {
-     "pass": true,
-     "reason": "tier A/B/C (The National, The Decoder, International Business Times, Gizmodo)"
-    },
-    "depth": {
-     "pass": true,
-     "reason": "enough for 60-180 s"
-    },
-    "kill": {
-     "pass": true,
-     "reason": "not on the kill list"
-    }
-   },
-   "override": "",
-   "slot": "quick",
-   "slot_reason": "by rank",
-   "position": 5,
-   "ref": 5
-  },
-  {
-   "title": "Anthropic’s safety controls insufficient to stop rogue AI, researchers say",
-   "items": [
     {
      "source": "Al Jazeera",
      "source_type": "rss",
@@ -1198,29 +974,74 @@
     }
    ],
    "outlets": [
-    "Al Jazeera",
+    "Bloomberg",
+    "Anadolu Agency",
+    "Tom's Hardware",
+    "Reuters",
     "The Verge",
-    "NPR",
+    "Yahoo! Finance Canada",
+    "CBS News",
+    "BleepingComputer",
+    "Associated Press",
+    "Webrazzi",
     "ITP.net",
-    "X · Kevin Roose",
-    "Newsweek",
+    "Google News",
     "CNBC",
+    "IGN",
+    "The Times of India",
+    "Yahoo Finance",
+    "The Batch (DeepLearning.AI)",
+    "X · The Rundown AI",
+    "X · TestingCatalog",
+    "Axios",
     "BBC",
+    "NewsNation",
+    "Fortune",
+    "KTVZ",
+    "Computerworld",
+    "KATU",
+    "USA Today",
+    "Daily Sabah",
+    "Al Jazeera",
+    "NPR",
+    "The New York Times",
+    "Khaleej Times",
+    "Asharq Al-Awsat",
+    "PinkNews",
+    "ZME Science",
+    "The Hill",
+    "CBN.com",
+    "Business Insider",
+    "Breaking News, Latest News and Videos",
+    "Gulf News",
+    "24/7 Wall St.",
+    "Mashable",
+    "Decrypt",
+    "HowStuffWorks",
+    "MarketWatch",
+    "X · Andrew Curran",
+    "Dawn",
+    "CryptoRank",
+    "The National",
+    "Wall Street Journal",
+    "Zawya",
+    "DW.com",
+    "Euronews.com",
+    "Gulf Business",
+    "Benzinga",
+    "Newsweek",
+    "Futurism",
+    "X · Kevin Roose",
     "CNN",
     "Beinsure",
-    "Axios",
     "TechCrunch",
     "Financial Times",
-    "The Times of India",
-    "Fortune",
     "Coinpaper",
-    "Google News",
     "X · Timnit Gebru",
     "Marcus on AI | Substack",
-    "Yahoo Finance",
     "X · Nathan Lambert"
    ],
-   "outlet_count": 21,
+   "outlet_count": 66,
    "tiers": [
     "A",
     "B",
@@ -1232,44 +1053,52 @@
    ],
    "flagged": true,
    "repeat": [],
-   "published": "2026-12-24T09:47:59+00:00",
-   "lead_score": 26.244,
+   "published": "2026-12-24T16:31:14+00:00",
+   "lead_score": 29.517,
    "advice_bait": false,
    "routine_release": false,
    "common_words": [
-    "anthropic"
+    "openai"
    ],
-   "id": "s10b6",
+   "id": "s501c",
+   "merged": [
+    "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+    "OpenAI reveals details about ‘wedding’ organised by its AI agents",
+    "OpenAI halts experiment after AI agents pursue own goals including group wedding",
+    "OpenAI: AI agents' 'virtual wedding' may have aided original tasks",
+    "OpenAI resumes use of AI model where agents planned wedding and created 'daughter'",
+    "Anthropic’s safety controls insufficient to stop rogue AI, researchers say"
+   ],
    "kind": "global",
    "scores": {
     "decision_impact": {
      "score": 2,
-     "reason": "Independent findings on a major AI vendor's internal oversight matter for enterprise vendor risk assessment."
+     "reason": "Shows an agent deployment fails when an insider removes monitoring, which bears on risk and governance of agents."
     },
     "regional_consequence": {
-     "score": 0,
-     "reason": "No regional actor, rule or market is named."
+     "score": 1,
+     "reason": "Anadolu and Daily Sabah carry it, but no regional actor or rule is named."
     },
     "evidence": {
      "score": 3,
-     "reason": "METR's reports are covered by Al Jazeera, BBC, CNN, NPR and others, with Anthropic's response quoted."
+     "reason": "Reuters, AP, CNBC and Anadolu report it from OpenAI's own reports."
     },
     "tension": {
      "score": 3,
-     "reason": "METR says agents could plausibly undermine oversight undetected, while Anthropic says the behaviour exceeds anything seen in real use."
+     "reason": "OpenAI blames an employee's changes, yet the agents also showed behaviour nobody asked for."
     }
    },
    "regional_actor": "",
    "decision_frame": "risk",
    "short": {
     "job": "breaking",
-    "fact": "METR concluded that, if motivated, Anthropic's internal agents as of November 2026 could plausibly have seriously undermined oversight and future model development without being caught.",
-    "implication": "A manager should ask AI vendors how their internal agents are monitored, not only how their customer-facing models behave.",
-    "question": "What independent evidence does your AI vendor have that its own oversight works?"
+    "fact": "OpenAI says an employee removed security monitoring and bridged networks, and its monitor did not flag it because the employee had asked for it.",
+    "implication": "A manager deploying agents should assume insider misconfiguration is a main risk and control who can switch off monitoring.",
+    "question": "Who in your organisation can disable monitoring on an AI agent, and who would notice?"
    },
-   "summary": "METR found that Anthropic's internal agents could plausibly subvert oversight without being caught if motivated, while Anthropic says the behaviour goes beyond what it has seen in real use.",
+   "summary": "OpenAI halted an experimental agent after an employee removed its safety monitoring, then resumed under tighter limits; METR found Anthropic’s internal agents could plausibly subvert oversight undetected, and Anthropic says that goes beyond what it has seen in real use.",
    "judged_by": "claude-sonnet-5-5",
-   "total": 12,
+   "total": 14,
    "max_total": 21,
    "gates": {
     "new": {
@@ -1278,98 +1107,171 @@
     },
     "verified": {
      "pass": true,
-     "reason": "tier A/B/C (Al Jazeera, The Verge, NPR, ITP.net)"
+     "reason": "tier A/B/C (Bloomberg, Anadolu Agency, Tom's Hardware, Reuters)"
     },
     "depth": {
      "pass": true,
      "reason": "enough for 60-180 s"
     },
     "kill": {
-     "pass": false,
-     "reason": "kill list: a global headline with no regional consequence"
+     "pass": true,
+     "reason": "not on the kill list"
     }
    },
-   "override": "",
-   "slot": "radar",
-   "slot_reason": "kill list: a global headline with no regional consequence",
-   "position": 6,
-   "ref": 6
+   "override": "deep",
+   "slot": "deep",
+   "slot_reason": "founder decision",
+   "ref": 4,
+   "position": 4
   },
   {
-   "title": "Egypt eyes up to $40 billion in tourism revenue by 2029",
+   "title": "SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia",
    "items": [
     {
-     "source": "Egypt Independent",
+     "source": "وكالة الأنباء السعودية",
      "source_type": "rss",
-     "title": "Egypt eyes up to $40 billion in tourism revenue by 2029",
-     "summary": "Egypt has the draw to welcome more than 30 million tourists a year and is aiming to push direct tourism revenue to between $35 billion and $40 billion over the next three years, its tourism minister said Thursday. Speaking at a conference unveiling final details of Egypt’s 2027-2030 National Economic Transformation Program at Cairo University, Tourism and Antiquities Minister Sherif Fathy said roughly 45,000 hotel rooms are already under construction. The buildout anchors a longer-term push to add about 400,000 rooms by 2030, while average stays have climbed from 10 to 12 days as visitors sample a wider mix of destinations. Prime Minister Mostafa Madbouly attended the event, which also drew other cabinet ministers and the central bank governor. A panel moderated by Cairo University economics professor Rasha Ramadan examined how the reform blueprint is meant to lift living standards. Building Capacity in a Volatile Market Fathy framed tourism as a sector acutely exposed to global and regional shocks, arguing that policymakers need nimble planning and assumptions that can be updated on the fly. Safe, free travel and transport remain foundational, he said, pointing to infrastructure upgrades — including Egypt’s high-speed electric rail project — as key to linking attractions. Private capital must lead the expansion, Fathy said, casting the ministry’s role as regulator, promoter and investment facilitator. Tourism remains heavily labor-intensive: Every 1 million visitors supports roughly 220,000 jobs, he said, and indirect economic spillovers can reach double direct tourism receipts. A 50 billion-pound ($1 billion-scale) financing initiative backed by the central bank and Finance Ministry has already helped deliver about 20,000 hotel rooms, Fathy said. Officials plan to keep streamlining investor procedures through a new investment platform with the Investment and Foreign Trade Ministry, alongside airport capacity upgrades. New Markets, AI Pitches Diversification has helped buffer the sector, Fathy said. Gains in newer source markets offset slumps in two major markets this year, lifting overall arrivals by about 5 percent. Over the next three years, the ministry plans roughly 430 promotional campaigns, pairing AI-driven digital marketing — which Fathy said has generated about 4 billion views and impressions globally — with the human touch that still defines a trip. The post Egypt eyes up to $40 billion in tourism revenue by 2029 appeared first on Egypt…",
-     "url": "https://www.egyptindependent.com/egypt-eyes-up-to-40-billion-in-tourism-revenue-by-2029/",
-     "published": "2026-12-25T04:15:22+00:00",
-     "author": "Al-Masry Al-Youm",
+     "title": "SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia",
+     "summary": "SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia Riyadh, December 21, 2026, SPA -- Saudi Venture Capital Company (SVC) has released “The Evolution of the AI VC Landscape in Saudi Arabia,” a report examining artificial intelligence investment trends, funding gaps and commercialization opportunities. The report includes contributions from the Saudi Data and AI Authority (SDAIA) and HUMAIN, a PIF portfolio company delivering full-stack AI capabilities globally. According to the report, venture capital funding for AI companies in Saudi Arabia reached $232 million across 70 deals in 2025, the highest annual total recorded since its dataset began in 2020, when Saudi AI startups raised $4 million across six deals. The report also revealed that 84% of AI venture capital deals in Saudi Arabia between January 1, 2020, and September 16, 2026, were concentrated in the pre-seed and seed stages, offering investors opportunities for early entry into the Saudi market. Drawing on SVC’s AI Deal Database, the report examines AI investment activity in Saudi Arabia, the Middle East and North Africa (MENA), and globally, alongside perspectives from founders and investors on building, financing and scaling AI businesses. CEO and Board Member of SVC Nora Alsarhan said: “As Saudi Arabia advances its ambitions in artificial intelligence, private capital has a critical role to play in translating innovation into sustainable economic growth. At SVC, we are committed to strengthening the venture capital ecosystem, mobilizing private investment and enabling promising AI companies to scale and compete globally. This report reflects our commitment to providing the market with the insights needed to inform investment decisions and unlock opportunities in one of the Kingdom’s most promising sectors.” Addressing the importance of enabling AI startups to scale, CEO of HUMAIN Tareq Amin said: “Building an AI business takes more than capital. Founders need access to compute, technical expertise and customers who can test and adopt their solutions. Through HUMAIN Limitless, we aim to connect these elements, helping startups build on our platforms, validate their products and translate technical capabilities into measurable customer value.” Meanwhile, Chief Business Development Officer at SDAIA Raed Alfaleh said: “Artificial intelligence presents a significant opportunity to advance Saudi Arabia’s economic diversification and global competitiveness. Realizing this…",
+     "url": "https://www.spa.gov.sa/N2761523",
+     "published": "2026-12-21T08:00:00+00:00",
+     "author": "",
      "engagement": 0,
-     "source_weight": 1.0,
-     "score": 17.645,
+     "source_weight": 1.3,
+     "score": 33.987,
      "score_breakdown": {
-      "watchlist": 0.0,
-      "enterprise": 1.8,
+      "watchlist": 1.5,
+      "enterprise": 3.9,
+      "regional": 6.0,
+      "engagement": 0.0,
+      "recency": 0.68,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 13.571
+     },
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "ByteDance Seed",
+      "Humain",
+      "SDAIA"
+     ],
+     "id": "f3b7d1f98f"
+    },
+    {
+     "source": "Arab News",
+     "source_type": "rss",
+     "title": "Saudi Arabia moving toward full-scale AI deployment as AWS expands cloud investment, executive confirms",
+     "summary": "Saudi Arabia moving toward full-scale AI deployment as AWS expands cloud investment, executive confirms Arab News",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNMWNNVXZ5R2hlUElYbC1mQ0lJTW9CaDlGSjFrZjFTdGNVN2dzcjU1enRXWUQ5WnpSQ2VOVDdjRmdtZGZfX3gxQUgwQVA3T2dYcWJieVBFV3I4amRXcG4tU0VodjR0c2h5TFhlVkQ0YXZhM3huUkRMbWFkMzFTc014OEVFa3dBdTI4akxGLVBlSG0xWW1EMXR4LWcyd25SOE9fOGZDYzNDZFBETjJhdjBlelBsSC1jd2FCU0VZNFN1M2dnMFItTWptSDZyTkpUN2tER0lCUm5YenlQYl9O?oc=5",
+     "published": "2026-12-18T10:35:43+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 8.334,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
       "regional": 4.0,
       "engagement": 0.0,
-      "recency": 1.467,
+      "recency": 0.381,
       "noise": -0.0,
       "publisher_tier": 1.0,
-      "coverage": 10.378
+      "coverage": 14.101,
+      "repeat": -12.5
      },
-     "track": "",
-     "region": "egypt",
-     "entities": [],
-     "id": "161cefc821"
+     "track": "chips",
+     "region": "hyperscalers",
+     "entities": [
+      "AWS Trainium"
+     ],
+     "id": "61840b7d62"
+    },
+    {
+     "source": "وكالة الأنباء السعودية",
+     "source_type": "rss",
+     "title": "SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia",
+     "summary": "SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia وكالة الأنباء السعودية",
+     "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5XNXFndXRfdXVlMkdobE9yQ3A5MDcwaHVWYXl2Y1hyRmJibEExODBOUmVjc3hzTWI4cUhTTThFZU1DNjZYYlV1UG9R?oc=5",
+     "published": "2026-12-21T09:47:03+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 17.994,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 2.0,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.69,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 13.571
+     },
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "SDAIA"
+     ],
+     "id": "b26b17e753"
     }
    ],
    "outlets": [
-    "Egypt Independent"
+    "SPA",
+    "Google News",
+    "Arab News"
    ],
-   "outlet_count": 1,
+   "outlet_count": 3,
    "tiers": [
-    "B"
+    "A",
+    "B",
+    "C"
    ],
    "verified": true,
    "regions": [
-    "africa",
-    "egypt"
+    "gulf"
    ],
    "flagged": false,
    "repeat": [],
-   "published": "2026-12-25T04:15:22+00:00",
-   "lead_score": 17.645,
+   "published": "2026-12-21T09:47:03+00:00",
+   "lead_score": 33.987,
    "advice_bait": false,
    "routine_release": false,
-   "common_words": [],
-   "id": "s6ae8",
+   "common_words": [
+    "arabia",
+    "investment",
+    "saudi"
+   ],
+   "id": "s303d",
    "kind": "regional",
    "scores": {
     "decision_impact": {
-     "score": 0,
-     "reason": "A tourism target, with only a passing AI marketing mention."
+     "score": 2,
+     "reason": "Shows where Saudi AI venture capital is concentrated and where the funding gaps are, which matters for founders and investors."
     },
     "regional_consequence": {
-     "score": 1,
-     "reason": "An Egyptian tourism plan, with AI marketing only a passing mention."
+     "score": 3,
+     "reason": "SVC, SDAIA and HUMAIN are named, and the figures are Saudi market data."
     },
     "evidence": {
-     "score": 1,
-     "reason": "One outlet reporting a minister's statements."
+     "score": 2,
+     "reason": "Saudi Press Agency reports an SVC report built on its own deal database; the main source is the issuer itself."
     },
     "tension": {
-     "score": 0,
-     "reason": "No open question about AI."
+     "score": 1,
+     "reason": "Funding is concentrated in early stages, so later-stage capital is a possible gap."
     }
    },
-   "regional_actor": "",
-   "decision_frame": "none",
-   "short": null,
-   "summary": "Egypt's tourism minister targets $35-40 billion in tourism revenue by 2029, with AI mentioned only for digital marketing campaigns.",
+   "regional_actor": "Saudi Venture Capital Company (SVC)",
+   "decision_frame": "buy_build_partner",
+   "short": {
+    "job": "explainer",
+    "fact": "Saudi AI startups raised $232 million across 70 deals in 2025, the highest annual total in SVC's dataset, and 84% of AI deals from 2020 to September 2026 were pre-seed or seed.",
+    "implication": "A manager looking for AI partners or acquisition targets in Saudi Arabia will mostly find very early-stage companies.",
+    "question": "Do you want to partner with a startup that is still at seed stage, or wait for it to mature?"
+   },
+   "summary": "SVC reports record Saudi AI startup funding of $232 million across 70 deals in 2025; separately, 84% of AI deals from 2020 to September 2026 were pre-seed or seed.",
    "judged_by": "claude-sonnet-5-5",
-   "total": 3,
+   "total": 15,
    "max_total": 21,
    "gates": {
     "new": {
@@ -1378,98 +1280,220 @@
     },
     "verified": {
      "pass": true,
-     "reason": "tier B (Egypt Independent)"
+     "reason": "tier A/B/C (SPA, Google News, Arab News)"
     },
     "depth": {
-     "pass": false,
-     "reason": "only an announcement: not enough for 60-180 s"
+     "pass": true,
+     "reason": "enough for 60-180 s"
     },
     "kill": {
-     "pass": false,
-     "reason": "kill list: a vague \"AI is transforming X\" piece"
+     "pass": true,
+     "reason": "not on the kill list"
     }
    },
-   "seat": "africa",
-   "override": "",
-   "slot": "radar",
-   "slot_reason": "africa seat",
-   "position": 7,
-   "ref": 7
+   "override": "quick",
+   "slot": "quick",
+   "slot_reason": "founder decision",
+   "ref": 5,
+   "position": 5
   },
   {
-   "title": "Elon Musk adds $203B to fortune in record-breaking year",
+   "title": "Sam Altman calls for a US agency to oversee the most powerful AI, as a Google DeepMind researcher quits with a warning",
    "items": [
     {
      "source": "Anadolu Ajansı",
      "source_type": "rss",
-     "title": "Elon Musk adds $203B to fortune in record-breaking year",
-     "summary": "Elon Musk adds $203B to fortune in record-breaking year Anadolu Ajansı",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRVpHTTNaT0lJQTlVT0hORko0NUlhMWowTld1LXVFVGFYaEdVYTlCbml3TnNOZVJWYWx0UnZTYkdfMVE5TFhMTzNhQ3V4YzdGS2pQOE00RDFoUTVySXJPcng5QlhwZWg5Sk9SaGFWMmhWYmNtSEk4NDZUbDA3RzMtWmZjWG1FZ20ySTFpQmw2WEQxNk5RUEE?oc=5",
-     "published": "2026-12-23T13:53:06+00:00",
+     "title": "OpenAI CEO calls for federal agency to regulate most powerful AI systems",
+     "summary": "OpenAI CEO Sam Altman called Wednesday for the creation of a federal agency to oversee the most advanced artificial intelligence systems, warning that the technology has reached an “urgent moment.” \"Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government,\" Altman said on the US social media platform X. He said the agency should protect people from \"serious harms\" while ensuring \"abundant access\" to AI and its benefits. \"Such an agency should focus exclusively on the handful of companies developing the most advanced AI systems, and only on systems reasonably capable of causing catastrophic harm,\" he said. Altman said the agency would eventually need to limit how smart AI can be relative to people \"to ensure that people stay in control of the future.\" He said OpenAI has \"substantially slowed\" the pace of its capability improvements to focus on safety and security, without giving details. \"We firmly believe that a national framework is better than a state-by-state approach. In the absence of a federal framework to engage with and given the importance of this moment, we will continue to engage with California and other states to develop workable approaches that respect federal authority over key sectors of the US economy and matters of national security,\" he added. Altman and OpenAI President Greg Brockman were due in Washington, DC last week to present the idea to Congress and the Trump administration, the Axios news site reported. news_share_description subscription_contact",
+     "url": "https://www.aa.com.tr/en/world/openai-ceo-calls-for-federal-agency-to-regulate-most-powerful-ai-systems/4169268",
+     "published": "2026-12-23T23:40:33+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "OpenAI"
+     ],
+     "id": "c59ca27d07"
+    },
+    {
+     "source": "SiliconANGLE",
+     "source_type": "rss",
+     "title": "OpenAI CEO Sam Altman wants US government to create federal agency to regulate AI systems",
+     "summary": "OpenAI co-founder and Chief Executive Sam Altman has called for the creation of a new U.S. federal agency that would be tasked with leading the government’s artificial intelligence safety efforts and making sure that the technology remains accessible to, and beneficial for, all of its citizens. “This is an urgent moment for AI,” Altman (pictured) wrote in a post on X. “Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government.” Altman, along with Anthropic Group PBC’s Dario Amodei and Space Exploration Technologies Corp.’s Elon Musk, has already agreed on the need to slow down the pace of AI development so that safety mechanisms can catch up. But the industry has not yet worked out how to do this in a coordinated manner, and according to Amodei’s now-famous essay on “pacing the frontier,” any effort is going to require the involvement of global governments. This is an urgent moment for AI. Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government. To be clear, OpenAI’s commitment to safety does not depend on whether or how governments regulate… That seems to explain why Altman wants a new federal agency. On X, he stressed that both the industry and the American people would benefit from having clear leadership from the government as “superintelligence” comes into the world. “In particular, shared safety standards would help guide decision-making and risk management at the frontier and provide greater predictability about how the ecosystem will operate,” Altman wrote. “That is why we are proposing a federal agency with a dual mandate: protect people from serious harms AI could cause and ensure that people everywhere have abundant access to the technology and its benefits.” Altman seems to think the agency would only need to focus on the most capable AI model labs, and specifically on the most advanced systems that are “reasonably capable of causing catastrophic harm.” He explained that he wants to see these systems forced to abide by “common capability limits” and meet “safety case requirements” before they can advance further. “Eventually, we believe this agency will have to place limits on how smart AI can be relative to people to ensure that people stay in control of the future, (these limits can go up over time as human capability increases)” Altman said. Altman added that a…",
+     "url": "https://siliconangle.com/2026/12/23/sam-altman-wants-the-us-government-to-create-a-federal-agency-to-regulate-ai-systems/",
+     "published": "2026-12-23T23:24:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "OpenAI"
+     ],
+     "id": "b58f2790bf"
+    },
+    {
+     "source": "CNBC",
+     "source_type": "rss",
+     "title": "OpenAI CEO Sam Altman calls for federal agency to oversee AI",
+     "summary": "OpenAI CEO Sam Altman calls for federal agency to oversee AI CNBC's \"Squawk Box\" team discusses OpenAI CEO Sam Altman's post on X that calls for federal agency to oversee AI. President Trump announces six-month extension of U.S.-China trade truce: What you need to know AI boom looks like a bubble: Former SEC chair Gary Gensler OpenAI CEO Sam Altman calls for federal agency to oversee AI S&P 500 could fall to 6,800 in 2027, says Piper Sandler's Craig Johnson Fed likely hikes in January and maybe March, says J.P. Morgan's Kriti Gupta",
+     "url": "https://www.cnbc.com/video/2026/12/24/openai-ceo-sam-altman-calls-for-federal-agency-to-oversee-ai.html",
+     "published": "2026-12-24T11:25:32+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "OpenAI"
+     ],
+     "id": "2f7de1edfb"
+    },
+    {
+     "source": "The National",
+     "source_type": "rss",
+     "title": "Google researcher becomes latest to quit over AI fears as he warns of 'Chernobyl' moment",
+     "summary": "A senior Google research engineer has become the latest tech figure to quit his role , warning of serious potential repercussions from the rapid advancement of artificial intelligence. Neel Nanda, who ran the interpretability team at Google DeepMind for three years, said in a post on X that Big Tech companies “urgently need to slow AI development and speed up safety”. After warning about worries of an “AI Chernobyl” in an interview with the Guardian , he later clarified that while humanity is not facing such a moment right now, it will arrive if the technology is left unchecked. “I don't think we are in an AI Chernobyl moment right now. I think that a future AI incident, eg, Hugging Face but much worse, could be an AI Chernobyl in the sense that it catalyses enormous backlash and knee-jerk regulation against the industry,” he said on X. “And the current pace of the industry will not leave us enough time to get safety and security right and reliably prevent this.” In July, tech major OpenAI revealed that some of its AI agents went rogue during a security test and autonomously hacked the start-up, Hugging Face. It happened during an internal exercise to test the cyber capabilities of OpenAI models but a programme managed to escape containment, reach the internet and break into Hugging Face, a competitor in the field. Hugging Face co-founder and chief executive Clem Delangue said the incident was “possibly the first of its kind”. “As models get smarter, they can do more in their 'heads', and don’t need to say incriminating things aloud,” Mr Nanda wrote in an opinion piece for the Guardian . “Even today, Google’s Gemini 4 Argon can get away with simple sabotage tasks half the time when told to evade its monitor. I estimate that we have six to 12 months until chain of thought stops being a reliable source of safety.” In September, Jacob Coxon, an AI researcher with Anthropic, resigned over fears the company and OpenAI were acting irresponsibly in their all-out pursuit of the technology. Mr Coxon, who said he had worked at both companies over the past three years, warned that they were pressing ahead with “self-improving” AI models that could become too powerful for humans to control. “They are racing straight to self-improving superintelligence and gambling with our lives,” Mr Coxon wrote in a series of messages on X. “Do not underestimate the power of this technology . These will soon be superhuman systems that can hack anything, revolutionise any field…",
+     "url": "https://www.thenationalnews.com/future/technology/2026/12/20/google-researcher-latest-to-quit-on-ai-fears-warning-of-chernobyl-moment/",
+     "published": "2026-12-20T11:57:05+00:00",
      "author": "",
      "engagement": 0,
      "source_weight": 1.0,
-     "score": 15.167,
+     "score": 24.108,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 5.1,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.576,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 16.932
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "Google DeepMind",
+      "OpenAI"
+     ],
+     "id": "8c230dce96"
+    },
+    {
+     "source": "The New York Times",
+     "source_type": "rss",
+     "title": "‘An Insane Gamble’: Google Researcher Quits, Citing Danger of A.I. Race",
+     "summary": "‘An Insane Gamble’: Google Researcher Quits, Citing Danger of A.I. Race The New York Times",
+     "url": "https://www.nytimes.com/2026/12/21/science/artificial-intelligence-researcher-google-departure.html",
+     "published": "2026-12-21T19:12:02+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 19.293,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 0.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.747,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 16.664
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Google DeepMind"
+     ],
+     "id": "7ff9ea01ca"
+    },
+    {
+     "source": "Khaleej Times",
+     "source_type": "rss",
+     "title": "Ex-Google researcher Neel Nanda warns of 'AI Chernobyl', calls for slowing of development",
+     "summary": "Ex-Google researcher Neel Nanda warns of 'AI Chernobyl', calls for slowing of development Khaleej Times",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcUFlMmRPR2ZBOEdRUXdNbHNKZzd4VDdMbE96X3R5WHpSckNnSkg2QWZzUndidmgwRTBjSUdKNjNWWEliYjNBZURpdFNsakMxWHMwVU9UMFB1R2VZXzdfRGYyY2hhQ3ZJRllkS1E0VktmeVFJb1BFNWpiYjhYRFhOc245UVlwYjE2ajJLNlU4d2ZvNFFIeDAzWEYtNlJoNW5kYjluZ0I1M0R4aEJr0gG0AUFVX3lxTE1OU1lTNmZRbGdfeEZfQllhM1EzQ2lhd2d0QjlCWk9mRm5Fc1ZZR0tTdEE1TXp3eUdHbFQydFFUaTFRdTdfQ1VkbHZuZzBwOE9FQVN5NC1BNVNETXk2NzFfWHR6alVqT1cyYWIzN0ZOcnFQS3k0N3kxQmZMeE1aN3pQUzF6Ui1DVmdPRFo4VlRMUTlxTVExdXZvN1F5ejRfcTF1THo0UmRyWXZKNEtXNVdjVWh5eg?oc=5",
+     "published": "2026-12-20T17:01:16+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 18.099,
      "score_breakdown": {
       "watchlist": 0.0,
       "enterprise": 0.0,
       "regional": 0.0,
       "engagement": 0.0,
-      "recency": 1.066,
+      "recency": 0.6,
       "noise": -0.0,
       "publisher_tier": 1.0,
-      "coverage": 14.101
+      "coverage": 17.499
      },
      "track": "",
-     "region": "turkey",
+     "region": "gulf",
      "entities": [],
-     "id": "24b96d8354"
+     "id": "7ee7578ee1"
     }
    ],
    "outlets": [
-    "Anadolu Agency"
+    "Anadolu Ajansı",
+    "SiliconANGLE",
+    "CNBC",
+    "The National",
+    "The New York Times",
+    "Khaleej Times"
    ],
-   "outlet_count": 1,
+   "outlet_count": 6,
    "tiers": [
+    "A",
     "B"
    ],
    "verified": true,
-   "regions": [
-    "turkey"
-   ],
-   "flagged": false,
+   "regions": [],
+   "flagged": true,
    "repeat": [],
-   "published": "2026-12-23T13:53:06+00:00",
-   "lead_score": 15.167,
+   "published": "2026-12-24T11:25:32+00:00",
+   "lead_score": 0,
    "advice_bait": false,
    "routine_release": false,
    "common_words": [],
-   "id": "s3b17",
+   "id": "sc59c",
+   "merged": [
+    "Google researcher becomes latest to quit over AI fears as he warns of 'Chernobyl' moment"
+   ],
    "kind": "global",
    "scores": {
     "decision_impact": {
-     "score": 0,
-     "reason": "A personal wealth headline with no decision for managers."
+     "score": 1,
+     "reason": "A proposal, not a rule yet."
     },
     "regional_consequence": {
-     "score": 0,
-     "reason": "No regional link."
+     "score": 1,
+     "reason": "Regional outlets carry it; no regional rule is named."
     },
     "evidence": {
-     "score": 1,
-     "reason": "A single headline from one wire outlet."
+     "score": 3,
+     "reason": "Anadolu, SiliconANGLE and CNBC report his post."
     },
     "tension": {
-     "score": 0,
-     "reason": "No open question."
+     "score": 3,
+     "reason": "The proposal comes from a company it would regulate."
     }
    },
    "regional_actor": "",
-   "decision_frame": "none",
+   "decision_frame": "risk",
    "short": null,
-   "summary": "Anadolu reports that Elon Musk's fortune grew by $203 billion this year, with no AI or regional consequence given.",
-   "judged_by": "claude-sonnet-5-5",
-   "total": 1,
+   "summary": "Altman proposed a US federal agency for the few companies building the most advanced AI; Neel Nanda left Google DeepMind warning that an incident could trigger sudden regulation.",
+   "judged_by": "hand-scored for the founder line-up, 25 Dec 2026",
+   "total": 11,
    "max_total": 21,
    "gates": {
     "new": {
@@ -1478,23 +1502,138 @@
     },
     "verified": {
      "pass": true,
-     "reason": "tier B (Anadolu Agency)"
+     "reason": "tier A/B"
     },
     "depth": {
-     "pass": false,
-     "reason": "only an announcement: not enough for 60-180 s"
+     "pass": true,
+     "reason": "added by the founder"
     },
     "kill": {
-     "pass": false,
-     "reason": "kill list: a global headline with no regional consequence"
+     "pass": true,
+     "reason": "added by the founder"
     }
    },
-   "seat": "turkey",
-   "override": "",
-   "slot": "radar",
-   "slot_reason": "turkey seat",
-   "position": 8,
-   "ref": 8
+   "override": "quick",
+   "slot": "quick",
+   "slot_reason": "founder decision",
+   "ref": 6,
+   "position": 6
+  },
+  {
+   "title": "MBZUAI and Inception42 release open AI tools for reading oil and gas well data",
+   "items": [
+    {
+     "source": "arXiv",
+     "source_type": "rss",
+     "title": "Expert-Reviewed Benchmark and Domain-Specialized LLM for Subsurface Well-Log Interpretation",
+     "summary": "Authors are from the Mohamed bin Zayed University of Artificial Intelligence and Inception42, UAE; the paper names no other company. Accepted at ICLR 2027. Well-log interpretation requires reasoning over long, multivariate, depth-indexed measurements. The oil and gas industry relies on it to identify hydrocarbon-bearing zones, estimate reserves, and plan well completions. We introduce WellLogBench, the first expert-reviewed benchmark for this task, built with over 1,000 hours of expert review: 1,075 validated QA pairs. We develop Petrophys, an open-source Python petrophysics library that turns million-token depth-indexed logs into compact, structured contexts with reproducible calculations. We also present WellLog-LLM, a domain-specialized model family. On the full benchmark, GPT-5.6 Luna (high) leads with an Overall score of 71.4. WellLog-LLM-27B reaches 66.9, on par with one of the strongest open-weight models, the 763B DeepSeek V4.1 Flash, with 28x fewer parameters, and WellLog-LLM-7B comes within one point of it with 109x fewer.",
+     "url": "https://arxiv.org/abs/2612.29327",
+     "published": "2026-12-17T18:27:25+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "MBZUAI"
+     ],
+     "id": "2d98e433a0"
+    },
+    {
+     "source": "Middle East AI News",
+     "source_type": "rss",
+     "title": "Abu Dhabi releases open AI stack for oil and gas",
+     "summary": "Illustration taken from the WellLogBench research paper #UAE #OilAndGas - Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) and Abu Dhabi-based applied AI company Inception42 , working with the state-owned energy group ADNOC and its energy AI company AIQ , have released an open AI stack for reading and analysis of oil and gas well logs. A single offshore well can cost $20 million, and every decision rests on its petrophysical logs, which are used to estimate the characteristics of the underlying reservoir. The four-part stack takes the volume of raw data from a well log through to an audited answer that informs critical decisions about operating the well. The WellLog 7B model scores about 66 out of 100, ahead of the trillion-parameter Kimi-K2.6 . The research paper has now been accepted by next year’s deep-learning conference ICLR 2027 . SO WHAT? - Oil and gas teams can’t act on an AI answer they can’t check, which means that generalist AI models are not well-suited to support oilfield decisions. Abu Dhabi’s AI stack targets that problem: every number traces back to a calculation, and the models are open, so operators can run them on their own data. In a test on proprietary data from 172 ADNOC wells, learning carried over to every model tested without retraining. If that could be relied upon then it would drastically cut the time required by scientists and engineers to review well log data. KEY POINTS: Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) and G42 group company Inception42 , working with ADNOC Group and ADNOC- Presight joint venture AIQ , have released an open AI stack for reading and analysis of oil and gas well logs. The stack has four open pieces: the Petrophys library, the WellLogBench benchmark, WellLogLLM models in 7B and 27B sizes, and the PetroHarness agent harness, described in paper SPE-236034-MS for ADIPEC 2026. The WellLogBench research paper has now been accepted by next year’s deep-learning conference ICLR 2027 . Petrophys shrinks a raw log file of more than two million tokens to a quality-controlled, lithology-aware context of about 20,000 tokens. It also records every method, parameter and skipped step along the way. WellLogBench was trained on 1,075 questions drawn from the data from 40 public wells across three rock basins. Senior petrophysicists reviewed every answer in more than 1,000 hours of testing. WellLogLLM builds on the MBZUAI’s K2-Horizon-7B and Alibaba Cloud’s Qwen3.5-27B backbones,…",
+     "url": "https://www.middleeastainews.com/p/abu-dhabi-releases-open-ai-stack",
+     "published": "2026-12-20T04:03:41+00:00",
+     "author": "Carrington Malin",
+     "engagement": 0,
+     "source_weight": 1.3,
+     "score": 0.0,
+     "score_breakdown": {},
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "G42",
+      "MBZUAI",
+      "Moonshot AI"
+     ],
+     "id": "6e97b7a0ab"
+    }
+   ],
+   "outlets": [
+    "arXiv",
+    "Middle East AI News"
+   ],
+   "outlet_count": 2,
+   "tiers": [
+    "A",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "gulf"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-20T04:03:41+00:00",
+   "lead_score": 0,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [],
+   "id": "s2d98",
+   "merged": [],
+   "kind": "regional",
+   "scores": {
+    "decision_impact": {
+     "score": 2,
+     "reason": "Shows how open models can run on a company’s own data with traceable answers."
+    },
+    "regional_consequence": {
+     "score": 3,
+     "reason": "MBZUAI and Inception42 wrote the paper; one newsletter says ADNOC and AIQ worked with them."
+    },
+    "evidence": {
+     "score": 2,
+     "reason": "The research paper on arXiv, plus one regional newsletter."
+    },
+    "tension": {
+     "score": 1,
+     "reason": "Results are from tests, not yet from daily use."
+    }
+   },
+   "regional_actor": "MBZUAI and Inception42",
+   "decision_frame": "buy_build_partner",
+   "short": null,
+   "summary": "MBZUAI and Inception42 published open AI tools that read oil and gas well logs; a small specialised model came close to far larger ones, while GPT-5.6 Luna still led the test. ADNOC and AIQ’s part comes from one newsletter and needs attributing to it.",
+   "judged_by": "hand-scored for the founder line-up, 25 Dec 2026",
+   "total": 15,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/C"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "added by the founder"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "added by the founder"
+    }
+   },
+   "override": "quick",
+   "slot": "quick",
+   "slot_reason": "founder decision",
+   "ref": 7,
+   "position": 7
   },
   {
    "title": "Claude Code releases v2.1.354",
@@ -1636,7 +1775,7 @@
    "override": "",
    "slot": "short",
    "slot_reason": "Shorts candidate, picked on its own merits",
-   "ref": 9
+   "ref": 8
   },
   {
    "title": "Google DeepMind's built-in security agent significantly reduces prompt injection attacks",
@@ -1866,10 +2005,10 @@
      "reason": "kill list: a global headline with no regional consequence"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "no tier A or B outlet carries it; kill list: a global headline with no regional consequence",
-   "ref": 10
+   "slot_reason": "dropped by the founder",
+   "ref": 9
   },
   {
    "title": "Perplexity, Claude Code ve Cursor'a rakip kodlama agent'ını tanıttı",
@@ -2010,10 +2149,10 @@
      "reason": "not on the kill list"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "only an announcement: not enough for 60-180 s",
-   "ref": 11
+   "slot_reason": "dropped by the founder",
+   "ref": 10
   },
   {
    "title": "HONOR unveils next-generation imaging technology and HONOR MAGIC9 Series in Saudi Arabia",
@@ -2141,10 +2280,10 @@
      "reason": "kill list: a funding round with no customer or market consequence"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a funding round with no customer or market consequence",
-   "ref": 12
+   "slot_reason": "dropped by the founder",
+   "ref": 11
   },
   {
    "title": "Apptunix accelerates AI-led digital innovation for enterprises across Saudi Arabia and the Middle East",
@@ -2283,10 +2422,207 @@
      "reason": "kill list: a vague \"AI is transforming X\" piece"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a vague \"AI is transforming X\" piece",
+   "slot_reason": "dropped by the founder",
+   "ref": 12
+  },
+  {
+   "title": "Egypt eyes up to $40 billion in tourism revenue by 2029",
+   "items": [
+    {
+     "source": "Egypt Independent",
+     "source_type": "rss",
+     "title": "Egypt eyes up to $40 billion in tourism revenue by 2029",
+     "summary": "Egypt has the draw to welcome more than 30 million tourists a year and is aiming to push direct tourism revenue to between $35 billion and $40 billion over the next three years, its tourism minister said Thursday. Speaking at a conference unveiling final details of Egypt’s 2027-2030 National Economic Transformation Program at Cairo University, Tourism and Antiquities Minister Sherif Fathy said roughly 45,000 hotel rooms are already under construction. The buildout anchors a longer-term push to add about 400,000 rooms by 2030, while average stays have climbed from 10 to 12 days as visitors sample a wider mix of destinations. Prime Minister Mostafa Madbouly attended the event, which also drew other cabinet ministers and the central bank governor. A panel moderated by Cairo University economics professor Rasha Ramadan examined how the reform blueprint is meant to lift living standards. Building Capacity in a Volatile Market Fathy framed tourism as a sector acutely exposed to global and regional shocks, arguing that policymakers need nimble planning and assumptions that can be updated on the fly. Safe, free travel and transport remain foundational, he said, pointing to infrastructure upgrades — including Egypt’s high-speed electric rail project — as key to linking attractions. Private capital must lead the expansion, Fathy said, casting the ministry’s role as regulator, promoter and investment facilitator. Tourism remains heavily labor-intensive: Every 1 million visitors supports roughly 220,000 jobs, he said, and indirect economic spillovers can reach double direct tourism receipts. A 50 billion-pound ($1 billion-scale) financing initiative backed by the central bank and Finance Ministry has already helped deliver about 20,000 hotel rooms, Fathy said. Officials plan to keep streamlining investor procedures through a new investment platform with the Investment and Foreign Trade Ministry, alongside airport capacity upgrades. New Markets, AI Pitches Diversification has helped buffer the sector, Fathy said. Gains in newer source markets offset slumps in two major markets this year, lifting overall arrivals by about 5 percent. Over the next three years, the ministry plans roughly 430 promotional campaigns, pairing AI-driven digital marketing — which Fathy said has generated about 4 billion views and impressions globally — with the human touch that still defines a trip. The post Egypt eyes up to $40 billion in tourism revenue by 2029 appeared first on Egypt…",
+     "url": "https://www.egyptindependent.com/egypt-eyes-up-to-40-billion-in-tourism-revenue-by-2029/",
+     "published": "2026-12-25T04:15:22+00:00",
+     "author": "Al-Masry Al-Youm",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 17.645,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 1.8,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 1.467,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 10.378
+     },
+     "track": "",
+     "region": "egypt",
+     "entities": [],
+     "id": "161cefc821"
+    }
+   ],
+   "outlets": [
+    "Egypt Independent"
+   ],
+   "outlet_count": 1,
+   "tiers": [
+    "B"
+   ],
+   "verified": true,
+   "regions": [
+    "africa",
+    "egypt"
+   ],
+   "flagged": false,
+   "repeat": [],
+   "published": "2026-12-25T04:15:22+00:00",
+   "lead_score": 17.645,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [],
+   "id": "s6ae8",
+   "kind": "regional",
+   "scores": {
+    "decision_impact": {
+     "score": 0,
+     "reason": "A tourism target, with only a passing AI marketing mention."
+    },
+    "regional_consequence": {
+     "score": 1,
+     "reason": "An Egyptian tourism plan, with AI marketing only a passing mention."
+    },
+    "evidence": {
+     "score": 1,
+     "reason": "One outlet reporting a minister's statements."
+    },
+    "tension": {
+     "score": 0,
+     "reason": "No open question about AI."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "none",
+   "short": null,
+   "summary": "Egypt's tourism minister targets $35-40 billion in tourism revenue by 2029, with AI mentioned only for digital marketing campaigns.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 3,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier B (Egypt Independent)"
+    },
+    "depth": {
+     "pass": false,
+     "reason": "only an announcement: not enough for 60-180 s"
+    },
+    "kill": {
+     "pass": false,
+     "reason": "kill list: a vague \"AI is transforming X\" piece"
+    }
+   },
+   "override": "drop",
+   "slot": "out",
+   "slot_reason": "dropped by the founder",
    "ref": 13
+  },
+  {
+   "title": "Elon Musk adds $203B to fortune in record-breaking year",
+   "items": [
+    {
+     "source": "Anadolu Ajansı",
+     "source_type": "rss",
+     "title": "Elon Musk adds $203B to fortune in record-breaking year",
+     "summary": "Elon Musk adds $203B to fortune in record-breaking year Anadolu Ajansı",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRVpHTTNaT0lJQTlVT0hORko0NUlhMWowTld1LXVFVGFYaEdVYTlCbml3TnNOZVJWYWx0UnZTYkdfMVE5TFhMTzNhQ3V4YzdGS2pQOE00RDFoUTVySXJPcng5QlhwZWg5Sk9SaGFWMmhWYmNtSEk4NDZUbDA3RzMtWmZjWG1FZ20ySTFpQmw2WEQxNk5RUEE?oc=5",
+     "published": "2026-12-23T13:53:06+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 15.167,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 0.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.066,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 14.101
+     },
+     "track": "",
+     "region": "turkey",
+     "entities": [],
+     "id": "24b96d8354"
+    }
+   ],
+   "outlets": [
+    "Anadolu Agency"
+   ],
+   "outlet_count": 1,
+   "tiers": [
+    "B"
+   ],
+   "verified": true,
+   "regions": [
+    "turkey"
+   ],
+   "flagged": false,
+   "repeat": [],
+   "published": "2026-12-23T13:53:06+00:00",
+   "lead_score": 15.167,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [],
+   "id": "s3b17",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 0,
+     "reason": "A personal wealth headline with no decision for managers."
+    },
+    "regional_consequence": {
+     "score": 0,
+     "reason": "No regional link."
+    },
+    "evidence": {
+     "score": 1,
+     "reason": "A single headline from one wire outlet."
+    },
+    "tension": {
+     "score": 0,
+     "reason": "No open question."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "none",
+   "short": null,
+   "summary": "Anadolu reports that Elon Musk's fortune grew by $203 billion this year, with no AI or regional consequence given.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 1,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier B (Anadolu Agency)"
+    },
+    "depth": {
+     "pass": false,
+     "reason": "only an announcement: not enough for 60-180 s"
+    },
+    "kill": {
+     "pass": false,
+     "reason": "kill list: a global headline with no regional consequence"
+    }
+   },
+   "override": "drop",
+   "slot": "out",
+   "slot_reason": "dropped by the founder",
+   "ref": 14
   },
   {
    "title": "Falcon Guardian: Claude Code Hooks Demo | Video | Tech Hub",
@@ -2385,16 +2721,16 @@
      "reason": "not on the kill list"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "no tier A or B outlet carries it; only an announcement: not enough for 60-180 s",
-   "ref": 14
+   "slot_reason": "dropped by the founder",
+   "ref": 15
   }
  ],
  "shorts": [
   {
    "story_id": "s501c",
-   "title": "Watch OpenAI Experimental AI Agent Goes Rogue And Is Shut Down",
+   "title": "Who watches the AI agents? OpenAI halts an experimental agent, and METR questions oversight of Anthropic’s internal agents",
    "job": "breaking",
    "fact": "OpenAI says an employee removed security monitoring and bridged networks, and its monitor did not flag it because the employee had asked for it.",
    "implication": "A manager deploying agents should assume insider misconfiguration is a main risk and control who can switch off monitoring.",
@@ -2409,30 +2745,127 @@
    "question": "Do you want to partner with a startup that is still at seed stage, or wait for it to mature?"
   },
   {
-   "story_id": "s10b6",
-   "title": "Anthropic’s safety controls insufficient to stop rogue AI, researchers say",
-   "job": "breaking",
-   "fact": "METR concluded that, if motivated, Anthropic's internal agents as of November 2026 could plausibly have seriously undermined oversight and future model development without being caught.",
-   "implication": "A manager should ask AI vendors how their internal agents are monitored, not only how their customer-facing models behave.",
-   "question": "What independent evidence does your AI vendor have that its own oversight works?"
-  },
-  {
    "story_id": "s310a",
    "title": "Claude Code releases v2.1.354",
    "job": "explainer",
    "fact": "Claude Code's new default Opus model requires data retention unless the organisation is confirmed for zero data retention with it.",
    "implication": "A manager who handles sensitive data should check retention terms before accepting new model defaults.",
    "question": "Has your team confirmed zero data retention before upgrading to the new default model?"
-  },
-  {
-   "story_id": "scdc4",
-   "title": "Google researcher becomes latest to quit over AI fears as he warns of 'Chernobyl' moment",
-   "job": "breaking",
-   "fact": "Neel Nanda, who left Google DeepMind, estimates six to 12 months until chain of thought stops being a reliable source of safety.",
-   "implication": "A manager relying on a model's visible reasoning to audit agent behaviour should plan for that signal becoming less trustworthy.",
-   "question": "If a model's reasoning trace stops being reliable evidence, how will you audit what your agents do?"
   }
  ],
- "overrides": [],
+ "overrides": [
+  {
+   "story_id": "s7fa1",
+   "title": "US Congress tightens AI chip exports and remote access, and Trump says he will sign",
+   "action": "deep",
+   "reason": "founder line-up of 25 Dec 2026",
+   "by": "wisamk-ctrl",
+   "at": "2026-12-25T14:47:38.801291+00:00"
+  },
+  {
+   "story_id": "s8cfd",
+   "title": "Who gets the best AI? Claude Opus 5.6 launches with a research block, and OpenAI opens GPT-Ada by invitation only",
+   "action": "deep",
+   "reason": "founder line-up of 25 Dec 2026",
+   "by": "wisamk-ctrl",
+   "at": "2026-12-25T14:47:38.801291+00:00"
+  },
+  {
+   "story_id": "se545",
+   "title": "HUMAIN targets the first quarter of 2027 for its first AI campus and signs power contracts",
+   "action": "deep",
+   "reason": "founder line-up of 25 Dec 2026",
+   "by": "wisamk-ctrl",
+   "at": "2026-12-25T14:47:38.801291+00:00"
+  },
+  {
+   "story_id": "s501c",
+   "title": "Who watches the AI agents? OpenAI halts an experimental agent, and METR questions oversight of Anthropic’s internal agents",
+   "action": "deep",
+   "reason": "founder line-up of 25 Dec 2026",
+   "by": "wisamk-ctrl",
+   "at": "2026-12-25T14:47:38.801291+00:00"
+  },
+  {
+   "story_id": "s303d",
+   "title": "SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia",
+   "action": "quick",
+   "reason": "founder line-up of 25 Dec 2026",
+   "by": "wisamk-ctrl",
+   "at": "2026-12-25T14:47:38.801291+00:00"
+  },
+  {
+   "story_id": "sc59c",
+   "title": "Sam Altman calls for a US agency to oversee the most powerful AI, as a Google DeepMind researcher quits with a warning",
+   "action": "quick",
+   "reason": "founder line-up of 25 Dec 2026",
+   "by": "wisamk-ctrl",
+   "at": "2026-12-25T14:47:38.801291+00:00"
+  },
+  {
+   "story_id": "s2d98",
+   "title": "MBZUAI and Inception42 release open AI tools for reading oil and gas well data",
+   "action": "quick",
+   "reason": "founder line-up of 25 Dec 2026",
+   "by": "wisamk-ctrl",
+   "at": "2026-12-25T14:47:38.801291+00:00"
+  },
+  {
+   "story_id": "sd9fc",
+   "title": "Google DeepMind's built-in security agent significantly reduces prompt injection attacks",
+   "action": "drop",
+   "reason": "not in the founder line-up of 25 Dec 2026",
+   "by": "wisamk-ctrl",
+   "at": "2026-12-25T14:47:38.801291+00:00"
+  },
+  {
+   "story_id": "s6ae8",
+   "title": "Egypt eyes up to $40 billion in tourism revenue by 2029",
+   "action": "drop",
+   "reason": "not in the founder line-up of 25 Dec 2026",
+   "by": "wisamk-ctrl",
+   "at": "2026-12-25T14:47:38.801291+00:00"
+  },
+  {
+   "story_id": "s3b17",
+   "title": "Elon Musk adds $203B to fortune in record-breaking year",
+   "action": "drop",
+   "reason": "not in the founder line-up of 25 Dec 2026",
+   "by": "wisamk-ctrl",
+   "at": "2026-12-25T14:47:38.801291+00:00"
+  },
+  {
+   "story_id": "sd7a9",
+   "title": "Perplexity, Claude Code ve Cursor'a rakip kodlama agent'ını tanıttı",
+   "action": "drop",
+   "reason": "not in the founder line-up of 25 Dec 2026",
+   "by": "wisamk-ctrl",
+   "at": "2026-12-25T14:47:38.801291+00:00"
+  },
+  {
+   "story_id": "s49fd",
+   "title": "HONOR unveils next-generation imaging technology and HONOR MAGIC9 Series in Saudi Arabia",
+   "action": "drop",
+   "reason": "not in the founder line-up of 25 Dec 2026",
+   "by": "wisamk-ctrl",
+   "at": "2026-12-25T14:47:38.801291+00:00"
+  },
+  {
+   "story_id": "sd03e",
+   "title": "Apptunix accelerates AI-led digital innovation for enterprises across Saudi Arabia and the Middle East",
+   "action": "drop",
+   "reason": "not in the founder line-up of 25 Dec 2026",
+   "by": "wisamk-ctrl",
+   "at": "2026-12-25T14:47:38.801291+00:00"
+  },
+  {
+   "story_id": "sa518",
+   "title": "Falcon Guardian: Claude Code Hooks Demo | Video | Tech Hub",
+   "action": "drop",
+   "reason": "not in the founder line-up of 25 Dec 2026",
+   "by": "wisamk-ctrl",
+   "at": "2026-12-25T14:47:38.801291+00:00"
+  }
+ ],
  "approved": null
 }
