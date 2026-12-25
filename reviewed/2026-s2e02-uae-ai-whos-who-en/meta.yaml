@@ -22,7 +22,7 @@ theme: paper
 series_badge: "AI IN THE GULF · EP 2"
 
 # Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
-# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+release_at: "2027-01-07T13:00:00Z"   # founder 2026-12-25 ("Start 4K for 7 January"): Thursday, English 17:00 Gulf
 hashtags: ["#G42", "#AI", "#UAE"]
 tags: [G42, G42 explained, MGX, MBZUAI, AI in the UAE, Abu Dhabi AI, Stargate UAE, UAE]
 linkedin_post_en: |-
