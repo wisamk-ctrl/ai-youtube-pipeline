@@ -907,7 +907,9 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
       hashtags_en: ["#AI", "#CyberSecurity", "#UAE", "#Dubai"]   # the Short's own company tag comes first (5 max)
       hashtags_ar: ["#الذكاء_الاصطناعي", "#الأمن_السيبراني", "#الإمارات", "#دبي"]
       hour_utc: 13            # 17:00 Dubai, when both ~1K-view breakouts went out; a clip due later waits for the next day
-      min_gap_hours: 20       # one TikTok post a day at most
+      until_hour_utc: 19      # 23:00 Dubai: TikTok posts only between the two hours, on any day (founder 2026-12-25)
+      min_gap_hours: 3        # founder 2026-12-25 (was 20): the English Short at 17:00, the day before's Arabic at about 20:00; two a day at most
+      own_spacing: true       # the shared 20 h gap above does not hold TikTok, and a TikTok post does not count towards it
       topics: [security, money]   # tests 1-2: only these go to TikTok (others are skipped there, posted elsewhere)
       topics_from: "2026-12-16"   # clips due before the tests (the GITEX TAMM Shorts, approved 14 Dec) are spared
       topics_until: "2026-12-24"  # lifted early (founder 2026-12-25, was 28 Dec): it skipped 5 stories in a row, nothing posted after 19 Dec
