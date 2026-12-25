@@ -8,22 +8,6 @@
     "url": "https://pixabay.com/videos/id-52886/"
   },
   {
-    "shot": 14,
-    "start": 99.1,
-    "end": 103.8,
-    "search": "factory floor with industrial robots",
-    "id": "pixabay_88223",
-    "url": "https://pixabay.com/videos/id-88223/"
-  },
-  {
-    "shot": 15,
-    "start": 103.8,
-    "end": 108.4,
-    "search": "factory floor with industrial robots",
-    "id": "pixabay_12567",
-    "url": "https://pixabay.com/videos/id-12567/"
-  },
-  {
     "shot": 20,
     "start": 139.3,
     "end": 146.9,
@@ -32,9 +16,9 @@
     "url": "https://pixabay.com/videos/id-19627/"
   },
   {
-    "shot": 30,
-    "start": 221.7,
-    "end": 226.9,
+    "shot": 31,
+    "start": 226.4,
+    "end": 232.2,
     "search": "lines of code on a computer screen, close up",
     "id": "pixabay_4733",
     "url": "https://pixabay.com/videos/id-4733/"
@@ -49,50 +33,18 @@
   },
   {
     "shot": 46,
-    "start": 347.6,
-    "end": 355.3,
+    "start": 347.8,
+    "end": 355.5,
     "search": "team collaborating at a table with laptops",
     "id": "pixabay_137262",
     "url": "https://pixabay.com/videos/id-137262/"
   },
   {
-    "shot": 65,
-    "start": 483.7,
-    "end": 491.1,
-    "search": "digital virtual world abstract animation",
-    "id": "pixabay_110654",
-    "url": "https://pixabay.com/videos/id-110654/"
-  },
-  {
-    "shot": 70,
-    "start": 521.9,
-    "end": 528.2,
-    "search": "digital padlock over network animation",
-    "id": "pixabay_184816",
-    "url": "https://pixabay.com/videos/id-184816/"
-  },
-  {
-    "shot": 71,
-    "start": 528.2,
-    "end": 534.5,
-    "search": "digital padlock over network animation",
-    "id": "pixabay_145666",
-    "url": "https://pixabay.com/videos/id-145666/"
-  },
-  {
-    "shot": 79,
-    "start": 600.0,
-    "end": 607.2,
+    "shot": 77,
+    "start": 582.7,
+    "end": 589.9,
     "search": "startup team at laptops in a bright office",
     "id": "pixabay_3576",
     "url": "https://pixabay.com/videos/id-3576/"
-  },
-  {
-    "shot": 100,
-    "start": 763.2,
-    "end": 769.0,
-    "search": "AI agents network graph animation, glowing nodes and lines",
-    "id": "pixabay_145414",
-    "url": "https://pixabay.com/videos/id-145414/"
   }
 ]
