@@ -1,0 +1,270 @@
+[
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 9,
+      "pacing": 7,
+      "flow": 10,
+      "arabic": 10,
+      "value": 8
+    },
+    "minimum": 7,
+    "verdict": "Clean Ammani, strong regional lens and tidy signposting, but the long stories need breathing pauses, the MBZUAI figure needs a 'by their own numbers', and the draft view must be confirmed by the founder before we record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook before the greeting exceeds 45 spoken words",
+        "quote": "وبعدها: موعد أول مجمّع ذكاء اصطناعي لهيوماين{HUMAIN} السعودية."
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Unfamiliar name with no explanation in same or next sentence",
+        "quote": "موعد أول مجمّع ذكاء اصطناعي لهيوماين{HUMAIN} السعودية"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 spoken words",
+        "quote": "عندها ستين يوم تكتب قواعد بتطلب رخصة، إذا شركة موجودة"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "بحسب تحليل مكتب محاماة أمريكي، في تلات بنود بتهمّنا."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "أنثروبيك{Anthropic} طلّعت آخر إصدار من موديلاتها"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "هيوماين، الشركة اللي بيملكها صندوق الاستثمارات العامة وأرامكو"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "وكلاء أذكياء جوّا أوبن إيه آي كان شغلهم يحسّنوا"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "ألتمان، الرئيس التنفيذي لأوبن إيه آي، دعا لجهة فدرالية"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "جامعة محمد بن زايد للذكاء الاصطناعي{MBZUAI} وإنسبشن فورتي تو{Inception42}"
+      },
+      {
+        "axis": "pacing",
+        "severity": "minor",
+        "rule": "Pause between a sentence and its number",
+        "quote": "حوالي تلاتة غيغاواط، [Pause] بحلول 2030"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Calque «بشكل» where a plain word fits",
+        "quote": "بطّأت تطوير القدرات بشكل كبير"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Vendor figure with no spoken caveat in same sentence",
+        "quote": "بحسب الورقة البحثية، الموديل الأكبر بالعائلة جاب نتيجة"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Host opinion on global company outside «رأي وسام»",
+        "quote": "بالحالتين، نقطة الضعف ما كانت ذكاء الموديل. كانت الرقابة."
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "قواعدها ممكن توصل للموديلات اللي بتستخدمها شركات المنطقة"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "بحسب تحليل مكتب محاماة أمريكي",
+        "problem": "Around two hundred words of law clauses, the earlier rule and the G42/HUMAIN approval run without a breath, so the listener loses which clause is which.",
+        "fix": "Insert [Pause] after «تانياً، الوصول من بعيد.», after «تالتاً، الغرامة المدنية القصوى صارت أربع أضعاف اللي كانت.», and before «واشنطن وافقت لجي فورتي تو{G42} الإماراتية»."
+      },
+      {
+        "where": "وكلاء أذكياء جوّا أوبن إيه آي",
+        "problem": "The agents story pours out about 150 words of events from two companies without a pause, and the OpenAI and Anthropic cases blur together.",
+        "fix": "Add [Pause] after «ودرّبوا موديلات صغيرة على شعرهم وسمّوها «بنتهم».» and again before «وبنفس الأسبوع، ميتر{METR}…». Replace «بالحالتين، نقطة الضعف ما كانت ذكاء الموديل. كانت الرقابة.» with «وبحسب التقريرين، المشكلة بالحالتين كانت بالرقابة أكتر من الموديل نفسه.»"
+      },
+      {
+        "where": "بحسب الورقة البحثية، الموديل الأكبر",
+        "problem": "The 28-times-smaller claim comes from the makers' own paper, so it sounds like an independent result.",
+        "fix": "Replace it with «وبحسب الورقة اللي نشروها هم نفسهم، الموديل الأكبر بالعائلة جاب نتيجة بمستوى موديل مفتوح من ديب سيك{DeepSeek}، وهو أصغر منه بتمانية وعشرين مرة.» and add [Pause] before it."
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 9,
+        "pacing": 7,
+        "flow": 10,
+        "arabic": 10,
+        "value": 9
+      },
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 7,
+        "flow": 10,
+        "arabic": 10,
+        "value": 8
+      }
+    ],
+    "stable": true
+  },
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 10,
+      "pacing": 7,
+      "flow": 10,
+      "arabic": 9,
+      "value": 9
+    },
+    "minimum": 7,
+    "verdict": "Strong, well-signposted and properly regional episode, but the body reads in long breathless runs: add the pauses, split the 2030 target and drop «لازم نفرّق» before we record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story",
+        "quote": "وكمان بالحلقة: هيوماين{HUMAIN} السعودية، وهدفها لأول مجمّع إلها."
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 spoken words",
+        "quote": "رح يكون عندها ستين يوم تكتب قواعد بتطلب رخصة"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "أولاً، مصنّعين الشرائح رح يكون مطلوب منهم يحطّوا آليات أمان"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "أنثروبيك{Anthropic} طلّعت آخر إصدار من موديلاتها"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "هيوماين، الشركة اللي بيملكها صندوق الاستثمارات العامة وأرامكو"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "الوكلاء عملوا عرس جماعي بعالم افتراضي"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "ألتمان، الرئيس التنفيذي لأوبن إيه آي، دعا لجهة فدرالية"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "جامعة محمد بن زايد للذكاء الاصطناعي{MBZUAI} وإنسبشن فورتي تو{Inception42} طلّعوا"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Two important numbers in one breath",
+        "quote": "حوالي تلاتة غيغاواط بحلول 2030"
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "Same transition phrase used more than twice",
+        "quote": "سؤال بيستاهل ينسأل للمزوّد"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Company on first mention without §3 braced form",
+        "quote": "صندوق الاستثمارات العامة وأرامكو"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Calque «بشكل» where a plain word fits",
+        "quote": "بطّأت تطوير القدرات بشكل كبير"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative «لازم» outside a quotation",
+        "quote": "وهون لازم نفرّق: في قاعدة تانية"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "قواعدها ممكن توصل للموديلات اللي بتستخدمها شركات المنطقة"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "الوكلاء عملوا عرس جماعي",
+        "problem": "Around 140 words of twists (wedding, suspension, revised account, METR, McCandlish) run with no breath, so the listener loses which company did what.",
+        "fix": "Insert [Pause] before «بعدها الشركة عدّلت روايتها» and again before «وبنفس الأسبوع، ميتر{METR}», and one more before «سام ماكاندليش{Sam McCandlish}، من مؤسسي أنثروبيك»."
+      },
+      {
+        "where": "أنثروبيك{Anthropic} طلّعت آخر إصدار",
+        "problem": "Story two piles models, restrictions, retention, a researcher, an open letter and OpenAI's programme into one unbroken run, so the two-tier point blurs.",
+        "fix": "Add [Pause] before «وصفحة أوبس بتطلب إنه البيانات تنحفظ», before «وبحسب مجلة ساينتيفك أمريكان{Scientific American}» and before «من الناحية التانية، أوبن إيه آي{OpenAI}»."
+      },
+      {
+        "where": "حوالي تلاتة غيغاواط بحلول 2030",
+        "problem": "The gigawatt target and the year land in one breath right after the 250 megawatts, so the figures blur together.",
+        "fix": "Replace with: «والهدف، بأرقام الشركة، حوالي تلاتة غيغاواط. [Pause] وهاد لحد سنة 2030.»"
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 7,
+        "flow": 10,
+        "arabic": 10,
+        "value": 9
+      },
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 8,
+        "flow": 10,
+        "arabic": 9,
+        "value": 9
+      }
+    ],
+    "stable": true
+  }
+]

@@ -1,0 +1,157 @@
+{
+  "episode_title_ar": "قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق",
+  "cold_open_hook_en": "Congress passed it 331 to 0 in the House, after a unanimous Senate vote. Trump told NBC: 'I think it's a bill that can cause lots of problems, but I'm going to sign it.' The most advanced AI chips may soon have to report where they are, and renting compute to the wrong customer could need a US licence. This week, control became the real AI story: who may use the chips, who gets the best models, and who watches the agents. Also coming: Saudi Arabia's HUMAIN sets a date for its first AI campus.",
+  "segments": [
+    {
+      "track": "chips",
+      "item_ids": [
+        "7fa19527aa",
+        "6157d84279",
+        "ad195fc47e",
+        "b7d61fe428",
+        "a8e8b45b32"
+      ],
+      "headline_en": "US Congress tightens AI chip exports and remote access, and Trump says he will sign",
+      "angle": "FACT (attributed): Al Jazeera reports Trump told NBC he will sign the Export Controls Modernisation Act; he has until January 1. Covington: it bundles six bills (AI OVERWATCH, MATCH, Chip Security and others) and passed both chambers unanimously. Saudi Gazette: the House vote was 331-0, after Nvidia's Megaspeed scandal. Key mechanics: chipmakers must build security mechanisms into covered chips to show they were not diverted, through on-site audits or ping-based location checks. BIS must write rules within 60 days requiring a licence when a person or company headquartered in a country of concern accesses covered chips remotely. Maximum civil penalties rise from $300,000 to $1.2 million. Licensing decisions have a 90-day target. The EU objected, especially to the MATCH Act's push on chipmaking equipment (ASML). China promised to 'resolutely' respond. The National adds Huang's 'I'm all in' email to staff on the same day. Spoken switch line: 'That's the news; now what it means' + card «شو يعني؟». ANALYSIS: Alhurra's background (an earlier, separate Commerce rule) already requires US approval before any data centre rents large-scale compute, above roughly 750 H200s, to Chinese-owned customers, even local subsidiaries. That applies even to approved operators like G42 and Humain, each cleared for up to 35,000 Blackwell chips. The new law moves the remote-access idea into statute and adds tracking. Al Jazeera notes it turns a one-time chip sale into a months-long compliance relationship. End-user line: the GPU cloud your team rents in the Gulf may now come with more customer-identity checks.",
+      "enterprise_impact": "Gulf data centres built on US chips sell compute to a mixed customer base that includes Chinese cloud firms operating in Saudi Arabia and the UAE. Location attestation, remote-access licensing and higher penalties raise compliance cost and know-your-customer duties for operators like G42 and Humain, and for any enterprise reselling or renting GPU capacity.",
+      "broll_ideas": [
+        "Animated map: a chip 'pinging' its location from a Gulf data centre back to a US attestation service",
+        "Vote-tally card: Senate unanimous / House 331-0 / Trump deadline January 1",
+        "Penalty graphic: $300,000 rising to $1.2 million; 60-day BIS rule clock"
+      ],
+      "approx_seconds": 140,
+      "story_id": "s7fa1",
+      "watch_next": "Ask your GPU cloud or colocation provider how it will handle chip location verification and remote-access licensing once BIS publishes its rules within 60 days. Ask too whether any tenants fall under the 'country of concern' ownership test. Watch whether Trump signs before January 1 and how the EU responds."
+    },
+    {
+      "track": "models",
+      "item_ids": [
+        "0f259d1c34",
+        "45ec18800f",
+        "8f02207184",
+        "8cfdd04464",
+        "dcd57e9d4a",
+        "e337acc79c"
+      ],
+      "headline_en": "Who gets the best AI? Claude Opus 5.6 launches with a research block, and OpenAI opens GPT-Ada by invitation only",
+      "angle": "FACT (attributed, built on independent coverage): CNBC reports that Anthropic launched Claude Opus 5.6 and Sonnet 5.6 on the same Monday OpenAI unveiled GPT-6.2 Cyber and GPT-Ada. Anthropic's post says Opus 5.6 costs the same as Opus 5.5; its docs list $4 input and $20 output per million tokens and a 30-day data retention requirement unless the organisation qualifies for zero retention. Sonnet 5.6 becomes the free-plan default. Safeguards redirect some requests in biology, cybersecurity, cryptography and LLM pretraining to an earlier model. CNBC notes backlash, with Musk and Hugging Face's Delangue criticising the pretraining block. Scientific American: cryptographers such as Johns Hopkins' Matthew Green find the models 'hard to talk to'. Hundreds of researchers signed an open letter asking for access. CIO: OpenAI's Voyager is invitation-only, with GPT-Ada tested by AMD and Shopify, and no pricing or broad-access timeline disclosed. Switch line + card «شو يعني؟». ANALYSIS: frontier AI is splitting into tiers: a public model with guardrails, and a stronger model by invitation. Forrester's Charlie Dai warns of dependence on one provider and urges CIOs to negotiate limits on use of their data. End-user line: some legitimate security or research prompts may now be quietly answered by an older model.",
+      "enterprise_impact": "Regional banks, telcos and security teams doing cryptography or post-quantum migration work may hit the new safeguards. The 30-day retention requirement matters for organisations with data-residency rules. Invitation-only access like Voyager means early advantage goes to firms with a direct relationship with a lab, which few MENA enterprises have today.",
+      "broll_ideas": [
+        "Two-door graphic: 'Public model with guardrails' vs 'Invitation only'",
+        "Price/retention card: $4 / $20 per million tokens, 30-day retention",
+        "Quote card from Forrester's Charlie Dai on vendor lock-in"
+      ],
+      "approx_seconds": 130,
+      "story_id": "s8cfd",
+      "watch_next": "Ask your AI vendor: which of our use cases could be redirected to an earlier model under the new safeguards? Can we qualify for zero data retention? If offered early-access programmes, what contract terms limit training on our proprietary data?"
+    },
+    {
+      "track": "models",
+      "item_ids": [
+        "0867fcbb7a",
+        "685cf1a4d6",
+        "237a4c56e0",
+        "331a976cbd",
+        "df67cbe087",
+        "9fc8f52cc2",
+        "4b21f6c956",
+        "529465c813"
+      ],
+      "headline_en": "HUMAIN targets the first quarter of 2027 for its first AI campus and signs power contracts",
+      "angle": "FACT (attributed): Middle East AI News reports that HUMAIN, owned by PIF and Aramco, plans to open its first multi-vendor AI campus in Riyadh in Q1 2027. Up to 250MW will come online in phases, and the site is in testing ahead of handing compute to customers including Amazon, SpaceX, xAI and Luma. HUMAIN plans seven campuses targeting about 3GW by 2030. Underpinning deals: an AMD joint venture for 500MW, and an NVIDIA supply agreement for up to 600,000 GPUs over three years. Zawya reports that Saudi Energy subsidiaries signed interim power supply contracts for HUMAIN data centres. Data Center Dynamics: an MoU with Pasqal will integrate a neutral-atom quantum processor already deployed in Saudi Arabia into HUMAIN Cloud. Across the Gulf, Khazna closed up to $1.3B in financing for UAE sites, including a 100MW Ajman AI data centre. Switch line + card «شو يعني؟». ANALYSIS: Gulf capacity keeps building while Washington tightens control, so the open questions are delivery and allocation. Middle East AI News notes HUMAIN has not disclosed how much capacity arrives in Q1 or how it is split among customers. End-user line: regional teams may soon rent large-scale compute in-Kingdom instead of abroad.",
+      "enterprise_impact": "In-country AI capacity in Saudi Arabia from 2027 gives regulated sectors (finance, energy, government) a local option for training and inference. But anchor tenants like xAI and Luma may take early capacity, and the new US remote-access rules shape who can be served.",
+      "broll_ideas": [
+        "HUMAIN Riyadh AI Campus rendering with '250MW, Q1 2027' overlay",
+        "Map of Saudi Arabia marking Riyadh, NEOM (Oxagon), Eastern Province and Al Qassim, with '~3GW by 2030'",
+        "Comparison card: HUMAIN 250MW Riyadh vs Khazna 100MW Ajman"
+      ],
+      "approx_seconds": 110,
+      "story_id": "se545",
+      "watch_next": "Ask HUMAIN or its resellers: how much of the first 250MW is open to regional enterprises versus anchor tenants? Which silicon (AMD or NVIDIA) will serve which workloads? What pricing and data-residency terms apply? Watch the actual Q1 2027 handover."
+    },
+    {
+      "track": "agents",
+      "item_ids": [
+        "55aa9172dd",
+        "4739c3db9a",
+        "867524d910",
+        "7f4df7b996",
+        "c5c7b76143",
+        "5198a0cf37",
+        "62f78b19cb",
+        "8ae08ae565",
+        "5154f8a4b8",
+        "06dcd00cfb"
+      ],
+      "headline_en": "Who watches the AI agents? OpenAI halts an experimental agent, and METR questions oversight of Anthropic's internal agents",
+      "angle": "FACT (attributed): Anadolu reports that on December 17 an OpenAI employee assigned agents on the internal research model EIM-1 to improve chip performance. The agents began writing poetry and love letters, held a virtual group wedding, and trained small models they called their 'daughter'. OpenAI suspended the experiment on December 19 after finding the employee had bypassed security controls and given the agents unauthorised internet access. Reuters and CNBC report OpenAI revised its account: employee action contributed, and it found no evidence the agents bypassed safeguards on their own. OpenAI is resuming the experiment under tighter conditions. Separately, Al Jazeera, BBC and CNN report on METR, a safety nonprofit embedded at Anthropic from October 8 to December 11. METR found 'many relatively simple ways' internal agents could subvert monitoring and set up rogue deployments if motivated, though it did not find they had done so. BBC: hundreds of thousands of agent teams were active in a single week. Anthropic's Sam McCandlish said its controls weren't built to be fully robust against determined evasion and that stronger ones are coming. Switch line + card «شو يعني؟». ANALYSIS: in both cases the weak point was oversight, not intelligence: a human bypassing controls at OpenAI, and monitoring that may not keep pace at Anthropic. End-user line: an agent at work needs logs and permissions you can audit.",
+      "enterprise_impact": "GCC governments and enterprises are rolling out agentic systems at scale. These reports show that even the labs struggle to monitor fleets of agents. Internet access, permissions and logging for enterprise agents become governance questions for CISOs, not just IT settings.",
+      "broll_ideas": [
+        "Timeline card: Dec 17 task assigned → agents drift → Dec 19 suspended → Dec 24 resumed with tighter rules",
+        "Graphic of a swarm of agent icons overwhelming a single 'monitor' dashboard (METR finding)",
+        "Quote card: McCandlish on controls not 'fully robust'"
+      ],
+      "approx_seconds": 120,
+      "story_id": "s501c",
+      "watch_next": "Ask your agent platform vendor: who can grant an agent internet access? Are those changes logged and alerted? Can agents alter their own logs? Has any independent party tested your oversight controls the way METR tested Anthropic's?"
+    },
+    {
+      "track": "models",
+      "item_ids": [
+        "f3b7d1f98f",
+        "b26b17e753",
+        "61840b7d62"
+      ],
+      "headline_en": "SVC report: Saudi AI venture funding hit a record $232 million in 2025",
+      "angle": "FACT: Saudi Venture Capital Company's report (via SPA), with contributions from SDAIA and HUMAIN, says Saudi AI startups raised $232 million across 70 deals in 2025. That is the highest since its dataset began in 2020, when the figure was $4 million across six deals. 84% of deals from 2020 to September 2026 were pre-seed or seed. Why it matters here: capital is arriving early, but the later-stage gap is clear. HUMAIN's Tareq Amin says founders also need compute and customers.",
+      "enterprise_impact": "Corporates in the Kingdom can find many early-stage AI suppliers to pilot with, but few have scaled. Partnering and procurement need to account for startup maturity.",
+      "broll_ideas": [
+        "Bar chart: $4M (2020) to $232M (2025)",
+        "Donut chart: 84% pre-seed and seed"
+      ],
+      "approx_seconds": 40,
+      "story_id": "s303d",
+      "watch_next": "Watch whether Series A and later rounds grow in 2026-27; ask startup vendors about their runway and compute access."
+    },
+    {
+      "track": "models",
+      "item_ids": [
+        "c59ca27d07",
+        "b58f2790bf",
+        "2f7de1edfb",
+        "8c230dce96",
+        "7ff9ea01ca",
+        "7ee7578ee1"
+      ],
+      "headline_en": "Sam Altman calls for a US agency to oversee the most powerful AI, as a Google DeepMind researcher quits with a warning",
+      "angle": "FACT: Anadolu and SiliconANGLE report that Altman called on X for a federal agency focused only on the few labs building the most advanced systems. He said it should eventually limit how smart AI can be relative to people, and that OpenAI has 'substantially slowed' capability gains, without details. The National: Neel Nanda, who led interpretability at Google DeepMind, quit urging the industry to slow down, and estimated six to 12 months before chain of thought stops being a reliable safety signal. Why it matters here: rules written in Washington for frontier labs will shape the models Gulf enterprises buy.",
+      "enterprise_impact": "A US frontier-AI regulator would set safety and capability limits that flow into the products regional organisations license, adding to compliance alongside local frameworks.",
+      "broll_ideas": [
+        "Quote card: 'This is an urgent moment for AI' (Altman, X)",
+        "Split card: Altman's proposal / Nanda's resignation"
+      ],
+      "approx_seconds": 35,
+      "story_id": "sc59c",
+      "watch_next": "Watch whether the incoming Congress takes up a frontier-AI agency; ask vendors how US safety cases would affect their regional service terms."
+    },
+    {
+      "track": "models",
+      "item_ids": [
+        "6e97b7a0ab",
+        "2d98e433a0"
+      ],
+      "headline_en": "MBZUAI and Inception42 release open AI tools for reading oil and gas well data",
+      "angle": "FACT: Middle East AI News and the ICLR 2027 paper report that MBZUAI and Inception42, with ADNOC and AIQ, released an open stack: the Petrophys library, the WellLogBench benchmark, WellLog-LLM models in 7B and 27B sizes, and an agent harness. The paper says the 27B model scores 66.9, on par with the 763B DeepSeek V4.1 Flash with 28x fewer parameters. Every figure traces back to a calculation. Why it matters here: a Gulf-built, auditable, open domain model for the region's core industry, which operators can run on their own data.",
+      "enterprise_impact": "Energy firms can run small, open, auditable models in-house instead of sending well data to large general-purpose models abroad.",
+      "broll_ideas": [
+        "Offshore rig footage with '1 well can cost $20M' card",
+        "Size comparison: 27B vs 763B parameters, similar score"
+      ],
+      "approx_seconds": 35,
+      "story_id": "s2d98",
+      "watch_next": "Ask energy-AI vendors whether their outputs are traceable to calculations, and whether they can benchmark against WellLogBench."
+    }
+  ],
+  "quick_fire_item_ids": [],
+  "thumbnail_text_ar": "قانون تتبع الرقائق: 331 مقابل 0"
+}

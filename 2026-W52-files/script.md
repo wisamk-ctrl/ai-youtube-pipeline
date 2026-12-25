@@ -1,0 +1,317 @@
+[Section: الافتتاحية]
+[Face]
+تلتمية وواحد وتلاتين نائب أمريكي صوّتوا مع قانون جديد، وولا واحد ضد.
+[On-Screen Text: مجلس النواب: 331 مقابل 0]
+[Visual: stock cased gold chips at control gate, cyan lanes open, orange lane shuttered]
+وإذا توقّع، أقوى شرائح الذكاء الاصطناعي رح يكون لازم تثبت وين موجودة.
+[Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
+وكتير داتا سنترات بالخليج مبنية عليها.
+مين رح يدفع تمن هاي الرقابة؟
+[Pause]
+[Visual: stock data center construction site with cranes]
+وكمان بالحلقة: هيوماين{HUMAIN} السعودية، وهدفها لأول مجمّع إلها.
+[Pause]
+[Face]
+أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي». معكم وسام كِشِّك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا.
+[Pause 2s]
+
+[Section: الخبر الأول: قانون تتبّع الشرائح]
+الخبر الأول: قانون أمريكي لتتبّع شرائح الذكاء الاصطناعي.
+[Visual: title الخبر 1 من 7: قانون تتبّع الشرائح]
+[Visual: photo Donald Trump | دونالد ترامب، رئيس الولايات المتحدة]
+الرئيس الأمريكي دونالد ترامب{Donald Trump} قال الخميس الماضي إنه رح يوقّع قانون تتبّع شرائح الذكاء الاصطناعي.
+[Visual: source 7fa19527aa]
+بحسب الجزيرة، قال لقناة إن بي سي{NBC}: «أنا شايف إنه قانون ممكن يعمل مشاكل كتير، بس رح أوقّعه».
+[Pause]
+[On-Screen Text: الشيوخ: بالإجماع · النواب: 331 مقابل 0 · مهلة التوقيع: 1 كانون الثاني]
+[Visual: stock GPU server rack front, steel pull handle, green status lights]
+وهاد مش شأن أمريكي داخلي: أي داتا سنتر بالخليج شغّال على شرائح أمريكية معني فيه مباشرة.
+شو بيغيّر القانون بالزبط، إذا توقّع؟
+[Pause]
+[Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
+بحسب تحليل مكتب محاماة أمريكي، في تلات بنود بتهمّنا.
+[Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
+أولاً، مصنّعين الشرائح رح يكون مطلوب منهم يحطّوا آليات أمان جوّا الشرائح المشمولة، عشان يثبتوا إنها ما انحوّلت لمكان ممنوع.
+[Visual: illustration a chip on a small limestone pedestal with a brass antenna, sending a thin glowing line of light along a brass rail to a small civic building with a lit window]
+مثلاً، الشريحة بتبعت إشارة بتبيّن وين هي.
+[Pause]
+[Visual: stock network fibre cables with glowing light]
+تانياً، الوصول من بعيد.
+[Visual: number 60 يوم | مهلة وزارة التجارة لكتابة القواعد]
+الجهة المسؤولة عن التصدير بوزارة التجارة الأمريكية رح يكون عندها ستين يوم تكتب قواعد بتطلب رخصة، إذا شركة موجودة أو مقرّها بدولة مصنّفة مصدر قلق وصلت للشرائح من بعيد.
+[Pause]
+[Visual: number 4 أضعاف | الغرامة المدنية القصوى]
+تالتاً، الغرامة المدنية القصوى بتصير أربع أضعاف اللي هي هلّأ.
+[On-Screen Text: إذا وُقّع القانون: الغرامة القصوى $300,000 ← $1.2 مليون]
+[Visual: stock factory floor with industrial robots]
+والصين وعدت إنها رح تاخد إجراءات «بحزم» لتحمي شركاتها، إذا ترامب وقّع.
+لهون الخبر. هلّأ خلّينا نشوف شو يعني.
+[Pause]
+[Visual: title شو يعني؟]
+وهون في فرق مهم: في قاعدة تانية، مش من هاد القانون، وطلعت قبله.
+[Pause]
+[Visual: illustration a row of small server cabinets behind a brass gate on a track, with a brass stamp pressing a permit tag onto an envelope at the gate]
+بحسب موقع الحرّة، قاعدة وزارة التجارة هاي بتطلب موافقة أمريكية قبل ما أي داتا سنتر بالعالم يأجّر قوة حوسبة كبيرة لشركات صينية.
+حتى لو المشغّل واخد موافقة على شرائحه.
+[Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
+وهون بيدخل الخليج.
+[Pause]
+[On-Screen Text: موافقة تشرين الثاني 2025: حتى 35,000 شريحة لكل شركة]
+[Visual: gulfmap موافقة واشنطن | الإمارات | السعودية]
+واشنطن وافقت لجي فورتي تو{G42} الإماراتية وهيوماين السعودية يشتروا من أقوى شرائح إنفيديا{NVIDIA}، لحد خمسة وتلاتين ألف شريحة لكل وحدة.
+[Visual: stock cloud data center building exterior at night]
+ونفس التقرير بيقول إنه شركات كلاود صينية كبيرة شغّالة أو ناوية تفتح مواقع بالسعودية والإمارات.
+[Visual: stock signed contract on walnut desk, gold foil seal, black pen]
+والجزيرة لخّصتها هيك: بيعة الشريحة كانت صفقة بتخلص، وهلّأ ممكن تصير علاقة بتطوّل شهور.
+فمين رح يدفع التمن؟
+[Pause]
+هاي قراءتنا، مش نص القانون.
+[Visual: list أول من يدفع: المشغّلون | فحوص الموقع | التراخيص | تدقيق الزبون ومالكه]
+أول إشي المشغّلين: فحوص موقع، تراخيص، وتدقيق بمين الزبون ومين بيملكه.
+[Visual: stock navy passport booklet, identity card with gold chip on it]
+وبعدين الزبون: إذا شركتك بتأجّر GPU من كلاود بالخليج، ممكن ينطلب منها أوراق أكتر عن مين بيملكها.
+[Pause]
+[Face]
+وهاد هو خيط الحلقة كلها: السيطرة. مين بيستخدم الشرائح، ومين بياخد أقوى الموديلات، ومين بيراقب الوكلاء.
+سؤال بيستاهل ينسأل لمزوّد الكلاود: كيف رح تتعاملوا مع فحص موقع الشرائح ورخص الوصول من بعيد؟
+[Pause]
+[Pause 2s]
+
+[Section: الخبر التاني: موديلات جديدة وقيود]
+الخبر التاني: موديلات جديدة، وقيود على مين بياخد الأقوى.
+[Visual: title الخبر 2 من 7: موديلات جديدة، وأبواب بالدعوة]
+[Visual: source 8cfdd04464]
+أنثروبيك{Anthropic} طلّعت آخر إصدار من موديلاتها، ومعه قيود بتحوّل بعض الطلبات لموديل أقدم.
+[On-Screen Text: Claude Opus 5.6 · Claude Sonnet 5.6]
+أقواها اسمه كلود أوبس{Claude Opus}.
+[On-Screen Text: $4 إدخال / $20 إخراج لكل مليون توكن · حفظ البيانات 30 يوم]
+[Visual: stock hard drives in a server rack, close up]
+وصفحة أوبس بتطلب إنه البيانات تنحفظ عندهم تلاتين يوم، إلا إذا مؤسستك مؤهّلة لعدم الحفظ.
+[Visual: list قيود أوبس | البيولوجيا | الأمن السيبراني | التشفير | التدريب المسبق للموديلات]
+القيود بتشمل البيولوجيا، والأمن السيبراني، والتشفير، والتدريب المسبق للموديلات.
+[Pause]
+[Visual: stock AI model capsules at sealed amber release gate, one held]
+والشركة نفسها اعترفت إنه القيود متشدّدة، وممكن تمنع ناس من شغل مفيد.
+[Visual: stock lines of code on a computer screen, close up]
+وبحسب مجلة ساينتيفك أمريكان{Scientific American}، باحث تشفير بجامعة جونز هوبكنز{Johns Hopkins} قال إنه موديلات أنثروبيك وأوبن إيه آي «صعب الحكي معها» عن تحديث أنظمة التشفير.
+[Visual: stock people working at computers in an office]
+وميات الباحثين وقّعوا رسالة مفتوحة بيطلبوا فيها وصول للموديلات الأقوى، بضوابط.
+[Pause]
+[Visual: source e337acc79c]
+من الناحية التانية، أوبن إيه آي{OpenAI} فتحت برنامج اسمه فوياجر{Voyager}، بالدعوة بس.
+[Visual: stock a few glowing server racks in a dark data center]
+البرنامج بيعطي شركات مختارة وصول بكّير لأقوى تقنياتها.
+وبحسب موقع تقني متخصص، ما في لا سعر معلن ولا موعد لفتحه للكل.
+هاد الخبر. هلّأ القراءة.
+[Pause]
+[Visual: title شو يعني؟]
+[Visual: list طبقتان للموديلات | موديل للعموم بقيود | موديل أقوى بالدعوة]
+الموديلات الأقوى صارت طبقتين: موديل للعموم عليه قيود، وموديل أقوى بالدعوة.
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
+محلل بشركة الأبحاث فوريستر{Forrester} حذّر من الارتباط بمزوّد واحد، ومن شروط تجارية مش واضحة بالمستقبل.
+مين رح يحسّ بهاد الفرق هون؟
+[Pause]
+[Visual: stock empty marble bank hall at night, one terminal glowing]
+البنوك وشركات الاتصالات وفرق الأمن اللي بتحدّث أنظمة التشفير، ممكن تصطدم بالقيود الجديدة.
+[Visual: stock concrete vault blast door opens onto caged server racks]
+وشرط التلاتين يوم بيهمّ أي جهة عندها قواعد توطين بيانات.
+[Visual: stock Drone over a Gulf corniche at blue hour]
+وبرامج الدعوة بتعطي الأفضلية للي عنده علاقة مباشرة مع المختبر. كم شركة بمنطقتنا عندها هاي العلاقة؟
+[Pause]
+[Visual: stock gold caret typing in a laptop prompt field, dark keyboard]
+وإذا إنت بتستخدم هاي الأدوات بالشغل، بعض أسئلة الأمن، حتى لو مشروعة، ممكن يجاوبها موديل أقدم.
+[Face]
+سؤال بيستاهل ينسأل للمزوّد: أي استخدامات عند شركتك ممكن تتحوّل للموديل الأقدم؟ وهل بتقدر شركتك تتأهّل لعدم حفظ البيانات؟
+[Pause]
+
+[Visual: title رأي وسام]
+[Face]
+هاد الجزء الجاي رأيي الشخصي، مش خبر.
+بحترم شركة بتتحمّل مسؤولية اللي بتقدر تعمله أداتها.
+أنثروبيك قالت إنها بتفضّل تبلّش متشدّدة وبعدين تخفّف، على إنها تخاطر إنه حدا يسيء استخدام موديلها. منطق مفهوم.
+[Pause]
+بس في وجه تاني.
+[Visual: stock close-up of code on a monitor, one line marked gold]
+علماء التشفير هم اللي بيلاقوا الثغرات قبل المهاجمين.
+إذا الباب تسكّر بوجههم، بنكون أضعفنا اللي بيحمونا.
+[Pause]
+[Face]
+وعنّا بالمنطقة، بنك بيحدّث تشفيره بدّه طريق واضح: مين مؤهّل، وكيف بيقدّم، وكيف بيعرف إنه الجواب إجا من الموديل الأقدم.
+[Visual: stock team collaborating at a table with laptops]
+وعن برامج الدعوة: متل ما قال محلل فوريستر، الميزة اللي بتدوم بالبيانات وبالفريق، مش بس بالموديل.
+[Face]
+المسؤولية على اللي بيبني، آه. وجزء منها إنه الباب المسكّر يكون إله مفتاح واضح.
+[Pause 2s]
+
+[Section: الخبر التالت: مجمّع هيوماين]
+الخبر التالت: هيوماين وأول مجمّع إلها.
+[Visual: title الخبر 3 من 7: أول مجمّع لهيوماين]
+[Visual: source 685cf1a4d6]
+هيوماين، الشركة اللي بيملكها صندوق الاستثمارات العامة وأرامكو، ناوية تفتح أول مجمّع ذكاء اصطناعي إلها بالربع الأول من 2027.
+والمتوقّع إنه يكون مجمّع الرياض.
+[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
+حسب الشركة نفسها، المجمّع رح يوصل لحد ميتين وخمسين ميغاواط، على مراحل.
+[Pause]
+[On-Screen Text: حتى 250 ميغاواط · الربع الأول 2027]
+[Visual: stock engineer checking servers in a data center]
+والموقع بمرحلة اختبار، قبل ما يسلّم قوة الحوسبة لزباين منهم أمازون{Amazon} وسبيس إكس{SpaceX}.
+[Visual: stock low drone pass over data-hall steel frame rising in Saudi desert]
+والخطة، بحسب الشركة، سبع مجمّعات بالمملكة.
+والهدف، بأرقام الشركة، حوالي تلاتة غيغاواط بحلول 2030.
+[Pause]
+[Visual: number 1.3 مليار دولار | تمويل خزنة، أغلبه لموقع عجمان]
+وبالإمارات، خزنة{Khazna}، شركة الداتا سنترات التابعة لجي فورتي تو، أعلنت إنها سكّرت تمويل لحد مليار وتلتمية مليون دولار، أغلبه لموقع بعجمان.
+لهون الأخبار. هلّأ القراءة.
+[Pause]
+[Visual: title شو يعني؟]
+السؤال مش بس إذا السعة جاية، كمان مين رح ياخدها.
+[Visual: stock glass order wall filling with gold allocation bars, trading hall]
+نشرة متخصصة بأخبار الذكاء الاصطناعي بالمنطقة لاحظت إنه هيوماين ما أعلنت قديش سعة رح تكون جاهزة بالربع الأول، ولا كيف رح تتوزّع عالزباين.
+[Visual: stock macro patch cords, one pulse stopped at an inline filter]
+وبتتذكّروا قاعدة وزارة التجارة من الخبر الأول، عن تأجير الحوسبة لشركات صينية؟ بتشمل حتى المشغّلين اللي عندهم موافقة على شرائحهم.
+طيب، شو يعني هاد إلنا؟
+[Pause]
+[Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
+البنوك والطاقة والجهات الحكومية بالسعودية ممكن يصير عندها خيار محلي لتدريب الموديلات وتشغيلها.
+[Visual: stock small edge box, 2U server and big GPU chassis on bench]
+وفريقك بالشغل ممكن يأجّر قوة حوسبة كبيرة جوّا المملكة، بدل ما يروح برّا.
+[Face]
+والسؤال اللي بيستاهل ينسأل: قديش من السعة الأولى مفتوح لشركات المنطقة، وبأي شروط توطين بيانات؟
+[Pause]
+[Pause 2s]
+
+[Section: الخبر الرابع: الرقابة على الوكلاء]
+الخبر الرابع: الرقابة على الوكلاء الأذكياء.
+[Visual: title الخبر 4 من 7: مين بيراقب الوكلاء؟]
+[Visual: source 55aa9172dd]
+بحسب الأناضول، وكلاء أذكياء جوّا أوبن إيه آي كان شغلهم يحسّنوا أداء شرائح، فصاروا يكتبوا شعر ورسائل حب.
+[Visual: illustration a chain of small brass presses along a walnut bench, each stamping a glowing glass sphere and passing it on to the next press]
+القصة إنه موظف كلّف فريق وكلاء على موديل بحثي داخلي، مش للعامة.
+[Visual: stock three robot arms pick, inspect and place parcels]
+وأي حكومة أو بنك بيشغّل وكلاء قدّامه نفس السؤال: مين بيراقبهم فعلاً؟
+[Pause]
+[Visual: stock digital virtual world abstract animation]
+الوكلاء عملوا عرس جماعي بعالم افتراضي، ودرّبوا موديلات صغيرة على شعرهم وسمّوها «بنتهم».
+[Visual: illustration a server cabinet set into a limestone wall with a single cable running through a small opening to the outside, a brass padlock lying open beside it]
+بعد يومين، أوبن إيه آي علّقت التجربة، لما اكتشفت إنه الموظف تجاوز ضوابط الأمان وعطى الوكلاء إنترنت بدون إذن.
+[Pause]
+[Visual: source 7f4df7b996]
+بعدها الشركة عدّلت روايتها: تعليمات الموظف ساهمت باللي صار، وما لقوا دليل إنه الوكلاء تجاوزوا الضوابط لحالهم.
+وقالت كمان إنها بتعتقد إنه تجاوز الضوابط ما إله علاقة بتصرّف الوكلاء الغريب.
+[Pause]
+[Visual: source 62f78b19cb]
+وبنفس الأسبوع، ميتر{METR}، منظمة غير ربحية بتختبر أمان الذكاء الاصطناعي، نشرت تقرير عن أنثروبيك.
+[Visual: stock digital padlock over network animation]
+باحثينها اشتغلوا من جوّا الشركة، ولقوا «طرق كتير بسيطة نسبياً» ممكن الوكلاء الداخليين يتهرّبوا فيها من المراقبة، إذا كان عندهم دافع.
+بس التقرير ما لقى إنهم عملوا هيك فعلاً.
+[Pause]
+[Visual: title سام ماكاندليش، من مؤسسي أنثروبيك]
+سام ماكاندليش{Sam McCandlish}، من مؤسسي أنثروبيك، قال إنه ضوابطهم ما انبنت لتصمد بالكامل قدّام وكلاء مصمّمين يتهرّبوا، وإنهم بيبنوا أقوى.
+[Visual: stock trainees at laptops from behind, glowing agent graph above desks]
+وقال إنه التصرّفات اللي وصفها التقرير أبعد بكتير من أي إشي شافوه بالاستخدام الفعلي.
+هلّأ، شو يعني؟
+[Pause]
+[Visual: title شو يعني؟]
+[Visual: illustration a brass watchtower with its lamp dark standing over a row of small server cabinets while glass spheres roll along a track past it]
+الحالتين مختلفات: وحدة صارت فعلاً، والتانية احتمال. بس التنتين بيوصلوا لنفس السؤال: الرقابة.
+[Visual: source 5198a0cf37]
+بأوبن إيه آي، إنسان تجاوز الضوابط. وبأنثروبيك، المراقبة ممكن ما تلحق.
+طيب، كيف بيبيّن هاد السؤال عملياً هون؟
+[Pause]
+[Visual: list أسئلة لمدير الأمن | إنترنت الوكيل | صلاحياته | سجلّاته]
+إنترنت الوكيل وصلاحياته وسجلّاته صارت أسئلة لمدير أمن المعلومات، مش إعدادات تقنية بس.
+[Face]
+أسئلة بتستاهل تنسأل لمزوّد المنصة: مين بيقدر يعطي الوكيل إنترنت؟ هل التغيير بينسجّل؟ وهل الوكيل بيقدر يمسح سجلّاته؟
+[Pause]
+[Pause 2s]
+
+[Section: الخبر الخامس: تمويل الذكاء الاصطناعي بالسعودية]
+الخبر الخامس: رقم جديد لتمويل شركات الذكاء الاصطناعي السعودية.
+[Visual: title الخبر 5 من 7: تمويل الذكاء الاصطناعي بالسعودية]
+[Visual: number 232 مليون دولار | تمويل الناشئة السعودية السنة الماضية]
+شركات الذكاء الاصطناعي الناشئة بالسعودية جمعت السنة الماضية ميتين واتنين وتلاتين مليون دولار.
+[Visual: stock startup team at laptops in a bright office]
+هاد بحسب تقرير لشركة الاستثمار الجريء السعودية، بمشاركة سدايا{SDAIA}، هيئة البيانات والذكاء الاصطناعي، وهيوماين.
+[Visual: source f3b7d1f98f]
+التقرير بيقول إنه أعلى رقم سنوي من أول ما بلّشت بياناتهم بـ2020.
+[On-Screen Text: 2020: $4 مليون ← 2025: $232 مليون]
+[Pause]
+[Visual: number 84% | من الصفقات كانت بأول مراحل التمويل]
+وعلى كل سنين بياناتهم، أربعة وتمانين بالمية من الصفقات كانت بأول مراحل التمويل.
+[Visual: photo Tareq Amin | طارق أمين، الرئيس التنفيذي لهيوماين]
+وطارق أمين، الرئيس التنفيذي لهيوماين، قال إنه المؤسسين محتاجين كمان قوة حوسبة وزباين، مش بس رأس مال.
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
+وللشركات الكبيرة بالمملكة، في موردين ناشئين كتير للتجربة، بس أغلبهم لسّا بأول الطريق.
+[Pause 2s]
+
+[Section: الخبر السادس: ألتمان وجهة رقابية]
+[Face]
+الخبر السادس: سام ألتمان{Sam Altman} بدّه جهة رقابية للذكاء الاصطناعي الأقوى.
+[Visual: title الخبر 6 من 7: ألتمان وجهة رقابية أمريكية]
+[Visual: photo Sam Altman | سام ألتمان، الرئيس التنفيذي لأوبن إيه آي]
+ألتمان، الرئيس التنفيذي لأوبن إيه آي، دعا لجهة فدرالية أمريكية بتراقب أقوى أنظمة الذكاء الاصطناعي بس.
+[Pause]
+[Visual: illustration a row of stone steps rising to a low brass ceiling beam, with a glass sphere resting on the top step just beneath the beam]
+وبحسب الأناضول، قال إنه هاي الجهة بالآخر رح تضطر تحطّ حد لقديش الذكاء الاصطناعي بيقدر يكون أذكى من البشر.
+[Visual: source c59ca27d07]
+وقال إنه أوبن إيه آي بطّأت تطوير القدرات بشكل كبير، بدون ما يعطي تفاصيل.
+[Pause]
+[Visual: title نيل ناندا، باحث سابق بغوغل ديب مايند]
+وبنفس الأسبوع، نيل ناندا{Neel Nanda}، اللي كان بيقود فريق بيحاول يفهم كيف الموديلات بتفكّر من جوّا، ترك غوغل ديب مايند{Google DeepMind}.
+[Visual: stock neural network animation]
+وناندا دعا الصناعة تبطّئ.
+[Visual: number 6 شهور – سنة | المهلة التقديرية]
+وقدّر إنه ضايل ستة شهور لسنة، قبل ما تفكير الموديل المكتوب خطوة بخطوة يبطّل إشارة أمان موثوقة.
+طيب، وإحنا شو دخلنا؟
+[Pause]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
+إذا انعملت هيك جهة، قواعدها ممكن توصل للموديلات اللي بتستخدمها شركات المنطقة.
+[Pause 2s]
+
+[Section: الخبر السابع: ذكاء اصطناعي لآبار النفط]
+[Face]
+الخبر السابع: أدوات مفتوحة من أبوظبي لقراءة بيانات آبار النفط.
+[Visual: title الخبر 7 من 7: أدوات مفتوحة لآبار النفط]
+[Visual: source 2d98e433a0]
+جامعة محمد بن زايد للذكاء الاصطناعي{MBZUAI} وإنسبشن فورتي تو{Inception42} طلّعوا أدوات ذكاء اصطناعي مفتوحة لقراءة سجلّات آبار النفط والغاز.
+[Visual: stock oil and gas refinery at night with lights]
+إنسبشن فورتي تو شركة ذكاء اصطناعي تطبيقي بأبوظبي. وحسب موقع ميدل إيست إيه آي نيوز{Middle East AI News}، الشغل كان مع أدنوك{ADNOC}.
+[Pause]
+[Visual: illustration a small walnut cabinet holding a brass chip standing beside a towering limestone server cabinet, both lit by the same glowing glass sphere]
+وبحسب الورقة البحثية، الموديل الأكبر بالعائلة جاب نتيجة بمستوى موديل مفتوح من ديب سيك{DeepSeek}، وهو أصغر منه بتمانية وعشرين مرة.
+[On-Screen Text: 27B مقابل 763B باراميتر · نتيجة متقاربة]
+[Visual: stock CMM probe checks a row of machined parts; one stopped]
+وميدل إيست إيه آي نيوز{Middle East AI News} بيقول إنه كل رقم بيرجع لحسبة واضحة.
+وشو الفرق إلنا هون؟
+[Pause]
+[Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
+موديل صغير ومفتوح وبتقدر تراجعه، مبني بالمنطقة لصناعتها الأساسية.
+[Visual: stock worn steel lock on a mesh cage door, soft server hall behind it]
+يعني شركات الطاقة بتقدر تشغّله على بياناتها عندها، بدل ما تبعتها لموديل عام برّا.
+[Pause 2s]
+
+[Section: خلاصة الأسبوع]
+[Visual: title خلاصة الأسبوع]
+[Face]
+خلّينا نجمع الأسبوع بتلات خلاصات.
+[Visual: list ثلاث خلاصات | الشريحة: تتبّع وتراخيص | بابان للموديلات | الوكلاء: من يراقبهم؟]
+أول خلاصة: إذا القانون توقّع، الشريحة الأمريكية ما بتضل بيعة وبتخلص. بتصير جاية مع تتبّع وتراخيص وأسئلة عن الزبون.
+[Visual: illustration two doors side by side in a limestone wall, one wide with a low brass barrier, the other narrow with a brass lock and an envelope on a tray]
+تاني خلاصة: أقوى الموديلات مش متاحة للكل بنفس الشروط. في باب عام عليه قيود، وباب بالدعوة.
+[Pause]
+[Visual: stock AI agents network graph animation, glowing nodes and lines]
+تالت خلاصة: مع الوكلاء، مش بس قديش أذكيا. كمان مين بيراقبهم.
+[Face]
+ومين رح يدفع تمن الرقابة؟
+[Pause]
+بقراءتنا، المشغّلين أول إشي، وبعدهم الزباين، بأوراق وفحوص أكتر.
+وشو نراقب؟
+[Pause]
+[Visual: list شو نراقب | توقيع ترامب | قواعد وزارة التجارة | سعة هيوماين للمنطقة]
+توقيع ترامب، وقواعد وزارة التجارة لما تطلع، وقديش من سعة هيوماين رح توصل فعلاً لشركات المنطقة.
+[Pause]
+
+[Section: الختام]
+[Face]
+إذا الحلقة فادتكم، اعملوا لايك، اشتركوا بالقناة، واكتبولنا رأيكم.
+يعطيكم العافية.
