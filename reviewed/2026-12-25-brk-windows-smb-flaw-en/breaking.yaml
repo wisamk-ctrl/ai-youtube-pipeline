@@ -1,0 +1,18 @@
+title: Microsoft Warns of Windows Flaw
+end_text: More on this in Sunday's episode
+question: 'Encrypt now or wait for the patch: what would your team pick?'
+answer: 'Our pick: encrypt now, because Microsoft says no fix is out yet for the flaw.'
+hashtags:
+- '#Microsoft'
+- '#WindowsSecurity'
+- '#SMB'
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: Microsoft has flagged a Windows file-sharing flaw with no patch available
+  yet. The SMB weakness, tied to the AES-GMAC signing method, could let an attacker
+  who intercepts traffic read, change or delete files on a server; it affects several
+  Windows 11 versions plus Windows Server 2022 and 2025. Microsoft lists it as publicly
+  known but not exploited, and offers workarounds, noting that full encryption carries
+  a notable performance cost. For Gulf organisations running shared drives on these
+  systems, it is a timely prompt to check which Windows versions their file servers
+  use.
+drafted: automatically

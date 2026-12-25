@@ -1,0 +1,17 @@
+Arabic twin of 2026-12-25-brk-windows-smb-flaw-en, translated automatically 2026-12-25 00:55 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) شركة مايكروسوفت{Microsoft} بتحذّر من ثغرة بمشاركة الملفات بويندوز{Windows}، ولسّا ما إلها تحديث يصلّحها.
+  EN: Microsoft warns of an unpatched Windows file-sharing flaw.  ← Digital Boom (f3cf104e9d)
+- (2) المهاجمين اللي بيعترضوا حركة الاتصال ممكن يقرأوا ملفات السيرفر، أو يغيّروها، أو يمسحوها.
+  EN: Attackers intercepting traffic could read, change or delete server files.  ← Digital Boom (f3cf104e9d)
+- (3) الثغرة بتأثّر على المجلدات المشتركة بويندوز إحداشر، وبويندوز سيرفر{Windows Server} 2022 و2025.
+  EN: It hits shared folders on Windows 11 and Windows Server 2022, 2025.  ← Digital Boom (f3cf104e9d)
+- (4) نقطة الضعف بطريقة توقيع وحدة اسمها إيه إي إس جي ماك{AES-GMAC}، والنظام بيختارها لحاله.
+  EN: The weak spot is one signing method, AES-GMAC, picked automatically.  ← Digital Boom (f3cf104e9d)
+- (5) مايكروسوفت بتقول إنّ الثغرة معروفة للعامة، وبتقول كمان إنها لسّا ما انستغلّت.
+  EN: Microsoft calls it publicly known but not yet exploited.  ← Digital Boom (f3cf104e9d)
+- (6) ما في تحديث يصلّحها لهلّأ، فمايكروسوفت عطت تلات حلول مؤقتة.
+  EN: No fix is out, so Microsoft lists 3 workarounds.  ← Digital Boom (f3cf104e9d)
+- (7) ومايكروسوفت بتقول إنّ التشفير الكامل إله أثر واضح على الأداء.
+  EN: Microsoft says full encryption has a notable performance cost.  ← Digital Boom (f3cf104e9d)
+- (8) طيب، بعد هالخبر، لو فريقكم قدّامه خيارين، يشفّر هلّأ ولا يستنّى التحديث، شو رح يختار؟
+  EN: Encrypt now or wait for the patch: what would your team pick?  ← regional line, no facts

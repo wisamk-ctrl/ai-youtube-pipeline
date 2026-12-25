@@ -1004,6 +1004,18 @@
    "at": "2026-12-24T16:49+00:00",
    "title": "OpenAI's AI Wedding: Agents Say 'I Do' Amid Safety Concerns",
    "skipped": true
+  },
+  "oracle could fail  yes  says michael burry  oracle stock is down 39  this year  ": {
+   "at": "2026-12-25T00:55+00:00",
+   "title": "‘Oracle Could Fail, Yes,’ Says Michael Burry. Oracle Stock Is Down 39% This Year, and He Says It Did Something ‘Catastrophically Stupid’",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "windows smb flaw  no patch yet  3 workarounds from microsoft": {
+   "at": "2026-12-25T00:55+00:00",
+   "title": "Windows SMB Flaw: No Patch Yet, 3 Workarounds From Microsoft",
+   "week": "2026-12-25-brk-windows-smb-flaw-en",
+   "twin": "2026-12-25-brk-windows-smb-flaw-ar"
   }
  }
 }

@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-25 00:55 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Microsoft warns of an unpatched Windows file-sharing flaw.  ← Digital Boom (f3cf104e9d)
+- (2) Attackers intercepting traffic could read, change or delete server files.  ← Digital Boom (f3cf104e9d)
+- (3) It hits shared folders on Windows 11 and Windows Server 2022, 2025.  ← Digital Boom (f3cf104e9d)
+- (4) The weak spot is one signing method, AES-GMAC, picked automatically.  ← Digital Boom (f3cf104e9d)
+- (5) Microsoft calls it publicly known but not yet exploited.  ← Digital Boom (f3cf104e9d)
+- (6) No fix is out, so Microsoft lists 3 workarounds.  ← Digital Boom (f3cf104e9d)
+- (7) Microsoft says full encryption has a notable performance cost.  ← Digital Boom (f3cf104e9d)
+- (8) Encrypt now or wait for the patch: what would your team pick?  ← regional line, no facts
