@@ -18,6 +18,7 @@ import hashlib
 import re
 from typing import Any
 
+from pipeline.ingestion.ai_filter import is_ai_relevant
 from pipeline.ingestion.publishers import load_publishers
 from pipeline.ingestion.scoring import _STORY_STOP, _Stories, _is_duplicate, _key_words, region_of
 from pipeline.models import NewsItem
@@ -118,8 +119,9 @@ def _story_id(items: list[NewsItem], taken: set[str]) -> str:
 
 def cluster(items: list[NewsItem], cfg: dict[str, Any], flagged: set[str] | None = None,
             covered: list[str] | None = None) -> list[dict[str, Any]]:
-    """Scored items → at most `ranking.max_stories` stories, best lead first. Stories the news watch flagged and
-    the Africa/Türkiye seats (`scoring.min_per_region`) are kept in the list even when their lead scores low."""
+    """Scored items → at most `ranking.max_stories` stories, best lead first, plus `ranking.wide_seats` for the stories
+    most trusted outlets carry. Stories the news watch flagged and the Africa/Türkiye seats
+    (`scoring.min_per_region`) are kept in the list even when their lead scores low."""
     o, s = opts(cfg), cfg["scoring"]
     flagged = flagged or set()
     # A headline made only of general words ("Artificial Intelligence") is a topic page, not a story. A headline
@@ -159,6 +161,8 @@ def cluster(items: list[NewsItem], cfg: dict[str, Any], flagged: set[str] | None
             "title": g[0].title, "_items": g,
             "items": [i.to_dict() for i in best[:o["items_per_story"]]],
             "outlets": outlets, "outlet_count": len(outlets), "tiers": tiers,
+            "trusted": len({pubs.lookup(i).name if pubs.lookup(i) else i.source for i in g if pubs.tier(i) in ("A", "B")}),
+            "about_ai": 2 * sum(is_ai_relevant(i.title, i.summary) for i in g) >= len(g),
             "verified": bool({"A", "B"} & set(tiers)),
             "regions": _regions(g),
             "flagged": any(i.id in flagged for i in g),
@@ -179,6 +183,13 @@ def cluster(items: list[NewsItem], cfg: dict[str, Any], flagged: set[str] | None
         have = sum(1 for st in keep + extra if region in st["regions"])
         extra += [st for st in stories if region in st["regions"] and st not in keep + extra][:max(0, int(n) - have)]
     keep = keep[:max(0, o["max_stories"] - len(extra))] + extra
+    # W52 (2026-12-25): one event under nine headlines filled nine of the 20 places, and the Claude Opus 5.6 launch,
+    # the US chip bill and OpenAI Voyager were cut before the judge saw them. The lead score rewards the words of one
+    # headline, so the stories most trusted outlets (tier A or B) carry get places of their own, on top of the 20.
+    # The judge joins the headlines that are one event (rank.merge_same). A trusted outlet counts for four others; one
+    # trusted outlet alone is not "wide", nor is world news with no AI in most of its articles (a summit, a war).
+    wide = [st for st in stories if st not in keep and st["trusted"] >= 2 and st["about_ai"] and not st["advice_bait"]]
+    keep += sorted(wide, key=lambda st: (-(st["trusted"] + st["outlet_count"] / 4), -st["lead_score"]))[:int(o["wide_seats"])]
     keep.sort(key=lambda st: -st["lead_score"])
     taken: set[str] = set()
     for st in keep:

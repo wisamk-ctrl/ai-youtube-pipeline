@@ -189,8 +189,12 @@ def _wait(batches: Any, batch_id: str, status: str, until: float, poll: float) -
 
 
 def plain(client: Any, kwargs: dict[str, Any]) -> Any:
-    """One normal call: parse() for a schema, else create()."""
+    """One normal call: parse() for a schema, else create(). A call with a large token limit streams, because the SDK
+    refuses a non-streaming request that could run past ten minutes (about 21,000 tokens)."""
     m = client.messages
+    if int(kwargs.get("max_tokens") or 0) > 20000 and hasattr(m, "stream"):
+        with m.stream(**kwargs) as s:
+            return s.get_final_message()
     return m.parse(**kwargs) if kwargs.get("output_format") is not None else m.create(**kwargs)
 
 

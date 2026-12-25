@@ -2323,3 +2323,13 @@ Merged together for one review, two faults appeared that no single branch had.
   (`voicefirst._retake`), only when the link and the length match its record.
 - **2026-12-24 — a face clip can count wrong on its fingers.** Four fingers on "Three institutions". Check the hands
   against any number said in a face clip; `reviewed/<week>/face_motion.yaml` remakes that clip alone (`faces.motion_notes`).
+
+## 2026-12-25: the ranking cut the Claude Opus 5.6 launch before anyone judged it
+- **What happened:** the W52 ranking left out the Claude Opus 5.6 launch (20 outlets), the US chip export bill, OpenAI
+  Voyager and Altman's agency proposal. 4,380 items were cut to 20 stories by the score of each story's best headline, which
+  rewards keywords; one event (OpenAI's "wedding" agents) held about nine of the 20 places under different headlines, and
+  the three places for flagged stories were given out in the same order. The founder noticed.
+- **Fix:** `ranking.wide_seats` (16) adds the AI stories most tier A and B outlets carry, whatever their headline scored
+  (`pipeline/ranking/cluster.py`). The judge then joins the headlines that are one event. Its reply limit went from 16,000
+  to 32,000 tokens, because a cut-off reply drops the week to keyword scores. Tests in `tests/test_ranking.py`.
+- **Lesson:** a cut made before judging must keep the widely carried stories, and must not let one event take the list.

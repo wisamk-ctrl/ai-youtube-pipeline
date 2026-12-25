@@ -70,6 +70,44 @@ def test_many_outlets_on_one_story_make_one_story_and_outlet_count_is_only_a_sig
     assert len({s["total"] for s in stories}) == 1
 
 
+def test_a_widely_carried_story_reaches_the_judge_when_one_event_fills_the_list():
+    """W52 (2026-12-25): nine headlines on one event filled the list and the Claude Opus 5.6 launch was cut unjudged."""
+    words = "alpha bravo charlie delta echo foxtrot".split()
+    crowd = [item(f"{w} {w}corp unveils {w}model", f"Src{n}", score=20 - n) for n, w in enumerate(words)]
+    names = ("Reuters", "CNBC", "Bloomberg")
+    launch = [item("Anthropic launches Claude Opus with safeguards", o, score=3 - n * 0.1,
+                   summary="Anthropic released an AI model") for n, o in enumerate(names)]
+    war = [item("Doha Forum hears ceasefire warning", o, score=3 - n * 0.1, summary="Leaders met in Qatar")
+           for n, o in enumerate(names)]
+    lone = [item("Zulu zulucorp ships AI widget", "Reuters", score=2.5, summary="an AI widget, an AI tool")]
+    cfg = {**CFG, "ranking": {"max_stories": 3, "wide_seats": 2}}
+    got = [s["title"] for s in cl.cluster(crowd + launch + war + lone, cfg)]
+    assert "Anthropic launches Claude Opus with safeguards" in got and len(got) == 4
+    assert not any("Doha" in t or "Zulu" in t for t in got)        # no AI in it; one trusted outlet only
+    off = {**CFG, "ranking": {"max_stories": 3, "wide_seats": 0}}
+    assert not any("Claude" in s["title"] for s in cl.cluster(crowd + launch, off))
+
+
+def test_the_judge_has_room_to_answer_for_every_story_it_is_sent():
+    """About 600 output tokens a story, so a full list cannot be cut off and dropped to keyword scores."""
+    o = rank.opts(yaml.safe_load((ROOT / "config/settings.yaml").read_text(encoding="utf-8")))
+    most = o["max_stories"] + o["wide_seats"]
+    assert jd.request([], [], "m")["max_tokens"] >= 600 * most and o["wide_seats"] >= 12
+
+
+def test_one_large_call_on_its_own_streams():
+    from pipeline import batching
+
+    class Stream:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def get_final_message(self): return "streamed"
+    m = SimpleNamespace(stream=lambda **k: Stream(), parse=lambda **k: "parsed", create=lambda **k: "created")
+    c = SimpleNamespace(messages=m)
+    assert batching.staggered(c, {"a": {"max_tokens": 32000, "output_format": object}}) == {"a": "streamed"}
+    assert batching.plain(c, {"max_tokens": 16000, "output_format": object}) == "parsed"
+
+
 def test_cluster_keeps_at_most_max_stories_and_ids_are_stable():
     words = "alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima".split()
     items = [item(f"{w} {w}corp unveils {w}model", f"Src{n}", score=10 - n * 0.1) for n, w in enumerate(words)]

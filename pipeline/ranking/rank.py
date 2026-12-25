@@ -27,7 +27,7 @@ SLOTS = ("deep", "quick", "radar")
 ACTIONS = (*SLOTS, "short", "drop", "auto")
 DEFAULTS: dict[str, Any] = {
     "enabled": True, "require_approval": True, "model": "claude-haiku-5-5",
-    "max_stories": 20, "items_per_story": 5,
+    "max_stories": 20, "wide_seats": 16, "items_per_story": 5,
     "weights": {"decision_impact": 3, "regional_consequence": 2, "evidence": 1, "tension": 1},
     "deep": {"default": 3, "min": 2, "max": 4, "min_total": 11, "flex_total": 18, "seconds": [60, 180]},
     "quick": 3, "quick_seconds": [30, 45], "radar": 3,
