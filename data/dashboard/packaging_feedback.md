@@ -9,18 +9,17 @@ Drew the most:
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
 - Anthropic Blocks AI Research (103)
-- Neel Nanda Quits Google DeepMind (99)
+- Sam Altman Wants AI Regulator (99)
 
 Drew the least:
-- OpenAI Halts AI Agent Experiment (20)
-- OpenAI, Anthropic Labs Exposed (20)
+- Congress Curbs AI Chip Exports (23)
 - Mira Lab: Testing Government Agents in Public (16)
 - جي42 تكمل أول مرحلة 200 ميغاواط (11)
+- Microsoft Warns of Windows Flaw (5)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
 Names in the title (in 3+ Shorts), by median views against 44 overall:
-- Anthropic: 103 over 3 Shorts
-- OpenAI: 20 over 3 Shorts
+- Microsoft: 51 over 3 Shorts
 
 Watched furthest (average share viewed):
 - Microsoft Sets Copilot Deadline (76%)
