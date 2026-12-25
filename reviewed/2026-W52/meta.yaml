@@ -7,7 +7,7 @@ thumbnail_text_b_ar: "الكونغرس يريد أن يعرف: أين الرقا
 # The story first (the first three show above the title), then the generic tags, as W51.
 hashtags: ["#الذكاء_الاصطناعي", "#رقائق_الذكاء_الاصطناعي", "#الخليج", "#ذكاء_اصطناعي", "#إنفيديا", "#هيوماين", "#السعودية", "#الامارات", "#تكنولوجيا", "#تقنية"]
 hashtag_limit: 10
-# DRAFT, waiting for the founder's approval before Sunday's release (scripts/release.py sends it with the episode).
+# Approved by the founder 2026-12-25; goes out with the release (scripts/release.py).
 linkedin_post_ar: |-
   331 صوتاً مقابل صفر: أقرّ مجلس النواب الأمريكي قانوناً لتتبّع أقوى رقائق الذكاء الاصطناعي، وكثير من مراكز البيانات في الخليج مبنية عليها.
 
