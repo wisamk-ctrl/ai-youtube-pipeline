@@ -1,0 +1,33 @@
+{
+  "slug": "card-payment-terminal",
+  "key": "contactless card payment terminal on a shop counter, gold card chip",
+  "says": "Somebody pays with a card, and the payment goes through.",
+  "topics": [
+    "card payments and checkout",
+    "banks and payment companies",
+    "consumer spending",
+    "shops and retail",
+    "AI agents that buy things",
+    "fraud checks on payments"
+  ],
+  "avoid": "A named bank, card network, shop or terminal maker shown as if this were its product (the hardware is invented); a declined, stolen or fraudulent payment (this one is accepted); a line about paying with a phone, a watch or cash (none is seen); a line about a person, a hand or a PIN being typed (nobody is there); an amount or a currency (none can be read).",
+  "also": [
+    "contactless card payment at a shop counter",
+    "payment terminal with a bank card"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 135,
+  "sec_per_frame_1080_note": "Measured 2026-12-25 on the v2 look, frame 160, --threads 4, renders taking turns on the shared 4-core machine: 134.5 s.",
+  "version": 2,
+  "colours": [
+    "charcoal plastic, rubbed edges",
+    "dark green card",
+    "#F2B440 (the card's chip only)",
+    "oiled brown wood",
+    "dull green status lights",
+    "warm lamps, cool window"
+  ]
+}

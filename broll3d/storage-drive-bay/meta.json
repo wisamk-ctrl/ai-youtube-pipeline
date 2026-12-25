@@ -1,0 +1,32 @@
+{
+  "slug": "storage-drive-bay",
+  "key": "hard drive pulled half out of a storage server full of drives",
+  "says": "This is where the data is kept: rows of drives, each on its own tray.",
+  "topics": [
+    "databases and stored records",
+    "where files and data are kept",
+    "data centre storage",
+    "backups and data retention",
+    "training data and data sets"
+  ],
+  "avoid": "A named drive, server or cloud maker shown as if this were its product (the hardware is invented); a line about a failed drive, lost data, theft or a breach (nothing shows one); a line about somebody replacing a drive (nobody is seen and it stays still); a line about GPUs, chips or memory; a line about solid-state drives; a capacity or a count of drives.",
+  "also": [
+    "database server storage close up",
+    "hard drives in a storage server",
+    "hot swap drive bay in a server rack"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 143,
+  "sec_per_frame_1080_note": "Measured 2026-12-25 on the v2 look, frame 1, --threads 4, renders taking turns on the shared 4-core machine: 142.5 s (a near-identical version 128.5 s, v1 132.6 s).",
+  "version": 2,
+  "colours": [
+    "graphite tray plastic",
+    "perforated and brushed steel",
+    "satin turned aluminium",
+    "#F2AC3E (the open tray's catch only)",
+    "cool blue-grey racks, near-black gaps"
+  ]
+}
