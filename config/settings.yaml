@@ -910,7 +910,7 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
       min_gap_hours: 20       # one TikTok post a day at most
       topics: [security, money]   # tests 1-2: only these go to TikTok (others are skipped there, posted elsewhere)
       topics_from: "2026-12-16"   # clips due before the tests (the GITEX TAMM Shorts, approved 14 Dec) are spared
-      topics_until: "2026-12-28"  # test 3 (29 Dec-4 Jan) tests topic itself, so the filter ends here
+      topics_until: "2026-12-24"  # lifted early (founder 2026-12-25, was 28 Dec): it skipped 5 stories in a row, nothing posted after 19 Dec
   topic_words:                # social.topic_of: a clip's topic from words in its title or question (`topic` on the clip wins)
     security: [breach, hack, cyber, attack, vulnerab, flaw, exposed, leak, ransomware, malware, stolen, spy,
                security, patch, exploit,   # founder 2026-12-18: 'Would your security team let AI write its patches?' was missed
