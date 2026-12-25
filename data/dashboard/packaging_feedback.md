@@ -1,4 +1,4 @@
-# What this channel's own numbers say about packaging (2026-12-24)
+# What this channel's own numbers say about packaging (2026-12-25)
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
@@ -8,7 +8,7 @@ Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
-- Anthropic Blocks AI Research (104)
+- Anthropic Blocks AI Research (103)
 - Neel Nanda Quits Google DeepMind (99)
 
 Drew the least:
@@ -19,7 +19,7 @@ Drew the least:
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
 Names in the title (in 3+ Shorts), by median views against 44 overall:
-- Anthropic: 104 over 3 Shorts
+- Anthropic: 103 over 3 Shorts
 - OpenAI: 19 over 3 Shorts
 
 Watched furthest (average share viewed):
@@ -30,7 +30,7 @@ Watched furthest (average share viewed):
 ## Episodes (8 with retention data)
 
 - Why Anthropic Is Delaying Its Next AI Model: 255 views, 25% viewed on average, +0 subscribers
-- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 155 views, 28% viewed on average, +0 subscribers
+- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 157 views, 28% viewed on average, +0 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 135 views, 24% viewed on average, +0 subscribers
 - لماذا أجّلت أنثروبيك نموذجها القادم؟: 113 views, 20% viewed on average, +0 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 44 views, 17% viewed on average, +1 subscribers
@@ -40,4 +40,4 @@ Watched furthest (average share viewed):
 
 ## Where views come from (28 days)
 
-- YouTube search: 472 of 3471 views (14%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 460 of 3446 views (13%). A title that names what people type (the keyword list on the review issue) is what search can find.
