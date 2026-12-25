@@ -1,0 +1,34 @@
+{
+ "cover": "Delays, rules, capital: who sets AI's terms for you?",
+ "question": "Today's model, a backup model or in-country servers: what would your company build on?",
+ "close": "Watch the full AI This Week episode for the whole picture.",
+ "post": "Anthropic has postponed training its next model. Is your AI plan built on it?\n- Anthropic raised its rating of AI developing AI from \"low\" to \"uncertain\", per Al Jazeera.\n- OpenAI, Anthropic and Microsoft leaders proposed limits on their own products, per Fortune.\n- Gulf funds headed to Miami. The National calls Gulf capital a key pillar of US AI.\nToday's model, a backup model or in-country servers: what would your company build on?",
+ "stories": [
+  {
+   "headline": "Anthropic delays its next model over risk",
+   "number": "6 weeks",
+   "number_label": "Minimum delay to training, per Al Jazeera",
+   "what": "Anthropic raised its own rating for the risk of AI developing AI from \"low\" to \"uncertain\" and delayed training its next model, Al Jazeera reports.",
+   "why": "The company's own risk assessment now shapes its schedule. Any plan built on \"the next model, early in the year\" carries schedule risk.",
+   "gulf": "Firms in the region built on Claude may need a backup plan: build on today's model, treat the next one as an upgrade, not a requirement."
+  },
+  {
+   "headline": "AI builders ask for rules on their own products",
+   "number": "9",
+   "number_label": "AI companies sued by 4 US states, per CBS",
+   "what": "Per Fortune, executives at OpenAI, Anthropic and Microsoft proposed limits on their own products, from capability caps to mandatory government testing.",
+   "why": "Per CBS, 4 US states sued 9 AI companies seeking independent oversight. Anthropic disagrees with the claims, per the BBC.",
+   "gulf": "Rules from the US could travel with the models Gulf companies license, bringing more compliance clauses and staged features into contracts."
+  },
+  {
+   "headline": "Gulf capital: a key pillar of US AI building",
+   "number": "$6 trillion",
+   "number_label": "Gulf sovereign fund assets, per an analyst",
+   "what": "Sovereign funds headed to Miami for the I20 forum beside the G20, The National reports. Abu Dhabi's MGX backs Anthropic and is an early Stargate partner.",
+   "why": "The National calls Gulf capital a key pillar of AI in the US. Deals coming out of Miami could set the terms local companies buy on later.",
+   "gulf": "The region's card is capital and partnerships. The test: do these stakes bring compute, data localization, better terms and jobs here?"
+  }
+ ],
+ "lang": "en",
+ "unsupported": []
+}
