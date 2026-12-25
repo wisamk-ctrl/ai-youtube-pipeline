@@ -1,0 +1,4 @@
+# Arabic W52 in the founder's trained ElevenLabs voice, as W50 and W51 (without this file the voice falls back to HeyGen's).
+provider: elevenlabs
+eleven_voice_id: NW5vltLJuZAumbrfVOUh   # "Wissam – AI This Week", professional clone, fine-tuned for eleven_v4
+eleven_model: eleven_v4
