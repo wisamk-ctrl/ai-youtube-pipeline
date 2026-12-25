@@ -2,7 +2,7 @@
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (23 with views; median 44 views in the first two days)
+## Shorts (22 with views; median 44 views in the first two days)
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
@@ -12,7 +12,7 @@ Drew the most:
 - Sam Altman Wants AI Regulator (101)
 
 Drew the least:
-- OpenAI Halts AI Agent Experiment (23)
+- OpenAI Halts AI Agent Experiment (25)
 - Congress Curbs AI Chip Exports (23)
 - Mira Lab: Testing Government Agents in Public (16)
 - جي42 تكمل أول مرحلة 200 ميغاواط (11)
@@ -29,14 +29,14 @@ Watched furthest (average share viewed):
 ## Episodes (8 with retention data)
 
 - Why Anthropic Is Delaying Its Next AI Model: 256 views, 25% viewed on average, +0 subscribers
-- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 162 views, 28% viewed on average, +0 subscribers
-- Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 135 views, 24% viewed on average, +0 subscribers
-- لماذا أجّلت أنثروبيك نموذجها القادم؟: 114 views, 20% viewed on average, +0 subscribers
+- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 162 views, 29% viewed on average, +0 subscribers
+- Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 135 views, 23% viewed on average, +0 subscribers
+- لماذا أجّلت أنثروبيك نموذجها القادم؟: 114 views, 19% viewed on average, +0 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 44 views, 17% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 33 views, 12% viewed on average, +0 subscribers
-- GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 25 views, 22% viewed on average, +0 subscribers
+- GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 24 views, 22% viewed on average, +0 subscribers
 - UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 23 views, 12% viewed on average, +0 subscribers
 
 ## Where views come from (28 days)
 
-- YouTube search: 460 of 3444 views (13%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 464 of 3567 views (13%). A title that names what people type (the keyword list on the review issue) is what search can find.
