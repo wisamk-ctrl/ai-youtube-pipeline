@@ -223,5 +223,11 @@
     "release_at": "2027-01-07T13:00:00Z",
     "status": "waiting",
     "last_check": "2026-12-25T20:09Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+  },
+  {
+    "week": "2026-W52",
+    "video_id": "VlZrCOhg-A0",
+    "release_at": "2026-12-27T14:00:00Z",
+    "status": "waiting"
   }
 ]
