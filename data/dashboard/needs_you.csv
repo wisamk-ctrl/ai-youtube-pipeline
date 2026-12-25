@@ -1,4 +1,9 @@
 kind,item,since,link,latest,latest_at,number
+Fix,"Run failed: render job (workflow_dispatch, phase=assemble, 2026-W52)",2026-12-25,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/506,,,506
+Approve,Review: قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق (2026-W52),2026-12-25,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/505,"The render job failed (phase assemble, week 2026-W52)",2026-12-25,505
+Fix,"Run failed: render job (workflow_dispatch, phase=assemble, 2026-s2e02-uae-ai-whos-who-en)",2026-12-25,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/503,,,503
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s1e04-open-vs-closed-models)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/317,,,317
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s3e01-questions-for-ai-vendors)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/316,,,316
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s2e02-uae-ai-whos-who)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/315,,,315
+Your call,Breaking Short 2026-12-25-exp-openai-insider-agent-controls-en: post it or let it expire,2026-12-25,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/37,,,
+Your call,Breaking Short 2026-12-25-exp-claude-code-data-retention-en: post it or let it expire,2026-12-25,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/37,,,
