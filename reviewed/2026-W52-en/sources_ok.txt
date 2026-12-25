@@ -1,0 +1,5 @@
+Claims flagged by score run 51834662599 (2026-12-25), each checked against the source text in data/ranking/2026-W52.json. Each is the English of a line already answered in reviewed/2026-W52/sources_ok.txt:
+(9) the presenter's own bio, as cleared for W50 and W51.
+(15) "three provisions that matter to us" is our own count of the three the script then names: chip security mechanisms, remote access, the higher civil penalty. All three are in the Covington analysis (item 6157d84279).
+(20) four times: the maximum civil penalty goes from $300,000 to $1.2 million (Covington 6157d84279; Al Jazeera 7fa19527aa). 1.2 million / 300,000 = 4. Spoken as conditional on signature.
+(125) our reading, not news: it follows from 70 deals in 2025 and 84% of deals at pre-seed or seed (SPA, item f3b7d1f98f).
