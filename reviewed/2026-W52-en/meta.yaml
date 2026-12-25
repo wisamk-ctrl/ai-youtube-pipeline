@@ -1,0 +1,4 @@
+# W52-en: public Sunday 27 December at 17:00 Gulf, one hour before the Arabic at 18:00 (the slots of W50 and W51).
+# English edition asked for by the founder 2026-12-25. The translation starts when the Arabic 4K and its publish are done:
+# phase translate runs in the Arabic week's queue, and a run waiting there would hold the publish back.
+release_at: "2026-12-27T13:00:00Z"
