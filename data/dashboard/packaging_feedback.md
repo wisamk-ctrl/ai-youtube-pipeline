@@ -8,7 +8,7 @@ Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
-- Anthropic Blocks AI Research (103)
+- Anthropic Blocks AI Research (101)
 - Sam Altman Wants AI Regulator (101)
 
 Drew the least:
@@ -28,7 +28,7 @@ Watched furthest (average share viewed):
 
 ## Episodes (8 with retention data)
 
-- Why Anthropic Is Delaying Its Next AI Model: 256 views, 25% viewed on average, +0 subscribers
+- Why Anthropic Is Delaying Its Next AI Model: 256 views, 25% viewed on average, +1 subscribers
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 162 views, 29% viewed on average, +0 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 135 views, 23% viewed on average, +0 subscribers
 - لماذا أجّلت أنثروبيك نموذجها القادم؟: 114 views, 19% viewed on average, +0 subscribers
