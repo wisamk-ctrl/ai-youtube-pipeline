@@ -28,7 +28,7 @@ Role: awareness and pulling viewers to YouTube. TikTok's per-view pay is not ope
 | No "Full episode on YouTube" line in the caption; the link stays in the bio | review 2026-12-14 (launch posts with it: 0-2 views) | `social.per_platform.tiktok.more` |
 | Tags: the Short's company tag, then #AI #CyberSecurity #UAE #Dubai (Arabic: the Arabic set), 5 at most | review 2026-12-14 | `per_platform.tiktok.hashtags_*` |
 | 17:00 Dubai slot; at most one TikTok post per 20 h | review 2026-12-14 (both ~1K-view breakouts went out around 17:00) | `per_platform.tiktok.hour_utc`, `min_gap_hours` |
-| Until 28 Dec, only security and money stories go to TikTok | review 2026-12-14 (2.5-3x the views of policy stories) | `per_platform.tiktok.topics`, `social.topic_words` |
+| Every topic goes to TikTok again from 25 Dec (security and money only, 16-24 Dec) | founder 2026-12-25: the rule skipped 5 stories in a row and nothing was posted after 19 Dec | `per_platform.tiktok.topics_until`, `social.topic_words` |
 | Every post is logged and read 72 h after posting | review 2026-12-14 | `data/tiktok_tests.csv`, `scripts/tiktok_tracker.py` |
 
 ### Tests (one variable at a time; judged at 72 h)
@@ -37,7 +37,7 @@ Role: awareness and pulling viewers to YouTube. TikTok's per-view pay is not ope
 |---|---|---|---|---|
 | 1. Opening | 16-28 Dec (extended from 23 Dec: 3 reads by then) | A current (2) · B presenter speaking from 0:00 (3) · C one bold line over moving footage (3) | average watch time | the variant's median beats A's by 50% (about 8 s vs 4 s) |
 | 2. Ending | after test 1; not run in Dec (test 1 extended to 28 Dec) | winning opening + caption question · + question spoken at 0:02 and at the end | comments + shares per 100 views | 1 comment per 100 views |
-| 3. Topic and language | 29 Dec-4 Jan | same story EN and AR 3 h apart (3 pairs) + 2 non-security controls | views at 72 h, viewers by country | median within 20% of the security EN baseline |
+| 3. Topic and language | 25 Dec-4 Jan (from 29 Dec; founder 2026-12-25) | same story EN and AR 3 h apart (3 pairs) + 2 non-security controls | views at 72 h, viewers by country | median within 20% of the security EN baseline |
 
 The samples are small (2-3 posts a variant): a result is directional. Variant B costs about $0.30 a Short (HeyGen face
 clip, founder's go-ahead 2026-12-15) and falls back to C when no clip can be made. Test 2 changes the script (a spoken
