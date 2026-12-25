@@ -1,0 +1,17 @@
+[
+  {
+    "title": "مايكروسوفت تحذر من ثغرة ويندوز",
+    "start": 0.0,
+    "end": 50.08,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "ثغرة مشاركة ملفات ويندوز: لا تحديث و3 حلول",
+    "hook_variant": "C",
+    "question": "التشفير الآن أم انتظار التحديث: ماذا سيختار فريقك؟",
+    "answer": "اختيارنا: التشفير الآن، لأن مايكروسوفت تقول إنه لا يوجد إصلاح للثغرة حتى الآن.",
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "security",
+    "cover_face": false
+  }
+]
