@@ -668,10 +668,11 @@ class FacebookPage:
         except RuntimeError as exc:
             raise RuntimeError(str(exc).replace(self.page, "<page>") if self.page else str(exc)) from None
 
-    def post_reel(self, video_url: str, text: str, wait_s: int = 600) -> str:
-        """A Page Reel from a public video URL: start an upload, hand Facebook the URL, then publish."""
+    def _upload(self, edge: str, video_url: str, wait_s: int) -> str:
+        """Start an upload on `edge` (video_reels or video_stories) and hand Facebook the public URL; the video's id
+        once Facebook has the file. Nothing is public yet."""
         self.stage = "start"         # where a failure happened: nothing is public before "publish"
-        vid = str(self._post(f"{self.page}/video_reels", upload_phase="start")["video_id"])
+        vid = str(self._post(f"{self.page}/{edge}", upload_phase="start")["video_id"])
         self.stage = "upload"
         r = self.http.post(f"https://rupload.facebook.com/video-upload/{self.v}/{vid}", timeout=300,
                            headers={"Authorization": f"OAuth {self.token}", "file_url": video_url})
@@ -684,9 +685,14 @@ class FacebookPage:
             if phase in ("complete", None) or waited >= wait_s:
                 break
             if phase == "error":
-                raise RuntimeError(f"Facebook reel {vid}: upload failed")
+                raise RuntimeError(f"Facebook {edge} {vid}: upload failed")
             self.sleep(10)
             waited += 10
+        return vid
+
+    def post_reel(self, video_url: str, text: str, wait_s: int = 600) -> str:
+        """A Page Reel from a public video URL: start an upload, hand Facebook the URL, then publish."""
+        vid = self._upload("video_reels", video_url, wait_s)
         # The twin is AI-generated: say so on the Reel, as the relay does (2026-12-12; the direct route sent no
         # label). If Facebook refuses the flag the Reel still goes out and `ai_label` says the label is missing.
         finish = dict(upload_phase="finish", video_id=vid, video_state="PUBLISHED", description=text)
@@ -706,6 +712,35 @@ class FacebookPage:
             raise
         self.stage = "done"
         return vid
+
+    def _publish(self, path: str, **data) -> dict[str, Any]:
+        """The call that makes something public. A plain refusal (HTTP 4xx) published nothing: stage "refused"."""
+        self.stage = "publish"
+        try:
+            out = self._post(path, **data)
+        except RuntimeError as exc:
+            if ": HTTP 4" in str(exc):
+                self.stage = "refused"
+            raise
+        if out.get("success") is False:
+            raise RuntimeError(f"Facebook did not confirm the post: {str(out)[:200]}")
+        self.stage = "done"
+        return out
+
+    def post_story(self, video_url: str, wait_s: int = 600) -> str:
+        """A Page Story (9:16, 3 to 60 s) from a public video URL, marked AI-generated. Meta's Page Stories API takes
+        no text or link (read 2026-12-25)."""
+        vid = self._upload("video_stories", video_url, wait_s)
+        out = self._publish(f"{self.page}/video_stories", upload_phase="finish", video_id=vid, is_ai_generated="true")
+        return str(out.get("post_id") or vid)
+
+    def post_photos(self, urls: list[str], text: str, alts: list[str]) -> str:
+        """One post holding the pictures in order: each is uploaded unpublished, then the post names them all."""
+        self.stage = "upload"
+        ids = [str(self._post(f"{self.page}/photos", url=u, published="false", alt_text_custom=a)["id"])
+               for u, a in zip(urls, alts, strict=True)]
+        media = {f"attached_media[{n}]": json.dumps({"media_fbid": i}) for n, i in enumerate(ids)}
+        return str(self._publish(f"{self.page}/feed", message=text, **media)["id"])
 
     def post_video(self, path: Path, title: str, text: str) -> str:
         """The full episode as a native Page video, uploaded in the chunks Facebook asks for (upload_phase start →

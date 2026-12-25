@@ -136,11 +136,7 @@ _UI = {
 
 
 def render_html(data: dict[str, Any], lang: str, link: str = "") -> str:
-    from pipeline.post.theme import HOUSE as t
-    from pipeline.post.visual_assets import _fonts
     ui, e = _UI.get(lang, _UI["en"]), html.escape
-    rtl = lang == "ar"
-    w, h = SIZE
     pages = []
     n = len(data["stories"])
     pages.append(f'''<section class="page cover"><div class="tag">{e(ui["show"])}<b>.</b></div>
@@ -160,6 +156,15 @@ def render_html(data: dict[str, Any], lang: str, link: str = "") -> str:
 <h1>{e(data.get("close", ""))}</h1><div class="bar"></div>
 <p class="sub">{e(ui["watch"])}</p>{f'<p class="link">{e(link)}</p>' if link else ""}
 <p class="note">{e(ui["note"])}</p></section>''')
+    return document(pages, lang)
+
+
+def document(pages: list[str], lang: str) -> str:
+    """The brand's page around finished slides (`<section class="page">…`), right to left for Arabic."""
+    from pipeline.post.theme import HOUSE as t
+    from pipeline.post.visual_assets import _fonts
+    rtl = lang == "ar"
+    w, h = SIZE
     css = f"""{_fonts()}
 @page{{size:{w}px {h}px;margin:0}}
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -176,8 +181,8 @@ h2{{font:800 62px/1.15 {t.display};color:#FFFFFF}}
 .bar{{width:160px;height:8px;background:{t.bar}}}
 .sub{{font:500 40px/1.3 {t.body};color:{t.soft}}}
 .gold{{{t.foil_text};font-weight:800}}
-.num{{display:flex;align-items:baseline;gap:24px}}
-.num .gold{{font:800 110px/1 {t.display}}}
+.num{{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px}}
+.num .gold{{font:800 110px/1.4 {t.display};white-space:nowrap}}   /* 1.4: at 1 the foil cut Arabic letters top and bottom */
 .num small{{font:500 32px/1.25 {t.body};color:{t.soft}}}
 .part .label{{font:500 24px/1 {t.mono};letter-spacing:{'0' if rtl else '.18em'};text-transform:uppercase;
   color:{t.quiet};margin-bottom:12px}}
@@ -191,6 +196,11 @@ h2{{font:800 62px/1.15 {t.display};color:#FFFFFF}}
 
 def render_images(data: dict[str, Any], lang: str, dest_dir: Path, stem: str, link: str = "") -> list[Path]:
     """One JPEG per slide (1080x1350, Instagram's 4:5 portrait), for the Instagram carousel."""
+    return shoot(render_html(data, lang, link), dest_dir, stem)
+
+
+def shoot(page_html: str, dest_dir: Path, stem: str) -> list[Path]:
+    """One JPEG per `section.page` of a page made by `document`."""
     from playwright.sync_api import sync_playwright
     import os
     w, h = SIZE
@@ -199,7 +209,7 @@ def render_images(data: dict[str, Any], lang: str, dest_dir: Path, stem: str, li
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
         page = browser.new_page(viewport={"width": w, "height": h})
-        page.set_content(render_html(data, lang, link), wait_until="load")
+        page.set_content(page_html, wait_until="load")
         for n, sec in enumerate(page.query_selector_all("section.page"), 1):
             f = dest_dir / f"{stem}-{n:02d}.jpg"
             sec.screenshot(path=str(f), type="jpeg", quality=92)
