@@ -1,7 +1,7 @@
 kind,item,since,link,latest,latest_at,number
-Fix,"Run failed: render job (workflow_dispatch, phase=assemble, 2026-W52)",2026-12-25,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/506,,,506
+Fix,"Run failed: render job (workflow_dispatch, phase=assemble, 2026-W52)",2026-12-25,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/508,,,508
+Fix,"Run failed: render job (workflow_dispatch, phase=score, 2026-s2e02-uae-ai-whos-who)",2026-12-25,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/507,,,507
 Approve,Review: قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق (2026-W52),2026-12-25,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/505,"The render job failed (phase assemble, week 2026-W52)",2026-12-25,505
-Fix,"Run failed: render job (workflow_dispatch, phase=assemble, 2026-s2e02-uae-ai-whos-who-en)",2026-12-25,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/503,,,503
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s1e04-open-vs-closed-models)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/317,,,317
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s3e01-questions-for-ai-vendors)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/316,,,316
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s2e02-uae-ai-whos-who)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/315,,,315
