@@ -2310,3 +2310,9 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Lesson:** measure the difference between every pair of neighbouring frames of a motion test, over the whole frame and
   in tiles, and look at any step far above both its neighbours. Before a clip's pull request, search `tests/` for the
   searches it answers: the catalogue changes on `main` after the render, when no pull request is there to fail.
+
+## 2026-12-25: invented letters look like real, badly written ones
+- **What happened:** the first stills of `log-lines-monitor` and `processor-tray` carried slanted, invented characters meant
+  to be unreadable. They read as mirrored Latin, runes or handwriting, and both clips had to be drawn again.
+- **Lesson:** make unreadable text from plain upright strokes and dots, one weight, on straight baselines at one pitch, as in
+  `code-line-flagged`. Look at it at 200% before the still is shown.

@@ -1,0 +1,34 @@
+{
+  "slug": "log-lines-monitor",
+  "key": "log rows scrolling on a server-room monitor, one row gold",
+  "says": "Every action leaves a line in the log; one of them matters.",
+  "topics": [
+    "audit logs and traceability",
+    "monitoring AI systems in production",
+    "security incidents and detection",
+    "compliance and record keeping",
+    "AI agents and what they did",
+    "server operations and outages"
+  ],
+  "avoid": "A named company's real log, product or breach shown as if this were it; a line about writing or reviewing source code; a line quoting what a log entry says (the marks are unreadable); a claim that the flagged entry is an attack or is resolved (the picture only shows it marked); a line about people at work or a whole data hall.",
+  "also": [
+    "log entries scrolling on a monitor in a server room",
+    "audit log code scrolling on a monitor",
+    "system log on a server rack console screen"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 163,
+  "sec_per_frame_1080_note": "Measured 2026-12-24, frame 8, --threads 4, under the shared render lock on the 4-core machine (162.6 s; 168.9 s for a near-identical version). 960x540 at 16 samples: 13 to 15 s.",
+  "version": 2,
+  "colours": [
+    "dark worn steel",
+    "slate blue-black screen",
+    "#D3D8DA",
+    "muted steel blue and grey-green marks",
+    "#E3B23C (one row only)",
+    "warm white"
+  ]
+}
