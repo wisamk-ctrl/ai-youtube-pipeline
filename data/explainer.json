@@ -34,6 +34,21 @@
    "at": "2026-12-13T18:31+00:00",
    "title": "OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model",
    "skipped": true
+  },
+  "2026-W52:s303d": {
+   "at": "2026-12-25T14:49+00:00",
+   "title": "SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia",
+   "skipped": true
+  },
+  "2026-W52:s310a": {
+   "at": "2026-12-25T14:49+00:00",
+   "title": "Claude Code releases v2.1.354",
+   "week": "2026-12-25-exp-claude-code-data-retention-en"
+  },
+  "2026-W52:s501c": {
+   "at": "2026-12-25T14:49+00:00",
+   "title": "Who watches the AI agents? OpenAI halts an experimental agent, and METR questions oversight of Anthropic’s internal agents",
+   "week": "2026-12-25-exp-openai-insider-agent-controls-en"
   }
  }
 }

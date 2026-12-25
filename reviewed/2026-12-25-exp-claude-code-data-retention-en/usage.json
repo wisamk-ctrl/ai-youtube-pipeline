@@ -1,0 +1,115 @@
+{
+ "models": {
+  "claude-opus-5-5": {
+   "calls": 5,
+   "input": 24883,
+   "output": 10166
+  },
+  "claude-sonnet-5-5": {
+   "calls": 3,
+   "input": 5686,
+   "output": 707
+  }
+ },
+ "steps": {
+  "breaking_draft": {
+   "calls": 4,
+   "input": 22687,
+   "output": 9219,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cost_usd": 0.2751
+  },
+  "breaking_check": {
+   "calls": 3,
+   "input": 5686,
+   "output": 707,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cost_usd": 0.0184
+  },
+  "second_look": {
+   "calls": 1,
+   "input": 2196,
+   "output": 947,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cost_usd": 0.0277
+  }
+ },
+ "calls": [
+  {
+   "step": "breaking_draft",
+   "model": "claude-opus-5-5",
+   "input": 5700,
+   "output": 2258,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "breaking_draft",
+   "model": "claude-opus-5-5",
+   "input": 5738,
+   "output": 2601,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "breaking_check",
+   "model": "claude-sonnet-5-5",
+   "input": 1980,
+   "output": 88,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "breaking_draft",
+   "model": "claude-opus-5-5",
+   "input": 5531,
+   "output": 2062,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "breaking_check",
+   "model": "claude-sonnet-5-5",
+   "input": 1851,
+   "output": 607,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "breaking_draft",
+   "model": "claude-opus-5-5",
+   "input": 5718,
+   "output": 2298,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "breaking_check",
+   "model": "claude-sonnet-5-5",
+   "input": 1855,
+   "output": 12,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "second_look",
+   "model": "claude-opus-5-5",
+   "input": 2196,
+   "output": 947,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  }
+ ],
+ "cost_usd": 0.32
+}

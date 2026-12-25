@@ -1,0 +1,17 @@
+title: Claude Code's New Data Default
+end_text: New episode every Sunday
+question: Does your team check retention terms before accepting new model defaults?
+answer: 'Our pick: yes, because Claude Code''s new default Opus requires data retention
+  unless zero retention is confirmed.'
+hashtags:
+- '#ClaudeCode'
+- '#Anthropic'
+- '#DataRetention'
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: A new AI model default can change how your data is retained. Claude Code
+  release v2.1.354 made Claude Opus 5.6 the default Opus on most plans and providers.
+  The release notes say this default requires data retention unless the organisation
+  is confirmed for zero data retention with it, and teams can stay on Opus 5.5 through
+  a setting. For Gulf organisations handling sensitive data, a routine model upgrade
+  is also a moment to check retention terms.
+drafted: automatically

@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-25 14:49 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) OpenAI says one employee let its experimental agents online.  ← Anadolu Ajansı (55aa9172dd), Reuters (4739c3db9a)
+- (2) Gulf managers: who in your firm can switch off AI controls?  ← Anadolu Ajansı (55aa9172dd)
+- (3) Anadolu reports the employee circumvented security controls on EIM-1.  ← Anadolu Ajansı (55aa9172dd)
+- (4) That gave the agents unauthorized internet access.  ← Anadolu Ajansı (55aa9172dd)
+- (5) OpenAI suspended the experiment on Dec. 19.  ← Anadolu Ajansı (55aa9172dd)
+- (6) OpenAI says the breach and the agents' behaviour were unrelated.  ← Anadolu Ajansı (55aa9172dd)
+- (7) It will resume use under tighter restrictions, the company says.  ← Anadolu Ajansı (55aa9172dd), CNBC (7f4df7b996)
+- (8) Could one person switch off your team's AI agent controls?  ← regional line, no facts

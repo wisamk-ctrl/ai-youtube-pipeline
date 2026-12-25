@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-25 14:49 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Claude Code's new default Opus requires data retention, with one exception.  ← GitHub · anthropics/claude-code (048c2f4d81)
+- (2) The exception: organisations confirmed for zero data retention with that model.  ← GitHub · anthropics/claude-code (048c2f4d81)
+- (3) Release v2.1.354 made Claude Opus 5.6 the default Opus on most plans.  ← GitHub · anthropics/claude-code (048c2f4d81)
+- (4) To stay on Opus 5.5, the notes point to one environment setting.  ← GitHub · anthropics/claude-code (048c2f4d81)
+- (5) On Enterprise plans, Opus 5.6 starts switched off until an admin allows it.  ← GitHub · anthropics/claude-code (048c2f4d81)
+- (6) So a default change can change data retention too.  ← GitHub · anthropics/claude-code (048c2f4d81)
+- (7) Gulf managers: does your team check retention terms before accepting new defaults?  ← regional line, no facts
