@@ -27,7 +27,7 @@ Role: awareness and pulling viewers to YouTube. TikTok's per-view pay is not ope
 |---|---|---|
 | No "Full episode on YouTube" line in the caption; the link stays in the bio | review 2026-12-14 (launch posts with it: 0-2 views) | `social.per_platform.tiktok.more` |
 | Tags: the Short's company tag, then #AI #CyberSecurity #UAE #Dubai (Arabic: the Arabic set), 5 at most | review 2026-12-14 | `per_platform.tiktok.hashtags_*` |
-| 17:00 Dubai slot; at most one TikTok post per 20 h | review 2026-12-14 (both ~1K-view breakouts went out around 17:00) | `per_platform.tiktok.hour_utc`, `min_gap_hours` |
+| 17:00-23:00 Dubai only, 3 h apart (two a day at most), newest English first; the Arabic version a day after its English one. The 20 h gap of the other platforms does not apply | founder 2026-12-25 (17:00: review 2026-12-14, both ~1K-view breakouts went out around then) | `per_platform.tiktok.hour_utc`, `until_hour_utc`, `min_gap_hours`, `own_spacing` |
 | Every topic goes to TikTok again from 25 Dec (security and money only, 16-24 Dec) | founder 2026-12-25: the rule skipped 5 stories in a row and nothing was posted after 19 Dec | `per_platform.tiktok.topics_until`, `social.topic_words` |
 | Every post is logged and read 72 h after posting | review 2026-12-14 | `data/tiktok_tests.csv`, `scripts/tiktok_tracker.py` |
 

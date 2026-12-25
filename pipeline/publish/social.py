@@ -1012,15 +1012,26 @@ def story_key(entry_id: str) -> str:
     return re.sub(r"-(en|ar)(?=#|$)", "", entry_id)
 
 
-def last_posted(e: dict[str, Any]) -> datetime | None:
-    ats = [_ts(r["at"]) for r in e.get("posts", {}).values() if r.get("status") == "posted" and r.get("at")]
+def _posted_at(e: dict[str, Any], skip: set[str] | frozenset[str]) -> list[datetime]:
+    return [_ts(r["at"]) for p, r in e.get("posts", {}).items()
+            if p not in skip and r.get("status") == "posted" and r.get("at")]
+
+
+def own_spacing(s: dict[str, Any]) -> set[str]:
+    """Platforms with their own rhythm (per_platform.<p>.own_spacing, founder 2026-12-25): the shared gap does not
+    hold them, and a post there does not count towards it. platform_rule spaces them."""
+    return {p for p, r in (s.get("per_platform") or {}).items() if (r or {}).get("own_spacing")}
+
+
+def last_posted(e: dict[str, Any], skip: set[str] | frozenset[str] = frozenset()) -> datetime | None:
+    ats = _posted_at(e, skip)
     return max(ats) if ats else None
 
 
-def first_posted(e: dict[str, Any]) -> datetime | None:
+def first_posted(e: dict[str, Any], skip: set[str] | frozenset[str] = frozenset()) -> datetime | None:
     """When the clip first went out anywhere. Spacing counts from here: a platform that catches up later (approved
     later, or retried) must not restart the gap (founder 2026-12-14)."""
-    ats = [_ts(r["at"]) for r in e.get("posts", {}).values() if r.get("status") == "posted" and r.get("at")]
+    ats = _posted_at(e, skip)
     return min(ats) if ats else None
 
 
@@ -1028,13 +1039,14 @@ def spacing_ok(e: dict[str, Any], queue: list[dict[str, Any]], now: datetime, s:
     """Empty when `e` may go out now; else why it waits (Instagram review 2026-12-13: three Reels in eight minutes
     on 3 Dec drew 120, 7 and 6 views). At most one clip per `min_gap_hours` across the queue, and the other
     language's version of the same story at least `twin_gap_hours` after the first. An entry already out on a
-    platform is never held: its other platforms finish."""
-    if last_posted(e):
+    platform is never held: its other platforms finish. Platforms with own_spacing are left out of all of it."""
+    own = own_spacing(s)
+    if last_posted(e, own):
         return ""
     gap, twin = float(s.get("min_gap_hours", 20)), float(s.get("twin_gap_hours", 24))
     key = story_key(e["id"])
     for x in queue:
-        at = first_posted(x) if x is not e else None
+        at = first_posted(x, own) if x is not e else None
         if not at:
             continue
         if now - at < timedelta(hours=gap):
@@ -1090,8 +1102,10 @@ def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: d
                   s: dict[str, Any]) -> tuple[str, str]:
     """A platform's own rules (social.per_platform.<p>) for one clip: ("skip", why), ("wait", why) or ("", "").
     topics + topics_until: while the tests run, only those topics go there; hour_utc: not before that hour on or
-    after the clip's due day; min_gap_hours: that far after the platform's last post; max_per_24h: at most that many
-    uploads in any 24 h, the episodes of data/releases.json included."""
+    after the clip's due day; until_hour_utc: with it, only between the two hours on any day; min_gap_hours: that far
+    after the platform's last post; own_spacing: the shared gap does not apply there, so the story's other language is
+    kept twin_gap_hours apart here; max_per_24h: at most that many uploads in any 24 h, the episodes of
+    data/releases.json included."""
     pp = (s.get("per_platform") or {}).get(p) or {}
     if not pp:
         return "", ""
@@ -1107,6 +1121,14 @@ def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: d
             slot += timedelta(days=1)
         if now < slot:
             return "wait", f"{p} slot {slot:%a %H:%M} UTC"
+        if pp.get("until_hour_utc") is not None and not int(pp["hour_utc"]) <= now.hour < int(pp["until_hour_utc"]):
+            return "wait", f"{p} posts between {pp['hour_utc']}:00 and {pp['until_hour_utc']}:00 UTC"
+    if pp.get("own_spacing"):
+        twin, mine = float(s.get("twin_gap_hours", 24)), first_posted(e)
+        for x in queue:
+            at = first_posted(x) if x is not e and story_key(x["id"]) == story_key(e["id"]) else None
+            if at and (not mine or at < mine) and now - at < timedelta(hours=twin):
+                return "wait", f"its other-language version went out {at:%a %H:%M} UTC; {twin:g} h apart"
     if pp.get("min_gap_hours"):
         gap = timedelta(hours=float(pp["min_gap_hours"]))
         for x in queue:
@@ -1147,10 +1169,10 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
             if e.get("held") != held:
                 lines.append(f"⏸️ {e['id']}: waits, {held}")
             e["held"] = held
-            continue
-        e.pop("held", None)
+        else:
+            e.pop("held", None)
         # "unconfirmed": the platform may already show it, so only a person decides whether to send it again.
-        waiting = [p for p, r in e["posts"].items() if r.get("status") not in DONE]
+        waiting = [p for p, r in e["posts"].items() if r.get("status") not in DONE and (not held or p in own_spacing(s))]
         # A platform with no poster this run (secrets missing, or its token failed) is said, on the run and on
         # the entry, instead of being passed over: it stays queued and the run still passes.
         for p in waiting:
