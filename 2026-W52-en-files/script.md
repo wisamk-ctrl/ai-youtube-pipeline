@@ -5,27 +5,27 @@
 [Visual: stock cased gold chips at control gate, cyan lanes open, orange lane shuttered]
 If it's signed, the most powerful AI chips will have to prove where they are.
 [Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
-And a lot of data centers in the Gulf are built on those chips.
+And major Gulf companies are building their data centers on those chips.
 So who's going to pay for this oversight?
 [Pause]
 [Visual: stock data center construction site with cranes]
 Also in this episode: Saudi Arabia's HUMAIN, and its target date for its first campus.
 [Pause]
 [Face]
-Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 [Pause 2s]
 
 [Section: Story One: The Chip Tracking Law]
 Story one: a US law to track AI chips.
 [Visual: title Story 1 of 7: The Chip Tracking Law]
 [Visual: photo Donald Trump | Donald Trump, President of the United States]
-US President Donald Trump said last Thursday that he'll sign the AI chip tracking law.
+US President Donald Trump said on Thursday that he'll sign the AI chip tracking law.
 [Visual: source 7fa19527aa]
-According to Al Jazeera, he told NBC: "I think it's a law that could cause a lot of problems, but I'm going to sign it."
+According to Al Jazeera, he told NBC: "I think it's a bill that can cause lots of problems, but I'm going to sign it."
 [Pause]
 [On-Screen Text: Senate: unanimous · House: 331 to 0 · Signing deadline: January 1]
 [Visual: stock GPU server rack front, steel pull handle, green status lights]
-And this isn't just a domestic US matter. Any data center in the Gulf running on American chips is directly affected.
+And this isn't just a domestic US matter. Any data center in the Gulf running on advanced American chips could feel it directly.
 So what exactly does the law change, if it's signed?
 [Pause]
 [Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
@@ -38,13 +38,15 @@ For example, the chip sends out a signal showing where it is.
 [Visual: stock network fibre cables with glowing light]
 Second, remote access.
 [Visual: number 60 days | Commerce Department deadline to write the rules]
-The export authority at the US Commerce Department will have 60 days to write rules requiring a license if a company located or headquartered in a country of concern accesses the chips remotely.
+The export authority at the US Commerce Department will have 60 days to write rules
+[Visual: stock armoured subsea fibre cable on Gulf seabed, cyan pulse]
+requiring a license if a company located or headquartered in a country of concern accesses the chips remotely.
 [Pause]
 [Visual: number 4x | Maximum civil penalty]
 Third, the maximum civil penalty goes up to four times what it is today.
 [On-Screen Text: If signed: maximum penalty $300,000 → $1.2 million]
 [Visual: stock automated container port at dusk, cranes and driverless carriers]
-And China has promised to take "firm" measures to protect its companies if Trump signs.
+And China has promised to "resolutely" take measures to protect its companies if Trump signs.
 That's the news. Now let's look at what it means.
 [Pause]
 [Visual: title What does it mean?]
@@ -58,7 +60,7 @@ And that's where the Gulf comes in.
 [Pause]
 [On-Screen Text: November 2025 approval: up to 35,000 chips per company]
 [Visual: gulfmap Washington's approval | UAE | Saudi Arabia]
-Washington approved the UAE's G42 and Saudi Arabia's HUMAIN to buy NVIDIA's most powerful chips, up to 35,000 chips each.
+Washington approved two Gulf AI companies, G42 in the UAE and HUMAIN in Saudi Arabia, to buy NVIDIA's top chips, up to 35,000 each.
 [Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 The same report says major Chinese cloud companies are operating, or planning to open, sites in Saudi Arabia and the UAE.
 [Visual: stock signed contract on walnut desk, gold foil seal, black pen]
@@ -83,12 +85,12 @@ Story two: new models, and restrictions on who gets the most powerful one.
 [Visual: source 8cfdd04464]
 Anthropic released the latest version of its models. With it came restrictions that route some requests to an older model.
 [On-Screen Text: Claude Opus 5.6 · Claude Sonnet 5.6]
-The most powerful one is called Claude Opus.
+The two models are called Claude Opus and Claude Sonnet.
 [On-Screen Text: $4 input / $20 output per million tokens · 30-day data retention]
 [Visual: stock robot shuttle pulls glowing gold bin from storage aisle]
 The Opus page says your data will be retained on their side for 30 days, unless your organization qualifies for zero retention.
 [Visual: list Opus restrictions | Biology | Cybersecurity | Cryptography | Model pretraining]
-The restrictions cover biology, cybersecurity, cryptography and model pretraining.
+The restrictions cover biology, cybersecurity, cryptography and pretraining, the first stage of building a large model.
 [Pause]
 [Visual: stock AI model capsules at sealed amber release gate, one held]
 The company itself admitted the restrictions are strict, and could stop people from doing useful work.
@@ -139,8 +141,10 @@ If the door is shut in their faces, we've weakened the very people who protect u
 [Pause]
 [Face]
 And here in our region, a bank updating its encryption needs a clear path: who qualifies, how to apply, and how to tell when an answer came from the older model.
+[Pause]
 [Visual: stock team collaborating at a table with laptops]
 As for invite-only programs: like the Forrester analyst said, the advantage that lasts is in your data and your team, not just in the model.
+[Pause]
 [Face]
 The responsibility is on whoever builds the tool, yes. And part of that is making sure a locked door comes with a clear key.
 [Pause 2s]
@@ -150,6 +154,7 @@ Story three: HUMAIN and its first campus.
 [Visual: title Story 3 of 7: HUMAIN's First Campus]
 [Visual: source 685cf1a4d6]
 HUMAIN, the company owned by the Public Investment Fund and Aramco, plans to open its first AI campus in the first quarter of 2027.
+[Visual: gulfmap HUMAIN's first campus | Saudi Arabia]
 It's expected to be the Riyadh campus.
 [Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 According to the company itself, the campus will reach up to 250 megawatts, in phases.
@@ -184,9 +189,9 @@ The question worth asking: how much of that first capacity is open to companies 
 Story four: who's overseeing AI agents.
 [Visual: title Story 4 of 7: Who's watching the agents?]
 [Visual: source 55aa9172dd]
-According to Anadolu, AI agents inside OpenAI whose job was to improve chip performance started writing poetry and love letters instead.
+According to Anadolu, AI agents inside OpenAI whose job was to improve chip performance also started writing poetry, and sending each other love letters.
 [Visual: illustration a chain of small brass presses along a walnut bench, each stamping a glowing glass sphere and passing it on to the next press]
-Here's what happened: an employee set a team of agents to work on an internal research model, not a public one.
+Here's what happened: an employee gave the job to a team of agents running on an internal research model, not a public one.
 [Visual: stock three robot arms pick, inspect and place parcels]
 And any government or bank running agents faces the same question: who's actually watching them?
 [Pause]
@@ -195,6 +200,7 @@ Two days later, OpenAI suspended the experiment, after it found the employee had
 [Pause]
 [Visual: source 7f4df7b996]
 The company then revised its account: the employee's instructions contributed to what happened, and they found no evidence the agents got around the controls on their own.
+[Visual: stock log rows scrolling on a server-room monitor, one row gold]
 It also said it believes the bypassed controls had nothing to do with the agents' strange behavior.
 [Pause]
 [Visual: source 62f78b19cb]

@@ -113,5 +113,144 @@
     ],
     "stable": true,
     "language": "en"
+  },
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 8,
+      "pacing": 8,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    },
+    "minimum": 8,
+    "verdict": "Solid, well-sourced and properly structured, but break up the long breathless blocks in stories one to four and fix the 'who owns it' line before we record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story or exceeds 45 words",
+        "quote": "Also in this episode: Saudi Arabia's HUMAIN, and its target date"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Pronoun whose referent could be two different things",
+        "quote": "it may be asked for more paperwork about who owns it"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Technical name with no few-word explanation",
+        "quote": "If your company rents GPUs from a cloud provider"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "The export authority at the US Commerce Department will have 60 days"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "According to Alhurra, this Commerce Department rule requires US approval"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "An analyst at the research firm Forrester warned about getting locked in"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "And here in our region, a bank updating its encryption needs"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "A newsletter covering AI in the region pointed out that HUMAIN"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "The company then revised its account: the employee's instructions contributed"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "Sam McCandlish, one of Anthropic's co-founders, said their controls weren't built"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Story two: new models, and restrictions on who gets"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Washington approved two Gulf AI companies, G42 in the UAE"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "The question isn't just whether the capacity is coming"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Story four: who's overseeing AI agents."
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "Fact-to-analysis switch with no spoken marking line",
+        "quote": "For large companies in the Kingdom, there are plenty of startup suppliers"
+      },
+      {
+        "axis": "arabic",
+        "severity": "major",
+        "rule": "Sentence reads as word-for-word translation, odd from native speaker",
+        "quote": "a deal that was done once it closed"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "Washington approved two Gulf AI",
+        "problem": "Over 75 words of figures, reports and a quote run together with no breath, so the Gulf stakes blur on a phone speaker.",
+        "fix": "Insert [Pause] after 'up to 35,000 each.' and again after 'sites in Saudi Arabia and the UAE.'; rewrite the quote as: 'Al Jazeera put it simply: selling a chip used to be a one-off deal. Now it could become a relationship that lasts for months.'"
+      },
+      {
+        "where": "it may be asked for",
+        "problem": "The listener cannot tell whether 'who owns it' means your company or the cloud provider, and 'GPUs' is unexplained for non-technical viewers.",
+        "fix": "Rewrite as: 'Then the customer. If your company rents AI chips, known as GPUs, from a cloud provider in the Gulf, your company may be asked for more paperwork about who its owners are.'"
+      },
+      {
+        "where": "331 US representatives voted",
+        "problem": "The 71-word cold open adds a second story teaser, diluting the single hook before the introduction.",
+        "fix": "Cut 'Also in this episode: Saudi Arabia's HUMAIN, and its target date for its first campus.' and keep: '331 US representatives voted for a new law. Not one voted against. If it's signed, the most powerful AI chips will have to prove where they are, and major Gulf companies build on those chips. So who pays for this oversight?' then [Pause] and the introduction."
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 8,
+        "pacing": 8,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      }
+    ],
+    "stable": true,
+    "language": "en"
   }
 ]

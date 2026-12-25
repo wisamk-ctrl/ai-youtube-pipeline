@@ -155,27 +155,26 @@
   "quick_fire_item_ids": [],
   "thumbnail_text_ar": "من يدفع ثمن تتبّع الرقائق؟",
   "thumbnail_text_b_ar": "الكونغرس يريد أن يعرف: أين الرقائق؟",
-  "release_at": "2026-12-27T14:00:00Z",
+  "release_at": "2026-12-27T13:00:00Z",
   "hashtags": [
-    "#الذكاء_الاصطناعي",
-    "#رقائق_الذكاء_الاصطناعي",
-    "#الخليج",
-    "#ذكاء_اصطناعي",
-    "#إنفيديا",
-    "#هيوماين",
-    "#السعودية",
-    "#الامارات",
-    "#تكنولوجيا",
-    "#تقنية"
+    "#AI",
+    "#AIChips",
+    "#Gulf",
+    "#NVIDIA",
+    "#Anthropic",
+    "#OpenAI",
+    "#HUMAIN",
+    "#AINews",
+    "#AIAgents"
   ],
-  "hashtag_limit": 10,
+  "hashtag_limit": 9,
   "linkedin_post_ar": "331 صوتاً مقابل صفر: أقرّ مجلس النواب الأمريكي قانوناً لتتبّع أقوى رقائق الذكاء الاصطناعي، وكثير من مراكز البيانات في الخليج مبنية عليها.\n\nحلقة هذا الأسبوع من «أسبوع الذكاء الاصطناعي»، بصوتي: ماذا يعني القانون لمشغّلي مراكز البيانات وزبائنهم في منطقتنا، ومن يحصل على أقوى النماذج بعد قيود أنثروبيك الجديدة وبرنامج أوبن إيه آي المتاح بالدعوة فقط، وموعد هيوماين المستهدف لأول مجمّع لها، ومن يراقب الوكلاء الأذكياء داخل الشركات.\n\nالسؤال الذي يجمع الحلقة: من يدفع ثمن هذه الرقابة؟\n\nالحلقة على يوتيوب: {url}\n\nيقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.\n\n#الذكاء_الاصطناعي #رقائق_الذكاء_الاصطناعي #الخليج",
   "language": "en",
   "translated_from": "2026-W52",
   "episode_title_en": "US Chip Tracking Law Passes 331-0; HUMAIN Campus Set for 2027",
   "description_en": "The US House voted 331 to 0 for a law to track advanced AI chips, which could affect Gulf data centers built on American chips. This episode also covers HUMAIN's first AI campus, planned for Q1 2027, new model restrictions, oversight of AI agents, and Saudi AI startup funding.",
-  "thumbnail_text_en": "Chip Tracking / HUMAIN 2027",
-  "thumbnail_text_b_en": "House Votes 331-0",
+  "thumbnail_text_en": "Who pays to track AI chips?",
+  "thumbnail_text_b_en": "Congress wants to know: Where are the chips?",
   "title_options_en": [
     "US Chip Tracking Law Passes 331-0; HUMAIN Campus Set for 2027",
     "US Chip Tracking Law: What It Means for Gulf Data Centers",
@@ -259,5 +258,6 @@
         "#Inception42"
       ]
     }
-  ]
+  ],
+  "linkedin_post_en": "331 votes to 0: the US House passed a bill to track the most powerful AI chips, and many Gulf data centres are built on them.\n\nNew episode of AI This Week: what the bill could mean for data centre operators and their customers in our region, who gets the strongest AI models after Anthropic's new restrictions and OpenAI's invitation-only programme, HUMAIN's target for its first AI campus, and who is watching the AI agents inside companies.\n\nThe question running through the episode: who pays for all this oversight?\n\nFull episode on YouTube: {url}\n\nPresented by my AI digital twin, with my consent. Informational only, not financial advice.\n\n#AI #AIChips #Gulf"
 }
