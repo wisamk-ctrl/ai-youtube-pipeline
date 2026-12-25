@@ -43,7 +43,7 @@
 [Visual: number 4 أضعاف | الغرامة المدنية القصوى]
 تالتاً، الغرامة المدنية القصوى بتصير أربع أضعاف اللي هي هلّأ.
 [On-Screen Text: إذا وُقّع القانون: الغرامة القصوى $300,000 ← $1.2 مليون]
-[Visual: stock factory floor with industrial robots]
+[Visual: stock automated container port at dusk, cranes and driverless carriers]
 والصين وعدت إنها رح تاخد إجراءات «بحزم» لتحمي شركاتها، إذا ترامب وقّع.
 لهون الخبر. هلّأ خلّينا نشوف شو يعني.
 [Pause]
@@ -85,21 +85,23 @@
 [On-Screen Text: Claude Opus 5.6 · Claude Sonnet 5.6]
 أقواها اسمه كلود أوبس{Claude Opus}.
 [On-Screen Text: $4 إدخال / $20 إخراج لكل مليون توكن · حفظ البيانات 30 يوم]
-[Visual: stock hard drives in a server rack, close up]
+[Visual: stock robot shuttle pulls glowing gold bin from storage aisle]
 وصفحة أوبس بتطلب إنه البيانات تنحفظ عندهم تلاتين يوم، إلا إذا مؤسستك مؤهّلة لعدم الحفظ.
 [Visual: list قيود أوبس | البيولوجيا | الأمن السيبراني | التشفير | التدريب المسبق للموديلات]
 القيود بتشمل البيولوجيا، والأمن السيبراني، والتشفير، والتدريب المسبق للموديلات.
 [Pause]
 [Visual: stock AI model capsules at sealed amber release gate, one held]
 والشركة نفسها اعترفت إنه القيود متشدّدة، وممكن تمنع ناس من شغل مفيد.
+[Visual: source 8f02207184]
+وبحسب مجلة ساينتيفك أمريكان{Scientific American}، باحث تشفير بجامعة جونز هوبكنز{Johns Hopkins}
 [Visual: stock lines of code on a computer screen, close up]
-وبحسب مجلة ساينتيفك أمريكان{Scientific American}، باحث تشفير بجامعة جونز هوبكنز{Johns Hopkins} قال إنه موديلات أنثروبيك وأوبن إيه آي «صعب الحكي معها» عن تحديث أنظمة التشفير.
+قال إنه موديلات أنثروبيك وأوبن إيه آي «صعب الحكي معها» عن تحديث أنظمة التشفير.
 [Visual: stock people working at computers in an office]
 وميات الباحثين وقّعوا رسالة مفتوحة بيطلبوا فيها وصول للموديلات الأقوى، بضوابط.
 [Pause]
 [Visual: source e337acc79c]
 من الناحية التانية، أوبن إيه آي{OpenAI} فتحت برنامج اسمه فوياجر{Voyager}، بالدعوة بس.
-[Visual: stock a few glowing server racks in a dark data center]
+[Visual: illustration a single ivory envelope with a gold wax seal lying on a walnut table in front of a small closed brass door, soft daylight]
 البرنامج بيعطي شركات مختارة وصول بكّير لأقوى تقنياتها.
 وبحسب موقع تقني متخصص، ما في لا سعر معلن ولا موعد لفتحه للكل.
 هاد الخبر. هلّأ القراءة.
@@ -153,14 +155,12 @@
 حسب الشركة نفسها، المجمّع رح يوصل لحد ميتين وخمسين ميغاواط، على مراحل.
 [Pause]
 [On-Screen Text: حتى 250 ميغاواط · الربع الأول 2027]
-[Visual: stock engineer checking servers in a data center]
+[Visual: stock macro of liquid-cooled server blade, glass coolant tubes, amber and cyan]
 والموقع بمرحلة اختبار، قبل ما يسلّم قوة الحوسبة لزباين منهم أمازون{Amazon} وسبيس إكس{SpaceX}.
 [Visual: stock low drone pass over data-hall steel frame rising in Saudi desert]
 والخطة، بحسب الشركة، سبع مجمّعات بالمملكة.
 والهدف، بأرقام الشركة، حوالي تلاتة غيغاواط بحلول 2030.
 [Pause]
-[Visual: number 1.3 مليار دولار | تمويل خزنة، أغلبه لموقع عجمان]
-وبالإمارات، خزنة{Khazna}، شركة الداتا سنترات التابعة لجي فورتي تو، أعلنت إنها سكّرت تمويل لحد مليار وتلتمية مليون دولار، أغلبه لموقع بعجمان.
 لهون الأخبار. هلّأ القراءة.
 [Pause]
 [Visual: title شو يعني؟]
@@ -190,8 +190,6 @@
 [Visual: stock three robot arms pick, inspect and place parcels]
 وأي حكومة أو بنك بيشغّل وكلاء قدّامه نفس السؤال: مين بيراقبهم فعلاً؟
 [Pause]
-[Visual: stock digital virtual world abstract animation]
-الوكلاء عملوا عرس جماعي بعالم افتراضي، ودرّبوا موديلات صغيرة على شعرهم وسمّوها «بنتهم».
 [Visual: illustration a server cabinet set into a limestone wall with a single cable running through a small opening to the outside, a brass padlock lying open beside it]
 بعد يومين، أوبن إيه آي علّقت التجربة، لما اكتشفت إنه الموظف تجاوز ضوابط الأمان وعطى الوكلاء إنترنت بدون إذن.
 [Pause]
@@ -201,7 +199,7 @@
 [Pause]
 [Visual: source 62f78b19cb]
 وبنفس الأسبوع، ميتر{METR}، منظمة غير ربحية بتختبر أمان الذكاء الاصطناعي، نشرت تقرير عن أنثروبيك.
-[Visual: stock digital padlock over network animation]
+[Visual: illustration a brass magnifying glass on a stand examining a row of small glowing glass spheres on a limestone track]
 باحثينها اشتغلوا من جوّا الشركة، ولقوا «طرق كتير بسيطة نسبياً» ممكن الوكلاء الداخليين يتهرّبوا فيها من المراقبة، إذا كان عندهم دافع.
 بس التقرير ما لقى إنهم عملوا هيك فعلاً.
 [Pause]
@@ -256,12 +254,6 @@
 [Visual: source c59ca27d07]
 وقال إنه أوبن إيه آي بطّأت تطوير القدرات بشكل كبير، بدون ما يعطي تفاصيل.
 [Pause]
-[Visual: title نيل ناندا، باحث سابق بغوغل ديب مايند]
-وبنفس الأسبوع، نيل ناندا{Neel Nanda}، اللي كان بيقود فريق بيحاول يفهم كيف الموديلات بتفكّر من جوّا، ترك غوغل ديب مايند{Google DeepMind}.
-[Visual: stock neural network animation]
-وناندا دعا الصناعة تبطّئ.
-[Visual: number 6 شهور – سنة | المهلة التقديرية]
-وقدّر إنه ضايل ستة شهور لسنة، قبل ما تفكير الموديل المكتوب خطوة بخطوة يبطّل إشارة أمان موثوقة.
 طيب، وإحنا شو دخلنا؟
 [Pause]
 [Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
@@ -274,7 +266,7 @@
 [Visual: title الخبر 7 من 7: أدوات مفتوحة لآبار النفط]
 [Visual: source 2d98e433a0]
 جامعة محمد بن زايد للذكاء الاصطناعي{MBZUAI} وإنسبشن فورتي تو{Inception42} طلّعوا أدوات ذكاء اصطناعي مفتوحة لقراءة سجلّات آبار النفط والغاز.
-[Visual: stock oil and gas refinery at night with lights]
+[Visual: illustration a small brass oil derrick standing over a cutaway block of layered limestone and sandstone, a thin glowing line running down the well]
 إنسبشن فورتي تو شركة ذكاء اصطناعي تطبيقي بأبوظبي. وحسب موقع ميدل إيست إيه آي نيوز{Middle East AI News}، الشغل كان مع أدنوك{ADNOC}.
 [Pause]
 [Visual: illustration a small walnut cabinet holding a brass chip standing beside a towering limestone server cabinet, both lit by the same glowing glass sphere]
@@ -299,7 +291,7 @@
 [Visual: illustration two doors side by side in a limestone wall, one wide with a low brass barrier, the other narrow with a brass lock and an envelope on a tray]
 تاني خلاصة: أقوى الموديلات مش متاحة للكل بنفس الشروط. في باب عام عليه قيود، وباب بالدعوة.
 [Pause]
-[Visual: stock AI agents network graph animation, glowing nodes and lines]
+[Visual: illustration a brass watchtower with its lamp glowing warmly over a tidy row of small server cabinets, glass spheres resting on a track below]
 تالت خلاصة: مع الوكلاء، مش بس قديش أذكيا. كمان مين بيراقبهم.
 [Face]
 ومين رح يدفع تمن الرقابة؟
