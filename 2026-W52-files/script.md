@@ -59,7 +59,7 @@
 [On-Screen Text: موافقة تشرين الثاني 2025: حتى 35,000 شريحة لكل شركة]
 [Visual: gulfmap موافقة واشنطن | الإمارات | السعودية]
 واشنطن وافقت لجي فورتي تو{G42} الإماراتية وهيوماين السعودية يشتروا من أقوى شرائح إنفيديا{NVIDIA}، لحد خمسة وتلاتين ألف شريحة لكل وحدة.
-[Visual: stock cloud data center building exterior at night]
+[Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 ونفس التقرير بيقول إنه شركات كلاود صينية كبيرة شغّالة أو ناوية تفتح مواقع بالسعودية والإمارات.
 [Visual: stock signed contract on walnut desk, gold foil seal, black pen]
 والجزيرة لخّصتها هيك: بيعة الشريحة كانت صفقة بتخلص، وهلّأ ممكن تصير علاقة بتطوّل شهور.
@@ -74,12 +74,12 @@
 [Face]
 وهاد هو خيط الحلقة كلها: السيطرة. مين بيستخدم الشرائح، ومين بياخد أقوى الموديلات، ومين بيراقب الوكلاء.
 سؤال بيستاهل ينسأل لمزوّد الكلاود: كيف رح تتعاملوا مع فحص موقع الشرائح ورخص الوصول من بعيد؟
+[Visual: title الخبر 2 من 7: موديلات جديدة، وأبواب بالدعوة]
 [Pause]
 [Pause 2s]
 
 [Section: الخبر التاني: موديلات جديدة وقيود]
 الخبر التاني: موديلات جديدة، وقيود على مين بياخد الأقوى.
-[Visual: title الخبر 2 من 7: موديلات جديدة، وأبواب بالدعوة]
 [Visual: source 8cfdd04464]
 أنثروبيك{Anthropic} طلّعت آخر إصدار من موديلاتها، ومعه قيود بتحوّل بعض الطلبات لموديل أقدم.
 [On-Screen Text: Claude Opus 5.6 · Claude Sonnet 5.6]
@@ -94,7 +94,7 @@
 والشركة نفسها اعترفت إنه القيود متشدّدة، وممكن تمنع ناس من شغل مفيد.
 [Visual: source 8f02207184]
 وبحسب مجلة ساينتيفك أمريكان{Scientific American}، باحث تشفير بجامعة جونز هوبكنز{Johns Hopkins}
-[Visual: stock lines of code on a computer screen, close up]
+[Visual: illustration a brass combination lock opened on a walnut workbench, its inner rings visible, fine tools laid beside it, soft daylight]
 قال إنه موديلات أنثروبيك وأوبن إيه آي «صعب الحكي معها» عن تحديث أنظمة التشفير.
 [Visual: stock people working at computers in an office]
 وميات الباحثين وقّعوا رسالة مفتوحة بيطلبوا فيها وصول للموديلات الأقوى، بضوابط.
@@ -205,7 +205,7 @@
 [Pause]
 [Visual: title سام ماكاندليش، من مؤسسي أنثروبيك]
 سام ماكاندليش{Sam McCandlish}، من مؤسسي أنثروبيك، قال إنه ضوابطهم ما انبنت لتصمد بالكامل قدّام وكلاء مصمّمين يتهرّبوا، وإنهم بيبنوا أقوى.
-[Visual: stock trainees at laptops from behind, glowing agent graph above desks]
+[Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
 وقال إنه التصرّفات اللي وصفها التقرير أبعد بكتير من أي إشي شافوه بالاستخدام الفعلي.
 هلّأ، شو يعني؟
 [Pause]
