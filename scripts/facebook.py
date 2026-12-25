@@ -56,9 +56,10 @@ def claim(key: str, r: dict) -> None:
     fp.put(LEDGER, key, r)
     if os.environ.get("GITHUB_ACTIONS") != "true":
         return
-    bot = ["-c", "user.name=weekly-roundup[bot]", "-c", "user.email=bot@users.noreply.github.com"]
+    for k, v in (("user.name", "weekly-roundup[bot]"), ("user.email", "bot@users.noreply.github.com")):
+        subprocess.run(["git", "config", k, v], cwd=ROOT, check=True)       # in the repo: push_main.sh's rebase needs it too
     subprocess.run(["git", "add", str(LEDGER)], cwd=ROOT, check=True)
-    subprocess.run(["git", *bot, "commit", "-q", "-m", f"facebook: sending {key}"], cwd=ROOT, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", f"facebook: sending {key}"], cwd=ROOT, check=True)
     if subprocess.run(["bash", "scripts/push_main.sh"], cwd=ROOT).returncode:
         subprocess.run(["git", "reset", "-q", "--hard", "HEAD~1"], cwd=ROOT, check=True)
         raise RuntimeError("could not push data/facebook.json to main")
