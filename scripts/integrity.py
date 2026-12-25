@@ -33,7 +33,8 @@ def snapshot(channel: dict, videos: list[dict]) -> dict:
             "videos": {v["id"]: v.get("snippet", {}).get("title", "") for v in videos}}
 
 
-def diff(base: dict, now: dict, known: set[str]) -> list[str]:
+def diff(base: dict, now: dict, known: set[str], still_up: set[str] = frozenset()) -> list[str]:
+    """still_up: videos missing from `now` only because the list stops at the newest 50, confirmed by still_public()."""
     out = []
     if now["title"] != base["title"]:
         out.append(f"Channel renamed: «{base['title']}» → «{now['title']}»")
@@ -45,9 +46,20 @@ def diff(base: dict, now: dict, known: set[str]) -> list[str]:
         if vid not in base["videos"] and vid not in known:
             out.append(f"Upload the pipeline did not make: «{title}» https://youtu.be/{vid}")
     for vid, title in base["videos"].items():
-        if vid not in now["videos"]:
+        if vid not in now["videos"] and vid not in still_up:
             out.append(f"Video gone (deleted or hidden): «{title}» https://youtu.be/{vid}")
     return out
+
+
+def still_public(ids: list[str], fetch) -> set[str]:
+    """The IDs that YouTube still shows as public. The upload list holds only the newest 50, so an older video drops
+    off it each time a new one goes up; without this check each of them was reported as deleted (found 2026-12-25)."""
+    up: set[str] = set()
+    for n in range(0, len(ids), 50):
+        for v in fetch(",".join(ids[n:n + 50])).get("items", []):
+            if v.get("status", {}).get("privacyStatus") == "public":
+                up.add(v["id"])
+    return up
 
 
 def known_ids(root: Path = ROOT) -> set[str]:
@@ -74,7 +86,10 @@ def main() -> int:
         STATE.write_text(json.dumps(now, ensure_ascii=False, indent=1), encoding="utf-8")
         print("Integrity: first snapshot saved")
         return 0
-    alerts = diff(json.loads(STATE.read_text(encoding="utf-8")), now, known_ids())
+    base = json.loads(STATE.read_text(encoding="utf-8"))
+    missing = [vid for vid in base["videos"] if vid not in now["videos"]]
+    up = still_public(missing, lambda ids: yt.get("videos", tok, part="status", id=ids))
+    alerts = diff(base, now, known_ids(), up)
     STATE.write_text(json.dumps(now, ensure_ascii=False, indent=1), encoding="utf-8")
     if not alerts:
         print("Integrity: no change")
