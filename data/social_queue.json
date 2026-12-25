@@ -4780,8 +4780,17 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued",
-        "note": "waits: YouTube already has 3 uploads within 24 h, episodes included"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-25T10:26:22Z",
+        "url": "https://youtube.com/shorts/drgCIgmuAgs",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "UgxRDft4A0_gCsUuV1V4AaABAg"
       },
       "instagram": {
         "status": "posted",
