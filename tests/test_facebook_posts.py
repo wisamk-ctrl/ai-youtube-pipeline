@@ -190,6 +190,9 @@ def test_the_picture_shows_the_first_story_with_a_number_else_the_question():
     q = {**DATA, "stories": DATA["stories"][:1]}
     assert fp.picture_story(q) is None and "Cloud or own servers?" in fp.picture_html(q, "en")
     assert 'dir="rtl"' in fp.picture_html(DATA, "ar")
+    long = {**DATA, "stories": [{"headline": "h", "number": "49 مليار دولار"}]}
+    assert "font-size:107px" in fp.picture_html(long, "ar") and "font-size:200px" in page_
+    assert "110px/1.4" in page_ and "white-space:nowrap" in page_        # 2026-12-25: the foil cut the hamza off أسابيع
 
 
 def test_captions_link_the_episode_and_keep_the_tag_limit():

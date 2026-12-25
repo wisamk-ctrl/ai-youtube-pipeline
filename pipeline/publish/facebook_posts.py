@@ -147,7 +147,8 @@ def picture_html(data: dict[str, Any], lang: str) -> str:
     from pipeline.publish import carousel
     ui, e, s = carousel._UI[lang], html.escape, picture_story(data)
     if s:
-        inner = (f'<div class="num big"><span class="gold">{e(s["number"])}</span></div>'
+        size = min(200, 1500 // len(s["number"]))       # one line across the picture, whatever its length
+        inner = (f'<div class="num"><span class="gold" style="font-size:{size}px">{e(s["number"])}</span></div>'
                  f'<p class="sub">{e(s.get("number_label", ""))}</p><div class="bar"></div><h2>{e(s["headline"])}</h2>')
     else:
         inner = f'<h1>{e(data.get("question", ""))}</h1><div class="bar"></div><p class="sub">{e(ui["ask"])}</p>'

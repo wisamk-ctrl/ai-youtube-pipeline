@@ -181,8 +181,8 @@ h2{{font:800 62px/1.15 {t.display};color:#FFFFFF}}
 .bar{{width:160px;height:8px;background:{t.bar}}}
 .sub{{font:500 40px/1.3 {t.body};color:{t.soft}}}
 .gold{{{t.foil_text};font-weight:800}}
-.num{{display:flex;align-items:baseline;gap:24px}}
-.num .gold{{font:800 110px/1 {t.display}}}
+.num{{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px}}
+.num .gold{{font:800 110px/1.4 {t.display};white-space:nowrap}}   /* 1.4: at 1 the foil cut Arabic letters top and bottom */
 .num small{{font:500 32px/1.25 {t.body};color:{t.soft}}}
 .part .label{{font:500 24px/1 {t.mono};letter-spacing:{'0' if rtl else '.18em'};text-transform:uppercase;
   color:{t.quiet};margin-bottom:12px}}
