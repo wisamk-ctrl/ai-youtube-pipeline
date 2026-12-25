@@ -9,6 +9,7 @@ Three stages, Arabic and English alike. Each writes `output/<week>/x10_<stage>.m
 **fix now** or **pipeline change**) and `.json`, prints it in the job log and the run summary, and comments it on the
 week's review issue (explainer weeks have none: the log is enough). Run one by hand with
 `python -m pipeline.review.x10 <script|draft|final> <week>` (`--no-model` for the code checks only).
+The script stage on an explainer edition: workflow `x10-script` (input `week`).
 
 | Stage | When (weekly.yml) | What it checks | Model |
 |---|---|---|---|
