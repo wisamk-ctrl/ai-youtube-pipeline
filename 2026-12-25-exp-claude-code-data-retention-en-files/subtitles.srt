@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:02,730
+Claude Code's new default Opus requires data
+
+2
+00:00:02,780 --> 00:00:05,030
+retention, with one exception
+
+3
+00:00:05,080 --> 00:00:07,870
+The exception: organisations confirmed for
+
+4
+00:00:07,920 --> 00:00:10,550
+zero data retention with that model
+
+5
+00:00:10,600 --> 00:00:15,530
+Release v2.1.354 made Claude Opus 5.6 the default
+
+6
+00:00:15,580 --> 00:00:17,270
+Opus on most plans
+
+7
+00:00:17,320 --> 00:00:20,590
+To stay on Opus 5.5, the notes point to one
+
+8
+00:00:20,640 --> 00:00:22,130
+environment setting
+
+9
+00:00:22,180 --> 00:00:25,270
+On Enterprise plans, Opus 5.6 starts switched
+
+10
+00:00:25,320 --> 00:00:26,950
+off until an admin allows it
+
+11
+00:00:27,000 --> 00:00:30,990
+So a default change can change data retention too
+
+12
+00:00:31,040 --> 00:00:33,330
+Gulf managers: does your team check retention
+
+13
+00:00:33,380 --> 00:00:35,150
+terms before accepting new defaults?

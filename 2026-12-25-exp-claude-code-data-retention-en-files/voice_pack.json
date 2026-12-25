@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-25-exp-claude-code-data-retention-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Claude Code's new default Opus requires data retention, with one exception. The exception: organisations confirmed for zero data retention with that model. Release v2.1.354 made Claude Opus 5.6 the default Opus on most plans. To stay on Opus 5.5, the notes point to one environment setting. On Enterprise plans, Opus 5.6 starts switched off until an admin allows it. So a default change can change data retention too. Gulf managers: does your team check retention terms before accepting new defaults?"
+    }
+  ]
+}
