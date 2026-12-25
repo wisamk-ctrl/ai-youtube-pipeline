@@ -1,0 +1,117 @@
+[
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 8,
+      "pacing": 10,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    },
+    "minimum": 8,
+    "verdict": "Solid, well-sourced and well-paced; trim the cold open to one story, explain G42 and pretraining, and add a pause in Wissam's take, then record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook exceeds 45 words (opening check: 73 words)",
+        "quote": "331 US representatives voted for a new law."
+      },
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story",
+        "quote": "Also in this episode: Saudi Arabia's HUMAIN"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Company name a non-specialist wouldn't know, unexplained",
+        "quote": "Washington approved the UAE's G42 and Saudi Arabia's HUMAIN"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Technical term with no few-word explanation",
+        "quote": "cybersecurity, cryptography and model pretraining"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "First, chipmakers will be required to build security mechanisms"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "The export authority at the US Commerce Department will have 60 days"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "An analyst at the research firm Forrester warned about getting locked"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "A newsletter covering AI in the region pointed out"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "Two days later, OpenAI suspended the experiment, after it found"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "Sam McCandlish, one of Anthropic's co-founders, said their controls weren't built"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "And here in our region, a bank updating its encryption"
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "No spoken line marking switch from fact to analysis",
+        "quote": "For large companies in the Kingdom, there are plenty"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "331 US representatives voted",
+        "problem": "The cold open runs 73 words and teases a second story, so the single hook gets diluted before the greeting.",
+        "fix": "Keep: '331 US representatives voted for a new law. Not one voted against. If it's signed, the most powerful AI chips will have to prove where they are, and many Gulf data centers run on them. So who pays for this oversight?' Then cut the HUMAIN teaser line and its visual."
+      },
+      {
+        "where": "the UAE's G42 and",
+        "problem": "Broad listeners don't know G42 and hear an unexplained name next to a figure.",
+        "fix": "Rewrite: 'Washington approved two Gulf companies, the Abu Dhabi AI group G42 and Saudi Arabia's HUMAIN, to buy NVIDIA's most powerful chips, up to 35,000 each.' Also change 'model pretraining' to 'training new AI models from scratch'."
+      },
+      {
+        "where": "And here in our region,",
+        "problem": "Wissam's closing run goes about 70 words without a breath, so the key point about a clear key blurs.",
+        "fix": "Insert [Pause] after 'came from the older model.' and again after 'not just in the model.' so the three thoughts land separately."
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 8,
+        "pacing": 10,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      }
+    ],
+    "stable": true,
+    "language": "en"
+  }
+]
