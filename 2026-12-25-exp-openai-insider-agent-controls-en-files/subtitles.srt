@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:05,190
+OpenAI says one employee let its experimental agents online
+
+2
+00:00:05,240 --> 00:00:07,510
+Gulf managers: who in your firm can switch
+
+3
+00:00:07,560 --> 00:00:09,170
+off AI controls?
+
+4
+00:00:09,220 --> 00:00:11,510
+Anadolu reports the employee circumvented security
+
+5
+00:00:11,560 --> 00:00:13,770
+controls on EIM-1
+
+6
+00:00:13,820 --> 00:00:17,210
+That gave the agents unauthorized internet access
+
+7
+00:00:17,260 --> 00:00:19,430
+OpenAI suspended the experiment on Dec
+
+8
+00:00:19,480 --> 00:00:21,350
+19
+
+9
+00:00:21,400 --> 00:00:23,770
+OpenAI says the breach and the agents' behaviour
+
+10
+00:00:23,820 --> 00:00:25,630
+were unrelated
+
+11
+00:00:25,680 --> 00:00:28,010
+It will resume use under tighter restrictions
+
+12
+00:00:28,060 --> 00:00:28,650
+the company says
+
+13
+00:00:28,700 --> 00:00:31,690
+Could one person switch off your team's AI
+
+14
+00:00:31,740 --> 00:00:32,430
+agent controls?
