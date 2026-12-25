@@ -181,6 +181,15 @@ happened, why it matters, what it means for the Gulf; then a closing page with t
 2. Actions → **carousel** → same week, action **post**: renders the PDF from the JSON and posts it, once per week.
 Arabic pages are right to left, in MSA (text on screen), with Arabic hashtags only.
 
+## Facebook Stories and picture posts (founder 2026-12-25)
+Workflow **facebook** (`scripts/facebook.py`), with its own record `data/facebook.json`. Both parts ship switched off.
+- **Stories** (`social.facebook_stories`): a Reel out on the Page goes out as a Story within a day, with the AI label.
+  Clips over 60 s are skipped. Test one: Actions → facebook → **story** with the Short's queue id (it is public).
+- **Posts** (`social.facebook_posts`): Monday's issue "Facebook posts: <week>" shows the slides and one picture in both
+  languages. Reply `facebook slides` or `facebook picture` (add `en` or `ar` for one language). They go out a day apart,
+  English first. A post with a figure that is not in the script is refused.
+- `unconfirmed` in the record: the publish call failed and the post may be live. Look at the Page; it is never resent.
+
 ## The YouTube community poll kit (founder 2026-12-07)
 YouTube gives apps no way to post on the Community tab, so every Thursday 09:31 Gulf the `community-poll` workflow
 opens an issue "Community poll: <date>" with the question (English and Arabic), four options from the week's biggest

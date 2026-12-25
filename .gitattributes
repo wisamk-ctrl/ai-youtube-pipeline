@@ -4,3 +4,4 @@ data/stock_used.json merge=jsonq
 data/photos_used.json merge=jsonq
 # data/announced.json added 2026-12-14: on 12 Dec (run 49020531419) the announce posted but its record clashed with main
 data/announced.json merge=jsonq
+data/facebook.json merge=jsonq
