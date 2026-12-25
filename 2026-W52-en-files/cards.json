@@ -1,0 +1,170 @@
+[
+  {
+    "kind": "onscreen",
+    "text": "House: 331 to 0",
+    "at": 6.28,
+    "seconds": 6.0,
+    "png": "card_01_onscreen.png"
+  },
+  {
+    "kind": "question",
+    "text": "So who's going to pay for this oversight?",
+    "at": 15.28,
+    "seconds": 4.2,
+    "png": "question_01.png"
+  },
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 19.98,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Story One: The Chip Tracking Law",
+    "at": 35.46,
+    "seconds": 161.7,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "question",
+    "text": "So what exactly does the law change, if it's signed?",
+    "at": 58.8,
+    "seconds": 5.0,
+    "png": "question_02.png"
+  },
+  {
+    "kind": "question",
+    "text": "So who pays the price?",
+    "at": 160.02,
+    "seconds": 3.0,
+    "png": "question_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Story Two: New Models and Restrictions",
+    "at": 197.96,
+    "seconds": 183.32,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "question",
+    "text": "So who's going to feel this difference here?",
+    "at": 285.72,
+    "seconds": 4.2,
+    "png": "question_04.png"
+  },
+  {
+    "kind": "question",
+    "text": "How many companies in our region have that kind of relationship?",
+    "at": 305.04,
+    "seconds": 5.4,
+    "png": "question_05.png"
+  },
+  {
+    "kind": "question",
+    "text": "And can your company qualify for zero data retention?",
+    "at": 322.26,
+    "seconds": 4.6,
+    "png": "question_06.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Story Three: HUMAIN's Campus",
+    "at": 382.08,
+    "seconds": 87.24000000000002,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Up to 250 MW · Q1 2027",
+    "at": 401.86,
+    "seconds": 6.0,
+    "png": "card_07_onscreen.png"
+  },
+  {
+    "kind": "question",
+    "text": "So what does this mean for us?",
+    "at": 445.86,
+    "seconds": 3.8000000000000003,
+    "png": "question_07.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Story Four: Oversight of AI Agents",
+    "at": 470.12,
+    "seconds": 125.33999999999999,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "question",
+    "text": "And any government or bank running agents faces the same question: who's actually watching them?",
+    "at": 489.98,
+    "seconds": 7.0,
+    "png": "question_08.png"
+  },
+  {
+    "kind": "question",
+    "text": "So, what does it mean?",
+    "at": 552.88,
+    "seconds": 3.0,
+    "png": "question_09.png"
+  },
+  {
+    "kind": "question",
+    "text": "And can the agent delete its own logs?",
+    "at": 591.88,
+    "seconds": 4.2,
+    "png": "question_11.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Story Five: AI Funding in Saudi Arabia",
+    "at": 596.26,
+    "seconds": 40.11999999999996,
+    "png": "topic_05.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Story Six: Altman and a Regulator",
+    "at": 637.18,
+    "seconds": 34.50000000000007,
+    "png": "topic_06.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Story Seven: AI for Oil Wells",
+    "at": 672.48,
+    "seconds": 51.79999999999991,
+    "png": "topic_07.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "27B vs 763B parameters · comparable result",
+    "at": 703.46,
+    "seconds": 6.0,
+    "png": "card_09_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The Week in Review",
+    "at": 725.08,
+    "seconds": 47.90000000000005,
+    "png": "topic_08.png"
+  },
+  {
+    "kind": "question",
+    "text": "So who's going to pay the price of oversight?",
+    "at": 754.22,
+    "seconds": 4.6,
+    "png": "question_14.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Closing",
+    "at": 773.78,
+    "seconds": 7.386667000000057,
+    "png": "topic_09.png"
+  }
+]
