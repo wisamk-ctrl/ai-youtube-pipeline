@@ -3500,7 +3500,7 @@
         "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
       }
     },
-    "held": "2026-12-24-brk-altman-federal-ai-agency-en#1 went out Thu 09:28 UTC; one clip per 20 h"
+    "held": "2026-12-25-brk-windows-smb-flaw-en#1 went out Fri 06:34 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-11-gitex-wrap#1",
@@ -4224,7 +4224,7 @@
     },
     "after": "2026-12-12-brk-oracle-ai-spending-openai-en#1",
     "after_minutes": 0,
-    "held": "2026-12-24-brk-altman-federal-ai-agency-en#1 went out Thu 09:28 UTC; one clip per 20 h"
+    "held": "2026-12-25-brk-windows-smb-flaw-en#1 went out Fri 06:34 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-12-brk-copilot-data-deadline-ar#1",
@@ -4272,7 +4272,7 @@
     },
     "after": "2026-12-12-brk-copilot-data-deadline-en#1",
     "after_minutes": 0,
-    "held": "2026-12-24-brk-altman-federal-ai-agency-en#1 went out Thu 09:28 UTC; one clip per 20 h"
+    "held": "2026-12-25-brk-windows-smb-flaw-en#1 went out Fri 06:34 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-13-brk-ai-safety-insiders-lawmakers-ar#1",
@@ -4320,7 +4320,7 @@
     },
     "after": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",
     "after_minutes": 0,
-    "held": "2026-12-24-brk-altman-federal-ai-agency-en#1 went out Thu 09:28 UTC; one clip per 20 h"
+    "held": "2026-12-25-brk-windows-smb-flaw-en#1 went out Fri 06:34 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-16-brk-google-gemini-titanium-en#1",
@@ -4780,21 +4780,41 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "queued",
+        "note": "waits: YouTube already has 3 uploads within 24 h, episodes included"
       },
       "instagram": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-25T06:34:51Z",
+        "media_id": "17950394925367138",
+        "url": "https://www.instagram.com/reel/DhXJZAxgClW/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18124738067046969"
       },
       "facebook": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-25T06:34:51Z",
+        "video_id": "1783780696618354",
+        "url": "https://www.facebook.com/reel/1783780696618354",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued"
+        "status": "queued",
+        "note": "waits: tiktok slot Fri 13:00 UTC"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-25T06:34:51Z",
+        "post": "urn:li:ugcPost:7542116081176346624",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542116081176346624",
+        "cover": "set"
       }
-    },
-    "held": "2026-12-24-brk-altman-federal-ai-agency-en#1 went out Thu 09:28 UTC; one clip per 20 h"
+    }
   }
 ]
