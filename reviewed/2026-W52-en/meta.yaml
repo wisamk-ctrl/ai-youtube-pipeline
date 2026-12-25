@@ -5,9 +5,9 @@ thumbnail_text_en: "Who pays to track AI chips?"
 thumbnail_text_b_en: "Congress wants to know: Where are the chips?"
 hashtags: ["#AI", "#AIChips", "#Gulf", "#NVIDIA", "#Anthropic", "#OpenAI", "#HUMAIN", "#AINews", "#AIAgents"]
 hashtag_limit: 9
-# Approved by the founder 2026-12-25; goes out with the release (scripts/release.py).
+# Approved by the founder 2026-12-25 (first line matched to the episode's wording, same day); goes out with the release (scripts/release.py).
 linkedin_post_en: |-
-  331 votes to 0: the US House passed a bill to track the most powerful AI chips, and many Gulf data centres are built on them.
+  331 votes to 0: the US House passed a bill to track the most powerful AI chips, and major Gulf companies are building their data centres on those chips.
 
   New episode of AI This Week: what the bill could mean for data centre operators and their customers in our region, who gets the strongest AI models after Anthropic's new restrictions and OpenAI's invitation-only programme, HUMAIN's target for its first AI campus, and who is watching the AI agents inside companies.
 
