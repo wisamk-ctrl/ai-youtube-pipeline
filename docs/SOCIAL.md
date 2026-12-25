@@ -182,8 +182,8 @@ happened, why it matters, what it means for the Gulf; then a closing page with t
 Arabic pages are right to left, in MSA (text on screen), with Arabic hashtags only.
 
 ## Facebook Stories and picture posts (founder 2026-12-25)
-Workflow **facebook** (`scripts/facebook.py`), with its own record `data/facebook.json`. Stories are on since
-2026-12-25; posts are off until the founder approves the samples.
+Workflow **facebook** (`scripts/facebook.py`), with its own record `data/facebook.json`. Both parts are on since
+2026-12-25.
 - **Stories** (`social.facebook_stories`): a Reel out on the Page goes out as a Story within a day, with the AI label.
   Clips over 60 s are skipped. Test one: Actions → facebook → **story** with the Short's queue id (it is public).
 - **Posts** (`social.facebook_posts`): Monday's issue "Facebook posts: <week>" shows the slides and one picture in both
