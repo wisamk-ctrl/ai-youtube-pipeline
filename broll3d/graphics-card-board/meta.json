@@ -1,0 +1,32 @@
+{
+  "slug": "graphics-card-board",
+  "key": "graphics card seated in motherboard slot, gold contacts, copper heat pipes",
+  "says": "This is the part that does the AI work, plugged into an ordinary computer.",
+  "topics": [
+    "graphics cards and GPUs",
+    "running AI models on your own computer",
+    "PC hardware and upgrades",
+    "GPU prices and shortages",
+    "AI chips in consumer machines"
+  ],
+  "avoid": "A named card, chip or board maker shown as if this were its product (the hardware is invented); a data-centre accelerator, server or rack (this is a desktop card); a line about the bare chip or its memory (neither is seen); a line about overheating, failure or a loose card; a line about installing or removing a card (nobody touches it); a count of cards or a speed figure.",
+  "also": [
+    "gpu graphics card close-up on a motherboard",
+    "graphics card gpu board close-up"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 158,
+  "sec_per_frame_1080_note": "Measured 2026-12-24 on the v2 look, frame 60, --threads 4, renders taking turns on the shared 4-core machine: 157.8 s. Near-identical versions of the scene took 179 to 192 s.",
+  "version": 2,
+  "colours": [
+    "dark green solder mask",
+    "graphite",
+    "brushed steel",
+    "dark brown copper (heat pipes)",
+    "#F6BF55 (the edge contacts only)",
+    "neutral charcoal background"
+  ]
+}

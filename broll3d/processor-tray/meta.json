@@ -1,0 +1,33 @@
+{
+  "slug": "processor-tray",
+  "key": "trays of finished processors, smoke-grey anti-static bag, gold contacts",
+  "says": "Finished processors are packed in trays, ready to ship.",
+  "topics": [
+    "chip supply and shipments",
+    "AI chip orders and deliveries",
+    "semiconductors",
+    "chip exports and trade",
+    "chip packaging",
+    "processor prices and shortages"
+  ],
+  "avoid": "A named chip maker or processor model shown as if this were its product (the parts are invented); a count of chips shipped; a line about graphics cards, bare dies or wafers (none is seen); a line about a faulty or rejected part (one part only lies face down to show its contacts); an export ban or seizure shown as if this were the goods; people or cleanroom suits (none is seen).",
+  "also": [
+    "trays of processors in cleanroom packaging",
+    "tray of processors",
+    "computer processors close up"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 186,
+  "sec_per_frame_1080_note": "Mean of three v2 renders of frame 80 (170.8, 174.4 and 214.2 s; only the lid marks differed), --threads 4, taking turns with another Blender job on the shared 4-core machine.",
+  "version": 2,
+  "colours": [
+    "brushed nickel",
+    "black",
+    "smoke grey",
+    "cool white and faint warm grey light",
+    "gold (the contacts of one part only)"
+  ]
+}
