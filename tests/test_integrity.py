@@ -48,3 +48,24 @@ def test_known_ids_come_from_our_publishing_records(tmp_path):
     (tmp_path / "reviewed" / "W").mkdir(parents=True)
     (tmp_path / "reviewed" / "W" / "meta.yaml").write_text("youtube_video_id: Zz9_-Yy8XwV\n")
     assert integrity.known_ids(tmp_path) >= {"qTjAbc12345", "ihIQxeRtcu4", "Zz9_-Yy8XwV"}
+
+
+def test_an_old_video_that_only_fell_off_the_list_is_not_an_alert():
+    """The upload list holds the newest 50, so each new upload pushes an old one out of it (found 2026-12-25: 50 false
+    "Video gone" reports in a month, all still public)."""
+    base = integrity.snapshot(CH, [vid("aaaaaaaaaaa", "Old"), vid("bbbbbbbbbbb", "Hidden"), vid("ccccccccccc", "Deleted")])
+    now = integrity.snapshot(CH, [vid("ddddddddddd", "New")])
+    asked = []
+
+    def fetch(ids):
+        asked.append(ids)
+        return {"items": [vid("aaaaaaaaaaa"), vid("bbbbbbbbbbb", privacy="private")]}
+
+    up = integrity.still_public(["aaaaaaaaaaa", "bbbbbbbbbbb", "ccccccccccc"], fetch)
+    assert up == {"aaaaaaaaaaa"} and asked == ["aaaaaaaaaaa,bbbbbbbbbbb,ccccccccccc"]
+    text = "\n".join(integrity.diff(base, now, {"ddddddddddd"}, up))
+    assert "Old" not in text and "Hidden" in text and "Deleted" in text
+
+
+def test_nothing_missing_means_no_lookup():
+    assert integrity.still_public([], lambda ids: 1 / 0) == set()
