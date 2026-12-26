@@ -2351,3 +2351,8 @@ Merged together for one review, two faults appeared that no single branch had.
   (`test_a_sentence_starts_where_its_recording_starts_not_where_the_service_said`). Parts voiced before this keep their
   old times until they are joined again.
 - **Check before sending a Short:** compare its first and last sentence with their recordings, not only the pictures.
+
+## 2026-12-26: a lamp that switches off inside a Blender loop shifts the grain of the whole picture
+- **What happened:** in `fibre-light-pulse` every pixel's grain changed at frames 79 and 229, where a small helper lamp was
+  hidden (`hide_render`). More samples made it smaller, not gone. The stills looked fine; the frame-to-frame check found it.
+- **Lesson:** never hide a lamp or set it to exactly 0 during the loop. Keep it on at 1e-5 of its power or more.

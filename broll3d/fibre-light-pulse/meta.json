@@ -1,0 +1,33 @@
+{
+  "slug": "fibre-light-pulse",
+  "key": "light pulse travelling along a fibre optic cable into a network switch",
+  "says": "One request travels down the line and reaches the machine.",
+  "topics": [
+    "a question or request reaching an AI model",
+    "inference and answering a prompt",
+    "networks and data moving between machines",
+    "fibre optic links and data centre networking",
+    "the internet's physical cables"
+  ],
+  "avoid": "A named network, switch, cable or cloud maker shown as if this were its product (the hardware is invented); a line that says the light in a real cable can be seen (it cannot, the glow is a picture); a line about an outage, a cut cable, a hack or spying (nothing shows one); a line about somebody plugging a cable in (nobody is seen and the plug stays put); a line about GPUs, chips or processors; a speed or a count of requests.",
+  "also": [
+    "single light pulse entering a server, macro",
+    "fibre optic cable plugged into a network switch close up",
+    "network switch ports and cables macro"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 157,
+  "sec_per_frame_1080_note": "Measured 2026-12-25 on the v1 look, frame 68, --threads 4, renders taking turns on the shared 4-core machine: 156.6 s.",
+  "version": 1,
+  "colours": [
+    "smoke-grey cable jacket",
+    "slate-blue plug",
+    "near-black panel and rubber",
+    "dull steel",
+    "#F2AC3E (the travelling light only)",
+    "small dull green status lights"
+  ]
+}

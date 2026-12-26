@@ -1,0 +1,31 @@
+{
+  "slug": "padlock-key-cabinet",
+  "key": "worn steel padlock, brass key in it, spare key swaying, cage gate",
+  "says": "It is locked, and this is the key.",
+  "topics": [
+    "data security",
+    "access control and permissions",
+    "privacy and personal data",
+    "encryption, as a plain picture of lock and key",
+    "who holds the keys to an AI service"
+  ],
+  "avoid": "A named lock maker or data centre shown as if this were its product (the lock is invented); a line about unlocking, opening or turning the key (the key stays still in the lock and the shackle stays shut); a line about a break-in, a breach, or a broken or forced lock; a line that nobody can get in (the key is in the lock); a line about a person or a hand (none is seen); a line about software, codes, passwords or a shield (nothing digital is seen); a line about servers as the subject (they are out of focus).",
+  "also": [
+    "padlock and key close-up",
+    "padlock with keys hanging from it",
+    "steel padlock on a cage door"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 122,
+  "sec_per_frame_1080_note": "Measured 2026-12-25 on v2, frame 130, 4 threads on the shared 4-core machine, renders taking turns: 121.6 s. Three v1 renders took 124 to 162 s.",
+  "version": 2,
+  "colours": [
+    "worn bare steel",
+    "near-black painted tube, chipped edges",
+    "blue-grey soft racks",
+    "#C08A34 to #F0B860 (the brass key only)"
+  ]
+}
