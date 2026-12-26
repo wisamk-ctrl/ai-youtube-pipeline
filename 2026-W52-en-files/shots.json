@@ -1,17 +1,16 @@
 [
  {
   "n": 1,
-  "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
+  "mode": "face",
+  "kind": "",
+  "payload": "",
   "start": 0.0,
-  "end": 6.28,
-  "seconds": 6.28,
+  "end": 5.78,
+  "seconds": 5.78,
   "notes": [
-   "voice-first: no face here",
-   "house shot; house network animation"
+   "voice-first face span"
   ],
-  "asset": "2b553d59af9d90bc3443b052.mp4",
+  "asset": "",
   "line": "331 US representatives voted for a new law Not a single one voted against"
  },
  {
@@ -19,9 +18,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "cased gold chips at control gate, cyan lanes open, orange lane shuttered",
-  "start": 6.28,
-  "end": 10.74,
-  "seconds": 4.46,
+  "start": 5.78,
+  "end": 10.76,
+  "seconds": 4.98,
   "notes": [
    "our own library clip «cased gold chips at control gate, cyan lanes open, orange lane shuttered»"
   ],
@@ -33,9 +32,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "cold aisle between server racks, cyan and magenta LED strips, haze",
-  "start": 10.74,
+  "start": 10.76,
   "end": 18.0,
-  "seconds": 7.26,
+  "seconds": 7.24,
   "notes": [
    "our own library clip «cold aisle between server racks, cyan and magenta LED strips, haze»"
   ],
@@ -48,99 +47,115 @@
   "kind": "stock",
   "payload": "data center construction site with cranes",
   "start": 18.0,
-  "end": 24.04,
-  "seconds": 6.04,
-  "notes": [],
+  "end": 23.7,
+  "seconds": 5.7,
+  "notes": [
+   "kept from the last render pixabay_19657"
+  ],
   "asset": "shot_003_stock.mp4",
   "line": "Also in this episode: Saudi Arabia's HUMAIN and its target date for its first campus"
  },
  {
   "n": 5,
-  "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
-  "start": 24.04,
-  "end": 38.64,
-  "seconds": 14.6,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 23.7,
+  "end": 34.26,
+  "seconds": 10.56,
   "notes": [
-   "voice-first: no face here",
-   "house shot; house backdrop"
+   "voice-first face span"
   ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
-  "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa Story one: a US law to track AI chips"
+  "asset": "",
+  "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
  },
  {
   "n": 6,
   "mode": "visual",
-  "kind": "photo",
-  "payload": "Donald Trump | Donald Trump, President of the United States",
-  "start": 38.64,
-  "end": 43.84,
-  "seconds": 5.2,
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 34.26,
+  "end": 37.82,
+  "seconds": 3.56,
   "notes": [
-   "photo: File:Official Presidential Portrait of President Donald J. Trump (2025).jpg (Public domain)"
+   "voice-first: no face here",
+   "house shot; house network animation"
   ],
-  "asset": "shot_005_photo.mp4",
-  "line": "US President Donald Trump said on Thursday that he'll sign the AI chip tracking law"
+  "asset": "33ea1298375dee1842c1a60e.mp4",
+  "line": "Story one: a US law to track AI chips"
  },
  {
   "n": 7,
   "mode": "visual",
-  "kind": "source",
-  "payload": "7fa19527aa",
-  "start": 43.84,
-  "end": 51.68,
-  "seconds": 7.84,
-  "notes": [],
-  "asset": "0e324c29566b0cfcb09cbc76.mp4",
-  "line": "According to Al Jazeera, he told NBC: \"I think it's a bill that can cause lots of problems but I'm going to sign it.\" And this isn't just"
+  "kind": "photo",
+  "payload": "Donald Trump | Donald Trump, President of the United States",
+  "start": 37.82,
+  "end": 43.88,
+  "seconds": 6.06,
+  "notes": [
+   "photo: File:Official Presidential Portrait of President Donald J. Trump (2025).jpg (Public domain)"
+  ],
+  "asset": "shot_006_photo.mp4",
+  "line": "US President Donald Trump said on Thursday that he'll sign the AI chip tracking law"
  },
  {
   "n": 8,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "GPU server rack front, steel pull handle, green status lights",
-  "start": 51.68,
-  "end": 57.2,
-  "seconds": 5.52,
-  "notes": [
-   "split: long visual",
-   "our own library clip «GPU server rack front, steel pull handle, green status lights»"
-  ],
-  "asset": "shot_007_stock.mp4",
-  "line": "a domestic US matter Any data center in the Gulf running on advanced"
+  "kind": "source",
+  "payload": "7fa19527aa",
+  "start": 43.88,
+  "end": 51.66,
+  "seconds": 7.78,
+  "notes": [],
+  "asset": "54700307eb4526b8d5d306b9.mp4",
+  "line": "According to Al Jazeera, he told NBC: \"I think it's a bill that can cause lots of problems but I'm going to sign it.\" And this isn't just"
  },
  {
   "n": 9,
   "mode": "visual",
   "kind": "stock",
   "payload": "GPU server rack front, steel pull handle, green status lights",
-  "start": 57.2,
-  "end": 62.72,
-  "seconds": 5.52,
+  "start": 51.66,
+  "end": 57.22,
+  "seconds": 5.56,
   "notes": [
-   "split: part 2 of a long visual",
-   "our own library clip, continued from the part before"
+   "split: long visual",
+   "our own library clip «GPU server rack front, steel pull handle, green status lights»"
   ],
   "asset": "shot_008_stock.mp4",
-  "line": "American chips could feel it directly So what exactly does the law change, if it's signed?"
+  "line": "a domestic US matter Any data center in the Gulf running on advanced"
  },
  {
   "n": 10,
   "mode": "visual",
   "kind": "stock",
-  "payload": "thick open law book on a walnut lectern, lattice sunlight across pages",
-  "start": 62.72,
-  "end": 67.82,
-  "seconds": 5.1,
+  "payload": "GPU server rack front, steel pull handle, green status lights",
+  "start": 57.22,
+  "end": 62.78,
+  "seconds": 5.56,
   "notes": [
-   "our own library clip «thick open law book on a walnut lectern, lattice sunlight across pages»"
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
   ],
   "asset": "shot_009_stock.mp4",
-  "line": "According to an analysis by a US law firm there are three provisions that matter to us"
+  "line": "American chips could feel it directly So what exactly does the law change, if it's signed?"
  },
  {
   "n": 11,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "thick open law book on a walnut lectern, lattice sunlight across pages",
+  "start": 62.78,
+  "end": 67.82,
+  "seconds": 5.04,
+  "notes": [
+   "our own library clip «thick open law book on a walnut lectern, lattice sunlight across pages»"
+  ],
+  "asset": "shot_010_stock.mp4",
+  "line": "According to an analysis by a US law firm there are three provisions that matter to us"
+ },
+ {
+  "n": 12,
   "mode": "visual",
   "kind": "stock",
   "payload": "macro of AI accelerator die, memory stacks, gold capacitors",
@@ -150,38 +165,38 @@
   "notes": [
    "our own library clip «macro of AI accelerator die, memory stacks, gold capacitors»"
   ],
-  "asset": "shot_010_stock.mp4",
+  "asset": "shot_011_stock.mp4",
   "line": "First, chipmakers will be required to build security mechanisms into the covered chips to prove they haven't been diverted somewhere they're not allowed to go"
- },
- {
-  "n": 12,
-  "mode": "visual",
-  "kind": "illustration",
-  "payload": "a chip on a small limestone pedestal with a brass antenna, sending a thin glowing line of light along a brass rail to a small civic building with a lit window",
-  "start": 76.1,
-  "end": 82.04,
-  "seconds": 5.94,
-  "notes": [
-   "absorbed a 2.0s visual shot",
-   "illustration (Recraft), from the cache"
-  ],
-  "asset": "shot_011_illustration.mp4",
-  "line": "For example, the chip sends out a signal showing where it is Second, remote access"
  },
  {
   "n": 13,
   "mode": "visual",
-  "kind": "number",
-  "payload": "60 days | Commerce Department deadline to write the rules",
-  "start": 82.04,
-  "end": 86.7,
-  "seconds": 4.66,
-  "notes": [],
-  "asset": "2de277cc56c023a69339ff83.mp4",
-  "line": "The export authority at the US Commerce Department will have 60 days to write rules requiring"
+  "kind": "illustration",
+  "payload": "a chip on a small limestone pedestal with a brass antenna, sending a thin glowing line of light along a brass rail to a small civic building with a lit window",
+  "start": 76.1,
+  "end": 82.06,
+  "seconds": 5.96,
+  "notes": [
+   "absorbed a 1.8s visual shot",
+   "illustration (Recraft), from the cache"
+  ],
+  "asset": "shot_012_illustration.mp4",
+  "line": "For example, the chip sends out a signal showing where it is Second, remote access"
  },
  {
   "n": 14,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "60 days | Commerce Department deadline to write the rules",
+  "start": 82.06,
+  "end": 86.7,
+  "seconds": 4.64,
+  "notes": [],
+  "asset": "6aaec99240a085aa8bdabd46.mp4",
+  "line": "The export authority at the US Commerce Department will have 60 days to write rules requiring"
+ },
+ {
+  "n": 15,
   "mode": "visual",
   "kind": "stock",
   "payload": "armoured subsea fibre cable on Gulf seabed, cyan pulse",
@@ -191,96 +206,96 @@
   "notes": [
    "our own library clip «armoured subsea fibre cable on Gulf seabed, cyan pulse»"
   ],
-  "asset": "shot_013_stock.mp4",
+  "asset": "shot_014_stock.mp4",
   "line": "a license if a company located or headquartered in a country of concern accesses the chips remotely"
- },
- {
-  "n": 15,
-  "mode": "visual",
-  "kind": "number",
-  "payload": "4x | Maximum civil penalty",
-  "start": 93.6,
-  "end": 98.1,
-  "seconds": 4.5,
-  "notes": [],
-  "asset": "bc35592e16f236d700fd2639.mp4",
-  "line": "Third, the maximum civil penalty goes up to four times what it is today"
  },
  {
   "n": 16,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "automated container port at dusk, cranes and driverless carriers",
-  "start": 98.1,
-  "end": 103.18,
-  "seconds": 5.08,
-  "notes": [
-   "split: long visual",
-   "our own library clip «automated container port at dusk, cranes and driverless carriers»"
-  ],
-  "asset": "shot_015_stock.mp4",
-  "line": "And China has promised to \"resolutely\" take measures to protect its companies if Trump signs"
+  "kind": "number",
+  "payload": "4x | Maximum civil penalty",
+  "start": 93.6,
+  "end": 98.12,
+  "seconds": 4.52,
+  "notes": [],
+  "asset": "84a4c27a80859cc5088fb581.mp4",
+  "line": "Third, the maximum civil penalty goes up to four times what it is today"
  },
  {
   "n": 17,
   "mode": "visual",
   "kind": "stock",
   "payload": "automated container port at dusk, cranes and driverless carriers",
-  "start": 103.18,
-  "end": 108.26,
-  "seconds": 5.08,
+  "start": 98.12,
+  "end": 103.21,
+  "seconds": 5.09,
   "notes": [
-   "split: part 2 of a long visual",
-   "our own library clip, continued from the part before"
+   "split: long visual",
+   "our own library clip «automated container port at dusk, cranes and driverless carriers»"
   ],
   "asset": "shot_016_stock.mp4",
-  "line": "That's the news Now let's look at what it means"
+  "line": "And China has promised to \"resolutely\" take measures to protect its companies if Trump signs"
  },
  {
   "n": 18,
   "mode": "visual",
-  "kind": "title",
-  "payload": "What does it mean?",
-  "start": 108.26,
-  "end": 116.54,
-  "seconds": 8.28,
-  "notes": [],
-  "asset": "3ba1ce727a3335b5e086a450.mp4",
-  "line": "There's an important distinction here There's a separate rule It's not part of this law, and it came out before it"
+  "kind": "stock",
+  "payload": "automated container port at dusk, cranes and driverless carriers",
+  "start": 103.21,
+  "end": 108.3,
+  "seconds": 5.09,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_017_stock.mp4",
+  "line": "That's the news Now let's look at what it means"
  },
  {
   "n": 19,
   "mode": "visual",
-  "kind": "illustration",
-  "payload": "a row of small server cabinets behind a brass gate on a track, with a brass stamp pressing a permit tag onto an envelope at the gate",
-  "start": 116.54,
-  "end": 124.64,
-  "seconds": 8.1,
-  "notes": [
-   "absorbed a 2.6s visual shot",
-   "split: long visual",
-   "illustration (Recraft), from the cache"
-  ],
-  "asset": "shot_018_illustration.mp4",
-  "line": "According to Alhurra, this Commerce Department rule requires US approval before any data center anywhere in the world rents large amounts of"
+  "kind": "title",
+  "payload": "What does it mean?",
+  "start": 108.3,
+  "end": 116.6,
+  "seconds": 8.3,
+  "notes": [],
+  "asset": "b930a9121df69a597978b9d8.mp4",
+  "line": "There's an important distinction here There's a separate rule It's not part of this law, and it came out before it"
  },
  {
   "n": 20,
   "mode": "visual",
   "kind": "illustration",
   "payload": "a row of small server cabinets behind a brass gate on a track, with a brass stamp pressing a permit tag onto an envelope at the gate",
-  "start": 124.64,
+  "start": 116.6,
+  "end": 124.67,
+  "seconds": 8.07,
+  "notes": [
+   "absorbed a 2.6s visual shot",
+   "split: long visual",
+   "illustration (Recraft), from the cache"
+  ],
+  "asset": "shot_019_illustration.mp4",
+  "line": "According to Alhurra, this Commerce Department rule requires US approval before any data center anywhere in the world rents large amounts of"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "illustration",
+  "payload": "a row of small server cabinets behind a brass gate on a track, with a brass stamp pressing a permit tag onto an envelope at the gate",
+  "start": 124.67,
   "end": 132.74,
-  "seconds": 8.1,
+  "seconds": 8.07,
   "notes": [
    "split: part 2 of a long visual",
    "illustration (Recraft), from the cache"
   ],
-  "asset": "shot_019_illustration.mp4",
+  "asset": "shot_020_illustration.mp4",
   "line": "computing power to Chinese companies Even if the operator already has approval for its chips And that's where the Gulf comes in"
  },
  {
-  "n": 21,
+  "n": 22,
   "mode": "visual",
   "kind": "gulfmap",
   "payload": "Washington's approval | UAE | Saudi Arabia",
@@ -290,11 +305,11 @@
   "notes": [
    "Gulf map «Washington's approval» (2 places)"
   ],
-  "asset": "cb3ac2d04c8c1c6b51a9cd80.mp4",
+  "asset": "e2dfd1ef64deeab9a0412be4.mp4",
   "line": "Washington approved two Gulf AI companies G42 in the UAE and HUMAIN in Saudi Arabia to buy NVIDIA's top chips, up to 35,000 each"
  },
  {
-  "n": 22,
+  "n": 23,
   "mode": "visual",
   "kind": "stock",
   "payload": "switch room energy meters spinning, copper busbars, cyan server-hall door",
@@ -304,150 +319,164 @@
   "notes": [
    "our own library clip «switch room energy meters spinning, copper busbars, cyan server-hall door»"
   ],
-  "asset": "shot_021_stock.mp4",
-  "line": "The same report says major Chinese cloud companies are operating, or planning to open, sites in Saudi Arabia and the UAE"
- },
- {
-  "n": 23,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "signed contract on walnut desk, gold foil seal, black pen",
-  "start": 150.46,
-  "end": 158.13,
-  "seconds": 7.67,
-  "notes": [
-   "split: long visual",
-   "our own library clip «signed contract on walnut desk, gold foil seal, black pen»"
-  ],
   "asset": "shot_022_stock.mp4",
-  "line": "Al Jazeera summed it up like this: selling a chip used to be a deal that was done once it closed Now it could turn into a relationship that lasts months"
+  "line": "The same report says major Chinese cloud companies are operating, or planning to open, sites in Saudi Arabia and the UAE"
  },
  {
   "n": 24,
   "mode": "visual",
   "kind": "stock",
   "payload": "signed contract on walnut desk, gold foil seal, black pen",
-  "start": 158.13,
-  "end": 165.8,
-  "seconds": 7.67,
+  "start": 150.46,
+  "end": 158.14,
+  "seconds": 7.68,
   "notes": [
-   "split: part 2 of a long visual",
-   "our own library clip, continued from the part before"
+   "split: long visual",
+   "our own library clip «signed contract on walnut desk, gold foil seal, black pen»"
   ],
   "asset": "shot_023_stock.mp4",
-  "line": "So who pays the price? This is our reading, not the text of the law"
+  "line": "Al Jazeera summed it up like this: selling a chip used to be a deal that was done once it closed Now it could turn into a relationship that lasts months"
  },
  {
   "n": 25,
   "mode": "visual",
-  "kind": "list",
-  "payload": "First to pay: operators | Site checks | Licenses | Vetting the customer and its owner",
-  "start": 165.8,
-  "end": 172.16,
-  "seconds": 6.36,
+  "kind": "stock",
+  "payload": "signed contract on walnut desk, gold foil seal, black pen",
+  "start": 158.14,
+  "end": 165.82,
+  "seconds": 7.68,
   "notes": [
-   "list «First to pay: operators» (3 items)"
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
   ],
-  "asset": "1882b9b9fe50a634a9f79078.mp4",
-  "line": "First, the operators: site checks, licenses and vetting who the customer is and who owns them"
+  "asset": "shot_024_stock.mp4",
+  "line": "So who pays the price? This is our reading, not the text of the law"
  },
  {
   "n": 26,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "navy passport booklet, identity card with gold chip on it",
-  "start": 172.16,
-  "end": 180.44,
-  "seconds": 8.28,
+  "kind": "list",
+  "payload": "First to pay: operators | Site checks | Licenses | Vetting the customer and its owner",
+  "start": 165.82,
+  "end": 172.16,
+  "seconds": 6.34,
   "notes": [
-   "our own library clip «navy passport booklet, identity card with gold chip on it»"
+   "list «First to pay: operators» (3 items)"
   ],
-  "asset": "shot_025_stock.mp4",
-  "line": "Then the customer If your company rents GPUs from a cloud provider in the Gulf, it may be asked for more paperwork about who owns it"
+  "asset": "29c2d106ffc767dbb884a7fe.mp4",
+  "line": "First, the operators: site checks, licenses and vetting who the customer is and who owns them"
  },
  {
   "n": 27,
   "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
-  "start": 180.44,
-  "end": 197.56,
-  "seconds": 17.12,
+  "kind": "stock",
+  "payload": "navy passport booklet, identity card with gold chip on it",
+  "start": 172.16,
+  "end": 180.27,
+  "seconds": 8.11,
   "notes": [
-   "voice-first: no face here",
-   "house shot; house network animation"
+   "our own library clip «navy passport booklet, identity card with gold chip on it»"
   ],
-  "asset": "2b553d59af9d90bc3443b052.mp4",
-  "line": "And that's the thread running through this whole episode: control Who uses the chips, who gets the most powerful models, and who's watching the agents Here's a question worth asking your cloud provider how will you handle chip location checks and remote access licenses?"
+  "asset": "shot_026_stock.mp4",
+  "line": "Then the customer If your company rents GPUs from a cloud provider in the Gulf, it may be asked for more paperwork about who owns it"
  },
  {
   "n": 28,
-  "mode": "visual",
-  "kind": "title",
-  "payload": "Story 2 of 7: New models, and invite-only doors",
-  "start": 197.56,
-  "end": 202.36,
-  "seconds": 4.8,
-  "notes": [],
-  "asset": "4d65f4279a7dc263c26a22c5.mp4",
-  "line": "Story two: new models, and restrictions on who gets the most powerful one"
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 180.27,
+  "end": 189.44,
+  "seconds": 9.17,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "And that's the thread running through this whole episode: control Who uses the chips, who gets the most powerful models, and who's watching the agents"
  },
  {
   "n": 29,
   "mode": "visual",
-  "kind": "source",
-  "payload": "8cfdd04464",
-  "start": 202.36,
-  "end": 213.7,
-  "seconds": 11.34,
-  "notes": [],
-  "asset": "0deb566f98f91b3d135e5e87.mp4",
-  "line": "Anthropic released the latest version of its models With it came restrictions that route some requests to an older model The two models are called Claude Opus and Claude Sonnet"
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 189.44,
+  "end": 197.58,
+  "seconds": 8.14,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house network animation"
+  ],
+  "asset": "33ea1298375dee1842c1a60e.mp4",
+  "line": "Here's a question worth asking your cloud provider how will you handle chip location checks and remote access licenses?"
  },
  {
   "n": 30,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "robot shuttle pulls glowing gold bin from storage aisle",
-  "start": 213.7,
-  "end": 220.68,
-  "seconds": 6.98,
-  "notes": [
-   "our own library clip «robot shuttle pulls glowing gold bin from storage aisle»"
-  ],
-  "asset": "shot_029_stock.mp4",
-  "line": "The Opus page says your data will be retained on their side for 30 days, unless your organization qualifies for zero retention"
+  "kind": "title",
+  "payload": "Story 2 of 7: New models, and invite-only doors",
+  "start": 197.58,
+  "end": 202.38,
+  "seconds": 4.8,
+  "notes": [],
+  "asset": "7657e6aaedce381d63212fe8.mp4",
+  "line": "Story two: new models, and restrictions on who gets the most powerful one"
  },
  {
   "n": 31,
   "mode": "visual",
-  "kind": "list",
-  "payload": "Opus restrictions | Biology | Cybersecurity | Cryptography | Model pretraining",
-  "start": 220.68,
-  "end": 228.84,
-  "seconds": 8.16,
-  "notes": [
-   "list «Opus restrictions» (4 items)"
-  ],
-  "asset": "761b44e400c3e1eaf049531c.mp4",
-  "line": "The restrictions cover biology, cybersecurity cryptography and pretraining, the first stage of building a large model"
+  "kind": "source",
+  "payload": "8cfdd04464",
+  "start": 202.38,
+  "end": 213.72,
+  "seconds": 11.34,
+  "notes": [],
+  "asset": "df39ea0a40cb150fe9a23fc0.mp4",
+  "line": "Anthropic released the latest version of its models With it came restrictions that route some requests to an older model The two models are called Claude Opus and Claude Sonnet"
  },
  {
   "n": 32,
   "mode": "visual",
   "kind": "stock",
-  "payload": "AI model capsules at sealed amber release gate, one held",
-  "start": 228.84,
-  "end": 234.46,
-  "seconds": 5.62,
+  "payload": "robot shuttle pulls glowing gold bin from storage aisle",
+  "start": 213.72,
+  "end": 221.2,
+  "seconds": 7.48,
   "notes": [
-   "our own library clip «AI model capsules at sealed amber release gate, one held»"
+   "our own library clip «robot shuttle pulls glowing gold bin from storage aisle»"
   ],
   "asset": "shot_031_stock.mp4",
-  "line": "The company itself admitted the restrictions are strict, and could stop people from doing useful work"
+  "line": "The Opus page says your data will be retained on their side for 30 days, unless your organization qualifies for zero retention"
  },
  {
   "n": 33,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "Opus restrictions | Biology | Cybersecurity | Cryptography | Model pretraining",
+  "start": 221.2,
+  "end": 228.88,
+  "seconds": 7.68,
+  "notes": [
+   "list «Opus restrictions» (4 items)"
+  ],
+  "asset": "1ad93646be91e1d2b3e269eb.mp4",
+  "line": "The restrictions cover biology, cybersecurity cryptography and pretraining, the first stage of building a large model"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI model capsules at sealed amber release gate, one held",
+  "start": 228.88,
+  "end": 234.46,
+  "seconds": 5.58,
+  "notes": [
+   "our own library clip «AI model capsules at sealed amber release gate, one held»"
+  ],
+  "asset": "shot_033_stock.mp4",
+  "line": "The company itself admitted the restrictions are strict, and could stop people from doing useful work"
+ },
+ {
+  "n": 35,
   "mode": "visual",
   "kind": "source",
   "payload": "8f02207184",
@@ -457,11 +486,11 @@
   "notes": [
    "source 8f02207184 (Scientific American) is not creditable on screen; title card instead"
   ],
-  "asset": "24197c56102f5028bb40110c.mp4",
+  "asset": "718ed59b407c92f39b7b0063.mp4",
   "line": "And according to Scientific American, a cryptography researcher at Johns Hopkins University said"
  },
  {
-  "n": 34,
+  "n": 36,
   "mode": "visual",
   "kind": "illustration",
   "payload": "a brass combination lock opened on a walnut workbench, its inner rings visible, fine tools laid beside it, soft daylight",
@@ -469,81 +498,83 @@
   "end": 245.16,
   "seconds": 6.15,
   "notes": [
-   "illustration (Recraft), bought"
+   "illustration (Recraft), from the cache"
   ],
-  "asset": "shot_033_illustration.mp4",
+  "asset": "shot_035_illustration.mp4",
   "line": "Anthropic's and OpenAI's models are \"hard to talk to\" about updating encryption systems"
- },
- {
-  "n": 35,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "people working at computers in an office",
-  "start": 245.16,
-  "end": 251.42,
-  "seconds": 6.26,
-  "notes": [],
-  "asset": "shot_034_stock.mp4",
-  "line": "Hundreds of researchers signed an open letter asking for access to the most powerful models with safeguards"
- },
- {
-  "n": 36,
-  "mode": "visual",
-  "kind": "source",
-  "payload": "e337acc79c",
-  "start": 251.42,
-  "end": 256.5,
-  "seconds": 5.08,
-  "notes": [],
-  "asset": "cba9bbd0c935a8479c655fd0.mp4",
-  "line": "Meanwhile, OpenAI launched a program called Voyager It's invite-only"
  },
  {
   "n": 37,
   "mode": "visual",
   "kind": "illustration",
+  "payload": "an ivory letter lying open on a walnut table, its lower half filled with many rows of small ink signatures, a brass pen beside it, soft daylight",
+  "start": 245.16,
+  "end": 251.44,
+  "seconds": 6.28,
+  "notes": [
+   "illustration (Recraft), bought"
+  ],
+  "asset": "shot_036_illustration.mp4",
+  "line": "Hundreds of researchers signed an open letter asking for access to the most powerful models with safeguards"
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "e337acc79c",
+  "start": 251.44,
+  "end": 256.52,
+  "seconds": 5.08,
+  "notes": [],
+  "asset": "e2ffd44dec75b1b63ab2802f.mp4",
+  "line": "Meanwhile, OpenAI launched a program called Voyager It's invite-only"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "illustration",
   "payload": "a single ivory envelope with a gold wax seal lying on a walnut table in front of a small closed brass door, soft daylight",
-  "start": 256.5,
-  "end": 263.33,
+  "start": 256.52,
+  "end": 263.35,
   "seconds": 6.83,
   "notes": [
    "split: long visual",
    "illustration (Recraft), from the cache"
   ],
-  "asset": "shot_036_illustration.mp4",
+  "asset": "shot_038_illustration.mp4",
   "line": "The program gives selected companies early access to its most powerful technology According to a specialist tech site, there's"
  },
  {
-  "n": 38,
+  "n": 40,
   "mode": "visual",
   "kind": "illustration",
   "payload": "a single ivory envelope with a gold wax seal lying on a walnut table in front of a small closed brass door, soft daylight",
-  "start": 263.33,
-  "end": 270.16,
+  "start": 263.35,
+  "end": 270.18,
   "seconds": 6.83,
   "notes": [
    "split: part 2 of a long visual",
    "illustration (Recraft), from the cache"
   ],
-  "asset": "shot_037_illustration.mp4",
+  "asset": "shot_039_illustration.mp4",
   "line": "no published price, and no date for opening it up to everyone That's the news Now our reading"
  },
  {
-  "n": 39,
+  "n": 41,
   "mode": "visual",
   "kind": "list",
   "payload": "Two tiers of models | A public model with restrictions | A more powerful, invite-only model",
-  "start": 270.16,
+  "start": 270.18,
   "end": 276.7,
-  "seconds": 6.54,
+  "seconds": 6.52,
   "notes": [
    "list «Two tiers of models» (2 items)"
   ],
-  "asset": "dcd1b021bc89fb80aff48686.mp4",
+  "asset": "b9d428ec99d32bc712fb7bfb.mp4",
   "line": "The most powerful models now come in two tiers a public model with restrictions, and a more powerful one by invitation"
  },
  {
-  "n": 40,
+  "n": 42,
   "mode": "visual",
   "kind": "stock",
   "payload": "tabbed contract under lamp, vendor laptop, Gulf boardroom night",
@@ -554,11 +585,11 @@
    "split: long visual",
    "our own library clip «tabbed contract under lamp, vendor laptop, Gulf boardroom night»"
   ],
-  "asset": "shot_039_stock.mp4",
+  "asset": "shot_041_stock.mp4",
   "line": "An analyst at the research firm Forrester warned about getting locked in to a single vendor"
  },
  {
-  "n": 41,
+  "n": 43,
   "mode": "visual",
   "kind": "stock",
   "payload": "tabbed contract under lamp, vendor laptop, Gulf boardroom night",
@@ -569,168 +600,180 @@
    "split: part 2 of a long visual",
    "our own library clip, continued from the part before"
   ],
-  "asset": "shot_040_stock.mp4",
-  "line": "and about commercial terms that may not be clear down the line So who's going to feel this difference here?"
- },
- {
-  "n": 42,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "empty marble bank hall at night, one terminal glowing",
-  "start": 288.74,
-  "end": 295.42,
-  "seconds": 6.68,
-  "notes": [
-   "our own library clip «empty marble bank hall at night, one terminal glowing»"
-  ],
-  "asset": "shot_041_stock.mp4",
-  "line": "Banks, telecom companies and security teams that are updating their encryption systems could run into the new restrictions"
- },
- {
-  "n": 43,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "concrete vault blast door opens onto caged server racks",
-  "start": 295.42,
-  "end": 300.4,
-  "seconds": 4.98,
-  "notes": [
-   "our own library clip «concrete vault blast door opens onto caged server racks»"
-  ],
   "asset": "shot_042_stock.mp4",
-  "line": "The 30-day requirement matters for any organization with data residency rules"
+  "line": "and about commercial terms that may not be clear down the line So who's going to feel this difference here?"
  },
  {
   "n": 44,
   "mode": "visual",
   "kind": "stock",
-  "payload": "Drone over a Gulf corniche at blue hour",
-  "start": 300.4,
-  "end": 309.38,
-  "seconds": 8.98,
+  "payload": "empty marble bank hall at night, one terminal glowing",
+  "start": 288.74,
+  "end": 295.4,
+  "seconds": 6.66,
   "notes": [
-   "our own library clip «Drone over a Gulf corniche at blue hour»"
+   "our own library clip «empty marble bank hall at night, one terminal glowing»"
   ],
   "asset": "shot_043_stock.mp4",
-  "line": "And invite-only programs favor whoever has a direct relationship with the lab How many companies in our region have that kind of relationship?"
+  "line": "Banks, telecom companies and security teams that are updating their encryption systems could run into the new restrictions"
  },
  {
   "n": 45,
   "mode": "visual",
   "kind": "stock",
-  "payload": "gold caret typing in a laptop prompt field, dark keyboard",
-  "start": 309.38,
-  "end": 316.38,
-  "seconds": 7.0,
+  "payload": "concrete vault blast door opens onto caged server racks",
+  "start": 295.4,
+  "end": 300.38,
+  "seconds": 4.98,
   "notes": [
-   "our own library clip «gold caret typing in a laptop prompt field, dark keyboard»"
+   "our own library clip «concrete vault blast door opens onto caged server racks»"
   ],
   "asset": "shot_044_stock.mp4",
-  "line": "If you use these tools at work, some of your security questions, even legitimate ones, might get answered by an older model"
+  "line": "The 30-day requirement matters for any organization with data residency rules"
  },
  {
   "n": 46,
   "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
-  "start": 316.38,
-  "end": 345.78,
-  "seconds": 29.4,
+  "kind": "stock",
+  "payload": "Drone over a Gulf corniche at blue hour",
+  "start": 300.38,
+  "end": 309.38,
+  "seconds": 9.0,
   "notes": [
-   "voice-first: no face here",
-   "house shot; house backdrop"
+   "our own library clip «Drone over a Gulf corniche at blue hour»"
   ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
-  "line": "A question worth asking your vendor: which of your company's use cases could get routed to the older model? And can your company qualify for zero data retention? This next part is my personal opinion, not news I respect a company that takes responsibility for what its tool can do Anthropic said it would rather start strict and loosen up later than risk someone misusing its model That logic makes sense But there's another side to it"
+  "asset": "shot_045_stock.mp4",
+  "line": "And invite-only programs favor whoever has a direct relationship with the lab How many companies in our region have that kind of relationship?"
  },
  {
   "n": 47,
   "mode": "visual",
   "kind": "stock",
-  "payload": "close-up of code on a monitor, one line marked gold",
-  "start": 345.78,
-  "end": 350.29,
-  "seconds": 4.51,
+  "payload": "gold caret typing in a laptop prompt field, dark keyboard",
+  "start": 309.38,
+  "end": 316.1,
+  "seconds": 6.72,
   "notes": [
-   "split: long visual",
-   "our own library clip «close-up of code on a monitor, one line marked gold»"
+   "our own library clip «gold caret typing in a laptop prompt field, dark keyboard»"
   ],
   "asset": "shot_046_stock.mp4",
-  "line": "Cryptographers are the ones who find the vulnerabilities before the attackers do"
+  "line": "If you use these tools at work, some of your security questions, even legitimate ones, might get answered by an older model"
  },
  {
   "n": 48,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "close-up of code on a monitor, one line marked gold",
-  "start": 350.29,
-  "end": 354.8,
-  "seconds": 4.51,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 316.1,
+  "end": 334.04,
+  "seconds": 17.94,
   "notes": [
-   "split: part 2 of a long visual",
-   "our own library clip, continued from the part before"
+   "voice-first face span"
   ],
-  "asset": "shot_047_stock.mp4",
-  "line": "If the door is shut in their faces, we've weakened the very people who protect us"
+  "asset": "",
+  "line": "A question worth asking your vendor: which of your company's use cases could get routed to the older model? And can your company qualify for zero data retention? This next part is my personal opinion, not news I respect a company that takes responsibility for what its tool can do"
  },
  {
   "n": 49,
   "mode": "visual",
   "kind": "motion",
   "payload": "house animation",
-  "start": 354.8,
-  "end": 364.6,
-  "seconds": 9.8,
+  "start": 334.04,
+  "end": 345.78,
+  "seconds": 11.74,
   "notes": [
    "voice-first: no face here",
-   "house shot; house network animation",
-   "reused from the last render"
+   "house shot; house network animation"
   ],
-  "asset": "2b553d59af9d90bc3443b052.mp4",
-  "line": "And here in our region, a bank updating its encryption needs a clear path: who qualifies how to apply, and how to tell when an answer came from the older model"
+  "asset": "33ea1298375dee1842c1a60e.mp4",
+  "line": "Anthropic said it would rather start strict and loosen up later than risk someone misusing its model That logic makes sense But there's another side to it"
  },
  {
   "n": 50,
   "mode": "visual",
   "kind": "stock",
-  "payload": "team collaborating at a table with laptops",
-  "start": 364.6,
-  "end": 373.18,
-  "seconds": 8.58,
-  "notes": [],
+  "payload": "close-up of code on a monitor, one line marked gold",
+  "start": 345.78,
+  "end": 350.3,
+  "seconds": 4.52,
+  "notes": [
+   "split: long visual",
+   "our own library clip «close-up of code on a monitor, one line marked gold»"
+  ],
   "asset": "shot_049_stock.mp4",
-  "line": "As for invite-only programs: like the Forrester analyst said, the advantage that lasts is in your data and your team, not just in the model"
+  "line": "Cryptographers are the ones who find the vulnerabilities before the attackers do"
  },
  {
   "n": 51,
   "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
-  "start": 373.18,
-  "end": 384.86,
-  "seconds": 11.68,
+  "kind": "stock",
+  "payload": "close-up of code on a monitor, one line marked gold",
+  "start": 350.3,
+  "end": 354.52,
+  "seconds": 4.23,
   "notes": [
-   "voice-first: no face here",
-   "house shot; house backdrop",
-   "reused from the last render"
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
   ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
-  "line": "The responsibility is on whoever builds the tool, yes And part of that is making sure a locked door comes with a clear key Story three: HUMAIN and its first campus"
+  "asset": "shot_050_stock.mp4",
+  "line": "If the door is shut in their faces, we've weakened the very people who protect us"
  },
  {
   "n": 52,
-  "mode": "visual",
-  "kind": "source",
-  "payload": "685cf1a4d6",
-  "start": 384.86,
-  "end": 392.86,
-  "seconds": 8.0,
-  "notes": [],
-  "asset": "886a56b594be16e6f27a5152.mp4",
-  "line": "HUMAIN, the company owned by the Public Investment Fund and Aramco, plans to open its first AI campus in the first quarter of 2027"
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 354.52,
+  "end": 364.04,
+  "seconds": 9.52,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "And here in our region, a bank updating its encryption needs a clear path: who qualifies how to apply, and how to tell when an answer came from the older model"
  },
  {
   "n": 53,
+  "mode": "visual",
+  "kind": "illustration",
+  "payload": "a walnut table with six empty stools around it and a brass filing cabinet beside it, one drawer open and full of small glowing glass spheres, soft daylight",
+  "start": 364.04,
+  "end": 372.92,
+  "seconds": 8.87,
+  "notes": [
+   "illustration (Recraft), bought"
+  ],
+  "asset": "shot_052_illustration.mp4",
+  "line": "As for invite-only programs: like the Forrester analyst said, the advantage that lasts is in your data and your team, not just in the model"
+ },
+ {
+  "n": 54,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 372.92,
+  "end": 384.67,
+  "seconds": 11.75,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "The responsibility is on whoever builds the tool, yes And part of that is making sure a locked door comes with a clear key Story three: HUMAIN and its first campus"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "685cf1a4d6",
+  "start": 384.67,
+  "end": 392.86,
+  "seconds": 8.19,
+  "notes": [],
+  "asset": "ffed23de832b69ba6060a8ef.mp4",
+  "line": "HUMAIN, the company owned by the Public Investment Fund and Aramco, plans to open its first AI campus in the first quarter of 2027"
+ },
+ {
+  "n": 56,
   "mode": "visual",
   "kind": "gulfmap",
   "payload": "HUMAIN's first campus | Saudi Arabia",
@@ -740,11 +783,11 @@
   "notes": [
    "Gulf map «HUMAIN's first campus» (1 places)"
   ],
-  "asset": "c7b921e66850b88a453b221c.mp4",
+  "asset": "6b1e7cc4b3c2ee31eb2d7f66.mp4",
   "line": "It's expected to be the Riyadh campus According to the company itself, the campus"
  },
  {
-  "n": 54,
+  "n": 57,
   "mode": "visual",
   "kind": "stock",
   "payload": "aerial desert AI data-centre campus at golden hour, pylons, solar",
@@ -754,127 +797,127 @@
   "notes": [
    "our own library clip «aerial desert AI data-centre campus at golden hour, pylons, solar»"
   ],
-  "asset": "shot_053_stock.mp4",
-  "line": "will reach up to 250 megawatts, in phases"
- },
- {
-  "n": 55,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "macro of liquid-cooled server blade, glass coolant tubes, amber and cyan",
-  "start": 401.86,
-  "end": 408.4,
-  "seconds": 6.54,
-  "notes": [
-   "our own library clip «macro of liquid-cooled server blade, glass coolant tubes, amber and cyan»"
-  ],
-  "asset": "shot_054_stock.mp4",
-  "line": "The site is in a testing phase, before it delivers computing power to customers including Amazon and SpaceX"
- },
- {
-  "n": 56,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "low drone pass over data-hall steel frame rising in Saudi desert",
-  "start": 408.4,
-  "end": 414.72,
-  "seconds": 6.32,
-  "notes": [
-   "split: long visual",
-   "our own library clip «low drone pass over data-hall steel frame rising in Saudi desert»"
-  ],
-  "asset": "shot_055_stock.mp4",
-  "line": "The plan, according to the company, is seven campuses in the Kingdom And the target, by the company's own figures"
- },
- {
-  "n": 57,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "low drone pass over data-hall steel frame rising in Saudi desert",
-  "start": 414.72,
-  "end": 421.04,
-  "seconds": 6.32,
-  "notes": [
-   "split: part 2 of a long visual",
-   "our own library clip, continued from the part before"
-  ],
   "asset": "shot_056_stock.mp4",
-  "line": "is around 3 gigawatts by 2030 That's the news Now our reading"
+  "line": "will reach up to 250 megawatts, in phases"
  },
  {
   "n": 58,
   "mode": "visual",
-  "kind": "title",
-  "payload": "What does it mean?",
-  "start": 421.04,
-  "end": 426.82,
-  "seconds": 5.78,
-  "notes": [],
-  "asset": "3ba1ce727a3335b5e086a450.mp4",
-  "line": "The question isn't just whether the capacity is coming It's also who's going to get it"
+  "kind": "stock",
+  "payload": "macro of liquid-cooled server blade, glass coolant tubes, amber and cyan",
+  "start": 401.86,
+  "end": 408.42,
+  "seconds": 6.56,
+  "notes": [
+   "our own library clip «macro of liquid-cooled server blade, glass coolant tubes, amber and cyan»"
+  ],
+  "asset": "shot_057_stock.mp4",
+  "line": "The site is in a testing phase, before it delivers computing power to customers including Amazon and SpaceX"
  },
  {
   "n": 59,
   "mode": "visual",
   "kind": "stock",
-  "payload": "glass order wall filling with gold allocation bars, trading hall",
-  "start": 426.82,
-  "end": 431.55,
-  "seconds": 4.73,
+  "payload": "low drone pass over data-hall steel frame rising in Saudi desert",
+  "start": 408.42,
+  "end": 414.75,
+  "seconds": 6.33,
   "notes": [
    "split: long visual",
-   "our own library clip «glass order wall filling with gold allocation bars, trading hall»"
+   "our own library clip «low drone pass over data-hall steel frame rising in Saudi desert»"
   ],
   "asset": "shot_058_stock.mp4",
-  "line": "A newsletter covering AI in the region pointed out that HUMAIN hasn't said how much capacity"
+  "line": "The plan, according to the company, is seven campuses in the Kingdom And the target, by the company's own figures"
  },
  {
   "n": 60,
   "mode": "visual",
   "kind": "stock",
-  "payload": "glass order wall filling with gold allocation bars, trading hall",
-  "start": 431.55,
-  "end": 436.28,
-  "seconds": 4.73,
+  "payload": "low drone pass over data-hall steel frame rising in Saudi desert",
+  "start": 414.75,
+  "end": 421.08,
+  "seconds": 6.33,
   "notes": [
    "split: part 2 of a long visual",
    "our own library clip, continued from the part before"
   ],
   "asset": "shot_059_stock.mp4",
-  "line": "will be ready in the first quarter, or how it'll be allocated to customers"
+  "line": "is around 3 gigawatts by 2030 That's the news Now our reading"
  },
  {
   "n": 61,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "macro patch cords, one pulse stopped at an inline filter",
-  "start": 436.28,
-  "end": 442.55,
-  "seconds": 6.27,
-  "notes": [
-   "split: long visual",
-   "our own library clip «macro patch cords, one pulse stopped at an inline filter»"
-  ],
-  "asset": "shot_060_stock.mp4",
-  "line": "And remember the Commerce Department rule from story one, about renting compute to Chinese companies?"
+  "kind": "title",
+  "payload": "What does it mean?",
+  "start": 421.08,
+  "end": 426.88,
+  "seconds": 5.8,
+  "notes": [],
+  "asset": "b930a9121df69a597978b9d8.mp4",
+  "line": "The question isn't just whether the capacity is coming It's also who's going to get it"
  },
  {
   "n": 62,
   "mode": "visual",
   "kind": "stock",
-  "payload": "macro patch cords, one pulse stopped at an inline filter",
-  "start": 442.55,
-  "end": 448.82,
-  "seconds": 6.27,
+  "payload": "glass order wall filling with gold allocation bars, trading hall",
+  "start": 426.88,
+  "end": 431.6,
+  "seconds": 4.72,
+  "notes": [
+   "split: long visual",
+   "our own library clip «glass order wall filling with gold allocation bars, trading hall»"
+  ],
+  "asset": "shot_061_stock.mp4",
+  "line": "A newsletter covering AI in the region pointed out that HUMAIN hasn't said how much capacity"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glass order wall filling with gold allocation bars, trading hall",
+  "start": 431.6,
+  "end": 436.32,
+  "seconds": 4.72,
   "notes": [
    "split: part 2 of a long visual",
    "our own library clip, continued from the part before"
   ],
-  "asset": "shot_061_stock.mp4",
+  "asset": "shot_062_stock.mp4",
+  "line": "will be ready in the first quarter, or how it'll be allocated to customers"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro patch cords, one pulse stopped at an inline filter",
+  "start": 436.32,
+  "end": 442.57,
+  "seconds": 6.25,
+  "notes": [
+   "split: long visual",
+   "our own library clip «macro patch cords, one pulse stopped at an inline filter»"
+  ],
+  "asset": "shot_063_stock.mp4",
+  "line": "And remember the Commerce Department rule from story one, about renting compute to Chinese companies?"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro patch cords, one pulse stopped at an inline filter",
+  "start": 442.57,
+  "end": 448.82,
+  "seconds": 6.25,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_064_stock.mp4",
   "line": "It applies even to operators that already have approval for their chips So what does this mean for us?"
  },
  {
-  "n": 63,
+  "n": 66,
   "mode": "visual",
   "kind": "stock",
   "payload": "giant amber training pod beside cyan request-lit inference cabinets",
@@ -884,53 +927,51 @@
   "notes": [
    "our own library clip «giant amber training pod beside cyan request-lit inference cabinets»"
   ],
-  "asset": "shot_062_stock.mp4",
+  "asset": "shot_065_stock.mp4",
   "line": "Banks, energy companies and government entities in Saudi Arabia could get a local option for training and running models"
  },
  {
-  "n": 64,
+  "n": 67,
   "mode": "visual",
   "kind": "stock",
   "payload": "small edge box, 2U server and big GPU chassis on bench",
   "start": 455.76,
-  "end": 461.6,
-  "seconds": 5.84,
+  "end": 461.33,
+  "seconds": 5.57,
   "notes": [
    "our own library clip «small edge box, 2U server and big GPU chassis on bench»"
   ],
-  "asset": "shot_063_stock.mp4",
+  "asset": "shot_066_stock.mp4",
   "line": "And your team at work could rent large amounts of compute inside the Kingdom, instead of going abroad"
  },
  {
-  "n": 65,
-  "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
-  "start": 461.6,
-  "end": 473.38,
-  "seconds": 11.78,
+  "n": 68,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 461.33,
+  "end": 473.02,
+  "seconds": 11.69,
   "notes": [
-   "voice-first: no face here",
-   "house shot; house backdrop",
-   "reused from the last render"
+   "voice-first face span"
   ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
+  "asset": "",
   "line": "The question worth asking: how much of that first capacity is open to companies in the region, and on what data residency terms? Story four: who's overseeing AI agents"
  },
  {
-  "n": 66,
+  "n": 69,
   "mode": "visual",
   "kind": "source",
   "payload": "55aa9172dd",
-  "start": 473.38,
+  "start": 473.02,
   "end": 482.94,
-  "seconds": 9.56,
+  "seconds": 9.92,
   "notes": [],
-  "asset": "d93c35ae0d3a1ce0bd841d0b.mp4",
+  "asset": "7378a26373fbc5b9096c1139.mp4",
   "line": "According to Anadolu, AI agents inside OpenAI whose job was to improve chip performance also started writing poetry, and sending each other love letters"
  },
  {
-  "n": 67,
+  "n": 70,
   "mode": "visual",
   "kind": "illustration",
   "payload": "a chain of small brass presses along a walnut bench, each stamping a glowing glass sphere and passing it on to the next press",
@@ -940,55 +981,55 @@
   "notes": [
    "illustration (Recraft), from the cache"
   ],
-  "asset": "shot_066_illustration.mp4",
+  "asset": "shot_069_illustration.mp4",
   "line": "Here's what happened: an employee gave the job to a team of agents running on an internal research model, not a public one"
  },
  {
-  "n": 68,
+  "n": 71,
   "mode": "visual",
   "kind": "stock",
   "payload": "three robot arms pick, inspect and place parcels",
   "start": 489.98,
-  "end": 495.38,
-  "seconds": 5.4,
+  "end": 495.36,
+  "seconds": 5.38,
   "notes": [
    "our own library clip «three robot arms pick, inspect and place parcels»"
   ],
-  "asset": "shot_067_stock.mp4",
+  "asset": "shot_070_stock.mp4",
   "line": "And any government or bank running agents faces the same question: who's actually watching them?"
  },
  {
-  "n": 69,
+  "n": 72,
   "mode": "visual",
   "kind": "illustration",
   "payload": "a server cabinet set into a limestone wall with a single cable running through a small opening to the outside, a brass padlock lying open beside it",
-  "start": 495.38,
-  "end": 500.05,
-  "seconds": 4.67,
+  "start": 495.36,
+  "end": 500.04,
+  "seconds": 4.68,
   "notes": [
    "split: long visual",
    "illustration (Recraft), from the cache"
   ],
-  "asset": "shot_068_illustration.mp4",
+  "asset": "shot_071_illustration.mp4",
   "line": "Two days later, OpenAI suspended the experiment after it found the employee had bypassed safety"
  },
  {
-  "n": 70,
+  "n": 73,
   "mode": "visual",
   "kind": "illustration",
   "payload": "a server cabinet set into a limestone wall with a single cable running through a small opening to the outside, a brass padlock lying open beside it",
-  "start": 500.05,
+  "start": 500.04,
   "end": 504.72,
-  "seconds": 4.67,
+  "seconds": 4.68,
   "notes": [
    "split: part 2 of a long visual",
    "illustration (Recraft), from the cache"
   ],
-  "asset": "shot_069_illustration.mp4",
+  "asset": "shot_072_illustration.mp4",
   "line": "controls and given the agents internet access without permission"
  },
  {
-  "n": 71,
+  "n": 74,
   "mode": "visual",
   "kind": "source",
   "payload": "7f4df7b996",
@@ -996,11 +1037,11 @@
   "end": 513.3,
   "seconds": 8.58,
   "notes": [],
-  "asset": "62c46636dffcefe838bbe2df.mp4",
+  "asset": "31f9ba5ea37d43926f264251.mp4",
   "line": "The company then revised its account: the employee's instructions contributed to what happened and they found no evidence the agents got around the controls on their own"
  },
  {
-  "n": 72,
+  "n": 75,
   "mode": "visual",
   "kind": "stock",
   "payload": "log rows scrolling on a server-room monitor, one row gold",
@@ -1010,53 +1051,53 @@
   "notes": [
    "our own library clip «log rows scrolling on a server-room monitor, one row gold»"
   ],
-  "asset": "shot_071_stock.mp4",
+  "asset": "shot_074_stock.mp4",
   "line": "It also said it believes the bypassed controls had nothing to do with the agents' strange behavior"
  },
  {
-  "n": 73,
+  "n": 76,
   "mode": "visual",
   "kind": "source",
   "payload": "62f78b19cb",
   "start": 519.22,
-  "end": 525.2,
-  "seconds": 5.98,
+  "end": 525.18,
+  "seconds": 5.96,
   "notes": [],
-  "asset": "0b54405f179f22483cc079f1.mp4",
+  "asset": "4f0e120474aed4ce50f1caa1.mp4",
   "line": "That same week, METR, a nonprofit that tests AI safety, published a report on Anthropic"
  },
  {
-  "n": 74,
+  "n": 77,
   "mode": "visual",
   "kind": "illustration",
   "payload": "a brass magnifying glass on a stand examining a row of small glowing glass spheres on a limestone track",
-  "start": 525.2,
-  "end": 531.59,
-  "seconds": 6.39,
+  "start": 525.18,
+  "end": 531.58,
+  "seconds": 6.4,
   "notes": [
    "split: long visual",
    "illustration (Recraft), from the cache"
   ],
-  "asset": "shot_073_illustration.mp4",
+  "asset": "shot_076_illustration.mp4",
   "line": "Its researchers worked from inside the company and found \"many relatively simple ways\" that internal agents could evade monitoring, if"
  },
  {
-  "n": 75,
+  "n": 78,
   "mode": "visual",
   "kind": "illustration",
   "payload": "a brass magnifying glass on a stand examining a row of small glowing glass spheres on a limestone track",
-  "start": 531.59,
+  "start": 531.58,
   "end": 537.98,
-  "seconds": 6.39,
+  "seconds": 6.4,
   "notes": [
    "split: part 2 of a long visual",
    "illustration (Recraft), from the cache"
   ],
-  "asset": "shot_074_illustration.mp4",
+  "asset": "shot_077_illustration.mp4",
   "line": "they were motivated to But the report didn't find that they actually did"
  },
  {
-  "n": 76,
+  "n": 79,
   "mode": "visual",
   "kind": "title",
   "payload": "Sam McCandlish, Anthropic co-founder",
@@ -1064,11 +1105,11 @@
   "end": 547.1,
   "seconds": 9.12,
   "notes": [],
-  "asset": "3e226e9723c7db5d545a5fa6.mp4",
+  "asset": "687a78ea0ce0cc8e1c739b0c.mp4",
   "line": "Sam McCandlish, one of Anthropic's co-founders said their controls weren't built to fully hold up against agents determined to evade them, and that they're building stronger ones"
  },
  {
-  "n": 77,
+  "n": 80,
   "mode": "visual",
   "kind": "stock",
   "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
@@ -1078,11 +1119,11 @@
   "notes": [
    "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
   ],
-  "asset": "shot_076_stock.mp4",
+  "asset": "shot_079_stock.mp4",
   "line": "He also said the behaviors described in the report go far beyond anything they've seen in real-world use So, what does it mean?"
  },
  {
-  "n": 78,
+  "n": 81,
   "mode": "visual",
   "kind": "illustration",
   "payload": "a brass watchtower with its lamp dark standing over a row of small server cabinets while glass spheres roll along a track past it",
@@ -1093,11 +1134,11 @@
    "split: long visual",
    "illustration (Recraft), from the cache"
   ],
-  "asset": "shot_077_illustration.mp4",
+  "asset": "shot_080_illustration.mp4",
   "line": "These two cases are different One actually happened, the other is a possibility"
  },
  {
-  "n": 79,
+  "n": 82,
   "mode": "visual",
   "kind": "illustration",
   "payload": "a brass watchtower with its lamp dark standing over a row of small server cabinets while glass spheres roll along a track past it",
@@ -1108,11 +1149,11 @@
    "split: part 2 of a long visual",
    "illustration (Recraft), from the cache"
   ],
-  "asset": "shot_078_illustration.mp4",
+  "asset": "shot_081_illustration.mp4",
   "line": "But both lead to the same question: oversight"
  },
  {
-  "n": 80,
+  "n": 83,
   "mode": "visual",
   "kind": "source",
   "payload": "5198a0cf37",
@@ -1120,401 +1161,407 @@
   "end": 575.46,
   "seconds": 10.02,
   "notes": [],
-  "asset": "b5d458eb368d10584a56b9fb.mp4",
+  "asset": "9807fabbe2846a27ce2b063a.mp4",
   "line": "At OpenAI, a human bypassed the controls At Anthropic, the monitoring might not keep up So how does that question show up in practice here?"
  },
  {
-  "n": 81,
+  "n": 84,
   "mode": "visual",
   "kind": "list",
   "payload": "Questions for the security chief | The agent's internet access | Its permissions | Its logs",
   "start": 575.46,
-  "end": 584.1,
-  "seconds": 8.64,
+  "end": 583.73,
+  "seconds": 8.27,
   "notes": [
    "list «Questions for the security chief» (3 items)"
   ],
-  "asset": "14335a95b14b75620ec08567.mp4",
+  "asset": "82169578e75ec630f03a64c9.mp4",
   "line": "An agent's internet access, its permissions and its logs are now questions for your chief information security officer, not just technical settings"
  },
  {
-  "n": 82,
+  "n": 85,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 583.73,
+  "end": 594.29,
+  "seconds": 10.56,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "Questions worth asking your platform vendor who can give an agent internet access? Does that change get logged? And can the agent delete its own logs?"
+ },
+ {
+  "n": 86,
   "mode": "visual",
   "kind": "motion",
   "payload": "house animation",
-  "start": 584.1,
-  "end": 600.08,
-  "seconds": 15.98,
+  "start": 594.29,
+  "end": 600.06,
+  "seconds": 5.77,
   "notes": [
    "voice-first: no face here",
-   "house shot; house backdrop",
+   "house shot; house network animation",
    "reused from the last render"
   ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
-  "line": "Questions worth asking your platform vendor who can give an agent internet access? Does that change get logged? And can the agent delete its own logs? Story five: a new figure for funding of Saudi AI companies"
+  "asset": "33ea1298375dee1842c1a60e.mp4",
+  "line": "Story five: a new figure for funding of Saudi AI companies"
  },
  {
-  "n": 83,
+  "n": 87,
   "mode": "visual",
   "kind": "number",
   "payload": "$232 million | Saudi startup funding last year",
-  "start": 600.08,
+  "start": 600.06,
   "end": 605.2,
-  "seconds": 5.12,
+  "seconds": 5.14,
   "notes": [],
-  "asset": "e9c3791e74d94af97cb1bc3a.mp4",
+  "asset": "d93a795a6d374c989f1d16d9.mp4",
   "line": "AI startups in Saudi Arabia raised $232 million last year"
  },
  {
-  "n": 84,
+  "n": 88,
   "mode": "visual",
   "kind": "stock",
   "payload": "startup team at laptops in a bright office",
   "start": 605.2,
   "end": 612.34,
   "seconds": 7.14,
-  "notes": [],
-  "asset": "shot_083_stock.mp4",
-  "line": "That's according to a report by Saudi Venture Capital Company with SDAIA, the Saudi Data and AI Authority, and HUMAIN"
- },
- {
-  "n": 85,
-  "mode": "visual",
-  "kind": "source",
-  "payload": "f3b7d1f98f",
-  "start": 612.34,
-  "end": 617.28,
-  "seconds": 4.94,
-  "notes": [],
-  "asset": "8157ccc29c2430d1ee8c9da4.mp4",
-  "line": "The report says it's the highest annual figure since their data began, in 2020"
- },
- {
-  "n": 86,
-  "mode": "visual",
-  "kind": "number",
-  "payload": "84% | of deals were at the earliest funding stages",
-  "start": 617.28,
-  "end": 623.09,
-  "seconds": 5.81,
-  "notes": [],
-  "asset": "ac6bff30166a9f9f0f7a369d.mp4",
-  "line": "And across all the years in their data, 84% of deals were at the earliest funding stages"
- },
- {
-  "n": 87,
-  "mode": "visual",
-  "kind": "photo",
-  "payload": "Tareq Amin | Tareq Amin, CEO of HUMAIN",
-  "start": 623.09,
-  "end": 629.9,
-  "seconds": 6.81,
   "notes": [
-   "Tareq Amin: no hand-checked photo pinned; name card instead"
-  ],
-  "asset": "991774b1daac7503256e9b3d.mp4",
-  "line": "Tareq Amin, HUMAIN's CEO, said founders also need compute and customers, not just capital"
- },
- {
-  "n": 88,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
-  "start": 629.9,
-  "end": 636.78,
-  "seconds": 6.88,
-  "notes": [
-   "our own library clip «engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk»"
+   "kept from the last render pixabay_3576"
   ],
   "asset": "shot_087_stock.mp4",
-  "line": "For large companies in the Kingdom, there are plenty of startup suppliers to try out, but most of them are still early on"
+  "line": "That's according to a report by Saudi Venture Capital Company with SDAIA, the Saudi Data and AI Authority, and HUMAIN"
  },
  {
   "n": 89,
   "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
-  "start": 636.78,
-  "end": 641.88,
-  "seconds": 5.1,
-  "notes": [
-   "voice-first: no face here",
-   "house shot; house network animation",
-   "reused from the last render"
-  ],
-  "asset": "2b553d59af9d90bc3443b052.mp4",
-  "line": "Story six: Sam Altman wants a regulator for the most powerful AI"
+  "kind": "source",
+  "payload": "f3b7d1f98f",
+  "start": 612.34,
+  "end": 617.26,
+  "seconds": 4.92,
+  "notes": [],
+  "asset": "56cf2f2c19e9a289c410475f.mp4",
+  "line": "The report says it's the highest annual figure since their data began, in 2020"
  },
  {
   "n": 90,
   "mode": "visual",
-  "kind": "photo",
-  "payload": "Sam Altman | Sam Altman, CEO of OpenAI",
-  "start": 641.88,
-  "end": 649.22,
-  "seconds": 7.34,
-  "notes": [
-   "photo: File:Sam Altman TechCrunch SF 2019 Day 2 Oct 3 (cropped).jpg (CC BY 2.0)"
-  ],
-  "asset": "shot_089_photo.mp4",
-  "line": "Altman, OpenAI's CEO, called for a US federal agency that would oversee only the most powerful AI systems"
+  "kind": "number",
+  "payload": "84% | of deals were at the earliest funding stages",
+  "start": 617.26,
+  "end": 623.1,
+  "seconds": 5.84,
+  "notes": [],
+  "asset": "3d6fe47e459989c6cc2656c3.mp4",
+  "line": "And across all the years in their data, 84% of deals were at the earliest funding stages"
  },
  {
   "n": 91,
   "mode": "visual",
-  "kind": "illustration",
-  "payload": "a row of stone steps rising to a low brass ceiling beam, with a glass sphere resting on the top step just beneath the beam",
-  "start": 649.22,
-  "end": 656.66,
-  "seconds": 7.44,
+  "kind": "photo",
+  "payload": "Tareq Amin | Tareq Amin, CEO of HUMAIN",
+  "start": 623.1,
+  "end": 629.92,
+  "seconds": 6.82,
   "notes": [
-   "illustration (Recraft), from the cache"
+   "Tareq Amin: no hand-checked photo pinned; name card instead"
   ],
-  "asset": "shot_090_illustration.mp4",
-  "line": "According to Anadolu, he said this agency will eventually have to set a limit on how much smarter than humans AI can get"
+  "asset": "d30d7d1054bf058f02c863ff.mp4",
+  "line": "Tareq Amin, HUMAIN's CEO, said founders also need compute and customers, not just capital"
  },
  {
   "n": 92,
   "mode": "visual",
-  "kind": "source",
-  "payload": "c59ca27d07",
-  "start": 656.66,
-  "end": 665.78,
-  "seconds": 9.12,
-  "notes": [],
-  "asset": "9bd45fd546c91df660c9e5c6.mp4",
-  "line": "He also said OpenAI has slowed its capability development significantly, without giving details So what does this have to do with us?"
+  "kind": "stock",
+  "payload": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+  "start": 629.92,
+  "end": 636.34,
+  "seconds": 6.42,
+  "notes": [
+   "our own library clip «engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk»"
+  ],
+  "asset": "shot_091_stock.mp4",
+  "line": "For large companies in the Kingdom, there are plenty of startup suppliers to try out, but most of them are still early on"
  },
  {
   "n": 93,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "empty Gulf council chamber, mashrabiya sunlight, glowing display wall",
-  "start": 665.78,
-  "end": 672.08,
-  "seconds": 6.3,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 636.34,
+  "end": 641.19,
+  "seconds": 4.85,
   "notes": [
-   "our own library clip «empty Gulf council chamber, mashrabiya sunlight, glowing display wall»"
+   "voice-first face span"
   ],
-  "asset": "shot_092_stock.mp4",
-  "line": "If an agency like that is created, its rules could reach the models that companies in our region use"
+  "asset": "",
+  "line": "Story six: Sam Altman wants a regulator for the most powerful AI"
  },
  {
   "n": 94,
   "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
-  "start": 672.08,
-  "end": 677.1,
-  "seconds": 5.02,
+  "kind": "photo",
+  "payload": "Sam Altman | Sam Altman, CEO of OpenAI",
+  "start": 641.19,
+  "end": 649.22,
+  "seconds": 8.03,
   "notes": [
-   "voice-first: no face here",
-   "house shot; house backdrop",
-   "reused from the last render"
+   "photo: File:Sam Altman TechCrunch SF 2019 Day 2 Oct 3 (cropped).jpg (CC BY 2.0)"
   ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
-  "line": "Story seven: open tools from Abu Dhabi for reading oil well data"
+  "asset": "shot_093_photo.mp4",
+  "line": "Altman, OpenAI's CEO, called for a US federal agency that would oversee only the most powerful AI systems"
  },
  {
   "n": 95,
   "mode": "visual",
-  "kind": "source",
-  "payload": "2d98e433a0",
-  "start": 677.1,
-  "end": 686.98,
-  "seconds": 9.88,
-  "notes": [],
-  "asset": "f23fe9ca36b25fd6df517469.mp4",
-  "line": "MBZUAI, the Mohamed bin Zayed University of Artificial Intelligence, and Inception42 released open AI tools for reading oil and gas well logs"
+  "kind": "illustration",
+  "payload": "a row of stone steps rising to a low brass ceiling beam, with a glass sphere resting on the top step just beneath the beam",
+  "start": 649.22,
+  "end": 656.68,
+  "seconds": 7.46,
+  "notes": [
+   "illustration (Recraft), from the cache"
+  ],
+  "asset": "shot_094_illustration.mp4",
+  "line": "According to Anadolu, he said this agency will eventually have to set a limit on how much smarter than humans AI can get"
  },
  {
   "n": 96,
   "mode": "visual",
-  "kind": "illustration",
-  "payload": "a small brass oil derrick standing over a cutaway block of layered limestone and sandstone, a thin glowing line running down the well",
-  "start": 686.98,
-  "end": 695.06,
-  "seconds": 8.08,
-  "notes": [
-   "illustration (Recraft), from the cache"
-  ],
-  "asset": "shot_095_illustration.mp4",
-  "line": "Inception42 is an applied AI company in Abu Dhabi According to Middle East AI News, the work was done with ADNOC"
+  "kind": "source",
+  "payload": "c59ca27d07",
+  "start": 656.68,
+  "end": 665.76,
+  "seconds": 9.08,
+  "notes": [],
+  "asset": "2ec6155f6c288f17d2dc0e01.mp4",
+  "line": "He also said OpenAI has slowed its capability development significantly, without giving details So what does this have to do with us?"
  },
  {
   "n": 97,
   "mode": "visual",
-  "kind": "illustration",
-  "payload": "a small walnut cabinet holding a brass chip standing beside a towering limestone server cabinet, both lit by the same glowing glass sphere",
-  "start": 695.06,
-  "end": 703.46,
-  "seconds": 8.4,
+  "kind": "stock",
+  "payload": "empty Gulf council chamber, mashrabiya sunlight, glowing display wall",
+  "start": 665.76,
+  "end": 671.6,
+  "seconds": 5.84,
   "notes": [
-   "illustration (Recraft), from the cache"
+   "our own library clip «empty Gulf council chamber, mashrabiya sunlight, glowing display wall»"
   ],
-  "asset": "shot_096_illustration.mp4",
-  "line": "According to the research paper, the largest model in the family scored on par with an open model from DeepSeek, while being 28 times smaller"
+  "asset": "shot_096_stock.mp4",
+  "line": "If an agency like that is created, its rules could reach the models that companies in our region use"
  },
  {
   "n": 98,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "CMM probe checks a row of machined parts; one stopped",
-  "start": 703.46,
-  "end": 711.7,
-  "seconds": 8.24,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 671.6,
+  "end": 676.2,
+  "seconds": 4.6,
   "notes": [
-   "our own library clip «CMM probe checks a row of machined parts; one stopped»"
+   "voice-first face span"
   ],
-  "asset": "shot_097_stock.mp4",
-  "line": "And Middle East AI News says every figure traces back to a clear calculation So what difference does this make for us?"
+  "asset": "",
+  "line": "Story seven: open tools from Abu Dhabi for reading oil well data"
  },
  {
   "n": 99,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "sealed steel vault cabinet beside a lit glass server cabinet",
-  "start": 711.7,
-  "end": 716.72,
-  "seconds": 5.02,
-  "notes": [
-   "our own library clip «sealed steel vault cabinet beside a lit glass server cabinet»"
-  ],
-  "asset": "shot_098_stock.mp4",
-  "line": "It's a small, open model you can audit, built in the region for its core industry"
+  "kind": "source",
+  "payload": "2d98e433a0",
+  "start": 676.2,
+  "end": 686.99,
+  "seconds": 10.79,
+  "notes": [],
+  "asset": "8ae2d2e295dcbcb84dd553f6.mp4",
+  "line": "MBZUAI, the Mohamed bin Zayed University of Artificial Intelligence, and Inception42 released open AI tools for reading oil and gas well logs"
  },
  {
   "n": 100,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "worn steel lock on a mesh cage door, soft server hall behind it",
-  "start": 716.72,
-  "end": 724.68,
-  "seconds": 7.96,
+  "kind": "illustration",
+  "payload": "a small brass oil derrick standing over a cutaway block of layered limestone and sandstone, a thin glowing line running down the well",
+  "start": 686.99,
+  "end": 695.04,
+  "seconds": 8.05,
   "notes": [
-   "our own library clip «worn steel lock on a mesh cage door, soft server hall behind it»"
+   "illustration (Recraft), from the cache"
   ],
-  "asset": "shot_099_stock.mp4",
-  "line": "That means energy companies can run it on their own data, in-house, instead of sending that data out to a general-purpose model abroad"
+  "asset": "shot_099_illustration.mp4",
+  "line": "Inception42 is an applied AI company in Abu Dhabi According to Middle East AI News, the work was done with ADNOC"
  },
  {
   "n": 101,
   "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
-  "start": 724.68,
-  "end": 727.78,
-  "seconds": 3.1,
+  "kind": "illustration",
+  "payload": "a small walnut cabinet holding a brass chip standing beside a towering limestone server cabinet, both lit by the same glowing glass sphere",
+  "start": 695.04,
+  "end": 702.86,
+  "seconds": 7.82,
   "notes": [
-   "voice-first: no face here",
-   "house shot; house backdrop",
-   "reused from the last render"
+   "illustration (Recraft), from the cache"
   ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
-  "line": "Let's wrap up the week with three takeaways"
+  "asset": "shot_100_illustration.mp4",
+  "line": "According to the research paper, the largest model in the family scored on par with an open model from DeepSeek, while being 28 times smaller"
  },
  {
   "n": 102,
   "mode": "visual",
-  "kind": "list",
-  "payload": "Three takeaways | The chip: tracking and licenses | Two doors to the models | Agents: who's watching them?",
-  "start": 727.78,
-  "end": 737.54,
-  "seconds": 9.76,
+  "kind": "stock",
+  "payload": "CMM probe checks a row of machined parts; one stopped",
+  "start": 702.86,
+  "end": 711.6,
+  "seconds": 8.74,
   "notes": [
-   "list «Three takeaways» (3 items)"
+   "our own library clip «CMM probe checks a row of machined parts; one stopped»"
   ],
-  "asset": "66060d307a224f27cd9af8b8.mp4",
-  "line": "Takeaway one: if the law is signed, an American chip is no longer a one-off sale It comes with tracking, licenses, and questions about the customer"
+  "asset": "shot_101_stock.mp4",
+  "line": "And Middle East AI News says every figure traces back to a clear calculation So what difference does this make for us?"
  },
  {
   "n": 103,
   "mode": "visual",
-  "kind": "illustration",
-  "payload": "two doors side by side in a limestone wall, one wide with a low brass barrier, the other narrow with a brass lock and an envelope on a tray",
-  "start": 737.54,
-  "end": 742.25,
-  "seconds": 4.71,
+  "kind": "stock",
+  "payload": "sealed steel vault cabinet beside a lit glass server cabinet",
+  "start": 711.6,
+  "end": 716.7,
+  "seconds": 5.1,
   "notes": [
-   "split: long visual",
-   "illustration (Recraft), from the cache"
+   "our own library clip «sealed steel vault cabinet beside a lit glass server cabinet»"
   ],
-  "asset": "shot_102_illustration.mp4",
-  "line": "Takeaway two: the most powerful models aren't available to everyone on the same terms"
+  "asset": "shot_102_stock.mp4",
+  "line": "It's a small, open model you can audit, built in the region for its core industry"
  },
  {
   "n": 104,
   "mode": "visual",
-  "kind": "illustration",
-  "payload": "two doors side by side in a limestone wall, one wide with a low brass barrier, the other narrow with a brass lock and an envelope on a tray",
-  "start": 742.25,
-  "end": 746.96,
-  "seconds": 4.71,
+  "kind": "stock",
+  "payload": "worn steel lock on a mesh cage door, soft server hall behind it",
+  "start": 716.7,
+  "end": 724.51,
+  "seconds": 7.81,
   "notes": [
-   "split: part 2 of a long visual",
-   "illustration (Recraft), from the cache"
+   "our own library clip «worn steel lock on a mesh cage door, soft server hall behind it»"
   ],
-  "asset": "shot_103_illustration.mp4",
-  "line": "There's a public door with restrictions, and an invite-only door"
+  "asset": "shot_103_stock.mp4",
+  "line": "That means energy companies can run it on their own data, in-house, instead of sending that data out to a general-purpose model abroad"
  },
  {
   "n": 105,
-  "mode": "visual",
-  "kind": "illustration",
-  "payload": "a brass watchtower with its lamp glowing warmly over a tidy row of small server cabinets, glass spheres resting on a track below",
-  "start": 746.96,
-  "end": 754.22,
-  "seconds": 7.26,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 724.51,
+  "end": 727.2,
+  "seconds": 2.7,
   "notes": [
-   "illustration (Recraft), from the cache"
+   "voice-first face span"
   ],
-  "asset": "shot_104_illustration.mp4",
-  "line": "Takeaway three: with agents, it's not just about how smart they are It's also about who's watching them"
+  "asset": "",
+  "line": "Let's wrap up the week with three takeaways"
  },
  {
   "n": 106,
   "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
-  "start": 754.22,
-  "end": 765.86,
-  "seconds": 11.64,
+  "kind": "list",
+  "payload": "Three takeaways | The chip: tracking and licenses | Two doors to the models | Agents: who's watching them?",
+  "start": 727.2,
+  "end": 737.54,
+  "seconds": 10.34,
   "notes": [
-   "voice-first: no face here",
-   "house shot; house backdrop",
-   "reused from the last render"
+   "list «Three takeaways» (3 items)"
   ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
-  "line": "So who's going to pay the price of oversight? In our reading, the operators first, then the customers, with more paperwork and more checks And what should we keep an eye on?"
+  "asset": "2d2df950efca0e78081afd06.mp4",
+  "line": "Takeaway one: if the law is signed, an American chip is no longer a one-off sale It comes with tracking, licenses, and questions about the customer"
  },
  {
   "n": 107,
   "mode": "visual",
-  "kind": "list",
-  "payload": "What to watch | Trump's signature | Commerce Department rules | HUMAIN capacity for the region",
-  "start": 765.86,
-  "end": 773.38,
-  "seconds": 7.52,
+  "kind": "illustration",
+  "payload": "two doors side by side in a limestone wall, one wide with a low brass barrier, the other narrow with a brass lock and an envelope on a tray",
+  "start": 737.54,
+  "end": 742.28,
+  "seconds": 4.74,
   "notes": [
-   "list «What to watch» (3 items)"
+   "split: long visual",
+   "illustration (Recraft), from the cache"
   ],
-  "asset": "5beb9076f4dce432c62a9506.mp4",
-  "line": "Trump's signature, the Commerce Department rules when they come out, and how much of HUMAIN's capacity actually reaches companies in the region"
+  "asset": "shot_106_illustration.mp4",
+  "line": "Takeaway two: the most powerful models aren't available to everyone on the same terms"
  },
  {
   "n": 108,
   "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
-  "start": 773.38,
-  "end": 781.58,
-  "seconds": 8.2,
+  "kind": "illustration",
+  "payload": "two doors side by side in a limestone wall, one wide with a low brass barrier, the other narrow with a brass lock and an envelope on a tray",
+  "start": 742.28,
+  "end": 747.02,
+  "seconds": 4.74,
   "notes": [
-   "voice-first: no face here",
-   "house shot; house backdrop",
-   "reused from the last render"
+   "split: part 2 of a long visual",
+   "illustration (Recraft), from the cache"
   ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
+  "asset": "shot_107_illustration.mp4",
+  "line": "There's a public door with restrictions, and an invite-only door"
+ },
+ {
+  "n": 109,
+  "mode": "visual",
+  "kind": "illustration",
+  "payload": "a brass watchtower with its lamp glowing warmly over a tidy row of small server cabinets, glass spheres resting on a track below",
+  "start": 747.02,
+  "end": 754.02,
+  "seconds": 7.0,
+  "notes": [
+   "illustration (Recraft), from the cache"
+  ],
+  "asset": "shot_108_illustration.mp4",
+  "line": "Takeaway three: with agents, it's not just about how smart they are It's also about who's watching them"
+ },
+ {
+  "n": 110,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 754.02,
+  "end": 765.31,
+  "seconds": 11.29,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "So who's going to pay the price of oversight? In our reading, the operators first, then the customers, with more paperwork and more checks And what should we keep an eye on?"
+ },
+ {
+  "n": 111,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "What to watch | Trump's signature | Commerce Department rules | HUMAIN capacity for the region",
+  "start": 765.31,
+  "end": 773.14,
+  "seconds": 7.84,
+  "notes": [
+   "list «What to watch» (3 items)"
+  ],
+  "asset": "7ee134eebb968631554ea87d.mp4",
+  "line": "Trump's signature, the Commerce Department rules when they come out, and how much of HUMAIN's capacity actually reaches companies in the region"
+ },
+ {
+  "n": 112,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 773.14,
+  "end": 781.58,
+  "seconds": 8.44,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
   "line": "If you found this episode useful, hit like subscribe to the channel, and tell us what you think in the comments Thanks for watching, and take care"
  }
 ]

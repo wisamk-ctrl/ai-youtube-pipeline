@@ -2,35 +2,15 @@
   {
     "shot": 3,
     "start": 18.0,
-    "end": 24.0,
+    "end": 23.7,
     "search": "data center construction site with cranes",
     "id": "pixabay_19657",
     "url": "https://pixabay.com/videos/id-19657/",
     "final_start": 18.0,
-    "final_end": 24.0
+    "final_end": 23.7
   },
   {
-    "shot": 34,
-    "start": 245.2,
-    "end": 251.4,
-    "search": "people working at computers in an office",
-    "id": "pixabay_261014",
-    "url": "https://pixabay.com/videos/id-261014/",
-    "final_start": 250.2,
-    "final_end": 256.4
-  },
-  {
-    "shot": 49,
-    "start": 364.6,
-    "end": 373.2,
-    "search": "team collaborating at a table with laptops",
-    "id": "pixabay_137262",
-    "url": "https://pixabay.com/videos/id-137262/",
-    "final_start": 369.6,
-    "final_end": 378.2
-  },
-  {
-    "shot": 83,
+    "shot": 87,
     "start": 605.2,
     "end": 612.3,
     "search": "startup team at laptops in a bright office",

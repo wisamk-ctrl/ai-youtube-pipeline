@@ -1,12 +1,12 @@
 [
   {
     "title": "Story One: The Chip Tracking Law",
-    "start": 38.28,
+    "start": 37.7,
     "end": 67.77,
     "file": "short_01.mp4",
-    "episode_start": 43.28,
+    "episode_start": 42.7,
     "hook": "US House votes 331-0 to track AI chips",
-    "hook_variant": "A",
+    "hook_variant": "C",
     "question": "Would your company's cloud provider be ready for chip location checks?",
     "answer": "Our pick: operators pay first, because the script says site checks, licenses and customer vetting fall on them.",
     "hashtags": [
@@ -20,11 +20,11 @@
   {
     "title": "Story Two: New Models and Restrictions",
     "start": 202.02,
-    "end": 228.79,
+    "end": 228.83,
     "file": "short_02.mp4",
     "episode_start": 207.02,
     "hook": "Anthropic routes some requests to an older model",
-    "hook_variant": "A",
+    "hook_variant": "C",
     "question": "Public restricted model or invite-only: which would your company rely on?",
     "answer": "Our pick: the public model, because invite-only access favors firms with direct lab relationships.",
     "hashtags": [
@@ -38,11 +38,11 @@
   {
     "title": "Story Three: HUMAIN's Campus",
     "start": 384.69,
-    "end": 412.63,
+    "end": 412.61,
     "file": "short_03.mp4",
     "episode_start": 389.69,
     "hook": "HUMAIN's first AI campus targets 250 MW",
-    "hook_variant": "A",
+    "hook_variant": "C",
     "question": "Would your company rent compute in Saudi Arabia or abroad?",
     "answer": "Our pick: in the Kingdom, because local capacity could ease data residency questions.",
     "hashtags": [
