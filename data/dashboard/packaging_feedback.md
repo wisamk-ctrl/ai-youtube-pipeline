@@ -2,13 +2,13 @@
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (21 with views; median 44 views in the first two days)
+## Shorts (21 with views; median 47 views in the first two days)
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
 - Anthropic Finds Encryption Flaws (118)
 - Microsoft Sets Copilot Deadline (110)
-- Sam Altman Wants AI Regulator (103)
+- Sam Altman Wants AI Regulator (104)
 - Anthropic Blocks AI Research (101)
 
 Drew the least:
@@ -18,8 +18,8 @@ Drew the least:
 - Mira Lab: Testing Government Agents in Public (16)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
-Names in the title (in 3+ Shorts), by median views against 44 overall:
-- Microsoft: 53 over 3 Shorts
+Names in the title (in 3+ Shorts), by median views against 47 overall:
+- Microsoft: 55 over 3 Shorts
 
 Watched furthest (average share viewed):
 - Microsoft Sets Copilot Deadline (76%)
@@ -29,7 +29,7 @@ Watched furthest (average share viewed):
 ## Episodes (8 with retention data)
 
 - Why Anthropic Is Delaying Its Next AI Model: 256 views, 25% viewed on average, +1 subscribers
-- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 164 views, 29% viewed on average, +0 subscribers
+- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 166 views, 29% viewed on average, +0 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 135 views, 23% viewed on average, +0 subscribers
 - لماذا أجّلت أنثروبيك نموذجها القادم؟: 116 views, 19% viewed on average, +0 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 44 views, 17% viewed on average, +1 subscribers
