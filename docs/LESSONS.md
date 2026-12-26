@@ -2356,3 +2356,13 @@ Merged together for one review, two faults appeared that no single branch had.
 - **What happened:** in `fibre-light-pulse` every pixel's grain changed at frames 79 and 229, where a small helper lamp was
   hidden (`hide_render`). More samples made it smaller, not gone. The stills looked fine; the frame-to-frame check found it.
 - **Lesson:** never hide a lamp or set it to exactly 0 during the loop. Keep it on at 1e-5 of its power or more.
+
+## 2026-12-26: the W52 Arabic final said 301 instead of 331, and no check noticed
+- **What happened:** the founder heard about 25 wrong or unclear words in a final that every check had passed. The x10's
+  "heard against the script" measure reads about 0.01 for every Arabic episode (0.98 in English), so it says nothing for
+  Arabic. Some of the founder's own corrections also misfired in the audio: «ماخد موافقة» was heard as «ما أخد» (did not take).
+- **What worked:** workflow `listen-check` (free, `lang: ar`) on the listen file, read line by line against the script. It
+  showed «السعة» as "the hour", «لتصمد» as "to be silent", «عطى المهمة» as "disrupted" and «بدولة واشنطن» as "Washington State".
+- **Rule:** after every Arabic `voicelisten`, run `listen-check` and read it before the founder listens. Where a word has a
+  sound-alike with another meaning, change the word, not the vowel marks.
+- **Still to do:** repair the Arabic heard-against-script measure, so the draft stage reports it by itself.
