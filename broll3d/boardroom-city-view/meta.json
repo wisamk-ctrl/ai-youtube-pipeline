@@ -1,0 +1,33 @@
+{
+  "slug": "boardroom-city-view",
+  "key": "empty conference room with a city view, long table and chairs",
+  "says": "The room is ready; nobody has decided yet.",
+  "topics": [
+    "boards and boardroom decisions",
+    "company leadership changes",
+    "executives and governance",
+    "a meeting about to happen",
+    "a decision that is still open",
+    "corporate strategy"
+  ],
+  "avoid": "A named company, board or city shown as if this were its room or skyline (the city is invented); a line about people talking, voting, arguing or signing (nobody is seen and the case stays shut); a line about a deal that is done, a document's contents or a break-in; a line about the city, property or construction (the view is only behind the room); a line set in the morning or at midday (it is dusk).",
+  "also": [
+    "empty boardroom table with chairs",
+    "closed document case on a boardroom table",
+    "glass of water on a meeting table"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 187,
+  "sec_per_frame_1080_note": "Measured 2026-12-26 on the v2 look, frame 101, --threads 4, one render at a time under the shared lock (187.3 s, scene set-up included; v1: 196.8 s).",
+  "version": 2,
+  "colours": [
+    "dark walnut under satin lacquer",
+    "dark green hide, brown worn edges",
+    "dark brown leather chairs",
+    "slate-blue dusk with a dull amber horizon",
+    "brass (the case's turn-lock only)"
+  ]
+}

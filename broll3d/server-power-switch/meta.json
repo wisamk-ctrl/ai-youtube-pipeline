@@ -1,0 +1,32 @@
+{
+  "slug": "server-power-switch",
+  "key": "guarded brass power switch on the back of a server",
+  "says": "Somewhere there is a switch that turns it off.",
+  "topics": [
+    "switching AI systems on or off",
+    "shutdown controls and kill switches",
+    "data centre power",
+    "outages and keeping systems running",
+    "human control over machines"
+  ],
+  "avoid": "A line that says the switch is being pressed, or that a system goes off or comes on during the shot (it stays at I and the fan keeps turning); a line about a person or an engineer (nobody is seen); a named server or power unit maker shown as if this were its product (the hardware is invented); an outage that has already happened (the unit is running); a line about GPUs, chips or memory.",
+  "also": [
+    "power switch on a server",
+    "server power supply with fan and power cord",
+    "on off toggle switch close up"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 114,
+  "sec_per_frame_1080_note": "Measured 2026-12-26, frame 163, --threads 4, renders taking turns on the shared 4-core machine: 113.6 s (a near-identical version, frame 28: 124.6 s).",
+  "version": 1,
+  "colours": [
+    "scuffed graphite powder coat",
+    "worn brushed steel",
+    "#EDB757 (the brass lever only)",
+    "small dark green pilot lamp",
+    "cool blue-grey racks, near-black gaps"
+  ]
+}
