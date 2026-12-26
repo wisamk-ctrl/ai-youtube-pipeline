@@ -116,9 +116,21 @@ def _save(path: Path, state: dict) -> None:
     path.write_text(json.dumps(state, indent=1), encoding="utf-8")
 
 
+def _all(gh, path: str) -> list:
+    """Every page of a GitHub list. The repo is public: one page alone can be filled by strangers' posts."""
+    out, page = [], 1
+    while True:
+        got = gh(f"{path}&per_page=100&page={page}") or []
+        out += got
+        if len(got) < 100:
+            return out
+        page += 1
+
+
 def run(gh, send, alarm, state_path: Path, owner: str, now: str | None = None, since_override: str | None = None) -> int:
     """One pass. gh(path) → parsed JSON; send(text) → True when delivered; alarm(text) for urgent ones.
-    Returns the number of alerts sent. The first run only records the time: nothing old is sent."""
+    Returns the number of alerts sent. The first run only records the time: nothing old is sent.
+    An alert that cannot be sent is kept in the state ("pending") and tried again on every run until it goes."""
     now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     state = _load(state_path)
     if state is None:
@@ -126,27 +138,35 @@ def run(gh, send, alarm, state_path: Path, owner: str, now: str | None = None, s
         return 0
     since = since_override or (datetime.strptime(state["since"], "%Y-%m-%dT%H:%M:%SZ")
                                - timedelta(minutes=10)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    sent = set(state.get("sent", []))
-    issues = gh(f"repos/{REPO}/issues?state=open&since={since}&per_page=50") or []
-    titles = {i["number"]: i.get("title", "") for i in issues if "number" in i}
+    issues = _all(gh, f"repos/{REPO}/issues?state=open&since={since}")
+    titles = {i["number"]: i.get("title", "") for i in issues            # a stranger's title is never relayed
+              if "number" in i and "pull_request" not in i and _trusted((i.get("user") or {}).get("login", ""), owner)}
     alerts = []
     for i in issues:
         if i.get("created_at", "") >= since:
             alerts.append((f"i{i['id']}", classify_issue(i, owner)))
-    for c in gh(f"repos/{REPO}/issues/comments?since={since}&per_page=100") or []:
+    for c in _all(gh, f"repos/{REPO}/issues/comments?since={since}"):
         alerts.append((f"c{c['id']}", classify_comment(c, titles, owner)))
-    count = 0
+    queue = state.get("pending", [])
+    known = set(state.get("sent", [])) | {a["key"] for a in queue}
     for key, found in alerts:
-        if not found or key in sent:
-            continue
-        level, text = found
-        if send(text):
-            sent.add(key)
-            state.setdefault("sent", []).append(key)
+        if found and key not in known:
+            known.add(key)
+            queue.append({"key": key, "level": found[0], "text": found[1]})
+    count, pending = 0, []
+    for a in queue:
+        if send(a["text"]):
+            state.setdefault("sent", []).append(a["key"])
             count += 1
-            if level == "urgent":
-                alarm(text)
-    state["since"] = now
+        else:
+            pending.append(a)
+        if a["level"] == "urgent" and not a.get("alarmed"):              # also when WhatsApp is down, once
+            a["alarmed"] = True
+            try:
+                alarm(a["text"])
+            except Exception as e:                                       # the WhatsApp message must not repeat
+                print(f"phone alarm failed: {e}", file=sys.stderr)
+    state.update(since=now, pending=pending)
     _save(state_path, state)
     return count
 
@@ -172,8 +192,9 @@ def main() -> int:
         print("test message sent" if ok else "test message FAILED (is the bridge running?)")
         return 0 if ok else 1
     n = run(_gh, wm.send_whatsapp_to_self, alarm, STATE, REPO.split("/")[0])
-    print(f"{datetime.now():%Y-%m-%d %H:%M} pipeline alerts: {n} sent")
-    return 0
+    waiting = len((_load(STATE) or {}).get("pending", []))
+    print(f"{datetime.now():%Y-%m-%d %H:%M} pipeline alerts: {n} sent" + (f", {waiting} waiting" if waiting else ""))
+    return 1 if waiting else 0
 
 
 if __name__ == "__main__":

@@ -2380,3 +2380,12 @@ Merged together for one review, two faults appeared that no single branch had.
   missed their first days of distribution.
 - **Check:** the first Reel after 26 Dec 22:00 Gulf time should show more than one viewer within a day. A new
   publishing route is not proven until a post shows viewers outside the team, not only a post id.
+
+## 2026-12-26: the WhatsApp relay could lose an alert
+- **What was wrong:** (found in a code review, not from a missed alert) `scripts/mac_alert_relay.py` looked back 10
+  minutes only, so an alert was lost when WhatsApp was down for longer, and its phone alarm never rang. It read one
+  page of issues and comments. It checked who wrote a comment but not who opened the issue it quotes.
+- **Fix:** unsent alerts wait in the state file, the alarm does not depend on WhatsApp, every page is read, and only
+  titles by the owner or the bot are quoted (`tests/test_mac_alert_relay.py`).
+- **Lesson:** record an alert as handled only when it was delivered. The Mac runs a copy: run
+  `scripts/install_mac_alert_relay.sh` after a change here.

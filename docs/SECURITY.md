@@ -32,7 +32,8 @@ does not stop a stolen session. Shortening session life and limiting who can act
 7. **WhatsApp alerts: done (2026-11-21).** The Mac relay (`scripts/mac_alert_relay.py`, installed to
    `~/bin/pipeline_alert_relay.py`, launchd `com.wissam.pipeline-alerts` every 10 min) sends security,
    failed-run, episode-ready and breaking-Short alerts through the existing WhatsApp bridge, with a phone
-   alarm for urgent ones. Only while the Mac is awake; GitHub e-mail covers the rest.
+   alarm for urgent ones. An alert that cannot be sent waits and is tried again every 10 min; the phone alarm for an
+   urgent one goes at once. Only while the Mac is awake; GitHub e-mail covers the rest.
 
 ## If the alert fires
 
