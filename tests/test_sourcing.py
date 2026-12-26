@@ -110,6 +110,16 @@ def test_publisher_tiers_and_weights():
     assert wire.score / blog.score == pytest.approx(1.3 / 0.6, rel=0.01)
 
 
+def test_an_uncredited_source_shows_its_arabic_headline():
+    """W52: the plain card for a tier C source ignored headlines_ar.yaml and showed English in the Arabic episode."""
+    from pipeline.post.visual_assets import uncredited_title
+    agg = item("shattered.io", "Why scientists are pushing back against Claude AI restrictions")
+    assert uncredited_title(agg, "لماذا يعترض العلماء على القيود") == "لماذا يعترض العلماء على القيود"
+    assert uncredited_title(agg).startswith("Why scientists")
+    agg.track, agg.entities = "radar", ["Beam"]
+    assert uncredited_title(agg, "ترجمة") == "Beam"
+
+
 def test_tier_c_is_never_the_on_screen_credit():
     wire, agg = item("Reuters", "G42 opens Greek AI factory"), item("shattered.io", "G42 opens Greek AI factory!")
     assert on_screen_ok(wire) and not on_screen_ok(agg)
