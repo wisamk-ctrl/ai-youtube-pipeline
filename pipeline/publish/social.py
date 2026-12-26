@@ -1133,6 +1133,36 @@ def daily_cap_ok(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: da
     return all(sum(start <= t < start + day for t in near) <= cap for start in near if start <= now)
 
 
+def lead_rule(e: dict[str, Any], p: str, pp: dict[str, Any], queue: list[dict[str, Any]], now: datetime,
+              s: dict[str, Any]) -> str:
+    """per_platform.<p>.lead_lang (founder 2026-12-26, Facebook and Instagram: Arabic first, English kept): the
+    story's lead-language version goes out on `p` first and is never held by the other one there; the other waits
+    until the lead version is out on `p`, then `twin_gap_hours` more. If the lead version is not out (a breaking
+    Arabic twin waits for the founder's `post <id>-ar`), the other waits at most `lead_wait_hours` after its due time
+    and then goes alone. Empty when `e` may go out on `p` now; else why it waits."""
+    lead = str(pp["lead_lang"])
+    if e.get("lang", "en") == lead:
+        return ""
+    twin = float(s.get("twin_gap_hours", 24))
+    key = story_key(e["id"])
+    leads = [x for x in queue if x is not e and story_key(x["id"]) == key and x.get("lang") == lead]
+    for x in leads:
+        r = (x.get("posts") or {}).get(p) or {}
+        if r.get("status") == "posted" and r.get("at"):
+            at = _ts(r["at"])
+            if now - at < timedelta(hours=twin):
+                return f"the {lead} version went out on {NAMES.get(p, p)} {at:%a %H:%M} UTC; {twin:g} h apart"
+            return ""
+        if r.get("status") in ("skipped", "failed"):
+            return ""
+    if not leads and "-brk-" not in e["id"]:     # only breaking Shorts get a lead-language twin
+        return ""
+    until = _ts(e["due"]) + timedelta(hours=float(pp.get("lead_wait_hours", 12)))
+    if now < until:
+        return f"{NAMES.get(p, p)} leads with {lead}: waits for that version until {until:%a %H:%M} UTC"
+    return ""
+
+
 def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: datetime,
                   s: dict[str, Any]) -> tuple[str, str]:
     """A platform's own rules (social.per_platform.<p>) for one clip: ("skip", why), ("wait", why) or ("", "").
@@ -1158,7 +1188,11 @@ def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: d
             return "wait", f"{p} slot {slot:%a %H:%M} UTC"
         if pp.get("until_hour_utc") is not None and not int(pp["hour_utc"]) <= now.hour < int(pp["until_hour_utc"]):
             return "wait", f"{p} posts between {pp['hour_utc']}:00 and {pp['until_hour_utc']}:00 UTC"
-    if pp.get("own_spacing"):
+    if pp.get("lead_lang"):
+        held = lead_rule(e, p, pp, queue, now, s)
+        if held:
+            return "wait", held
+    elif pp.get("own_spacing"):
         twin, mine = float(s.get("twin_gap_hours", 24)), first_posted(e)
         for x in queue:
             at = first_posted(x) if x is not e and story_key(x["id"]) == story_key(e["id"]) else None

@@ -81,13 +81,23 @@ Review 2026-12-15 (`docs/research/2026-12-15-channels-review.md`): median 23 vie
 in 30 days. The same opening fault as TikTok; no Instagram-only change yet.
 
 Instagram review 2026-12-13 rules stand: place tags over generic ones, topic tags only when the Short names them,
-one clip a day, the two languages a day apart.
+one clip a day (two from 26 Dec: the 10 h gap below), the two languages a day apart.
+
+Arabic first, English kept (founder 2026-12-26; also under Facebook): the Arabic version goes out here first and the
+English one 24 h after it; an English breaking Short waits at most 12 h for its Arabic twin's `post`, then goes alone.
+Meta keeps its own 10 h gap. Evidence: Instagram Arabic Reels 99-128 views vs English mostly 10-55; Facebook before 13
+Dec, Arabic median about 48 vs English about 21. Enforced by `per_platform.{instagram,facebook}.lead_lang`.
 
 ## Facebook
 
 Review 2026-12-15: median 17 views, average play 3 s, 11 shares, no follows, no earnings. Kept (founder 2026-12-15).
 Creator payments join automatically once the criteria are met (content monetisation: 10,000 followers and 150,000
 views in 28 days; Stars: 500 followers for 30 days; Subscriptions: 5,000); there is no form.
+
+Arabic first, English kept (founder 2026-12-26; also under Instagram): the Arabic version goes out here first and the
+English one 24 h after it; an English breaking Short waits at most 12 h for its Arabic twin's `post`, then goes alone.
+Meta keeps its own 10 h gap. Evidence: Instagram Arabic Reels 99-128 views vs English mostly 10-55; Facebook before 13
+Dec, Arabic median about 48 vs English about 21. Enforced by `per_platform.{instagram,facebook}.lead_lang`.
 
 ## LinkedIn
 
