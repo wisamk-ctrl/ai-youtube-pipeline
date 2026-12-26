@@ -154,9 +154,9 @@
 [Visual: title الخبر 3 من 7: أول مجمّع لهيوماين]
 [Visual: source 685cf1a4d6]
 هيوماين، الشركة اللي بيملكها صندوق الاستثمارات العامة وأرامكو، ناوية تفتح أول مجمّع ذكاء اصطناعي إلها بالربع الأول من 2027.
-والمتوقّع إنه يكون مجمّع الرياض.
+والمتوقّع إنه يكون بالرياض.
 [Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
-حسب الشركة نفسها، المجمّع رح يوصل لحد ميتين وخمسين ميغاواط، على مراحل.
+وحسب الشركة نفسها، رح يوصل لحد ميتين وخمسين ميغاواط، على مراحل.
 [Pause]
 [On-Screen Text: حتى 250 ميغاواط · الربع الأول 2027]
 [Visual: stock macro of liquid-cooled server blade, glass coolant tubes, amber and cyan]
