@@ -2942,3 +2942,100 @@ clips:
   - gold (the contacts of one part only)
   luma: 54.3
   loop_score: 0.66
+- slug: card-payment-terminal
+  key: contactless card payment terminal on a shop counter, gold card chip
+  says: Somebody pays with a card, and the payment goes through.
+  topics:
+  - card payments and checkout
+  - banks and payment companies
+  - consumer spending
+  - shops and retail
+  - AI agents that buy things
+  - fraud checks on payments
+  also:
+  - contactless card payment at a shop counter
+  - payment terminal with a bank card
+  avoid: A named bank, card network, shop or terminal maker shown as if this were its product (the hardware is invented);
+    a declined, stolen or fraudulent payment (this one is accepted); a line about paying with a phone, a watch or cash (none
+    is seen); a line about a person, a hand or a PIN being typed (nobody is there); an amount or a currency (none can be
+    read).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/card-payment-terminal.mp4
+  colours:
+  - charcoal plastic, rubbed edges
+  - dark green card
+  - '#F2B440 (the card''s chip only)'
+  - oiled brown wood
+  - dull green status lights
+  - warm lamps, cool window
+  luma: 54.9
+  loop_score: 0.79
+- slug: storage-drive-bay
+  key: hard drive pulled half out of a storage server full of drives
+  says: 'This is where the data is kept: rows of drives, each on its own tray.'
+  topics:
+  - databases and stored records
+  - where files and data are kept
+  - data centre storage
+  - backups and data retention
+  - training data and data sets
+  also:
+  - database server storage close up
+  - hard drives in a storage server
+  - hot swap drive bay in a server rack
+  avoid: A named drive, server or cloud maker shown as if this were its product (the hardware is invented); a line about
+    a failed drive, lost data, theft or a breach (nothing shows one); a line about somebody replacing a drive (nobody is
+    seen and it stays still); a line about GPUs, chips or memory; a line about solid-state drives; a capacity or a count
+    of drives.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/storage-drive-bay.mp4
+  colours:
+  - graphite tray plastic
+  - perforated and brushed steel
+  - satin turned aluminium
+  - '#F2AC3E (the open tray''s catch only)'
+  - cool blue-grey racks, near-black gaps
+  luma: 67.4
+  loop_score: 1.1
+- slug: substation-insulators
+  key: wet high-voltage transformer bushing in an electricity substation at dusk, brass clamp
+  says: All of this runs on electricity, and it has to come from somewhere.
+  topics:
+  - the power AI data centres need
+  - electricity demand and the grid
+  - grid connections and substations
+  - energy costs of AI
+  - power supply and infrastructure
+  also:
+  - electricity substation with transformers
+  - high voltage power transformer close-up
+  - electrical substation at dusk
+  - power grid insulators and lines
+  avoid: A named utility, grid operator or equipment maker shown as if this were its site; a line about a blackout, fault,
+    fire or failure (the equipment stands intact and nothing happens to it); a line about solar, wind, nuclear or any one
+    source of power (none is seen); a line about workers or repairs (nobody is there); a line about the data centre building
+    itself; a voltage, a power figure or a price.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/substation-insulators.mp4
+  colours:
+  - dark brown glazed porcelain, wet
+  - weathered grey enamel, cast aluminium, zinc bolts
+  - dark slate-blue dusk sky with a dull amber-grey horizon
+  - '#D8AB58, tarnished (the brass terminal clamp only)'
+  luma: 41.4
+  loop_score: 1.51
