@@ -2366,3 +2366,17 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Rule:** after every Arabic `voicelisten`, run `listen-check` and read it before the founder listens. Where a word has a
   sound-alike with another meaning, change the word, not the vowel marks.
 - **Still to do:** repair the Arabic heard-against-script measure, so the draft stage reports it by itself.
+
+## 2026-12-26: two weeks of Facebook Reels were seen by one person each
+- **Seen:** Meta Insights showed 0-6 views and 1 viewer on every Facebook Reel since 13 Dec (21 Reels). Before, on
+  Composio (26 Nov - 12 Dec, 35 Reels), the median was 23 plays and the best 297. The Instagram copies of the same
+  Reels, through the same app, kept 10-190 views. Business Support listed no account or Page issues.
+- **Cause:** the own Meta app "AI This Week Publisher" (id 1171001005891391) was in Development mode, as
+  `docs/SOCIAL.md` told us to keep it. Meta: data an app creates in Development mode, posts included, is seen only by
+  people with a role on the app. The route switch on 13 Dec (Composio to `FACEBOOK_PAGE_TOKEN`) moved every Facebook
+  Reel and, from 25 Dec, every Story behind that wall.
+- **Fix:** the app was switched to Live on 26 Dec (privacy, terms and data-deletion links and a category added
+  first). `docs/SOCIAL.md` now says Live. Meta says earlier posts become visible once the app is Live, but they have
+  missed their first days of distribution.
+- **Check:** the first Reel after 26 Dec 22:00 Gulf time should show more than one viewer within a day. A new
+  publishing route is not proven until a post shows viewers outside the team, not only a post id.
