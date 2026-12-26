@@ -3485,11 +3485,11 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
+        "note": "waits: Instagram leads with ar: that version is approved and goes first"
       },
       "facebook": {
         "status": "queued",
-        "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
+        "note": "waits: Facebook leads with ar: that version is approved and goes first"
       },
       "tiktok": {
         "status": "posted",
@@ -3503,7 +3503,8 @@
         "status": "queued",
         "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
       }
-    }
+    },
+    "held": "2026-12-26-brk-iran-threatens-gulf-ai-en#1 went out Sat 03:28 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-11-gitex-wrap#1",
@@ -3653,12 +3654,19 @@
         "status": "queued"
       },
       "instagram": {
-        "status": "queued",
-        "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-26T19:26:15Z",
+        "media_id": "18184490692431214",
+        "url": "https://www.instagram.com/reel/DhbGcy7BJ1G/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18141390670817955"
       },
       "facebook": {
         "status": "queued",
-        "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
+        "note": "waits: facebook posted 2026-12-26-brk-iran-threatens-gulf-ai-en#1 at Sat 19:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -4747,7 +4755,7 @@
           "video_id": "4405810183042952",
           "url": "https://www.facebook.com/reel/4405810183042952"
         },
-        "note": "repost (founder 2026-12-26): the first post went out while the Meta app was in Development mode, seen only by app admins"
+        "note": "waits: facebook posted 2026-12-26-brk-iran-threatens-gulf-ai-en#1 at Sat 19:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "skipped",
@@ -4818,7 +4826,7 @@
           "video_id": "1783780696618354",
           "url": "https://www.facebook.com/reel/1783780696618354"
         },
-        "note": "repost (founder 2026-12-26): the first post went out while the Meta app was in Development mode, seen only by app admins"
+        "note": "waits: facebook posted 2026-12-26-brk-iran-threatens-gulf-ai-en#1 at Sat 19:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -4888,13 +4896,18 @@
         "first_comment": "18200079481396684"
       },
       "facebook": {
-        "status": "queued",
+        "status": "posted",
         "first_post": {
           "at": "2026-12-26T03:28:17Z",
           "video_id": "1713439460572382",
           "url": "https://www.facebook.com/reel/1713439460572382"
         },
-        "note": "repost (founder 2026-12-26): the first post went out while the Meta app was in Development mode, seen only by app admins"
+        "attempts": 1,
+        "at": "2026-12-26T19:26:15Z",
+        "video_id": "1934878841017910",
+        "url": "https://www.facebook.com/reel/1934878841017910",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
         "status": "posted",
