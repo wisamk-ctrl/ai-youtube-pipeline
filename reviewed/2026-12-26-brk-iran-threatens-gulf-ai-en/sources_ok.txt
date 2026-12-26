@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-26 00:55 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Iran's Guards threaten US AI sites in the Gulf.  ← CASRAI (d976af4609), Nacionale (39ddf53cd4)
+- (2) They say US AI investment will be turned to ashes.  ← CASRAI (d976af4609)
+- (3) The threat applies if US air strikes on Iran resume.  ← CASRAI (d976af4609), Nacionale (39ddf53cd4)
+- (4) Spokesman Hossein Mohebbi repeated it in Tehran.  ← CASRAI (d976af4609)
+- (5) The message names no company or building, Outlook India reports.  ← CASRAI (d976af4609)
+- (6) In March, Iranian drones struck Amazon data centres in the UAE.  ← CASRAI (d976af4609)
+- (7) Amazon says some Bahrain and UAE customer data is unrecoverable.  ← CASRAI (d976af4609)
+- (8) Would your company keep critical data in one Gulf cloud region?  ← regional line, no facts

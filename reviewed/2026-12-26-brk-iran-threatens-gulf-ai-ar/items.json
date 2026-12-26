@@ -1,0 +1,38 @@
+[
+  {
+    "source": "CASRAI",
+    "source_type": "rss",
+    "title": "Iran’s Guards Threaten US AI Sites in the Gulf",
+    "summary": "Iran’s Revolutionary Guards said in a Christmas message to Americans released on 25 December 2026 that “hundreds of billions of dollars of U.S. investment in artificial intelligence will be turned to ashes” if US air strikes on Iran resume. The damage would not be the first: Amazon said in September that some customer data in Bahrain and the United Arab Emirates cannot be recovered after Iranian strikes. The message, published in full by the Iranian defence news agency Defapress, makes the threat conditional on new air strikes. It says 25 million barrels of daily oil output and two billion cubic metres of gas would stop, and that oil and gas production across the region would be paralysed for two to three years. It then turns to AI, introducing that loss with the words “perhaps most importantly”. The Guards’ spokesman, Brigadier General Hossein Mohebbi, was more direct at a news conference in Tehran. “We will turn America’s artificial intelligence center in the region into ashes!” he said, according to Türkiye Today . The written message names no company or building. Reports by the Iranian agencies Tasnim and IRNA did not identify a specific AI facility either, and the statements are threats, not confirmation of an attack plan, Outlook India reported . The warning has been building for weeks. Mohsen Rezaei, secretary of Iran’s Supreme National Security Council, told CNN in November that if war restarted, “this time, we will also target artificial intelligence data centers”. He added that “for now, we don’t need to attack US territory”, Data Center Dynamics reported . In early March, Iranian drones directly struck two Amazon Web Services (AWS) data centres in the United Arab Emirates, and a strike close to a third site, in Bahrain, damaged it. AWS reported structural damage, power cuts and water damage from firefighting. Banks, payment firms, the taxi and delivery platform Careem and the software company Snowflake were among those affected . In April a second Bahrain zone was disrupted, which took the whole region offline. The lasting cost became clear on 15 September, when AWS posted two updates on its service dashboard. Help Net Security set out what was gone and what was still being repaired: AWS said most customers in both regions had moved before the losses became permanent, using backups where they had them. In Bahrain, it said, the damage spread over several availability zones and went beyond what its redundancy design could withstand. Availability…",
+    "url": "https://casrai.org/news/iran-guards-threaten-us-ai-infrastructure-gulf-2026",
+    "published": "2026-12-26T00:07:09+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "d976af4609"
+  },
+  {
+    "source": "Nacionale",
+    "source_type": "rss",
+    "title": "What did Iran threaten on Christmas? The IRGC says US AI centers in the Gulf will be targets if attacks resume",
+    "summary": "What did Iran threaten on Christmas? The IRGC says US AI centers in the Gulf will be targets if attacks resume Nacionale",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZHlmMUZnaTA5VmljQ0tPblpzc1ZBLTJHbGtMYmhqbVBlanZKd0pVOEYtc3VyX0Z1RnNzQkk2M0c3dFhhYjNtaTN3XzdYZTZhOUY1UnE2Tk1DaEJwdEY1M3FkZHdGeTI2UVdkN0stNlpZcUZRZ0FGZDN5LWI3eTR4UzhTQmZjX2xRUVUzb3FuQ2FTTC1iZk9TQVFjRFpTMDFQOGZGQ1VfWGxua1k2NXVuemJNRl96WnhsWFR4WQ?oc=5",
+    "published": "2026-12-26T00:30:57+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "gulf",
+    "entities": [
+      "G42"
+    ],
+    "id": "39ddf53cd4"
+  }
+]

@@ -1,0 +1,17 @@
+Arabic twin of 2026-12-26-brk-iran-threatens-gulf-ai-en, translated automatically 2026-12-26 00:55 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) الحرس الثوري الإيراني بيهدّد مواقع ذكاء اصطناعي أمريكية بالخليج.
+  EN: Iran's Guards threaten US AI sites in the Gulf.  ← CASRAI (d976af4609), Nacionale (39ddf53cd4)
+- (2) بيقولوا إنّه الاستثمارات الأمريكية بالذكاء الاصطناعي رح تتحوّل لرماد.
+  EN: They say US AI investment will be turned to ashes.  ← CASRAI (d976af4609)
+- (3) هاد التهديد بيصير إذا رجعت الضربات الجوية الأمريكية على إيران.
+  EN: The threat applies if US air strikes on Iran resume.  ← CASRAI (d976af4609), Nacionale (39ddf53cd4)
+- (4) المتحدّث حسين محبّي{Hossein Mohebbi} رجع كرّر هالكلام بطهران.
+  EN: Spokesman Hossein Mohebbi repeated it in Tehran.  ← CASRAI (d976af4609)
+- (5) الرسالة ما سمّت ولا شركة ولا مبنى، حسب موقع أوتلوك إنديا{Outlook India}.
+  EN: The message names no company or building, Outlook India reports.  ← CASRAI (d976af4609)
+- (6) بشهر آذار، مسيّرات إيرانية ضربت داتا سنترات لشركة أمازون{Amazon} بالإمارات.
+  EN: In March, Iranian drones struck Amazon data centres in the UAE.  ← CASRAI (d976af4609)
+- (7) أمازون بتقول إنّه بعض بيانات العملاء بالبحرين والإمارات ما بتنرجع.
+  EN: Amazon says some Bahrain and UAE customer data is unrecoverable.  ← CASRAI (d976af4609)
+- (8) طيب، بعد هالخبر، شركتك بتخلّي بياناتها المهمة كتير بمنطقة كلاود وحدة بالخليج؟
+  EN: Would your company keep critical data in one Gulf cloud region?  ← regional line, no facts
