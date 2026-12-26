@@ -1,6 +1,6 @@
 ## Shot list
 
-Face on screen **18%** · 103 shots · 12 source · 4 number · 4 title · 42 stock · 3 photo · 0 generated · 2 motion · 0 timeline · 0 map · 6 list · 1 gulfmap · 16 illustration · 0 corner
+Face on screen **18%** · 103 shots · 12 source · 4 number · 4 title · 40 stock · 3 photo · 0 generated · 2 motion · 0 timeline · 0 map · 6 list · 1 gulfmap · 18 illustration · 0 corner
 
 ⚠️ Against the visual standard:
 - 16s face stretch at 23s (max 12s)
@@ -9,7 +9,7 @@ Face on screen **18%** · 103 shots · 12 source · 4 number · 4 title · 42 st
 - 26s face stretch at 301s (max 12s)
 - 13s source card at 367s (max 11s still)
 - 16s face stretch at 559s (max 12s)
-- 29 digital shots in a row before a real one (aim for no more than 2)
+- 27 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
 
@@ -48,7 +48,7 @@ Face on screen **18%** · 103 shots · 12 source · 4 number · 4 title · 42 st
 | 3:35–3:41 | stock | AI model capsules at sealed amber release gate, one held |
 | 3:41–3:46 | source | Scientific American: Why scientists are pushing back against Anthropic’s Claude AI restrictions |
 | 3:46–3:52 | illustration | a brass combination lock opened on a walnut workbench, its inner rings visible, fine tools laid beside it, soft daylight |
-| 3:52–3:58 | stock | people working at computers in an office |
+| 3:52–3:58 | illustration | an ivory letter lying open on a walnut table, its lower half filled with many rows of small ink signatures, a brass pen beside it, soft daylight |
 | 3:58–4:04 | source | OpenAI: Introducing OpenAI Voyager |
 | 4:04–4:10 | illustration | a single ivory envelope with a gold wax seal lying on a walnut table in front of a small closed brass door, soft daylight |
 | 4:10–4:17 | illustration | a single ivory envelope with a gold wax seal lying on a walnut table in front of a small closed brass door, soft daylight |
@@ -63,7 +63,7 @@ Face on screen **18%** · 103 shots · 12 source · 4 number · 4 title · 42 st
 | 5:26–5:29 | motion | house animation |
 | 5:29–5:37 | stock | close-up of code on a monitor, one line marked gold |
 | 5:37–5:47 | face |  |
-| 5:47–5:55 | stock | team collaborating at a table with laptops |
+| 5:47–5:55 | illustration | a walnut table with six empty stools around it and a brass filing cabinet beside it, one drawer open and full of small glowing glass spheres, soft daylight |
 | 5:55–6:06 | face |  |
 | 6:06–6:19 | source | ITP.net: Saudi Arabia’s HUMAIN aims to open first AI campus in 2027 |
 | 6:19–6:24 | stock | aerial desert AI data-centre campus at golden hour, pylons, solar |

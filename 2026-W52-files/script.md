@@ -96,7 +96,7 @@
 وبحسب مجلة ساينتيفك أمريكان{Scientific American}، باحث تشفير بجامعة جونز هوبكنز{Johns Hopkins}
 [Visual: illustration a brass combination lock opened on a walnut workbench, its inner rings visible, fine tools laid beside it, soft daylight]
 قال إنه موديلات أنثروبيك وأوبن إيه آي «صعب الحكي معها» عن تحديث أنظمة التشفير.
-[Visual: stock people working at computers in an office]
+[Visual: illustration an ivory letter lying open on a walnut table, its lower half filled with many rows of small ink signatures, a brass pen beside it, soft daylight]
 وميات الباحثين وقّعوا رسالة مفتوحة بيطلبوا فيها وصول للموديلات الأقوى، بضوابط.
 [Pause]
 [Visual: source e337acc79c]
@@ -139,7 +139,7 @@
 [Pause]
 [Face]
 وعنّا بالمنطقة، بنك بيحدّث تشفيره بدّه طريق واضح: مين مؤهّل، وكيف بيقدّم، وكيف بيعرف إنه الجواب إجا من الموديل الأقدم.
-[Visual: stock team collaborating at a table with laptops]
+[Visual: illustration a walnut table with six empty stools around it and a brass filing cabinet beside it, one drawer open and full of small glowing glass spheres, soft daylight]
 وعن برامج الدعوة: متل ما قال محلل فوريستر، الميزة اللي بتدوم بالبيانات وبالفريق، مش بس بالموديل.
 [Face]
 المسؤولية على اللي بيبني، آه. وجزء منها إنه الباب المسكّر يكون إله مفتاح واضح.
