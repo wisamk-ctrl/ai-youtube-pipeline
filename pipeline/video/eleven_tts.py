@@ -216,6 +216,16 @@ def _fetch(url: str, dest: Path) -> Path:
     return dest
 
 
+def _seconds(f: Path) -> float:
+    """The recording's own length; 0.0 with no ffprobe (the bare tests run) or no reading: the caller uses the kept
+    length."""
+    try:
+        return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                     str(f)], capture_output=True, text=True).stdout.strip())
+    except (OSError, ValueError):
+        return 0.0
+
+
 def join_mp3(parts: list[Path], dest: Path) -> float:
     """The sentences one after another with a short breath between them; returns the length in seconds."""
     if len(parts) == 1:
@@ -230,12 +240,7 @@ def join_mp3(parts: list[Path], dest: Path) -> float:
         lst.write_text("".join(f"file '{p.resolve()}'\n" for p in seq), encoding="utf-8")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
                         "-ar", "44100", "-ac", "1", "-b:a", "192k", str(dest)], check=True)
-    try:
-        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
-                              str(dest)], capture_output=True, text=True).stdout.strip()
-        return float(out)
-    except (OSError, ValueError):   # no ffprobe (the bare tests run) or no reading: the caller sums the kept lengths
-        return 0.0
+    return _seconds(dest)
 
 
 from pipeline.budget import BudgetStop as _Stop  # noqa: E402 — one kind of stop for every provider
@@ -376,7 +381,9 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, we
         for sent, part in zip(ss, parts):
             e = store[sentence_key(sent, sig)]
             words += [{**w, "start": round(w["start"] + at, 3), "end": round(w["end"] + at, 3)} for w in e["words"]]
-            at += float(e["duration"]) + GAP
+            # The service reports some sentences 0.08 s longer than their recording, which put the captions 1.1 s late
+            # by the end of a long chunk (TAMM Short, 2026-12-26): the file itself says where the next one starts.
+            at += (_seconds(part) or float(e["duration"])) + GAP
         files.append(f)
         made[c["id"]] = {"file": f.name, "duration": round(secs, 3), "words": words,
                          "text_sha": text_sha(c["text"], style),   # the same key tts.is_current checks
