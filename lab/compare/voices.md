@@ -5,14 +5,9 @@
 
 Voice used for the test: NW5vltLJuZAumbrfVOUh
 
-- n1__eleven_v4.mp3: 99 KB
-- n2__eleven_v4.mp3: 95 KB
-- n3__eleven_v4.mp3: 94 KB
-- n4__eleven_v4.mp3: 111 KB
-- n5__eleven_v4.mp3: 91 KB
-- q1__eleven_v4.mp3: 100 KB
-- q2__eleven_v4.mp3: 111 KB
-- t1__eleven_v4.mp3: 75 KB
-- t2__eleven_v4.mp3: 74 KB
-- t3__eleven_v4.mp3: 77 KB
-- t4__eleven_v4.mp3: 83 KB
+- k1__eleven_v4.mp3: 43 KB
+- k2__eleven_v4.mp3: 46 KB
+- k3__eleven_v4.mp3: 49 KB
+- k4__eleven_v4.mp3: 47 KB
+- k5__eleven_v4.mp3: 42 KB
+- k6__eleven_v4.mp3: 47 KB
