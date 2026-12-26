@@ -1137,7 +1137,8 @@ def lead_rule(e: dict[str, Any], p: str, pp: dict[str, Any], queue: list[dict[st
               s: dict[str, Any]) -> str:
     """per_platform.<p>.lead_lang (founder 2026-12-26, Facebook and Instagram: Arabic first, English kept): the
     story's lead-language version goes out on `p` first and is never held by the other one there; the other waits
-    until the lead version is out on `p`, then `twin_gap_hours` more. If the lead version is not out (a breaking
+    until the lead version is out on `p`, then `twin_gap_hours` more. A lead version that is approved and due only waits
+    its turn, so the other never overtakes it. If the lead version is not ready (a breaking
     Arabic twin waits for the founder's `post <id>-ar`), the other waits at most `lead_wait_hours` after its due time
     and then goes alone. Empty when `e` may go out on `p` now; else why it waits."""
     lead = str(pp["lead_lang"])
@@ -1155,6 +1156,8 @@ def lead_rule(e: dict[str, Any], p: str, pp: dict[str, Any], queue: list[dict[st
             return ""
         if r.get("status") in ("skipped", "failed"):
             return ""
+        if x.get("approved") and r.get("status") == "queued" and now >= _ts(x["due"]):   # only waiting its turn
+            return f"{NAMES.get(p, p)} leads with {lead}: that version is approved and goes first"
     if not leads and "-brk-" not in e["id"]:     # only breaking Shorts get a lead-language twin
         return ""
     until = _ts(e["due"]) + timedelta(hours=float(pp.get("lead_wait_hours", 12)))
