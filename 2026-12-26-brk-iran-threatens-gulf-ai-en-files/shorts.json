@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Iran Threatens Gulf AI Sites",
+    "start": 0.0,
+    "end": 31.72,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "Iran threatens US AI sites across the Gulf",
+    "hook_variant": "A",
+    "question": "Would your company keep critical data in one Gulf cloud region?",
+    "answer": "Our pick: No, because Amazon says some Bahrain and UAE customer data cannot be recovered.",
+    "hashtags": [
+      "#Iran",
+      "#AWS",
+      "#GulfDataCentres"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "money",
+    "cover_face": false
+  }
+]
