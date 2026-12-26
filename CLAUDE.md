@@ -15,6 +15,11 @@ Weekly Arabic AI-news YouTube show, «أسبوع الذكاء الاصطناعي
   tech/AI/computer animation is the house look (Pixabay animations, generated tech motion,
   source/number/title cards); our own generated music only, never licensed. Source of truth:
   `config/visual_standard.md`; the director pass and the shot-list check enforce it.
+- **Fingers match the number** (founder 2026-12-26): when the presenter says a number, the hand shows that number of
+  fingers or no fingers; never an open hand on "one". The avatar cannot count reliably, so a clip whose line has a number
+  gets a "hands low, no finger counting" note in `reviewed/<week>/face_motion.yaml`, and its frames are checked.
+- **Presenter clips are bought last** (founder 2026-12-26): only after the founder has heard the whole narration and said
+  yes. Every changed line in a face stretch is a new paid clip, because the lips follow the audio.
 - **Facts:** every claim traces to a source item; `source_map.md` lists any that do not.
 - **Never** prescribe investments, never invent figures, never use third-party video clips.
 - **Every visual relates to what is being said** (founder 2026-12-01, all our work). Each stock clip, animation,
