@@ -2389,3 +2389,5 @@ Merged together for one review, two faults appeared that no single branch had.
   titles by the owner or the bot are quoted (`tests/test_mac_alert_relay.py`).
 - **Lesson:** record an alert as handled only when it was delivered. The Mac runs a copy: run
   `scripts/install_mac_alert_relay.sh` after a change here.
+- **Later the same day (founder):** the relay sends channel-security alerts only and never writes to the calendar. The
+  older entries here about failed-run, health, episode and breaking-Short messages no longer apply.
