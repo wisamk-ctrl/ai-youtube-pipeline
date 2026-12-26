@@ -228,7 +228,8 @@
     "week": "2026-W52",
     "video_id": "VlZrCOhg-A0",
     "release_at": "2026-12-27T14:00:00Z",
-    "status": "waiting",
-    "last_check": "2026-12-26T05:44Z: frame previews not made yet"
+    "status": "replaced",
+    "last_check": "2026-12-26T05:44Z: frame previews not made yet",
+    "note": "founder 2026-12-26: replaced by the re-render with the Arabic headline at 3:47 and two on-topic pictures"
   }
 ]
