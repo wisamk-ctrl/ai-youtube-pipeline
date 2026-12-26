@@ -2342,6 +2342,16 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Lesson:** look at a frame of every generic stock search ("team collaborating", "people working at computers") in the
   draft, and read any writing in it. The automatic check passed all three.
 
+## 2026-12-26: a Short lost its first words and stopped mid-sentence (Arabic TAMM)
+- **Fault:** the Short opened on "…News و Economy Middle East" and ended on the first two words of the next sentence.
+- **Cause:** the voice service reports some sentences 0.08 s longer than their recording. Added up over 33 sentences,
+  the captions ran 0.96 s behind the voice at that story (1.1 s by the end of the part), and a Short is cut by the
+  caption times.
+- **Fix:** `eleven_tts.voice_week` places each sentence by its recording's own length
+  (`test_a_sentence_starts_where_its_recording_starts_not_where_the_service_said`). Parts voiced before this keep their
+  old times until they are joined again.
+- **Check before sending a Short:** compare its first and last sentence with their recordings, not only the pictures.
+
 ## 2026-12-26: a lamp that switches off inside a Blender loop shifts the grain of the whole picture
 - **What happened:** in `fibre-light-pulse` every pixel's grain changed at frames 79 and 229, where a small helper lamp was
   hidden (`hide_render`). More samples made it smaller, not gone. The stills looked fine; the frame-to-frame check found it.

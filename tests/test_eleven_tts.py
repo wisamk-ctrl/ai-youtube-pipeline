@@ -1,6 +1,9 @@
 """ElevenLabs narration for the voice-first route (pipeline/video/eleven_tts.py, founder 2026-11-26)."""
 import base64
+import shutil
+import subprocess
 
+import pytest
 import yaml
 
 from pipeline.video import eleven_tts as el
@@ -109,3 +112,20 @@ def test_a_busy_voice_service_is_waited_for_not_given_up_on():
             return answers.pop(0)
     mp3, _, _ = el.speak("Hi there", "v", "k", {"model_id": "m"}, HTTP(), waits.append)
     assert mp3 == b"mp3" and len(waits) == 8 and max(waits) <= 63 and sum(waits) > 300
+
+
+@pytest.mark.skipif(not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="needs ffmpeg")
+def test_a_sentence_starts_where_its_recording_starts_not_where_the_service_said(tmp_path):
+    """TAMM Short, 2026-12-26: the service reported some sentences 0.08 s longer than their recording. Over 33
+    sentences the captions ran 1.1 s late, and the Short, cut by them, lost its first words and its last."""
+    tone = tmp_path / "tone.mp3"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=r=44100:d=1", "-ac", "1",
+                    "-b:a", "128k", str(tone)], check=True)
+    dest = tmp_path / "voice.yaml"
+    el.voice_week([{"id": "01-voice", "role": "voice", "text": "One. Two. Three. Four."}],
+                  {"video": {"elevenlabs": {"voice_id": "v"}}}, dest, "2026-W50", key="k", style={},
+                  speak_fn=lambda t, v, k, s, **kw: (tone.read_bytes(), 1.5, [{"word": t, "start": 0.0, "end": 1.0}]),
+                  publish_fn=lambda files, tag: {f.name: f"https://gh/{tag}/{f.name}" for f in files})
+    chunk = yaml.safe_load(dest.read_text(encoding="utf-8"))["01-voice"]
+    assert [w["start"] for w in chunk["words"]] == pytest.approx([0, 1.12, 2.24, 3.36], abs=0.09)
+    assert chunk["words"][-1]["end"] <= chunk["duration"] + 0.05

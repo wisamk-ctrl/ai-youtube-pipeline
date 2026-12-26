@@ -50,6 +50,18 @@ def test_the_line_is_drawn_in_its_own_direction(tmp_path, text, mark):
     assert plain == frame("marked", f"{mark}{text}⁩")
 
 
+def test_an_arabic_card_that_starts_with_a_latin_name_still_reads_right_to_left():
+    """GITEX Arabic Short 3: «GovIQ: مهارة جديدة لمساعد «تم» الذكي» was laid out left to right, so its words came in
+    the wrong order: the browser's dir="auto" goes by the first letter alone. Every other card keeps its page as it
+    was, so the cards already made stay valid."""
+    from pipeline.post.visual_assets import name_html, number_html
+    assert 'class="p" dir="rtl"' in title_html("GovIQ: مهارة جديدة لمساعد «تم» الذكي", 1280, 720)
+    assert 'class="l" dir="rtl"' in number_html("5", "GITEX: ملايين مستخدم", 1280, 720)
+    assert 'class="nm" dir="rtl"' in name_html("Core42", "شركة إماراتية", 1280, 720)
+    for text in ("GovIQ: a new skill for the TAMM AI Assistant", "مهارة GovIQ الجديدة", "5 ملايين مستخدم"):
+        assert 'class="p" dir="auto"' in title_html(text, 1280, 720)
+
+
 def test_a_quoted_phrase_stays_on_one_line_of_a_title_card():
     page = title_html("من «منخفض» إلى «غير مؤكد»", 1280, 720)
     assert "«غير مؤكد»" in page and "من «منخفض» إلى" in page
