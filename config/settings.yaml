@@ -906,6 +906,12 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
   per_platform:
     youtube:
       max_per_24h: 3          # founder 2026-12-24: YouTube can pause alerts for a day after more; episodes count and are never held, a Short waits
+    instagram: &meta_lead     # founder 2026-12-26: lead with Arabic on Meta, keep English (Arabic Reels drew 99-128 views, English mostly 10-55)
+      lead_lang: ar           # the Arabic version goes out here first; the English one twin_gap_hours after it
+      lead_wait_hours: 12     # an English breaking Short waits at most this long for its Arabic twin's `post`, then goes alone
+      own_spacing: true       # Arabic can go out here while the shared 24 h twin gap still holds it elsewhere
+      min_gap_hours: 10       # two Reels a day at most (today's Arabic, yesterday's English); was the shared 20 h
+    facebook: *meta_lead
     tiktok:
       more: {en: "", ar: ""}  # no "Full episode on YouTube" line: launch posts with it drew 0-2 views; the link stays in the bio
       hashtags_en: ["#AI", "#CyberSecurity", "#UAE", "#Dubai"]   # the Short's own company tag comes first (5 max)
