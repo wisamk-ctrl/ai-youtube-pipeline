@@ -1,0 +1,32 @@
+{
+  "slug": "product-safety-bench",
+  "key": "wooden toy car being safety tested under a force gauge",
+  "says": "Before a product is sold, someone should test it.",
+  "topics": [
+    "consumer protection",
+    "unsafe goods sold online",
+    "product rules, standards and testing",
+    "testing AI products before release",
+    "marketplaces and their duty to check what they sell"
+  ],
+  "avoid": "A line that says this product passed, failed, broke or was recalled (the gauge only presses and lifts); a named shop, marketplace, toy maker or test laboratory shown as if this were its product or room; a line about a certificate or a safety mark (none is seen); a line about a person or an inspector (nobody is seen); a reading or a figure (the dial has no numbers); a line about cars or crash tests (it is a toy).",
+  "also": [
+    "online shopping product safety check",
+    "consumer product testing laboratory",
+    "toy safety test"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 161,
+  "sec_per_frame_1080_note": "Measured 2026-12-26, frame 66, --threads 4, renders taking turns on the shared 4-core machine: 161.2 s (a near-identical version: 171.6 s).",
+  "version": 1,
+  "colours": [
+    "teal toy paint worn to pale beech",
+    "machined steel, black rubber",
+    "#DCA243 (the brass probe tip only)",
+    "brown kraft board and paper",
+    "near-black shelves with muted red and blue-grey boxes"
+  ]
+}

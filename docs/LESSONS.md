@@ -2391,3 +2391,10 @@ Merged together for one review, two faults appeared that no single branch had.
   `scripts/install_mac_alert_relay.sh` after a change here.
 - **Later the same day (founder):** the relay sends channel-security alerts only and never writes to the calendar. The
   older entries here about failed-run, health, episode and breaking-Short messages no longer apply.
+
+## 2026-12-26: a Blender screen that breathes made the whole room jump
+- **What was wrong:** in `lecture-hall-laptop` the light in the room jumped in one frame, twice a loop. The laptop screens
+  brighten and dim by 10%; on AUTO, Cycles starts or stops sampling a mesh as a light when its strength crosses a threshold.
+- **Fix:** `material.cycles.emission_sampling` is set to `'FRONT'` on the screens.
+- **Lesson:** on every material whose glow changes during the loop, set `emission_sampling` to `'FRONT'` or `'NONE'`, never
+  leave it on AUTO. Two jumps exactly half a loop apart point to something that crosses its middle value.

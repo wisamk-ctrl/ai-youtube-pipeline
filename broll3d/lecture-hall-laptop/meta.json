@@ -1,0 +1,34 @@
+{
+  "slug": "lecture-hall-laptop",
+  "key": "empty lecture hall with open laptops on curved wooden desks",
+  "says": "The hall is quiet; the laptop is already open.",
+  "topics": [
+    "universities and AI",
+    "students using AI tools",
+    "exams and coursework",
+    "teaching and lecturers",
+    "training courses and skills",
+    "AI rules in education"
+  ],
+  "avoid": "A named university, course or laptop maker shown as if this were its hall or product (all of it is invented); a line about a crowd, a full class, a lecturer speaking or somebody typing (nobody is seen); a line about schoolchildren (it is a university hall); a line about what the screen or the notebook says (the marks are plain strokes); a line about an evening or a night class (it is morning sun).",
+  "also": [
+    "empty university lecture hall",
+    "laptop and notebook on a lecture hall desk",
+    "lecture theatre with blackboard and lectern"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 146,
+  "sec_per_frame_1080_note": "Measured 2026-12-26, frame 80, --threads 4, one render at a time under the shared lock.",
+  "version": 1,
+  "colours": [
+    "old brown oak under worn varnish",
+    "dark grey anodised aluminium",
+    "cream paper",
+    "slate-green board",
+    "low warm morning sun, cool grey daylight",
+    "brass (the desk's inkwell only)"
+  ]
+}
