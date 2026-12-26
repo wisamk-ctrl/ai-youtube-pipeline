@@ -3663,7 +3663,7 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok slot Sat 13:00 UTC"
+        "note": "waits: its other-language version went out Fri 16:27 UTC; 24 h apart"
       },
       "linkedin": {
         "status": "queued",
@@ -4894,8 +4894,12 @@
         "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued",
-        "note": "waits: tiktok slot Sat 13:00 UTC"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-26T13:26:06Z",
+        "via": "buffer",
+        "buffer_id": "6b2fc0731190b2fe8409ee9c",
+        "url": "https://tiktok.com/@aithisweek/video/7723603453242821906"
       },
       "linkedin": {
         "status": "posted",
