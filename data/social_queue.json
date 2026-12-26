@@ -3504,7 +3504,7 @@
         "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
       }
     },
-    "held": "2026-12-25-brk-windows-smb-flaw-en#1 went out Fri 06:34 UTC; one clip per 20 h"
+    "held": "2026-12-26-brk-iran-threatens-gulf-ai-en#1 went out Sat 03:28 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-11-gitex-wrap#1",
@@ -3670,7 +3670,7 @@
         "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
       }
     },
-    "held": "2026-12-25-brk-windows-smb-flaw-en#1 went out Fri 06:34 UTC; one clip per 20 h"
+    "held": "2026-12-26-brk-iran-threatens-gulf-ai-en#1 went out Sat 03:28 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",
@@ -4229,7 +4229,7 @@
     },
     "after": "2026-12-12-brk-oracle-ai-spending-openai-en#1",
     "after_minutes": 0,
-    "held": "2026-12-25-brk-windows-smb-flaw-en#1 went out Fri 06:34 UTC; one clip per 20 h"
+    "held": "2026-12-26-brk-iran-threatens-gulf-ai-en#1 went out Sat 03:28 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-12-brk-copilot-data-deadline-ar#1",
@@ -4277,7 +4277,7 @@
     },
     "after": "2026-12-12-brk-copilot-data-deadline-en#1",
     "after_minutes": 0,
-    "held": "2026-12-25-brk-windows-smb-flaw-en#1 went out Fri 06:34 UTC; one clip per 20 h"
+    "held": "2026-12-26-brk-iran-threatens-gulf-ai-en#1 went out Sat 03:28 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-13-brk-ai-safety-insiders-lawmakers-ar#1",
@@ -4325,7 +4325,7 @@
     },
     "after": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",
     "after_minutes": 0,
-    "held": "2026-12-25-brk-windows-smb-flaw-en#1 went out Fri 06:34 UTC; one clip per 20 h"
+    "held": "2026-12-26-brk-iran-threatens-gulf-ai-en#1 went out Sat 03:28 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-16-brk-google-gemini-titanium-en#1",
@@ -4860,22 +4860,51 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-26T03:28:17Z",
+        "url": "https://youtube.com/shorts/NmGCtjgz8HE",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs",
+          "Chips and data centres"
+        ],
+        "first_comment": "UgykMqjS-x_XD3A8ojt4AaABAg"
       },
       "instagram": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-26T03:28:17Z",
+        "media_id": "17896236420458195",
+        "url": "https://www.instagram.com/reel/DhZY0bTBLQz/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18200079481396684"
       },
       "facebook": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-26T03:28:17Z",
+        "video_id": "1713439460572382",
+        "url": "https://www.facebook.com/reel/1713439460572382",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
         "status": "queued",
         "note": "waits: tiktok slot Sat 13:00 UTC"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-26T03:28:17Z",
+        "post": "urn:li:ugcPost:7542431410649858048",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542431410649858048",
+        "cover": "set"
       }
-    },
-    "held": "2026-12-25-brk-windows-smb-flaw-en#1 went out Fri 06:34 UTC; one clip per 20 h"
+    }
   }
 ]
