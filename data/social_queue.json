@@ -3662,8 +3662,12 @@
         "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
       },
       "tiktok": {
-        "status": "queued",
-        "note": "waits: its other-language version went out Fri 16:27 UTC; 24 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-26T17:26:23Z",
+        "via": "buffer",
+        "buffer_id": "6b2ff8c23b7750b7ea15a6e6",
+        "url": "https://tiktok.com/@aithisweek/video/7723665379909848340"
       },
       "linkedin": {
         "status": "queued",
