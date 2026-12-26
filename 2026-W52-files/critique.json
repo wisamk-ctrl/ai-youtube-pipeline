@@ -266,5 +266,255 @@
       }
     ],
     "stable": true
+  },
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 10,
+      "pacing": 10,
+      "flow": 10,
+      "arabic": 9,
+      "value": 9
+    },
+    "minimum": 9,
+    "verdict": "Tight, well-signposted episode that is ready to record once we pull the stray «برأينا» out of the news, put a caveat on the vendor's own benchmark and give the HUMAIN figures room to breathe.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook before the greeting exceeds 45 spoken words",
+        "quote": "تلتمية وواحد وتلاتين نائب أمريكي صوّتوا مع قانون جديد"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 spoken words",
+        "quote": "رح يكون عندها ستين يوم تكتب قواعد بتطلب رخصة"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Two important numbers inside one breath, no pause",
+        "quote": "حوالي تلاتة غيغاواط بحلول 2030"
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "Same transition phrase used more than twice",
+        "quote": "لهون الخبر. هلّأ قراءتنا."
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "Same transition phrase used more than twice",
+        "quote": "سؤال بيستاهل ينسأل للمزوّد"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Calque «بشكل» where a plain word fits",
+        "quote": "بطّأت تطوير القدرات بشكل كبير"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Person on first mention without §3 full name and title",
+        "quote": "وإذا ترامب وقّعه، أقوى شرائح الذكاء الاصطناعي"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Company on first mention without braced Latin form",
+        "quote": "موديلات أنثروبيك وأوبن إيه آي «صعب الحكي معها»"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Company on first mention without braced Latin form",
+        "quote": "بيملكها صندوق الاستثمارات العامة وأرامكو"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Presenter opinion on a global company outside «رأي وسام»",
+        "quote": "وبرأينا، برامج الدعوة بتعطي الأفضلية للي عنده علاقة مباشرة"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Vendor figure with no spoken caveat in same sentence",
+        "quote": "بحسب الورقة البحثية، الموديل الأكبر بالعائلة جاب نتيجة"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or regulation",
+        "quote": "قواعدها ممكن توصل للموديلات اللي بتستخدمها شركات المنطقة"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or regulation",
+        "quote": "وأي حكومة أو بنك بيشغّل وكلاء قدّامه نفس السؤال"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "وبرأينا، برامج الدعوة بتعطي الأفضلية",
+        "problem": "The host gives his own verdict on OpenAI's invite programme in the news part, so the viewer hears opinion dressed as reporting.",
+        "fix": "Replace «وبرأينا، برامج الدعوة بتعطي الأفضلية للي عنده علاقة مباشرة مع المختبر. كم شركة بمنطقتنا عندها هاي العلاقة؟» with «برامج الدعوة ممكن تعطي أفضلية للي عنده علاقة مباشرة مع المختبر. كم شركة بمنطقتنا عندها هاي العلاقة؟»"
+      },
+      {
+        "where": "الموديل الأكبر بالعائلة جاب نتيجة",
+        "problem": "The listener takes the makers' own benchmark claim as an independent finding.",
+        "fix": "Replace «وبحسب الورقة البحثية، الموديل الأكبر بالعائلة جاب نتيجة…» with «وبحسب الورقة البحثية اللي نشروها هم، الموديل الأكبر بالعائلة جاب نتيجة بمستوى موديل مفتوح من ديب سيك{DeepSeek}، وهو أصغر منه بتمانية وعشرين مرة.»"
+      },
+      {
+        "where": "والهدف، بأرقام الشركة، حوالي تلاتة غيغاواط",
+        "problem": "Three gigawatts and 2030 arrive in one breath right after the seven campuses, so the figures blur.",
+        "fix": "Replace «والهدف، بأرقام الشركة، حوالي تلاتة غيغاواط بحلول 2030.» with «والموعد اللي حطّته الشركة هو 2030. [Pause] والهدف، بأرقامهم هم، حوالي تلاتة غيغاواط.»"
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 10,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      },
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 10,
+        "flow": 10,
+        "arabic": 9,
+        "value": 9
+      }
+    ],
+    "stable": true
+  },
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 10,
+      "pacing": 10,
+      "flow": 10,
+      "arabic": 9,
+      "value": 9
+    },
+    "minimum": 9,
+    "verdict": "Tight, well-signposted episode with strong regional angles; cut the 'اسألوا' line and the out-of-view 'برأينا', trim the cold open to one story, and it's ready to record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook before the greeting exceeds 45 spoken words",
+        "quote": "تلتمية وواحد وتلاتين نائب أمريكي صوّتوا مع قانون جديد"
+      },
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story",
+        "quote": "وكمان بالحلقة: هيوماين{HUMAIN} السعودية، وهدفها لأول مجمّع إلها."
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 spoken words",
+        "quote": "الجهة المسؤولة عن التصدير بوزارة التجارة الأمريكية رح يكون عندها ستين يوم"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Two important numbers in one breath, no pause",
+        "quote": "حوالي تلاتة غيغاواط بحلول 2030"
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "Same transition phrase used more than twice",
+        "quote": "لهون الخبر. هلّأ قراءتنا."
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Calque «بشكل» where a plain word fits",
+        "quote": "بطّأت تطوير القدرات بشكل كبير"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Company first mention without Arabic form plus braced Latin",
+        "quote": "صندوق الاستثمارات العامة وأرامكو"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Person first mention without full name and title",
+        "quote": "وإذا ترامب وقّعه، أقوى شرائح الذكاء الاصطناعي"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Company first mention without braced Latin form",
+        "quote": "موديلات أنثروبيك وأوبن إيه آي «صعب الحكي معها»"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "بس اسألوا كل شركة بأي مرحلة هي."
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Presenter opinion on a global company outside «رأي وسام»",
+        "quote": "وبرأينا، برامج الدعوة بتعطي الأفضلية للي عنده علاقة مباشرة"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or regulation",
+        "quote": "قواعدها ممكن توصل للموديلات اللي بتستخدمها شركات المنطقة"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "بس اسألوا كل شركة",
+        "problem": "The host tells enterprise viewers what to do, which breaks the no-recommendation rule and sounds like advice.",
+        "fix": "Replace «يعني للشركات الكبيرة بالمملكة، في شركات ناشئة أكتر ممكن تجرّبوا معها. بس اسألوا كل شركة بأي مرحلة هي.» with «يعني للشركات الكبيرة بالمملكة، ممكن يصير في شركات ناشئة أكتر تجرّب معها. وسؤال بيستاهل ينسأل: كل شركة ناشئة، بأي مرحلة هي؟»"
+      },
+      {
+        "where": "وبرأينا، برامج الدعوة بتعطي",
+        "problem": "A personal judgement on OpenAI and Anthropic's invitation programmes lands in the news analysis, outside the labelled view, so the listener cannot tell opinion from report.",
+        "fix": "Replace «وبرأينا، برامج الدعوة بتعطي الأفضلية للي عنده علاقة مباشرة مع المختبر. كم شركة بمنطقتنا عندها هاي العلاقة؟» with «برامج بالدعوة ممكن تعطي أفضلية للي عنده علاقة مباشرة مع المختبر. كم شركة بمنطقتنا عندها هاي العلاقة؟»"
+      },
+      {
+        "where": "والهدف، بأرقام الشركة، حوالي تلاتة",
+        "problem": "Three gigawatts and 2030 arrive in one breath straight after the seven campuses, so the ear loses which figure matters.",
+        "fix": "Replace «والهدف، بأرقام الشركة، حوالي تلاتة غيغاواط بحلول 2030.» with «[Pause] والهدف بحلول 2030، بأرقام الشركة: [Pause] حوالي تلاتة غيغاواط.» and put «3 غيغاواط · 2030» on screen."
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 10,
+        "flow": 10,
+        "arabic": 9,
+        "value": 9
+      },
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 10,
+        "flow": 10,
+        "arabic": 10,
+        "value": 9
+      }
+    ],
+    "stable": true
   }
 ]
