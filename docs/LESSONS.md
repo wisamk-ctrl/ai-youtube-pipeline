@@ -2341,3 +2341,8 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Fix:** `visual_assets.uncredited_title` uses the translation. Test in `tests/test_sourcing.py`.
 - **Lesson:** look at a frame of every generic stock search ("team collaborating", "people working at computers") in the
   draft, and read any writing in it. The automatic check passed all three.
+
+## 2026-12-26: a lamp that switches off inside a Blender loop shifts the grain of the whole picture
+- **What happened:** in `fibre-light-pulse` every pixel's grain changed at frames 79 and 229, where a small helper lamp was
+  hidden (`hide_render`). More samples made it smaller, not gone. The stills looked fine; the frame-to-frame check found it.
+- **Lesson:** never hide a lamp or set it to exactly 0 during the loop. Keep it on at 1e-5 of its power or more.
