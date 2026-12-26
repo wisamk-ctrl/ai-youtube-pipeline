@@ -2,7 +2,7 @@
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (22 with views; median 46 views in the first two days)
+## Shorts (21 with views; median 44 views in the first two days)
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
@@ -12,14 +12,14 @@ Drew the most:
 - Anthropic Blocks AI Research (101)
 
 Drew the least:
+- OpenAI Halts AI Agent Experiment (26)
 - Congress Curbs AI Chip Exports (26)
 - عطل مايكروسوفت يوقف رحلات إنديغو (26)
 - Mira Lab: Testing Government Agents in Public (16)
-- Iran Threatens Gulf AI Sites (8)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
-Names in the title (in 3+ Shorts), by median views against 46 overall:
-- Microsoft: 51 over 3 Shorts
+Names in the title (in 3+ Shorts), by median views against 44 overall:
+- Microsoft: 53 over 3 Shorts
 
 Watched furthest (average share viewed):
 - Microsoft Sets Copilot Deadline (76%)
@@ -31,7 +31,7 @@ Watched furthest (average share viewed):
 - Why Anthropic Is Delaying Its Next AI Model: 256 views, 25% viewed on average, +1 subscribers
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 163 views, 29% viewed on average, +0 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 135 views, 23% viewed on average, +0 subscribers
-- لماذا أجّلت أنثروبيك نموذجها القادم؟: 115 views, 19% viewed on average, +0 subscribers
+- لماذا أجّلت أنثروبيك نموذجها القادم؟: 116 views, 19% viewed on average, +0 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 44 views, 17% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 32 views, 12% viewed on average, +0 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 24 views, 22% viewed on average, +0 subscribers
@@ -39,4 +39,4 @@ Watched furthest (average share viewed):
 
 ## Where views come from (28 days)
 
-- YouTube search: 450 of 3549 views (13%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 450 of 3536 views (13%). A title that names what people type (the keyword list on the review issue) is what search can find.
