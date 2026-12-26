@@ -5,11 +5,21 @@ Weekly Arabic AI-news YouTube show, «أسبوع الذكاء الاصطناعي
 ## Channel standards (founder decisions — follow them in every change)
 - **Language:** Jordanian colloquial Arabic (urban Ammani), never formal MSA. Source of truth:
   `config/style_guide.md`; the critic rubric (`config/critic_rubric.md`) enforces it.
+- **Translate the meaning, never the words** (founder 2026-12-26, every script, both editions, all our work). Take in what
+  the source says, then say it as an educated Ammani would tell a friend. No sentence may keep the English word order or
+  idiom, and no story may start in formal Arabic and drift into Ammani. If a line needs a second read to be understood,
+  rewrite it. A word the voice keeps saying wrong is replaced by another word, not marked again. Rules and examples:
+  `config/style_guide.md` section 1.
 - **Look:** premium explainer, not a talking head. Face at the open, each story's start and
   the sign-off (`visuals.face_mode: openers`, 2026-11-21; short, because of the avatar's lip sync); no corner circle;
   tech/AI/computer animation is the house look (Pixabay animations, generated tech motion,
   source/number/title cards); our own generated music only, never licensed. Source of truth:
   `config/visual_standard.md`; the director pass and the shot-list check enforce it.
+- **Fingers match the number** (founder 2026-12-26): when the presenter says a number, the hand shows that number of
+  fingers or no fingers; never an open hand on "one". The avatar cannot count reliably, so a clip whose line has a number
+  gets a "hands low, no finger counting" note in `reviewed/<week>/face_motion.yaml`, and its frames are checked.
+- **Presenter clips are bought last** (founder 2026-12-26): only after the founder has heard the whole narration and said
+  yes. Every changed line in a face stretch is a new paid clip, because the lips follow the audio.
 - **Facts:** every claim traces to a source item; `source_map.md` lists any that do not.
 - **Never** prescribe investments, never invent figures, never use third-party video clips.
 - **Every visual relates to what is being said** (founder 2026-12-01, all our work). Each stock clip, animation,

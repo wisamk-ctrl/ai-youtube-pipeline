@@ -2357,6 +2357,30 @@ Merged together for one review, two faults appeared that no single branch had.
   hidden (`hide_render`). More samples made it smaller, not gone. The stills looked fine; the frame-to-frame check found it.
 - **Lesson:** never hide a lamp or set it to exactly 0 during the loop. Keep it on at 1e-5 of its power or more.
 
+## 2026-12-26: the W52 Arabic final said 301 instead of 331, and no check noticed
+- **What happened:** the founder heard about 25 wrong or unclear words in a final that every check had passed. The x10's
+  "heard against the script" measure reads about 0.01 for every Arabic episode (0.98 in English), so it says nothing for
+  Arabic. Some of the founder's own corrections also misfired in the audio: «ماخد موافقة» was heard as «ما أخد» (did not take).
+- **What worked:** workflow `listen-check` (free, `lang: ar`) on the listen file, read line by line against the script. It
+  showed «السعة» as "the hour", «لتصمد» as "to be silent", «عطى المهمة» as "disrupted" and «بدولة واشنطن» as "Washington State".
+- **Rule:** after every Arabic `voicelisten`, run `listen-check` and read it before the founder listens. Where a word has a
+  sound-alike with another meaning, change the word, not the vowel marks.
+- **Still to do:** repair the Arabic heard-against-script measure, so the draft stage reports it by itself.
+
+## 2026-12-26: two weeks of Facebook Reels were seen by one person each
+- **Seen:** Meta Insights showed 0-6 views and 1 viewer on every Facebook Reel since 13 Dec (21 Reels). Before, on
+  Composio (26 Nov - 12 Dec, 35 Reels), the median was 23 plays and the best 297. The Instagram copies of the same
+  Reels, through the same app, kept 10-190 views. Business Support listed no account or Page issues.
+- **Cause:** the own Meta app "AI This Week Publisher" (id 1171001005891391) was in Development mode, as
+  `docs/SOCIAL.md` told us to keep it. Meta: data an app creates in Development mode, posts included, is seen only by
+  people with a role on the app. The route switch on 13 Dec (Composio to `FACEBOOK_PAGE_TOKEN`) moved every Facebook
+  Reel and, from 25 Dec, every Story behind that wall.
+- **Fix:** the app was switched to Live on 26 Dec (privacy, terms and data-deletion links and a category added
+  first). `docs/SOCIAL.md` now says Live. Meta says earlier posts become visible once the app is Live, but they have
+  missed their first days of distribution.
+- **Check:** the first Reel after 26 Dec 22:00 Gulf time should show more than one viewer within a day. A new
+  publishing route is not proven until a post shows viewers outside the team, not only a post id.
+
 ## 2026-12-26: the WhatsApp relay could lose an alert
 - **What was wrong:** (found in a code review, not from a missed alert) `scripts/mac_alert_relay.py` looked back 10
   minutes only, so an alert was lost when WhatsApp was down for longer, and its phone alarm never rang. It read one

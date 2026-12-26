@@ -149,6 +149,11 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
 - **The everyday word over the formal or accounting term.** "Equity is owners' money" is «رأس المال هو مصاري الملاك»,
   not «حقوق الملكية». Use the term the viewer uses at home; give the formal one only when the story needs it, and
   explain it in the same sentence.
+- **Meaning first, in every line** (founder 2026-12-26, W52: "you always need to translate for the meaning, not for the
+  literal words"). Before a script is handed over, read each line alone: would someone in Amman say this sentence? If it
+  follows the English sentence, rewrite it from the meaning. Check quotes and research findings first; they drift most.
+- **Words with a sound-alike.** «السعة» is heard as "the hour", «ماخد» as "did not take", «توقّع» as "expected", «عطى المهمة» as
+  "disrupted". Pick another word when the wrong one would change the meaning.
 - **No padding.** Cut fillers that add no fact: «باختصار»، «لحالك»، «تبعه» where the line reads without them.
   «بناء بيتك بياخد وقت أطول» beat «لمّا تبني بيتك لحالك، بياخد وقت أطول». The shorter line won every close call.
 
