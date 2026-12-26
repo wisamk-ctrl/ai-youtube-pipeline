@@ -662,5 +662,139 @@
       }
     ],
     "stable": true
+  },
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 9,
+      "pacing": 9,
+      "flow": 10,
+      "arabic": 9,
+      "value": 9
+    },
+    "minimum": 9,
+    "verdict": "Tight, well-signposted episode that sounds like Amman; fix the two imperatives, the stray «برأينا», and split the stacked HUMAIN and funding figures before we record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook before the greeting exceeds 45 spoken words",
+        "quote": "كل النواب الأمريكيين اللي صوّتوا، قالوا نعم لقانون جديد"
+      },
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story",
+        "quote": "وكمان بالحلقة: هيوماين{HUMAIN} السعودية، وهدفها لأول مجمّع إلها"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 spoken words",
+        "quote": "رح يكون عندها ستين يوم تكتب قواعد بتطلب رخصة"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Two important numbers inside one breath, no pause",
+        "quote": "حوالي تلاتة غيغاواط بحلول 2030"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Two important numbers inside one breath, no pause",
+        "quote": "ومن 2020 لأيلول الماضي، أربعة وتمانين بالمية من الصفقات"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "وعنّا بالمنطقة، بنك بيحدّث تشفيره بدّه جواب واضح"
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "Same transition phrase used more than twice",
+        "quote": "لهون الخبر. هلّأ قراءتنا."
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Person on first mention without §3 form",
+        "quote": "وإذا ترامب وقّعه، أقوى شرائح الذكاء الاصطناعي"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Company on first mention without braces",
+        "quote": "موديلات أنثروبيك وأوبن إيه آي «صعب الحكي معها»"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Number in formal form instead of spoken §2 form",
+        "quote": "ومئات الباحثين وقّعوا رسالة مفتوحة"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "بس اسألوا كل شركة بأي مرحلة هي"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "لا تسأل بس قديش هو شاطر. اسأل مين رح يراقبه"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Presenter opinion on global companies outside «رأي وسام»",
+        "quote": "وبرأينا، برامج الدعوة بتعطي الأفضلية للي عنده علاقة"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "قواعدها ممكن توصل للموديلات اللي بتستخدمها شركات المنطقة"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "بس اسألوا كل شركة",
+        "problem": "The host tells big Saudi companies what to do, which the channel never does and which sounds like advice.",
+        "fix": "Replace «يعني للشركات الكبيرة بالمملكة، في شركات ناشئة أكتر ممكن تجرّبوا معها. بس اسألوا كل شركة بأي مرحلة هي.» with «يعني الشركات الكبيرة بالمملكة ممكن تلاقي شركات ناشئة أكتر تشتغل معها. والسؤال اللي بيستاهل ينسأل لكل وحدة: بأي مرحلة تمويل هي؟»"
+      },
+      {
+        "where": "والهدف، بأرقام الشركة، حوالي تلاتة",
+        "problem": "Three gigawatts and 2030 arrive in one breath right after 250 megawatts and 2027, so the listener loses which number is which.",
+        "fix": "Replace «والهدف، بأرقام الشركة، حوالي تلاتة غيغاواط بحلول 2030.» with «والخطة ماشية لحد 2030. [Pause] وبأرقام الشركة، الهدف حوالي تلاتة غيغاواط.»"
+      },
+      {
+        "where": "وبرأينا، برامج الدعوة بتعطي الأفضلية",
+        "problem": "An unlabelled opinion on OpenAI's and other labs' programmes slips into the news analysis, blurring fact and view outside «رأي وسام».",
+        "fix": "Replace «وبرأينا، برامج الدعوة بتعطي الأفضلية للي عنده علاقة مباشرة مع المختبر.» with «وبرامج الدعوة ممكن تعطي الأفضلية للي عنده علاقة مباشرة مع المختبر.» and keep the question «كم شركة بمنطقتنا عندها هاي العلاقة؟» after it."
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 9,
+        "flow": 10,
+        "arabic": 9,
+        "value": 9
+      },
+      {
+        "hook": 10,
+        "clarity": 9,
+        "pacing": 9,
+        "flow": 10,
+        "arabic": 10,
+        "value": 9
+      }
+    ],
+    "stable": true
   }
 ]
