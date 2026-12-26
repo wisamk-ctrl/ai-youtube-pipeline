@@ -49,6 +49,20 @@ def test_english_waits_for_an_unapproved_arabic_twin_then_goes_alone():
                                            ("2026-12-27-brk-a-en#1", "facebook")}
 
 
+def test_english_keeps_waiting_for_an_approved_arabic_version_that_is_due_and_only_queued():
+    # 2026-12-26: the TAMM Shorts had been due for two days, so the 12 h had run out and English would have gone first
+    # on both while the approved Arabic one waited for its turn.
+    en = _e("2026-12-11-gitex-wrap-en#3", "2026-12-24T15:00:00Z")
+    ar = _e("2026-12-11-gitex-wrap#3", "2026-12-25T15:00:00Z", lang="ar")
+    sent = _run([en, ar], 26, 19, 25)
+    assert sent == [(en["id"], "youtube"), (ar["id"], "instagram"), (ar["id"], "facebook")]
+    busy = _e("2026-12-26-brk-b-ar#1", "2026-12-26T05:00:00Z", at={p: "2026-12-26T12:00:00Z" for p in ALL})
+    en, ar = _e(en["id"], en["due"]), _e(ar["id"], ar["due"], lang="ar")
+    assert _run([busy, en, ar], 26, 19, 25) == []                       # Arabic waits for the 10 h gap; English does not overtake
+    ar["approved"] = False                                              # not approved: English still goes alone after 12 h
+    assert (en["id"], "instagram") in _run([en, ar], 26, 19, 25)
+
+
 def test_a_clip_without_an_arabic_twin_is_not_held():
     queue = [_e("2026-S2E5-explainer-en#1", "2026-12-27T05:00:00Z")]
     assert len(_run(queue, 27, 5, 30)) == 3
