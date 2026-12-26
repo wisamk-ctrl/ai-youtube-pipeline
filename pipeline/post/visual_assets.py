@@ -216,6 +216,14 @@ def keep_quotes_whole(text: str, limit: int = 20) -> str:
     return re.sub(r"«[^«»]+»", lambda m: m[0].replace(" ", "\u00a0") if len(m[0]) <= limit else m[0], text)
 
 
+def uncredited_title(item: NewsItem, translated: str = "") -> str:
+    """The words of the plain card shown for a source that may not be credited on screen: the radar tool's name, else
+    the headline, in Arabic when the week has its translation (W52: an English headline in the Arabic episode)."""
+    if item.track == "radar" and item.entities:
+        return item.entities[0]
+    return short_title(translated or item.title)
+
+
 def title_html(text: str, w: int, h: int, theme: Theme | None = None) -> str:
     """A story opener: the headline set left like a front page, one accent rule under it. Type shrinks for long
     text so a headline fits in about three lines (founder 2026-11-21: the 6:47 card was cluttered)."""
@@ -1858,7 +1866,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         page = title_html(s.payload, w, h, theme)
                     elif item is not None and not on_screen_ok(item):   # radar note / tier-C outlet: never the credit
                         s.notes.append(f"source {s.payload} ({item.source}) is not creditable on screen; title card instead")
-                        page = title_html((item.entities[0] if item.track == "radar" and item.entities else short_title(item.title)), w, h, theme)
+                        page = title_html(uncredited_title(item, heads_ar.get(item.id, "")), w, h, theme)
                     elif item is None:
                         s.notes.append(f"unknown source id {s.payload}; title card instead")
                         page = title_html(ui("source"), w, h, theme)

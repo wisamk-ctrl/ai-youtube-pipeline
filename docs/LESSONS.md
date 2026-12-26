@@ -2333,3 +2333,11 @@ Merged together for one review, two faults appeared that no single branch had.
   (`pipeline/ranking/cluster.py`). The judge then joins the headlines that are one event. Its reply limit went from 16,000
   to 32,000 tokens, because a cut-off reply drops the week to keyword scores. Tests in `tests/test_ranking.py`.
 - **Lesson:** a cut made before judging must keep the widely carried stories, and must not let one event take the list.
+
+## 2026-12-26: three pictures in the W52 Arabic final that the checks passed
+- **What happened:** an English headline showed in the Arabic episode, although its translation was in `headlines_ar.yaml`.
+  The outlet has no tier, so it may not be credited; the plain card used instead ignored the translation. Two stock clips
+  were off topic: a branding whiteboard under "your data and your team", one smiling woman under "hundreds of researchers".
+- **Fix:** `visual_assets.uncredited_title` uses the translation. Test in `tests/test_sourcing.py`.
+- **Lesson:** look at a frame of every generic stock search ("team collaborating", "people working at computers") in the
+  draft, and read any writing in it. The automatic check passed all three.
