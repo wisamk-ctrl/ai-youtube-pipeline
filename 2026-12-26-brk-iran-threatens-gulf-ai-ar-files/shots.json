@@ -1,0 +1,112 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "aerial desert AI data-centre campus at golden hour, pylons, solar",
+  "start": 0.0,
+  "end": 5.16,
+  "seconds": 5.16,
+  "notes": [
+   "our own library clip «aerial desert AI data-centre campus at golden hour, pylons, solar»"
+  ],
+  "asset": "shot_000_stock.mp4",
+  "line": "الحرس الثوري الإيراني بيهدّد مواقع ذكاء اصطناعي أمريكية بالخليج"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الاستثمار الأمريكي في الذكاء الاصطناعي مهدد",
+  "start": 5.16,
+  "end": 10.48,
+  "seconds": 5.32,
+  "notes": [],
+  "asset": "62d1bdbbff84c1745844682a.mp4",
+  "line": "بيقولوا إنّه الاستثمارات الأمريكية بالذكاء الاصطناعي رح تتحوّل لرماد"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Middle East at night seen from orbit, dawn limb",
+  "start": 10.48,
+  "end": 15.24,
+  "seconds": 4.76,
+  "notes": [
+   "our own library clip «Middle East at night seen from orbit, dawn limb»"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "هاد التهديد بيصير إذا رجعت الضربات الجوية الأمريكية على إيران"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Hossein Mohebbi | حسين محبي, متحدث باسم الحرس الثوري",
+  "start": 15.24,
+  "end": 19.04,
+  "seconds": 3.8,
+  "notes": [
+   "Hossein Mohebbi: no hand-checked photo pinned; name card instead"
+  ],
+  "asset": "a9df0350e83b8d8f9f57e27d.mp4",
+  "line": "المتحدّث حسين محبّي (Hossein Mohebbi) رجع كرّر هالكلام بطهران"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cold aisle between server racks, cyan and magenta LED strips, haze",
+  "start": 19.04,
+  "end": 24.36,
+  "seconds": 5.32,
+  "notes": [
+   "our own library clip «cold aisle between server racks, cyan and magenta LED strips, haze»"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "الرسالة ما سمّت ولا شركة ولا مبنى، حسب موقع أوتلوك إنديا (Outlook India)"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Amazon headquarters",
+  "start": 24.36,
+  "end": 29.98,
+  "seconds": 5.62,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "f2997efaf2e538d8125925a5.mp4",
+  "line": "بشهر آذار، مسيّرات إيرانية ضربت داتا سنترات لشركة أمازون (Amazon) بالإمارات"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hard drive pulled half out of a storage server full of drives",
+  "start": 29.98,
+  "end": 35.4,
+  "seconds": 5.42,
+  "notes": [
+   "our own library clip «hard drive pulled half out of a storage server full of drives»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "أمازون بتقول إنّه بعض بيانات العملاء بالبحرين والإمارات ما بتنرجع"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "museum relief model of Arabian Peninsula, Gulf capitals linked by light",
+  "start": 35.4,
+  "end": 41.64,
+  "seconds": 6.24,
+  "notes": [
+   "our own library clip «museum relief model of Arabian Peninsula, Gulf capitals linked by light»"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "طيب، بعد هالخبر، شركتك بتخلّي بياناتها المهمة كتير بمنطقة كلاود وحدة بالخليج؟"
+ }
+]
