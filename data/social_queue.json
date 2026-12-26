@@ -4834,5 +4834,48 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-26-brk-iran-threatens-gulf-ai-en#1",
+    "week": "2026-12-26-brk-iran-threatens-gulf-ai-en",
+    "lang": "en",
+    "file": "2026-12-26-brk-iran-threatens-gulf-ai-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-26-brk-iran-threatens-gulf-ai-en/2026-12-26-brk-iran-threatens-gulf-ai-en-short-01.mp4",
+    "title": "Iran Threatens Gulf AI Sites",
+    "due": "2026-12-26T01:03:35Z",
+    "question": "Would your company keep critical data in one Gulf cloud region?",
+    "answer": "Our pick: No, because Amazon says some Bahrain and UAE customer data cannot be recovered.",
+    "variant": "A",
+    "cover": "2026-12-26-brk-iran-threatens-gulf-ai-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-26-brk-iran-threatens-gulf-ai-en/2026-12-26-brk-iran-threatens-gulf-ai-en-short-01-cover.png",
+    "cover_jpg": "2026-12-26-brk-iran-threatens-gulf-ai-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-26-brk-iran-threatens-gulf-ai-en/2026-12-26-brk-iran-threatens-gulf-ai-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your company keep critical data in one Gulf cloud region? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nLatest full episode: https://youtu.be/ezpnAjj5pUg\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #Iran #AWS #GulfDataCentres",
+      "instagram": "Would your company keep critical data in one Gulf cloud region? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Iran #AWS #GulfDataCentres #UAE #SaudiArabia",
+      "facebook": "Would your company keep critical data in one Gulf cloud region? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nLatest full episode: https://youtu.be/ezpnAjj5pUg\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Iran #AWS #GulfDataCentres",
+      "tiktok": "Would your company keep critical data in one Gulf cloud region? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Iran #AWS #GulfDataCentres #AI #CyberSecurity",
+      "linkedin": "Iran's Revolutionary Guards are threatening US AI sites in the Gulf. In a message released on 25 December 2026, they said hundreds of billions of dollars of US investment in AI would be turned to ashes if US air strikes on Iran resume, though the message names no company or building. Earlier this year Iranian drones struck Amazon Web Services data centres in the UAE, and Amazon later said some customer data in Bahrain and the UAE cannot be recovered. For Gulf businesses, the question of where critical data and workloads physically sit is now a resilience issue, not just a technical one.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/lZ3JjIuYjNk\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued"
+      },
+      "facebook": {
+        "status": "queued"
+      },
+      "tiktok": {
+        "status": "queued",
+        "note": "waits: tiktok slot Sat 13:00 UTC"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-25-brk-windows-smb-flaw-en#1 went out Fri 06:34 UTC; one clip per 20 h"
   }
 ]
