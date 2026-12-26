@@ -1,6 +1,8 @@
 """Mac relay for pipeline alerts (scripts/mac_alert_relay.py). Founder 2026-11-21: reuse the WhatsApp bridge that already
 sends the Mac-health, NAS and bill messages. GitHub cannot reach the Mac, so the Mac polls GitHub and sends."""
 import importlib.util
+import sys
+import types
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("relay", Path(__file__).parents[1] / "scripts" / "mac_alert_relay.py")
@@ -20,23 +22,38 @@ def comment(cid, n, body, login="github-actions[bot]", created="2026-11-21T06:05
             "issue_url": f"https://api.github.com/repos/x/y/issues/{n}", "html_url": f"https://github.com/x/y/issues/{n}#c{cid}"}
 
 
-def test_urgent_and_info_alerts_are_classified():
-    titles = {52: "Review: W47"}
-    assert relay.classify_issue(issue(60, "Security: channel changed"), OWNER)[0] == "urgent"
-    assert relay.classify_issue(issue(61, "Show at risk"), OWNER)[0] == "urgent"
-    assert relay.classify_issue(issue(62, "Run failed: render job (assemble)"), OWNER)[0] == "urgent"
-    assert relay.classify_issue(issue(63, "Weekly numbers 2026-11-23"), OWNER) is None
-    level, text = relay.classify_comment(comment(1, 52, "**Episode ready to check: `2026-W47-en`**\n\nlinks"), titles, OWNER)
-    assert level == "info" and "2026-W47-en" in text and "publish" in text
-    level, text = relay.classify_comment(comment(2, 40, "**Ready to check: `2026-11-21-brk-x-en`**"), {}, OWNER)
-    assert level == "info" and "2026-11-21-brk-x-en" in text
-    assert relay.classify_comment(comment(3, 52, "approve", login=OWNER), titles, OWNER) is None
+def test_only_channel_security_is_relayed():
+    """Founder 2026-12-26: everything else stays on GitHub."""
+    level, text = relay.classify_issue(issue(60, "Security: channel changed"), OWNER)
+    assert level == "urgent" and "Security: channel changed" in text
+    level, text = relay.classify_comment(comment(1, 60, "changed again"), {60: "Security: channel changed"}, OWNER)
+    assert level == "urgent" and "Security: channel changed" in text
+    for title in ("Show at risk", "Run failed: render job (assemble)", "Health: needs a look", "Weekly numbers 2026-11-23"):
+        report = {**issue(61, title), "body": "- 4,500 characters left, under the 10,000 floor"}
+        assert relay.classify_issue(report, OWNER) is None, title
+        assert relay.classify_comment(comment(2, 61, report["body"]), {61: title}, OWNER) is None, title
+    for body in ("**Episode ready to check: `2026-W47-en`**\n\nlinks", "**Ready to check: `2026-11-21-brk-x-en`**"):
+        assert relay.classify_comment(comment(3, 52, body), {52: "Review: W47"}, OWNER) is None, body
+
+
+def test_a_security_alert_shows_a_banner_and_never_touches_the_calendar(monkeypatch, tmp_path, capsys):
+    calls = []
+    fake = types.SimpleNamespace(send_whatsapp_to_self=lambda t: calls.append("whatsapp") or True,
+                                 send_notification=lambda *a: calls.append("banner"),
+                                 phone_alert=lambda t: calls.append("calendar"))
+    monkeypatch.setitem(sys.modules, "whatsapp_monitor", fake)
+    monkeypatch.setattr(sys, "argv", ["relay"])
+    monkeypatch.setattr(relay, "STATE", started(tmp_path))
+    new = issue(60, "Security: channel changed", created="2099-01-01T00:00:00Z")
+    monkeypatch.setattr(relay, "_gh", lambda path: [new] if "/issues?" in path else [])
+    assert relay.main() == 0
+    assert calls == ["whatsapp", "banner"]
 
 
 def test_strangers_are_never_relayed():
     """The repo is public: anyone can open an issue or comment. Only the founder and the pipeline's bot count."""
     assert relay.classify_issue(issue(70, "Security: channel changed", login="random-user"), OWNER) is None
-    assert relay.classify_comment(comment(4, 52, "**Episode ready to check: `x`**", login="random-user"), {}, OWNER) is None
+    assert relay.classify_comment(comment(4, 60, "hello", login="random-user"), {60: "Security: channel changed"}, OWNER) is None
 
 
 def test_first_run_is_silent_then_each_alert_goes_once(tmp_path):
@@ -54,7 +71,7 @@ def test_first_run_is_silent_then_each_alert_goes_once(tmp_path):
 
 def test_a_failed_send_is_retried_next_run(tmp_path):
     state = tmp_path / "state.json"
-    gh = lambda path: [comment(9, 40, "**Ready to check: `brk-a`**")] if "/comments?" in path else []
+    gh = lambda path: [issue(60, "Security: channel changed")] if "/issues?" in path else []
     relay.run(gh, lambda t: True, lambda t: None, state, OWNER, now="2026-11-21T06:00:00Z")   # first run
     tries = []
     relay.run(gh, lambda t: tries.append(t) and False, lambda t: None, state, OWNER, now="2026-11-21T06:10:00Z",
@@ -62,41 +79,6 @@ def test_a_failed_send_is_retried_next_run(tmp_path):
     relay.run(gh, lambda t: tries.append(t) or True, lambda t: None, state, OWNER, now="2026-11-21T06:20:00Z",
               since_override="2026-11-21T05:00:00Z")
     assert len(tries) == 2
-
-
-# --- Health: alerts, without the people-posts noise (founder 2026-12-11) ----------------------------------------
-QUIET = ("- People posts: A (LinkedIn) has last post 9 days ago; the Mac task may be skipping it (check the run "
-         "report), or set quiet_ok: true")
-COUNT = "- People posts: 62 followed accounts went quiet (the Mac task may be skipping them; names folded below)"
-
-
-def test_a_health_report_of_only_people_posts_noise_sends_nothing():
-    body = f"### People posts\n{COUNT}\n\n<details><summary>62 quiet accounts</summary>\n\n{QUIET}\n\n</details>\n"
-    assert relay.classify_issue({**issue(80, "Health: needs a look"), "body": body}, OWNER) is None
-    assert relay.classify_comment(comment(5, 80, body), {80: "Health: needs a look"}, OWNER) is None
-    assert relay.classify_comment(comment(6, 80, f"### People posts\n{QUIET}\n"), {80: "Health: needs a look"}, OWNER) is None
-
-
-def test_a_health_report_with_a_real_problem_alerts_with_that_line():
-    body = (f"### ElevenLabs\n- 4,500 characters left, under the 10,000 floor\n\n### People posts\n{COUNT}\n"
-            f"<details><summary>1</summary>\n\n- Something folded\n\n</details>\n")
-    level, text = relay.classify_issue({**issue(81, "Health: needs a look"), "body": body}, OWNER)
-    assert level == "urgent" and "4,500 characters" in text and "went quiet" not in text and "folded" not in text
-    level, text = relay.classify_comment(comment(7, 81, "### A run failed\n- **preview**: https://x/runs/1\n"),
-                                         {81: "Health: needs a look"}, OWNER)
-    assert level == "urgent" and "preview" in text
-
-
-def test_a_stale_people_posts_store_still_alerts():
-    body = "### People posts\n- People posts: last read 5 days ago (the Mac task reads LinkedIn and X daily)\n"
-    assert relay.classify_issue({**issue(82, "Health: needs a look"), "body": body}, OWNER)[0] == "urgent"
-
-
-def test_the_relay_noise_matches_the_health_reports_wording():
-    from pipeline.publish import health
-    out, _ = health.fold_quiet({"People posts": [QUIET[2:]]})
-    assert relay.health_lines(health.report(out)) == []
-    assert relay.health_lines("- " + QUIET[2:]) == []
 
 
 # --- No alert is lost, crowded out or written by a stranger (2026-12-26) ------------------------------------------
@@ -126,7 +108,7 @@ def test_an_alert_that_cannot_be_sent_waits_until_whatsapp_is_back(tmp_path):
     assert len(sent) == 1 and "Security" in sent[0]
 
 
-def test_the_phone_alarm_goes_once_even_when_whatsapp_is_down(tmp_path):
+def test_the_banner_goes_once_even_when_whatsapp_is_down(tmp_path):
     state, alarms = started(tmp_path), []
     gh = lambda path: [issue(60, "Security: channel changed", created="2026-11-21T06:05:00Z")] if "/issues?" in path else []
     relay.run(gh, lambda t: False, alarms.append, state, OWNER, now="2026-11-21T06:10:00Z")
@@ -136,12 +118,12 @@ def test_the_phone_alarm_goes_once_even_when_whatsapp_is_down(tmp_path):
     assert len(alarms) == 1
 
 
-def test_a_broken_phone_alarm_does_not_repeat_the_whatsapp_message(tmp_path):
+def test_a_broken_banner_does_not_repeat_the_whatsapp_message(tmp_path):
     state, sent = started(tmp_path), []
     gh = lambda path: [issue(60, "Security: channel changed", created="2026-11-21T06:05:00Z")] if "/issues?" in path else []
 
     def alarm(text):
-        raise RuntimeError("calendar refused")
+        raise RuntimeError("banner refused")
     for now in ("2026-11-21T06:10:00Z", "2026-11-21T06:12:00Z"):
         relay.run(gh, lambda t: sent.append(t) or True, alarm, state, OWNER, now=now)
     assert len(sent) == 1
@@ -159,10 +141,11 @@ def test_many_issues_by_strangers_do_not_push_an_alert_off_the_page(tmp_path):
 def test_many_comments_by_strangers_do_not_push_an_alert_off_the_page(tmp_path):
     state, sent = started(tmp_path), []
     noise = [comment(5000 + k, 40, "hello", login="random-user") for k in range(250)]
-    items = noise + [comment(9, 40, "**Ready to check: `brk-a`**")]
-    gh = lambda path: paged(path, items) if "/comments?" in path else []
+    items = noise + [comment(9, 60, "changed again")]
+    opened = issue(60, "Security: channel changed", created="2026-11-20T06:00:00Z")
+    gh = lambda path: paged(path, items) if "/comments?" in path else [opened]
     relay.run(gh, lambda t: sent.append(t) or True, lambda t: None, state, OWNER, now="2026-11-21T06:10:00Z")
-    assert len(sent) == 1 and "brk-a" in sent[0]
+    assert len(sent) == 1 and "Security" in sent[0]
 
 
 def test_a_strangers_issue_title_is_not_relayed_when_the_bot_comments_on_it(tmp_path):
@@ -170,7 +153,7 @@ def test_a_strangers_issue_title_is_not_relayed_when_the_bot_comments_on_it(tmp_
         sent = []
         (tmp_path / login).mkdir()
         state = started(tmp_path / login)
-        opened = issue(70, "Run failed: call this number", login=login, created="2026-11-20T06:00:00Z")
+        opened = issue(70, "Security: call this number", login=login, created="2026-11-20T06:00:00Z")
         gh = lambda path: [opened] if "/issues?" in path else [comment(11, 70, "Thanks, noted.")]
         relay.run(gh, lambda t: sent.append(t) or True, lambda t: None, state, OWNER, now="2026-11-21T06:10:00Z")
         assert len(sent) == expected, login

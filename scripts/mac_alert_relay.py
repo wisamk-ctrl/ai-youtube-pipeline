@@ -5,13 +5,13 @@ the same? It's already configured").
 GitHub's runners cannot reach the WhatsApp bridge on localhost:8080, so the Mac fetches instead. Every 10 minutes
 (launchd com.wissam.pipeline-alerts) this reads the repo's new issues and comments with the founder's own `gh`
 login and sends, once each, to their WhatsApp self-chat:
-  urgent  Security: channel changed · Show at risk · Run failed · Health: needs a look
-                                                                 → WhatsApp + a phone alarm (calendar) + a Mac banner
-  info    Episode ready to check · Breaking Short ready          → WhatsApp
+  Security: channel changed  → WhatsApp + a Mac banner
+Nothing else is sent, and nothing goes on the calendar (founder 2026-12-26): failed runs, shows at risk, health
+reports, episodes and breaking Shorts stay on GitHub.
 Only issues and comments written by the repo owner or the pipeline's bot are read: the repo is public, and a
 stranger's comment must never reach the founder's phone.
 
-Sending and the phone alarm are the founder's existing `~/bin/whatsapp_monitor.py` functions (one implementation, so
+Sending and the banner are the founder's existing `~/bin/whatsapp_monitor.py` functions (one implementation, so
 the two never drift). Runs on macOS's /usr/bin/python3 (3.9), standard library only.
 Installed to ~/bin by scripts/install_mac_alert_relay.sh.   `--test` sends one test message.
 """
@@ -29,39 +29,7 @@ REPO = "wisamk-ctrl/ai-youtube-pipeline"
 GH = "/opt/homebrew/bin/gh"
 STATE = Path.home() / "bin" / "state" / "pipeline_alerts.json"
 BOT = "github-actions[bot]"
-URGENT_TITLES = ("Security:", "Show at risk", "Run failed:", "Health:")
-# The daily health report's people-posts lines are noise for the phone (founder 2026-12-11): the per-account "went
-# quiet" lines and their count line (pipeline/publish/health.QUIET_MARK / QUIET_COUNT). A Health: issue or comment
-# alerts only when it has a problem line besides these; lines folded in <details> never count.
-_HEALTH_NOISE = re.compile(r"^People posts: .*(the Mac task may be skipping|followed accounts went quiet)")
-
-
-def health_lines(body: str) -> list:
-    """The problem lines of a Health: issue or comment that are worth an alert (bullets outside <details>)."""
-    out, folded = [], False
-    for line in (body or "").splitlines():
-        s = line.strip()
-        if s.startswith("<details"):
-            folded = True
-        if s.startswith("</details"):
-            folded = False
-            continue
-        if folded or not s.startswith("- "):
-            continue
-        if not _HEALTH_NOISE.match(s[2:].strip()):
-            out.append(s[2:].strip())
-    return out
-
-
-def _urgent_text(title: str, body: str):
-    """The alert's extra lines for an urgent title, or None when a Health: report holds only noise."""
-    if not title.startswith("Health:"):
-        return ""
-    lines = health_lines(body)
-    if not lines:
-        return None
-    more = f"\n(+{len(lines) - 3} more)" if len(lines) > 3 else ""
-    return "\n" + "\n".join(f"• {x[:160]}" for x in lines[:3]) + more
+URGENT_TITLES = ("Security:",)
 
 
 def _trusted(login: str, owner: str) -> bool:
@@ -74,10 +42,7 @@ def classify_issue(issue: dict, owner: str):
         return None
     title = issue.get("title", "")
     if title.startswith(URGENT_TITLES):
-        extra = _urgent_text(title, issue.get("body") or "")
-        if extra is None:
-            return None
-        return "urgent", f"🔴 AI This Week: {title}{extra}\n{issue.get('html_url', '')}"
+        return "urgent", f"🔴 AI This Week: {title}\n{issue.get('html_url', '')}"
     return None
 
 
@@ -85,21 +50,11 @@ def classify_comment(c: dict, titles: dict, owner: str):
     """(level, text) for a new comment, or None. `titles` maps issue number → title (open issues)."""
     if not _trusted((c.get("user") or {}).get("login", ""), owner):
         return None
-    body = c.get("body") or ""
     n = int(re.sub(r"\D", "", (c.get("issue_url") or "").rsplit("/", 1)[-1]) or 0)
     url = c.get("html_url", "")
-    m = re.search(r"Episode ready to check: `([^`]+)`", body)
-    if m:
-        return "info", f"🎬 Episode ready to check: {m.group(1)}\nWatch the preview, then reply publish on issue #{n}.\n{url}"
-    m = re.match(r"\*\*Ready to check: `([^`]+)`", body)
-    if m:
-        return "info", f"⚡ Breaking Short ready: {m.group(1)}\nPost it or let it expire.\n{url}"
     title = titles.get(n, "")
     if title.startswith(URGENT_TITLES) and c.get("user", {}).get("login") == BOT:
-        extra = _urgent_text(title, body)
-        if extra is None:
-            return None
-        return "urgent", f"🔴 AI This Week — update on «{title}»{extra}\n{url}"
+        return "urgent", f"🔴 AI This Week — update on «{title}»\n{url}"
     return None
 
 
@@ -165,7 +120,7 @@ def run(gh, send, alarm, state_path: Path, owner: str, now: str | None = None, s
             try:
                 alarm(a["text"])
             except Exception as e:                                       # the WhatsApp message must not repeat
-                print(f"phone alarm failed: {e}", file=sys.stderr)
+                print(f"banner failed: {e}", file=sys.stderr)
     state.update(since=now, pending=pending)
     _save(state_path, state)
     return count
@@ -180,15 +135,14 @@ def _gh(path: str):
 
 def main() -> int:
     sys.path.insert(0, str(Path.home() / "bin"))
-    import whatsapp_monitor as wm                    # the founder's bridge sender and phone alarm
+    import whatsapp_monitor as wm                    # the founder's bridge sender and Mac banner
 
     def alarm(text: str) -> None:
         wm.send_notification("AI This Week", text.splitlines()[0])
-        wm.phone_alert(text.splitlines()[0])
 
     if "--test" in sys.argv:
-        ok = wm.send_whatsapp_to_self("✅ AI This Week alerts are connected. You'll get security, failed-run, "
-                                      "episode-ready and breaking-Short messages here.")
+        ok = wm.send_whatsapp_to_self("✅ AI This Week alerts are connected. You'll get "
+                                      "channel-security messages here.")
         print("test message sent" if ok else "test message FAILED (is the bridge running?)")
         return 0 if ok else 1
     n = run(_gh, wm.send_whatsapp_to_self, alarm, STATE, REPO.split("/")[0])

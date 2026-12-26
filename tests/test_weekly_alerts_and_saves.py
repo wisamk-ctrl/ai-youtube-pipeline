@@ -25,7 +25,6 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT))
 
 import queued_runs  # noqa: E402
-from scripts import mac_alert_relay as relay  # noqa: E402
 
 node = pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
 
@@ -86,13 +85,6 @@ def test_a_green_later_step_closes_the_weeks_earlier_alerts_and_nothing_else():
     assert p == {"which": "render", "event": "workflow_dispatch", "phase": "score", "week": "2026-s2e06-x"}
     script = _step("render", "Close run-failed issues")["with"]["script"]
     assert "rf.settled(open.data" in script
-
-
-@node
-def test_mac_relay_still_raises_the_new_titles():
-    t = _node("rf.title({which:'render', event:'workflow_dispatch', phase:'publish', week:'2026-W50-en'})")
-    level, text = relay.classify_issue({"title": t, "user": {"login": relay.BOT}, "html_url": "u"}, "owner")
-    assert level == "urgent" and t in text
 
 
 def test_alert_finds_its_issue_by_exact_title_and_tells_the_breaking_thread():
