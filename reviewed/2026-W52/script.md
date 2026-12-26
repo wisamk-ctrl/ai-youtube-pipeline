@@ -84,7 +84,7 @@
 [Visual: source 8cfdd04464]
 أنثروبيك{Anthropic} طلّعت آخر إصدار من موديلاتها، ومعه قيود بتحوّل بعض الطلبات لموديل أقدم.
 [On-Screen Text: Claude Opus 5.6 · Claude Sonnet 5.6]
-أقواها اسمه كلود أوبس{Claude Opus}.
+الموديلين اسمهم كلود أوبس{Claude Opus} وكلود سونيت{Claude Sonnet}.
 [On-Screen Text: $4 إدخال / $20 إخراج لكل مليون توكن · حفظ البيانات 30 يوم]
 [Visual: stock robot shuttle pulls glowing gold bin from storage aisle]
 وصفحة أوبس بتطلب إنه البيانات تنحفظ عندهم تلاتين يوم، إلا إذا مؤسستك مؤهّلة لعدم الحفظ.
