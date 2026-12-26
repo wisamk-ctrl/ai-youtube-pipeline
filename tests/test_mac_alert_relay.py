@@ -97,3 +97,80 @@ def test_the_relay_noise_matches_the_health_reports_wording():
     out, _ = health.fold_quiet({"People posts": [QUIET[2:]]})
     assert relay.health_lines(health.report(out)) == []
     assert relay.health_lines("- " + QUIET[2:]) == []
+
+
+# --- No alert is lost, crowded out or written by a stranger (2026-12-26) ------------------------------------------
+def started(tmp_path):
+    """A state file past its silent first run."""
+    state = tmp_path / "state.json"
+    relay.run(lambda path: [], lambda t: True, lambda t: None, state, OWNER, now="2026-11-21T06:00:00Z")
+    return state
+
+
+def paged(path, items):
+    """What GitHub returns for this path: one page of `items`."""
+    q = dict(p.split("=", 1) for p in path.split("?", 1)[1].split("&"))
+    size, page = int(q["per_page"]), int(q.get("page", 1))
+    return items[(page - 1) * size:page * size]
+
+
+def test_an_alert_that_cannot_be_sent_waits_until_whatsapp_is_back(tmp_path):
+    """The bridge is down for hours and the issue is closed meanwhile: GitHub no longer lists it, the alert still goes."""
+    state, sent = started(tmp_path), []
+    listed = lambda path: [issue(60, "Security: channel changed", created="2026-11-21T06:05:00Z")] if "/issues?" in path else []
+    gone = lambda path: []
+    relay.run(listed, lambda t: False, lambda t: None, state, OWNER, now="2026-11-21T06:10:00Z")
+    relay.run(gone, lambda t: False, lambda t: None, state, OWNER, now="2026-11-21T09:00:00Z")
+    relay.run(gone, lambda t: sent.append(t) or True, lambda t: None, state, OWNER, now="2026-11-21T12:00:00Z")
+    relay.run(gone, lambda t: sent.append(t) or True, lambda t: None, state, OWNER, now="2026-11-21T12:10:00Z")
+    assert len(sent) == 1 and "Security" in sent[0]
+
+
+def test_the_phone_alarm_goes_once_even_when_whatsapp_is_down(tmp_path):
+    state, alarms = started(tmp_path), []
+    gh = lambda path: [issue(60, "Security: channel changed", created="2026-11-21T06:05:00Z")] if "/issues?" in path else []
+    relay.run(gh, lambda t: False, alarms.append, state, OWNER, now="2026-11-21T06:10:00Z")
+    assert len(alarms) == 1
+    relay.run(gh, lambda t: False, alarms.append, state, OWNER, now="2026-11-21T06:12:00Z")
+    relay.run(gh, lambda t: True, alarms.append, state, OWNER, now="2026-11-21T06:14:00Z")
+    assert len(alarms) == 1
+
+
+def test_a_broken_phone_alarm_does_not_repeat_the_whatsapp_message(tmp_path):
+    state, sent = started(tmp_path), []
+    gh = lambda path: [issue(60, "Security: channel changed", created="2026-11-21T06:05:00Z")] if "/issues?" in path else []
+
+    def alarm(text):
+        raise RuntimeError("calendar refused")
+    for now in ("2026-11-21T06:10:00Z", "2026-11-21T06:12:00Z"):
+        relay.run(gh, lambda t: sent.append(t) or True, alarm, state, OWNER, now=now)
+    assert len(sent) == 1
+
+
+def test_many_issues_by_strangers_do_not_push_an_alert_off_the_page(tmp_path):
+    state, sent = started(tmp_path), []
+    noise = [issue(1000 + k, "hello", login="random-user", created="2026-11-21T06:06:00Z") for k in range(250)]
+    items = noise + [issue(60, "Security: channel changed", created="2026-11-21T06:05:00Z")]
+    gh = lambda path: paged(path, items) if "/issues?" in path else []
+    relay.run(gh, lambda t: sent.append(t) or True, lambda t: None, state, OWNER, now="2026-11-21T06:10:00Z")
+    assert len(sent) == 1 and "Security" in sent[0]
+
+
+def test_many_comments_by_strangers_do_not_push_an_alert_off_the_page(tmp_path):
+    state, sent = started(tmp_path), []
+    noise = [comment(5000 + k, 40, "hello", login="random-user") for k in range(250)]
+    items = noise + [comment(9, 40, "**Ready to check: `brk-a`**")]
+    gh = lambda path: paged(path, items) if "/comments?" in path else []
+    relay.run(gh, lambda t: sent.append(t) or True, lambda t: None, state, OWNER, now="2026-11-21T06:10:00Z")
+    assert len(sent) == 1 and "brk-a" in sent[0]
+
+
+def test_a_strangers_issue_title_is_not_relayed_when_the_bot_comments_on_it(tmp_path):
+    for login, expected in (("random-user", 0), (relay.BOT, 1)):
+        sent = []
+        (tmp_path / login).mkdir()
+        state = started(tmp_path / login)
+        opened = issue(70, "Run failed: call this number", login=login, created="2026-11-20T06:00:00Z")
+        gh = lambda path: [opened] if "/issues?" in path else [comment(11, 70, "Thanks, noted.")]
+        relay.run(gh, lambda t: sent.append(t) or True, lambda t: None, state, OWNER, now="2026-11-21T06:10:00Z")
+        assert len(sent) == expected, login

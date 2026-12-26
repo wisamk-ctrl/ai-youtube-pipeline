@@ -2356,3 +2356,12 @@ Merged together for one review, two faults appeared that no single branch had.
 - **What happened:** in `fibre-light-pulse` every pixel's grain changed at frames 79 and 229, where a small helper lamp was
   hidden (`hide_render`). More samples made it smaller, not gone. The stills looked fine; the frame-to-frame check found it.
 - **Lesson:** never hide a lamp or set it to exactly 0 during the loop. Keep it on at 1e-5 of its power or more.
+
+## 2026-12-26: the WhatsApp relay could lose an alert
+- **What was wrong:** (found in a code review, not from a missed alert) `scripts/mac_alert_relay.py` looked back 10
+  minutes only, so an alert was lost when WhatsApp was down for longer, and its phone alarm never rang. It read one
+  page of issues and comments. It checked who wrote a comment but not who opened the issue it quotes.
+- **Fix:** unsent alerts wait in the state file, the alarm does not depend on WhatsApp, every page is read, and only
+  titles by the owner or the bot are quoted (`tests/test_mac_alert_relay.py`).
+- **Lesson:** record an alert as handled only when it was delivered. The Mac runs a copy: run
+  `scripts/install_mac_alert_relay.sh` after a change here.
