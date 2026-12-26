@@ -237,5 +237,11 @@
     "video_id": "7I1-okR0Wjo",
     "release_at": "2026-12-27T13:00:00Z",
     "status": "waiting"
+  },
+  {
+    "week": "2026-W52",
+    "video_id": "74CKSaz2aBo",
+    "release_at": "2026-12-27T14:00:00Z",
+    "status": "waiting"
   }
 ]
