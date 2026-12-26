@@ -61,7 +61,7 @@ developers.facebook.com → My Apps → Create app → use case **Manage messagi
 redirect URI `https://github.com/wisamk-ctrl/ai-youtube-pipeline` → copy the **Instagram app ID**
 and **secret** into secrets `INSTAGRAM_APP_ID`, `INSTAGRAM_APP_SECRET`.
 In the app's permissions, keep **instagram_business_manage_comments** on: the daily inbox reads and answers comments with it.
-No app review is needed while the only account is your own (the app stays in development mode).
+No app review is needed while the only account is your own. The app must be **Live**: in Development mode posts are seen only by the app's own admins (2026-12-26).
 
 ### 2b. Instagram through our own Meta app (set up 2026-12-11/12; replaces step 2 for new apps)
 Meta no longer offers "API setup with Instagram login" to new apps, so the app **AI This Week Publisher**
@@ -166,7 +166,8 @@ account each saved sign-in reaches.
 3. developers.facebook.com → Create app → type **Business**. Add two products:
    - **Facebook Login for Business**: valid OAuth redirect URI `https://github.com/wisamk-ctrl/ai-youtube-pipeline`.
    - **Instagram** → "API setup with Instagram login": same redirect URI; add the Instagram account as a tester and accept the invite in Instagram.
-   Keep the app in Development mode: as its admin you can post to your own Page and account without App Review.
+   Switch the app to **Live** (App settings → Basic: privacy policy, terms and data-deletion links, category; then
+   Publish). In Development mode every Page post is seen only by people with a role on the app (2026-12-26).
 4. GitHub → Settings → Secrets → Actions: `META_APP_ID`, `META_APP_SECRET` (App settings → Basic),
    `INSTAGRAM_APP_ID`, `INSTAGRAM_APP_SECRET` (Instagram → API setup).
 5. Run the `connect` workflow with `links`, open each link from the "Connect accounts" issue, then run
