@@ -31,7 +31,7 @@
 [Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
 بحسب تحليل مكتب محاماة أمريكي، في تلات بنود بتهمّنا.
 [Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
-أولاً، مصنّعين الشرائح رح يكون مطلوب منهم يحطّوا آليات أمان جوّا الشرائح اللي بيشملها القانون، عشان يثبتوا إنها ما انحوّلت لمكان ممنوع.
+أولاً، مصنّعين الشرائح رح يكون مطلوب منهم يحطّوا آليات أمان جوّا الشرائح اللي بيشملها القانون، عشان يثبتوا إنها ما تحوّلت لمكان ممنوع.
 [Visual: illustration a chip on a small limestone pedestal with a brass antenna, sending a thin glowing line of light along a brass rail to a small civic building with a lit window]
 مثلاً، الشريحة بتبعت إشارة بتبيّن وين هي.
 [Pause]
@@ -63,7 +63,7 @@
 [Visual: title شو يعني؟]
 لهون الخبر. هلّأ خلّينا نشوف شو يعني.
 [Visual: stock signed contract on walnut desk, gold foil seal, black pen]
-والجزيرة لخّصتها هيك: بيعة الشريحة كانت صفقة بتخلص، وهلّأ ممكن تصير علاقة بتطوّل شهور.
+والجزيرة لخّصتها هيك: بيعة الشريحة كانت صفقة وبتخلص، وهلّأ ممكن تصير علاقة بتطوّل شهور.
 فمين رح يدفع التمن؟
 [Pause]
 هاي قراءتنا، مش نص القانون.
@@ -99,7 +99,7 @@
 [Visual: illustration a brass combination lock opened on a walnut workbench, its inner rings visible, fine tools laid beside it, soft daylight]
 قال إنه موديلات أنثروبيك وأوبن إيه آي «صعب الحكي معها» عن تحديث أنظمة التشفير.
 [Visual: illustration an ivory letter lying open on a walnut table, its lower half filled with many rows of small ink signatures, a brass pen beside it, soft daylight]
-وميات الباحثين وقّعوا رسالة مفتوحة بيطلبوا فيها وصول للموديلات الأقوى، بضوابط.
+ومئات الباحثين وقّعوا رسالة مفتوحة بيطلبوا فيها وصول للموديلات الأقوى، بضوابط.
 [Pause]
 [Visual: source e337acc79c]
 من الناحية التانية، أوبن إيه آي{OpenAI} فتحت برنامج اسمه فوياجر{Voyager}، بالدعوة بس.
@@ -118,7 +118,7 @@
 [Visual: stock empty marble bank hall at night, one terminal glowing]
 البنوك وشركات الاتصالات وفرق الأمن اللي بتحدّث أنظمة التشفير، ممكن تصطدم بالقيود الجديدة.
 [Visual: stock concrete vault blast door opens onto caged server racks]
-وشرط التلاتين يوم بيهمّ أي جهة عندها قواعد توطين بيانات.
+وشرط التلاتين يوم بهمّ أي جهة عندها قواعد توطين بيانات.
 [Visual: stock Drone over a Gulf corniche at blue hour]
 وبرأينا، برامج الدعوة بتعطي الأفضلية للي عنده علاقة مباشرة مع المختبر. كم شركة بمنطقتنا عندها هاي العلاقة؟
 [Pause]
