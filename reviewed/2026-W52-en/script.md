@@ -98,7 +98,7 @@ The company itself admitted the restrictions are strict, and could stop people f
 And according to Scientific American, a cryptography researcher at Johns Hopkins University
 [Visual: illustration a brass combination lock opened on a walnut workbench, its inner rings visible, fine tools laid beside it, soft daylight]
 said Anthropic's and OpenAI's models are "hard to talk to" about updating encryption systems.
-[Visual: stock people working at computers in an office]
+[Visual: illustration an ivory letter lying open on a walnut table, its lower half filled with many rows of small ink signatures, a brass pen beside it, soft daylight]
 Hundreds of researchers signed an open letter asking for access to the most powerful models, with safeguards.
 [Pause]
 [Visual: source e337acc79c]
@@ -142,7 +142,7 @@ If the door is shut in their faces, we've weakened the very people who protect u
 [Face]
 And here in our region, a bank updating its encryption needs a clear path: who qualifies, how to apply, and how to tell when an answer came from the older model.
 [Pause]
-[Visual: stock team collaborating at a table with laptops]
+[Visual: illustration a walnut table with six empty stools around it and a brass filing cabinet beside it, one drawer open and full of small glowing glass spheres, soft daylight]
 As for invite-only programs: like the Forrester analyst said, the advantage that lasts is in your data and your team, not just in the model.
 [Pause]
 [Face]
