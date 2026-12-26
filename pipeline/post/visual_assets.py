@@ -196,7 +196,7 @@ box-shadow:{h * 0.02:.0f}px {h * 0.02:.0f}px 0 {t.card_shadow}}}
 .credit{{position:absolute;top:{h * 0.115:.0f}px;right:{w * 0.045:.0f}px;font:500 {h * 0.022:.0f}px {t.mono};letter-spacing:.1em;text-transform:uppercase;{credit}}}"""
     pub = html.escape(item.source) + (" · ترجمة" if translated and not OFF_HEADLINE.search(item.title or "") else "")
     body = f"""<div class="clip"><div class="pub" dir="auto">{pub}</div>
-<div class="hl" dir="auto">{html.escape(card_headline(item, translated, lang))}</div>
+<div class="hl" dir="{text_dir(card_headline(item, translated, lang))}">{html.escape(card_headline(item, translated, lang))}</div>
 <div class="meta" dir="ltr">{html.escape(" · ".join(x for x in (domain, date) if x))}</div></div>
 <div class="credit" dir="{ui("dir")}">{ui("source")}: {html.escape(item.source)}</div>"""
     return _page(body, w, h, css + edge, theme=t)
@@ -216,6 +216,12 @@ def keep_quotes_whole(text: str, limit: int = 20) -> str:
     return re.sub(r"«[^«»]+»", lambda m: m[0].replace(" ", "\u00a0") if len(m[0]) <= limit else m[0], text)
 
 
+def text_dir(text: str) -> str:
+    """The `dir` of a card's text. "auto" goes by the first letter alone, so an Arabic line opening with a Latin name
+    («GovIQ: مهارة جديدة») was laid out left to right (GITEX Arabic Short 3)."""
+    return "rtl" if ARABIC.search(text) and re.match(r"[^\u0600-\u06FF]*[A-Za-z]", text) else "auto"
+
+
 def uncredited_title(item: NewsItem, translated: str = "") -> str:
     """The words of the plain card shown for a source that may not be credited on screen: the radar tool's name, else
     the headline, in Arabic when the week has its translation (W52: an English headline in the Arabic episode)."""
@@ -233,7 +239,7 @@ def title_html(text: str, w: int, h: int, theme: Theme | None = None) -> str:
     css = f""".t{{position:absolute;inset:0;padding:0 {w * 0.08:.0f}px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:{h * 0.04:.0f}px}}
 .p{{font:800 {round(h * scale)}px/1.05 {t.display};letter-spacing:-.035em;text-align:start;max-width:{w * 0.8:.0f}px}}
 .bar{{width:{w * 0.09:.0f}px;height:{h * 0.01:.0f}px;background:{t.bar};transform-origin:left}}"""
-    return _page(f'<div class="t"><div class="p" dir="auto">{html.escape(keep_quotes_whole(text))}</div><div class="bar"></div></div>', w, h, css,
+    return _page(f'<div class="t"><div class="p" dir="{text_dir(text)}">{html.escape(keep_quotes_whole(text))}</div><div class="bar"></div></div>', w, h, css,
                  theme=t)
 
 
@@ -310,7 +316,7 @@ def number_html(figure: str, label: str, w: int, h: int, theme: Theme | None = N
 #fig{{font:800 {number_size(figure, w, h):.0f}px/{lh} {t.display};white-space:nowrap;letter-spacing:-.04em;{t.foil_text};direction:{'rtl' if arabic else 'ltr'};font-variant-numeric:tabular-nums;padding-right:.06em}}
 .l{{font:500 {h * 0.05:.0f}px/1.3 {t.body};max-width:{w * 0.72:.0f}px;text-align:start;color:{t.soft};
 border-top:{h * 0.006:.0f}px solid {t.rule};padding-top:{h * 0.03:.0f}px}}"""
-    lab = f'<div class="l" dir="auto">{html.escape(label)}</div>' if label.strip() else ""
+    lab = f'<div class="l" dir="{text_dir(label)}">{html.escape(label)}</div>' if label.strip() else ""
     return _page(f'<div class="n"><div id="fig">{html.escape(figure)}</div>{lab}</div>', w, h, css, theme=t)
 
 
@@ -644,7 +650,7 @@ background:{plate};border-left:{h * 0.008:.0f}px solid {t.rule if t.light else t
     role_div = f'<div class="r">{html.escape(role)}</div>' if role else ""
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden;background:transparent}}
-{css}</style></head><body><div class="nm" dir="auto"><div class="n">{html.escape(name)}</div>{role_div}</div></body></html>"""
+{css}</style></head><body><div class="nm" dir="{text_dir(f"{name} {role}")}"><div class="n">{html.escape(name)}</div>{role_div}</div></body></html>"""
 
 
 def photo_clip(img: Path, seconds: float, dest: Path, w: int, h: int, fps: int, push: float = 0.06,
