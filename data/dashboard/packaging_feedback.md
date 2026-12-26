@@ -31,7 +31,7 @@ Watched furthest (average share viewed):
 - Why Anthropic Is Delaying Its Next AI Model: 256 views, 25% viewed on average, +1 subscribers
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 166 views, 29% viewed on average, +0 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 135 views, 23% viewed on average, +0 subscribers
-- لماذا أجّلت أنثروبيك نموذجها القادم؟: 116 views, 19% viewed on average, +0 subscribers
+- لماذا أجّلت أنثروبيك نموذجها القادم؟: 115 views, 19% viewed on average, +0 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 44 views, 17% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 32 views, 12% viewed on average, +0 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 24 views, 22% viewed on average, +0 subscribers
