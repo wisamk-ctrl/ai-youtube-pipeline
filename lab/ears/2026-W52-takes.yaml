@@ -1,0 +1,52 @@
+- id: k1
+  file: previews:lab/compare/k1__eleven_v4.mp3
+  word: مجمّع
+  want: mujamma'
+- id: k2
+  file: previews:lab/compare/k2__eleven_v4.mp3
+  word: مجمّع
+  want: mujamma'
+- id: k3
+  file: previews:lab/compare/k3__eleven_v4.mp3
+  word: مجمّع
+  want: mujamma'
+- id: k4
+  file: previews:lab/compare/k4__eleven_v4.mp3
+  word: مجمّع
+  want: mujamma'
+- id: k6
+  file: previews:lab/compare/k6__eleven_v4.mp3
+  word: مجمّع
+  want: mujamma'
+- id: n1
+  file: previews:lab/compare/n1__eleven_v4.mp3
+  word: العدد 331 بأول الجملة
+  want: tlat-miyye w waahad w tlaatiin
+- id: n2
+  file: previews:lab/compare/n2__eleven_v4.mp3
+  word: العدد 331 بأول الجملة
+  want: tlat-miyye w waahad w tlaatiin
+- id: n3
+  file: previews:lab/compare/n3__eleven_v4.mp3
+  word: العدد 331 بأول الجملة
+  want: tlat-miyye w waahad w tlaatiin
+- id: n4
+  file: previews:lab/compare/n4__eleven_v4.mp3
+  word: العدد 331 بأول الجملة
+  want: tlat-miyye w waahad w tlaatiin
+- id: t1
+  file: previews:lab/compare/t1__eleven_v4.mp3
+  word: بيتتبّع
+  want: byittabba'
+- id: t2
+  file: previews:lab/compare/t2__eleven_v4.mp3
+  word: بيتتبّع
+  want: byittabba'
+- id: t3
+  file: previews:lab/compare/t3__eleven_v4.mp3
+  word: لتتبع
+  want: la-tatabbu'
+- id: q2
+  file: previews:lab/compare/q2__eleven_v4.mp3
+  word: أوقّع
+  want: awaqqi'
