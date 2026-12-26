@@ -3039,3 +3039,99 @@ clips:
   - '#D8AB58, tarnished (the brass terminal clamp only)'
   luma: 41.4
   loop_score: 1.51
+- slug: fibre-light-pulse
+  key: light pulse travelling along a fibre optic cable into a network switch
+  says: One request travels down the line and reaches the machine.
+  topics:
+  - a question or request reaching an AI model
+  - inference and answering a prompt
+  - networks and data moving between machines
+  - fibre optic links and data centre networking
+  - the internet's physical cables
+  also:
+  - single light pulse entering a server, macro
+  - fibre optic cable plugged into a network switch close up
+  - network switch ports and cables macro
+  avoid: A named network, switch, cable or cloud maker shown as if this were its product (the hardware is invented); a line
+    that says the light in a real cable can be seen (it cannot, the glow is a picture); a line about an outage, a cut cable,
+    a hack or spying (nothing shows one); a line about somebody plugging a cable in (nobody is seen and the plug stays put);
+    a line about GPUs, chips or processors; a speed or a count of requests.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/fibre-light-pulse.mp4
+  colours:
+  - smoke-grey cable jacket
+  - slate-blue plug
+  - near-black panel and rubber
+  - dull steel
+  - '#F2AC3E (the travelling light only)'
+  - small dull green status lights
+  luma: 43.4
+  loop_score: 0.69
+- slug: padlock-key-cabinet
+  key: worn steel padlock, brass key in it, spare key swaying, cage gate
+  says: It is locked, and this is the key.
+  topics:
+  - data security
+  - access control and permissions
+  - privacy and personal data
+  - encryption, as a plain picture of lock and key
+  - who holds the keys to an AI service
+  also:
+  - padlock and key close-up
+  - padlock with keys hanging from it
+  - steel padlock on a cage door
+  avoid: A named lock maker or data centre shown as if this were its product (the lock is invented); a line about unlocking,
+    opening or turning the key (the key stays still in the lock and the shackle stays shut); a line about a break-in, a
+    breach, or a broken or forced lock; a line that nobody can get in (the key is in the lock); a line about a person or
+    a hand (none is seen); a line about software, codes, passwords or a shield (nothing digital is seen); a line about servers
+    as the subject (they are out of focus).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/padlock-key-cabinet.mp4
+  colours:
+  - worn bare steel
+  - near-black painted tube, chipped edges
+  - blue-grey soft racks
+  - '#C08A34 to #F0B860 (the brass key only)'
+  luma: 49.2
+  loop_score: 1.17
+- slug: telecom-tower-dusk
+  key: telecommunications tower with antennas and dish, city behind it at dusk
+  says: The network carries it across the city.
+  topics:
+  - telecom companies and operators
+  - mobile networks and connectivity
+  - 5G and network coverage
+  - national AI infrastructure
+  - microwave and radio links
+  also:
+  - cell tower antennas at dusk
+  - microwave dish on a telecom mast
+  - mobile network antenna tower close-up
+  avoid: A named operator, equipment maker or city shown as if this were its tower or skyline (the city is invented); a
+    line about an outage, a fault or a storm (the equipment is intact and the wind is light); a line about satellites or
+    undersea cables (none is seen); a line about workers or an installation (nobody is there); a count of masts, users or
+    a speed figure.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/telecom-tower-dusk.mp4
+  colours:
+  - weathered galvanised steel, dark grey antenna covers
+  - dark slate-blue dusk sky with a dull amber-grey horizon
+  - a few warm windows, deep dark red lamp glass
+  - brushed, tarnished brass (the earthing bar only)
+  luma: 63.3
+  loop_score: 1.31
