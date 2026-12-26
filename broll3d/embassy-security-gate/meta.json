@@ -1,0 +1,31 @@
+{
+  "slug": "embassy-security-gate",
+  "key": "embassy building entrance with security gate, camera and intercom",
+  "says": "Governments decide who gets access, and on what terms.",
+  "topics": [
+    "diplomacy and foreign ministries",
+    "governments negotiating over AI",
+    "export rules and chip controls",
+    "visas and entry rules",
+    "national security and official access"
+  ],
+  "avoid": "A named country, ministry or embassy shown as if this were its building (the building is invented and carries no arms, plaque or national flag); a line about a protest, an attack or a break-in (the gate is shut and nothing happens); a line about a meeting, a signing or a visitor (nobody is seen); a line about prisons or private homes; a line about face recognition (the camera only pans).",
+  "also": [
+    "wrought iron gate of a government building",
+    "security camera and intercom at an official entrance",
+    "locked iron gate with brass handle"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 144,
+  "sec_per_frame_1080_note": "Measured 2026-12-26 on the v2 look, frame 230, --threads 4, renders taking turns on the shared 4-core machine: 144.2 s (v1: 127 s).",
+  "version": 2,
+  "colours": [
+    "black gate paint, worn to dark grey and bare iron at edges and joints",
+    "grey-buff limestone",
+    "slate-blue dusk, warm light in the doorway and on the columns",
+    "polished brass (the lever and its rose only)"
+  ]
+}
