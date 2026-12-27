@@ -1,0 +1,32 @@
+{
+  "slug": "cracked-encryption-key",
+  "key": "cracked encryption key, brass key with a crack",
+  "says": "An encryption key can fail. Told with a real object: a brass key, cracked through its shank, under inspection.",
+  "topics": [
+    "encryption broken or weakened",
+    "leaked or compromised keys and passwords",
+    "quantum computers and today's encryption",
+    "security research that finds a flaw",
+    "backdoors in encrypted messaging"
+  ],
+  "avoid": "A line that says this is what an encryption key looks like, or that shows a real hack, code or screen (it is a metal key, a metaphor); a line that says the key snapped, was repaired or opened a lock (it only turns, and there is no lock); a named company, app or cipher shown as if this were its key; a line about a person or a laboratory by name (nobody is seen); a figure or a reading (the scales have strokes only).",
+  "also": [
+    "broken encryption",
+    "cracked key close up",
+    "weak encryption key"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 230,
+  "sec_per_frame_1080_note": "Measured 2026-12-27, frame 165, --threads 4, on the shared 4-core machine: 230.0 s for the delivered still, 207.7 s for a near-identical version just before it.",
+  "version": 1,
+  "colours": [
+    "#CFA04A (the brass key only)",
+    "machined and blued steel",
+    "dark oiled wood",
+    "muted green-grey drawers",
+    "a small warm lamp, out of focus"
+  ]
+}
