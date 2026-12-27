@@ -18,7 +18,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from pipeline.publish import keywords  # noqa: E402
+from pipeline.publish import keywords, search_volume  # noqa: E402
 
 
 def terms_mode(terms: list[str], cfg: dict) -> None:
@@ -30,6 +30,8 @@ def terms_mode(terms: list[str], cfg: dict) -> None:
         n = sum(1 for v in per.values() for x in v if x.lower() == low or x.lower().startswith(low + " "))
         alls = list(dict.fromkeys(x for v in per.values() for x in v))
         print(f"{t} | {n} | {'; '.join(alls[:8]) if alls else 'NO ANSWER'}")
+    volumes = search_volume.lookup(terms, regions, cfg.get("keywords") or {})
+    print("\n".join(search_volume.lines(terms, volumes, "", regions)))
 
 
 def main() -> None:

@@ -2399,6 +2399,18 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Lesson:** on every material whose glow changes during the loop, set `emission_sampling` to `'FRONT'` or `'NONE'`, never
   leave it on AUTO. Two jumps exactly half a loop apart point to something that crosses its middle value.
 
+## 2026-12-27: two thirds of the Firecrawl reads were pages it had already read
+- **Seen:** the account's log showed 13 of the last 19 good reads were repeats; one WAM article was read 10 times in a
+  day. The news watch keeps nothing between runs, so the same two pages took both slots of every run and the other
+  missed pages were never tried.
+- **Fix:** `firecrawl_fetch` remembers a page for `remember_days` (5). The text lives in the Actions cache only: this repo
+  is public, so article text is never committed.
+- **Also added (founder 2026-12-27):** Google searches a month in the keyword list
+  (`pipeline/publish/search_volume.py`; at most 16 calls a month) and TikTok's public view counts every morning
+  (`scripts/tiktok_views.py`, `data/dashboard/tiktok_daily.csv`). All on Firecrawl's free credits; when they run out the
+  figures are missing and nothing else stops.
+- **Rule:** a fallback with a small budget needs a memory, or its first items use the budget up on every run.
+
 ## 2026-12-27: a passer-by's shadow in a Blender clip looked like a flicker
 - **What was wrong:** in `shop-counter-tablet` an unseen figure crosses the sun. Its hard shadow edge darkened the small hanging
   tag in one frame (45 of 255 in one step, 18 times its neighbours) and the paper roll in four others.

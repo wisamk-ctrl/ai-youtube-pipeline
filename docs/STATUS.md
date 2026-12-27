@@ -50,6 +50,9 @@ what is queued and released.
   61 articles (90%) against 31 (51%) before. Firecrawl's free tier (1,000 pages a month) is the last resort for what
   TinyFish still misses, 2 pages a run, regional first. Key added 2026-12-21; first run: Firecrawl read 2 of 2 WAM
   pages, so the run read 59 of 61 articles (97%). The only pages left out are paywalls (401) and a few blocked sites.
+  From 2026-12-27 a page already read is kept five days and not read again (`docs/LESSONS.md`), so check in a week that
+  the Firecrawl log shows new pages each run. The same key now also feeds the keyword list (Google searches a month) and
+  the daily TikTok views; DataForSEO's separate 1,000 free credits had 848 left, and whether they renew is not known.
 - **Illustration look (founder 2026-12-20): miniature architectural model, limestone and brass.** Recraft drawings
   step away from the violet-and-gold look, which read as AI art. Recipe: a precise miniature physical model on a
   table, carved limestone with brushed brass and dark walnut, shallow depth of field, soft morning daylight; no

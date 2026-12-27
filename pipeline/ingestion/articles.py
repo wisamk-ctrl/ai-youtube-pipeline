@@ -20,8 +20,11 @@ from __future__ import annotations
 import base64
 import json
 import logging
+import os
 import re
+import time
 from difflib import SequenceMatcher
+from pathlib import Path
 from typing import Any
 from urllib.parse import quote, urlparse
 
@@ -265,9 +268,40 @@ REGIONAL = ("wam.ae", "spa.gov.sa", "arabnews.com", "alarabiya.net", "arabianbus
             "gulfnews.com", "khaleejtimes.com", "zawya.com", "gulfbusiness.com", "aawsat.com", "petra.gov.jo")
 
 
+# Pages already read (founder 2026-12-27): 13 of 19 reads on 26-27 Dec were pages read hours before, so the same two WAM
+# articles took both slots run after run and the other missed pages were never tried. The text is kept for
+# `remember_days` in a file that only GitHub's Actions cache carries between runs: never committed, this repo is public.
+ARTICLE_CACHE = Path(__file__).resolve().parents[2] / ".article-cache" / "firecrawl.json"
+
+
+def _remembered(days: float, now: float) -> dict[str, dict[str, Any]]:
+    try:
+        kept = json.loads(ARTICLE_CACHE.read_text(encoding="utf-8")) if days else {}
+        return {u: v for u, v in kept.items() if now - float(v["at"]) < days * 86400}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):   # no file yet, or a damaged one: start again
+        return {}
+
+
 def firecrawl_fetch(items: list[NewsItem], opts: dict[str, Any], max_chars: int, http=requests) -> int:
-    """Read up to `max_per_run` still-missed pages through Firecrawl, regional sources first; never raises."""
-    import os
+    """Read up to `max_per_run` still-missed pages through Firecrawl, regional sources first; never raises.
+    A page read in the last `remember_days` is filled from memory and takes no slot; one that gave nothing is not
+    tried again within them, and one that failed waits six hours."""
+    days, now = float(opts.get("remember_days", 0)), time.time()
+    memory = _remembered(days, now)
+    known = 0
+    for item in [i for i in items if i.url in memory]:
+        text = truncate(str(memory[item.url].get("text") or ""), max_chars)
+        if len(text) > len(item.summary) + 80:
+            item.summary = text
+            known += 1
+    if known:
+        log.info("Articles: %d pages filled from earlier Firecrawl reads", known)
+    items = [i for i in items if i.url not in memory]
+    return known + _firecrawl_new(items, opts, max_chars, http, memory, now, days)
+
+
+def _firecrawl_new(items: list[NewsItem], opts: dict[str, Any], max_chars: int, http, memory: dict[str, dict[str, Any]],
+                   now: float, days: float) -> int:
     key = os.environ.get(FIRECRAWL_ENV, "").strip()
     if not key or not opts.get("enabled", True) or os.environ.get("NO_SPEND"):
         return 0
@@ -287,11 +321,19 @@ def firecrawl_fetch(items: list[NewsItem], opts: dict[str, Any], max_chars: int,
             md = str((r.json().get("data") or {}).get("markdown") or "")
         except Exception as exc:  # noqa: BLE001 — the headline stays
             log.warning("Firecrawl fetch failed for %s: %s", _domain(item.url), str(exc)[:200])
+            memory[item.url] = {"at": now - days * 86400 + 6 * 3600, "text": ""}
             continue
         text = truncate(" ".join(p.strip() for p in md.split("\n") if len(p.strip()) >= 40), max_chars)
+        memory[item.url] = {"at": now, "text": text}
         if len(text) > len(item.summary) + 80:
             item.summary = text
             gained += 1
+    if days:
+        try:
+            ARTICLE_CACHE.parent.mkdir(exist_ok=True)
+            ARTICLE_CACHE.write_text(json.dumps(memory, ensure_ascii=False), encoding="utf-8")
+        except OSError as exc:
+            log.warning("Could not keep the Firecrawl reads: %s", exc)
     log.info("Articles: %d of %d pages read by Firecrawl (%s)", gained, len(todo),
              ", ".join(_domain(i.url) for i in todo))
     return gained

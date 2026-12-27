@@ -41,6 +41,13 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -q -r requirements.lock
+      - name: Pages Firecrawl already read
+        # Article text stays in the Actions cache, never in this public repo (pipeline/ingestion/articles.py, 2026-12-27)
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        with:
+          path: .article-cache
+          key: firecrawl-pages-${{ github.run_id }}
+          restore-keys: firecrawl-pages-
       - name: Watch the news
         env:
           TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}   # pages the plain fetch misses (pipeline/ingestion/articles.py)

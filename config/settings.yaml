@@ -262,6 +262,7 @@ ingestion:
       firecrawl:              # the last resort, for pages TinyFish also missed (founder 2026-12-21); needs
         enabled: true         # FIRECRAWL_API_KEY. Free tier: 1,000 pages a month; 2 a run x 12 runs a day stays under it
         max_per_run: 2
+        remember_days: 5      # a page already read is not paid for again (founder 2026-12-27); kept in the Actions cache only
 
   # Regional outlets (Gulf + Levant), read as Google News site: searches so no feed URL has to be
   # guessed. Publisher tiers for the credit come from config/publishers.yaml.
@@ -933,6 +934,10 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
 
 keywords:                     # the episode's keyword list (pipeline/publish/keywords.py; founder 2026-12-07)
   regions: [AE, SA]           # YouTube search suggestions as typed in these countries
+  # Google searches a month per term and country (founder 2026-12-27; pipeline/publish/search_volume.py), on
+  # Firecrawl's free credits: 38 a call, one call per country and run, whatever the number of terms.
+  volume_days: 30             # a figure is reused this long (Google updates it monthly)
+  volume_calls_per_month: 16  # at most 608 credits a month; 0 turns it off
 
 inbox:                        # the daily comment inbox (pipeline/publish/inbox.py, workflow `inbox`)
   model: claude-opus-5-5      # sorts the day's comments and drafts replies, one call a day

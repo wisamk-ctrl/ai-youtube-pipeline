@@ -16,6 +16,8 @@ import time
 from pathlib import Path
 from typing import Any, Callable
 
+from pipeline.publish import search_volume
+
 SUGGEST = "https://suggestqueries.google.com/complete/search"
 STANDING = {"en": ["AI news", "AI news this week", "artificial intelligence"],
             "ar": ["الذكاء الاصطناعي", "ذكاء اصطناعي", "أخبار الذكاء الاصطناعي"]}
@@ -130,7 +132,8 @@ def post_notes(plan: dict[str, Any], lang: str) -> list[str]:
     return ["", "LinkedIn and Facebook post: " + "; ".join(notes) + "."] if notes else []
 
 
-def report(result: dict[str, list[dict]], plan: dict[str, Any], week: str, regions: list[str] | None = None) -> str:
+def report(result: dict[str, list[dict]], plan: dict[str, Any], week: str, regions: list[str] | None = None,
+           volumes: dict[str, dict[str, int | None]] | None = None) -> str:
     """The keyword list as a comment for the week's Review issue."""
     regions = regions or ["AE", "SA"]
     lines = [f"**Keyword list: `{week}`** (YouTube search suggestions, UAE and Saudi Arabia)", "",
@@ -155,6 +158,8 @@ def report(result: dict[str, list[dict]], plan: dict[str, Any], week: str, regio
         lines += ["", f"Title: «{title}» " + (f"carries {', '.join(in_title)}." if in_title else
                                               "carries **no** searched term; consider one of the top terms."),
                   *title_notes(title, in_title), *post_notes(plan, lang),
+                  *(search_volume.lines([r["term"] for r in rows], volumes, title, regions)
+                    if volumes is not None else []),
                   "", "Suggested YouTube tags: `" + ", ".join(r["term"] for r in hit[:10]) + "`",
                   "Suggested hashtags (top 3): `" + " ".join(hashtag(r["term"]) for r in hit[:3]) + "`", ""]
     ar = {r["term"]: r for r in result.get("ar") or []}
@@ -169,6 +174,13 @@ def report(result: dict[str, list[dict]], plan: dict[str, Any], week: str, regio
 def run(week_dir: Path, cfg: dict[str, Any], fetch=None) -> tuple[dict, str]:
     plan = json.loads((week_dir / "plan.json").read_text(encoding="utf-8"))
     regions = (cfg.get("keywords") or {}).get("regions") or ["AE", "SA"]
-    result = check(seeds(plan), regions, fetch)
+    kw = cfg.get("keywords") or {}
+    terms = seeds(plan)
+    result = check(terms, regions, fetch)
+    volumes = None
+    if int(kw.get("volume_calls_per_month", 0)):
+        # only the languages this edition reports on: an English week does not pay for Arabic terms
+        volumes = search_volume.lookup([t for lang, ts in terms.items() if plan.get(f"episode_title_{lang}") for t in ts],
+                                       regions, kw)
     (week_dir / "keywords.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return result, report(result, plan, week_dir.name, regions)
+    return result, report(result, plan, week_dir.name, regions, volumes)

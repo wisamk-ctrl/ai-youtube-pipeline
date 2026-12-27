@@ -12,7 +12,7 @@ on:
     inputs:
       check:
         type: choice
-        options: [report, dashboard, watch-script, watch-publish, status-kit, integrity]
+        options: [report, dashboard, watch-script, watch-publish, status-kit, integrity, tiktok-views]
         default: report
 
 permissions:
@@ -62,11 +62,18 @@ jobs:
             "53 */3 * * *") c=dashboard ;;
             *) c="${{ inputs.check }}" ;;
           esac
+          [ "$c" = tiktok-views ] && exit 0      # its own step below
           if [ "$c" = integrity ]; then python scripts/integrity.py; else python scripts/channel.py "$c"; fi
+      - name: TikTok view counts (public profile, 3 free credits a day)
+        # Founder 2026-12-27. A failed read keeps the last numbers and never fails the job.
+        if: ${{ always() && (github.event.schedule == '23 2 * * *' || inputs.check == 'tiktok-views') }}
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: python scripts/tiktok_views.py || echo "::warning::TikTok views were not read today; the last numbers are kept"
       - name: Keep the subscriber list (private repo)
         # Founder 2026-12-18: names of the visible subscribers and who has probably left. This repo is public, so
         # the list lives in a private one and the step is skipped until its token is set. Counts only in the log.
-        if: ${{ always() && env.PRIVATE_DATA_TOKEN != '' }}
+        if: ${{ always() && env.PRIVATE_DATA_TOKEN != '' && github.ref == 'refs/heads/main' }}
         run: |
           d="$RUNNER_TEMP/private-data"
           git clone -q --depth 1 "https://x-access-token:${PRIVATE_DATA_TOKEN}@github.com/${GITHUB_REPOSITORY_OWNER}/ai-this-week-private.git" "$d"
@@ -76,11 +83,12 @@ jobs:
           git add subscribers
           git diff --cached --quiet || { git commit -q -m "subscribers: $(date -u +%F)" && git push -q; }
       - name: Keep the numbers
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'      # a test run on a branch must not push that branch to main
         run: |
           git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
           git add data/channel_stats.json data/status_kits.json data/dashboard 2>/dev/null || true
           git add data/integrity.json 2>/dev/null || true      # apart: a missing file would make git add skip them all
+          git add data/reach.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -q -m "channel: weekly numbers ($(date -u +%F))"
           bash scripts/push_main.sh || { echo "::error::Could not save the channel numbers to main"; exit 1; }
