@@ -1,8 +1,8 @@
 type,origin,title,url,views,views_7d,likes,comments,subscribers_gained,avg_viewed_pct,views_first_2_days,impressions,ctr_pct
 Episode,,Why Anthropic Is Delaying Its Next AI Model,https://youtu.be/dfgwRsGknCA,257,239,2,0,1,23.8,,12,0.0
 Episode,,لماذا أجّلت أنثروبيك نموذجها القادم؟,https://youtu.be/iQ1XFuGCh5s,118,110,2,0,0,17.1,,7,0.0
-Episode,,AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج,https://youtu.be/lZ3JjIuYjNk,57,57,0,0,0,41.6,,2,0.0
-Episode,,AI Data Centers Explained: The Gulf's Gigawatt Build-Out,https://youtu.be/ezpnAjj5pUg,37,37,0,0,1,18.1,,2,0.0
+Episode,,AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج,https://youtu.be/lZ3JjIuYjNk,64,64,0,0,0,41.6,,2,0.0
+Episode,,AI Data Centers Explained: The Gulf's Gigawatt Build-Out,https://youtu.be/ezpnAjj5pUg,39,39,0,0,1,18.1,,2,0.0
 Episode,,الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة,https://youtu.be/D6PsiGxf1a4,169,28,2,0,0,30.1,,18,0.0
 Episode,,Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟,https://youtu.be/yHl2aeQ2C6Y,137,8,1,0,0,23.0,,10,0.0
 Episode,,What Is Sovereign AI? Why the Gulf Wants Its Own,https://youtu.be/pNq31I-gyOw,33,6,1,0,0,12.2,,11,0.0
@@ -11,12 +11,13 @@ Episode,,"GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, an
 Episode,,حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد,https://youtu.be/c-H3qR36iUI,44,2,1,2,1,17.3,,17,0.0
 Episode,,قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق,https://youtu.be/74CKSaz2aBo,1,1,0,0,0,,,,
 Episode,,US Chip Tracking Law Passes 331-0; HUMAIN Campus Set for 2027,https://youtu.be/7I1-okR0Wjo,1,1,0,0,0,,,,
+Episode,,قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق,https://youtu.be/e8E1srLBpsI,0,0,0,0,0,,,,
 Episode,,قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق,https://youtu.be/6MHvSbmmCx4,0,0,0,0,0,,,,
 Episode,,"G42, MGX and MBZUAI Explained: Who Runs AI in the UAE?",https://youtu.be/QEe6UM-n22k,0,0,0,0,0,,,,
 Episode,,قوانين الذكاء الاصطناعي في الخليج: أي قانون يحكم أداتك؟,https://youtu.be/VsPL5dNKw_M,0,0,0,0,0,,,,
 Episode,,AI Regulation in the Gulf: Which Law Covers Your AI Tool?,https://youtu.be/YrxHfTzGRRI,0,0,0,0,0,,,,
 Episode,,AI Data Centers Explained: The Gulf's Gigawatt Build-Out,https://youtu.be/1SD89f8BNWI,0,0,0,0,0,,,,
-Short,Breaking,Iran Threatens Gulf AI Sites,https://youtu.be/NmGCtjgz8HE,146,146,2,0,0,,,2,0.0
+Short,Breaking,Iran Threatens Gulf AI Sites,https://youtu.be/NmGCtjgz8HE,147,147,2,0,0,,,2,0.0
 Short,Breaking,Sam Altman Wants AI Regulator,https://youtu.be/_SD_hRxzqR8,104,104,0,0,0,44.8,,15,0.0
 Short,Breaking,Anthropic Blocks AI Research,https://youtu.be/zhpYDUFsFWw,98,98,1,0,0,51.8,94,17,0.0
 Short,Breaking,Microsoft Warns of Windows Flaw,https://youtu.be/drgCIgmuAgs,50,50,0,0,0,,,1,0.0
@@ -36,4 +37,3 @@ Short,Breaking,Microsoft Outage Grounds IndiGo,https://youtu.be/AMObJ4E_Yxo,51,0
 Short,Breaking,Ex-OpenAI Staff Lobby Lawmakers,https://youtu.be/xHpm-fgktfQ,23,0,0,0,0,0.0,1,8,0.0
 Short,Episode clip,جيتكس أكبر، في مقرّ جديد,https://youtu.be/HHX2XW56TAU,44,0,0,0,0,18.4,44,11,0.0
 Short,Episode clip,"A Bigger GITEX, in a New Home",https://youtu.be/W4Oe-Pmqaw4,29,0,0,2,0,52.0,27,10,0.0
-Short,Breaking,Microsoft Sets Copilot Deadline,https://youtu.be/VdGTIunOMxg,115,0,1,0,0,75.6,110,17,0.0
