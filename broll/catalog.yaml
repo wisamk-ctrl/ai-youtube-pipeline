@@ -3135,3 +3135,99 @@ clips:
   - brushed, tarnished brass (the earthing bar only)
   luma: 63.3
   loop_score: 1.31
+- slug: boardroom-city-view
+  key: empty conference room with a city view, long table and chairs
+  says: The room is ready; nobody has decided yet.
+  topics:
+  - boards and boardroom decisions
+  - company leadership changes
+  - executives and governance
+  - a meeting about to happen
+  - a decision that is still open
+  - corporate strategy
+  also:
+  - empty boardroom table with chairs
+  - closed document case on a boardroom table
+  - glass of water on a meeting table
+  avoid: A named company, board or city shown as if this were its room or skyline (the city is invented); a line about people
+    talking, voting, arguing or signing (nobody is seen and the case stays shut); a line about a deal that is done, a document's
+    contents or a break-in; a line about the city, property or construction (the view is only behind the room); a line set
+    in the morning or at midday (it is dusk).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/boardroom-city-view.mp4
+  colours:
+  - dark walnut under satin lacquer
+  - dark green hide, brown worn edges
+  - dark brown leather chairs
+  - slate-blue dusk with a dull amber horizon
+  - brass (the case's turn-lock only)
+  luma: 68.1
+  loop_score: 1.01
+- slug: embassy-security-gate
+  key: embassy building entrance with security gate, camera and intercom
+  says: Governments decide who gets access, and on what terms.
+  topics:
+  - diplomacy and foreign ministries
+  - governments negotiating over AI
+  - export rules and chip controls
+  - visas and entry rules
+  - national security and official access
+  also:
+  - wrought iron gate of a government building
+  - security camera and intercom at an official entrance
+  - locked iron gate with brass handle
+  avoid: A named country, ministry or embassy shown as if this were its building (the building is invented and carries no
+    arms, plaque or national flag); a line about a protest, an attack or a break-in (the gate is shut and nothing happens);
+    a line about a meeting, a signing or a visitor (nobody is seen); a line about prisons or private homes; a line about
+    face recognition (the camera only pans).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/embassy-security-gate.mp4
+  colours:
+  - black gate paint, worn to dark grey and bare iron at edges and joints
+  - grey-buff limestone
+  - slate-blue dusk, warm light in the doorway and on the columns
+  - polished brass (the lever and its rose only)
+  luma: 64.8
+  loop_score: 1.85
+- slug: server-power-switch
+  key: guarded brass power switch on the back of a server
+  says: Somewhere there is a switch that turns it off.
+  topics:
+  - switching AI systems on or off
+  - shutdown controls and kill switches
+  - data centre power
+  - outages and keeping systems running
+  - human control over machines
+  also:
+  - power switch on a server
+  - server power supply with fan and power cord
+  - on off toggle switch close up
+  avoid: A line that says the switch is being pressed, or that a system goes off or comes on during the shot (it stays at
+    I and the fan keeps turning); a line about a person or an engineer (nobody is seen); a named server or power unit maker
+    shown as if this were its product (the hardware is invented); an outage that has already happened (the unit is running);
+    a line about GPUs, chips or memory.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/server-power-switch.mp4
+  colours:
+  - scuffed graphite powder coat
+  - worn brushed steel
+  - '#EDB757 (the brass lever only)'
+  - small dark green pilot lamp
+  - cool blue-grey racks, near-black gaps
+  luma: 69.4
+  loop_score: 1.73
