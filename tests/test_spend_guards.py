@@ -1,6 +1,7 @@
 """Spend guards (founder 2026-12-09, after Claude's credit ran out on 1 and 5 December and HeyGen's API wallet on 7 to
 9 December): loud failures, never paying twice for voice or faces, budget caps on Claude and HeyGen, HeyGen speech
 sentence by sentence, and the smaller fixes (director cache, usage logs, a breaking story recorded before it is paid)."""
+import copy
 import json
 import re
 import shutil
@@ -179,7 +180,10 @@ def guarded(msgs):
 
 
 def test_a_run_stops_before_the_call_that_would_pass_its_cap(monkeypatch):
-    budget.set_job("news-watch")
+    from pipeline.config import load_settings
+    cfg = copy.deepcopy(load_settings())
+    cfg["budget"]["anthropic"]["max_usd_per_run"]["news-watch"] = 0.50   # its own cap: raising the real one must not change this test
+    budget.set_job("news-watch", cfg=cfg)
     c, m = Msgs(), None
     m = guarded(c := Msgs())
     m.messages.create(model="claude-opus-5-5", max_tokens=4000, messages=[{"role": "user", "content": "hi"}])
