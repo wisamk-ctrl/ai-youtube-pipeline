@@ -1,0 +1,31 @@
+{
+  "slug": "laptop-model-test",
+  "key": "laptop testing an ai model on a software engineer's desk",
+  "says": "The test is still running; most answers match, a few do not.",
+  "topics": [
+    "testing and evaluating AI models",
+    "benchmarks and accuracy",
+    "model errors and wrong answers",
+    "software engineers working with AI",
+    "comparing a model's answers with the right ones"
+  ],
+  "avoid": "A named model, company, benchmark or laptop maker shown as if this were its test or product (all of it is invented); a line that gives a score, a count or a percentage as if it were on the screen (the cells carry no numbers); a line about somebody typing or looking at the screen (nobody is seen); a line about code (none is shown); a line about a test that passed in full or failed outright (a few cells differ).",
+  "also": [
+    "ai model test results on a laptop screen",
+    "comparing expected and actual results on a laptop"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 125,
+  "sec_per_frame_1080_note": "Measured 2026-12-27, frame 226, --threads 4, one render at a time under the shared lock.",
+  "version": 1,
+  "colours": [
+    "grey aluminium, near-black screen",
+    "cool grey cells, a few muted amber",
+    "grey-green desk linoleum, blue-grey stoneware",
+    "warm lamp light, blue evening outside",
+    "brass (the mechanical pencil only)"
+  ]
+}
