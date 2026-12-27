@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26T03:16:27Z",
+ "checked": "2026-12-27T03:18:04Z",
  "identities": {
   "LinkedIn": [
    "Wissam Kishek"
@@ -21,15 +21,14 @@
   ]
  },
  "problems": [
-  "People posts: People posts: 30 followed accounts went quiet (the Mac task may be skipping them; names folded below)",
+  "HeyGen wallet: HeyGen's API wallet holds $6.46, under the $15 floor: top it up at app.heygen.com (API)",
+  "People posts: People posts: 27 followed accounts went quiet (the Mac task may be skipping them; names folded below)",
   "Posting queue: 2026-12-11-gitex-wrap#3 on facebook: approved and due since 2026-12-25T15:00:00Z, still waiting",
-  "Posting queue: 2026-12-11-gitex-wrap#3 on instagram: approved and due since 2026-12-25T15:00:00Z, still waiting",
   "Posting queue: 2026-12-11-gitex-wrap#3 on linkedin: approved and due since 2026-12-25T15:00:00Z, still waiting",
-  "Posting queue: 2026-12-11-gitex-wrap#3 on tiktok: approved and due since 2026-12-25T15:00:00Z, still waiting",
   "Posting queue: 2026-12-11-gitex-wrap#3 on youtube: approved and due since 2026-12-25T15:00:00Z, still waiting",
   "Posting queue: 2026-12-11-gitex-wrap-en#3 on facebook: approved and due since 2026-12-24T15:00:00Z, still waiting",
   "Posting queue: 2026-12-11-gitex-wrap-en#3 on instagram: approved and due since 2026-12-24T15:00:00Z, still waiting",
-  "Posting queue: 2026-12-11-gitex-wrap-en#3 on linkedin: approved and due since 2026-12-24T15:00:00Z, still waiting",
-  "Posting queue: 2026-12-11-gitex-wrap-en#3 on youtube: approved and due since 2026-12-24T15:00:00Z, still waiting"
+  "Posting queue: 2026-12-24-brk-altman-federal-ai-agency-en#1 on facebook: approved and due since 2026-12-24T07:00:54Z, still waiting",
+  "Posting queue: 2026-12-25-brk-windows-smb-flaw-en#1 on facebook: approved and due since 2026-12-25T01:05:28Z, still waiting"
  ]
 }
