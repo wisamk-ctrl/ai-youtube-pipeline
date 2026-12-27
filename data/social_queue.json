@@ -4935,5 +4935,50 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-27-brk-blackboard-platform-offline-en#1",
+    "week": "2026-12-27-brk-blackboard-platform-offline-en",
+    "lang": "en",
+    "file": "2026-12-27-brk-blackboard-platform-offline-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-27-brk-blackboard-platform-offline-en/2026-12-27-brk-blackboard-platform-offline-en-short-01.mp4",
+    "title": "Blackboard Takes Platform Offline",
+    "due": "2026-12-27T01:06:19Z",
+    "question": "Would your team have a backup if your main platform went dark?",
+    "answer": "Our pick: yes, because Antwerp students still had printed courses and notes when Blackboard went dark.",
+    "variant": "C",
+    "cover": "2026-12-27-brk-blackboard-platform-offline-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-27-brk-blackboard-platform-offline-en/2026-12-27-brk-blackboard-platform-offline-en-short-01-cover.png",
+    "cover_jpg": "2026-12-27-brk-blackboard-platform-offline-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-27-brk-blackboard-platform-offline-en/2026-12-27-brk-blackboard-platform-offline-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your team have a backup if your main platform went dark? Answer in the comments.\n\nBlackboard Takes Platform Offline\n\nLatest full episode: https://youtu.be/ezpnAjj5pUg\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #Blackboard #EdTech #Cybersecurity",
+      "instagram": "Would your team have a backup if your main platform went dark? Answer in the comments.\n\nBlackboard Takes Platform Offline\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Blackboard #EdTech #Cybersecurity #UAE #SaudiArabia",
+      "facebook": "Would your team have a backup if your main platform went dark? Answer in the comments.\n\nBlackboard Takes Platform Offline\n\nLatest full episode: https://youtu.be/ezpnAjj5pUg\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Blackboard #EdTech #Cybersecurity",
+      "tiktok": "Would your team have a backup if your main platform went dark? Answer in the comments.\n\nBlackboard Takes Platform Offline\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Blackboard #EdTech #Cybersecurity #AI #CyberSecurity",
+      "linkedin": "Blackboard has switched off its learning platform worldwide while it investigates a security incident. The company calls the outage a precaution, has not confirmed a hack and has given no return time. In Belgium, thousands of students lost access to course material shortly before exams, VRT NWS reports, and the University of Antwerp may delay its exam schedule. For Gulf universities and companies running teaching or training on a single platform, it is a reminder to know what happens when that platform goes dark.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/lZ3JjIuYjNk\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued",
+        "note": "waits: Instagram leads with ar: waits for that version until Sun 13:06 UTC"
+      },
+      "facebook": {
+        "status": "queued",
+        "note": "waits: Facebook leads with ar: waits for that version until Sun 13:06 UTC"
+      },
+      "tiktok": {
+        "status": "queued",
+        "note": "waits: tiktok slot Sun 13:00 UTC"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-11-gitex-wrap-en#3 went out Sun 00:43 UTC; one clip per 20 h"
   }
 ]
