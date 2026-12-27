@@ -42,9 +42,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           WEEK: ${{ inputs.week }}
           TERMS: ${{ inputs.terms }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}   # Google searches a month (pipeline/publish/search_volume.py)
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: |
           if [ -n "$TERMS" ]; then python scripts/keywords.py --terms "$TERMS"; else python scripts/keywords.py "$WEEK" $DRY; fi
+      - name: Keep the search figures
+        if: ${{ github.ref == 'refs/heads/main' && success() }}
+        continue-on-error: true
+        run: |
+          [ -f data/search_volume.json ] || exit 0
+          git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
+          git add data/search_volume.json; git diff --cached --quiet && exit 0
+          git commit -q -m "keywords: search figures"
+          bash scripts/push_main.sh --autostash || { echo "::warning::Search figures not saved: the next run asks again"; exit 0; }
       - name: Keep the list
         if: ${{ !inputs.dry_run && inputs.terms == '' }}
         run: |
