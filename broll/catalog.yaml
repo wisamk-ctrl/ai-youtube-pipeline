@@ -3231,3 +3231,101 @@ clips:
   - cool blue-grey racks, near-black gaps
   luma: 69.4
   loop_score: 1.73
+- slug: lecture-hall-laptop
+  key: empty lecture hall with open laptops on curved wooden desks
+  says: The hall is quiet; the laptop is already open.
+  topics:
+  - universities and AI
+  - students using AI tools
+  - exams and coursework
+  - teaching and lecturers
+  - training courses and skills
+  - AI rules in education
+  also:
+  - empty university lecture hall
+  - laptop and notebook on a lecture hall desk
+  - lecture theatre with blackboard and lectern
+  avoid: A named university, course or laptop maker shown as if this were its hall or product (all of it is invented); a
+    line about a crowd, a full class, a lecturer speaking or somebody typing (nobody is seen); a line about schoolchildren
+    (it is a university hall); a line about what the screen or the notebook says (the marks are plain strokes); a line about
+    an evening or a night class (it is morning sun).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/lecture-hall-laptop.mp4
+  colours:
+  - old brown oak under worn varnish
+  - dark grey anodised aluminium
+  - cream paper
+  - slate-green board
+  - low warm morning sun, cool grey daylight
+  - brass (the desk's inkwell only)
+  luma: 55.0
+  loop_score: 1.01
+- slug: product-safety-bench
+  key: wooden toy car being safety tested under a force gauge
+  says: Before a product is sold, someone should test it.
+  topics:
+  - consumer protection
+  - unsafe goods sold online
+  - product rules, standards and testing
+  - testing AI products before release
+  - marketplaces and their duty to check what they sell
+  also:
+  - online shopping product safety check
+  - consumer product testing laboratory
+  - toy safety test
+  avoid: A line that says this product passed, failed, broke or was recalled (the gauge only presses and lifts); a named
+    shop, marketplace, toy maker or test laboratory shown as if this were its product or room; a line about a certificate
+    or a safety mark (none is seen); a line about a person or an inspector (nobody is seen); a reading or a figure (the
+    dial has no numbers); a line about cars or crash tests (it is a toy).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/product-safety-bench.mp4
+  colours:
+  - teal toy paint worn to pale beech
+  - machined steel, black rubber
+  - '#DCA243 (the brass probe tip only)'
+  - brown kraft board and paper
+  - near-black shelves with muted red and blue-grey boxes
+  luma: 77.8
+  loop_score: 0.92
+- slug: tape-library-robot
+  key: automated tape library robot moving data cartridges, server data storage
+  says: Data is moved and filed by machine, with nobody in the room.
+  topics:
+  - automation in data centres
+  - data processing and archiving without people
+  - AI agents working on their own
+  - where training data and backups are kept
+  - long-term data storage
+  also:
+  - robotic tape library in a data center
+  - robotic picker moving a backup tape cartridge
+  - automated data archive storage system
+  avoid: A line that says software, code or an AI model is what we see (it is a machine that moves tape cartridges); a named
+    library, tape or cloud maker shown as if this were its product (the hardware is invented); a line about speed, a count
+    of tapes or an amount of data; a line about data being deleted, lost or stolen; a line about a tape being read (it goes
+    from one slot to another, never into a drive); a line about a person or a humanoid robot.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/tape-library-robot.mp4
+  colours:
+  - charcoal and dark slate-green plastic
+  - dark anodised aluminium with rubbed edges
+  - ground steel under grease
+  - '#C98A2E to #F0C48C (the pair of brass jaws only)'
+  - near-black background with cool grey light
+  luma: 43.5
+  loop_score: 0.98
