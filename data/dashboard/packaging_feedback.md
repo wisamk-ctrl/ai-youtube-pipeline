@@ -6,7 +6,7 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
-- Iran Threatens Gulf AI Sites (147)
+- Iran Threatens Gulf AI Sites (148)
 - Anthropic Finds Encryption Flaws (118)
 - Sam Altman Wants AI Regulator (104)
 - Neel Nanda Quits Google DeepMind (99)
@@ -15,7 +15,7 @@ Drew the least:
 - OpenAI Halts AI Agent Experiment (24)
 - Congress Curbs AI Chip Exports (23)
 - Mira Lab: Testing Government Agents in Public (16)
-- Abu Dhabi's TAMM Gets GovIQ (3)
+- Abu Dhabi's TAMM Gets GovIQ (4)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
 Watched furthest (average share viewed):
@@ -30,8 +30,8 @@ Watched furthest (average share viewed):
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 137 views, 23% viewed on average, +0 subscribers
 - لماذا أجّلت أنثروبيك نموذجها القادم؟: 118 views, 17% viewed on average, +0 subscribers
 - AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 64 views, 42% viewed on average, +0 subscribers
+- AI Data Centers Explained: The Gulf's Gigawatt Build-Out: 45 views, 18% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 44 views, 17% viewed on average, +1 subscribers
-- AI Data Centers Explained: The Gulf's Gigawatt Build-Out: 39 views, 18% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 33 views, 12% viewed on average, +0 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 24 views, 24% viewed on average, +0 subscribers
 - UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 23 views, 12% viewed on average, +0 subscribers
