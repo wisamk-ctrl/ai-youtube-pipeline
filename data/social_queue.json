@@ -3481,7 +3481,16 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-27T00:43:47Z",
+        "url": "https://youtube.com/shorts/8HVI8NXm7hI",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf"
+        ],
+        "first_comment": "Ugx_16N8khX9gsLJPWh4AaABAg"
       },
       "instagram": {
         "status": "queued",
@@ -3500,11 +3509,14 @@
         "url": "https://tiktok.com/@aithisweek/video/7723279104719506696"
       },
       "linkedin": {
-        "status": "queued",
-        "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-27T00:43:47Z",
+        "post": "urn:li:ugcPost:7542752150846672896",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542752150846672896",
+        "cover": "set"
       }
-    },
-    "held": "2026-12-26-brk-iran-threatens-gulf-ai-en#1 went out Sat 03:28 UTC; one clip per 20 h"
+    }
   },
   {
     "id": "2026-12-11-gitex-wrap#1",
@@ -3681,7 +3693,7 @@
         "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
       }
     },
-    "held": "2026-12-26-brk-iran-threatens-gulf-ai-en#1 went out Sat 03:28 UTC; one clip per 20 h"
+    "held": "2026-12-11-gitex-wrap-en#3 went out Sun 00:43 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",
@@ -4239,8 +4251,7 @@
       }
     },
     "after": "2026-12-12-brk-oracle-ai-spending-openai-en#1",
-    "after_minutes": 0,
-    "held": "2026-12-26-brk-iran-threatens-gulf-ai-en#1 went out Sat 03:28 UTC; one clip per 20 h"
+    "after_minutes": 0
   },
   {
     "id": "2026-12-12-brk-copilot-data-deadline-ar#1",
@@ -4287,8 +4298,7 @@
       }
     },
     "after": "2026-12-12-brk-copilot-data-deadline-en#1",
-    "after_minutes": 0,
-    "held": "2026-12-26-brk-iran-threatens-gulf-ai-en#1 went out Sat 03:28 UTC; one clip per 20 h"
+    "after_minutes": 0
   },
   {
     "id": "2026-12-13-brk-ai-safety-insiders-lawmakers-ar#1",
@@ -4335,8 +4345,7 @@
       }
     },
     "after": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",
-    "after_minutes": 0,
-    "held": "2026-12-26-brk-iran-threatens-gulf-ai-en#1 went out Sat 03:28 UTC; one clip per 20 h"
+    "after_minutes": 0
   },
   {
     "id": "2026-12-16-brk-google-gemini-titanium-en#1",
