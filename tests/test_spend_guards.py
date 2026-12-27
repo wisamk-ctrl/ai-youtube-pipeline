@@ -179,7 +179,10 @@ def guarded(msgs):
 
 
 def test_a_run_stops_before_the_call_that_would_pass_its_cap(monkeypatch):
-    budget.set_job("news-watch")
+    from pipeline.config import load_settings
+    cfg = json.loads(json.dumps(load_settings()["budget"], default=str))
+    cfg["anthropic"]["max_usd_per_run"]["news-watch"] = 0.50     # its own cap: raising the real one must not change this test
+    budget.set_job("news-watch", cfg={"budget": cfg})
     c, m = Msgs(), None
     m = guarded(c := Msgs())
     m.messages.create(model="claude-opus-5-5", max_tokens=4000, messages=[{"role": "user", "content": "hi"}])
