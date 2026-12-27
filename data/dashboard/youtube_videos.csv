@@ -1,13 +1,13 @@
 type,origin,title,url,views,views_7d,likes,comments,subscribers_gained,avg_viewed_pct,views_first_2_days,impressions,ctr_pct
 Episode,,Why Anthropic Is Delaying Its Next AI Model,https://youtu.be/dfgwRsGknCA,257,239,2,0,1,23.8,,12,0.0
 Episode,,لماذا أجّلت أنثروبيك نموذجها القادم؟,https://youtu.be/iQ1XFuGCh5s,118,110,2,0,0,17.1,,7,0.0
-Episode,,AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج,https://youtu.be/lZ3JjIuYjNk,64,64,0,0,0,41.6,,2,0.0
-Episode,,AI Data Centers Explained: The Gulf's Gigawatt Build-Out,https://youtu.be/ezpnAjj5pUg,45,45,0,0,1,18.1,,2,0.0
+Episode,,AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج,https://youtu.be/lZ3JjIuYjNk,65,65,0,0,0,41.6,,2,0.0
+Episode,,AI Data Centers Explained: The Gulf's Gigawatt Build-Out,https://youtu.be/ezpnAjj5pUg,52,52,0,0,1,18.1,,2,0.0
 Episode,,الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة,https://youtu.be/D6PsiGxf1a4,169,28,2,0,0,30.1,,18,0.0
 Episode,,Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟,https://youtu.be/yHl2aeQ2C6Y,137,8,1,0,0,23.0,,10,0.0
 Episode,,What Is Sovereign AI? Why the Gulf Wants Its Own,https://youtu.be/pNq31I-gyOw,33,6,1,0,0,12.2,,11,0.0
 Episode,,"UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed",https://youtu.be/sTbbYVGVeFk,23,5,1,0,0,11.7,,19,5.26
-Episode,,"GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules",https://youtu.be/-JWxjh1YUh8,24,3,1,2,0,23.6,,128,0.0
+Episode,,"GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules",https://youtu.be/-JWxjh1YUh8,25,4,1,2,0,23.6,,128,0.0
 Episode,,حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد,https://youtu.be/c-H3qR36iUI,44,2,1,2,1,17.3,,17,0.0
 Episode,,قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق,https://youtu.be/74CKSaz2aBo,1,1,0,0,0,,,,
 Episode,,US Chip Tracking Law Passes 331-0; HUMAIN Campus Set for 2027,https://youtu.be/7I1-okR0Wjo,1,1,0,0,0,,,,
@@ -26,7 +26,7 @@ Short,Breaking,Congress Curbs AI Chip Exports,https://youtu.be/aN0QX_tNRFA,23,23
 Short,Breaking,Neel Nanda Quits Google DeepMind,https://youtu.be/LRqPZ8H_sB4,172,12,0,0,0,54.8,99,79,0.0
 Short,Breaking,ميتا: انقطاع واتساب في الإمارات,https://youtu.be/jFMyYwFJmOc,51,9,0,0,0,46.5,42,21,14.29
 Short,Breaking,عطل مايكروسوفت يوقف رحلات إنديغو,https://youtu.be/JC_yg0d1mDk,27,7,0,0,0,26.3,26,6,0.0
-Short,Episode clip,Abu Dhabi's TAMM Gets GovIQ,https://youtu.be/8HVI8NXm7hI,4,4,0,0,0,,,,
+Short,Episode clip,Abu Dhabi's TAMM Gets GovIQ,https://youtu.be/8HVI8NXm7hI,5,5,0,0,0,,,,
 Short,Breaking,Anthropic Finds Encryption Flaws,https://youtu.be/hazR1i93BuU,121,2,0,3,0,22.4,118,12,8.33
 Short,Breaking,أنثروبيك تكتشف ثغرات بالتشفير,https://youtu.be/iej4DoLraeA,43,1,0,2,0,53.3,37,8,0.0
 Short,Breaking,Meta Outage Hits WhatsApp in UAE,https://youtu.be/vaahaVvDQ9M,39,1,0,1,0,74.6,35,27,0.0
