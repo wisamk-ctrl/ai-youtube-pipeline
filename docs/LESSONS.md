@@ -2398,3 +2398,12 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Fix:** `material.cycles.emission_sampling` is set to `'FRONT'` on the screens.
 - **Lesson:** on every material whose glow changes during the loop, set `emission_sampling` to `'FRONT'` or `'NONE'`, never
   leave it on AUTO. Two jumps exactly half a loop apart point to something that crosses its middle value.
+
+## 2026-12-27: a passer-by's shadow in a Blender clip looked like a flicker
+- **What was wrong:** in `shop-counter-tablet` an unseen figure crosses the sun. Its hard shadow edge darkened the small hanging
+  tag in one frame (45 of 255 in one step, 18 times its neighbours) and the paper roll in four others.
+- **Tried first:** fading the rounded figure by its facing angle. The fade is squeezed into the rim, so the step only fell to 31.
+- **Fix:** a flat sheet whose transparency ramps across its width, so the shadow takes about 12 frames to arrive. The largest step
+  is then about 18, mostly the tag's own swing.
+- **Lesson:** anything unseen that throws a shadow in a clip is a graded sheet, never a solid shape. Check small near objects tile
+  by tile: the whole-frame average did not show this.
