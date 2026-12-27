@@ -81,7 +81,7 @@ def lines(terms: list[str], volumes: dict[str, dict[str, int | None]], title: st
             for t, per in rows[:10]]
     inside = [(t, per) for t, per in rows if t.lower() in title.lower() and top(per)]
     best = rows[0]
-    if top(best[1]) and (not inside or top(inside[0][1]) * 5 <= top(best[1])):
+    if title and top(best[1]) and (not inside or top(inside[0][1]) * 5 <= top(best[1])):
         have = f"its most searched term is «{inside[0][0]}» ({_n(top(inside[0][1]))})" if inside else \
             "it carries no term with a figure"
         out += ["", f"Title demand: {have}; «{best[0]}» draws {_n(top(best[1]))}. Use it only if the episode covers it."]

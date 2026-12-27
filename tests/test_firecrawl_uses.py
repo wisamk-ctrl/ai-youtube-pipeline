@@ -120,6 +120,7 @@ def test_the_report_shows_the_figures_and_flags_a_title_nobody_searches():
     out = "\n".join(search_volume.lines(["ai news", "ChatGPT", "x"], vol, "AI news today", ["AE", "SA"]))
     assert "| ChatGPT | 9,140,000 | not checked |" in out and "| x |" not in out
     assert "«ai news» (1,000); «ChatGPT» draws 9,140,000" in out
+    assert "Title demand" not in "\n".join(search_volume.lines(["ChatGPT"], vol, "", ["AE"]))      # --terms has no title
     assert "not checked this run" in "\n".join(search_volume.lines(["x"], {}, "x", ["AE"]))
 
 
