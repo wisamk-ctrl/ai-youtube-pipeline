@@ -323,6 +323,9 @@ def latin_name_map(script: str) -> dict[str, str]:
         n = _same_name_words(words, latin) if words and re.search(r"[A-Za-z]", latin) else 0
         if not n:
             continue
+        lat_words = latin.split()     # «جي فورتي تو كلاود{G42 Cloud}»: only «كلاود» matched, and it is a common word
+        if n < len(lat_words) and re.search(r"\d", lat_words[0]):
+            continue                  # (2026-12-27: every "cloud" of the episode was voiced as "G42 Cloud")
         phrase = words[-n:]
         k = len(words) - n            # «آي بي إم{IBM}»: a spelled vowel letter in front belongs to the name
         while k > 0 and latin[:1].lower() in "aeiou" and words[k - 1] in _VOWEL_LETTERS:

@@ -175,3 +175,8 @@ GITEX: جَايْتِكْس
 بحترم: بَحْتِرِم
 بوجههم: بْوِجْهُم
 ياخدها: ياخُدْها
+# 2026-12-27 (S2 ep 2 Arabic listen check): the digit in "K2 Think" and "Jais 2" was read as an Arabic "two"
+# («كي تنين»), and «يبنوا» came out as "yiblu".
+كي تو ثينك: Kay Two Think
+جيس تو: جَيْس تُو
+رح يبنوا: رح يِبْنُوا

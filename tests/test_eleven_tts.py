@@ -129,3 +129,11 @@ def test_a_sentence_starts_where_its_recording_starts_not_where_the_service_said
     chunk = yaml.safe_load(dest.read_text(encoding="utf-8"))["01-voice"]
     assert [w["start"] for w in chunk["words"]] == pytest.approx([0, 1.12, 2.24, 3.36], abs=0.09)
     assert chunk["words"][-1]["end"] <= chunk["duration"] + 0.05
+
+
+def test_a_common_word_never_takes_a_numbered_products_name():
+    """S2 ep 2 Arabic, 2026-12-27: «جي فورتي تو كلاود{G42 Cloud}» turned every «كلاود» into "G42 Cloud"."""
+    from pipeline.script_format import latin_name_map
+    names = latin_name_map("التلاتة هم جي فورتي تو كلاود{G42 Cloud}، ومعهم فالكون فورتي بي{Falcon 40B}.")
+    assert "كلاود" not in names and "G42 Cloud" not in names.values()
+    assert names["فالكون فورتي بي"] == "Falcon 40B"
