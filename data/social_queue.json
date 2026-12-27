@@ -3677,8 +3677,13 @@
         "first_comment": "18141390670817955"
       },
       "facebook": {
-        "status": "queued",
-        "note": "waits: facebook posted 2026-12-26-brk-iran-threatens-gulf-ai-en#1 at Sat 19:26 UTC; 10 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-27T05:26:32Z",
+        "video_id": "1400896595343928",
+        "url": "https://www.facebook.com/reel/1400896595343928",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
         "status": "posted",
