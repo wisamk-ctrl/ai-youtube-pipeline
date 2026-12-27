@@ -3493,8 +3493,15 @@
         "first_comment": "Ugx_16N8khX9gsLJPWh4AaABAg"
       },
       "instagram": {
-        "status": "queued",
-        "note": "waits: the ar version went out on Instagram Sat 19:26 UTC; 24 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-27T20:26:30Z",
+        "media_id": "18122616821005138",
+        "url": "https://www.instagram.com/reel/DhdyHiHMgi3/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18668355229023783"
       },
       "facebook": {
         "status": "queued",
