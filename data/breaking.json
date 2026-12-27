@@ -1022,6 +1022,23 @@
    "title": "Iran’s Guards Threaten US AI Sites in the Gulf",
    "week": "2026-12-26-brk-iran-threatens-gulf-ai-en",
    "twin": "2026-12-26-brk-iran-threatens-gulf-ai-ar"
+  },
+  "pointclickcare confirms security incident behind christmas outage at nursing hom": {
+   "at": "2026-12-27T00:58+00:00",
+   "title": "PointClickCare confirms security incident behind Christmas outage at nursing homes",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "where will anthropic stock be in 5 years": {
+   "at": "2026-12-27T00:58+00:00",
+   "title": "Where Will Anthropic Stock Be in 5 Years?",
+   "skipped": true
+  },
+  "blackboard takes its learning platform offline worldwide over a security inciden": {
+   "at": "2026-12-27T00:58+00:00",
+   "title": "Blackboard takes its learning platform offline worldwide over a security incident",
+   "week": "2026-12-27-brk-blackboard-platform-offline-en",
+   "twin_skipped": true
   }
  }
 }

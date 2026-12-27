@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-27 00:58 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Blackboard takes its learning platform offline worldwide after security incident.  ← Arageek (852f305e8d)
+- (2) Thousands of Belgian students lost course material before exams, VRT NWS reports.  ← Arageek (852f305e8d)
+- (3) Over 980 institutions in over 70 countries use it, Blackboard says.  ← Arageek (852f305e8d)
+- (4) Blackboard calls it a precaution and has not confirmed a hack.  ← Arageek (852f305e8d)
+- (5) It names no attacker and gives no return time.  ← Arageek (852f305e8d)
+- (6) The University of Antwerp may delay its exams.  ← Arageek (852f305e8d)
+- (7) Gulf businesses, would your team have a backup if your platform went dark?  ← regional line, no facts
