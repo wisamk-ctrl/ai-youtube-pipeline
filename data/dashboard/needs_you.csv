@@ -3,6 +3,4 @@ Fix,"Run failed: render job (workflow_dispatch, phase=score, 2026-s2e02-uae-ai-w
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s1e04-open-vs-closed-models)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/317,,,317
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s3e01-questions-for-ai-vendors)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/316,,,316
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s2e02-uae-ai-whos-who)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/315,,,315
-Your call,Breaking Short 2026-12-25-exp-openai-insider-agent-controls-en: post it or let it expire,2026-12-25,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/37,,,
-Your call,Breaking Short 2026-12-25-exp-claude-code-data-retention-en: post it or let it expire,2026-12-25,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/37,,,
 Renew,LinkedIn token expires in 20 days,2026-12-27,https://www.linkedin.com/developers/tools/oauth/token-generator,,,
