@@ -1,11 +1,11 @@
-# Where this channel's viewers leave in the first minute (2026-12-26)
+# Where this channel's viewers leave in the first minute (2026-12-27)
 
 Data from YouTube's retention curves for our own episodes, not instructions. Use it when writing the opening: the hook, the welcome and the hand-over to the first story. It never outranks the facts or the style guide.
 
 | Episode | Edition | Views | Length | 0:15 | 0:30 | 1:00 | First story starts | Watching then |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج | Arabic | 53 | 23:42 | 94% | 69% | 50% | 4:13 | 45% |
-| AI Data Centers Explained: The Gulf's Gigawatt Build-Out | English | 32 | 18:39 | 91% | 66% | 46% | 3:20 | 54% |
+| AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج | Arabic | 56 | 23:42 | 94% | 69% | 50% | 4:13 | 45% |
+| AI Data Centers Explained: The Gulf's Gigawatt Build-Out | English | 36 | 18:39 | 91% | 66% | 46% | 3:20 | 54% |
 | لماذا أجّلت أنثروبيك نموذجها القادم؟ | Arabic | 117 | 16:48 | 88% | 72% | 51% | 0:27 | 72% |
 | Why Anthropic Is Delaying Its Next AI Model | English | 256 | 17:06 | 90% | 65% | 47% | 0:36 | 60% |
 | Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟ | Arabic | 137 | 23:05 | 95% | 64% | 50% | 4:15 | 34% |
