@@ -728,7 +728,8 @@ budget:
     # USD a single run may spend on Claude, by job. Checked before every call: what the run has spent plus an
     # estimate of the call (its input, and up to output_guess_tokens of output).
     max_usd_per_run:
-      news-watch: 0.50        # one breaking Short and its Arabic twin: $0.08 to $0.18 + about $0.09 (usage.json, 29 Nov to 9 Dec)
+      news-watch: 0.75        # one breaking Short and its Arabic twin: $0.17 to $0.42 together, dearest single ones $0.32 + $0.23
+                              # (usage.json, to 27 Dec). Was 0.50 (raised by the founder 2026-12-27)
       render: 1.50            # assemble/post: the director when the script is not directed (~$0.2) and the visual check
                               # (a finder over ~100 frames plus the verifier): an estimate, not measured yet. 0.60
                               # was proposed; it would stop the visual check of a full episode at its last step
