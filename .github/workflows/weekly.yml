@@ -81,6 +81,9 @@ on:
       heygen_ok:
         description: "HeyGen spend approved for this run, in USD (founder 2026-12-09): a render whose speech and face clips would pass budget.heygen.max_usd_per_run or the daily limit stops before buying anything and says how much; run it again with that number here"
         default: ""
+      face_credits:
+        description: "assemble/prepare: HeyGen PLAN credits the founder said yes to for this run's face clips (about 1 a second; docs/FACE_ORDERS.md). The run orders the clips and waits for the Claude session to make them. Empty: the prepaid wallet, as before"
+        default: ""
       eleven_ok:
         description: "ElevenLabs credits approved for this run (founder 2026-12-06): a run that needs more than elevenlabs.max_chars_per_run, or would pass the daily limit, stops and says how many; run it again with that number here"
         default: ""
@@ -678,6 +681,7 @@ jobs:
           FINAL_4K: ${{ inputs.final4k && '1' || '' }}   # the publish render in native 4K (run_pipeline.py)
           ELEVEN_APPROVED_CHARS: ${{ inputs.eleven_ok }}   # ElevenLabs credits the founder approved for this run (eleven_tts.budget_check)
           ANTHROPIC_APPROVED_USD: ${{ inputs.claude_ok }}  # Claude spend the founder approved for this run (pipeline/budget.py)
+          FACE_APPROVED_CREDITS: ${{ inputs.face_credits }}   # HeyGen plan credits the founder approved (pipeline/video/face_orders.py)
           HEYGEN_APPROVED_USD: ${{ inputs.heygen_ok }}     # HeyGen spend the founder approved for this run (pipeline/budget.py)
         run: |
           exec > >(tee -a "$RUNNER_TEMP/phase.log") 2>&1   # the alert quotes the log's tail

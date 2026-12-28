@@ -271,7 +271,7 @@ def pending_seconds(entries: dict[str, dict[str, Any]], chunks: list[dict[str, A
 def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], raw_base: str, key: str | None = None,
               balance_fn: Callable[[str], float | None] = balance, make_fn: Callable[[str, str, str], str] = make_face,
               now: datetime | None = None, keep_fn: Callable[[str, Path, str], str | None] | None = None,
-              store_fn=None, upload_fn=None, shared_fn=None) -> list[str]:
+              store_fn=None, upload_fn=None, shared_fn=None, order_fn=None) -> list[str]:
     """Add a presenter clip to every face chunk of an automatic voice.yaml that has none. Returns the ids it made.
     Raises WalletShort before spending when the wallet is too low.
 
@@ -383,27 +383,53 @@ def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], ra
         raise RuntimeError("HEYGEN_API_KEY is not set: the face clips cannot be made automatically")
     week = voice.parent.name
     size = resolution(cfg, week)
+    made: list[str] = []
+
+    def keep(i: str, url: str) -> None:
+        """A finished, paid clip: copied to the release, listed, saved at once."""
+        fk = face_key(data[i], image, engine)
+        kept = keep_fn(url, work / f"face-{fk}.mp4", tag)
+        data[i].update(video=kept or url, video_at=stamp)
+        if kept:
+            st[fk] = {"video": kept, "at": stamp, "text_sha": data[i].get("text_sha"),
+                      "seconds": float(data[i].get("duration") or 0),
+                      **({"size": size} if size != HD else {}),
+                      "audio": data[i]["audio"]}   # what the lips follow: a shared copy needs this very audio
+        save()   # paid: keep it
+        made.append(i)
+        log.info("Face clip %s made (%.1f s)%s", i, float(data[i].get("duration") or 0),
+                 "" if kept else " (not copied to the release: its link expires)")
+
+    from pipeline.video import face_orders
+    if face_orders.enabled(week):   # paid with the plan credits the founder approved for this run (2026-12-28)
+        ids: dict[str, list[str]] = {}
+        for i in todo:                       # two chunks saying the same words are one clip
+            ids.setdefault(face_key(data[i], image, engine), []).append(i)
+        (order_fn or face_orders.fetch)(week, [
+            {"key": k, "chunk": same[0], "image": image, "audio": data[same[0]]["audio"], "engine": engine, "size": size,
+             "seconds": float(data[same[0]].get("duration") or 0),
+             **({"motion": data[same[0]]["motion"]} if data[same[0]].get("motion") else {})}
+            for k, same in ids.items()], key, lambda k, url: [keep(i, url) for i in ids[k]],
+            wait_min=float(h.get("face_wait_minutes", 45)))
+        if picture:
+            share()
+        missing = [i for i in todo if i not in made]
+        if missing:      # a yes for plan credits is no yes for the wallet: stop and say so
+            raise WalletShort(f"{len(missing)} of {len(todo)} face clips were not made on plan credits ({', '.join(missing)}). "
+                              "The others are kept. Ask the founder before trying again or paying from the wallet.")
+        return made
     need = cost(sum(float(data[i].get("duration") or 0) for i in todo), cfg, week) * float(h.get("face_budget_margin", 1.25))
     have = balance_fn(key)
     if have is not None and have < need:
         raise WalletShort(f"HeyGen's API wallet holds ${have:.2f}; the {len(todo)} face clips need about ${need:.2f}. "
                           "Top it up at app.heygen.com (API), or make the face clips from chat.")
-    made, how = [], {**({"engine": engine} if engine else {}), **({"size": size} if size != HD else {})}
+    how = {**({"engine": engine} if engine else {}), **({"size": size} if size != HD else {})}
     for i in todo:
         secs = float(data[i].get("duration") or 0)
         budget.heygen_spend(cost(secs, cfg, week), f"the face clip {i}")
         url = make_fn(image, data[i]["audio"], key, **how,
                       **({"motion": data[i]["motion"]} if data[i].get("motion") else {}))
-        fk = face_key(data[i], image, engine)
-        kept = keep_fn(url, work / f"face-{fk}.mp4", tag)
-        data[i].update(video=kept or url, video_at=stamp)
-        if kept:
-            st[fk] = {"video": kept, "at": stamp, "text_sha": data[i].get("text_sha"), "seconds": secs,
-                      **({"size": size} if size != HD else {}),
-                      "audio": data[i]["audio"]}   # what the lips follow: a shared copy needs this very audio
-        save()   # paid: keep it
-        made.append(i)
-        log.info("Face clip %s made (%.1f s)%s", i, secs, "" if kept else " (not copied to the release: its link expires)")
+        keep(i, url)
     if picture:
         share()
     return made
