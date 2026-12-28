@@ -2436,6 +2436,12 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Fix:** it now passes the Short's language, with a test for both languages (`tests/test_release_status.py`).
 - **Lesson:** when a helper gains a language option, search for every caller and change them all in the same pull request.
 
+## 2026-12-28: Monday's Facebook slides repeated a line the news had overtaken
+- **What was wrong:** the slides are written from the weekend script, which says Trump will sign the chip bill (true on Thursday).
+  On Sunday he said he won't sign it but will let it become law. The figure check passed: it compares with the script, not the news.
+- **Fix:** the line was corrected in both editions' `carousel.json` before anything was approved. No automatic check covers this.
+- **Lesson:** before the founder approves Monday's posts, search the news for each story on the slides that was still open when the script was written.
+
 ## 2026-12-28: wet ground in a Blender clip fizzed, and more samples did not cure it
 - **What was wrong:** in `data-centre-exterior-night` the wet asphalt glittered at random between frames. It looked like grain from
   the 16-sample preview, but a crop at the final 2560x1440 and 64 samples fizzed too: a deep, very fine bump under a glossy
