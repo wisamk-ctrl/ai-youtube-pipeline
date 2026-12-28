@@ -7,7 +7,7 @@ on:
     inputs:
       action:
         type: choice
-        options: [balance, face-test, face-compare]
+        options: [balance, face-test, face-compare, face-2k]
         default: balance
 
 permissions:
@@ -37,6 +37,10 @@ jobs:
         run: |
           case "$ACTION" in
             face-test) python scripts/heygen_cost.py face-test "$IMAGE" "$AUDIO" ;;
+            face-2k) python scripts/face_2k_test.py ;;
             face-compare) python scripts/heygen_cost.py face-compare "$IMAGE" ;;
             *) python scripts/heygen_cost.py ;;
           esac
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        if: inputs.action == 'face-2k'
+        with: {name: face-2k, path: face_2k.mp4}
