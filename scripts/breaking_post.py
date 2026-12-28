@@ -63,7 +63,7 @@ def approve(week: str, queue: Path = ROOT / "data" / "social_queue.json", root: 
         if meta.get("linkedin") and "linkedin" in e["captions"]:
             from pipeline.publish import playlists
             from pipeline.publish.social import follow_line
-            ep = playlists.latest_episode_url()   # founder 2026-11-28: YouTube first, then Instagram and TikTok
+            ep = playlists.latest_episode_url(lang=lang)   # founder 2026-11-28: YouTube first, then Instagram and TikTok
             links = "".join([f"\n{t['latest']}: {ep}" if ep else "",
                              f"\n{t['channel']}: {s['channel_url']}" if s.get("channel_url") else "", follow_line(s, lang)])
             e["captions"]["linkedin"] = (f"{meta['linkedin'].strip()}\n\n{t['more']}"

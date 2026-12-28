@@ -8,6 +8,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pytest
 import yaml
 
 from pipeline.publish import release_status as rs
@@ -165,6 +166,25 @@ def test_breaking_short_on_linkedin_links_the_episode_and_the_channel(tmp_path, 
     cap = json.loads(q.read_text(encoding="utf-8"))[0]["captions"]["linkedin"]
     assert "Latest full episode: https://youtu.be/EP1" in cap and "Channel: https://www.youtube.com/@show" in cap
     assert cap.index("youtu.be/EP1") < cap.index("Instagram:") and "whatsapp" not in cap.lower()
+
+
+@pytest.mark.parametrize("week, video", [("2026-12-28-brk-test-en", "EN1"), ("2026-12-28-brk-test-ar", "AR1")])
+def test_breaking_short_on_linkedin_links_the_episode_in_its_own_language(tmp_path, monkeypatch, week, video):
+    """2026-12-28: twelve English breaking posts on LinkedIn had linked the Arabic episode, the newer of the two."""
+    import json
+    from pipeline.publish import playlists
+    from scripts import breaking_post
+    newest = {"en": "https://youtu.be/EN1", "ar": "https://youtu.be/AR1", None: "https://youtu.be/ANY"}
+    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None, lang=None: newest[lang])
+    (tmp_path / "reviewed" / week).mkdir(parents=True)
+    (tmp_path / "reviewed" / week / "breaking.yaml").write_text("linkedin: Hackers breached Cloud One.\n", encoding="utf-8")
+    q = tmp_path / "q.json"
+    q.write_text(json.dumps([{"week": week, "captions": {"linkedin": "old", "tiktok": ""}}]), encoding="utf-8")
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "settings.yaml").write_text(yaml.safe_dump({"social": CFG["social"]}), encoding="utf-8")
+    breaking_post.approve(week, queue=q, root=tmp_path)
+    cap = json.loads(q.read_text(encoding="utf-8"))[0]["captions"]["linkedin"]
+    assert f"https://youtu.be/{video}" in cap and cap.count("youtu.be/") == 1
 
 
 def test_a_sample_made_for_a_company_is_never_approved_for_posting(tmp_path):

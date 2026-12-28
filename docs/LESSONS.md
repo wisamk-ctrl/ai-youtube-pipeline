@@ -2428,3 +2428,10 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Lesson:** a shake needs about 12 frames or more per cycle and a start that eases in. Ripples under a bright reflection need
   20 or more, and a height of a few hundredths of a millimetre. Look at neighbouring frames of water and glass close up: the
   whole-frame average hid both faults.
+
+## 2026-12-28: English breaking posts on LinkedIn linked the Arabic episode
+- **What was wrong:** `scripts/breaking_post.py` writes its own LinkedIn caption and asked for the newest episode without naming a
+  language. The Arabic edition is released after the English one, so it was the newest: 12 English posts from 13 to 27 December
+  link to it. The shared captions had been fixed on 12 December (`social.py`); this second caller was missed.
+- **Fix:** it now passes the Short's language, with a test for both languages (`tests/test_release_status.py`).
+- **Lesson:** when a helper gains a language option, search for every caller and change them all in the same pull request.
