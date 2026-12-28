@@ -3670,7 +3670,15 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-28T00:45:10Z",
+        "url": "https://youtube.com/shorts/j9IrT42KaW4",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts"
+        ],
+        "first_comment": "UgzkELuh_6s5I7RzMOd4AaABAg"
       },
       "instagram": {
         "status": "posted",
@@ -3701,11 +3709,14 @@
         "url": "https://tiktok.com/@aithisweek/video/7723665379909848340"
       },
       "linkedin": {
-        "status": "queued",
-        "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-28T00:45:10Z",
+        "post": "urn:li:ugcPost:7543114880586006528",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543114880586006528",
+        "cover": "set"
       }
-    },
-    "held": "its other-language version went out Sun 00:43 UTC; 24 h apart"
+    }
   },
   {
     "id": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",
