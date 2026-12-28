@@ -168,6 +168,36 @@ def test_the_wallet_pays_what_the_plan_did_not_deliver(tmp_path, monkeypatch):
         _run(_week(tmp_path, "2026-W54", AUDIO), cfg, lambda *a, **k: None, made, wallet=1)
 
 
+def test_the_session_side_writes_with_git_and_refuses_a_stale_version(tmp_path):
+    import subprocess
+    from functools import partial
+
+    def git(*a, cwd):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, check=True, capture_output=True)
+    hub, seed = tmp_path / "hub.git", tmp_path / "seed"
+    git("init", "-q", "--bare", str(hub), cwd=tmp_path)
+    git("init", "-q", "-b", "face-orders", str(seed), cwd=tmp_path)
+    (seed / "README.md").write_text("x")
+    git("add", "-A", cwd=seed)
+    git("commit", "-qm", "start", cwd=seed)
+    git("push", "-q", str(hub), "face-orders", cwd=seed)
+    apis = []
+    for n in "ab":
+        git("clone", "-q", "-b", "face-orders", str(hub), str(tmp_path / n), cwd=tmp_path)
+        apis.append(partial(fo.git_api, cwd=tmp_path / n))
+    a, b = apis
+    assert fo.weeks(a) == [] and fo.read("orders", "2026-W53", a) == ({}, None)
+    _order(a, _clip())
+    assert fo.weeks(b) == ["2026-W53"]
+    _, old = fo.read("delivered", "2026-W53", b)
+    assert [c["key"] for c in fo.claim(IMG, a)] == ["k1"] and fo.claim(IMG, b) == []
+    with pytest.raises(fo.Refused):
+        fo.write("delivered", "2026-W53", {}, old, b)
+    fo.report("2026-W53", "k1", {"video_id": VID}, b)
+    assert fo.read("delivered", "2026-W53", a)[0]["k1"]["video_id"] == VID
+    assert (tmp_path / "a" / "README.md").read_text() == "x"
+
+
 def test_shorts_and_local_renders_never_order(monkeypatch):
     cfg = load_settings()
     monkeypatch.setenv("GITHUB_ACTIONS", "true")

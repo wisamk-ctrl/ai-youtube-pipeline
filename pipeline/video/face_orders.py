@@ -9,7 +9,7 @@ orders its clips and a scheduled Claude task makes them (docs/FACE_ORDERS.md):
 3. The render, which has been waiting, reads the finished clip with the API key (both are the same HeyGen account) and
    keeps it like any clip it bought itself. What is not delivered in time is bought from the wallet, as before.
 
-Every write names the version it replaces (GitHub's contents API refuses a stale one), so two tasks can never both claim
+Every write names the version it replaces (GitHub's contents API, or git in a session, refuses a stale one), so two tasks can never both claim
 an order and pay for it twice. The branch is public: it holds public links and video ids, never a key or a signed link."""
 from __future__ import annotations
 
@@ -18,14 +18,17 @@ import json
 import logging
 import os
 import subprocess
+import tempfile
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Callable
 
 import requests
 
 log = logging.getLogger(__name__)
 BRANCH = "face-orders"
+ROOT = Path(__file__).resolve().parents[2]
 CLAIM_MINUTES = 30         # a clip taken by the task but not made within this is given up: the task died
 MAX_SECONDS = 150.0        # one order: an episode has about 54 s of face, so more than this is a mistake
 KINDS = ("orders", "delivered")
@@ -40,19 +43,58 @@ def repo() -> str:
 
 
 def api(method: str, path: str, body: dict[str, Any] | None = None) -> tuple[int, Any]:
-    """(status, JSON) from GitHub: with GH_TOKEN in a workflow, through the signed-in gh in a Claude session."""
+    """(status, JSON) from GitHub's contents API in a workflow; the same answers from git in a Claude session, which may
+    push but not write through that API."""
     token = os.environ.get("GH_TOKEN", "")
-    if os.environ.get("GITHUB_ACTIONS") and token:
-        r = requests.request(method, f"https://api.github.com/{path}", json=body, timeout=60, headers={
-            "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
-        return r.status_code, r.json() if r.content else {}
-    p = subprocess.run(["gh", "api", "-i", "-X", method, path, *(["--input", "-"] if body else [])],
-                       input=json.dumps(body) if body else None, capture_output=True, text=True, timeout=90)
-    head, _, rest = p.stdout.replace("\r\n", "\n").partition("\n\n")
-    parts = head.split()
-    if len(parts) < 2 or not parts[1].isdigit():
-        raise RuntimeError(f"gh api {path}: {(p.stderr or p.stdout)[:200]}")
-    return int(parts[1]), json.loads(rest) if rest.strip() else {}
+    if not (os.environ.get("GITHUB_ACTIONS") and token):
+        return git_api(method, path, body)
+    r = requests.request(method, f"https://api.github.com/{path}", json=body, timeout=60, headers={
+        "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+    return r.status_code, r.json() if r.content else {}
+
+
+def git_api(method: str, path: str, body: dict[str, Any] | None = None, cwd: str | Path = ROOT) -> tuple[int, Any]:
+    """The contents calls this module makes, done with git: a file's version is its blob, and a push that is not on top of
+    the branch is refused, so a stale write fails here too. Never touches the checked-out files."""
+    name = path.split("/contents/", 1)[1].split("?")[0]
+
+    def git(*args: str, data: bytes | None = None, **env: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", *args], cwd=cwd, input=data, capture_output=True, timeout=120, env={**os.environ, **env})
+
+    def ok(p: subprocess.CompletedProcess) -> str:
+        if p.returncode:
+            raise RuntimeError(f"git {p.args[1]}: {p.stderr.decode()[:200]}")
+        return p.stdout.decode().strip()
+
+    for _ in range(4):
+        ok(git("fetch", "-q", "origin", f"+refs/heads/{BRANCH}:refs/face-orders"))
+        tip = ok(git("rev-parse", "refs/face-orders"))
+        found = git("rev-parse", "-q", "--verify", f"{tip}:{name}")
+        sha = found.stdout.decode().strip() if not found.returncode else None
+        if method == "GET":
+            if not sha:
+                return 404, {}
+            if ok(git("cat-file", "-t", sha)) == "tree":
+                return 200, [{"name": n} for n in ok(git("ls-tree", "--name-only", sha)).splitlines()]
+            return 200, {"sha": sha, "content": base64.b64encode(git("cat-file", "blob", sha).stdout).decode()}
+        assert body
+        if body.get("sha") != sha:
+            return 409, {}
+        who = {f"GIT_{r}_{k}": v for r in ("AUTHOR", "COMMITTER")
+               for k, v in (("NAME", "face-orders"), ("EMAIL", "bot@users.noreply.github.com"))}
+        with tempfile.TemporaryDirectory() as tmp:
+            index = {"GIT_INDEX_FILE": f"{tmp}/index"}
+            ok(git("read-tree", tip, **index))
+            blob = ok(git("hash-object", "-w", "--stdin", data=base64.b64decode(body["content"])))
+            ok(git("update-index", "--add", "--cacheinfo", f"100644,{blob},{name}", **index))
+            commit = ok(git("commit-tree", ok(git("write-tree", **index)), "-p", tip, "-m", body["message"], **who))
+        push = git("push", "-q", "origin", f"{commit}:refs/heads/{BRANCH}")
+        if not push.returncode:
+            return 200, {}
+        why = push.stderr.decode()
+        if not any(w in why for w in ("fetch first", "non-fast-forward", "cannot lock ref", "stale info")):
+            raise RuntimeError(f"push to {BRANCH} refused: {why[:200]}")
+    return 409, {}          # the branch kept moving: the next run tries again
 
 
 def read(kind: str, week: str, api_fn: Callable = api) -> tuple[dict[str, Any], str | None]:
