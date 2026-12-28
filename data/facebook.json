@@ -28,11 +28,13 @@
   "url": "https://www.facebook.com/1210229758628193"
  },
  "2026-W52/slides": {
-  "status": "sending",
+  "status": "posted",
   "due": "2026-12-28T12:59:42Z",
   "words": "3534e7429b2edff3",
   "attempts": 1,
-  "at": "2026-12-28T13:52:29Z"
+  "at": "2026-12-28T13:52:29Z",
+  "ref": "1536506582869115_122115532185565448",
+  "url": "https://www.facebook.com/1536506582869115_122115532185565448"
  },
  "2026-W52-en/slides": {
   "status": "approved",
