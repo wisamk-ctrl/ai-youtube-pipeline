@@ -846,16 +846,18 @@ class Buffer:
                 "error": (st.get("error") or {}).get("message") or ""}
 
     def post(self, service: str, text: str, video_url: str = "", link: str = "", wait_s: int = 120,
-             dedupe_days: int = 0, thumbnail_url: str = "") -> dict[str, Any]:
+             dedupe_days: int = 0, thumbnail_url: str = "", made_after: datetime | None = None) -> dict[str, Any]:
         """A Reel from a public video URL, or (Facebook) a post with a link card. Returns the Buffer post id and
         the post's address on the platform once it is live.
 
         The wait for `sent` is short (2026-12-17: 900 s matched the job's whole 15-minute limit, so the job was
         killed mid-wait four times running); a post still sending is left `unconfirmed` for the next run to settle.
-        With `dedupe_days`, a post with the same text already in Buffer is never sent again."""
+        With `dedupe_days`, a post with the same text already in Buffer is never sent again; `made_after`
+        leaves out the ones made before it (a clip the founder sends out again on purpose, 2026-12-28)."""
         if dedupe_days:
+            since = datetime.now(timezone.utc) - timedelta(days=dedupe_days)
             try:
-                old = self.find(service, text, datetime.now(timezone.utc) - timedelta(days=dedupe_days))
+                old = self.find(service, text, max(since, made_after) if made_after else since)
             except RuntimeError as exc:
                 if "not connected in Buffer" in str(exc):
                     raise
@@ -1065,9 +1067,18 @@ def last_posted(e: dict[str, Any], skip: set[str] | frozenset[str] = frozenset()
 
 def first_posted(e: dict[str, Any], skip: set[str] | frozenset[str] = frozenset()) -> datetime | None:
     """When the clip first went out anywhere. Spacing counts from here: a platform that catches up later (approved
-    later, or retried) must not restart the gap (founder 2026-12-14)."""
-    ats = _posted_at(e, skip)
+    later, or retried) must not restart the gap (founder 2026-12-14), and nor must a clip sent out again: its record
+    keeps the first time as `first_post` (founder 2026-12-28, the TAMM Short voiced again)."""
+    ats = _posted_at(e, skip) + [_ts(r["first_post"]["at"]) for p, r in e.get("posts", {}).items()
+                                 if p not in skip and (r.get("first_post") or {}).get("at")]
     return min(ats) if ats else None
+
+
+def repost_after(e: dict[str, Any], p: str) -> datetime | None:
+    """For a clip sent out again on `p`: the time after which a post counts as the new one (an hour past the first,
+    which Buffer may have made a little after its record). None for a clip that was never out there."""
+    at = ((e.get("posts") or {}).get(p) or {}).get("first_post") or {}
+    return _ts(at["at"]) + timedelta(hours=1) if at.get("at") else None
 
 
 def spacing_ok(e: dict[str, Any], queue: list[dict[str, Any]], now: datetime, s: dict[str, Any]) -> str:
@@ -1514,6 +1525,7 @@ def buffer_tiktok_poster(cfg: dict[str, Any], buf: "Buffer"):
         try:
             return buf.post("tiktok", e["captions"].get("tiktok") or e.get("title", ""), video_url=e["url"],
                             dedupe_days=int(cfg.get("social", {}).get("dedupe_days", 7)),
+                            **({"made_after": again} if (again := repost_after(e, "tiktok")) else {}),
                             # founder 2026-12-17: the footage cover on TikTok too, not the opening frame
                             thumbnail_url=str(e.get("cover_jpg_url") or ""))
         except RuntimeError as exc:
