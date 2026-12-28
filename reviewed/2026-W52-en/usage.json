@@ -1,0 +1,40 @@
+{
+ "models": {
+  "claude-opus-5-5": {
+   "calls": 2,
+   "input": 10363,
+   "output": 5079
+  }
+ },
+ "steps": {
+  "carousel": {
+   "calls": 2,
+   "input": 10363,
+   "output": 5079,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cost_usd": 0.143
+  }
+ },
+ "calls": [
+  {
+   "step": "carousel",
+   "model": "claude-opus-5-5",
+   "input": 4706,
+   "output": 3319,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "carousel",
+   "model": "claude-opus-5-5",
+   "input": 5657,
+   "output": 1760,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  }
+ ],
+ "cost_usd": 0.14
+}

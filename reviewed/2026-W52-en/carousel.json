@@ -1,0 +1,34 @@
+{
+ "cover": "Chips, models, campuses: who controls your AI?",
+ "question": "Global cloud, a lab's invite list or a local campus: where would your company run AI?",
+ "close": "Watch the full AI This Week episode for all seven stories.",
+ "post": "331 US representatives voted for a chip bill. None voted against. Gulf data centers run on those chips.\nTrump says he'll sign a law making top AI chips prove where they are.\nAnthropic routes some sensitive requests to an older model; OpenAI's Voyager is invite-only.\nHUMAIN plans its first Saudi AI campus in the first quarter of 2027, up to 250 megawatts in phases, the company says.\nGlobal cloud, a lab's invite list or a local campus: where would your company run AI?",
+ "stories": [
+  {
+   "headline": "US law would make AI chips prove where they are",
+   "number": "35,000",
+   "number_label": "Max NVIDIA chips approved each: G42, HUMAIN",
+   "what": "Trump says he will sign a bill, backed by 331 House members with none against, making top AI chips prove where they are and adding remote-access licenses.",
+   "why": "Per Al Jazeera, a chip sale could turn from a one-off deal into a months-long relationship. Maximum civil penalties rise to four times today's.",
+   "gulf": "The show's reading: Gulf operators face site checks and licenses first, then customers renting GPUs may face more ownership paperwork."
+  },
+  {
+   "headline": "Powerful AI models now come with two doors",
+   "number": "30 days",
+   "number_label": "Opus data retention unless zero retention",
+   "what": "Anthropic's new models route some biology, cyber, crypto and pretraining requests to an older model. OpenAI's Voyager program is invite-only.",
+   "why": "The show reads it as two tiers: a restricted public model and a stronger invite-only one. A Forrester analyst warns of vendor lock-in.",
+   "gulf": "Banks, telecoms and security teams updating encryption may hit the limits. The 30-day retention matters for data residency rules."
+  },
+  {
+   "headline": "HUMAIN eyes first Saudi AI campus, first quarter 2027",
+   "number": "250 megawatts",
+   "number_label": "Max campus capacity in phases, per company",
+   "what": "HUMAIN, owned by PIF and Aramco, plans its first AI campus, expected in Riyadh, in the first quarter of 2027. Customers include Amazon and SpaceX.",
+   "why": "A regional newsletter notes HUMAIN hasn't said how much capacity will be ready in the first quarter or how it will be allocated.",
+   "gulf": "Saudi banks, energy firms and government bodies could train and run models locally instead of renting compute abroad."
+  }
+ ],
+ "lang": "en",
+ "unsupported": []
+}
