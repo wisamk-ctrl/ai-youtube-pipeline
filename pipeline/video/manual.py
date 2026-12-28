@@ -99,12 +99,12 @@ def heygen_url(video_id: str, api_key: str) -> str:
     """A status lookup, not a render: it reads the download link of a video already made in the app."""
     if not api_key:
         raise RuntimeError("HEYGEN_API_KEY is needed to look up a HeyGen video by ID")
-    r = requests.get("https://api.heygen.com/v1/video_status.get", params={"video_id": video_id},
+    r = requests.get(f"https://api.heygen.com/v3/videos/{video_id}",
                      headers={"X-Api-Key": api_key, "Accept": "application/json"}, timeout=60)
     r.raise_for_status()
     data = r.json().get("data") or {}
     if data.get("status") != "completed" or not data.get("video_url"):
-        raise RuntimeError(f"HeyGen video {video_id} is not ready: status={data.get('status')} error={data.get('error')}")
+        raise RuntimeError(f"HeyGen video {video_id} is not ready: status={data.get('status')} error={data.get('failure_message') or data.get('failure_code')}")
     return data["video_url"]
 
 
