@@ -2481,3 +2481,9 @@ Merged together for one review, two faults appeared that no single branch had.
   a retired endpoint comes back. Checked against HeyGen's documentation, not with a paid render.
 - **Lesson:** a route nobody uses breaks silently. When a provider announces an end date, search the whole repository for the old
   address, and always name the engine or model: a default can change, and the price with it.
+
+## 2026-12-28: the episode tracker never showed W52 as public
+- **Fault:** `dashboard.episode_steps` read the first release record of the week. W52 had two replaced uploads and a held one before
+  the one that went out, so "Public" stayed waiting, and "Script approved" stayed next because the approval came by chat.
+- **Fix:** replaced and deleted uploads are ignored, a public one wins, and a step before a completed one counts as done.
+- **Lesson:** where a file keeps every attempt, pick the record by its state, never by its place in the list.

@@ -229,7 +229,20 @@ def test_episode_steps_from_the_review_issue_and_release():
     assert st[5][1] == "waiting" and st[6] == ("Shorts posted (0)", "waiting", "")
     pub = db.episode_steps("2026-W47", None, "o", [{"week": "2026-W47-en", "video_id": "v", "status": "public",
                                                    "release_at": "2026-11-22T13:00:00Z", "at": "2026-11-22T14:40Z"}], 3)
-    assert pub[0]["status"] == "next" and pub[5]["date"] == "2026-11-22" and pub[5]["link"] == "https://youtu.be/v"
+    assert {r["status"] for r in pub} == {"done"} and pub[0]["date"] == ""      # it is public, so every step is behind it
+    assert pub[5]["date"] == "2026-11-22" and pub[5]["link"] == "https://youtu.be/v"
+
+
+def test_episode_steps_use_the_live_upload_not_a_replaced_one():
+    """2026-12-28: W52 had two replaced uploads and a held one before the public one, and never showed as public."""
+    rel = lambda v, st, **k: {"week": "2026-W52", "video_id": v, "status": st, "release_at": "2026-12-27T14:00:00Z", **k}   # noqa: E731
+    rows = db.episode_steps("2026-W52", None, "o", [rel("a", "replaced"), rel("b", "held"), rel("c", "replaced"),
+                                                    rel("d", "public", at="2026-12-27T14:08:52Z")], 0)
+    assert rows[5]["link"] == "https://youtu.be/d" and [r["status"] for r in rows[:6]] == ["done"] * 6
+    # Scheduled but not approved: the date alone does not tick the approvals.
+    rows = db.episode_steps("2026-W52", None, "o", [rel("a", "replaced"), rel("e", "waiting")], 0)
+    assert rows[0]["status"] == "next" and rows[4]["link"] == "" and rows[4]["date"] == "2026-12-27"
+    assert db.episode_steps("2026-W52", None, "o", [rel("a", "replaced")], 0)[4]["date"] == ""
 
 
 def test_alerts_and_post_stats(tmp_path):
