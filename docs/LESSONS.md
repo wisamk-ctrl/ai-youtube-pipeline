@@ -2441,3 +2441,12 @@ Merged together for one review, two faults appeared that no single branch had.
   On Sunday he said he won't sign it but will let it become law. The figure check passed: it compares with the script, not the news.
 - **Fix:** the line was corrected in both editions' `carousel.json` before anything was approved. No automatic check covers this.
 - **Lesson:** before the founder approves Monday's posts, search the news for each story on the slides that was still open when the script was written.
+
+## 2026-12-28: wet ground in a Blender clip fizzed, and more samples did not cure it
+- **What was wrong:** in `data-centre-exterior-night` the wet asphalt glittered at random between frames. It looked like grain from
+  the 16-sample preview, but a crop at the final 2560x1440 and 64 samples fizzed too: a deep, very fine bump under a glossy
+  surface seen at a low angle turns every stone into a tiny mirror, smaller than a pixel.
+- **Fix:** stone bump 6 mm to 2.2 mm, roughness at least 0.34, standing-water waves a third lower. The leftover change between
+  neighbouring frames on the asphalt fell 70 to 85%, and the ground still looks damp.
+- **Lesson:** when a preview glitters, render three neighbouring frames of that spot at final size and samples before calling it
+  preview grain. Follow the camera's shift when comparing them: real texture moves along, fizz does not.

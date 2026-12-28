@@ -1,0 +1,32 @@
+{
+  "slug": "refinery-at-night",
+  "key": "oil and gas refinery at night with lights, pipes and columns",
+  "says": "The plant runs through the night.",
+  "topics": [
+    "oil and gas companies using AI",
+    "energy industry and refining",
+    "industrial plants and process control",
+    "Gulf energy economy",
+    "monitoring and maintenance of industrial equipment"
+  ],
+  "avoid": "This is an invented plant: never show it as a named company, country or site. Not for a line about an accident, a leak, an explosion or a shutdown (the plant runs normally, the flare is small and steady); a line about drilling, an oil field, an offshore platform or a tanker (none is seen); a line about workers (nobody is there); an oil price, an output figure or a pressure reading (the gauge has plain strokes only); solar, wind or nuclear power.",
+  "also": [
+    "refinery distillation columns lit up at night",
+    "industrial pipe valve with red handwheel at night",
+    "pressure gauge on a pipeline",
+    "gas flare and steam at a refinery at night"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 95,
+  "sec_per_frame_1080_note": "Measured 2026-12-27 on frame 24, --threads 4, renders taking turns on the shared 4-core machine: 94.7 s.",
+  "version": 1,
+  "colours": [
+    "worn green valve enamel, dark red handwheel, wet grey pipe",
+    "deep blue-black sky with a little cloud",
+    "warm sodium and white work lamps, pale lit steel",
+    "brass (the gauge's bezel only)"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "server-service-cart",
+  "key": "engineer's checks on servers in a data center, open server and tools",
+  "says": "A server stands open in the data centre, in the middle of a check. (Nobody is shown.)",
+  "topics": [
+    "server maintenance and repair",
+    "data centre operations and engineers' work",
+    "keeping AI systems running",
+    "hardware checks and testing",
+    "outages and finding a fault"
+  ],
+  "avoid": "A line that says we see an engineer, a technician or hands (nobody is in the shot); a line about a fault found or fixed (the meter only shows a trace that jumps and settles); a named server, meter or data centre owner shown as if this were its product or hall (all hardware is invented); a line about GPUs or a count of servers; a reading or a figure from the meter (it shows none).",
+  "also": [
+    "open server being tested with a multimeter",
+    "server maintenance tools in a data center",
+    "spinning cooling fans in an open server"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 163,
+  "sec_per_frame_1080_note": "Measured 2026-12-27, frame 56, --threads 4, renders taking turns on the shared 4-core machine: 163.1 s.",
+  "version": 1,
+  "colours": [
+    "zinc-plated sheet steel under a warm lamp",
+    "#E2AC50 (the brass earth terminal only)",
+    "dark slate and charcoal test meter, dim grey-green display",
+    "muted dark red and black test leads",
+    "cool blue-grey racks, near-black gaps, small green and amber lights"
+  ]
+}
