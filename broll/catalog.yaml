@@ -3329,3 +3329,99 @@ clips:
   - near-black background with cool grey light
   luma: 43.5
   loop_score: 0.98
+- slug: cracked-encryption-key
+  key: cracked encryption key, brass key with a crack
+  says: 'An encryption key can fail. Told with a real object: a brass key, cracked through its shank, under inspection.'
+  topics:
+  - encryption broken or weakened
+  - leaked or compromised keys and passwords
+  - quantum computers and today's encryption
+  - security research that finds a flaw
+  - backdoors in encrypted messaging
+  also:
+  - broken encryption
+  - cracked key close up
+  - weak encryption key
+  avoid: A line that says this is what an encryption key looks like, or that shows a real hack, code or screen (it is a
+    metal key, a metaphor); a line that says the key snapped, was repaired or opened a lock (it only turns, and there is
+    no lock); a named company, app or cipher shown as if this were its key; a line about a person or a laboratory by name
+    (nobody is seen); a figure or a reading (the scales have strokes only).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/cracked-encryption-key.mp4
+  colours:
+  - '#CFA04A (the brass key only)'
+  - machined and blued steel
+  - dark oiled wood
+  - muted green-grey drawers
+  - a small warm lamp, out of focus
+  luma: 64.6
+  loop_score: 1.92
+- slug: laptop-model-test
+  key: laptop testing an ai model on a software engineer's desk
+  says: The test is still running; most answers match, a few do not.
+  topics:
+  - testing and evaluating AI models
+  - benchmarks and accuracy
+  - model errors and wrong answers
+  - software engineers working with AI
+  - comparing a model's answers with the right ones
+  also:
+  - ai model test results on a laptop screen
+  - comparing expected and actual results on a laptop
+  avoid: A named model, company, benchmark or laptop maker shown as if this were its test or product (all of it is invented);
+    a line that gives a score, a count or a percentage as if it were on the screen (the cells carry no numbers); a line
+    about somebody typing or looking at the screen (nobody is seen); a line about code (none is shown); a line about a test
+    that passed in full or failed outright (a few cells differ).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/laptop-model-test.mp4
+  colours:
+  - grey aluminium, near-black screen
+  - cool grey cells, a few muted amber
+  - grey-green desk linoleum, blue-grey stoneware
+  - warm lamp light, blue evening outside
+  - brass (the mechanical pencil only)
+  luma: 45.3
+  loop_score: 0.52
+- slug: shop-counter-tablet
+  key: tablet for retail staff in a shop
+  says: The shop's tablet stands on the counter and the stock list ticks itself off; no staff are in the picture.
+  topics:
+  - shops and retail
+  - AI tools for shop staff
+  - stock and inventory
+  - small businesses using AI
+  - work software on a tablet
+  also:
+  - stock list on a tablet in a shop
+  - tablet on a shop counter
+  - small homeware shop counter
+  avoid: A line that says a person, a hand or a customer is seen (nobody is there; only a shadow passes); a named shop,
+    app or tablet maker shown as if this were its product (all of it is invented); a line about paying or a till (there
+    is none); a line about a product name, price or amount (the marks are plain strokes, the price tags are blank); a warehouse,
+    supermarket or clothes shop (it is a small homeware shop).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/shop-counter-tablet.mp4
+  colours:
+  - oiled oak
+  - chestnut leather, tan stitching
+  - near-black screen with dull green ticks
+  - grey-green painted shelves, celadon, rust and ink-blue stoneware
+  - low warm morning sun, cool daylight
+  - brass (the counter bell only)
+  luma: 67.5
+  loop_score: 1.08
