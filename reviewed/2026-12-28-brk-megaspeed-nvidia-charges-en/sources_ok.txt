@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-28 10:47 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Singapore charges Megaspeed over $162 million in Nvidia servers.  ← Saudi Gazette (ffcf518e20), WSJ (4bcf1cea81)
+- (2) Prosecutors allege 576 servers with Nvidia chips were illegally transferred.  ← Saudi Gazette (ffcf518e20)
+- (3) The US is also investigating Megaspeed over alleged AI chip smuggling.  ← Saudi Gazette (ffcf518e20)
+- (4) Court documents seen by Reuters say the alleged conspiracy ran January to May 2024.  ← Saudi Gazette (ffcf518e20)
+- (5) Washington accuses partner firm Aperia of diverting chips to China.  ← Saudi Gazette (ffcf518e20)
+- (6) Singapore is the first country to bring charges against Megaspeed.  ← Saudi Gazette (ffcf518e20), NPR (ec5d631d8c)
+- (7) Gulf teams buying AI servers: would you audit your supplier's chip trail?  ← regional line, no facts
