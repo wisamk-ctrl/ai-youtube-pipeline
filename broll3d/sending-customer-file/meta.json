@@ -1,0 +1,32 @@
+{
+  "slug": "sending-customer-file",
+  "key": "sending a customer file from an office laptop",
+  "says": "A customer's private file is being sent out of the office. Nobody is shown: only the paper folder, the laptop and the folder leaving its screen.",
+  "topics": [
+    "customer data and privacy at work",
+    "staff sharing files with outside services or AI tools",
+    "data protection rules for businesses",
+    "office work and paperwork",
+    "personal data leaving a company"
+  ],
+  "avoid": "A line about an employee seen typing, clicking or deciding (nobody is in the picture); a named app, email service, company or laptop maker shown as if this were its product (the screen is invented); a line about a hack, a theft, a leak alarm or a blocked transfer (the send simply goes through, nothing warns); a line that says who receives the file or what is in it (neither can be read); a line about a particular customer (the photo is a blank grey silhouette).",
+  "also": [
+    "customer folder with a photo leaning on a laptop in an office",
+    "file transfer progress on an office laptop",
+    "paper customer record on an office desk"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 144,
+  "sec_per_frame_1080_note": "Measured 2026-12-27, frame 62, --threads 4, one render at a time under the shared lock.",
+  "version": 1,
+  "colours": [
+    "greyed buff card, off-white and grey-green sheets",
+    "grey aluminium, near-black blue-grey screen",
+    "dark brown desk veneer, grey-teal chairs",
+    "low warm sun in bands, cool room fill",
+    "brass (the binder clip only)"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "steel-shield-test",
+  "key": "cybersecurity shield, steel shield deflecting steel balls",
+  "says": "Attacks keep coming and the defence turns them away. A metaphor, told with a real object: steel balls fall on a forged steel shield and bounce off.",
+  "topics": [
+    "cyber attacks that are blocked",
+    "security defences under constant attack",
+    "firewalls, filters and guardrails, as a metaphor",
+    "stress testing a defence",
+    "resilience of banks, companies or public services online"
+  ],
+  "avoid": "A line that says this is what a cyber attack or a security product looks like, or that shows a real hack, code or screen (it is a metal shield, a metaphor); a line about a breach, a leak or a defence that failed (nothing gets through and nothing breaks); a line about one single attack (eight balls fall, one after another); a figure or a count of attacks; a named company, product or army shown as if this were its shield; a line about war, weapons or soldiers; a line about a person (nobody is seen).",
+  "also": [
+    "shield protection metaphor",
+    "steel shield close up",
+    "steel balls bouncing off a shield"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 153,
+  "sec_per_frame_1080_note": "Measured 2026-12-27, frame 52, --threads 4, on the shared 4-core machine: 152.7 s (the version before, frame 207: 183.9 s).",
+  "version": 1,
+  "colours": [
+    "forged grey steel with dark forge scale",
+    "#CFA04A (the ring round the boss only)",
+    "black iron",
+    "muted green-grey and dark brown workshop, soft",
+    "cool window light, one small warm lamp"
+  ]
+}
