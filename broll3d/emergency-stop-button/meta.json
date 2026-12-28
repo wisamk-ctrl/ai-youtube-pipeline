@@ -1,0 +1,32 @@
+{
+  "slug": "emergency-stop-button",
+  "key": "emergency stop button on an industrial control panel",
+  "says": "Somebody must still be able to stop the machine.",
+  "topics": [
+    "the right to stop an AI system",
+    "human override and human oversight",
+    "halting a machine or an automated process",
+    "safety rules for robots and automation",
+    "kill switches and shutdown duties"
+  ],
+  "avoid": "A line that says the button is being pressed, or that the machine stops during the shot (nobody touches it and the robot keeps working); a line about an accident or an alarm (nothing goes wrong); a line about a person or an operator (nobody is seen); a named robot, factory or control maker shown as if this were its product (all hardware is invented).",
+  "also": [
+    "red emergency stop button close up",
+    "machine control panel with pressure gauge and key switch",
+    "red stop button with a robot arm working behind"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 162,
+  "sec_per_frame_1080_note": "Measured 2026-12-28, frame 165, --threads 4, renders taking turns on the shared 4-core machine: 162.3 s.",
+  "version": 2,
+  "colours": [
+    "worn signal red (the button only)",
+    "deep, dull safety yellow (the backing plate only)",
+    "grey-green hammer-finish steel, black plastic, worn bare metal, one dull green push button",
+    "#CD9F55 (the gauge's thin bronze-gold rim only)",
+    "cool blue-grey hall windows, near-black gaps, warm grey robot"
+  ]
+}
