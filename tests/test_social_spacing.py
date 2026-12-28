@@ -1,6 +1,6 @@
 """Instagram review 2026-12-13: one clip a day, the two languages of a story a day apart, place tags over generic
 ones, and the channel's own answer under its question."""
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 from pipeline.publish import social
 
@@ -76,3 +76,34 @@ def test_a_late_platform_catch_up_does_not_restart_the_gap():
     queue = [first, _e("2026-W51#2", due="2026-12-14T05:00:00Z")]
     assert social.spacing_ok(queue[1], queue, datetime(2026, 12, 14, 12, 23, tzinfo=timezone.utc), {}) == ""
     assert "one clip per 20 h" in social.spacing_ok(queue[1], queue, datetime(2026, 12, 14, 10, 23, tzinfo=timezone.utc), {})
+
+
+def test_a_clip_sent_out_again_does_not_restart_the_gap():
+    """Founder 2026-12-28: the TAMM Short went out again in a calmer voice; the breaking Shorts waiting behind it kept
+    their evening slot, because the gap counts from its first post."""
+    again = _e("2026-W51#1", at="2026-12-28T13:10:00Z")
+    p = next(iter(again["posts"]))
+    again["posts"][p]["first_post"] = {"at": "2026-12-27T00:43:00Z"}
+    queue = [again, _e("2026-W51#2", due="2026-12-28T05:00:00Z")]
+    now = datetime(2026, 12, 28, 20, 50, tzinfo=timezone.utc)
+    assert social.spacing_ok(queue[1], queue, now, {}) == ""
+    del again["posts"][p]["first_post"]
+    assert "one clip per 20 h" in social.spacing_ok(queue[1], queue, now, {})
+
+
+def test_a_repost_is_not_taken_for_the_post_it_replaces():
+    e = {"posts": {"tiktok": {"status": "queued", "first_post": {"at": "2026-12-25T16:27:23Z"}}}}
+    assert social.repost_after(e, "tiktok") == datetime(2026, 12, 25, 17, 27, 23, tzinfo=timezone.utc)
+    assert social.repost_after({"posts": {"tiktok": {"status": "queued"}}}, "tiktok") is None
+
+    seen = []
+    buf = social.Buffer.__new__(social.Buffer)
+
+    def find(service, text, since=None):
+        seen.append(since)
+        return {"id": "old", "status": "sent", "url": "https://tiktok.com/x"}
+    buf.find = find
+    after = datetime.now(timezone.utc) - timedelta(days=2)
+    buf.post("tiktok", "t", video_url="u", dedupe_days=7, made_after=after)
+    buf.post("tiktok", "t", video_url="u", dedupe_days=7)
+    assert seen[0] == after and seen[1] < after
