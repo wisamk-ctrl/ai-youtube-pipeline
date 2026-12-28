@@ -5056,5 +5056,50 @@
       }
     },
     "held": "2026-12-11-gitex-wrap#3 went out Mon 00:45 UTC; one clip per 20 h"
+  },
+  {
+    "id": "2026-12-28-brk-megaspeed-nvidia-charges-en#1",
+    "week": "2026-12-28-brk-megaspeed-nvidia-charges-en",
+    "lang": "en",
+    "file": "2026-12-28-brk-megaspeed-nvidia-charges-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-28-brk-megaspeed-nvidia-charges-en/2026-12-28-brk-megaspeed-nvidia-charges-en-short-01.mp4",
+    "title": "Singapore Charges Megaspeed",
+    "due": "2026-12-28T10:54:34Z",
+    "question": "Would your company audit its AI server supplier's chip trail?",
+    "answer": "Our pick: yes, because prosecutors allege 576 servers with Nvidia chips moved through criminal conduct.",
+    "variant": "A",
+    "cover": "2026-12-28-brk-megaspeed-nvidia-charges-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-28-brk-megaspeed-nvidia-charges-en/2026-12-28-brk-megaspeed-nvidia-charges-en-short-01-cover.png",
+    "cover_jpg": "2026-12-28-brk-megaspeed-nvidia-charges-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-28-brk-megaspeed-nvidia-charges-en/2026-12-28-brk-megaspeed-nvidia-charges-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your company audit its AI server supplier's chip trail? Answer in the comments.\n\nSingapore Charges Megaspeed\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #Singapore #Megaspeed #UAE",
+      "instagram": "Would your company audit its AI server supplier's chip trail? Answer in the comments.\n\nSingapore Charges Megaspeed\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Singapore #Megaspeed #UAE #SaudiArabia #GCC",
+      "facebook": "Would your company audit its AI server supplier's chip trail? Answer in the comments.\n\nSingapore Charges Megaspeed\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Singapore #Megaspeed #UAE",
+      "tiktok": "Would your company audit its AI server supplier's chip trail? Answer in the comments.\n\nSingapore Charges Megaspeed\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Singapore #Megaspeed #AI #CyberSecurity #UAE",
+      "linkedin": "Singapore has charged Megaspeed in a case linked to Nvidia AI chips. Prosecutors allege the company conspired to illegally transfer 576 servers with Nvidia chips worth around $162 million between January and May 2024, and Megaspeed is also under US investigation over alleged smuggling in violation of export controls. Singapore is the first country to bring charges against the company, and hearings have been adjourned for eight weeks. For Gulf organisations building AI capacity, the case puts the provenance of AI server supply chains in sharp focus.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued",
+        "note": "waits: Instagram leads with ar: waits for that version until Mon 22:54 UTC"
+      },
+      "facebook": {
+        "status": "queued",
+        "note": "waits: Facebook leads with ar: waits for that version until Mon 22:54 UTC"
+      },
+      "tiktok": {
+        "status": "queued",
+        "note": "waits: tiktok slot Mon 13:00 UTC"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-11-gitex-wrap#3 went out Mon 00:45 UTC; one clip per 20 h"
   }
 ]
