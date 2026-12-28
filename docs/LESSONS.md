@@ -2488,3 +2488,9 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Rule:** `face_resolution: 2k` for full episodes; Shorts (`-brk-`, `-short-`) stay at 1080p. A clip already bought is reused at its own
   size, shared ones included, so the switch buys nothing again (`tests/test_faces_2k.py`).
 - **Cost:** about $7 an episode for 54 s of face, and the prepaid wallet must hold that plus 25% before any clip is started.
+
+## 2026-12-28: the episode tracker never showed W52 as public
+- **Fault:** `dashboard.episode_steps` read the first release record of the week. W52 had two replaced uploads and a held one before
+  the one that went out, so "Public" stayed waiting, and "Script approved" stayed next because the approval came by chat.
+- **Fix:** replaced and deleted uploads are ignored, a public one wins, and a step before a completed one counts as done.
+- **Lesson:** where a file keeps every attempt, pick the record by its state, never by its place in the list.
