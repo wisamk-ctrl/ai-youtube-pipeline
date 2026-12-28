@@ -5008,7 +5008,7 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok slot Mon 13:00 UTC"
+        "note": "waits: tiktok posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Mon 13:28 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "queued"
@@ -5052,8 +5052,12 @@
         "note": "waits: Facebook leads with ar: waits for that version until Mon 20:55 UTC"
       },
       "tiktok": {
-        "status": "queued",
-        "note": "waits: tiktok slot Mon 13:00 UTC"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-28T13:28:05Z",
+        "via": "buffer",
+        "buffer_id": "6b32647a207cc35daa17333f",
+        "url": "https://tiktok.com/@aithisweek/video/7724346808461167893"
       },
       "linkedin": {
         "status": "queued"
@@ -5097,8 +5101,12 @@
         "note": "waits: Facebook leads with ar: waits for that version until Mon 22:54 UTC"
       },
       "tiktok": {
-        "status": "queued",
-        "note": "waits: tiktok slot Mon 13:00 UTC"
+        "status": "unconfirmed",
+        "attempts": 1,
+        "at": "2026-12-28T13:28:05Z",
+        "via": "buffer",
+        "ref": "6b3263eb13d458eec143ebe7",
+        "error": "Buffer tiktok: post 6b3263eb13d458eec143ebe7 still sending after 120 s"
       },
       "linkedin": {
         "status": "queued"
