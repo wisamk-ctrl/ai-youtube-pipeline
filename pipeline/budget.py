@@ -486,11 +486,11 @@ def heygen_spend(usd: float, what: str) -> None:
 
 
 def heygen_preflight(speech_chars: int, face_seconds: float, cfg: dict[str, Any], key: str | None,
-                     balance_fn: Callable[[str], float | None] | None = None) -> float:
+                     balance_fn: Callable[[str], float | None] | None = None, week: str | None = None) -> float:
     """Before any HeyGen spend in a render: the whole run's estimate against the wallet and both caps. Returns it."""
     from pipeline.video import faces
     speech = heygen_speech_usd(speech_chars, cfg)
-    face = faces.cost(face_seconds, cfg) if face_seconds > 0 else 0.0
+    face = faces.cost(face_seconds, cfg, week) if face_seconds > 0 else 0.0
     usd = speech + face
     if usd <= 0:
         log.info("HeyGen budget: nothing new to buy (every line and face clip kept)")

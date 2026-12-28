@@ -2481,3 +2481,10 @@ Merged together for one review, two faults appeared that no single branch had.
   a retired endpoint comes back. Checked against HeyGen's documentation, not with a paid render.
 - **Lesson:** a route nobody uses breaks silently. When a provider announces an end date, search the whole repository for the old
   address, and always name the engine or model: a default can change, and the price with it.
+
+## 2026-12-28: face clips of full episodes are bought in 2K (founder, after a side-by-side test)
+- **Test:** the same line, picture and audio on Avatar 6. At 4K size the 2K clip (2542x1440) shows beard hairs, skin and cloth that the
+  1080p one (1906x1080) blurs; at normal size they look almost the same. $1.01 for 7.92 s, $0.128 a second, against $0.09 to $0.10.
+- **Rule:** `face_resolution: 2k` for full episodes; Shorts (`-brk-`, `-short-`) stay at 1080p. A clip already bought is reused at its own
+  size, shared ones included, so the switch buys nothing again (`tests/test_faces_2k.py`).
+- **Cost:** about $7 an episode for 54 s of face, and the prepaid wallet must hold that plus 25% before any clip is started.

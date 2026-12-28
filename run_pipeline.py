@@ -1042,10 +1042,10 @@ def _heygen_preflight(cfg: dict, out: Path, chunks: list, style: dict | None, he
         secs = faces.pending_seconds(entries, chunks, cfg, f"https://raw.githubusercontent.com/{repo}/main", dest)
     from pipeline import local
     if local.on() and (chars > 0 or secs > 0):   # the founder's Mac buys nothing (2026-12-11): say what is missing
-        usd = budget.heygen_speech_usd(chars, cfg) + (faces.cost(secs, cfg) if secs > 0 else 0.0)
+        usd = budget.heygen_speech_usd(chars, cfg) + (faces.cost(secs, cfg, out.name) if secs > 0 else 0.0)
         local.needs_purchase(f"HeyGen speech ({chars:,} characters) and {secs:.0f} s of face clips (about ${usd:.2f})",
                              out.name)
-    return budget.heygen_preflight(chars, secs, cfg, os.environ.get("HEYGEN_API_KEY"))
+    return budget.heygen_preflight(chars, secs, cfg, os.environ.get("HEYGEN_API_KEY"), week=out.name)
 
 
 def heygen_names(out: Path, cfg: dict, style: dict | None) -> dict[str, str] | None:
