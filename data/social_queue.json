@@ -4793,13 +4793,12 @@
         "first_comment": "18038093789879588"
       },
       "facebook": {
-        "status": "queued",
-        "first_post": {
-          "at": "2026-12-24T09:28:01Z",
-          "video_id": "4405810183042952",
-          "url": "https://www.facebook.com/reel/4405810183042952"
-        },
-        "note": "waits: Facebook leads with ar: waits for that version until Tue 00:00 UTC"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-24T09:28:01Z",
+        "video_id": "4405810183042952",
+        "url": "https://www.facebook.com/reel/4405810183042952",
+        "note": "repost cancelled, original kept (founder 2026-12-28)"
       },
       "tiktok": {
         "status": "skipped",
@@ -4864,13 +4863,12 @@
         "first_comment": "18124738067046969"
       },
       "facebook": {
-        "status": "queued",
-        "first_post": {
-          "at": "2026-12-25T06:34:51Z",
-          "video_id": "1783780696618354",
-          "url": "https://www.facebook.com/reel/1783780696618354"
-        },
-        "note": "waits: Facebook leads with ar: waits for that version until Tue 00:00 UTC"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-25T06:34:51Z",
+        "video_id": "1783780696618354",
+        "url": "https://www.facebook.com/reel/1783780696618354",
+        "note": "repost cancelled, original kept (founder 2026-12-28)"
       },
       "tiktok": {
         "status": "posted",
@@ -5010,12 +5008,21 @@
         "first_comment": "18004784235103112"
       },
       "facebook": {
-        "status": "queued",
-        "note": "waits: facebook posted 2026-12-11-gitex-wrap-en#3 at Mon 05:29 UTC; 10 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-28T16:27:29Z",
+        "video_id": "1968302364153339",
+        "url": "https://www.facebook.com/reel/1968302364153339",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued",
-        "note": "waits: tiktok posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Mon 13:28 UTC; 3 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-28T17:25:55Z",
+        "via": "buffer",
+        "buffer_id": "6b329ba7b3ada33986728921",
+        "url": "https://tiktok.com/@aithisweek/video/7724407438673284372"
       },
       "linkedin": {
         "status": "queued"

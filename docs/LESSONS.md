@@ -2458,6 +2458,30 @@ Merged together for one review, two faults appeared that no single branch had.
   committed files) and measures every run from the day 7 days back. The weekly report's "This week" uses the same figure.
 - **Lesson:** a number labelled with a period is measured over that period on every run, not since the last time a job ran.
 
+## 2026-12-28: far cranes in a Blender clip read as toys
+- **What was wrong:** in the first still of `construction-cranes-dusk` the two cranes far behind the hook had plain blocks for
+  counterweights and cabs, and streaky clouds. Even out of focus they looked like a model.
+- **Fix:** stacked uneven slabs with gaps, a glazed cab with a dim warm interior, softer clouds. It cost no render time.
+- **Lesson:** blur hides surface detail, not shape. Build the real outline of anything the viewer knows, however far back it stands.
+
+## 2026-12-28: a frame looked different depending on where its render batch started
+- **What was wrong:** `confidential-file-drawer` stored positions only for the frames of the current run plus three either side, to save
+  time. Frame 142 rendered alone differed from the same frame rendered from 133 or 140 (0.1 of 255 on average, up to 118 on thin
+  edges). The final render works in sections of 15 frames, so neighbouring sections would not have matched exactly.
+- **Fix:** positions are stored for the whole loop in every run, as in the other clips. The same frame is now identical either way.
+- **Lesson:** before a clip goes to the repository, render one frame alone and compare it with the motion test: anything but zero
+  needs a cause, however small it looks.
+
+## 2026-12-28: two backup HeyGen routes still called an API that ended on 31 October
+- **What was wrong:** phase `video` (the whole script as one avatar video), phase `import` by HeyGen video ID and `heygen-assets` called
+  HeyGen's v1 and v2 endpoints. The weekly voice-first route was already on v3, so nothing showed it. The note beside `face_engine`
+  said to remove the line to go back to Avatar IV; from 1 Jan 2027 that would give Avatar 6.
+- **Fix:** all three use v3. Phase `video` sends one "studio" video and names its engine (`full_render_engine: avatar_iii`, the cheapest).
+  A photo look renders at 1080p, because HeyGen allows 4K only for filmed avatars on Avatar III. `tests/test_heygen_v3.py` fails if
+  a retired endpoint comes back. Checked against HeyGen's documentation, not with a paid render.
+- **Lesson:** a route nobody uses breaks silently. When a provider announces an end date, search the whole repository for the old
+  address, and always name the engine or model: a default can change, and the price with it.
+
 ## 2026-12-28: the episode tracker never showed W52 as public
 - **Fault:** `dashboard.episode_steps` read the first release record of the week. W52 had two replaced uploads and a held one before
   the one that went out, so "Public" stayed waiting, and "Script approved" stayed next because the approval came by chat.
