@@ -60,6 +60,28 @@ def test_history_keeps_one_row_per_week(tmp_path):
     assert [(r["week"], r["subscribers"]) for r in rows] == [("2026-W48", "21"), ("2026-W49", "25")]
 
 
+def test_views_over_the_last_7_days_do_not_reset_on_monday(tmp_path):
+    """2026-12-28: the per-video total fell from 1,078 to 6 between two Monday runs."""
+    f = tmp_path / "v.csv"
+    assert db.views_7_days_ago(f, "2026-12-20", {"a": 10}) == {}
+    for n, day in enumerate(("2026-12-21", "2026-12-22", "2026-12-23"), 1):
+        db.views_7_days_ago(f, day, {"a": 10 + n, "b": n})
+    assert db.views_7_days_ago(f, "2026-12-28", {"a": 90, "b": 50}) == {"a": 11, "b": 1}   # Monday's first run
+    assert db.views_7_days_ago(f, "2026-12-28", {"a": 95, "b": 51}) == {"a": 11, "b": 1}   # a later run, the same base
+    assert [r["views"] for r in read(f) if r["date"] == "2026-12-28"] == ["90", "50"]      # the day's first is kept
+    assert db.views_7_days_ago(f, "2026-12-31", {"a": 99}) == {"a": 13, "b": 3}            # a missed day: the last before
+
+
+def test_views_history_keeps_two_weeks_and_starts_from_the_oldest(tmp_path):
+    f = tmp_path / "v.csv"
+    db.views_7_days_ago(f, "2026-12-01", {"a": 1})
+    assert db.views_7_days_ago(f, "2026-12-03", {"a": 5}) == {"a": 1}                      # under a week of readings
+    db.views_7_days_ago(f, "2026-12-16", {"a": 9})
+    assert {r["date"] for r in read(f)} == {"2026-12-03", "2026-12-16"}
+    db.views_7_days_ago(f, "2026-12-17", {})                                               # nothing read: no empty day
+    assert "2026-12-17" not in {r["date"] for r in read(f)}
+
+
 def test_short_origin_from_the_posting_record():
     queue = [{"week": "2026-11-18-brk-outages-en", "posts": {"youtube": {"url": "https://youtube.com/shorts/qTj"}}},
              {"week": "2026-W46-en", "posts": {"youtube": {"url": "https://youtube.com/shorts/ObU"}}}]

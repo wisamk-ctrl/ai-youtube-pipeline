@@ -2450,3 +2450,10 @@ Merged together for one review, two faults appeared that no single branch had.
   neighbouring frames on the asphalt fell 70 to 85%, and the ground still looks damp.
 - **Lesson:** when a preview glitters, render three neighbouring frames of that spot at final size and samples before calling it
   preview grain. Follow the camera's shift when comparing them: real texture moves along, fizz does not.
+
+## 2026-12-28: "Last 7 days" per video fell to about zero every Monday
+- **Fault:** the dashboard's per-video "Last 7 days" was the change since the last weekly report. The Monday report moves that
+  starting point, so the column's total went from 1,078 to 6 between two runs on Monday 28 Dec.
+- **Fix:** `dashboard.views_7_days_ago` keeps one reading a day in `data/dashboard/youtube_views_daily.csv` (14 days, seeded from the
+  committed files) and measures every run from the day 7 days back. The weekly report's "This week" uses the same figure.
+- **Lesson:** a number labelled with a period is measured over that period on every run, not since the last time a job ran.
