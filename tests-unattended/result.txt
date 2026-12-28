@@ -1,0 +1,20 @@
+Unattended face clip test, 28 Dec 2026 (scheduled task, times in UTC)
+
+1. HeyGen connector tools: WORKED. It was still connecting when the session started; one tool search loaded
+   create_video_from_image, get_video and get_account_info. No help needed.
+2. Plan credits before: 1005 (above the 100 minimum).
+3. create_video_from_image: WORKED. Called once, no retry, no other generation.
+   Requested: engine heygen-avatar-6, resolution 2k, aspectRatio auto, title "Unattended face test 28 Dec".
+   The create reply showed "resolution": null, so the output size is not confirmed here.
+   Video id: 2892c88ce32c6308df28b994e82efe68
+4. get_video: WORKED. Status: completed, on the second check. Duration 5.48 s, render about 42 s.
+   The picture and lip sync were not watched or judged.
+5. Plan credits after: 1000. Used: 5.
+6. Repository: WORKED. It was already attached and cloned at session start, with push access.
+   The add_repo tool was not found by tool search in this session, and was not needed.
+   This file being on branch claude/unattended-face-result shows the push worked.
+
+Errors from the steps above: none.
+Approval requests: none seen by the session.
+Connector available without help: yes.
+Repository available without help: yes.
