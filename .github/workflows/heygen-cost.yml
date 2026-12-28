@@ -11,7 +11,7 @@ on:
         default: balance
 
 permissions:
-  contents: read
+  contents: write
 
 # Every step runs as `bash -eo pipefail` (2026-12-09: `python scripts/breaking.py | tee breaking.log` ran without
 # pipefail, so 56 news-watch runs stayed green while every draft crashed). tests/test_spend_guards.py checks it.
@@ -31,6 +31,7 @@ jobs:
       - run: pip install -q requests pyyaml
       - env:
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
           ACTION: ${{ inputs.action }}
           IMAGE: https://raw.githubusercontent.com/${{ github.repository }}/main/assets/brand/presenter/look_d_navy_blazer_rest_v3.png
           AUDIO: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=a3550a8d1d624b4aa3f769aaeeb85216.wav

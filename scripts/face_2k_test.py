@@ -1,9 +1,13 @@
-"""Read-only: can the API key open clips made with plan credits? Spends nothing. Branch only."""
-import os, requests
-H = {"X-Api-Key": os.environ["HEYGEN_API_KEY"], "Accept": "application/json"}
-for v in ("2892c88ce32c6308df28b994e82efe68", "25a2e29f5ab9c00a777bf93cbb0655a1"):
-    r = requests.get(f"https://api.heygen.com/v3/videos/{v}", headers=H, timeout=60)
-    d = (r.json() or {}).get("data") or {}
-    n = len(requests.get(d["video_url"], timeout=300).content) if d.get("video_url") else 0
-    print("PLANCLIP", v[:8], r.status_code, d.get("status"), d.get("duration"), "bytes", n)
-open("face_2k.mp4", "wb").write(b"x")
+"""Branch only: rehearses the order and the pick-up with a clip that already exists. Spends nothing."""
+import logging, os, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import requests
+from pipeline.video import face_orders as fo
+logging.basicConfig(level=logging.INFO, format="REHEARSAL %(message)s")
+B = f"https://github.com/{fo.repo()}/releases/download/voice-shared/voice-333c1c500a8407bd8fb5.wav"
+I = f"https://raw.githubusercontent.com/{fo.repo()}/main/assets/brand/presenter/look_d_navy_blazer_rest_v4.png"
+def keep(k, url):
+    n = requests.get(url, timeout=300).content
+    open("face_2k.mp4", "wb").write(n); print("REHEARSAL kept", k, len(n), "bytes")
+print("REHEARSAL got", fo.fetch("rehearsal", [{"key": "rehearsal1", "chunk": "01-face", "image": I, "audio": B, "engine": "heygen-avatar-6", "size": "2k", "seconds": 5.5}], os.environ["HEYGEN_API_KEY"], keep, wait_min=8))
