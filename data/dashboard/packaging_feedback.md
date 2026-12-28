@@ -15,7 +15,7 @@ Drew the least:
 - Congress Curbs AI Chip Exports (23)
 - OpenAI Halts AI Agent Experiment (22)
 - Mira Lab: Testing Government Agents in Public (16)
-- أبوظبي: تطبيق «تم» يضيف GovIQ (8)
+- أبوظبي: تطبيق «تم» يضيف GovIQ (11)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
 Watched furthest (average share viewed):
