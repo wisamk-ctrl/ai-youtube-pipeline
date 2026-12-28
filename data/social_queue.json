@@ -3497,40 +3497,40 @@
         "first_comment": "UgznAqpoUIJqmZ7HSGx4AaABAg"
       },
       "instagram": {
-        "status": "posted",
-        "attempts": 1,
-        "at": "2026-12-27T20:26:30Z",
-        "media_id": "18122616821005138",
-        "url": "https://www.instagram.com/reel/DhdyHiHMgi3/",
-        "via": "own app",
-        "ai_label": "set",
-        "cover": "set",
-        "first_comment": "18668355229023783"
+        "status": "queued",
+        "first_post": {
+          "at": "2026-12-27T20:26:30Z",
+          "media_id": "18122616821005138",
+          "url": "https://www.instagram.com/reel/DhdyHiHMgi3/"
+        },
+        "note": "repost (founder 2026-12-28): calmer voice; the founder deleted the first post"
       },
       "facebook": {
-        "status": "posted",
-        "attempts": 1,
-        "at": "2026-12-28T05:29:47Z",
-        "video_id": "2323490178597845",
-        "url": "https://www.facebook.com/reel/2323490178597845",
-        "via": "own app",
-        "ai_label": "set"
+        "status": "queued",
+        "first_post": {
+          "at": "2026-12-28T05:29:47Z",
+          "video_id": "2323490178597845",
+          "url": "https://www.facebook.com/reel/2323490178597845"
+        },
+        "note": "repost (founder 2026-12-28): calmer voice; the founder deleted the first post"
       },
       "tiktok": {
-        "status": "posted",
-        "attempts": 1,
-        "at": "2026-12-25T16:27:23Z",
-        "via": "buffer",
-        "buffer_id": "6b2e996f73b72b98a4be0302",
-        "url": "https://tiktok.com/@aithisweek/video/7723279104719506696"
+        "status": "queued",
+        "first_post": {
+          "at": "2026-12-25T16:27:23Z",
+          "buffer_id": "6b2e996f73b72b98a4be0302",
+          "url": "https://tiktok.com/@aithisweek/video/7723279104719506696"
+        },
+        "note": "repost (founder 2026-12-28): calmer voice; the founder deleted the first post"
       },
       "linkedin": {
-        "status": "posted",
-        "attempts": 1,
-        "at": "2026-12-27T00:43:47Z",
-        "post": "urn:li:ugcPost:7542752150846672896",
-        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542752150846672896",
-        "cover": "set"
+        "status": "queued",
+        "first_post": {
+          "at": "2026-12-27T00:43:47Z",
+          "post": "urn:li:ugcPost:7542752150846672896",
+          "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542752150846672896"
+        },
+        "note": "repost (founder 2026-12-28): calmer voice; the founder deleted the first post"
       }
     }
   },
