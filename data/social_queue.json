@@ -3504,8 +3504,13 @@
         "first_comment": "18668355229023783"
       },
       "facebook": {
-        "status": "queued",
-        "note": "waits: the ar version went out on Facebook Sun 05:26 UTC; 24 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-28T05:29:47Z",
+        "video_id": "2323490178597845",
+        "url": "https://www.facebook.com/reel/2323490178597845",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
         "status": "posted",
