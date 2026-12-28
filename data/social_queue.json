@@ -4793,13 +4793,12 @@
         "first_comment": "18038093789879588"
       },
       "facebook": {
-        "status": "queued",
-        "first_post": {
-          "at": "2026-12-24T09:28:01Z",
-          "video_id": "4405810183042952",
-          "url": "https://www.facebook.com/reel/4405810183042952"
-        },
-        "note": "waits: Facebook leads with ar: waits for that version until Tue 00:00 UTC"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-24T09:28:01Z",
+        "video_id": "4405810183042952",
+        "url": "https://www.facebook.com/reel/4405810183042952",
+        "note": "repost cancelled, original kept (founder 2026-12-28)"
       },
       "tiktok": {
         "status": "skipped",
@@ -4864,13 +4863,12 @@
         "first_comment": "18124738067046969"
       },
       "facebook": {
-        "status": "queued",
-        "first_post": {
-          "at": "2026-12-25T06:34:51Z",
-          "video_id": "1783780696618354",
-          "url": "https://www.facebook.com/reel/1783780696618354"
-        },
-        "note": "waits: Facebook leads with ar: waits for that version until Tue 00:00 UTC"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-25T06:34:51Z",
+        "video_id": "1783780696618354",
+        "url": "https://www.facebook.com/reel/1783780696618354",
+        "note": "repost cancelled, original kept (founder 2026-12-28)"
       },
       "tiktok": {
         "status": "posted",
