@@ -3,7 +3,7 @@
     python scripts/channel.py watch-script     Friday: did this week's script run succeed?
     python scripts/channel.py watch-publish    Sunday, before 11:00 Gulf: is an episode going out today?
     python scripts/channel.py report           Monday: views / likes / comments per video and per Short,
-                                               the change since last week, watch time when the token allows
+                                               the change over the last 7 days, watch time when the token allows
 
 A problem opens (or updates) one issue titled "Show at risk"; GitHub e-mails it to the founder.
 The report is posted as an issue "Weekly numbers <date>" and kept in data/channel_stats.json.
@@ -22,6 +22,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))   # the dashboard writer is in pipeline/publish
 STATS = ROOT / "data" / "channel_stats.json"
+VIEWS = ROOT / "data" / "dashboard" / "youtube_views_daily.csv"   # one reading a day, for "last 7 days" per video
 API = "https://www.googleapis.com/youtube/v3"
 NOW = datetime.now(timezone.utc)
 
@@ -392,12 +393,18 @@ def report(keep: bool = True) -> None:
     last = prev.get("videos", {})
     ch = vids[0]["channel"]["statistics"] if vids else {}
     rows, now_stats = [], {}
+    from pipeline.publish.dashboard import views_7_days_ago
+    public = {v["id"]: int(v["statistics"].get("viewCount", 0)) for v in vids
+              if v["status"].get("privacyStatus") != "private"}
+    # The change is over the last 7 days on every run. A video with no reading back then is newer than that.
+    week_ago = views_7_days_ago(VIEWS, NOW.strftime("%Y-%m-%d"), public) or \
+        {i: s.get("viewCount", 0) for i, s in last.items()}
     for v in vids:
         s = {k: int(v["statistics"].get(k, 0)) for k in ("viewCount", "likeCount", "commentCount")}
         now_stats[v["id"]] = s
         if v["status"].get("privacyStatus") == "private":
             continue
-        before = last.get(v["id"], {}).get("viewCount", 0)
+        before = week_ago.get(v["id"], 0)
         kind = "Short" if seconds(v["contentDetails"].get("duration")) <= 180 else "Episode"
         rows.append((kind, v["snippet"]["title"][:60], s["viewCount"], s["viewCount"] - before, s["likeCount"],
                      s["commentCount"], v["id"]))

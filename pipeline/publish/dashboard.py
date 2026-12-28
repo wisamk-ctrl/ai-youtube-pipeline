@@ -46,6 +46,7 @@ WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", 
 EPISODE_COLS = ["week", "step", "status", "date", "link"]
 ALERT_COLS = ["level", "message", "link"]
 FOLLOWER_COLS = ["date", "platform", "followers"]
+VIEWS_COLS = ["date", "video_id", "views"]
 # A personal LinkedIn profile gets no follower statistics from the API (pipeline/publish/growth.py).
 BY_HAND = {"linkedin": "followers: read by hand"}
 
@@ -217,6 +218,27 @@ def append_followers(path: Path, day: str, counts: dict[str, Any]) -> None:
     rows += [{"date": day, "platform": p, "followers": n} for p, n in got.items()]
     rows.sort(key=lambda r: (r["date"], r["platform"]))
     _write(path, FOLLOWER_COLS, rows)
+
+
+def views_7_days_ago(path: Path, day: str, counts: dict[str, int], days: int = 7, keep: int = 14) -> dict[str, int]:
+    """Each public video's view count at the first reading of the day `days` ago, for the "Last 7 days" column.
+    Until 2026-12-28 the column was measured from the last weekly report, so it fell to about zero every Monday.
+    Keeps one reading per day (the day's first) for `keep` days, and adds today's. With no reading that old, the
+    oldest one there is; empty when there is none."""
+    rows = []
+    if path.exists():
+        with open(path, newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+    today = date.fromisoformat(day)
+    earlier = sorted({r["date"] for r in rows if r["date"] < day})
+    due = [d for d in earlier if d <= (today - timedelta(days=days)).isoformat()]
+    base = due[-1] if due else (earlier[0] if earlier else "")
+    before = {r["video_id"]: int(r["views"]) for r in rows if r["date"] == base}
+    if counts and not any(r["date"] == day for r in rows):
+        rows += [{"date": day, "video_id": v, "views": n} for v, n in counts.items()]
+    oldest = (today - timedelta(days=keep)).isoformat()
+    _write(path, VIEWS_COLS, sorted((r for r in rows if r["date"] >= oldest), key=lambda r: (r["date"], r["video_id"])))
+    return before
 
 
 def own_comment_videos(queue: list[dict[str, Any]], releases: list[dict[str, Any]] | None = None) -> set[str]:
