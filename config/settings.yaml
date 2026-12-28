@@ -512,6 +512,10 @@ video:
     face_image: assets/brand/presenter/look_d_navy_blazer_rest_v4.png   # look D v3 with natural lip colour (founder 2026-11-24: lips looked dry and faint)
     face_engine: heygen-avatar-6   # founder 2026-11-23, after the side-by-side test (docs/LESSONS.md). To go back write avatar_iv (about $0.04 a second); never just remove the line: from 2027-01-01 HeyGen uses Avatar 6 when no engine is named
     face_usd_per_second: 0.10   # measured 2026-11-23 on Avatar 6: $0.70 for 7.84 s and $0.90 for 9.2 s, so $0.089 to $0.098 a second. Kept a little high so the wallet guard errs on the safe side
+    face_resolution: 2k         # founder 2026-12-28, after a side-by-side test: new face clips of full episodes in 2K (sharper skin, beard and cloth in the 4K master). Shorts (weeks with -brk- or -short-) stay at 1080p; a clip already bought is kept
+    face_usd_per_second_2k: 0.13   # measured 2026-12-28 on Avatar 6 in 2K: $1.01 for 7.92 s, $0.128 a second. About $7 an episode (54 s), so one edition fits max_usd_per_run (8)
+    face_pay: plan              # founder 2026-12-28: full episodes pay their face clips from the Pro plan's credits (about 1 a second), made by a scheduled Claude task (docs/FACE_ORDERS.md); wallet = the prepaid API wallet only
+    face_wait_minutes: 75       # how long a render waits for the task (hourly on Friday and Saturday) before it buys from the wallet
     face_budget_margin: 1.25    # the wallet must hold this many times the estimate before any clip is started
     face_link_days: 5           # a finished clip's link expires: older than this, the clip is fetched again
     face_shared: true           # 2026-12-11: a face clip bought in one episode is reused, with its own audio, by any episode saying the same line in the same voice and picture (release voice-shared, pipeline/video/faces.py)

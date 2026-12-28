@@ -5017,8 +5017,12 @@
         "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued",
-        "note": "waits: tiktok posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Mon 13:28 UTC; 3 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-28T17:25:55Z",
+        "via": "buffer",
+        "buffer_id": "6b329ba7b3ada33986728921",
+        "url": "https://tiktok.com/@aithisweek/video/7724407438673284372"
       },
       "linkedin": {
         "status": "queued"

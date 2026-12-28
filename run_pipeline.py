@@ -1040,12 +1040,16 @@ def _heygen_preflight(cfg: dict, out: Path, chunks: list, style: dict | None, he
     if faces_on and cfg["video"]["heygen"].get("face_image"):
         repo = os.environ.get("GITHUB_REPOSITORY", "wisamk-ctrl/ai-youtube-pipeline")
         secs = faces.pending_seconds(entries, chunks, cfg, f"https://raw.githubusercontent.com/{repo}/main", dest)
+    from pipeline.video import face_orders
+    if secs > 0 and face_orders.enabled(cfg, out.name):
+        log.info("HeyGen budget: %.0f s of face clips go to the plan credits first (faces.face_week)", secs)
+        secs = 0.0     # the wallet is checked again there, for what the plan did not deliver
     from pipeline import local
     if local.on() and (chars > 0 or secs > 0):   # the founder's Mac buys nothing (2026-12-11): say what is missing
-        usd = budget.heygen_speech_usd(chars, cfg) + (faces.cost(secs, cfg) if secs > 0 else 0.0)
+        usd = budget.heygen_speech_usd(chars, cfg) + (faces.cost(secs, cfg, out.name) if secs > 0 else 0.0)
         local.needs_purchase(f"HeyGen speech ({chars:,} characters) and {secs:.0f} s of face clips (about ${usd:.2f})",
                              out.name)
-    return budget.heygen_preflight(chars, secs, cfg, os.environ.get("HEYGEN_API_KEY"))
+    return budget.heygen_preflight(chars, secs, cfg, os.environ.get("HEYGEN_API_KEY"), week=out.name)
 
 
 def heygen_names(out: Path, cfg: dict, style: dict | None) -> dict[str, str] | None:
