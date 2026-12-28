@@ -1,0 +1,31 @@
+{
+  "slug": "confidential-file-drawer",
+  "key": "confidential document folders in a filing cabinet drawer",
+  "says": "Private paper records are kept in a locked steel drawer: worn card folders, packed tight, with the key in the lock.",
+  "topics": [
+    "confidential documents and records",
+    "company files and archives",
+    "data protection and privacy",
+    "internal documents and disclosure",
+    "paper records and digitisation"
+  ],
+  "avoid": "A line about a person reading, searching or taking a file (nobody is in the picture); a line about a theft, a leak or a break-in (the drawer rolls out and back and nothing is removed); a line that says whose files these are or what is in them (no label can be read); a named office, court, agency or company shown as if this were its archive; a line about digital files or servers only.",
+  "also": [
+    "labelled folders in a filing cabinet",
+    "stack of paper documents and folders, close-up",
+    "old records room with steel filing cabinets"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 153,
+  "sec_per_frame_1080_note": "Measured 2026-12-28, frame 142, --threads 4, under the shared lock.",
+  "version": 1,
+  "colours": [
+    "dark grey-green stove enamel, rubbed to brown primer and steel",
+    "manila and grey-green card, aged paper",
+    "warm lamp from the front right, cool window light behind",
+    "brass (the lock and its two keys only)"
+  ]
+}

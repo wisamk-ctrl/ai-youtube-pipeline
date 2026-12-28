@@ -1,0 +1,33 @@
+{
+  "slug": "approval-stamp-press",
+  "key": "official stamp and seal on a certificate, approval",
+  "says": "It is official: the document has been stamped and sealed.",
+  "topics": [
+    "approvals and permits",
+    "official documents and certificates",
+    "licences, registration and compliance",
+    "regulators signing off a rule or a product",
+    "certification and accreditation"
+  ],
+  "avoid": "A named government, ministry, regulator, university or company shown as if this were its seal (it is a plain star, rays and beads); a line about a refusal, a rejection or a revoked licence (the sheet is only sealed); a line about a signature, a wax seal or red ink (none is seen); a line about a person or an official (nobody is seen); a line that quotes the document (its rows are plain strokes); a line about digital signatures.",
+  "also": [
+    "official approval stamp on a contract",
+    "certificate with an official stamp, close-up",
+    "embossed seal pressed into paper",
+    "old seal press embossing a document"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 132,
+  "sec_per_frame_1080_note": "Measured 2026-12-28, frame 288, --threads 4, renders taking turns on the shared 4-core machine.",
+  "version": 1,
+  "colours": [
+    "black stove enamel worn to steel at the edges",
+    "cream paper under a warm raking lamp",
+    "blued steel bed, blue evening window",
+    "aged brass (the die ring only)",
+    "dark walnut, muted green tin and ledger spines behind"
+  ]
+}
