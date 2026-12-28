@@ -1,0 +1,16 @@
+{
+ "week": "rehearsal",
+ "at": "2026-12-28T18:19:32Z",
+ "open": true,
+ "clips": [
+  {
+   "key": "rehearsal1",
+   "chunk": "01-face",
+   "image": "https://raw.githubusercontent.com/wisamk-ctrl/ai-youtube-pipeline/main/assets/brand/presenter/look_d_navy_blazer_rest_v4.png",
+   "audio": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-333c1c500a8407bd8fb5.wav",
+   "engine": "heygen-avatar-6",
+   "size": "2k",
+   "seconds": 5.5
+  }
+ ]
+}
