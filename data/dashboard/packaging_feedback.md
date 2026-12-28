@@ -26,7 +26,7 @@ Watched furthest (average share viewed):
 ## Episodes (10 with retention data)
 
 - Why Anthropic Is Delaying Its Next AI Model: 258 views, 24% viewed on average, +1 subscribers
-- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 170 views, 32% viewed on average, +1 subscribers
+- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 171 views, 32% viewed on average, +1 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 139 views, 23% viewed on average, +0 subscribers
 - لماذا أجّلت أنثروبيك نموذجها القادم؟: 119 views, 17% viewed on average, +0 subscribers
 - AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 70 views, 40% viewed on average, +0 subscribers
