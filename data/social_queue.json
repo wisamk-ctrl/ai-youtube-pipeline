@@ -5008,8 +5008,13 @@
         "first_comment": "18004784235103112"
       },
       "facebook": {
-        "status": "queued",
-        "note": "waits: facebook posted 2026-12-11-gitex-wrap-en#3 at Mon 05:29 UTC; 10 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-28T16:27:29Z",
+        "video_id": "1968302364153339",
+        "url": "https://www.facebook.com/reel/1968302364153339",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
         "status": "queued",
