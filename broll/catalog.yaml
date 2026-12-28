@@ -3425,3 +3425,104 @@ clips:
   - brass (the counter bell only)
   luma: 67.5
   loop_score: 1.08
+- slug: pitch-room-panel
+  key: room where startup founders pitch to a panel
+  says: The room is ready for the next pitch; nobody has come on stage yet.
+  topics:
+  - startup pitches
+  - accelerators and demo days
+  - judging panels
+  - founders looking for funding
+  - startup competitions
+  - presenting an idea or a prototype
+  also:
+  - empty stage with a spotlight before a presentation
+  - judges' table with microphones and score sheets
+  - microphone on a panel table
+  avoid: A line that says founders, judges or an audience are seen, speaking or applauding (nobody is shown); a named accelerator,
+    contest, investor or TV show presented as if this were its room (all of it is invented); a line about what the score
+    sheet, name cards or slides say, or a figure read from the chart (the marks are plain strokes); a line about a recording
+    studio, a podcast or a concert.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/pitch-room-panel.mp4
+  colours:
+  - dark stained ash
+  - worn dark grey enamel and nickel
+  - grey-cream paper
+  - one warm spotlight
+  - cool blue-grey dusk
+  - brass (the near microphone's ring only)
+  luma: 50.7
+  loop_score: 0.85
+- slug: sending-customer-file
+  key: sending a customer file from an office laptop
+  says: 'A customer''s private file is being sent out of the office. Nobody is shown: only the paper folder, the laptop
+    and the folder leaving its screen.'
+  topics:
+  - customer data and privacy at work
+  - staff sharing files with outside services or AI tools
+  - data protection rules for businesses
+  - office work and paperwork
+  - personal data leaving a company
+  also:
+  - customer folder with a photo leaning on a laptop in an office
+  - file transfer progress on an office laptop
+  - paper customer record on an office desk
+  avoid: A line about an employee seen typing, clicking or deciding (nobody is in the picture); a named app, email service,
+    company or laptop maker shown as if this were its product (the screen is invented); a line about a hack, a theft, a
+    leak alarm or a blocked transfer (the send simply goes through, nothing warns); a line that says who receives the file
+    or what is in it (neither can be read); a line about a particular customer (the photo is a blank grey silhouette).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/sending-customer-file.mp4
+  colours:
+  - greyed buff card, off-white and grey-green sheets
+  - grey aluminium, near-black blue-grey screen
+  - dark brown desk veneer, grey-teal chairs
+  - low warm sun in bands, cool room fill
+  - brass (the binder clip only)
+  luma: 74.2
+  loop_score: 1.32
+- slug: steel-shield-test
+  key: cybersecurity shield, steel shield deflecting steel balls
+  says: 'Attacks keep coming and the defence turns them away. A metaphor, told with a real object: steel balls fall on a
+    forged steel shield and bounce off.'
+  topics:
+  - cyber attacks that are blocked
+  - security defences under constant attack
+  - firewalls, filters and guardrails, as a metaphor
+  - stress testing a defence
+  - resilience of banks, companies or public services online
+  also:
+  - shield protection metaphor
+  - steel shield close up
+  - steel balls bouncing off a shield
+  avoid: A line that says this is what a cyber attack or a security product looks like, or that shows a real hack, code
+    or screen (it is a metal shield, a metaphor); a line about a breach, a leak or a defence that failed (nothing gets through
+    and nothing breaks); a line about one single attack (eight balls fall, one after another); a figure or a count of attacks;
+    a named company, product or army shown as if this were its shield; a line about war, weapons or soldiers; a line about
+    a person (nobody is seen).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/steel-shield-test.mp4
+  colours:
+  - forged grey steel with dark forge scale
+  - '#CFA04A (the ring round the boss only)'
+  - black iron
+  - muted green-grey and dark brown workshop, soft
+  - cool window light, one small warm lamp
+  luma: 55.4
+  loop_score: 0.7
