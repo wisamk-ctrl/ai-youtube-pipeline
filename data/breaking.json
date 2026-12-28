@@ -1077,9 +1077,10 @@
    "skipped": true
   },
   "google deepmind rolls out new gemini safeguards to prevent ai powered cyber thre": {
-   "at": "2026-12-28T07:01+00:00",
+   "at": "2026-12-28T08:47+00:00",
    "title": "Google DeepMind rolls out new Gemini safeguards to prevent AI-powered cyber threats",
-   "skipped": true
+   "week": "2026-12-28-brk-gemini-encryption-safeguards-en",
+   "twin": "2026-12-28-brk-gemini-encryption-safeguards-ar"
   }
  }
 }

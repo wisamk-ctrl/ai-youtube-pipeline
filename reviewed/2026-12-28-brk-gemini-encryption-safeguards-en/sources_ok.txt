@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-28 08:47 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Google DeepMind blocks Gemini from breaking encryption.  ← Lexington Herald Leader (d107133e5d), Livemint (522711d4ff)
+- (2) Safeguards are rolling out on Gemini Carbon and Neon, Reuters reports.  ← Lexington Herald Leader (d107133e5d)
+- (3) Such encryption protects banking, private messages and software updates.  ← Telangana Today (e50aaec014), BusinessToday Malaysia (20b65c6531)
+- (4) The company says AI is rapidly accelerating the risk of breaking it.  ← BusinessToday Malaysia (20b65c6531)
+- (5) Its policy will explicitly prohibit undermining cryptographic security.  ← A News (133d1178a7), BusinessToday Malaysia (20b65c6531)
+- (6) Defenders can still use Gemini to port code to post-quantum cryptography.  ← Lexington Herald Leader (d107133e5d)
+- (7) Google admits it may occasionally block legitimate requests.  ← A News (133d1178a7), Livemint (522711d4ff)
+- (8) Gulf security teams: would yours trust Gemini's encryption guardrails, yes or no?  ← regional line, no facts

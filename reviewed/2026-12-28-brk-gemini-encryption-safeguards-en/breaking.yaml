@@ -1,0 +1,18 @@
+title: Google Bars Gemini Codebreaking
+end_text: More on this in Sunday's episode
+question: Would your security team trust Gemini's encryption guardrails, yes or no?
+answer: 'Our pick: yes, because Google says only a limited number of highly specific
+  requests are affected.'
+hashtags:
+- '#GoogleDeepMind'
+- '#Gemini'
+- '#PostQuantum'
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: Google DeepMind is blocking Gemini from helping break widely used encryption.
+  The company says it has begun rolling out safeguards on its Gemini Carbon and Neon
+  models and will update its Generative AI Prohibited Use Policy to explicitly bar
+  undermining cryptographic security. Defenders can still use Gemini to port code
+  to post-quantum cryptography, though Google admits the safeguards may occasionally
+  block legitimate requests. For Gulf organisations relying on AI tools in security
+  work, the question is how these guardrails fit their own teams.
+drafted: automatically
