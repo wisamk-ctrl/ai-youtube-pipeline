@@ -776,7 +776,14 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
             # in the render (faces.face_week); it is taken now, so the listen file plays what the render will keep.
             from pipeline.video import faces
             repo = os.environ.get("GITHUB_REPOSITORY", "wisamk-ctrl/ai-youtube-pipeline")
-            faces.adopt_shared_file(voice, chunks, cfg, f"https://raw.githubusercontent.com/{repo}/main")
+            base = f"https://raw.githubusercontent.com/{repo}/main"
+            faces.adopt_shared_file(voice, chunks, cfg, base)
+            import yaml
+            from pipeline.video import face_orders
+            secs = faces.pending_seconds(yaml.safe_load(voice.read_text(encoding="utf-8")) or {}, chunks, cfg, base, voice)
+            # What to ask the founder for with the narration (2026-12-28): every spend of plan credits needs a yes.
+            log.info("Face clips still to make: %.0f s, about %d HeyGen plan credits or $%.2f from the prepaid wallet",
+                     secs, face_orders.credits(secs), faces.cost(secs, cfg, out.name))
         _voice_listen(out, voiced_before, listen.read(voice), chunks)
         return
     if voice == out / "voice.yaml" and cfg["video"]["heygen"].get("auto_faces") and heygen_key:
@@ -1041,9 +1048,13 @@ def _heygen_preflight(cfg: dict, out: Path, chunks: list, style: dict | None, he
         repo = os.environ.get("GITHUB_REPOSITORY", "wisamk-ctrl/ai-youtube-pipeline")
         secs = faces.pending_seconds(entries, chunks, cfg, f"https://raw.githubusercontent.com/{repo}/main", dest)
     from pipeline.video import face_orders
-    if secs > 0 and face_orders.enabled(cfg, out.name):
-        log.info("HeyGen budget: %.0f s of face clips go to the plan credits first (faces.face_week)", secs)
-        secs = 0.0     # the wallet is checked again there, for what the plan did not deliver
+    if secs > 0:
+        log.info("Face clips still to make: %.0f s, about %d HeyGen plan credits (face_credits, ask the founder first) or "
+                 "$%.2f from the prepaid wallet", secs, face_orders.credits(secs), faces.cost(secs, cfg, out.name))
+        if face_orders.enabled(out.name):
+            if why := face_orders.too_few(secs):
+                raise budget.BudgetStop(why)
+            secs = 0.0     # the wallet pays none of them (faces.face_week)
     from pipeline import local
     if local.on() and (chars > 0 or secs > 0):   # the founder's Mac buys nothing (2026-12-11): say what is missing
         usd = budget.heygen_speech_usd(chars, cfg) + (faces.cost(secs, cfg, out.name) if secs > 0 else 0.0)

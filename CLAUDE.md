@@ -43,6 +43,8 @@ Weekly Arabic AI-news YouTube show, «أسبوع الذكاء الاصطناعي
   starts a native-4K render (`weekly.yml` input `final4k`, `FINAL_4K`), which publishes when it finishes, so reply
   `publish` about 3 hours before the slot.
 
+- **Ask before spending HeyGen plan credits** (founder 2026-12-28), every time: say how many credits the missing face clips
+  need, and start the render with `face_credits` only after a yes. Steps: `docs/FACE_ORDERS.md`.
 - **Hear a voice change before rendering it** (founder 2026-11-30). After any change of words, delivery or
   pronunciation, run phase `voicelisten` first: it voices only the changed lines and returns one audio file. Render
   only after the founder has heard it.

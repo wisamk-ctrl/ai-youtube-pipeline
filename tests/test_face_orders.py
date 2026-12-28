@@ -1,5 +1,5 @@
-"""Face clips on HeyGen plan credits (founder 2026-12-28): ordered by the render, made once by the Claude task, and the
-prepaid wallet pays only for what the task did not deliver."""
+"""Face clips on HeyGen plan credits (founder 2026-12-28: "I want to be asked"): nothing is ordered without the credits he
+approved for that run, each clip is made once, and a yes for credits never becomes a payment from the wallet."""
 import base64
 import json
 from datetime import datetime, timedelta, timezone
@@ -42,15 +42,15 @@ def _clip(key="k1", **over):
     return {"key": key, "chunk": "01-face", "image": IMG, "audio": AUDIO, "engine": "heygen-avatar-6", "size": "2k", "seconds": 8.0, **over}
 
 
-def _order(gh, *clips, at=None, week="2026-W53"):
-    fo.write("orders", week, {"week": week, "at": at or fo.stamp(), "open": True, "clips": list(clips)}, None, gh)
+def _order(gh, *clips, at=None, week="2026-W53", approved=60):
+    fo.write("orders", week, {"week": week, "at": at or fo.stamp(), "open": True, "approved": approved, "clips": list(clips)}, None, gh)
 
 
 def test_a_clip_is_claimed_once():
     gh = GitHub()
     _order(gh, _clip())
-    assert [c["key"] for c in fo.claim(IMG, gh)] == ["k1"]
-    assert fo.claim(IMG, gh) == []
+    assert [c["key"] for c in fo.claim("2026-W53", 60, IMG, gh)] == ["k1"]
+    assert fo.claim("2026-W53", 60, IMG, gh) == []
 
 
 def test_two_tasks_at_the_same_moment_cannot_both_take_an_order():
@@ -59,26 +59,38 @@ def test_two_tasks_at_the_same_moment_cannot_both_take_an_order():
     def racing(method, path, body=None):
         if method == "PUT" and not other:      # another task writes between this one's look and its claim
             other.append(1)
-            assert fo.claim(IMG, gh)
+            assert fo.claim("2026-W53", 60, IMG, gh)
         return gh(method, path, body)
     _order(gh, _clip())
-    assert fo.claim(IMG, racing) == []
+    assert fo.claim("2026-W53", 60, IMG, racing) == []
 
 
 @pytest.mark.parametrize("bad", [{"image": "https://evil/x.png"}, {"audio": "https://evil/a.wav"}, {"size": "4k"},
                                  {"engine": "other"}, {"seconds": 0}, {"seconds": 61}])
 def test_only_our_picture_our_audio_and_known_settings_are_paid_for(bad):
     gh = GitHub()
-    _order(gh, _clip(**bad))
-    assert fo.claim(IMG, gh) == [] and gh.get("delivered/2026-W53.json")["k1"]["failed"]
+    _order(gh, _clip(**bad), approved=90)
+    assert fo.claim("2026-W53", 90, IMG, gh) == [] and gh.get("delivered/2026-W53.json")["k1"]["failed"]
 
 
-def test_an_old_closed_or_oversized_order_is_left_alone():
-    gh, late = GitHub(), datetime.now(timezone.utc) - timedelta(minutes=80)
-    _order(gh, _clip(), at=fo.stamp(late))
-    _order(gh, *[_clip(f"k{n}", seconds=50) for n in range(4)], week="2026-W54")
-    fo.write("orders", "2026-W55", {"week": "2026-W55", "at": fo.stamp(), "open": False, "clips": [_clip()]}, None, gh)
-    assert fo.claim(IMG, gh) == []
+def test_an_old_or_closed_order_is_left_alone():
+    gh = GitHub()
+    _order(gh, _clip(), at=fo.stamp(datetime.now(timezone.utc) - timedelta(minutes=50)))
+    assert fo.claim("2026-W53", 60, IMG, gh) == []
+    fo.write("orders", "2026-W55", {"week": "2026-W55", "at": fo.stamp(), "open": False, "approved": 60, "clips": [_clip()]}, None, gh)
+    assert fo.claim("2026-W55", 60, IMG, gh) == [] and fo.claim("2026-W56", 60, IMG, gh) == []
+
+
+@pytest.mark.parametrize("in_order,given", [(60, 59), (60, 100), (7, 7), (0, 0), (None, 60)])
+def test_the_session_must_name_the_credits_the_founder_approved_and_they_must_cover_the_order(in_order, given):
+    gh = GitHub()
+    _order(gh, _clip(), approved=in_order)
+    assert fo.claim("2026-W53", given, IMG, gh) == [] and "delivered/2026-W53.json" not in gh.files
+
+
+@pytest.fixture(autouse=True)
+def _said_yes(monkeypatch):
+    monkeypatch.setenv("FACE_APPROVED_CREDITS", "60")
 
 
 def _fetch(gh, clips, on_sleep, link=lambda v, k: ("completed", f"https://signed/{v[:4]}"), wait=1.5):
@@ -96,7 +108,7 @@ def test_the_render_waits_for_the_task_and_closes_the_order():
 
     def task(t):
         if t == 30:
-            for c in fo.claim(IMG, gh):
+            for c in fo.claim("2026-W53", 60, IMG, gh):
                 fo.report(c["week"], c["key"], {"video_id": VID}, gh)
     got, kept, _ = _fetch(gh, [_clip()], task)
     assert got == ["k1"] and kept == {"k1": "https://signed/0123"}
@@ -113,7 +125,7 @@ def test_a_clip_being_made_at_the_limit_is_waited_for_not_paid_twice():
 
     def task(t):
         if t == 60:
-            fo.claim(IMG, gh)
+            fo.claim("2026-W53", 60, IMG, gh)
         if t == 240:
             fo.report("2026-W53", "k1", {"video_id": VID}, gh)
     assert _fetch(gh, [_clip()], task)[0] == ["k1"]
@@ -124,7 +136,7 @@ def test_a_failed_clip_does_not_hold_the_others():
 
     def task(t):
         if t == 30:
-            fo.claim(IMG, gh)
+            fo.claim("2026-W53", 60, IMG, gh)
             fo.report("2026-W53", "k1", {"failed": "no credits"}, gh)
             fo.report("2026-W53", "k2", {"video_id": VID}, gh)
     got, _, t = _fetch(gh, [_clip(), _clip("k2")], task)
@@ -140,7 +152,7 @@ def test_github_down_never_breaks_the_render():
 def _plan(tmp_path, monkeypatch):
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     monkeypatch.setenv("GH_TOKEN", "t")
-    return _cfg(tmp_path, monkeypatch, face_pay="plan", face_engine="heygen-avatar-6", face_resolution="2k")
+    return _cfg(tmp_path, monkeypatch, face_engine="heygen-avatar-6", face_resolution="2k")
 
 
 def _run(p, cfg, order, made, wallet=0.0, rel=None):
@@ -154,18 +166,31 @@ def test_a_delivered_clip_needs_no_wallet_and_is_kept_like_a_bought_one(tmp_path
     cfg, made, rel = _plan(tmp_path, monkeypatch), [], Release()
 
     def order(week, clips, key, keep, wait_min):
-        assert week == "2026-W53" and clips[0]["size"] == "2k" and wait_min == 75
+        assert week == "2026-W53" and clips[0]["size"] == "2k" and wait_min == 45
         keep(clips[0]["key"], "https://signed/plan.mp4")
     w = _week(tmp_path, "2026-W53", AUDIO)
     assert _run(w, cfg, order, made, rel=rel) == ["03-face"] and made == []
     assert _run(w, cfg, lambda *a, **k: pytest.fail("ordered twice"), made, rel=rel) == []
 
 
-def test_the_wallet_pays_what_the_plan_did_not_deliver(tmp_path, monkeypatch):
+def test_a_clip_not_delivered_stops_the_render_and_never_touches_the_wallet(tmp_path, monkeypatch):
     cfg, made = _plan(tmp_path, monkeypatch), []
-    assert _run(_week(tmp_path, "2026-W53", AUDIO), cfg, lambda *a, **k: None, made, wallet=50) == ["03-face"] and made == [AUDIO]
-    with pytest.raises(faces.WalletShort):
-        _run(_week(tmp_path, "2026-W54", AUDIO), cfg, lambda *a, **k: None, made, wallet=1)
+    with pytest.raises(faces.WalletShort, match="Ask the founder"):
+        _run(_week(tmp_path, "2026-W53", AUDIO), cfg, lambda *a, **k: None, made, wallet=50)
+    assert made == []
+
+
+def test_without_a_yes_nothing_is_ordered_and_the_wallet_works_as_before(tmp_path, monkeypatch):
+    cfg, made = _plan(tmp_path, monkeypatch), []
+    monkeypatch.delenv("FACE_APPROVED_CREDITS")
+    assert _run(_week(tmp_path, "2026-W53", AUDIO), cfg, lambda *a, **k: pytest.fail("ordered"), made, wallet=50) == ["03-face"]
+    assert made == [AUDIO]
+
+
+def test_more_than_was_approved_is_asked_for_again(monkeypatch):
+    assert fo.too_few(59.2) is None and "face_credits=61" in fo.too_few(60.1)
+    monkeypatch.setenv("FACE_APPROVED_CREDITS", "")
+    assert fo.approved() == 0
 
 
 def test_the_session_side_writes_with_git_and_refuses_a_stale_version(tmp_path):
@@ -190,7 +215,7 @@ def test_the_session_side_writes_with_git_and_refuses_a_stale_version(tmp_path):
     _order(a, _clip())
     assert fo.weeks(b) == ["2026-W53"]
     _, old = fo.read("delivered", "2026-W53", b)
-    assert [c["key"] for c in fo.claim(IMG, a)] == ["k1"] and fo.claim(IMG, b) == []
+    assert [c["key"] for c in fo.claim("2026-W53", 60, IMG, a)] == ["k1"] and fo.claim("2026-W53", 60, IMG, b) == []
     with pytest.raises(fo.Refused):
         fo.write("delivered", "2026-W53", {}, old, b)
     fo.report("2026-W53", "k1", {"video_id": VID}, b)
@@ -199,10 +224,9 @@ def test_the_session_side_writes_with_git_and_refuses_a_stale_version(tmp_path):
 
 
 def test_shorts_and_local_renders_never_order(monkeypatch):
-    cfg = load_settings()
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     monkeypatch.setenv("GH_TOKEN", "t")
-    assert fo.enabled(cfg, "2026-W53-en")
-    assert not fo.enabled(cfg, "2026-12-28-brk-x-en") and not fo.enabled(cfg, "2026-12-28-tamm-short-en")
+    assert fo.enabled("2026-W53-en")
+    assert not fo.enabled("2026-12-28-brk-x-en") and not fo.enabled("2026-12-28-tamm-short-en")
     monkeypatch.delenv("GITHUB_ACTIONS")
-    assert not fo.enabled(cfg, "2026-W53-en")
+    assert not fo.enabled("2026-W53-en")

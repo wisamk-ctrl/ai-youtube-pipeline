@@ -401,7 +401,7 @@ def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], ra
                  "" if kept else " (not copied to the release: its link expires)")
 
     from pipeline.video import face_orders
-    if face_orders.enabled(cfg, week):   # plan credits first (founder 2026-12-28); the wallet only for what is missing
+    if face_orders.enabled(week):   # paid with the plan credits the founder approved for this run (2026-12-28)
         ids: dict[str, list[str]] = {}
         for i in todo:                       # two chunks saying the same words are one clip
             ids.setdefault(face_key(data[i], image, engine), []).append(i)
@@ -410,12 +410,14 @@ def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], ra
              "seconds": float(data[same[0]].get("duration") or 0),
              **({"motion": data[same[0]]["motion"]} if data[same[0]].get("motion") else {})}
             for k, same in ids.items()], key, lambda k, url: [keep(i, url) for i in ids[k]],
-            wait_min=float(h.get("face_wait_minutes", 75)))
-        todo = [i for i in todo if i not in made]
-        if not todo:
-            if picture:
-                share()
-            return made
+            wait_min=float(h.get("face_wait_minutes", 45)))
+        if picture:
+            share()
+        missing = [i for i in todo if i not in made]
+        if missing:      # a yes for plan credits is no yes for the wallet: stop and say so
+            raise WalletShort(f"{len(missing)} of {len(todo)} face clips were not made on plan credits ({', '.join(missing)}). "
+                              "The others are kept. Ask the founder before trying again or paying from the wallet.")
+        return made
     need = cost(sum(float(data[i].get("duration") or 0) for i in todo), cfg, week) * float(h.get("face_budget_margin", 1.25))
     have = balance_fn(key)
     if have is not None and have < need:

@@ -25,7 +25,7 @@ def _no_release_or_ledger(monkeypatch, tmp_path_factory, request):
     if not request.module.__name__.endswith("test_spend_guards"):
         monkeypatch.setattr(faces, "keep_clip", lambda url, dest, tag: None)
     monkeypatch.setenv("SPEND_LEDGER_DIR", str(tmp_path_factory.mktemp("spend")))
-    for var in ("ANTHROPIC_APPROVED_USD", "HEYGEN_APPROVED_USD", "ANTHROPIC_API_KEY"):
+    for var in ("ANTHROPIC_APPROVED_USD", "HEYGEN_APPROVED_USD", "FACE_APPROVED_CREDITS", "ANTHROPIC_API_KEY"):
         monkeypatch.delenv(var, raising=False)
     budget.reset()
     yield
