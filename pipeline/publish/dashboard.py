@@ -160,17 +160,25 @@ def episode_steps(week: str, issue: dict[str, Any] | None, owner: str, releases:
         return next((str(c.get("createdAt", ""))[:10] for c in comments if test(c)), "")
     mine = lambda c, word: (c.get("author") or {}).get("login") == owner and \
         str(c.get("body", "")).strip().lower().startswith(word)   # noqa: E731
-    rel = next((r for r in releases if str(r.get("week", "")).removesuffix("-en") == week), None)
+    # The week's own record: an episode re-rendered after a review leaves its replaced uploads in the file, and the
+    # first of those made W52 look unpublished after it went out (2026-12-28). Newest wins within the same state.
+    rank = {"public": 2, "waiting": 1}
+    mine_rel = [r for r in releases if str(r.get("week", "")).removesuffix("-en") == week
+                and r.get("status") not in ("replaced", "deleted")]
+    rel = max(reversed(mine_rel), key=lambda r: rank.get(str(r.get("status")), 0), default=None)
     done = [("Script ready for review", str((issue or {}).get("createdAt", ""))[:10] if issue else ""),
             ("Script approved", first(lambda c: mine(c, "approve"))),
             ("Episode and Shorts rendered", first(lambda c: "Episode ready to check" in str(c.get("body", "")))),
             ("Publish approved", first(lambda c: mine(c, "publish"))),
             ("Scheduled on YouTube", str((rel or {}).get("release_at", ""))[:10]),
             ("Public", str((rel or {}).get("at", ""))[:10] if (rel or {}).get("status") == "public" else "")]
+    # A step with no signal of its own is done once a later one is: approvals also come by chat, not only on GitHub.
+    # A release date is a plan until the videos are approved, so only a public episode proves the earlier steps.
+    last = len(done) - 1 if done[-1][1] else max((i for i, (_, when) in enumerate(done[:4]) if when), default=-1)
     rows, nxt = [], False
-    for step, when in done:
-        status = "done" if when else ("waiting" if nxt else "next")
-        nxt = nxt or not when
+    for i, (step, when) in enumerate(done):
+        status = "done" if when or i < last else ("waiting" if nxt else "next")
+        nxt = nxt or status == "next"
         rows.append({"week": week, "step": step, "status": status, "date": when,
                      "link": (issue or {}).get("url", "") if step != "Public" or not rel
                      else f"https://youtu.be/{rel.get('video_id', '')}"})

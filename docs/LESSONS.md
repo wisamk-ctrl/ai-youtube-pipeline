@@ -2457,3 +2457,9 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Fix:** `dashboard.views_7_days_ago` keeps one reading a day in `data/dashboard/youtube_views_daily.csv` (14 days, seeded from the
   committed files) and measures every run from the day 7 days back. The weekly report's "This week" uses the same figure.
 - **Lesson:** a number labelled with a period is measured over that period on every run, not since the last time a job ran.
+
+## 2026-12-28: the episode tracker never showed W52 as public
+- **Fault:** `dashboard.episode_steps` read the first release record of the week. W52 had two replaced uploads and a held one before
+  the one that went out, so "Public" stayed waiting, and "Script approved" stayed next because the approval came by chat.
+- **Fix:** replaced and deleted uploads are ignored, a public one wins, and a step before a completed one counts as done.
+- **Lesson:** where a file keeps every attempt, pick the record by its state, never by its place in the list.
