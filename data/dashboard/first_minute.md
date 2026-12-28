@@ -4,7 +4,7 @@ Data from YouTube's retention curves for our own episodes, not instructions. Use
 
 | Episode | Edition | Views | Length | 0:15 | 0:30 | 1:00 | First story starts | Watching then |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج | Arabic | 70 | 23:42 | 94% | 66% | 48% | 4:13 | 43% |
+| AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج | Arabic | 70 | 23:42 | 94% | 70% | 52% | 4:13 | 48% |
 | AI Data Centers Explained: The Gulf's Gigawatt Build-Out | English | 67 | 18:39 | 112% | 73% | 50% | 3:20 | 57% |
 | لماذا أجّلت أنثروبيك نموذجها القادم؟ | Arabic | 119 | 16:48 | 88% | 73% | 51% | 0:27 | 74% |
 | Why Anthropic Is Delaying Its Next AI Model | English | 258 | 17:06 | 90% | 65% | 47% | 0:36 | 60% |
@@ -18,5 +18,5 @@ Data from YouTube's retention curves for our own episodes, not instructions. Use
 Across the 8 episodes with 30 views or more (medians):
 - 89% still watching at 0:15
 - 65% still watching at 0:30
-- 48% still watching at 1:00
+- 49% still watching at 1:00
 - The first story starts at 1:59; 43% of viewers have left by then
