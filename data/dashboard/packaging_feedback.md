@@ -12,10 +12,10 @@ Drew the most:
 - Neel Nanda Quits Google DeepMind (99)
 
 Drew the least:
-- Congress Curbs AI Chip Exports (23)
 - OpenAI Halts AI Agent Experiment (22)
 - أبوظبي: تطبيق «تم» يضيف GovIQ (17)
 - Mira Lab: Testing Government Agents in Public (16)
+- Abu Dhabi's TAMM Gets GovIQ (4)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
 Watched furthest (average share viewed):
@@ -26,7 +26,7 @@ Watched furthest (average share viewed):
 ## Episodes (10 with retention data)
 
 - Why Anthropic Is Delaying Its Next AI Model: 258 views, 24% viewed on average, +1 subscribers
-- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 170 views, 32% viewed on average, +1 subscribers
+- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 171 views, 32% viewed on average, +1 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 139 views, 23% viewed on average, +0 subscribers
 - لماذا أجّلت أنثروبيك نموذجها القادم؟: 119 views, 17% viewed on average, +0 subscribers
 - AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 70 views, 40% viewed on average, +0 subscribers
