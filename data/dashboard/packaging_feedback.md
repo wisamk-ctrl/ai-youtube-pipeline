@@ -13,7 +13,7 @@ Drew the most:
 
 Drew the least:
 - OpenAI Halts AI Agent Experiment (22)
-- أبوظبي: تطبيق «تم» يضيف GovIQ (17)
+- أبوظبي: تطبيق «تم» يضيف GovIQ (20)
 - Mira Lab: Testing Government Agents in Public (16)
 - Abu Dhabi's TAMM Gets GovIQ (4)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
