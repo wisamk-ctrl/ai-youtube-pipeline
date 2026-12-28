@@ -3462,8 +3462,8 @@
     "id": "2026-12-11-gitex-wrap-en#3",
     "week": "2026-12-11-gitex-wrap-en",
     "lang": "en",
-    "file": "2026-12-11-gitex-wrap-en-short-03.mp4",
-    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap-en/2026-12-11-gitex-wrap-en-short-03.mp4",
+    "file": "2026-12-11-gitex-wrap-en-short-03-calm.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap-en/2026-12-11-gitex-wrap-en-short-03-calm.mp4",
     "title": "Abu Dhabi's TAMM Gets GovIQ",
     "due": "2026-12-24T15:00:00Z",
     "question": "Should a government app reach out before you ask?",
@@ -3481,16 +3481,12 @@
     },
     "posts": {
       "youtube": {
-        "status": "posted",
-        "attempts": 1,
-        "at": "2026-12-27T00:43:47Z",
-        "url": "https://youtube.com/shorts/8HVI8NXm7hI",
-        "cover": "set",
-        "playlists": [
-          "AI news Shorts",
-          "AI in the Gulf"
-        ],
-        "first_comment": "Ugx_16N8khX9gsLJPWh4AaABAg"
+        "status": "queued",
+        "first_post": {
+          "at": "2026-12-27T00:43:47Z",
+          "url": "https://youtube.com/shorts/8HVI8NXm7hI"
+        },
+        "note": "repost (founder 2026-12-28): voiced again in the calmer voice; the first upload goes private"
       },
       "instagram": {
         "status": "posted",
