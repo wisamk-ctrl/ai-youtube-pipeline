@@ -2457,3 +2457,17 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Fix:** `dashboard.views_7_days_ago` keeps one reading a day in `data/dashboard/youtube_views_daily.csv` (14 days, seeded from the
   committed files) and measures every run from the day 7 days back. The weekly report's "This week" uses the same figure.
 - **Lesson:** a number labelled with a period is measured over that period on every run, not since the last time a job ran.
+
+## 2026-12-28: far cranes in a Blender clip read as toys
+- **What was wrong:** in the first still of `construction-cranes-dusk` the two cranes far behind the hook had plain blocks for
+  counterweights and cabs, and streaky clouds. Even out of focus they looked like a model.
+- **Fix:** stacked uneven slabs with gaps, a glazed cab with a dim warm interior, softer clouds. It cost no render time.
+- **Lesson:** blur hides surface detail, not shape. Build the real outline of anything the viewer knows, however far back it stands.
+
+## 2026-12-28: a frame looked different depending on where its render batch started
+- **What was wrong:** `confidential-file-drawer` stored positions only for the frames of the current run plus three either side, to save
+  time. Frame 142 rendered alone differed from the same frame rendered from 133 or 140 (0.1 of 255 on average, up to 118 on thin
+  edges). The final render works in sections of 15 frames, so neighbouring sections would not have matched exactly.
+- **Fix:** positions are stored for the whole loop in every run, as in the other clips. The same frame is now identical either way.
+- **Lesson:** before a clip goes to the repository, render one frame alone and compare it with the motion test: anything but zero
+  needs a cause, however small it looks.
