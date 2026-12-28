@@ -1,0 +1,34 @@
+{
+  "slug": "pitch-room-panel",
+  "key": "room where startup founders pitch to a panel",
+  "says": "The room is ready for the next pitch; nobody has come on stage yet.",
+  "topics": [
+    "startup pitches",
+    "accelerators and demo days",
+    "judging panels",
+    "founders looking for funding",
+    "startup competitions",
+    "presenting an idea or a prototype"
+  ],
+  "avoid": "A line that says founders, judges or an audience are seen, speaking or applauding (nobody is shown); a named accelerator, contest, investor or TV show presented as if this were its room (all of it is invented); a line about what the score sheet, name cards or slides say, or a figure read from the chart (the marks are plain strokes); a line about a recording studio, a podcast or a concert.",
+  "also": [
+    "empty stage with a spotlight before a presentation",
+    "judges' table with microphones and score sheets",
+    "microphone on a panel table"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 160,
+  "sec_per_frame_1080_note": "Measured 2026-12-27, frame 94, --threads 4, one render at a time under the shared lock.",
+  "version": 1,
+  "colours": [
+    "dark stained ash",
+    "worn dark grey enamel and nickel",
+    "grey-cream paper",
+    "one warm spotlight",
+    "cool blue-grey dusk",
+    "brass (the near microphone's ring only)"
+  ]
+}

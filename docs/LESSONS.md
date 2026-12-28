@@ -2419,3 +2419,12 @@ Merged together for one review, two faults appeared that no single branch had.
   is then about 18, mostly the tag's own swing.
 - **Lesson:** anything unseen that throws a shadow in a clip is a graded sheet, never a solid shape. Check small near objects tile
   by tile: the whole-frame average did not show this.
+
+## 2026-12-28: two small motions in Blender clips were too fast for 30 frames a second
+- **What was wrong:** in `steel-shield-test` the shield shook with a cycle of about 6 frames after each hit. The steps
+  between frames went large, small, large, and it looked like a stutter. In `pitch-room-panel` the water's ripples had cycles of
+  10 and 7 frames, so the window's bright reflection broke into new rings on almost every frame and flickered.
+- **Fix:** the shake has a cycle of about 14 frames and a softened start; the ripples have cycles of 33 and 23 frames and are a twelfth of the height.
+- **Lesson:** a shake needs about 12 frames or more per cycle and a start that eases in. Ripples under a bright reflection need
+  20 or more, and a height of a few hundredths of a millimetre. Look at neighbouring frames of water and glass close up: the
+  whole-frame average hid both faults.
