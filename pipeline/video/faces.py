@@ -34,7 +34,8 @@ log = logging.getLogger(__name__)
 BASE = "https://api.heygen.com"
 ROOT = Path(__file__).resolve().parents[2]
 SHARED_TAG = "voice-shared"     # the face clips every episode can use (2026-12-11)
-FACE_FORMAT = "1080p|auto"      # what make_face asks for (resolution, aspect ratio): another format is another clip
+HD = "1080p"
+FACE_FORMAT = f"{HD}|auto"      # resolution and aspect ratio of a clip in the shared store: another format is another clip
 
 
 class WalletShort(RuntimeError):
@@ -50,25 +51,36 @@ def balance(key: str, http=requests) -> float | None:
     return float(w["remaining_balance"]) if w.get("currency") == "usd" and w.get("remaining_balance") is not None else None
 
 
-def cost(seconds: float, cfg: dict[str, Any]) -> float:
-    return seconds * float(cfg["video"]["heygen"].get("face_usd_per_second", 0.10))
+def resolution(cfg: dict[str, Any], week: str | None) -> str:
+    """The size a NEW face clip is bought in (founder 2026-12-28, after a side-by-side test): `face_resolution` (2k) for a
+    full episode, 1080p for a Short, where nobody sees the difference. A clip already bought is kept at its own size."""
+    if not week or "-brk-" in week or "-short-" in week:
+        return HD
+    return str(cfg["video"]["heygen"].get("face_resolution") or HD)
+
+
+def cost(seconds: float, cfg: dict[str, Any], week: str | None = None) -> float:
+    """What new face clips cost: at the 1080p price, or for a `week` that buys 2K at the 2K price."""
+    h = cfg["video"]["heygen"]
+    hd = float(h.get("face_usd_per_second", 0.10))
+    return seconds * (hd if resolution(cfg, week) == HD else float(h.get("face_usd_per_second_2k", hd * 1.45)))
 
 
 def make_face(image_url: str, audio_url: str, key: str, http=requests, sleep: Callable[[float], None] = time.sleep,
               wait_s: int = 1800, every_s: int = 20, engine: str | None = None, usd: float | None = None,
-              motion: str | None = None) -> str:
+              motion: str | None = None, size: str = HD) -> str:
     """One face clip: the still picture speaking the sound file. Returns the finished clip's link.
     `engine` names HeyGen's model (heygen-avatar-6); left out, HeyGen uses Avatar IV. `usd` is the clip's expected
     price, counted against the run's HeyGen cap (face_week counts it itself before calling). `motion` is HeyGen's
-    motion_prompt: how the presenter moves (motion_notes)."""
+    motion_prompt: how the presenter moves (motion_notes). `size` is 1080p or 2k (resolution)."""
     spend.guard("HeyGen face clip")
     from pipeline import budget
     budget.heygen_spend(usd or 0.0, "HeyGen face clip")
     h = {"X-Api-Key": key, "Accept": "application/json"}
-    once = "face-" + hashlib.sha256(f"{image_url}|{audio_url}{'|' + engine if engine else ''}{'|' + motion if motion else ''}".encode("utf-8")).hexdigest()[:40]
+    once = "face-" + hashlib.sha256(f"{image_url}|{audio_url}{'|' + engine if engine else ''}{'|' + motion if motion else ''}{'|' + size if size != HD else ''}".encode("utf-8")).hexdigest()[:40]
     r = http.post(f"{BASE}/v3/videos", timeout=120, headers={**h, "Content-Type": "application/json", "Idempotency-Key": once},
                   json={"type": "image", "image": {"type": "url", "url": image_url}, "audio_url": audio_url,
-                        "resolution": "1080p", "aspect_ratio": "auto", "title": "AI This Week face clip",
+                        "resolution": size, "aspect_ratio": "auto", "title": "AI This Week face clip",
                         **({"engine": {"type": engine}} if engine else {}),
                         **({"motion_prompt": motion} if motion else {})})
     if r.status_code != 200:
@@ -134,7 +146,7 @@ def picture_id(cfg: dict[str, Any], root: Path | None = None) -> str | None:
     return hashlib.sha256(f.read_bytes()).hexdigest()[:16]
 
 
-def shared_key(entry: dict[str, Any], image: str, engine: str | None, picture: str | None) -> str | None:
+def shared_key(entry: dict[str, Any], image: str, engine: str | None, picture: str | None, size: str = HD) -> str | None:
     """A face clip across episodes: the weekly key (text_sha, picture link, engine) plus the picture's bytes, the voice
     that spoke the line and the clip format. None when any of them is unknown (a line voiced before 2026-12-11 names
     no voice): such a line is never shared. text_sha is taken from the text sent to the voice, after the
@@ -142,8 +154,19 @@ def shared_key(entry: dict[str, Any], image: str, engine: str | None, picture: s
     vs, sha = entry.get("voice_sig"), entry.get("text_sha")
     if not (vs and sha and picture):
         return None
-    what = f"{face_key(entry, image, engine)}|{picture}|{vs}|{FACE_FORMAT}"
+    what = f"{face_key(entry, image, engine)}|{picture}|{vs}|{size}|auto"
     return hashlib.sha256(what.encode("utf-8")).hexdigest()[:20]
+
+
+def shared_clip(entry: dict[str, Any], image: str, engine: str | None, picture: str | None,
+                shared: dict[str, Any]) -> dict[str, Any] | None:
+    """The line's clip in the shared store, the sharper one first. A 1080p clip already paid for is used before a 2K one
+    is bought (founder 2026-12-09, "never pay twice")."""
+    for size in ("2k", HD):
+        s = shared.get(shared_key(entry, image, engine, picture, size) or "")
+        if isinstance(s, dict) and s.get("video") and s.get("audio"):
+            return s
+    return None
 
 
 def adopt_shared(data: dict[str, Any], chunks: list[dict[str, Any]], image: str, engine: str | None,
@@ -155,9 +178,8 @@ def adopt_shared(data: dict[str, Any], chunks: list[dict[str, Any]], image: str,
         e = data.get(c["id"])
         if c["role"] != "face" or not isinstance(e, dict):
             continue
-        sk = shared_key(e, image, engine, picture)
-        s = shared.get(sk) if sk else None
-        if not isinstance(s, dict) or not s.get("video") or not s.get("audio"):
+        s = shared_clip(e, image, engine, picture, shared)
+        if not s:
             continue
         if e.get("audio") == s["audio"] and e.get("video") == s["video"]:
             continue
@@ -238,7 +260,7 @@ def pending_seconds(entries: dict[str, dict[str, Any]], chunks: list[dict[str, A
             continue
         if face_key(e, image, h.get("face_engine")) in st:
             continue
-        if shared_key(e, image, h.get("face_engine") or None, picture) in sh:
+        if shared_clip(e, image, h.get("face_engine") or None, picture, sh):
             continue
         if e.get("video") and str(e.get("video_at") or "9") >= oldest:
             continue
@@ -301,8 +323,9 @@ def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], ra
             e = data.get(c["id"])
             if c["role"] != "face" or not isinstance(e, dict):
                 continue
-            sk, fk = shared_key(e, image, engine, picture), face_key(e, image, engine)
+            fk = face_key(e, image, engine)
             held = st.get(fk) or {}
+            sk = shared_key(e, image, engine, picture, str(held.get("size") or HD))
             # only a clip known to be made from this very audio (recorded at purchase since 2026-12-11)
             if not sk or sk in sh or held.get("video") != e.get("video") or not e.get("audio") \
                     or held.get("audio") != e["audio"]:
@@ -356,17 +379,19 @@ def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], ra
         if local.on():
             secs = sum(float(data[i].get("duration") or 0) for i in todo)
             local.needs_purchase(f"{len(todo)} HeyGen face clip(s) ({', '.join(todo)}, about {secs:.0f} s, "
-                                 f"${cost(secs, cfg):.2f})", voice.parent.name)
+                                 f"${cost(secs, cfg, voice.parent.name):.2f})", voice.parent.name)
         raise RuntimeError("HEYGEN_API_KEY is not set: the face clips cannot be made automatically")
-    need = cost(sum(float(data[i].get("duration") or 0) for i in todo), cfg) * float(h.get("face_budget_margin", 1.25))
+    week = voice.parent.name
+    size = resolution(cfg, week)
+    need = cost(sum(float(data[i].get("duration") or 0) for i in todo), cfg, week) * float(h.get("face_budget_margin", 1.25))
     have = balance_fn(key)
     if have is not None and have < need:
         raise WalletShort(f"HeyGen's API wallet holds ${have:.2f}; the {len(todo)} face clips need about ${need:.2f}. "
                           "Top it up at app.heygen.com (API), or make the face clips from chat.")
-    made, how = [], {"engine": engine} if engine else {}
+    made, how = [], {**({"engine": engine} if engine else {}), **({"size": size} if size != HD else {})}
     for i in todo:
         secs = float(data[i].get("duration") or 0)
-        budget.heygen_spend(cost(secs, cfg), f"the face clip {i}")
+        budget.heygen_spend(cost(secs, cfg, week), f"the face clip {i}")
         url = make_fn(image, data[i]["audio"], key, **how,
                       **({"motion": data[i]["motion"]} if data[i].get("motion") else {}))
         fk = face_key(data[i], image, engine)
@@ -374,6 +399,7 @@ def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], ra
         data[i].update(video=kept or url, video_at=stamp)
         if kept:
             st[fk] = {"video": kept, "at": stamp, "text_sha": data[i].get("text_sha"), "seconds": secs,
+                      **({"size": size} if size != HD else {}),
                       "audio": data[i]["audio"]}   # what the lips follow: a shared copy needs this very audio
         save()   # paid: keep it
         made.append(i)
