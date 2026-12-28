@@ -2494,3 +2494,11 @@ Merged together for one review, two faults appeared that no single branch had.
   the one that went out, so "Public" stayed waiting, and "Script approved" stayed next because the approval came by chat.
 - **Fix:** replaced and deleted uploads are ignored, a public one wins, and a step before a completed one counts as done.
 - **Lesson:** where a file keeps every attempt, pick the record by its state, never by its place in the list.
+
+## 2026-12-28: face clips are paid from the HeyGen plan's unused credits
+- **What was wrong:** the Pro plan's 1,000 credits a month sat almost unused while every face clip came out of the prepaid API wallet,
+  which had fallen to $4.91, too little for one episode. The API key cannot spend plan credits; the connector in a Claude session can.
+- **Fix:** the render orders its clips on the branch `face-orders`, a scheduled Claude task makes them, and the render picks them up
+  (`pipeline/video/face_orders.py`, `docs/FACE_ORDERS.md`). The wallet pays only for what is not delivered. Tested 28 Dec: the task
+  made a 5.5 s 2K clip with nobody there, for 5 credits, and the API key could read it.
+- **Lesson:** before topping up a balance, check whether something already paid for each month covers the same work.
