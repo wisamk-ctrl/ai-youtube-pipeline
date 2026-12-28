@@ -2471,3 +2471,13 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Fix:** positions are stored for the whole loop in every run, as in the other clips. The same frame is now identical either way.
 - **Lesson:** before a clip goes to the repository, render one frame alone and compare it with the motion test: anything but zero
   needs a cause, however small it looks.
+
+## 2026-12-28: two backup HeyGen routes still called an API that ended on 31 October
+- **What was wrong:** phase `video` (the whole script as one avatar video), phase `import` by HeyGen video ID and `heygen-assets` called
+  HeyGen's v1 and v2 endpoints. The weekly voice-first route was already on v3, so nothing showed it. The note beside `face_engine`
+  said to remove the line to go back to Avatar IV; from 1 Jan 2027 that would give Avatar 6.
+- **Fix:** all three use v3. Phase `video` sends one "studio" video and names its engine (`full_render_engine: avatar_iii`, the cheapest).
+  A photo look renders at 1080p, because HeyGen allows 4K only for filmed avatars on Avatar III. `tests/test_heygen_v3.py` fails if
+  a retired endpoint comes back. Checked against HeyGen's documentation, not with a paid render.
+- **Lesson:** a route nobody uses breaks silently. When a provider announces an end date, search the whole repository for the old
+  address, and always name the engine or model: a default can change, and the price with it.
