@@ -1,0 +1,31 @@
+{
+  "slug": "data-centre-cooling-fans",
+  "key": "industrial cooling fans outside a data center, cooling units",
+  "says": "The heat of AI has to go somewhere: up through these fans, day and night.",
+  "topics": [
+    "data centre cooling, heat and power use",
+    "water and energy cost of AI",
+    "data centres and cloud infrastructure",
+    "running costs of AI services",
+    "heat limits on new data centres"
+  ],
+  "avoid": "A named company, country or site shown as if this were its roof (invented equipment); a line about an outage, a fault or overheating (everything runs normally); a line about liquid cooling inside servers, chips or racks (none is seen); a line about steam or cooling towers (these are dry, air-cooled machines); a line about workers (nobody is there); a count, a power figure or a water figure.",
+  "also": [
+    "chiller fans spinning on a rooftop",
+    "industrial fan turning behind wire guard",
+    "rooftop air conditioning units at dusk"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 154,
+  "sec_per_frame_1080_note": "Measured 2026-12-28, frame 100, --threads 4, renders taking turns on the shared 4-core machine.",
+  "version": 1,
+  "colours": [
+    "pale grey enamel with dust and dried-rain marks, galvanised steel",
+    "slate blue overcast sky at blue hour",
+    "one warm service lamp",
+    "brass (the ball valve in the water line only)"
+  ]
+}

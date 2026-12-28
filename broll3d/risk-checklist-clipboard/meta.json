@@ -1,0 +1,32 @@
+{
+  "slug": "risk-checklist-clipboard",
+  "key": "risk assessment checklist on a clipboard, audit",
+  "says": "The checks are being worked through one by one: some boxes are ticked, the next one is still open.",
+  "topics": [
+    "AI risk assessments",
+    "audits and compliance checks",
+    "regulation and conformity checks",
+    "safety checklists before a release",
+    "paperwork and documentation duties"
+  ],
+  "avoid": "A line about a person ticking, signing or reading (nobody is in the picture and nothing is written during the clip); a line that says every check is passed, or that one has failed (eight boxes are ticked, the rest are empty); a count of checks; a named law, regulator, auditor or company shown as if this were its form (no word can be read); a line about software dashboards or digital forms only.",
+  "also": [
+    "checklist with ticked boxes, close-up",
+    "clipboard with a paper form",
+    "stack of bound reports with index tabs"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 169,
+  "sec_per_frame_1080_note": "Measured 2026-12-28, frame 85, --threads 4, under the shared lock. A near-identical version took 106 s at 48 samples.",
+  "version": 1,
+  "colours": [
+    "dark brown hardboard, rubbed pale at the edges",
+    "off-white office paper, blue-black pen ticks",
+    "pressed steel (the clip)",
+    "brass (the clip's roller only)",
+    "green-black desk, grey-green shelving, kraft boxes"
+  ]
+}

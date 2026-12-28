@@ -2503,3 +2503,11 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Founder:** "I want to be asked for now". A scheduled task that spent credits by itself was built, tested and not switched on.
 - **Lesson:** before topping up a balance, check whether something already paid for each month covers the same work. And offer a
   spend that repeats as ask-first; automatic is the founder's choice to make, not the default.
+
+## 2026-12-28: a turning fan sets off the jump check, and that is not a fault
+- **What happened:** the motion check of `data-centre-cooling-fans` flagged 91 jumps in small areas, far more than any clip before it.
+- **Why:** each blade crosses the same spot every sixth frame. The flags came at exactly that rhythm and only on the fans.
+- **Lesson:** for turning parts, look at the spacing of the flagged frames first. Then measure the still parts separately (here at most
+  1.6 of 255, fins included) and follow one blade over six frames to see that it turns forward.
+- **Also:** a loose cloth strip on the fan guard read as a stray wire, and coarse glossy hammer paint on `emergency-stop-button` read as
+  crumpled foil. Both looked right in the plan and wrong in the picture.
