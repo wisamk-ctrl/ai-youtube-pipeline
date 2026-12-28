@@ -4991,20 +4991,20 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: Instagram leads with ar: waits for that version until Sun 13:06 UTC"
+        "note": "waits: Instagram leads with ar: waits for that version until Mon 13:30 UTC"
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: Facebook leads with ar: waits for that version until Sun 13:06 UTC"
+        "note": "waits: Facebook leads with ar: waits for that version until Mon 13:30 UTC"
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok slot Sun 13:00 UTC"
+        "note": "waits: tiktok slot Mon 13:00 UTC"
       },
       "linkedin": {
         "status": "queued"
       }
     },
-    "held": "2026-12-11-gitex-wrap-en#3 went out Sun 00:43 UTC; one clip per 20 h"
+    "held": "2026-12-11-gitex-wrap#3 went out Mon 00:45 UTC; one clip per 20 h"
   }
 ]
