@@ -4288,7 +4288,7 @@
     },
     "after": "2026-12-12-brk-oracle-ai-spending-openai-en#1",
     "after_minutes": 0,
-    "held": "2026-12-11-gitex-wrap#3 went out Mon 00:45 UTC; one clip per 20 h"
+    "held": "2026-12-28-brk-megaspeed-nvidia-charges-en#1 went out Mon 21:26 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-12-brk-copilot-data-deadline-ar#1",
@@ -4336,7 +4336,7 @@
     },
     "after": "2026-12-12-brk-copilot-data-deadline-en#1",
     "after_minutes": 0,
-    "held": "2026-12-11-gitex-wrap#3 went out Mon 00:45 UTC; one clip per 20 h"
+    "held": "2026-12-28-brk-megaspeed-nvidia-charges-en#1 went out Mon 21:26 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-13-brk-ai-safety-insiders-lawmakers-ar#1",
@@ -4384,7 +4384,7 @@
     },
     "after": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",
     "after_minutes": 0,
-    "held": "2026-12-11-gitex-wrap#3 went out Mon 00:45 UTC; one clip per 20 h"
+    "held": "2026-12-28-brk-megaspeed-nvidia-charges-en#1 went out Mon 21:26 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-16-brk-google-gemini-titanium-en#1",
@@ -5032,7 +5032,7 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-11-gitex-wrap#3 went out Mon 00:45 UTC; one clip per 20 h"
+    "held": "2026-12-28-brk-megaspeed-nvidia-charges-en#1 went out Mon 21:26 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-28-brk-gemini-encryption-safeguards-en#1",
@@ -5063,11 +5063,11 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: Instagram leads with ar: waits for that version until Mon 20:55 UTC"
+        "note": "waits: instagram posted 2026-12-27-brk-blackboard-platform-offline-en#1 at Mon 14:28 UTC; 10 h apart"
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: Facebook leads with ar: waits for that version until Mon 20:55 UTC"
+        "note": "waits: facebook posted 2026-12-27-brk-blackboard-platform-offline-en#1 at Mon 16:27 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -5081,7 +5081,7 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-11-gitex-wrap#3 went out Mon 00:45 UTC; one clip per 20 h"
+    "held": "2026-12-28-brk-megaspeed-nvidia-charges-en#1 went out Mon 21:26 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-28-brk-megaspeed-nvidia-charges-en#1",
@@ -5108,7 +5108,17 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-28T21:26:09Z",
+        "url": "https://youtube.com/shorts/o_SsRcU5M1A",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Chips and data centres"
+        ],
+        "first_comment": "UgzZG86gFaofjhw4V2t4AaABAg"
       },
       "instagram": {
         "status": "queued",
@@ -5127,9 +5137,13 @@
         "url": "https://tiktok.com/@aithisweek/video/7724346174580346164"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-28T21:26:09Z",
+        "post": "urn:li:ugcPost:7543427198569832448",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543427198569832448",
+        "cover": "set"
       }
-    },
-    "held": "2026-12-11-gitex-wrap#3 went out Mon 00:45 UTC; one clip per 20 h"
+    }
   }
 ]
