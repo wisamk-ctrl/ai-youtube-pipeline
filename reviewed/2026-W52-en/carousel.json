@@ -2,13 +2,13 @@
  "cover": "Chips, models, campuses: who controls your AI?",
  "question": "Global cloud, a lab's invite list or a local campus: where would your company run AI?",
  "close": "Watch the full AI This Week episode for all seven stories.",
- "post": "331 US representatives voted for a chip bill. None voted against. Gulf data centers run on those chips.\nTrump says he'll sign a law making top AI chips prove where they are.\nAnthropic routes some sensitive requests to an older model; OpenAI's Voyager is invite-only.\nHUMAIN plans its first Saudi AI campus in the first quarter of 2027, up to 250 megawatts in phases, the company says.\nGlobal cloud, a lab's invite list or a local campus: where would your company run AI?",
+ "post": "331 US representatives voted for a chip bill. None voted against. Gulf data centers run on those chips.\nTrump says he won't sign the bill but will let it become law. It makes top AI chips prove where they are.\nAnthropic routes some sensitive requests to an older model; OpenAI's Voyager is invite-only.\nHUMAIN plans its first Saudi AI campus in the first quarter of 2027, up to 250 megawatts in phases, the company says.\nGlobal cloud, a lab's invite list or a local campus: where would your company run AI?",
  "stories": [
   {
    "headline": "US law would make AI chips prove where they are",
    "number": "35,000",
    "number_label": "Max NVIDIA chips approved each: G42, HUMAIN",
-   "what": "Trump says he will sign a bill, backed by 331 House members with none against, making top AI chips prove where they are and adding remote-access licenses.",
+   "what": "Trump says he won't sign the bill but will let it become law. It makes top AI chips prove where they are and adds remote-access licenses. 331 House members backed it, none against.",
    "why": "Per Al Jazeera, a chip sale could turn from a one-off deal into a months-long relationship. Maximum civil penalties rise to four times today's.",
    "gulf": "The show's reading: Gulf operators face site checks and licenses first, then customers renting GPUs may face more ownership paperwork."
   },
