@@ -4999,12 +4999,19 @@
         "status": "queued"
       },
       "instagram": {
-        "status": "queued",
-        "note": "waits: Instagram leads with ar: waits for that version until Mon 13:30 UTC"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-28T14:28:18Z",
+        "media_id": "18143869030634908",
+        "url": "https://www.instagram.com/reel/Dhft7VjtOk3/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18004784235103112"
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: Facebook leads with ar: waits for that version until Mon 13:30 UTC"
+        "note": "waits: facebook posted 2026-12-11-gitex-wrap-en#3 at Mon 05:29 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "queued",
@@ -5101,12 +5108,12 @@
         "note": "waits: Facebook leads with ar: waits for that version until Mon 22:54 UTC"
       },
       "tiktok": {
-        "status": "unconfirmed",
+        "status": "posted",
         "attempts": 1,
         "at": "2026-12-28T13:28:05Z",
         "via": "buffer",
-        "ref": "6b3263eb13d458eec143ebe7",
-        "error": "Buffer tiktok: post 6b3263eb13d458eec143ebe7 still sending after 120 s"
+        "buffer_id": "6b3263eb13d458eec143ebe7",
+        "url": "https://tiktok.com/@aithisweek/video/7724346174580346164"
       },
       "linkedin": {
         "status": "queued"
