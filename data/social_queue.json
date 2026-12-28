@@ -5011,5 +5011,50 @@
       }
     },
     "held": "2026-12-11-gitex-wrap#3 went out Mon 00:45 UTC; one clip per 20 h"
+  },
+  {
+    "id": "2026-12-28-brk-gemini-encryption-safeguards-en#1",
+    "week": "2026-12-28-brk-gemini-encryption-safeguards-en",
+    "lang": "en",
+    "file": "2026-12-28-brk-gemini-encryption-safeguards-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-28-brk-gemini-encryption-safeguards-en/2026-12-28-brk-gemini-encryption-safeguards-en-short-01.mp4",
+    "title": "Google Bars Gemini Codebreaking",
+    "due": "2026-12-28T08:55:08Z",
+    "question": "Would your security team trust Gemini's encryption guardrails, yes or no?",
+    "answer": "Our pick: yes, because Google says only a limited number of highly specific requests are affected.",
+    "variant": "C",
+    "cover": "2026-12-28-brk-gemini-encryption-safeguards-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-28-brk-gemini-encryption-safeguards-en/2026-12-28-brk-gemini-encryption-safeguards-en-short-01-cover.png",
+    "cover_jpg": "2026-12-28-brk-gemini-encryption-safeguards-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-28-brk-gemini-encryption-safeguards-en/2026-12-28-brk-gemini-encryption-safeguards-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your security team trust Gemini's encryption guardrails, yes or no? Answer in the comments.\n\nGoogle Bars Gemini Codebreaking\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #GoogleDeepMind #Gemini #PostQuantum",
+      "instagram": "Would your security team trust Gemini's encryption guardrails, yes or no? Answer in the comments.\n\nGoogle Bars Gemini Codebreaking\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#GoogleDeepMind #Gemini #PostQuantum #UAE #SaudiArabia",
+      "facebook": "Would your security team trust Gemini's encryption guardrails, yes or no? Answer in the comments.\n\nGoogle Bars Gemini Codebreaking\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#GoogleDeepMind #Gemini #PostQuantum",
+      "tiktok": "Would your security team trust Gemini's encryption guardrails, yes or no? Answer in the comments.\n\nGoogle Bars Gemini Codebreaking\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#GoogleDeepMind #Gemini #PostQuantum #AI #CyberSecurity",
+      "linkedin": "Google DeepMind is blocking Gemini from helping break widely used encryption. The company says it has begun rolling out safeguards on its Gemini Carbon and Neon models and will update its Generative AI Prohibited Use Policy to explicitly bar undermining cryptographic security. Defenders can still use Gemini to port code to post-quantum cryptography, though Google admits the safeguards may occasionally block legitimate requests. For Gulf organisations relying on AI tools in security work, the question is how these guardrails fit their own teams.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued",
+        "note": "waits: Instagram leads with ar: waits for that version until Mon 20:55 UTC"
+      },
+      "facebook": {
+        "status": "queued",
+        "note": "waits: Facebook leads with ar: waits for that version until Mon 20:55 UTC"
+      },
+      "tiktok": {
+        "status": "queued",
+        "note": "waits: tiktok slot Mon 13:00 UTC"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-11-gitex-wrap#3 went out Mon 00:45 UTC; one clip per 20 h"
   }
 ]
