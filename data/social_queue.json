@@ -3481,12 +3481,20 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued",
+        "status": "posted",
         "first_post": {
           "at": "2026-12-27T00:43:47Z",
           "url": "https://youtube.com/shorts/8HVI8NXm7hI"
         },
-        "note": "repost (founder 2026-12-28): voiced again in the calmer voice; the first upload goes private"
+        "attempts": 1,
+        "at": "2026-12-28T13:10:25Z",
+        "url": "https://youtube.com/shorts/j-dIujooJM8",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf"
+        ],
+        "first_comment": "UgznAqpoUIJqmZ7HSGx4AaABAg"
       },
       "instagram": {
         "status": "posted",
