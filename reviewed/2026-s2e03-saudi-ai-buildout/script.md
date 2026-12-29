@@ -4,7 +4,7 @@
 بآخر 2025، [Pause] هيوماين{HUMAIN}، الشركة الوطنية للذكاء الاصطناعي بالسعودية، قالت إنه مشروعها مع إنفيديا{NVIDIA} رح يشمل حوالي ستمية ألف شريحة. [Pause]
 [Visual: number حتى 35,000 | شريحة غطّتها الموافقات الأمريكية حتى الآن]
 والموافقات الأمريكية، بتشرين التاني 2025، غطّت لحدّ خمسة وتلاتين ألف.
-[Visual: stock GPU server racks being installed in a data center]
+[Visual: stock gloved hands slide a server into a data centre rack]
 طيب، قدّيش منهم شغّال فعلاً؟
 [Visual: stock technician checking cables in a server room]
 بآخر الحلقة، رح تعرفوا كيف تحكموا.
