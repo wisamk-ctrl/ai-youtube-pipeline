@@ -2557,3 +2557,16 @@ audited". The Arabic S2E4, S2E5 and S2E6 were uploaded that way. `score` now run
 (`run_pipeline.audit_explainer`, `tests/test_audit_explainer.py`) and only reads the script. Run it on each Arabic
 explainer before its 4K. Much of what it flags is noise: it misses figures written as Arabic words, and the second look
 does not see an article's date.
+
+## 2026-12-29: a fine pattern that slides past looks like flicker to the motion check
+- **What happened:** the rows of folder tabs in `hospital-records-shelves` measured 8.5 of 255 for there-and-back change, more than a valve
+  chain that had passed (6.3) and towards one that had really flickered (15.6).
+- **What it was:** real movement. With neighbouring frames lined up by the pattern's own shift, the figure on the tabs fell from 7.1 to 2.5.
+- **Lesson:** for stripes, tabs and rows that move across the picture, line the frames up before judging the figure, and look at three
+  neighbouring crops. The rule on travel per frame against spacing still comes first (here 0.15 of the spacing).
+
+## 2026-12-29: two everyday words in a clip's key are enough for a wrong match
+- **What happened:** "archived medical files in a hospital records room" would have answered "hospital corridor with medical staff",
+  "hospital medical records system on a monitor" and "medical data backup on a hospital server", none of which it shows.
+- **Fix:** the key became "archived patient files on shelves in a records room"; it still answers the search it was made for.
+- **Lesson:** test a new key against every stock search in the scripts, not only the past failed ones, before the clip goes to the repo.

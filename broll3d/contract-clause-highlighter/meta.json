@@ -1,0 +1,33 @@
+{
+  "slug": "contract-clause-highlighter",
+  "key": "contract clause highlighted with a marker pen",
+  "says": "One clause in this contract is the one that matters.",
+  "topics": [
+    "contract terms and small print",
+    "legal wording that can be read two ways",
+    "AI supplier and licence agreements",
+    "terms of service",
+    "legal review of documents",
+    "liability and data clauses"
+  ],
+  "avoid": "A line about a person writing, highlighting, reading or signing (nobody is in the picture and the marker lies still); a circled date, a renewal date or any date (none is shown); tracked changes or an edited draft on a screen (this is ink on paper); a red pen as the subject (there are only two short red lines); a named law, company or contract, or what the clause says (no word can be read); a signature or a seal.",
+  "also": [
+    "highlighted wording in a printed contract",
+    "marked-up contract pages in a binder clip",
+    "uncapped highlighter pen on a legal document"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 162,
+  "sec_per_frame_1080_note": "Measured 2026-12-29, frame 84, --threads 4, under the shared lock.",
+  "version": 1,
+  "colours": [
+    "cream paper, black print",
+    "amber gold (the highlighter ink and the felt it came from, nothing else)",
+    "dark green-grey marker, black clip",
+    "low warm sun in soft bars, dark brown and navy office behind",
+    "two short red pen lines"
+  ]
+}

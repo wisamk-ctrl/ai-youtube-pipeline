@@ -1,0 +1,32 @@
+{
+  "slug": "call-centre-headset",
+  "key": "customer service headset on a call centre desk",
+  "says": "A call comes in at an empty desk: the amber lamp pulses beside the hanging headset and the screen changes to an incoming-call card.",
+  "topics": [
+    "customer service and support",
+    "call centres and AI",
+    "phone agents and voice assistants",
+    "jobs that AI may change",
+    "incoming calls and waiting customers"
+  ],
+  "avoid": "A line that says an agent is seen talking, answering or typing (nobody is in the picture, and the call is not picked up); a named headset, phone or software maker shown as if this were its product (all of it is invented); a line about a busy or crowded call centre (the floor is empty); a line about a number, a waiting time or a score on the wall board (it shows one plain, dim line).",
+  "also": [
+    "customer service agent with a headset",
+    "customer service agents with headsets",
+    "customer care agents with headsets in a call centre"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 119,
+  "sec_per_frame_1080_note": "Measured 2026-12-29, version 2, frame 34, --threads 4, one render at a time under the shared lock.",
+  "version": 2,
+  "colours": [
+    "charcoal plastic, dark leatherette raked by a warm key",
+    "brushed steel",
+    "dark wood desk",
+    "dim blue-grey office, dull teal call card",
+    "amber-gold (the lamp only)"
+  ]
+}
