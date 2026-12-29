@@ -2536,6 +2536,17 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Fix:** `charts.py` uses `text_dir` for every text, as the other cards already did (test in `tests/test_charts.py`).
 - **Lesson:** read every row of an Arabic chart at full size before a render goes to the founder; a small frame hides this.
 
+## 2026-12-29: the rescue for a dead audio link skipped the episode's last line
+- **What happened:** S2 ep 3's English draft stopped on its sign-off. HeyGen's audio links last a week, and `_last_takes` cut every
+  other expired line from the last render's narration but left the last one out, because the closing silence follows it.
+- **Fix:** the closing silence has a known length, so the last line ends where it starts (`tests/test_last_takes.py`). Nothing is
+  voiced again: it is the take the founder heard. Lines voiced since 25 Dec are kept on the release and cannot expire.
+
+- **2026-12-29, S2 ep 3: removing one footage marker failed the render.** The episode sat at the 75% card limit, so dropping a
+  single stock line tipped it over, and only the render said so. After any edit to `[Visual]` lines, run
+  `pipeline.post.shot_gate.faults` on both editions before starting a render (settings through `apply_language(cfg, week)`).
+  Footage over a line shorter than 3 s is folded into the card before it: let one clip run over two short lines.
+
 ## 2026-12-29: the Arabic Shorts were translated word for word, and their card lines touched
 - **What the founder heard and saw** (Codex, Indian banks and Gemini encryption): openings that kept the English sentence; «كلها» said
   "killa" (Lebanese) instead of "kullha"; «فرق الحماية» said "farq" (difference) instead of "firaq" (teams); and the dots of one title
