@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28T03:19:19Z",
+ "checked": "2026-12-29T03:25:13Z",
  "identities": {
   "LinkedIn": [
    "Wissam Kishek"
@@ -21,8 +21,16 @@
   ]
  },
  "problems": [
-  "HeyGen wallet: HeyGen's API wallet holds $5.96, under the $15 floor: top it up at app.heygen.com (API)",
-  "People posts: People posts: 28 followed accounts went quiet (the Mac task may be skipping them; names folded below)",
-  "Posting queue: 2026-12-11-gitex-wrap-en#3 on facebook: approved and due since 2026-12-24T15:00:00Z, still waiting"
+  "HeyGen wallet: HeyGen's API wallet holds $4.91, under the $15 floor: top it up at app.heygen.com (API)",
+  "People posts: People posts: 35 followed accounts went quiet (the Mac task may be skipping them; names folded below)",
+  "Posting queue: 2026-12-11-gitex-wrap-en#3 on facebook: approved and due since 2026-12-24T15:00:00Z, still waiting",
+  "Posting queue: 2026-12-11-gitex-wrap-en#3 on instagram: approved and due since 2026-12-24T15:00:00Z, still waiting",
+  "Posting queue: 2026-12-11-gitex-wrap-en#3 on tiktok: approved and due since 2026-12-24T15:00:00Z, still waiting",
+  "Posting queue: 2026-12-27-brk-blackboard-platform-offline-en#1 on linkedin: approved and due since 2026-12-28T01:30:00Z, still waiting",
+  "Posting queue: 2026-12-27-brk-blackboard-platform-offline-en#1 on youtube: approved and due since 2026-12-28T01:30:00Z, still waiting",
+  "Posting queue: 2026-12-28-brk-gemini-encryption-safeguards-en#1 on facebook: approved and due since 2026-12-28T08:55:08Z, still waiting",
+  "Posting queue: 2026-12-28-brk-gemini-encryption-safeguards-en#1 on instagram: approved and due since 2026-12-28T08:55:08Z, still waiting",
+  "Posting queue: 2026-12-28-brk-gemini-encryption-safeguards-en#1 on linkedin: approved and due since 2026-12-28T08:55:08Z, still waiting",
+  "Posting queue: 2026-12-28-brk-gemini-encryption-safeguards-en#1 on youtube: approved and due since 2026-12-28T08:55:08Z, still waiting"
  ]
 }
