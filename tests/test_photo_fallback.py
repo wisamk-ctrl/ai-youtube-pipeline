@@ -282,3 +282,16 @@ def test_a_person_without_an_approved_photo_is_a_name_card_and_nothing_is_search
     clips, credits = visual_assets.build(shots, [], {"language": lang, "visuals": {"width": 320, "height": 180, "fps": 25}}, out)
     assert pages == [card] and asked == [] and credits == []
     assert vc.photo_fallback(vc.records(shots, clips, [])[0]) == "card"
+
+
+def test_a_company_with_a_small_word_in_its_name_keeps_the_whole_name():
+    """Founder 2026-12-29: the Indian banks Short showed «State Bank» and «Bank» for State Bank of India and Bank of
+    Maharashtra, because the name was cut at "of"."""
+    card = lambda subject: visual_assets.photo_card_text(subject, "en")[0]
+    assert card("State Bank of India headquarters") == "State Bank of India"
+    assert card("Bank of Maharashtra headquarters") == "Bank of Maharashtra"
+    assert card("The Economist offices") == "The Economist"
+    assert card("Procter and Gamble head office") == "Procter and Gamble"
+    assert card("OpenAI office in London") == "OpenAI" and card("the headquarters of OpenAI") == ""
+    # an Arabic episode's label is what the card says
+    assert visual_assets.photo_card_text("Bank of Maharashtra headquarters | بنك ماهاراشترا", "ar")[0] == "بنك ماهاراشترا"

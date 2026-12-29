@@ -630,11 +630,13 @@ def photo_card_text(payload: str, lang: str, arabic_names: dict[str, str] | None
         who, role = ("" if ARABIC.search(who) else who), ("" if ARABIC.search(role) else role)
     named = "" if subject.startswith("File:") else subject
     if named and is_place(named):
-        words = []
+        words, small = [], {"the", "of", "and"}   # part of a name: «State Bank of India» (founder 2026-12-29)
         for x in named.split():
-            if x.strip(",.").lower() in _GENERIC:
+            if x.strip(",.").lower() in _GENERIC - small:
                 break
             words.append(x)
+        if all(x.lower() in small for x in words):   # "the headquarters of OpenAI" names nobody before its place word
+            words = []
         company = " ".join(words).strip(" ,")
         if lang != "en":
             company = next((ar for latin, ar in (arabic_names or {}).items() if latin.lower() == company.lower()), company)
