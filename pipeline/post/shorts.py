@@ -34,7 +34,7 @@ from typing import Any
 
 from pipeline.language import ui
 from pipeline.post.theme import HOUSE, Theme
-from pipeline.post.visual_assets import DISPLAY, GOLD, MONO, NAVY, SAND, TEXT, _fonts
+from pipeline.post.visual_assets import DISPLAY, GOLD, MONO, NAVY, SAND, TEXT, _fonts, leading
 from pipeline.script_format import MARKER_RE, caption_text, spoken_text, spoken_words
 
 log = logging.getLogger(__name__)
@@ -204,7 +204,7 @@ def title_html(title: str, variant: dict[str, Any], band: int, theme: Theme | No
     return f"""<!doctype html><html lang="ar"><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{W}px;height:{H}px;background:transparent;overflow:hidden}}
 .t{{position:absolute;left:70px;right:70px;top:{band * variant['title_top']:.0f}px;text-align:center}}
-.p{{display:inline-block;font:800 {size}px/1.08 {DISPLAY};letter-spacing:-.03em;color:{variant['color']};background:{variant['pill']};
+.p{{display:inline-block;font:800 {size}px/{leading(title, 1.08)} {DISPLAY};letter-spacing:-.03em;color:{variant['color']};background:{variant['pill']};
 padding:.12em .45em .22em;border-radius:.35em;text-shadow:{'none' if (theme or HOUSE).light else '0 4px 18px rgba(0,0,0,.45)'}}}
 .bar{{width:150px;height:12px;margin:34px auto 0;background:{variant['bar']};border-radius:9px}}
 .show{{position:absolute;top:70px;left:0;right:0;text-align:center;font:700 28px {MONO};letter-spacing:.14em;text-transform:uppercase;color:{SAND}}}
@@ -243,7 +243,7 @@ html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;background:transpar
 .n{{font:800 78px/1 {DISPLAY};letter-spacing:-.03em;color:{SAND}}}
 .b{{font:700 38px {TEXT};color:{NAVY};background:{GOLD};padding:.26em .8em .32em}}
 .say{{position:absolute;left:72px;right:150px;top:{FACE_H + 110}px;display:flex;flex-direction:column;gap:34px}}
-.q{{font:800 {size}px/1.1 {DISPLAY};letter-spacing:-.03em;color:{SAND}}}
+.q{{font:800 {size}px/{leading(line, 1.1)} {DISPLAY};letter-spacing:-.03em;color:{SAND}}}
 .c{{font:700 44px {TEXT};color:{GOLD}}}
 </style></head><body dir="{ui("dir")}"><div class="low"></div><div class="fade"></div>
 <div class="who"><div class="n">{html.escape(name)}</div><div class="b">{html.escape(show)}</div></div>
@@ -259,7 +259,7 @@ def end_html(show: str, text: str | None = None, ask: str | None = None, theme: 
 html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}}
 body{{background:{NAVY};color:{SAND};display:flex;flex-direction:column;align-items:center;justify-content:center;
 gap:56px;padding:0 84px;box-sizing:border-box;font-family:{TEXT}}}
-.q{{font:800 {size}px/1.08 {DISPLAY};letter-spacing:-.03em;text-align:center}}
+.q{{font:800 {size}px/{leading(ask, 1.08)} {DISPLAY};letter-spacing:-.03em;text-align:center}}
 .c{{font:700 52px {TEXT};color:{GOLD};text-align:center}}
 .b{{font:700 46px {TEXT};color:{NAVY};background:{GOLD};padding:.3em 1em .36em}}
 </style></head><body dir="{ui("dir")}"><div class="q">{html.escape(ask)}</div>
@@ -268,7 +268,7 @@ gap:56px;padding:0 84px;box-sizing:border-box;font-family:{TEXT}}}
 html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}}
 body{{background:{NAVY};color:{SAND};
 display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;font-family:{TEXT}}}
-.a{{font:800 104px/1.05 {DISPLAY};letter-spacing:-.035em;text-align:center;max-width:900px}}
+.a{{font:800 104px/{leading(text or ui("full"), 1.05)} {DISPLAY};letter-spacing:-.035em;text-align:center;max-width:900px}}
 .b{{font:700 46px {TEXT};color:{NAVY};background:{GOLD};padding:.3em 1em .36em}}
 </style></head><body dir="{ui("dir")}"><div class="a">{html.escape(text) if text else ui("full")}</div><div class="b">{html.escape(show)}</div></body></html>"""
 
@@ -286,7 +286,7 @@ html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}}
 body{{background:{NAVY};color:{SAND};display:flex;flex-direction:column;justify-content:center;gap:56px;
 padding:0 84px;box-sizing:border-box;font-family:{TEXT}}}
 .k{{font:700 40px {TEXT};color:{GOLD};letter-spacing:.02em}}
-.h{{font:800 {size}px/1.06 {DISPLAY};letter-spacing:-.035em}}
+.h{{font:800 {size}px/{leading(hook, 1.06)} {DISPLAY};letter-spacing:-.035em}}
 .bar{{width:200px;height:12px;background:{GOLD}}}
 </style></head><body dir="{ui("dir")}"><div class="k">{html.escape(show)}</div><div class="h">{html.escape(hook)}</div><div class="bar"></div></body></html>"""
 
@@ -300,7 +300,7 @@ def hook_overlay_html(hook: str, mid_y: int, theme: Theme | None = None) -> str:
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{W}px;height:{H}px;background:transparent;overflow:hidden}}
 .b{{position:absolute;left:0;right:0;top:{mid_y + mid_h // 2}px;transform:translateY(-50%);background:{(theme or HOUSE).plate if (theme or HOUSE).light else "rgb(11,22,40)"};
-padding:44px 72px;box-sizing:border-box;color:{SAND};font:800 {size}px/1.06 {DISPLAY};letter-spacing:-.03em;
+padding:44px 72px;box-sizing:border-box;color:{SAND};font:800 {size}px/{leading(hook, 1.06)} {DISPLAY};letter-spacing:-.03em;
 border-top:10px solid {GOLD}}}
 </style></head><body dir="{ui("dir")}"><div class="b">{html.escape(hook)}</div></body></html>"""
 
