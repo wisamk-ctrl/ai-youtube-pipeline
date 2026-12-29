@@ -35,8 +35,8 @@ Watched furthest (average share viewed):
 - AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 71 views, 39% viewed on average, +0 subscribers
 - AI Data Centers Explained: The Gulf's Gigawatt Build-Out: 70 views, 24% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 44 views, 17% viewed on average, +1 subscribers
+- قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق: 37 views, 28% viewed on average, +0 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 33 views, 12% viewed on average, +0 subscribers
-- قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق: 32 views, 28% viewed on average, +0 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 27 views, 24% viewed on average, +0 subscribers
 - UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 23 views, 12% viewed on average, +0 subscribers
 - US Chip Tracking Law Passes 331-0; HUMAIN Campus Set for 2027: 13 views, 2% viewed on average, +0 subscribers
