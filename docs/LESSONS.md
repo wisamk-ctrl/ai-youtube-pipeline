@@ -2547,3 +2547,10 @@ Merged together for one review, two faults appeared that no single branch had.
   card text has a line height of 1.4 (`visual_assets.leading`). Tests: `tests/test_arabic_shorts_meaning.py`.
 - **Also found:** the Codex caption said «زر قلب» ("heart button") for a flip button; the source describes a trick in a snowboarding game.
 - **Lesson:** a rule in the style guide does not reach a translator whose own instructions say the opposite; read both together.
+
+## 2026-12-29: no Arabic explainer had ever had its source and legal checks
+Phase `score` refused them (no `critique.json`, a plan without segments), and the render only warned "claims were not
+audited". The Arabic S2E4, S2E5 and S2E6 were uploaded that way. `score` now runs just the two checks on an explainer
+(`run_pipeline.audit_explainer`, `tests/test_audit_explainer.py`) and only reads the script. Run it on each Arabic
+explainer before its 4K. Much of what it flags is noise: it misses figures written as Arabic words, and the second look
+does not see an article's date.
