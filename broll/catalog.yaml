@@ -3526,3 +3526,98 @@ clips:
   - cool window light, one small warm lamp
   luma: 55.4
   loop_score: 0.7
+- slug: data-centre-exterior-night
+  key: data center building exterior at night
+  says: Outside, the cooling never stops.
+  topics:
+  - data centres and cloud infrastructure
+  - where cloud and AI services physically run
+  - data centre cooling, power and water use
+  - new data centre construction and investment
+  - sovereign and in-country hosting
+  also:
+  - data center cooling units outside at night
+  - industrial cooling fan turning on a data center
+  - vapour rising from data center cooling towers at night
+  avoid: A named company, country, city or site shown as if this were its building (it is an invented building); a line
+    about an outage, a fault, a fire or a leak (the equipment works normally and the vapour is water vapour); a line about
+    workers, guards or a visit (nobody is there); a line about the inside of a server hall or GPUs (only a hint of racks
+    through one window); a line about a huge campus (one building side is seen); a count, a power figure or a water figure.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/data-centre-exterior-night.mp4
+  colours:
+  - galvanised steel and grey-green cooler paint, wet dark asphalt
+  - dark blue-grey night sky
+  - warm wall lamps, cool dim server room with a few small soft green lights
+  - cast brass (the gate valve on the nearest cooler only)
+  luma: 51.8
+  loop_score: 2.32
+- slug: refinery-at-night
+  key: oil and gas refinery at night with lights, pipes and columns
+  says: The plant runs through the night.
+  topics:
+  - oil and gas companies using AI
+  - energy industry and refining
+  - industrial plants and process control
+  - Gulf energy economy
+  - monitoring and maintenance of industrial equipment
+  also:
+  - refinery distillation columns lit up at night
+  - industrial pipe valve with red handwheel at night
+  - pressure gauge on a pipeline
+  - gas flare and steam at a refinery at night
+  avoid: 'This is an invented plant: never show it as a named company, country or site. Not for a line about an accident,
+    a leak, an explosion or a shutdown (the plant runs normally, the flare is small and steady); a line about drilling,
+    an oil field, an offshore platform or a tanker (none is seen); a line about workers (nobody is there); an oil price,
+    an output figure or a pressure reading (the gauge has plain strokes only); solar, wind or nuclear power.'
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/refinery-at-night.mp4
+  colours:
+  - worn green valve enamel, dark red handwheel, wet grey pipe
+  - deep blue-black sky with a little cloud
+  - warm sodium and white work lamps, pale lit steel
+  - brass (the gauge's bezel only)
+  luma: 48.1
+  loop_score: 1.75
+- slug: server-service-cart
+  key: engineer's checks on servers in a data center, open server and tools
+  says: A server stands open in the data centre, in the middle of a check. (Nobody is shown.)
+  topics:
+  - server maintenance and repair
+  - data centre operations and engineers' work
+  - keeping AI systems running
+  - hardware checks and testing
+  - outages and finding a fault
+  also:
+  - open server being tested with a multimeter
+  - server maintenance tools in a data center
+  - spinning cooling fans in an open server
+  avoid: A line that says we see an engineer, a technician or hands (nobody is in the shot); a line about a fault found
+    or fixed (the meter only shows a trace that jumps and settles); a named server, meter or data centre owner shown as
+    if this were its product or hall (all hardware is invented); a line about GPUs or a count of servers; a reading or a
+    figure from the meter (it shows none).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/server-service-cart.mp4
+  colours:
+  - zinc-plated sheet steel under a warm lamp
+  - '#E2AC50 (the brass earth terminal only)'
+  - dark slate and charcoal test meter, dim grey-green display
+  - muted dark red and black test leads
+  - cool blue-grey racks, near-black gaps, small green and amber lights
+  luma: 54.9
+  loop_score: 2.17
