@@ -1,25 +1,25 @@
-[Section: أوبن إيه آي: معاينات على آيفون]
+[Section: كوديكس: جرّب تطبيقك دون ماك]
 
 [Visual: photo OpenAI headquarters]
-شركة أوبن إيه آي{OpenAI} عندها أداة اسمها كوديكس{Codex}. هلّأ صارت تعرض معاينة لتطبيقات الآيفون{iPhone} بدون جهاز ماك{Mac}.
+إذا عندك فكرة تطبيق للآيفون{iPhone}، هلّأ بتقدر تجرّبها بدون جهاز ماك{Mac}، من خلال كوديكس{Codex}، أداة شركة أوبن إيه آي{OpenAI}.
 
 [Visual: stock macro across phone glass, chat text, black gold pen]
-المستخدم بيوصف التطبيق اللي بدّه إياه بتشات جي بي تي{ChatGPT}، وبيجرّبه مباشرة.
+بتكتب لتشات جي بي تي{ChatGPT} شو التطبيق اللي ببالك، وبيطلع قدّامك تجرّبه على طول.
 
 [Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
-الميزة واصلة لمشتركين تشات جي بي تي بلس{Plus} وبرو{Pro} وبيزنس{Business}، اللي عندهم وصول لكوديكس كلاود{Codex Cloud}.
+الميزة لمشتركين تشات جي بي تي بلس{Plus} وبرو{Pro} وبيزنس{Business}، بس بشرط يكون عندهم كوديكس كلاود{Codex Cloud}.
 
 [Visual: stock close-up of code on a monitor, one line marked gold]
-بالعرض التجريبي تبع أوبن إيه آي، كوديكس بيضيف زر فليب{flip} للعبة.
+بالمثال اللي عرضته أوبن إيه آي، كوديكس ضاف للعبة زر بيعمل حركة شقلبة.
 
 [Visual: stock gold caret typing in a laptop prompt field, dark keyboard]
-والمستخدم بيقدر يطلب من كوديكس ينقل هاد الزر.
+وإذا مكان الزر ما عجبك، بتطلب من كوديكس ينقله.
 
 [Visual: photo Apple headquarters]
-المعاينة بتشتغل بالمتصفّح، وبتدعم جزء من سويفت يو آي{SwiftUI} تبع شركة آبل{Apple}.
+التجربة بتصير جوّا المتصفّح، وبتدعم بس جزء من سويفت يو آي{SwiftUI}، أداة آبل{Apple} لتصميم التطبيقات.
 
 [Visual: stock laptop testing an ai model on a software engineer's desk]
 بس عشان تنزّل التطبيق على الآيفون، لسّا بدّك جهاز ماك عليه إكس كود{Xcode}.
 
 [Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
-طيب، بعد هالخبر، وين فريقك بالخليج رح يعمل النماذج الأولى للتطبيقات: عالموبايل ولا عاللابتوب؟
+طيب، بعد هالخبر، لو فريقك بالخليج بدّه يجرّب فكرة تطبيق، بيبلّش من الموبايل ولا من اللابتوب؟

@@ -5,110 +5,110 @@
   "kind": "photo",
   "payload": "OpenAI headquarters",
   "start": 0.0,
-  "end": 7.92,
-  "seconds": 7.92,
+  "end": 8.04,
+  "seconds": 8.04,
   "notes": [
    "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
   ],
-  "asset": "460657234b25542b360f214a.mp4",
-  "line": "شركة أوبن إيه آي (OpenAI) عندها أداة اسمها كوديكس (Codex) هلّأ صارت تعرض معاينة لتطبيقات الآيفون (iPhone) بدون جهاز ماك (Mac)"
+  "asset": "c1ee14b0f07b4e047f494877.mp4",
+  "line": "إذا عندك فكرة تطبيق للآيفون (iPhone)، هلّأ بتقدر تجرّبها بدون جهاز ماك (Mac)، من خلال كوديكس (Codex)، أداة شركة أوبن إيه آي (OpenAI)"
  },
  {
   "n": 2,
   "mode": "visual",
   "kind": "stock",
   "payload": "macro across phone glass, chat text, black gold pen",
-  "start": 7.92,
-  "end": 13.16,
+  "start": 8.04,
+  "end": 13.28,
   "seconds": 5.24,
   "notes": [
    "our own library clip «macro across phone glass, chat text, black gold pen»"
   ],
   "asset": "shot_001_stock.mp4",
-  "line": "المستخدم بيوصف التطبيق اللي بدّه إياه بتشات جي بي تي (ChatGPT)، وبيجرّبه مباشرة"
+  "line": "بتكتب لتشات جي بي تي (ChatGPT) شو التطبيق اللي ببالك، وبيطلع قدّامك تجرّبه على طول"
  },
  {
   "n": 3,
   "mode": "visual",
   "kind": "stock",
   "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
-  "start": 13.16,
-  "end": 18.83,
-  "seconds": 5.67,
+  "start": 13.28,
+  "end": 19.39,
+  "seconds": 6.11,
   "notes": [
    "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
   ],
   "asset": "shot_002_stock.mp4",
-  "line": "الميزة واصلة لمشتركين تشات جي بي تي بلس (Plus) وبرو (Pro) وبيزنس (Business)، اللي عندهم وصول"
+  "line": "الميزة لمشتركين تشات جي بي تي بلس (Plus) وبرو (Pro) وبيزنس (Business)، بس بشرط يكون عندهم كوديكس"
  },
  {
   "n": 4,
   "mode": "visual",
   "kind": "stock",
   "payload": "close-up of code on a monitor, one line marked gold",
-  "start": 18.83,
-  "end": 24.68,
-  "seconds": 5.85,
+  "start": 19.39,
+  "end": 25.2,
+  "seconds": 5.81,
   "notes": [
    "our own library clip «close-up of code on a monitor, one line marked gold»"
   ],
   "asset": "shot_003_stock.mp4",
-  "line": "لكوديكس كلاود (Codex Cloud) بالعرض التجريبي تبع أوبن إيه آي، كوديكس بيضيف زر فليب (flip) للعبة"
+  "line": "كلاود (Codex Cloud) بالمثال اللي عرضته أوبن إيه آي، كوديكس ضاف للعبة زر بيعمل حركة شقلبة"
  },
  {
   "n": 5,
   "mode": "visual",
   "kind": "stock",
   "payload": "gold caret typing in a laptop prompt field, dark keyboard",
-  "start": 24.68,
-  "end": 28.72,
-  "seconds": 4.04,
+  "start": 25.2,
+  "end": 28.92,
+  "seconds": 3.72,
   "notes": [
    "our own library clip «gold caret typing in a laptop prompt field, dark keyboard»"
   ],
   "asset": "shot_004_stock.mp4",
-  "line": "والمستخدم بيقدر يطلب من كوديكس ينقل هاد الزر"
+  "line": "وإذا مكان الزر ما عجبك، بتطلب من كوديكس ينقله"
  },
  {
   "n": 6,
   "mode": "visual",
   "kind": "photo",
   "payload": "Apple headquarters",
-  "start": 28.72,
-  "end": 34.12,
-  "seconds": 5.4,
+  "start": 28.92,
+  "end": 34.28,
+  "seconds": 5.36,
   "notes": [
    "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
   ],
-  "asset": "ed7593ca1549b32e7f47199b.mp4",
-  "line": "المعاينة بتشتغل بالمتصفّح، وبتدعم جزء من سويفت يو آي (SwiftUI) تبع شركة آبل (Apple)"
+  "asset": "fc63e8620cdad8155f8ba22f.mp4",
+  "line": "التجربة بتصير جوّا المتصفّح، وبتدعم بس جزء من سويفت يو آي (SwiftUI)، أداة آبل (Apple)"
  },
  {
   "n": 7,
   "mode": "visual",
   "kind": "stock",
   "payload": "laptop testing an ai model on a software engineer's desk",
-  "start": 34.12,
-  "end": 39.44,
-  "seconds": 5.32,
+  "start": 34.28,
+  "end": 41.24,
+  "seconds": 6.96,
   "notes": [
    "our own library clip «laptop testing an ai model on a software engineer's desk»"
   ],
   "asset": "shot_006_stock.mp4",
-  "line": "بس عشان تنزّل التطبيق على الآيفون، لسّا بدّك جهاز ماك عليه إكس كود (Xcode)"
+  "line": "لتصميم التطبيقات بس عشان تنزّل التطبيق على الآيفون، لسّا بدّك جهاز ماك عليه إكس كود (Xcode)"
  },
  {
   "n": 8,
   "mode": "visual",
   "kind": "stock",
   "payload": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
-  "start": 39.44,
-  "end": 46.48,
+  "start": 41.24,
+  "end": 48.28,
   "seconds": 7.04,
   "notes": [
    "our own library clip «engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk»"
   ],
   "asset": "shot_007_stock.mp4",
-  "line": "طيب، بعد هالخبر، وين فريقك بالخليج رح يعمل النماذج الأولى للتطبيقات: عالموبايل ولا عاللابتوب؟"
+  "line": "طيب، بعد هالخبر، لو فريقك بالخليج بدّه يجرّب فكرة تطبيق، بيبلّش من الموبايل ولا من اللابتوب؟"
  }
 ]
