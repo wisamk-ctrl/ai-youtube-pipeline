@@ -1,0 +1,30 @@
+{
+  "slug": "warehouse-conveyor-boxes",
+  "key": "cardboard boxes moving on a conveyor in a warehouse",
+  "says": "Everything that is ordered has to move through a place like this, one box after another.",
+  "topics": [
+    "supply chains and deliveries",
+    "goods and hardware being shipped or imported",
+    "orders moving through a warehouse",
+    "automated handling with nobody in the picture",
+    "steady volume, one item after another"
+  ],
+  "avoid": "A line that names what is in the boxes as if it were seen (they are closed and unmarked); a line about shipping containers, ports, lorries or a data centre (none is in the picture); a line about workers or robots (nobody and no robot is seen); a line about a stop, delay or shortage (the line runs steadily); a named company, country or number.",
+  "also": [
+    "supply chain boxes moving on a conveyor in a warehouse",
+    "shipping cartons on a roller conveyor"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 133,
+  "sec_per_frame_1080_note": "Measured 2026-12-29, frame 294, --threads 4, on the shared 4-core machine: 132.7 s for the final still, 122 to 195 s for near-identical versions.",
+  "version": 1,
+  "colours": [
+    "brown kraft board",
+    "worn galvanised steel, dark green-grey rails",
+    "#C9973F brass and amber glass (the lamp only)",
+    "low warm sun, cool fill, dusk through a dock door"
+  ]
+}
