@@ -1,0 +1,14 @@
+voice-first assemble
+01-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-01-face-1043c6be.mp3 https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/face-5f85295060d4fa0c67e6.mp4
+02-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-02-voice-7fc9c231.mp3
+03-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-03-face-8c244d0c.mp3 https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/face-916b33406943803238fc.mp4
+04-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-04-voice-6979b144.mp3
+05-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-05-voice-92ff2a4b.mp3
+06-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-06-voice-90c892bc.mp3
+07-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-07-voice-a19628c5.mp3
+08-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-08-voice-f171c635.mp3
+09-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-09-voice-4cf7f290.mp3
+10-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-10-voice-8fe6e28a.mp3
+11-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-11-voice-3df95f33.mp3
+12-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-12-face-530c9855.mp3 https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/face-7768d54f4b018a9db6a4.mp4
+{"duration": 1503.711, "width": 1920, "height": 1080, "faces": 3, "voice": "221a72883e64a46eb488c0e471a84934"}

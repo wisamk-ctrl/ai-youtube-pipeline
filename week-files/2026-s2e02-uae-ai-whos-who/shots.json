@@ -1,0 +1,2708 @@
+[
+ {
+  "n": 1,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 0.0,
+  "end": 9.16,
+  "seconds": 9.16,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "مين ورا الذكاء الاصطناعي بالإمارات؟ القصة بتدور حوالين تلات جهات: مجلس بيخطّط ومستثمر بيدفع، وشركة بتبني"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "في نهاية الحلقة ستعرفون | من يخطّط | من يدفع | من يبني | ما دور أمريكا",
+  "start": 9.16,
+  "end": 18.22,
+  "seconds": 9.06,
+  "notes": [
+   "list «في نهاية الحلقة ستعرفون» (4 items)"
+  ],
+  "asset": "3e01d731836ab889f8f1ddd7.mp4",
+  "line": "وفي شخص واحد إله دور بالتلاتة وبآخر الحلقة بتعرفوا مين بيخطّط، ومين بيدفع ومين بيبني، وشو دور أمريكا"
+ },
+ {
+  "n": 3,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 18.22,
+  "end": 28.3,
+  "seconds": 10.08,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي» معكم وسام كيشك صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "سلسلة «الذكاء الاصطناعي في الخليج»",
+  "start": 28.3,
+  "end": 40.39,
+  "seconds": 12.09,
+  "notes": [],
+  "asset": "252f99087e56aa0ca20ff6ef.mp4",
+  "line": "هاي الحلقة جزء من سلسلة «الذكاء الاصطناعي بالخليج» بنحكي فيها مين عم يبني الذكاء الاصطناعي بمنطقتنا ومن وين المصاري والشرايح، وأي موديلات، وشو القوانين"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "السلسلة حتى الآن | الذكاء الاصطناعي السيادي | مراكز البيانات | القوانين | اليوم: مين هو مين بالإمارات",
+  "start": 40.39,
+  "end": 48.39,
+  "seconds": 8.0,
+  "notes": [
+   "list «السلسلة حتى الآن» (4 items)"
+  ],
+  "asset": "7042093a93f191a70c9d42f5.mp4",
+  "line": "حكينا قبل عن الذكاء الاصطناعي السيادي، وعن مراكز البيانات، وعن القوانين واليوم: مين هو مين بالإمارات"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "low glide down desert highway into a shimmering mirage",
+  "start": 48.39,
+  "end": 54.43,
+  "seconds": 6.04,
+  "notes": [
+   "our own library clip «low glide down desert highway into a shimmering mirage»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "روابط الحلقات السابقة كلها تحت بالوصف، ومعها رابط حلقاتنا الأسبوعية عن أخبار الذكاء الاصطناعي"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الجزء 1 من 6: الحكومة",
+  "start": 54.43,
+  "end": 57.43,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "4273a56da95ea787ea6bfacf.mp4",
+  "line": "الجزء الأول: الحكومة"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "timeline",
+  "payload": "building_the_system",
+  "start": 57.43,
+  "end": 63.95,
+  "seconds": 6.52,
+  "notes": [
+   "timeline «building_the_system» (5e419af1b922af9f)"
+  ],
+  "asset": "4b9495696d33a794524fc101.mp4",
+  "line": "عشان نفهم من وين إجوا التلاتة، خلّينا نبلّش من 2017، قبل ما يكون في ولا وحدة منهم"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "الحكومة في الإمارات | الحكومة الاتحادية: للدولة كلها | حكومة أبوظبي",
+  "start": 63.95,
+  "end": 72.39,
+  "seconds": 8.44,
+  "notes": [
+   "list «الحكومة في الإمارات» (2 items)"
+  ],
+  "asset": "58ff0aeb6a26ffb59bf3ce0a.mp4",
+  "line": "الإمارات فيها حكومة للدولة كلها، اسمها الحكومة الاتحادية وأبوظبي إلها كمان حكومتها نبلّش بالاتحادية"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Omar Sultan Al Olama | عمر سلطان العلماء، وزير دولة للذكاء الاصطناعي في الإمارات",
+  "start": 72.39,
+  "end": 82.71,
+  "seconds": 10.32,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "5b0cd5b1448b09f764199f3e.mp4",
+  "line": "ارجعوا معي لتشرين الأول 2017، سنين قبل تشات جي بي تي (ChatGPT) الإمارات عيّنت معالي عمر سلطان العلماء وزير دولة للذكاء الاصطناعي"
+ },
+ {
+  "n": 11,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "أول وزير اتحادي للذكاء الاصطناعي، حسب وزارة التجارة الأمريكية",
+  "start": 82.71,
+  "end": 89.47,
+  "seconds": 6.76,
+  "notes": [],
+  "asset": "734171e84c304c73e45d7073.mp4",
+  "line": "وحسب وزارة التجارة الأمريكية، الإمارات كانت أول دولة بتعيّن وزير اتحادي للذكاء الاصطناعي"
+ },
+ {
+  "n": 12,
+  "mode": "visual",
+  "kind": "gulfmap",
+  "payload": "تشرين الأول 2017: استراتيجية وطنية للذكاء الاصطناعي 2031 | الإمارات",
+  "start": 89.47,
+  "end": 96.31,
+  "seconds": 6.84,
+  "notes": [
+   "Gulf map «تشرين الأول 2017: استراتيجية وطنية للذكاء الاصطناعي 2031» (1 places)"
+  ],
+  "asset": "b71f5e4edc7e5d0941352027.mp4",
+  "line": "وبنفس الشهر، الإمارات أعلنت الاستراتيجية الوطنية للذكاء الاصطناعي 2031"
+ },
+ {
+  "n": 13,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الهدف: من الدول الرائدة عالمياً في الذكاء الاصطناعي بحلول 2031",
+  "start": 96.31,
+  "end": 103.71,
+  "seconds": 7.4,
+  "notes": [],
+  "asset": "0661f0f90d9644bd80464686.mp4",
+  "line": "والهدف إنه الإمارات تصير، لسنة 2031، من الدول اللي بتقود العالم بالذكاء الاصطناعي"
+ },
+ {
+  "n": 14,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "الاستراتيجية الوطنية 2031: ثمانية أهداف، منها | الذكاء الاصطناعي في الخدمات الحكومية | تدريب المواهب",
+  "start": 103.71,
+  "end": 115.67,
+  "seconds": 11.96,
+  "notes": [
+   "list «الاستراتيجية الوطنية 2031: ثمانية أهداف، منها» (2 items)"
+  ],
+  "asset": "7d488d1bc29e26d8a6ba2e0a.mp4",
+  "line": "الاستراتيجية فيها تمن أهداف منها إنه الخدمات الحكومية تستعمل الذكاء الاصطناعي وإنه الناس تتدرّب عليه ومكتب الذكاء الاصطناعي بالإمارات هو اللي بيمشّيها"
+ },
+ {
+  "n": 15,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "thick open law book on a walnut lectern, lattice sunlight across pages",
+  "start": 115.67,
+  "end": 123.15,
+  "seconds": 7.48,
+  "notes": [
+   "our own library clip «thick open law book on a walnut lectern, lattice sunlight across pages»"
+  ],
+  "asset": "shot_014_stock.mp4",
+  "line": "ومن الأهداف كمان يكون في رقابة وقوانين بتنظّم استعمال الذكاء الاصطناعي، مش بس خطط لاستعماله"
+ },
+ {
+  "n": 16,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "سجل OECD.AI: \"لم تُقيَّم\"",
+  "start": 123.15,
+  "end": 134.51,
+  "seconds": 11.36,
+  "notes": [],
+  "asset": "265e45463352a67c9eaf7663.mp4",
+  "line": "ومنظمة التعاون الاقتصادي والتنمية (OECD) عندها سجلّ لسياسات الذكاء الاصطناعي بالعالم ولحدّ آخر 2025، ما كان فيه أي تقييم رسمي لهالاستراتيجية"
+ },
+ {
+  "n": 17,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "تابعوا الاستراتيجية من مشاريعها",
+  "start": 134.51,
+  "end": 139.43,
+  "seconds": 4.92,
+  "notes": [],
+  "asset": "d75ecd6f7e62c1ddb1123fa5.mp4",
+  "line": "فإذا بدنا نعرف شو صار فيها، أوضح إشي نطّلع عالمشاريع اللي طلعت منها"
+ },
+ {
+  "n": 18,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai skyline aerial",
+  "start": 139.43,
+  "end": 146.91,
+  "seconds": 7.48,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "2a53e341d5b6db2ea1647060.mp4",
+  "line": "والوزير كمان نائب العضو المنتدب لمؤسسة دبي للمستقبل، يعني هو كمان بيوصل الحكومة الاتحادية بدبي"
+ },
+ {
+  "n": 19,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "وزير دولة للذكاء الاصطناعي والاقتصاد الرقمي وتطبيقات العمل عن بعد",
+  "start": 146.91,
+  "end": 153.59,
+  "seconds": 6.68,
+  "notes": [],
+  "asset": "342618604eab5d6e5e313781.mp4",
+  "line": "وبتموز 2020، منصبه توسّع، وصار يشمل الاقتصاد الرقمي وتطبيقات العمل من بعيد"
+ },
+ {
+  "n": 20,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "online shopping laptop hands",
+  "start": 153.59,
+  "end": 161.31,
+  "seconds": 7.72,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "5d3927b6f1f0227f86970b94.mp4",
+  "line": "ومكتبه مسؤول عن أهداف الاستراتيجيتين: استراتيجية الذكاء الاصطناعي، واستراتيجية الإمارات للاقتصاد الرقمي"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "حكومة أبوظبي",
+  "start": 161.31,
+  "end": 165.87,
+  "seconds": 4.56,
+  "notes": [],
+  "asset": "2d529d13268d61c2abe5ac45.mp4",
+  "line": "هاد كله للدولة كلها طيب، وحكومة أبوظبي؟"
+ },
+ {
+  "n": 22,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:Abu dhabi skylines 2014.jpg |",
+  "start": 165.87,
+  "end": 175.75,
+  "seconds": 9.88,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "bf6d8dc4aadab3827366e68a.mp4",
+  "line": "باتنين وعشرين كانون التاني، سنة 2024، طلع قانون بأبوظبي، وتأسّس فيه مجلس الذكاء الاصطناعي والتكنولوجيا المتقدمة"
+ },
+ {
+  "n": 23,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government officials entering a modern office building",
+  "start": 175.75,
+  "end": 183.15,
+  "seconds": 7.4,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "96569a0654c8c2d4be2c4ff2.mp4",
+  "line": "والمجلس هو اللي بيرسم سياسة أبوظبي بالذكاء الاصطناعي: بالأبحاث، وبالبنية التحتية، وبالاستثمار"
+ },
+ {
+  "n": 24,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "من الأعضاء المؤسسين: المبارك · الزعابي · البناي · بينغ شياو",
+  "start": 183.15,
+  "end": 197.15,
+  "seconds": 14.0,
+  "notes": [],
+  "asset": "831c9d486238d32d4879a7d0.mp4",
+  "line": "ولما تأسّس، كان من أعضائه أصحاب المعالي خلدون المبارك، وجاسم الزعابي، وفيصل البناي ومعهم بينغ شياو (Peng Xiao)، الرئيس التنفيذي لجي فورتي تو (G42)، شركة الذكاء الاصطناعي اللي رح نحكي عنها بعد شوي"
+ },
+ {
+  "n": 25,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "إعادة تشكيل المجلس مرتين في 2025 | شباط | تشرين الأول",
+  "start": 197.15,
+  "end": 205.39,
+  "seconds": 8.24,
+  "notes": [
+   "list «إعادة تشكيل المجلس مرتين في 2025» (2 items)"
+  ],
+  "asset": "fcb71cb3f5605d1fbd657705.mp4",
+  "line": "والمجلس تغيّر من وقتها انعاد تشكيله بشباط 2025، ومرة تانية بتشرين الأول من نفس السنة"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "11 شخصاً | في مجلس AIATC، حسب المكتب الإعلامي لأبوظبي",
+  "start": 205.39,
+  "end": 212.16,
+  "seconds": 6.77,
+  "notes": [
+   "absorbed a 2.9s visual shot"
+  ],
+  "asset": "033a2163ac326bcbeac50a41.mp4",
+  "line": "وحسب المكتب الإعلامي لأبوظبي، فيه هلّأ إحدعش عضو وخلدون المبارك صار أمينه العام"
+ },
+ {
+  "n": 27,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "AIATC: أعلى سلطة في أبوظبي، حسب المكتب الإعلامي | مشاريع الذكاء الاصطناعي | الاستثمارات | الأبحاث",
+  "start": 212.16,
+  "end": 219.16,
+  "seconds": 7.0,
+  "notes": [
+   "list «AIATC: أعلى سلطة في أبوظبي، حسب المكتب الإعلامي» (3 items)"
+  ],
+  "asset": "5939a09dc544fe8003e255d3.mp4",
+  "line": "والمكتب الإعلامي بيسمّيه أعلى سلطة بأبوظبي لمشاريع الذكاء الاصطناعي واستثماراته وأبحاثه"
+ },
+ {
+  "n": 28,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital city hologram animation",
+  "start": 219.16,
+  "end": 224.76,
+  "seconds": 5.6,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "81fb5f8ed90754c134c1131d.mp4",
+  "line": "والهدف اللي أعلنوه إنه أبوظبي يكون عندها، لسنة"
+ },
+ {
+  "n": 29,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital city hologram animation",
+  "start": 224.76,
+  "end": 230.36,
+  "seconds": 5.6,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "da80887c8f89cd17891e8d06.mp4",
+  "line": "2027، أول حكومة بالعالم مبنية بالكامل على الذكاء الاصطناعي وهيك هم بيوصفوها"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "استراتيجية حكومة أبوظبي الرقمية 2025 إلى 2027",
+  "start": 230.36,
+  "end": 237.72,
+  "seconds": 7.36,
+  "notes": [],
+  "asset": "3c6045b88332435601bf03c0.mp4",
+  "line": "وهالهدف مكتوب باستراتيجية حكومة أبوظبي الرقمية من 2025 لـ 2027"
+ },
+ {
+  "n": 31,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "حكومة قائمة على الذكاء الاصطناعي: مثال في آخر الحلقة",
+  "start": 237.72,
+  "end": 244.52,
+  "seconds": 6.8,
+  "notes": [],
+  "asset": "1d814908dda9472b0baad45f.mp4",
+  "line": "طيب، شو شكل حكومة مبنية على الذكاء الاصطناعي؟ رح تشوفوا مثال حقيقي قبل آخر الحلقة"
+ },
+ {
+  "n": 32,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty Gulf council chamber, mashrabiya sunlight, glowing display wall",
+  "start": 244.52,
+  "end": 252.24,
+  "seconds": 7.72,
+  "notes": [
+   "split: long visual",
+   "our own library clip «empty Gulf council chamber, mashrabiya sunlight, glowing display wall»"
+  ],
+  "asset": "shot_031_stock.mp4",
+  "line": "وبتشرين الأول 2026، المجلس اجتمع وراجع كذا موضوع، حسب المكتب الإعلامي: مجمّع الذكاء الاصطناعي"
+ },
+ {
+  "n": 33,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty Gulf council chamber, mashrabiya sunlight, glowing display wall",
+  "start": 252.24,
+  "end": 259.96,
+  "seconds": 7.72,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_032_stock.mp4",
+  "line": "الإماراتي الأمريكي، اللي رح نحكي عنه بعدين والأبحاث، والموديلات المفتوحة وشافوا كمان لوين وصلوا بهالهدف"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "تذكّروا هذه الأسماء | خلدون المبارك | جاسم الزعابي | فيصل البناي | بينغ شياو",
+  "start": 259.96,
+  "end": 272.16,
+  "seconds": 12.2,
+  "notes": [
+   "list «تذكّروا هذه الأسماء» (4 items)"
+  ],
+  "asset": "7b3f0cc0b1334dc0dd362de1.mp4",
+  "line": "تذكّروا هالأسامي رح تشوفوها مرة تانية، لأنها هي الخيط اللي بيربط هالمؤسسات ببعض والمناصب بتتغيّر، فكل منصب بذكره هو زي ما كان بآخر 2026"
+ },
+ {
+  "n": 35,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الجزء 2 من 6: جي فورتي تو، عائلة شركات",
+  "start": 272.16,
+  "end": 275.8,
+  "seconds": 3.64,
+  "notes": [],
+  "asset": "db05f95b5ddbd5ab0ea7910b.mp4",
+  "line": "الجزء التاني: جي فورتي تو، عيلة شركات"
+ },
+ {
+  "n": 36,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (01).jpg | طيران الاتحاد، ناقلة أبوظبي",
+  "start": 275.8,
+  "end": 298.6,
+  "seconds": 22.8,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "0aea1312dfe6e04ba39a78db.mp4",
+  "line": "هلّأ نيجي للي بيبني تخيّلوا مجموعة طيران: فيها مجلس إدارة، وإدارة مالية، وشركة بتسيّر الرحلات هاد تشبيه عشان نفهم مين بيعمل شو، مش مين بيملك مين مجلس الإدارة تعرّفنا عليه: هو مجلس أبوظبي للذكاء الاصطناعي وشركة الطيران هي جي فورتي تو، وهي مش شركة وحدة هي عيلة شركات"
+ },
+ {
+  "n": 37,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "9a966194f6",
+  "start": 298.6,
+  "end": 309.52,
+  "seconds": 10.92,
+  "notes": [],
+  "asset": "0c1a156cf173949b98d2770b.mp4",
+  "line": "مجلة فورتشن (Fortune) بتقول إنه جي فورتي تو تأسّست سنة 2018، واسمها جاي من رواية خيال علمي إنجليزية مشهورة، \"دليل المسافر المتطفّل إلى المجرّة\""
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "map",
+  "payload": "g42_family",
+  "start": 309.52,
+  "end": 317.52,
+  "seconds": 8.0,
+  "notes": [
+   "map «g42_family» (3b4cdd054aa81e46)"
+  ],
+  "asset": "6180e00244d192f919afd47d.mp4",
+  "line": "جي فورتي تو بتقول إنه عندها أربع مستثمرين واحد محلّي: مبادلة، من صناديق الاستثمار الحكومية بأبوظبي"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "المستثمرون الأمريكيون في G42 | سيلفر ليك | مايكروسوفت | المكتب العائلي لراي داليو",
+  "start": 317.52,
+  "end": 325.64,
+  "seconds": 8.12,
+  "notes": [
+   "list «المستثمرون الأمريكيون في G42» (3 items)"
+  ],
+  "asset": "316e3407b41196a5ef471bf1.mp4",
+  "line": "والتلاتة التانيين أمريكان: شركة الاستثمار التكنولوجي سيلفر ليك (Silver Lake)، ومايكروسوفت (Microsoft) ومكتب عيلة المستثمر راي داليو (Ray Dalio)"
+ },
+ {
+  "n": 40,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:Building92microsoft.jpg | مقر Microsoft الرئيسي، ريدموند، واشنطن",
+  "start": 325.64,
+  "end": 334.4,
+  "seconds": 8.76,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "fd9aa7a9b89a27cc21eb64e2.mp4",
+  "line": "وبتشرين التاني 2025، المكتب الإعلامي لأبوظبي قال إنه مايكروسوفت مساهم أقلية، يعني حصّتها أقل من النص"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Brad Smith | براد سميث، نائب رئيس مجلس إدارة Microsoft ورئيسها",
+  "start": 334.4,
+  "end": 339.32,
+  "seconds": 4.92,
+  "notes": [
+   "Brad Smith: no hand-checked photo pinned; name card instead"
+  ],
+  "asset": "c689d007532e318d80401cbf.mp4",
+  "line": "وبراد سميث (Brad Smith)، من مايكروسوفت، قاعد بمجلس إدارة جي فورتي تو"
+ },
+ {
+  "n": 42,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "نيو كلاود: سحابة مبنية لتأجير حوسبة الذكاء الاصطناعي",
+  "start": 339.32,
+  "end": 349.12,
+  "seconds": 9.8,
+  "notes": [],
+  "asset": "f568aac7556c24b2780e1148.mp4",
+  "line": "وجي فورتي تو بتسمّي حالها \"نيو كلاود\" (neocloud) يعني شركة كلاود من نوع جديد، انعملت مخصوص عشان تأجّر قوة حوسبة للذكاء الاصطناعي"
+ },
+ {
+  "n": 43,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d0dacff017",
+  "start": 349.12,
+  "end": 356.6,
+  "seconds": 7.48,
+  "notes": [],
+  "asset": "71d750077146f24afc7bf95e.mp4",
+  "line": "نبلّش بكور فورتي تو (Core42) بتشرين الأول 2023، جي فورتي تو دمجت فيها تلات وحدات"
+ },
+ {
+  "n": 44,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "G42 Cloud · Inception · إنجازات",
+  "start": 356.6,
+  "end": 365.56,
+  "seconds": 8.96,
+  "notes": [],
+  "asset": "ece37965a64261990422606a.mp4",
+  "line": "التلاتة هم جي فورتي تو كلاود (G42 Cloud)، ومختبر الذكاء الاصطناعي إنسبشن (Inception)، وشركة إنجازات، اللي اشترتها جي فورتي تو سنة 2020"
+ },
+ {
+  "n": 45,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "sealed steel vault cabinet beside a lit glass server cabinet",
+  "start": 365.56,
+  "end": 371.02,
+  "seconds": 5.46,
+  "notes": [
+   "split: long visual",
+   "our own library clip «sealed steel vault cabinet beside a lit glass server cabinet»"
+  ],
+  "asset": "shot_044_stock.mp4",
+  "line": "بصفقة مع مبادلة وكور فورتي تو بتقدّم كلاود سيادي، يعني حوسبة"
+ },
+ {
+  "n": 46,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "sealed steel vault cabinet beside a lit glass server cabinet",
+  "start": 371.02,
+  "end": 376.48,
+  "seconds": 5.46,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_045_stock.mp4",
+  "line": "بتضل تحت سيطرة الدولة وهاد للحكومة، وللقطاعات اللي عليها رقابة خاصة"
+ },
+ {
+  "n": 47,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "550 مليون دولار | تمويل تجاري لـCore42 من HSBC، 2026",
+  "start": 376.48,
+  "end": 389.16,
+  "seconds": 12.68,
+  "notes": [],
+  "asset": "8cdfe819c23613cc49d14c30.mp4",
+  "line": "وبـ2026، كور فورتي تو أخدت تمويل من إتش إس بي سي (HSBC) بقيمة خمسمية وخمسين مليون دولار، على اتفاقيتين والمصاري رايحة لحوسبة ذكاء اصطناعي بأمريكا وأوروبا"
+ },
+ {
+  "n": 48,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "التمويل التجاري: دين، وليس بيع أسهم",
+  "start": 389.16,
+  "end": 397.28,
+  "seconds": 8.12,
+  "notes": [],
+  "asset": "70fc967ae3e6799702a45689.mp4",
+  "line": "وهاد اسمه تمويل تجاري، يعني دين مربوط بشراء معدّات والفرق بينه وبين بيع الأسهم إنه ما حدا بياخد"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "Core42 في أوروبا | المقر: دبلن | الحوسبة: إيطاليا وفرنسا",
+  "start": 397.28,
+  "end": 403.28,
+  "seconds": 6.0,
+  "notes": [
+   "list «Core42 في أوروبا» (2 items)"
+  ],
+  "asset": "e5cdbe19c7bf5fdefad42939.mp4",
+  "line": "حصة من الشركة ومقرّ كور فورتي تو الأوروبي بدبلن، وعندها حوسبة بإيطاليا وفرنسا"
+ },
+ {
+  "n": 50,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "آب 2024: Inception شركة مستقلة من جديد",
+  "start": 403.28,
+  "end": 414.71,
+  "seconds": 11.43,
+  "notes": [],
+  "asset": "6c6fe9754de424b25dfa78a6.mp4",
+  "line": "بس إنسبشن ما ضلّت مدموجة بآب 2024، جي فورتي تو طلّعتها من الدمج، ورجعت شركة لحالها، شغلها تبني موديلات ذكاء اصطناعي"
+ },
+ {
+  "n": 51,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "open laptop with a colourful programming interface",
+  "start": 414.71,
+  "end": 422.41,
+  "seconds": 7.7,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "81b7c89bbaf0ce1c5e931de5.mp4",
+  "line": "وإنسبشن نزّلت عشرين موديل جيس (Jais) مفتوح المصدر وهي موديلات ذكاء اصطناعي عربية، أي حدا بيقدر"
+ },
+ {
+  "n": 52,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Inception42: شركة من مجموعة G42",
+  "start": 422.41,
+  "end": 433.47,
+  "seconds": 11.06,
+  "notes": [],
+  "asset": "89528c5fbb66ff4e5177bf02.mp4",
+  "line": "ينزّلها ويستعملها وبتشرين التاني 2026، المكتب الإعلامي لأبوظبي كان صار يسمّيها إنسبشن فورتي تو (Inception42) وهي شركة تابعة لجي فورتي تو"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "40de5f8f20",
+  "start": 433.47,
+  "end": 436.47,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "e1616f546635fce95e2e0205.mp4",
+  "line": "بريسايت (Presight) هي شركة تحليل البيانات الضخمة"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "496 مليون دولار | حصيلة إدراج Presight، آذار 2023",
+  "start": 436.47,
+  "end": 445.53,
+  "seconds": 9.06,
+  "notes": [],
+  "asset": "6f6846168ffafe61387c4c09.mp4",
+  "line": "تبعت جي فورتي تو وانطرحت بسوق أبوظبي للأوراق المالية بآذار 2023 وجمعت أربعمية وستة وتسعين مليون دولار"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "4.9 مليار درهم | Presight تشتري 51 بالمئة من AIQ",
+  "start": 445.53,
+  "end": 458.65,
+  "seconds": 13.12,
+  "notes": [],
+  "asset": "1a61dde9c8319decf9c2aea9.mp4",
+  "line": "طيب، شو بتعمل بريسايت فعلاً؟ اشترت واحد وخمسين بالمية من إيه آي كيو (AIQ) مشروع الذكاء الاصطناعي الصناعي تبع أدنوك (ADNOC) والصفقة كانت قيمتها أربعة مليار وتسعمية مليون درهم"
+ },
+ {
+  "n": 56,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مع المصرف المركزي الإماراتي: منصّات دفع سيادية بالذكاء الاصطناعي",
+  "start": 458.65,
+  "end": 464.81,
+  "seconds": 6.16,
+  "notes": [],
+  "asset": "639723cb584f7e1651be6d6c.mp4",
+  "line": "وجريدة ذا ناشونال (The National) بتحكي عن مشروع مشترك مع المصرف المركزي الإماراتي سنة 2025"
+ },
+ {
+  "n": 57,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "contactless card payment terminal on a shop counter, gold card chip",
+  "start": 464.81,
+  "end": 469.57,
+  "seconds": 4.76,
+  "notes": [
+   "our own library clip «contactless card payment terminal on a shop counter, gold card chip»"
+  ],
+  "asset": "shot_056_stock.mp4",
+  "line": "منصّات دفع بتشتغل بالذكاء الاصطناعي، وبتضل تحت سيطرة الدولة"
+ },
+ {
+  "n": 58,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "30 بالمئة | إيرادات Presight من الخارج، الربع الأول 2026",
+  "start": 469.57,
+  "end": 479.69,
+  "seconds": 10.12,
+  "notes": [],
+  "asset": "9484118ba499844d66a65ace.mp4",
+  "line": "وبالربع الأول من 2026، بريسايت بتقول إنه تلاتين بالمية من إيراداتها إجت من برّا وعندها مشاريع بالأردن، وكازاخستان، وألبانيا"
+ },
+ {
+  "n": 59,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud computing server room",
+  "start": 479.69,
+  "end": 484.76,
+  "seconds": 5.07,
+  "notes": [
+   "split: long visual",
+   "our own library clip «log rows scrolling on a server-room monitor, one row gold»"
+  ],
+  "asset": "shot_058_stock.mp4",
+  "line": "وخزنة بتبني داتا سنترات، يعني المستودعات المليانة"
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud computing server room",
+  "start": 484.76,
+  "end": 489.83,
+  "seconds": 5.07,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_059_stock.mp4",
+  "line": "سيرفرات اللي بيشتغل عليها الذكاء الاصطناعي وجي فورتي تو بتقول إنها شركة تابعة إلها"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "المساهمون في خزنة: G42 · سيلفر ليك · MGX",
+  "start": 489.83,
+  "end": 499.33,
+  "seconds": 9.5,
+  "notes": [],
+  "asset": "b87bf2771df3f1659c5315be.mp4",
+  "line": "وخزنة بتقول إنه من مساهمينها جي فورتي تو، وسيلفر ليك، وإم جي إكس (MGX)، مستثمر ذكاء اصطناعي من أبوظبي رح نتعرّف عليه بعد شوي"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مبادلة وG42: خزنة · M42 · Space42",
+  "start": 499.33,
+  "end": 508.41,
+  "seconds": 9.08,
+  "notes": [],
+  "asset": "57348bebbdbcdd9a4f0d1c3b.mp4",
+  "line": "ومبادلة بتقول إنها اشتغلت مع جي فورتي تو على خزنة، وعلى إم فورتي تو (M42) بتكنولوجيا الصحة وعلى سبيس فورتي تو (Space42) بالبيانات الجغرافية"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "10 | مواقع عاملة لـ Core42 حول العالم، حسب الشركة",
+  "start": 508.41,
+  "end": 518.57,
+  "seconds": 10.16,
+  "notes": [],
+  "asset": "3cd8ec2f69ea6963f38f5d51.mp4",
+  "line": "وبرّا الإمارات؟ جي فورتي تو بتبني هناك كمان كور فورتي تو، ذراع الكلاود فيها، بتقول إنه عندها عشر مواقع شغّالة حوالين العالم"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "New York City skyline at dusk",
+  "start": 518.57,
+  "end": 525.13,
+  "seconds": 6.56,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "09d2b8642901b4ec67931aa1.mp4",
+  "line": "وبحزيران 2026، أعلنت إنها رح توسّع موقعها بنيويورك لستين ميغاواط"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "low drone pass over desert solar trackers, power line, data-centre horizon",
+  "start": 525.13,
+  "end": 532.25,
+  "seconds": 7.12,
+  "notes": [
+   "our own library clip «low drone pass over desert solar trackers, power line, data-centre horizon»"
+  ],
+  "asset": "shot_064_stock.mp4",
+  "line": "والميغاواط والغيغاواط بيقيسوا الطاقة الكهربائية والداتا سنترات تبعت الذكاء الاصطناعي صار حجمها"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "حتى مليار دولار | التزامات استهلاك وراء اتفاقية فيتنام الإطارية",
+  "start": 532.25,
+  "end": 546.25,
+  "seconds": 14.0,
+  "notes": [],
+  "asset": "c11335ba3a3d760adf0b498f.mp4",
+  "line": "ينقاس بالكهربا اللي بتصرفها وبشباط 2026، جي فورتي تو وقّعت اتفاقية إطار بفيتنام، يعني الخطوط العريضة ومعها التزامات باستعمال حوسبة بتوصل قيمتها لمليار دولار"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Condor Galaxy India: اتفاق على الشروط، أيار 2026",
+  "start": 546.25,
+  "end": 556.33,
+  "seconds": 10.08,
+  "notes": [],
+  "asset": "4d711a8ea1e10ebab2c65133.mp4",
+  "line": "وبنفس الشهر، أعلنت عن سوبر كمبيوتر للذكاء الاصطناعي بالهند، اسمه كوندور جالاكسي إنديا (Condor Galaxy India) وبأيار اتّفقت مع الحكومة الهندية على شروطه"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "تشرين الأول 2026: مذكّرات تفاهم في اليونان",
+  "start": 556.33,
+  "end": 564.57,
+  "seconds": 8.24,
+  "notes": [],
+  "asset": "96989fd78bc8d376c1c48904.mp4",
+  "line": "وبتشرين الأول 2026، وقّعت مذكّرات تفاهم باليونان عشان تدرس مشروع بتسمّيه مصنع ذكاء اصطناعي"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cold aisle between server racks, cyan and magenta LED strips, haze",
+  "start": 564.57,
+  "end": 567.73,
+  "seconds": 3.16,
+  "notes": [
+   "our own library clip «cold aisle between server racks, cyan and magenta LED strips, haze»"
+  ],
+  "asset": "shot_068_stock.mp4",
+  "line": "يعني موقع حوسبة كبير للذكاء الاصطناعي"
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مذكّرة التفاهم: نيّة، وليست عقداً",
+  "start": 567.73,
+  "end": 573.53,
+  "seconds": 5.8,
+  "notes": [],
+  "asset": "086786a628221fd32a30c807.mp4",
+  "line": "ومذكّرة التفاهم يعني الطرفين ناويين يشتغلوا مع بعض، بس لسّا ما في عقد ملزم"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "فيتنام: التزامات · الهند: شروط · اليونان: مذكّرة تفاهم",
+  "start": 573.53,
+  "end": 583.61,
+  "seconds": 10.08,
+  "notes": [],
+  "asset": "6625d88192e310e766987895.mp4",
+  "line": "يعني هالصفقات درجات، مش كلها بنفس الوزن بفيتنام في التزامات بمصاري، وبالهند في شروط متّفق عليها، وباليونان لسّا بيدرسوا"
+ },
+ {
+  "n": 72,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "embassy building entrance with security gate, camera and intercom",
+  "start": 583.61,
+  "end": 588.5,
+  "seconds": 4.89,
+  "notes": [
+   "our own library clip «embassy building entrance with security gate, camera and intercom»"
+  ],
+  "asset": "shot_071_stock.mp4",
+  "line": "وجي فورتي تو بتقدّم كمان إشي بتسمّيه السفارات الرقمية"
+ },
+ {
+  "n": 73,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "السفارات الرقمية: الفكرة | الخوادم في بلد آخر | البيانات تحت قوانين الدولة صاحبتها",
+  "start": 588.5,
+  "end": 595.74,
+  "seconds": 7.24,
+  "notes": [
+   "list «السفارات الرقمية: الفكرة» (2 items)"
+  ],
+  "asset": "203e37e47936f554777928c1.mp4",
+  "line": "والفكرة إنه حكومتين بيتّفقوا مع بعض، فبيانات الدولة بتضل تحت قوانينها هي، حتى لو السيرفرات برّا"
+ },
+ {
+  "n": 74,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "السفارات الرقمية: كانون الثاني 2026",
+  "start": 595.74,
+  "end": 602.18,
+  "seconds": 6.44,
+  "notes": [],
+  "asset": "12e3a885cad89021dce2eb4a.mp4",
+  "line": "وجي فورتي تو أطلقتها بكانون التاني 2026، وكور فورتي تو هي اللي بتدير ضوابطها"
+ },
+ {
+  "n": 75,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "مجموعة واحدة، أربعة مجالات | الحوسبة السحابية | البيانات | الصحة | الفضاء",
+  "start": 602.18,
+  "end": 609.38,
+  "seconds": 7.2,
+  "notes": [
+   "list «مجموعة واحدة، أربعة مجالات» (4 items)"
+  ],
+  "asset": "c66d29afdf27577bad9ed16d.mp4",
+  "line": "فخلّينا نشوف الصورة من بعيد مجموعة وحدة إلها إيد بالكلاود، والبيانات، والصحة، والفضاء"
+ },
+ {
+  "n": 76,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الجزء 3 من 6: المال والعقول",
+  "start": 609.38,
+  "end": 612.38,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "cf6efc72d4750dedf637cb63.mp4",
+  "line": "الجزء التالت: المصاري والعقول"
+ },
+ {
+  "n": 77,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "المال، ثم الأبحاث",
+  "start": 612.38,
+  "end": 617.46,
+  "seconds": 5.08,
+  "notes": [],
+  "asset": "1101f92bc595b599a3f8dbc1.mp4",
+  "line": "طيب، نروح عالمصاري، وفيها صفقة قيمتها حوالي أربعين مليار دولار"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:Abu dhabi skylines 2014.jpg |",
+  "start": 617.46,
+  "end": 628.06,
+  "seconds": 10.6,
+  "notes": [
+   "photo: File:Abu dhabi skylines 2014.jpg (CC BY-SA 4.0)"
+  ],
+  "asset": "shot_077_photo.mp4",
+  "line": "وبعدها الأبحاث بإحدعش آذار، سنة 2024، مجلس الذكاء الاصطناعي والتكنولوجيا المتقدمة أعلن عن إم جي إكس، شركة"
+ },
+ {
+  "n": 79,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "MGX: الشريكان المؤسسان | مبادلة | G42",
+  "start": 628.06,
+  "end": 634.06,
+  "seconds": 6.0,
+  "notes": [
+   "list «MGX: الشريكان المؤسسان» (2 items)"
+  ],
+  "asset": "1c2ba24e699f9b80201d6754.mp4",
+  "line": "استثمار تكنولوجي والشركاء المؤسسين مبادلة وجي فورتي تو"
+ },
+ {
+  "n": 80,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "semiconductor chips on a production line",
+  "start": 634.06,
+  "end": 639.9,
+  "seconds": 5.84,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "5d47b7c5f1d3ef00f50e1776.mp4",
+  "line": "وبتركّز على تلات مجالات: البنية التحتية للذكاء الاصطناعي، والشرايح، وتكنولوجيا الذكاء الاصطناعي"
+ },
+ {
+  "n": 81,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Khaldoon Al Mubarak | خلدون المبارك، نائب رئيس مجلس إدارة MGX",
+  "start": 639.9,
+  "end": 646.46,
+  "seconds": 6.56,
+  "notes": [
+   "Khaldoon Al Mubarak: no hand-checked photo pinned; name card instead"
+  ],
+  "asset": "2862adb323c82b51b54208c5.mp4",
+  "line": "نفسها وتطبيقاتها ونائب رئيس مجلس إدارة إم جي إكس هو خلدون المبارك نفس الاسم اللي شفناه بالمجلس"
+ },
+ {
+  "n": 82,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "ما حجم مبادلة؟",
+  "start": 646.46,
+  "end": 649.46,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "528aad3eb469db5f871efc08.mp4",
+  "line": "وقدّيش حجم مبادلة نفسها؟"
+ },
+ {
+  "n": 83,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1.2 تريليون درهم | أصول بإدارة مبادلة، 2024",
+  "start": 649.46,
+  "end": 660.34,
+  "seconds": 10.88,
+  "notes": [],
+  "asset": "056ee4db196e1d088ee526e1.mp4",
+  "line": "بسنة 2024، مبادلة قالت إنها بتدير استثمارات بقيمة تريليون وميتين مليار درهم يعني حوالي تلتمية وتلاتين مليار دولار"
+ },
+ {
+  "n": 84,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "استثمارات إم جي إكس، حسب مبادلة | OpenAI | Anthropic | Databricks",
+  "start": 660.34,
+  "end": 669.08,
+  "seconds": 8.74,
+  "notes": [
+   "list «استثمارات إم جي إكس، حسب مبادلة» (3 items)"
+  ],
+  "asset": "9c87a9c2560f7bb6e46be410.mp4",
+  "line": "ومبادلة بتقول إنه إم جي إكس استثمرت بمختبرات الذكاء الاصطناعي أوبن إيه آي (OpenAI) وأنثروبيك (Anthropic) وبشركة برمجيات البيانات داتابريكس (Databricks)"
+ },
+ {
+  "n": 85,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "signed contract on walnut desk, gold foil seal, black pen",
+  "start": 669.08,
+  "end": 676.9,
+  "seconds": 7.82,
+  "notes": [
+   "our own library clip «signed contract on walnut desk, gold foil seal, black pen»"
+  ],
+  "asset": "shot_084_stock.mp4",
+  "line": "وإم جي إكس ساعدت كمان بتأسيس شراكة البنية التحتية للذكاء الاصطناعي، بأيلول 2024"
+ },
+ {
+  "n": 86,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business team meeting office",
+  "start": 676.9,
+  "end": 681.8,
+  "seconds": 4.9,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "1aec5a205b9329f6ec21b057.mp4",
+  "line": "ومن الشركاء بلاك روك (BlackRock)، مدير الأصول الأمريكي، وذراعه للبنية التحتية غلوبال إنفراستركتشر"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business team meeting office",
+  "start": 681.8,
+  "end": 686.7,
+  "seconds": 4.9,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "e580617bf86ce12d127063c6.mp4",
+  "line": "بارتنرز (Global Infrastructure Partners) ومعهم مايكروسوفت وإنفيديا (NVIDIA)"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "30 مليار دولار | هدف AIP من رأس المال",
+  "start": 686.7,
+  "end": 695.06,
+  "seconds": 8.36,
+  "notes": [],
+  "asset": "bd5d77ada97b9e5c98ce58f2.mp4",
+  "line": "وهدف الشراكة تجمع من المستثمرين تلاتين مليار دولار ومع القروض، المبلغ ممكن يوصل لمية مليار"
+ },
+ {
+  "n": 89,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "حوالي 40 مليار دولار | قيمة Aligned Data Centers",
+  "start": 695.06,
+  "end": 708.74,
+  "seconds": 13.68,
+  "notes": [],
+  "asset": "f5ce136ddbc365059ad3ce5b.mp4",
+  "line": "وأول صفقة إلها خلصت بتموز 2026 اشترت مع إم جي إكس وغلوبال إنفراستركتشر بارتنرز شركة ألايند داتا سنترز (Aligned Data Centers) بحوالي أربعين مليار دولار والرقم فيه ديون الشركة كمان"
+ },
+ {
+  "n": 90,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "رأس مال أبوظبي في سلسلة توريد الذكاء الاصطناعي بالخارج",
+  "start": 708.74,
+  "end": 712.1,
+  "seconds": 3.36,
+  "notes": [],
+  "asset": "c807bf5765fa67235d096916.mp4",
+  "line": "لاحظتوا؟ مصاري أبوظبي مش بس جوّا البلد"
+ },
+ {
+  "n": 91,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU server rack front, steel pull handle, green status lights",
+  "start": 712.1,
+  "end": 719.02,
+  "seconds": 6.92,
+  "notes": [
+   "our own library clip «GPU server rack front, steel pull handle, green status lights»"
+  ],
+  "asset": "shot_090_stock.mp4",
+  "line": "داخلة كمان برّا، بالشركات اللي الذكاء الاصطناعي بيعتمد عليها وإم جي إكس لسّا بتستثمر"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "122 مليار دولار | جولة تمويل OpenAI التي قادتها MGX مع آخرين",
+  "start": 719.02,
+  "end": 729.9,
+  "seconds": 10.88,
+  "notes": [],
+  "asset": "7e6a34bce95bfa1e737004e2.mp4",
+  "line": "مجلس إدارتها قال بأيار 2026 إنه إم جي إكس كانت من اللي قادوا آخر جولة تمويل لأوبن إيه آي وقيمتها مية واتنين وعشرين مليار دولار"
+ },
+ {
+  "n": 93,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "65 مليار دولار | جولة تمويل Anthropic، أيار 2026",
+  "start": 729.9,
+  "end": 739.1,
+  "seconds": 9.2,
+  "notes": [],
+  "asset": "505076d31555fa871a708dda.mp4",
+  "line": "ومجلس الإدارة نفسه حكى بعدها إنها شاركت بجولة أنثروبيك، اللي قيمتها خمسة وستين مليار دولار وانجمعت بأيار 2026"
+ },
+ {
+  "n": 94,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "programmable circuit board on a lab bench",
+  "start": 739.1,
+  "end": 744.88,
+  "seconds": 5.78,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "a9f740e6abf960622180485b.mp4",
+  "line": "وبالشرايح كمان في صفقة بأيلول 2025، إم جي إكس وسيلفر ليك اشتروا مع"
+ },
+ {
+  "n": 95,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "programmable circuit board on a lab bench",
+  "start": 744.88,
+  "end": 750.66,
+  "seconds": 5.78,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "7ca4e4ce22b0f28838747bc3.mp4",
+  "line": "بعض واحد وخمسين بالمية من ألتيرا (Altera) اللي بتصنع شرايح قابلة للبرمجة"
+ },
+ {
+  "n": 96,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مراكز بيانات · شرائح · نماذج ذكاء اصطناعي",
+  "start": 750.66,
+  "end": 763.46,
+  "seconds": 12.8,
+  "notes": [],
+  "asset": "6a1dc118d930d5ec2900e705.mp4",
+  "line": "يعني إم جي إكس حطّت مصاري بكل مجال من التلاتة بالداتا سنترات، عن طريق الشراكة وألايند وبالشرايح، عن طريق ألتيرا وبالموديلات، عن طريق أوبن إيه آي وأنثروبيك"
+ },
+ {
+  "n": 97,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "ADQ: مستثمر حكومي آخر من أبوظبي",
+  "start": 763.46,
+  "end": 771.43,
+  "seconds": 7.97,
+  "notes": [],
+  "asset": "63254dcc099a88e517109c08.mp4",
+  "line": "ومبادلة مش المستثمر الحكومي الوحيد من أبوظبي بهالقصة إيه دي كيو (ADQ)، مستثمر تاني، داخل من باب الكهربا"
+ },
+ {
+  "n": 98,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "ADQ وEnergy Capital Partners: مناصفة",
+  "start": 771.43,
+  "end": 782.75,
+  "seconds": 11.32,
+  "notes": [],
+  "asset": "c9a25dddc36a69b6e2208fb8.mp4",
+  "line": "بآذار 2025، إيه دي كيو اتّفقت على شراكة نص بنص مع إنرجي كابيتال بارتنرز (Energy Capital Partners) مستثمر بالطاقة ومع بعض رح يبنوا محطّات توليد للداتا سنترات"
+ },
+ {
+  "n": 99,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "أكثر من 25 مليار دولار | خطة ADQ وECP، على 25 غيغاواط",
+  "start": 782.75,
+  "end": 791.03,
+  "seconds": 8.28,
+  "notes": [],
+  "asset": "36272e63780861e03f158c90.mp4",
+  "line": "أغلبها بأمريكا وناويين يصرفوا أكتر من خمسة وعشرين مليار دولار على مشاريع بخمسة وعشرين غيغاواط"
+ },
+ {
+  "n": 100,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "switch room energy meters spinning, copper busbars, cyan server-hall door",
+  "start": 791.03,
+  "end": 795.77,
+  "seconds": 4.74,
+  "notes": [
+   "split: long visual",
+   "our own library clip «switch room energy meters spinning, copper busbars, cyan server-hall door»"
+  ],
+  "asset": "shot_099_stock.mp4",
+  "line": "ليش الكهربا؟ تذكّروا، الداتا سنترات بينقاس حجمها بالكهربا اللي بتصرفها"
+ },
+ {
+  "n": 101,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "switch room energy meters spinning, copper busbars, cyan server-hall door",
+  "start": 795.77,
+  "end": 800.51,
+  "seconds": 4.74,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_100_stock.mp4",
+  "line": "وكل ما زادت الشرايح، بدنا كهربا أكتر عشان تشتغل"
+ },
+ {
+  "n": 102,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "مجلس أبحاث التكنولوجيا المتطورة (ATRC) | تأسّس سنة 2020 | 10 مراكز أبحاث حتى شباط 2024",
+  "start": 800.51,
+  "end": 811.75,
+  "seconds": 11.24,
+  "notes": [
+   "list «مجلس أبحاث التكنولوجيا المتطورة (ATRC)» (2 items)"
+  ],
+  "asset": "11fa6d8052a14cbe2745a3a0.mp4",
+  "line": "وخلّينا نروح للأبحاث مجلس أبحاث التكنولوجيا المتطورة تأسّس سنة 2020 ولحدّ شباط 2024، صار عنده عشر مراكز أبحاث"
+ },
+ {
+  "n": 103,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "851 | باحث في مجلس أبحاث التكنولوجيا المتطورة، شباط 2024",
+  "start": 811.75,
+  "end": 817.11,
+  "seconds": 5.36,
+  "notes": [],
+  "asset": "03a806a8a78dded0b770f5d0.mp4",
+  "line": "وكان فيها تمنمية وواحد وخمسين باحث، من أكتر من سبعين دولة"
+ },
+ {
+  "n": 104,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "endless archive hall, cyan pulses run toward gold",
+  "start": 817.11,
+  "end": 824.85,
+  "seconds": 7.74,
+  "notes": [
+   "split: long visual",
+   "our own library clip «endless archive hall, cyan pulses run toward gold»"
+  ],
+  "asset": "shot_103_stock.mp4",
+  "line": "والمجلس عنده معهد للأبحاث التطبيقية، معهد الابتكار التكنولوجي، تي آي آي (TII) وهو اللي عمل فالكون (Falcon)"
+ },
+ {
+  "n": 105,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "endless archive hall, cyan pulses run toward gold",
+  "start": 824.85,
+  "end": 832.59,
+  "seconds": 7.74,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_104_stock.mp4",
+  "line": "وفالكون موديل لغوي كبير: يعني برنامج تدرّب على كميات ضخمة من الكلام المكتوب، عشان يفهم اللغة ويكتبها"
+ },
+ {
+  "n": 106,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "close-up of code on a monitor, one line marked gold",
+  "start": 832.59,
+  "end": 838.71,
+  "seconds": 6.12,
+  "notes": [
+   "our own library clip «close-up of code on a monitor, one line marked gold»"
+  ],
+  "asset": "shot_105_stock.mp4",
+  "line": "وتي آي آي نزّل فالكون فورتي بي (Falcon 40B) وفالكون ون إيتي بي (Falcon 180B)، مفتوحين المصدر"
+ },
+ {
+  "n": 107,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "AI71: العملاء يستضيفون فالكون ويتحكمون ببياناتهم",
+  "start": 838.71,
+  "end": 850.23,
+  "seconds": 11.52,
+  "notes": [],
+  "asset": "a721ace9d4f7cdf6ca81aec7.mp4",
+  "line": "وبتشرين التاني 2023، مجلس الأبحاث أطلق إيه آي سفنتي ون (AI71)، عشان يبيع فالكون للشركات والزباين بيقدروا يشغّلوه عندهم، ويضلّوا ماسكين بياناتهم"
+ },
+ {
+  "n": 108,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "بدأ بقطاعات | الطب | التعليم | القانون",
+  "start": 850.23,
+  "end": 856.23,
+  "seconds": 6.0,
+  "notes": [
+   "list «بدأ بقطاعات» (3 items)"
+  ],
+  "asset": "d99dbecaf41541d1dba73297.mp4",
+  "line": "وبلّشت بقطاعات الطب، والتعليم، والقانون وبعدين في إم بي زد يو إيه آي (MBZUAI)، اللي"
+ },
+ {
+  "n": 109,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "MBZUAI: تأسّست 2019 في مدينة مصدر",
+  "start": 856.23,
+  "end": 863.23,
+  "seconds": 7.0,
+  "notes": [],
+  "asset": "bad3c94611c4affdf223ac29.mp4",
+  "line": "تأسّست سنة 2019 بمدينة مصدر وهي بتوصف حالها إنها أول جامعة ذكاء اصطناعي"
+ },
+ {
+  "n": 110,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Khaldoon Al Mubarak | خلدون المبارك، رئيس مجلس أمناء MBZUAI",
+  "start": 863.23,
+  "end": 870.87,
+  "seconds": 7.64,
+  "notes": [
+   "Khaldoon Al Mubarak: no hand-checked photo pinned; name card instead"
+  ],
+  "asset": "ca11ba7237021bf0c7999e02.mp4",
+  "line": "بالعالم للدراسات العليا والبحث ومن شباط 2025، خلدون المبارك هو رئيس مجلس أمنائها"
+ },
+ {
+  "n": 111,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "typing code on a keyboard, close up",
+  "start": 870.87,
+  "end": 877.79,
+  "seconds": 6.92,
+  "notes": [
+   "split: long visual",
+   "our own library clip «gold caret typing in a laptop prompt field, dark keyboard»"
+  ],
+  "asset": "shot_110_stock.mp4",
+  "line": "وهالمختبرات بتضل تنزّل موديلات بكانون التاني 2026، تي آي آي نزّل فالكون إتش"
+ },
+ {
+  "n": 112,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "typing code on a keyboard, close up",
+  "start": 877.79,
+  "end": 884.71,
+  "seconds": 6.92,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_111_stock.mp4",
+  "line": "ون أرابيك (Falcon-H1 Arabic)، بتلات أحجام ووقت الإطلاق، تي آي آي قال إنه طلع الأول على"
+ },
+ {
+  "n": 113,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "32 مليار | باراميتر في K2 Think (MBZUAI وG42)",
+  "start": 884.71,
+  "end": 894.59,
+  "seconds": 9.88,
+  "notes": [],
+  "asset": "cea3aefca54a1275472063f7.mp4",
+  "line": "لوحة الترتيب العربية المفتوحة (Open Arabic LLM Leaderboard) وبأيلول 2025، إم بي زد يو إيه آي وجي فورتي تو نزّلوا كي تو ثينك (K2 Think)، موديل بيفكّر"
+ },
+ {
+  "n": 114,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مفتوح بالكامل: البيانات والكود، حسب المطوّرين",
+  "start": 894.59,
+  "end": 898.27,
+  "seconds": 3.68,
+  "notes": [],
+  "asset": "0ed19f6ac176183e028532ed.mp4",
+  "line": "قبل ما يجاوب، وفيه اتنين وتلاتين مليار باراميتر"
+ },
+ {
+  "n": 115,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "أول طلاب البكالوريوس: آب 2025",
+  "start": 898.27,
+  "end": 906.23,
+  "seconds": 7.96,
+  "notes": [],
+  "asset": "36dccb0c633c0ff8eb92cb30.mp4",
+  "line": "وبيقولوا إنه كله مفتوح، البيانات والكود وأول طلاب بكالوريوس وصلوا الجامعة بآب 2025"
+ },
+ {
+  "n": 116,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "معهد النماذج الأساسية: أبوظبي · سيليكون فالي · باريس",
+  "start": 906.23,
+  "end": 913.47,
+  "seconds": 7.24,
+  "notes": [],
+  "asset": "f1fa5d89cc59c97c47803638.mp4",
+  "line": "يعني ما عادت بس للدراسات العليا ومعهد الموديلات الأساسية (Institute of Foundation Models) فيها، الفريق اللي ورا كي تو ثينك وجيس تو (Jais 2)"
+ },
+ {
+  "n": 117,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty lecture hall with open laptops on curved wooden desks",
+  "start": 913.47,
+  "end": 921.51,
+  "seconds": 8.04,
+  "notes": [
+   "our own library clip «empty lecture hall with open laptops on curved wooden desks»"
+  ],
+  "asset": "shot_116_stock.mp4",
+  "line": "عنده مختبرات بأبوظبي، وسيليكون فالي، وباريس يعني الشركات اللي بدها توظّف هون، بتقدر تلاقي"
+ },
+ {
+  "n": 118,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "متدرّبون على النماذج نفسها التي تستخدمها الشركات",
+  "start": 921.51,
+  "end": 924.51,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "62d854aa5b17d3b719814c79.mp4",
+  "line": "بالمنطقة ناس متدرّبين على نفس نوع الموديلات اللي بتنعمل فيها"
+ },
+ {
+  "n": 119,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (02).jpg |",
+  "start": 924.51,
+  "end": 933.07,
+  "seconds": 8.56,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "9ceb4a29a5ab057ec7104e43.mp4",
+  "line": "طيب، كيف كل هاد بيشتغل مع بعضه؟ نرجع لمجموعة الطيران مجلس الإدارة، يعني مجلس الذكاء الاصطناعي والتكنولوجيا"
+ },
+ {
+  "n": 120,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:Etihad Airways, A6-BMC, Boeing 787-10 Dreamliner (46906832904).jpg |",
+  "start": 933.07,
+  "end": 942.71,
+  "seconds": 9.64,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "6adbe55b339984c6f9758d9b.mp4",
+  "line": "المتقدمة، بيحطّ الاستراتيجية والإدارة المالية، يعني مبادلة وإم جي إكس، هي اللي بتحطّ المصاري: بداتا سنترات، وبشركات شرايح"
+ },
+ {
+  "n": 121,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:A6-BLV - Boeing 787-9 Dreamliner - Etihad Airways (Abu Dhabi Grand Prix Livery) - 39676 - VGHS.jpg |",
+  "start": 942.71,
+  "end": 947.38,
+  "seconds": 4.67,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "9d40d14ca13d01b0e2e28091.mp4",
+  "line": "وبشركات موديلات والشركة اللي بتسيّر الرحلات هي جي فورتي تو"
+ },
+ {
+  "n": 122,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (01).jpg |",
+  "start": 947.38,
+  "end": 959.64,
+  "seconds": 12.26,
+  "notes": [
+   "photo: File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (01).jpg (CC BY-SA 4.0)"
+  ],
+  "asset": "shot_121_photo.mp4",
+  "line": "مع شركاتها كور فورتي تو وخزنة وبريسايت ومدرسة الطيران، إم بي زد يو إيه آي، وورشة الهندسة تي آي آي، بيدرّبوا الطيّارين وبيصمّموا القطع"
+ },
+ {
+  "n": 123,
+  "mode": "visual",
+  "kind": "map",
+  "payload": "who_runs_it",
+  "start": 959.64,
+  "end": 972.52,
+  "seconds": 12.88,
+  "notes": [
+   "map «who_runs_it» (96b21792a41958cc)"
+  ],
+  "asset": "40fdc81c4432e634db6010ea.mp4",
+  "line": "وبتتذكّروا الأسامي اللي بالمجلس؟ خلدون المبارك هو الأمين العام للمجلس، وعضو بمجلس إدارة جي فورتي تو وهو كمان نائب رئيس إم جي إكس، ورئيس مجلس أمناء الجامعة"
+ },
+ {
+  "n": 124,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Peng Xiao | بينغ شياو، الرئيس التنفيذي لمجموعة G42",
+  "start": 972.52,
+  "end": 978.77,
+  "seconds": 6.25,
+  "notes": [
+   "Peng Xiao: no hand-checked photo pinned; name card instead"
+  ],
+  "asset": "3e7532fc86fc5ade459ba16b.mp4",
+  "line": "وبينغ شياو، الرئيس التنفيذي لجي فورتي تو، عضو بالمجلس، وبمجلس إدارة إم جي إكس، وبمجلس أمناء الجامعة"
+ },
+ {
+  "n": 125,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الجزء 4 من 6: دور دبي",
+  "start": 978.77,
+  "end": 981.77,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "edc1514265a274e3ee7d0cc4.mp4",
+  "line": "بالمجلس، وبمجلس إدارة إم جي إكس، وبمجلس أمناء الجامعة الجزء الرابع: دور دبي"
+ },
+ {
+  "n": 126,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:Emirates A380 A6-EDM.jpg | طيران الإمارات، ناقلة دبي",
+  "start": 981.77,
+  "end": 986.16,
+  "seconds": 4.39,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "60ed73d2c91a268c980e1091.mp4",
+  "line": "الجزء الرابع: دور دبي لحدّ هون، أغلب الحكي كان عن أبوظبي"
+ },
+ {
+  "n": 127,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Drone over a Gulf corniche at blue hour",
+  "start": 986.16,
+  "end": 993.16,
+  "seconds": 7.0,
+  "notes": [
+   "our own library clip «Drone over a Gulf corniche at blue hour»"
+  ],
+  "asset": "shot_126_stock.mp4",
+  "line": "ودبي إلها دور تاني بحزيران 2023، دبي أطلقت مركز دبي للذكاء الاصطناعي"
+ },
+ {
+  "n": 128,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "trainees at laptops from behind, glowing agent graph above desks",
+  "start": 993.16,
+  "end": 1000.52,
+  "seconds": 7.36,
+  "notes": [
+   "our own library clip «trainees at laptops from behind, glowing agent graph above desks»"
+  ],
+  "asset": "shot_127_stock.mp4",
+  "line": "والمركز تحت مظلّة مؤسسة دبي للمستقبل وكان هدفه يدرّب ألف موظف حكومي بالذكاء الاصطناعي"
+ },
+ {
+  "n": 129,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "أكثر من 20 شركة ناشئة | هدف وضعه",
+  "start": 1000.52,
+  "end": 1003.52,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "12648864c1821cfc9d5e0d7d.mp4",
+  "line": "التوليدي، من أكتر من تلاتين جهة"
+ },
+ {
+  "n": 130,
+  "mode": "visual",
+  "kind": "gulfmap",
+  "payload": "خطة سنوية للذكاء الاصطناعي مرتبطة بأجندة D33 | دبي",
+  "start": 1003.52,
+  "end": 1016.4,
+  "seconds": 12.88,
+  "notes": [
+   "Gulf map «خطة سنوية للذكاء الاصطناعي مرتبطة بأجندة D33» (1 places)"
+  ],
+  "asset": "4e1b34b0ec129281ec712fbd.mp4",
+  "line": "وكمان يدعم أكتر من عشرين شركة ناشئة وبربيع 2024، دبي طلّعت مخطّط دبي الشامل للذكاء الاصطناعي وهو خطة سنوية مربوطة بأجندة دبي الاقتصادية"
+ },
+ {
+  "n": 131,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "100 مليار درهم سنوياً | هدف الاقتصاد الرقمي",
+  "start": 1016.4,
+  "end": 1022.6,
+  "seconds": 6.2,
+  "notes": [],
+  "asset": "d3b7c8cf02f31a11dae05fcb.mp4",
+  "line": "دي تلاتة وتلاتين (D33) والهدف إنه الاقتصاد الرقمي يجيب مية مليار درهم بالسنة"
+ },
+ {
+  "n": 132,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office employees working",
+  "start": 1022.6,
+  "end": 1028.88,
+  "seconds": 6.28,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "ea6087b74f5f6806c2d7944c.mp4",
+  "line": "وكمان الإنتاجية تزيد خمسين بالمية والمرحلة الأولى فيها خطوات عملية"
+ },
+ {
+  "n": 133,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office employees working",
+  "start": 1028.88,
+  "end": 1035.16,
+  "seconds": 6.28,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "6e2ec10d06fc1784ea3394cf.mp4",
+  "line": "كل جهة حكومية بدبي بيصير عندها رئيس تنفيذي للذكاء الاصطناعي، ومركز دبي للذكاء الاصطناعي"
+ },
+ {
+  "n": 134,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مسؤول مسمّى عن الذكاء الاصطناعي في كل جهة",
+  "start": 1035.16,
+  "end": 1045.08,
+  "seconds": 9.92,
+  "notes": [],
+  "asset": "6718d63088009881596bbd62.mp4",
+  "line": "هو اللي بيقيّم المرشّحين ولأي حدا بيشتغل مع حكومة دبي، هاد معناه إنه بكل جهة في شخص محدّد بالاسم، مسؤول عن الذكاء الاصطناعي"
+ },
+ {
+  "n": 135,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مثال للتوضيح: البيع لجهة في دبي",
+  "start": 1045.08,
+  "end": 1052.56,
+  "seconds": 7.48,
+  "notes": [],
+  "asset": "01bedc780c82a457f7f649d3.mp4",
+  "line": "تخيّلوا مثال، مش حقيقي: شركة بدها تبيع لدائرة حكومية بدبي برنامج بيدوّر جوّا المستندات العربية"
+ },
+ {
+  "n": 136,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+  "start": 1052.56,
+  "end": 1061.2,
+  "seconds": 8.64,
+  "notes": [
+   "our own library clip «engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk»"
+  ],
+  "asset": "shot_135_stock.mp4",
+  "line": "هلّأ صارت تعرف مع مين تحكي أول والموظفين اللي رح يستعملوا البرنامج، ممكن يكون مركز دبي للذكاء الاصطناعي درّبهم من قبل"
+ },
+ {
+  "n": 137,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "المرحلة الأولى تصل إلى المدارس: أسبوع الذكاء الاصطناعي",
+  "start": 1061.2,
+  "end": 1064.32,
+  "seconds": 3.12,
+  "notes": [],
+  "asset": "d0722286c7359665283e9f7b.mp4",
+  "line": "وحتى المدارس داخلة بالمرحلة الأولى، بأسبوع"
+ },
+ {
+  "n": 138,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "أيضاً في خطة دبي | حاضنات للذكاء الاصطناعي وWeb3 | رخصة تجارية خاصة بالذكاء الاصطناعي | أراضٍ بإجراءات سريعة لمراكز البيانات",
+  "start": 1064.32,
+  "end": 1075.59,
+  "seconds": 11.27,
+  "notes": [
+   "list «أيضاً في خطة دبي» (3 items)"
+  ],
+  "asset": "48fae7b0c341e6d301b72dff.mp4",
+  "line": "للذكاء الاصطناعي وفي حاضنات للذكاء الاصطناعي ولويب ثري (Web3) يعني خدمات إنترنت مبنية على البلوك تشين وفي رخصة تجارية بدبي خاصة بالذكاء الاصطناعي"
+ },
+ {
+  "n": 139,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center construction site with cranes, building frame",
+  "start": 1075.59,
+  "end": 1079.04,
+  "seconds": 3.45,
+  "notes": [
+   "our own library clip «data center construction site with cranes, building frame»"
+  ],
+  "asset": "shot_138_stock.mp4",
+  "line": "وأراضي للداتا سنترات، معاملاتها بتمشي أسرع"
+ },
+ {
+  "n": 140,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "إمارتان، ودوران",
+  "start": 1079.04,
+  "end": 1086.2,
+  "seconds": 7.16,
+  "notes": [],
+  "asset": "b1d638792e59d2c183dea72a.mp4",
+  "line": "حطّوا الإمارتين جنب بعض، وبتشوفوا كيف الشغل متقسّم دبي مركّزة على استعمال الذكاء الاصطناعي بالحكومة"
+ },
+ {
+  "n": 141,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "مؤسسات أبوظبي تمسك | قوة الحوسبة | رأس المال | الأبحاث",
+  "start": 1086.2,
+  "end": 1092.68,
+  "seconds": 6.48,
+  "notes": [
+   "list «مؤسسات أبوظبي تمسك» (3 items)"
+  ],
+  "asset": "15abe80b37c5b678a8f503eb.mp4",
+  "line": "وعلى جذب الشركات ومؤسسات أبوظبي ماسكة قوة الحوسبة، ورأس المال، والأبحاث"
+ },
+ {
+  "n": 142,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "6404fbe5a9",
+  "start": 1092.68,
+  "end": 1103.16,
+  "seconds": 10.48,
+  "notes": [],
+  "asset": "7e3c5cb58dc4bd5a96d20adb.mp4",
+  "line": "طيب، لوين وصل الاستعمال؟ مايكروسوفت، بتشرين التاني 2025، ذكرت أرقام من تقرير انتشار الذكاء الاصطناعي تبعها، عن الدولة كلها"
+ },
+ {
+  "n": 143,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "59.4 بالمئة | من سكان الإمارات يستخدمون الذكاء الاصطناعي التوليدي، حسب Microsoft",
+  "start": 1103.16,
+  "end": 1110.4,
+  "seconds": 7.24,
+  "notes": [],
+  "asset": "d81eb5d56ef8818017ae5a6d.mp4",
+  "line": "والتقرير بيقول إنه تسعة وخمسين فاصلة أربعة بالمية من سكان الإمارات بيستعملوا الذكاء الاصطناعي التوليدي"
+ },
+ {
+  "n": 144,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "58.6 بالمئة | سنغافورة، الثانية، في التقرير نفسه",
+  "start": 1110.4,
+  "end": 1116.84,
+  "seconds": 6.44,
+  "notes": [],
+  "asset": "a056511879821e9f42f1c1a0.mp4",
+  "line": "يعني أعلى بشوي من سنغافورة، اللي عندها تمانية وخمسين فاصلة ستة بالمية، حسب قياس مايكروسوفت"
+ },
+ {
+  "n": 145,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الجزء 5 من 6: الشراكة مع أمريكا",
+  "start": 1116.84,
+  "end": 1119.84,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "912efee54d28c3d5daac0c7d.mp4",
+  "line": "الجزء الخامس: الشراكة مع أمريكا"
+ },
+ {
+  "n": 146,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cased gold chips at control gate, cyan lanes open, orange lane shuttered",
+  "start": 1119.84,
+  "end": 1122.84,
+  "seconds": 3.0,
+  "notes": [
+   "our own library clip «cased gold chips at control gate, cyan lanes open, orange lane shuttered»"
+  ],
+  "asset": "shot_145_stock.mp4",
+  "line": "كل اللي حكيناه لهلّأ بيمشي على شرايح"
+ },
+ {
+  "n": 147,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cargo containers at a port",
+  "start": 1122.84,
+  "end": 1128.18,
+  "seconds": 5.34,
+  "notes": [
+   "split: long visual",
+   "our own library clip «automated container port at dusk, cranes and driverless carriers»"
+  ],
+  "asset": "shot_146_stock.mp4",
+  "line": "والشرايح جاية من أمريكا، ومعها شروط شرايح الذكاء الاصطناعي المتقدّمة عليها قيود"
+ },
+ {
+  "n": 148,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cargo containers at a port",
+  "start": 1128.18,
+  "end": 1133.52,
+  "seconds": 5.34,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_147_stock.mp4",
+  "line": "تصدير أمريكية، يعني قوانين بتحدّد أي دول وأي"
+ },
+ {
+  "n": 149,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1.5 مليار دولار | استثمار Microsoft في G42، نيسان 2024",
+  "start": 1133.52,
+  "end": 1140.65,
+  "seconds": 7.13,
+  "notes": [],
+  "asset": "8d6ff1cee72d94f086984b75.mp4",
+  "line": "شركات مسموحلها تستلمها بنيسان 2024، مايكروسوفت أعلنت استثمار بمليار"
+ },
+ {
+  "n": 150,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "57ef74e8ff",
+  "start": 1140.65,
+  "end": 1146.41,
+  "seconds": 5.76,
+  "notes": [],
+  "asset": "70729aefd1411823a4ef0019.mp4",
+  "line": "ونص دولار بجي فورتي تو وجي فورتي تو وافقت تشغّل تطبيقات الذكاء الاصطناعي"
+ },
+ {
+  "n": 151,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "اتفاقية ضمانات بين الحكومتين: الأمريكية والإماراتية",
+  "start": 1146.41,
+  "end": 1152.81,
+  "seconds": 6.4,
+  "notes": [],
+  "asset": "438208b18fc47ea73419dede.mp4",
+  "line": "تبعتها على كلاود أزور (Azure) تبع مايكروسوفت والصفقة معها اتفاقية ضمانات بين الحكومتين"
+ },
+ {
+  "n": 152,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cybersecurity shield, steel shield deflecting steel balls",
+  "start": 1152.81,
+  "end": 1158.75,
+  "seconds": 5.94,
+  "notes": [
+   "our own library clip «cybersecurity shield, steel shield deflecting steel balls»"
+  ],
+  "asset": "shot_151_stock.mp4",
+  "line": "الأمريكية والإماراتية ومايكروسوفت بتقول إنه الاتفاقية فيها أربع مواضيع"
+ },
+ {
+  "n": 153,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "ما تغطيه الاتفاقية | الأمن السيبراني | قيود التصدير | الذكاء الاصطناعي المسؤول | التحقق من العملاء",
+  "start": 1158.75,
+  "end": 1164.75,
+  "seconds": 6.0,
+  "notes": [
+   "list «ما تغطيه الاتفاقية» (4 items)"
+  ],
+  "asset": "c1305ee10ee1643eab1066fa.mp4",
+  "line": "الأمن السيبراني، وقيود التصدير، والذكاء الاصطناعي المسؤول، والتأكّد مين هم الزباين"
+ },
+ {
+  "n": 154,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "15.2 مليار دولار | استثمار Microsoft المخطّط في الإمارات، 2023 إلى 2029",
+  "start": 1164.75,
+  "end": 1168.29,
+  "seconds": 3.54,
+  "notes": [],
+  "asset": "a61503d800b9cac9305f2a7a.mp4",
+  "line": "ومايكروسوفت بتقول إنها رح تستثمر خمسطعش مليار"
+ },
+ {
+  "n": 155,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "6404fbe5a9",
+  "start": 1168.29,
+  "end": 1175.29,
+  "seconds": 7.0,
+  "notes": [],
+  "asset": "7e3c5cb58dc4bd5a96d20adb.mp4",
+  "line": "وميتين مليون دولار بالإمارات والمبلغ هاد من 2023 لـ 2029"
+ },
+ {
+  "n": 156,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "أكثر بقليل من 7.3 مليار دولار | استثمار Microsoft في الإمارات حتى نهاية 2025",
+  "start": 1175.29,
+  "end": 1188.25,
+  "seconds": 12.96,
+  "notes": [],
+  "asset": "750c1fad4436d7441be8ada8.mp4",
+  "line": "وبتشرين التاني 2025، مايكروسوفت قالت إنها لآخر السنة بتكون استثمرت منهم أكتر بشوي من سبع مليار وتلتمية مليون دولار وحصّتها بجي فورتي تو محسوبة معهم"
+ },
+ {
+  "n": 157,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "أكثر من 7.9 مليار دولار | استثمار Microsoft في الإمارات، 2026 إلى 2029",
+  "start": 1188.25,
+  "end": 1191.77,
+  "seconds": 3.52,
+  "notes": [],
+  "asset": "5a751b1be038f3b7e6b896cb.mp4",
+  "line": "والباقي، أكتر من سبع مليار وتسعمية مليون، رح"
+ },
+ {
+  "n": 158,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "f501401186",
+  "start": 1191.77,
+  "end": 1201.81,
+  "seconds": 10.04,
+  "notes": [],
+  "asset": "e3b4eeb08673946cd29611fa.mp4",
+  "line": "تستثمره بين 2026 و2029 ومايكروسوفت التزمت كمان تدرّب مليون شخص بالإمارات، لسنة 2027"
+ },
+ {
+  "n": 159,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro of AI accelerator die, memory stacks, gold capacitors",
+  "start": 1201.81,
+  "end": 1208.01,
+  "seconds": 6.2,
+  "notes": [
+   "our own library clip «macro of AI accelerator die, memory stacks, gold capacitors»"
+  ],
+  "asset": "shot_158_stock.mp4",
+  "line": "طيب، شو هي هالشرايح بالزبط؟ هي GPU، المعالجات اللي بتعمل الحسابات التقيلة"
+ },
+ {
+  "n": 160,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "21,500 | ما يعادل شريحة NVIDIA A100، رخص سابقة",
+  "start": 1208.01,
+  "end": 1219.25,
+  "seconds": 11.24,
+  "notes": [],
+  "asset": "90057ddcf4d9d774d452bc48.mp4",
+  "line": "تبعت الذكاء الاصطناعي ومايكروسوفت بتقول إنه رخص التصدير القديمة سمحت تدخل شرايح بتعادل واحد وعشرين ألف وخمسمية شريحة إنفيديا، من نوع إيه مية (A100)"
+ },
+ {
+  "n": 161,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "60,400 | شرائح إضافية، رخص وُوفق عليها في أيلول 2025",
+  "start": 1219.25,
+  "end": 1227.01,
+  "seconds": 7.76,
+  "notes": [],
+  "asset": "11e4d24a784aa37448c8c0b4.mp4",
+  "line": "وبأيلول 2025، طلعت رخص جديدة، وزادت عليهم ما بيعادل ستين ألف وأربعمية شريحة كمان"
+ },
+ {
+  "n": 162,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "CPU, GPU, TPU and phone NPU chips on lab bench",
+  "start": 1227.01,
+  "end": 1233.37,
+  "seconds": 6.36,
+  "notes": [
+   "our own library clip «CPU, GPU, TPU and phone NPU chips on lab bench»"
+  ],
+  "asset": "shot_161_stock.mp4",
+  "line": "وحسب بلومبرغ (Bloomberg)، وزارة التجارة الأمريكية بعدها وافقت على بيع شرايح لجي فورتي تو نفسها"
+ },
+ {
+  "n": 163,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "35,000 | ما يعادل NVIDIA GB300 وُوفق عليها لـG42",
+  "start": 1233.37,
+  "end": 1238.45,
+  "seconds": 5.08,
+  "notes": [],
+  "asset": "53fe9037509f372d94ca42eb.mp4",
+  "line": "والكمية بتعادل خمسة وتلاتين ألف شريحة إنفيديا جي بي ثري هندرد (GB300)"
+ },
+ {
+  "n": 164,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "aerial desert AI data-centre campus at golden hour, pylons, solar",
+  "start": 1238.45,
+  "end": 1244.39,
+  "seconds": 5.94,
+  "notes": [
+   "split: long visual",
+   "our own library clip «aerial desert AI data-centre campus at golden hour, pylons, solar»"
+  ],
+  "asset": "shot_163_stock.mp4",
+  "line": "بس معها شروط صارمة، بالأمن وبالتقارير"
+ },
+ {
+  "n": 165,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "aerial desert AI data-centre campus at golden hour, pylons, solar",
+  "start": 1244.39,
+  "end": 1250.33,
+  "seconds": 5.94,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_164_stock.mp4",
+  "line": "بأيار 2025، انعلن بأبوظبي عن مجمّع الذكاء الاصطناعي الإماراتي الأمريكي، موقع بخمسة غيغاواط"
+ },
+ {
+  "n": 166,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro of liquid-cooled server blade, glass coolant tubes, amber and cyan",
+  "start": 1250.33,
+  "end": 1254.97,
+  "seconds": 4.64,
+  "notes": [
+   "split: long visual",
+   "our own library clip «macro of liquid-cooled server blade, glass coolant tubes, amber and cyan»"
+  ],
+  "asset": "shot_165_stock.mp4",
+  "line": "وجي فورتي تو هي اللي بتبنيه وقوة الحوسبة فيه محجوزة لمزوّدين الكلاود الأمريكان"
+ },
+ {
+  "n": 167,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro of liquid-cooled server blade, glass coolant tubes, amber and cyan",
+  "start": 1254.97,
+  "end": 1259.61,
+  "seconds": 4.64,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_166_stock.mp4",
+  "line": "الكبار، ولمزوّدين كلاود تانيين معتمدين"
+ },
+ {
+  "n": 168,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "التزام الإمارات: دعم مراكز بيانات في أمريكا، حسب البيت الأبيض",
+  "start": 1259.61,
+  "end": 1268.77,
+  "seconds": 9.16,
+  "notes": [],
+  "asset": "b6e02256df833e9f2fc2e9fd.mp4",
+  "line": "والبيت الأبيض بيقول إنه الاتفاق فيه التزام من الإمارات: تدعم داتا سنترات بأمريكا، حجمها وقوتها على الأقل زي اللي بالإمارات"
+ },
+ {
+  "n": 169,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "b33ba03bcd",
+  "start": 1268.77,
+  "end": 1276.57,
+  "seconds": 7.8,
+  "notes": [],
+  "asset": "f6ec4a6881058c54825b86f2.mp4",
+  "line": "وجوّا المجمّع في ستارغيت الإمارات (Stargate UAE) مجموعة حوسبة بغيغاواط واحد خزنة بتبنيها، وأوبن إيه آي وأوراكل (Oracle)"
+ },
+ {
+  "n": 170,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "أول شراكة ضمن OpenAI for Countries",
+  "start": 1276.57,
+  "end": 1285.77,
+  "seconds": 9.2,
+  "notes": [],
+  "asset": "d54d9a526fecd98b7ff4922e.mp4",
+  "line": "بيشغّلوها، وإنفيديا بتورّد الشرايح وأوبن إيه آي بتسمّيها أول شراكة إلها ضمن برنامج \"أوبن إيه آي فور كنتريز\" (OpenAI for Countries)"
+ },
+ {
+  "n": 171,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "OpenAI: الإمارات أول دولة تشغّل ChatGPT على مستوى البلد",
+  "start": 1285.77,
+  "end": 1291.31,
+  "seconds": 5.54,
+  "notes": [],
+  "asset": "ffe3a2dcf5379a0cac586e0b.mp4",
+  "line": "وبتقول إنه الإمارات رح تكون أول دولة بتشغّل تشات جي بي تي بالبلد كله"
+ },
+ {
+  "n": 172,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "30 مليار دولار | المرحلة الأولى من Stargate UAE، حسب Reuters",
+  "start": 1291.31,
+  "end": 1294.31,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "78f67b40a0201bb30d9c46f8.mp4",
+  "line": "ورويترز (Reuters) بتقدّر كلفة المرحلة الأولى"
+ },
+ {
+  "n": 173,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "construction cranes site",
+  "start": 1294.31,
+  "end": 1300.45,
+  "seconds": 6.14,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "3dc9564e1f30ce4552016aac.mp4",
+  "line": "بتلاتين مليار دولار وحسب أوبن إيه آي، أول ميتين ميغاواط منها متوقّع"
+ },
+ {
+  "n": 174,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "construction cranes site",
+  "start": 1300.45,
+  "end": 1306.93,
+  "seconds": 6.48,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "1a204a5f84a9f8caba5237de.mp4",
+  "line": "يشتغلوا سنة 2026 ولحدّ آخر تشرين التاني 2026، ما لقينا أي إعلان"
+ },
+ {
+  "n": 175,
+  "mode": "visual",
+  "kind": "timeline",
+  "payload": "what_they_did_next",
+  "start": 1306.93,
+  "end": 1319.17,
+  "seconds": 12.24,
+  "notes": [
+   "timeline «what_they_did_next» (bac69e211b911427)"
+  ],
+  "asset": "7c323f01333d9f3932248efc.mp4",
+  "line": "رسمي إنهم صاروا شغّالين وشو صار بعدها؟ صار إشيين بتموز 2026، وزارة التجارة الأمريكية حطّت الإمارات مع مجموعة دول أقرب لأمريكا، بقوانين تصدير الشرايح"
+ },
+ {
+  "n": 176,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "تموز 2026: الإمارات في مجموعة أقرب لأمريكا في قواعد تصدير الشرائح",
+  "start": 1319.17,
+  "end": 1322.17,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "a46dcfdaf373501eca55b402.mp4",
+  "line": "مع مجموعة دول أقرب لأمريكا، بقوانين تصدير الشرايح وجي فورتي تو بتقول إنها هي وكور فورتي تو أخدوا"
+ },
+ {
+  "n": 177,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "270 يوماً | موافقة أولية لاستلام شرائح متقدّمة (G42)",
+  "start": 1322.17,
+  "end": 1328.1,
+  "seconds": 5.92,
+  "notes": [],
+  "asset": "d6f0dcc9db896d9363809c77.mp4",
+  "line": "وجي فورتي تو بتقول إنها هي وكور فورتي تو أخدوا موافقة يستلموا شرايح متقدّمة، لفترة أولى مدّتها"
+ },
+ {
+  "n": 178,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "أبوظبي وOpenAI: أربع اتفاقيات، 2 تشرين الثاني 2026",
+  "start": 1328.1,
+  "end": 1336.7,
+  "seconds": 8.6,
+  "notes": [],
+  "asset": "c55fdcedf0ca0970d747a1ef.mp4",
+  "line": "ميتين وسبعين يوم وباتنين تشرين التاني، سنة 2026، أبوظبي وقّعت أربع اتفاقيات مع أوبن إيه آي"
+ },
+ {
+  "n": 179,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "أدنوك: أول شركة طاقة تستخدم أحدث تقنيات OpenAI",
+  "start": 1336.7,
+  "end": 1343.98,
+  "seconds": 7.28,
+  "notes": [],
+  "asset": "00c945a927f31c92e93ec449.mp4",
+  "line": "والمكتب الإعلامي لأبوظبي بيقول إنه وحدة منهم بتخلّي أدنوك أول شركة طاقة بتستعمل أحدث تكنولوجيا"
+ },
+ {
+  "n": 180,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "giant amber training pod beside cyan request-lit inference cabinets",
+  "start": 1343.98,
+  "end": 1351.66,
+  "seconds": 7.68,
+  "notes": [
+   "our own library clip «giant amber training pod beside cyan request-lit inference cabinets»"
+  ],
+  "asset": "shot_179_stock.mp4",
+  "line": "عند أوبن إيه آي والموديل رح يشتغل على سيرفرات جوّا الدولة وبنحكي هون عن تشغيله، يعني إنه يجاوب أسئلة"
+ },
+ {
+  "n": 181,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الحكومة المقروءة آلياً",
+  "start": 1351.66,
+  "end": 1358.7,
+  "seconds": 7.04,
+  "notes": [],
+  "asset": "f3c7b009e0ffa2bb42baa8a1.mp4",
+  "line": "مش عن تدريبه والاتفاقية التانية أطلقت مبادرة بتسمّيها أبوظبي \"الحكومة المقروءة آلياً\""
+ },
+ {
+  "n": 182,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "shipping containers of food being inspected at a port",
+  "start": 1358.7,
+  "end": 1363.7,
+  "seconds": 5.0,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "fb16cf6614672b3ca3610ca0.mp4",
+  "line": "وأول تجربة فيها مع هيئة أبوظبي للزراعة والسلامة"
+ },
+ {
+  "n": 183,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "shipping containers of food being inspected at a port",
+  "start": 1363.7,
+  "end": 1368.7,
+  "seconds": 5.0,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "8ef440b03fb95d0c5717812f.mp4",
+  "line": "الغذائية، وبتغطّي استيراد الأكل والمكتب الإعلامي بيقول إنها صارت شغّالة فعلاً"
+ },
+ {
+  "n": 184,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "المثال الذي وعدناكم به: استيراد الغذاء في أبوظبي",
+  "start": 1368.7,
+  "end": 1374.02,
+  "seconds": 5.32,
+  "notes": [],
+  "asset": "62305618e38f86ecf8fb976a.mp4",
+  "line": "وهاد هو المثال اللي وعدناكم فيه هيك بتكون الحكومة المبنية على الذكاء الاصطناعي"
+ },
+ {
+  "n": 185,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "الحكومة المقروءة آلياً | معلومات حكومية | يقرؤها الموظفون | وتقرؤها البرامج وتعمل عليها",
+  "start": 1374.02,
+  "end": 1380.06,
+  "seconds": 6.04,
+  "notes": [
+   "list «الحكومة المقروءة آلياً» (3 items)"
+  ],
+  "asset": "24935c73685be43172f2781f.mp4",
+  "line": "عالأرض: معلومات حكومية، البرامج بتقدر تقراها وتشتغل عليها، مش بس الموظفين"
+ },
+ {
+  "n": 186,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الاتفاقية الثالثة: مبادلة تحلّل استثماراتها بالذكاء الاصطناعي",
+  "start": 1380.06,
+  "end": 1383.58,
+  "seconds": 3.52,
+  "notes": [],
+  "asset": "91deec2cee382c8e5371665a.mp4",
+  "line": "والتالتة عشان مبادلة تستعمل الذكاء الاصطناعي"
+ },
+ {
+  "n": 187,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "الاتفاقية الرابعة: Inception42 وOpenAI، خمس سنوات | الحكومة | الشركات | التعليم",
+  "start": 1383.58,
+  "end": 1394.42,
+  "seconds": 10.84,
+  "notes": [
+   "list «الاتفاقية الرابعة: Inception42 وOpenAI، خمس سنوات» (3 items)"
+  ],
+  "asset": "22be42c07dc70f6f9c20ac51.mp4",
+  "line": "بتحليل استثماراتها والرابعة صفقة لخمس سنين بين إنسبشن فورتي تو وأوبن إيه آي، عشان الحكومة والشركات والتعليم يستعملوا الذكاء الاصطناعي"
+ },
+ {
+  "n": 188,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hands typing laptop",
+  "start": 1394.42,
+  "end": 1398.54,
+  "seconds": 4.12,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "0c187c85d70c990b413474cf.mp4",
+  "line": "هلّأ رح أحكيلكم رأيي الشخصي، وهو مش نصيحة استثمارية"
+ },
+ {
+  "n": 189,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "employees working computers",
+  "start": 1398.54,
+  "end": 1405.54,
+  "seconds": 7.0,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "3b3dd921136127b5d395bea6.mp4",
+  "line": "بعد خمسة وعشرين سنة بالبرمجيات المؤسسية بهالمنطقة أنا فخور أشوف الذكاء الاصطناعي عم ينبنى هون"
+ },
+ {
+  "n": 190,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "قبل التقنية، انظروا إلى | من يقرر | من يدفع | من يشغّل",
+  "start": 1405.54,
+  "end": 1415.38,
+  "seconds": 9.84,
+  "notes": [
+   "list «قبل التقنية، انظروا إلى» (3 items)"
+  ],
+  "asset": "2efdeb4f11841c00808406b4.mp4",
+  "line": "وبخبرتي، المشاريع التقنية الكبيرة سرعتها من سرعة القرار فقبل ما تطّلعوا عالتقنية، شوفوا مين بيقرّر ومين بيدفع، ومين بيشغّل"
+ },
+ {
+  "n": 191,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "tabbed contract under lamp, vendor laptop, Gulf boardroom night",
+  "start": 1415.38,
+  "end": 1419.58,
+  "seconds": 4.2,
+  "notes": [
+   "our own library clip «tabbed contract under lamp, vendor laptop, Gulf boardroom night»"
+  ],
+  "asset": "shot_190_stock.mp4",
+  "line": "والشراكات الدولية إلها التزامات منشورة، وبتستاهل تنقرا"
+ },
+ {
+  "n": 192,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الخطوة الأولى: من مرتبط بمن؟",
+  "start": 1419.58,
+  "end": 1424.94,
+  "seconds": 5.36,
+  "notes": [],
+  "asset": "88260ff0b13b4ee3b8081124.mp4",
+  "line": "فاللي حابب يشتغل بهالمجال، أول خطوة إله يفهم مين مربوط بمين"
+ },
+ {
+  "n": 193,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شروط الشراكة تستحق القراءة مثل أخبارها",
+  "start": 1424.94,
+  "end": 1429.14,
+  "seconds": 4.2,
+  "notes": [],
+  "asset": "96a85b7d9b1a51bdd115499b.mp4",
+  "line": "ويقرا شروط كل شراكة بنفس الاهتمام اللي بيقرا فيه أخبارها"
+ },
+ {
+  "n": 194,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الجزء 6 من 6: الخلاصة",
+  "start": 1429.14,
+  "end": 1432.14,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "e8d63fdf8295b05fb108197e.mp4",
+  "line": "الجزء السادس: الخلاصة"
+ },
+ {
+  "n": 195,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "الأسئلة الأربعة | من يخطّط | من يدفع | من يبني | ما دور أمريكا",
+  "start": 1432.14,
+  "end": 1437.7,
+  "seconds": 5.56,
+  "notes": [
+   "list «الأسئلة الأربعة» (4 items)"
+  ],
+  "asset": "b6a7c7050a3a2ff9d12926eb.mp4",
+  "line": "أربع أجوبة لأسئلة البداية مين بيرسم السياسات؟"
+ },
+ {
+  "n": 196,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Omar Sultan Al Olama | للدولة كلها: وزير واستراتيجية من 2017",
+  "start": 1437.7,
+  "end": 1440.7,
+  "seconds": 3.0,
+  "notes": [
+   "photo: File:Omar Sultan Al Olama at the 2023 World Economic Forum (cropped).jpg (CC BY 2.0)"
+  ],
+  "asset": "shot_195_photo.mp4",
+  "line": "للدولة كلها، وزير واستراتيجية من 2017"
+ },
+ {
+  "n": 197,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "لأبوظبي: مجلس الذكاء الاصطناعي من 2024",
+  "start": 1440.7,
+  "end": 1448.22,
+  "seconds": 7.52,
+  "notes": [],
+  "asset": "a19d3cf3e3283e965fbcb32d.mp4",
+  "line": "ولأبوظبي، مجلس الذكاء الاصطناعي من 2024 وكذا شخص منهم قاعد بأكتر من مجلس"
+ },
+ {
+  "n": 198,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "نفس الأسماء في أكثر من جهة",
+  "start": 1448.22,
+  "end": 1455.34,
+  "seconds": 7.12,
+  "notes": [],
+  "asset": "5589de6b7e09edb9ab8fc9e6.mp4",
+  "line": "وليش هاد مهم؟ لأنه نفس الأشخاص قاعدين مع اللي بيرسم السياسات ومع اللي بيدفع، ومع اللي بيبني"
+ },
+ {
+  "n": 199,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty conference room with a city view, long table and chairs",
+  "start": 1455.34,
+  "end": 1459.46,
+  "seconds": 4.12,
+  "notes": [
+   "our own library clip «empty conference room with a city view, long table and chairs»"
+  ],
+  "asset": "shot_198_stock.mp4",
+  "line": "فإذا جهة أخدت قرار، ممكن يبيّن أثره عند الباقي"
+ },
+ {
+  "n": 200,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مبادلة وMGX",
+  "start": 1459.46,
+  "end": 1467.82,
+  "seconds": 8.36,
+  "notes": [],
+  "asset": "75957c224f3ce591a7e7a344.mp4",
+  "line": "مين ماسك المصاري؟ مبادلة وإم جي إكس وجي فورتي تو، اللي بتبني، هي كمان من مؤسسين إم جي إكس"
+ },
+ {
+  "n": 201,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "من يبني؟ G42: تبني وتشغّل",
+  "start": 1467.82,
+  "end": 1471.66,
+  "seconds": 3.84,
+  "notes": [],
+  "asset": "f62aad82be5e1b565af9cace.mp4",
+  "line": "مين بيبني؟ جي فورتي تو بتبني وبتشغّل"
+ },
+ {
+  "n": 202,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "الأبحاث والتطبيق | مجلس الأبحاث وTII وMBZUAI: الأبحاث | دبي: التطبيق",
+  "start": 1471.66,
+  "end": 1479.18,
+  "seconds": 7.52,
+  "notes": [
+   "list «الأبحاث والتطبيق» (2 items)"
+  ],
+  "asset": "fb4d8697206c7166424f3a00.mp4",
+  "line": "ومجلس الأبحاث وتي آي آي وإم بي زد يو إيه آي بيعملوا الأبحاث ودبي مركّزة على الاستعمال"
+ },
+ {
+  "n": 203,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "trays of finished processors, smoke-grey anti-static bag, gold contacts",
+  "start": 1479.18,
+  "end": 1483.58,
+  "seconds": 4.4,
+  "notes": [
+   "our own library clip «trays of finished processors, smoke-grey anti-static bag, gold contacts»"
+  ],
+  "asset": "shot_202_stock.mp4",
+  "line": "ووين أمريكا؟ الشرايح جاية منها، ومعها شروط أمنية"
+ },
+ {
+  "n": 204,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شرائح، ومعها شروط",
+  "start": 1483.58,
+  "end": 1488.95,
+  "seconds": 5.37,
+  "notes": [],
+  "asset": "17dad8cea6a2a865dccfd79f.mp4",
+  "line": "وموافقة جي فورتي تو الأخيرة، فترتها الأولى ميتين وسبعين يوم بس"
+ },
+ {
+  "n": 205,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 1488.95,
+  "end": 1503.71,
+  "seconds": 14.76,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "هاي الحلقة جزء من سلسلة \"الذكاء الاصطناعي بالخليج\" والسلسلة كلها بتلاقوها عالقناة إذا الحلقة فادتكم، اعملولها لايك، واشتركوا بالقناة، واكتبولي بالتعليقات: شو حابين نشرح المرة الجاية؟ يعطيكم العافية"
+ }
+]

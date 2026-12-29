@@ -1,0 +1,47 @@
+## x10 review · script · `2026-s2e02-uae-ai-whos-who`
+
+**16 to fix now**, 1 pipeline change.
+
+### Fix list (ranked)
+1. **fix now** · structure · major · cold open: The hook does not land: The three-parties question and the 'one person plays all three' tease are a good hook, but the 49-second open spends its second half on welcome, credentials, series name and a list of past episodes, so the payoff is pushed past 30 seconds and the cold open never names the person or the stakes. → Rewrite the first 30 seconds around one story and why it matters.
+2. **fix now** · structure · major · cold open: «أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي»… روابط الحلقات السابقة كلها تحت بالوصف»: After the tease, the viewer sits through about 30 seconds of bio, series recap and links before the first fact, which is where a cold viewer drifts away. → Cut the cold open to the tease plus one line naming who the 'one person' is, then move the series recap and the description-links line to a single short sentence, or drop it.
+3. **fix now** · structure · major · whole episode: At about 22.5 minutes the episode is double the 10 to 12 minute target, and the viewer feels it by section 3 as an inventory of entities. → Cut it to about 12 minutes: keep the three-parties spine (council, Mubadala/MGX, G42) and drop the secondary lists such as Presight's AIQ deal, the Vietnam, India and Greece items, ADQ and the Dubai extras.
+4. **fix now** · pacing · major · «جي فورتي تو، عائلة شركات»: «بفيتنام في التزامات بمصاري، وبالهند في شروط…»: A stream of subsidiaries and country deals is delivered one after another, with the airline analogy dropped for about eight minutes. → Keep three or four of the G42 subsidiaries, with one line each on what it does, and return to the airline analogy at the end of the section instead of only after the money.
+5. **fix now** · structure · major · «المال والعقول»: «طيب، نروح عالمصاري، وفيها صفقة قيمتها حوالي أربعين مليار دولار»: The biggest, most surprising number, the roughly 40 billion dollar Aligned deal, is teased and then buried among 1.2 trillion, 30 billion, 122 billion and 65 billion. → Open the section on the Aligned deal and the MGX stakes; keep only the two or three figures that carry the 'who pays' answer and cut the rest.
+6. **fix now** · structure · major · «الحكومة»: «عشان نفهم من وين إجوا التلاتة، خلّينا نبلّش من 2017»: The strongest part of the promise, the overlap of the same few people, is held back until after about 9 minutes of timelines and titles. → Shorten the 2017 to 2020 federal part to its two key facts, state the Abu Dhabi council quickly, and plant the line 'Khaldoon Al Mubarak and Peng Xiao sit on all three' earlier as the thread.
+7. **fix now** · pacing · minor · cold open: «cold open» drags: After the tease, the welcome, '25 years' bio, series pitch, recap of past episodes and 'links in the description' delay the first story by about 30 seconds. → Cut the repeat or the run of figures there.
+8. **fix now** · pacing · minor · الحكومة: «الحكومة» drags: A long run of dates and titles (2017, 2020, 2024, Feb and Oct 2025, 11 members, OECD note) with no payoff until the names are tied together much later. It starts at 2017, not at what matters. → Cut the repeat or the run of figures there.
+9. **fix now** · pacing · minor · جي فورتي تو، عائلة شركات: «جي فورتي تو، عائلة شركات» drags: About 11 minutes in, a long list of subsidiaries and deals (Core42, Inception, Presight, Khazna, Vietnam, India, Greece) is delivered as a figure-heavy inventory. The airline analogy is dropped and only returns in the next section. → Cut the repeat or the run of figures there.
+10. **fix now** · pacing · minor · المال والعقول: «المال والعقول» drags: Two topics in one section, money and research, at 336 s with a stack of figures (1.2 trillion, 30, 40, 122, 65, 25 billion), and the research half is a separate list. It ends on a good recap, but the viewer has had no break. → Cut the repeat or the run of figures there.
+11. **fix now** · pacing · minor · الشراكة مع أمريكا: «الشراكة مع أمريكا» drags: A run of chip counts (21,500, 60,400, 35,000) and Microsoft sums (15.2, 7.3, 7.9) is hard to follow, and the view sits at the end of 276 s of facts. → Cut the repeat or the run of figures there.
+12. **fix now** · pacing · minor · الخلاصة: «الخلاصة» rushed: Four answers in 67 s, with the American one reduced to one line about 270 days that was never framed as the key point; the call to action is tacked on at the end. → Give it room: a [Pause] or one more sentence of why it matters.
+13. **fix now** · structure · minor · «الشراكة مع أمريكا»: «رأي وسام» at the end of the section: The view comes after 276 s of dense numbers and offers generic advice ('read the terms'); it does not draw on the chip-conditions story the viewer has just heard, so it lands as a weak ending to the section. → Tie the view to the episode's own thesis, that the same few people hold every role, and open it with a clear 'this is my view, not news' line after the facts.
+14. **fix now** · structure · minor · الشراكة مع أمريكا: «أبوظبي وقّعت أربع اتفاقيات مع أوبن إيه آي»: Facts run straight into more facts with no marked 'what it means' card, so the analysis only arrives in the final recap. → Add one spoken line and a «شو يعني؟» card after each deep section (Government, G42, Money and minds, America) so the so-what stays next to its facts.
+15. **fix now** · structure · minor · «الخلاصة»: «وموافقة جي فورتي تو الأخيرة، فترتها الأولى ميتين وسبعين يوم بس.»: The recap's answer to 'what is America's role' ends on a detail, 270 days, rather than the thesis, so the finish feels thin and slightly out of line with the promise. → End the America answer on the thesis line that the chips and their conditions come from Washington, and give the three conclusions plus the questions to watch in the bottom-line segment of 45 to 60 seconds.
+16. **fix now** · structure · minor · «دور دبي»: «مايكروسوفت، بتشرين التاني 2025، ذكرت أرقام… 59.4»: The Microsoft adoption statistic arrives at the end of the Dubai section as an afterthought, about the whole country, and it breaks the Dubai thread. → Move it to the start of the Dubai section as the reason for the use-versus-build contrast, or cut it.
+17. **pipeline change** · pacing · minor · whole episode: The writer fills every section with a timeline of dates and figures and no breather, so a viewer feels a catalogue, not a story. → Set a pipeline rule: at most three figures per minute of script, and every section opens with the one sentence it must prove.
+
+<details><summary>Measurements</summary>
+
+- minutes: `22.5`
+- sections: `7`
+- wpm: `130.0`
+- first_30s: `"مين ورا الذكاء الاصطناعي بالإمارات؟ القصة بتدور حوالين تلات جهات: مجلس بيخطّط، ومستثمر بيدفع، وشركة بتبني. وفي شخص واحد إله دور بالتلاتة. وبآخر الحلقة بتعرفوا مين بيخطّط، ومين بيدفع، ومين بيبني، وشو دور أمريكا. أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي». معكم وسام كيشك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا. هاي الحلقة جزء من سلسلة «الذكاء الاصطناعي بالخليج». بنحكي فيها مين عم يبني"`
+- hook: `{"lands": false, "note": "The three-parties question and the 'one person plays all three' tease are a good hook, but the 49-second open spends its second half on welcome, credentials, series name and a list of past episodes, so the payoff is pushed past 30 seconds and the cold open never names the person or the stakes."}`
+- pacing: `[{"section": "cold open", "verdict": "drags", "why": "After the tease, the welcome, '25 years' bio, series pitch, recap of past episodes and 'links in the description' delay the first story by about 30 seconds."}, {"section": "الحكومة", "verdict": "drags", "why": "A long run of dates and titles (2017, 2020, 2024, Feb and Oct 2025, 11 members, OECD note) with no payoff until the names are tied together much later. It starts at 2017, not at what matters."}, {"section": "جي فورتي تو، عائلة شركات", "verdict": "drags", "why": "About 11 minutes in, a long list of subsidiaries and deals (Core42, Inception, Presight, Khazna, Vietnam, India, Greece) is delivered as a figure-heavy inventory. The airline analogy is dropped and only returns in the next section."}, {"section": "المال والعقول", "verdict": "drags", "why": "Two topics in one section, money and research, at 336 s with a stack of figures (1.2 trillion, 30, 40, 122, 65, 25 billion), and the research half is a separate list. It ends on a good recap, but the viewer has had no break."}, {"section": "دور دبي", "verdict": "holds", "why": "Short, with a concrete example of selling to a Dubai entity and a clear Abu Dhabi versus Dubai contrast, though it ends on a Microsoft statistic that feels bolted on."}, {"section": "الشراكة مع أمريكا", "verdict": "drags", "why": "A run of chip counts (21,500, 60,400, 35,000) and Microsoft sums (15.2, 7.3, 7.9) is hard to follow, and the view sits at the end of 276 s of facts."}, {"section": "الخلا`
+
+| # | Section | Kind | ~s | Words |
+|---:|---|---|---:|---:|
+| 1 | (opening) | cold open | 49 | 106 |
+| 2 | الحكومة | story | 185 | 401 |
+| 3 | جي فورتي تو، عائلة شركات | story | 310 | 672 |
+| 4 | المال والعقول | story | 336 | 728 |
+| 5 | دور دبي | story | 125 | 270 |
+| 6 | الشراكة مع أمريكا | story | 276 | 599 |
+| 7 | الخلاصة | sign-off | 67 | 145 |
+
+</details>
+
+**Still for a human:** (1) The founder's read of the view and of anything marked [DRAFT VIEW]. (2) Whether a story belongs in the episode at all (the approved ranking decides).
+
+Model cost of this stage: about $0.080.
