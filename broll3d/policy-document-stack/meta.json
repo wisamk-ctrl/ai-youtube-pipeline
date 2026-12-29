@@ -1,0 +1,32 @@
+{
+  "slug": "policy-document-stack",
+  "key": "stack of policy documents and compliance reports on an office desk",
+  "says": "There is a lot of written policy here, and it is still waiting on the desk.",
+  "topics": [
+    "company AI policies",
+    "AI regulation and new rules",
+    "compliance reports and audits",
+    "drafts waiting for approval",
+    "paperwork and documentation duties"
+  ],
+  "avoid": "A line about a person reading, writing, signing or approving (nobody is in the picture and nothing is written or stamped); a named law, regulator or company shown as if these were its papers (no word can be read); a count of documents or pages; a line that says the documents are secret or locked away; a line about software or digital files only.",
+  "also": [
+    "tall pile of paperwork on a desk",
+    "stack of printed reports with binder clips",
+    "paper documents under a brass paperweight"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 131,
+  "sec_per_frame_1080_note": "Measured 2026-12-28, frame 88, --threads 4, under the shared lock.",
+  "version": 1,
+  "colours": [
+    "off-white and cream paper edges",
+    "low warm sun in bars, cool window fill",
+    "dark navy and black comb bindings, rust report covers, a manila folder",
+    "brass (the paperweight only)",
+    "dark-stained oak desk, dark binders behind"
+  ]
+}

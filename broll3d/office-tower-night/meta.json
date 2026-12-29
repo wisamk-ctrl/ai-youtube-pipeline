@@ -1,0 +1,32 @@
+{
+  "slug": "office-tower-night",
+  "key": "glass office tower at night, lights switching off floor by floor",
+  "says": "Floor by floor, the lights went out.",
+  "topics": [
+    "companies cutting staff and layoffs",
+    "offices emptying",
+    "AI changing office jobs",
+    "remote work and empty offices",
+    "a company switching a service off",
+    "cost cutting"
+  ],
+  "avoid": "A named company, city or building shown as if this were its office (the tower and the city are invented); a line about a power cut, a fire or a break-in (the lights are switched off room by room and come back on); a line about people at work, meetings or staff walking out (nobody is seen); a line about growth or hiring over the dark half of the clip; a line about homes or flats; a count of jobs, floors or companies; a line set in daylight.",
+  "also": [
+    "office lights turning off at night",
+    "empty office seen through glass windows at night",
+    "last lit office in a dark tower"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 128,
+  "sec_per_frame_1080_note": "Measured 2026-12-28, frame 101, --threads 4, renders taking turns on the shared 4-core machine: 127.5 s. Frames with every floor lit take about a tenth longer.",
+  "version": 1,
+  "colours": [
+    "blue-grey anodised aluminium and panels, dusk mirrored in the glass",
+    "dark slate-blue dusk sky",
+    "warm office light on off-white walls, one dark green wall",
+    "brass (the floor lamp in the last lit room only)"
+  ]
+}

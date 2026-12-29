@@ -2511,3 +2511,21 @@ Merged together for one review, two faults appeared that no single branch had.
   1.6 of 255, fins included) and follow one blade over six frames to see that it turns forward.
 - **Also:** a loose cloth strip on the fan guard read as a stray wire, and coarse glossy hammer paint on `emergency-stop-button` read as
   crumpled foil. Both looked right in the plan and wrong in the picture.
+
+## 2026-12-29: a chain can flicker although every frame is right
+- **What happened:** the first motion test of `water-pipe-valve` had no jumps, but its drive chain changed back and forth by 15.6 of 255
+  at the worst spot. The other two clips tested with it stayed under 1.
+- **Why:** the chain moved about a third of a link per frame, so about 9 bright links and dark gaps passed each point every second.
+  The flicker comes from speed, not picture size, so the 4K version would have had it too.
+- **Fix:** half the speed. The change fell to 6.3 and the links read as steady travel.
+- **Lesson:** for repeating parts (chains, belts, grilles, teeth), work out the travel per frame against the spacing before the motion
+  test. A third of the spacing was too fast; about a seventh was fine.
+
+## 2026-12-29: Blender's kept render data can leave wrong shading on parts that stop
+- **What happened:** with `use_persistent_data` on, the valve's wheel and stem kept wrong shading once they stopped, up to 222 of 255
+  against the same frame rendered alone. The final render works in sections, so neighbouring sections would not have matched.
+- **Fix:** it is off in all three new scenes. Many older scenes have it on; those that were compared, alone against reached from earlier
+  frames, showed no difference, so they stay as they are.
+- **Lesson:** leave it off in new scenes, and compare a frame where the moving part has already stopped, not only one where it moves.
+- **Also:** don't run two copies of one scene from the same folder at once. A frame of `approval-stamp-press` came out pink that way,
+  most likely because both runs were writing the same texture files. Rendered alone, it was right.
