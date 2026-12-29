@@ -1,0 +1,33 @@
+{
+  "slug": "water-pipe-valve",
+  "key": "industrial water pipes and valves, plant pipeline valve",
+  "says": "Behind every data centre there is a water supply, and somebody decides how far it is open.",
+  "topics": [
+    "the water that data centres and power plants use",
+    "industrial plants and utilities",
+    "a supply being opened, limited or shut",
+    "pressure building up or easing off",
+    "controls and limits on a flow"
+  ],
+  "avoid": "A line about a leak, a burst or a fault (everything runs normally); a line about oil, gas or steam (this is a cold water main); a line about a person or an operator (nobody is seen; a motor turns the valve); a line that says the supply stays open or stays shut (it opens and closes again in every loop); a named utility, plant, country or maker; a pressure or water figure.",
+  "also": [
+    "motor driven gate valve opening and closing",
+    "valve handwheel turned by a chain drive",
+    "pressure gauge needle rising on a water pipe",
+    "pump room with pipes and valves"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 130,
+  "sec_per_frame_1080_note": "Measured 2026-12-28, frame 120, --threads 4, on the shared 4-core machine: 129.8 s for the final still, 107 to 113 s for near-identical versions.",
+  "version": 1,
+  "colours": [
+    "grey-blue enamel on cast iron, lightly chipped",
+    "deep green water main",
+    "black handwheel worn to bare iron, oiled steel chain",
+    "#D6A556 (the brass stem nut only)",
+    "cool window light, warm work lamp"
+  ]
+}
