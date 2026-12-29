@@ -1,25 +1,25 @@
-[Section: بنك الدولة الهندي والويب المظلم]
+[Section: بيانات عملاء بنك هندي مكشوفة]
 
-[Visual: photo State Bank of India headquarters]
-بنك الدولة الهندي، إس بي آي{SBI}، بيقول إنه تلات آلاف وتمنمية وسبعة وتسعين سجل لعملائه ظهروا على الإنترنت المظلم.
+[Visual: photo State Bank of India headquarters | بنك الدولة الهندي]
+بيانات عملاء عند بنك الدولة الهندي{State Bank of India} طلعت على الإنترنت المظلم: تلات آلاف وتمنمية وسبعة وتسعين سجل، حسب البنك نفسه.
 
 [Visual: stock empty marble bank hall at night, one terminal glowing]
-وحسب جريدة جلف نيوز{Gulf News}، بنوك هندية تانية كمان تعرّضت لحوادث أمن إلكتروني بشهر كانون الأول.
+ومش هالبنك لحاله. حسب جريدة جلف نيوز{Gulf News}، في بنوك هندية تانية صار معها مشاكل أمن إلكتروني بكانون الأول.
 
 [Visual: stock Drone over a Gulf corniche at blue hour]
-الهنود المغتربين بالإمارات، اللي إلهم حسابات ببنوك ببلدهم، ممكن يكونوا قلقانين.
+وهالأخبار ممكن تقلق الهنود اللي عايشين بالإمارات، وحساباتهم ببنوك بلدهم.
 
-[Visual: photo Bank of Maharashtra headquarters]
-بنك ماهاراشترا{Bank of Maharashtra} بلّغ عن احتيال مزعوم بقيمة اتنين وتسعين فاصلة أربعة وخمسين كرور روبية.
+[Visual: photo Bank of Maharashtra headquarters | بنك ماهاراشترا]
+بنك ماهاراشترا{Bank of Maharashtra} بلّغ عن عملية احتيال مشتبه فيها، بقيمة تسعمية وخمسة وعشرين فاصلة أربعة مليون روبية.
 
 [Visual: number 1,113 | عملية غير مصرّح بها في بنك ماهاراشترا]
-الاحتيال هاد شمل ألف ومية وتلتاشر عملية ما إلها إذن، موزّعة على سبعة وخمسين بنك.
+هاي ألف ومية وتلتاشر عملية ما حدا سمح فيها، مرّت على حسابات بسبعة وخمسين بنك.
 
-[Visual: photo Kotak Mahindra Bank headquarters]
+[Visual: photo Kotak Mahindra Bank headquarters | بنك كوتاك ماهيندرا]
 وبنك كوتاك ماهيندرا{Kotak Mahindra} حدّ من خدماته الرقمية، بعد ما لاحظ نشاط مشبوه بالكلاود تبعه.
 
 [Visual: stock cybersecurity shield, steel shield deflecting steel balls]
-وحسب جلف نيوز، ما في دليل إنه هالحوادث كلها جزء من هجوم واحد منسّق.
+بس حسب جلف نيوز، ما في دليل إنه ورا هالحوادث هجوم واحد منسّق.
 
 [Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
-طيب، بعد هالخبر، هل شركتك رح تضل واثقة بالكلاود تبعها بعد اللي صار بهالبنوك؟
+طيب، بعد هالخبر، شركتك لسّا مطمّنة للكلاود اللي بتشتغل عليه؟

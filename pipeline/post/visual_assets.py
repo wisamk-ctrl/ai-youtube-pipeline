@@ -222,6 +222,12 @@ def text_dir(text: str) -> str:
     return "rtl" if ARABIC.search(text) and re.match(r"[^\u0600-\u06FF]*[A-Za-z]", text) else "auto"
 
 
+def leading(text: str, latin: float) -> float:
+    """The line height of a card's text. Arabic has dots above and below its letters: at a Latin headline's 1.05 the
+    dots of one line touched the next and could be misread (founder 2026-12-29, «…جيميناي من / كسر التشفير»)."""
+    return max(1.4, latin) if ARABIC.search(text) else latin
+
+
 def uncredited_title(item: NewsItem, translated: str = "") -> str:
     """The words of the plain card shown for a source that may not be credited on screen: the radar tool's name, else
     the headline, in Arabic when the week has its translation (W52: an English headline in the Arabic episode)."""
@@ -237,7 +243,7 @@ def title_html(text: str, w: int, h: int, theme: Theme | None = None) -> str:
     n = len(text)
     scale = 0.135 if n <= 24 else 0.105 if n <= 36 else 0.08 if n <= 60 else 0.065
     css = f""".t{{position:absolute;inset:0;padding:0 {w * 0.08:.0f}px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:{h * 0.04:.0f}px}}
-.p{{font:800 {round(h * scale)}px/1.05 {t.display};letter-spacing:-.035em;text-align:start;max-width:{w * 0.8:.0f}px}}
+.p{{font:800 {round(h * scale)}px/{leading(text, 1.05)} {t.display};letter-spacing:-.035em;text-align:start;max-width:{w * 0.8:.0f}px}}
 .bar{{width:{w * 0.09:.0f}px;height:{h * 0.01:.0f}px;background:{t.bar};transform-origin:left}}"""
     return _page(f'<div class="t"><div class="p" dir="{text_dir(text)}">{html.escape(keep_quotes_whole(text))}</div><div class="bar"></div></div>', w, h, css,
                  theme=t)
@@ -270,7 +276,7 @@ def list_html(title: str, items: list[str], w: int, h: int, theme: Theme | None 
         f'<li style="animation-delay:{0.6 + 0.45 * k:.2f}s"><b>{k + 1}</b><span>{html.escape(it)}</span></li>'
         for k, it in enumerate(items))
     css = f""".t{{position:absolute;inset:0;padding:{h * 0.16:.0f}px {w * 0.08:.0f}px {h * 0.2:.0f}px;display:flex;flex-direction:column;justify-content:center;gap:{h * 0.045:.0f}px}}
-.p{{font:800 {h * 0.08:.0f}px/1.1 {t.display};letter-spacing:-.02em;text-align:start;max-width:{w * 0.84:.0f}px}}
+.p{{font:800 {h * 0.08:.0f}px/{leading(title, 1.1)} {t.display};letter-spacing:-.02em;text-align:start;max-width:{w * 0.84:.0f}px}}
 ol{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat({cols},1fr);grid-template-rows:repeat({-(-n // cols)},auto);grid-auto-flow:column;gap:{h * 0.03:.0f}px {w * 0.05:.0f}px}}
 li{{display:flex;align-items:baseline;gap:{w * 0.015:.0f}px;font:600 {size:.0f}px/1.2 {t.body};animation:rise .4s cubic-bezier(.2,.7,.2,1) both}}
 li b{{font:800 {size:.0f}px/1 {t.display};color:{t.accent};min-width:1.1em}}"""
@@ -624,11 +630,13 @@ def photo_card_text(payload: str, lang: str, arabic_names: dict[str, str] | None
         who, role = ("" if ARABIC.search(who) else who), ("" if ARABIC.search(role) else role)
     named = "" if subject.startswith("File:") else subject
     if named and is_place(named):
-        words = []
+        words, small = [], {"the", "of", "and"}   # part of a name: «State Bank of India» (founder 2026-12-29)
         for x in named.split():
-            if x.strip(",.").lower() in _GENERIC:
+            if x.strip(",.").lower() in _GENERIC - small:
                 break
             words.append(x)
+        if all(x.lower() in small for x in words):   # "the headquarters of OpenAI" names nobody before its place word
+            words = []
         company = " ".join(words).strip(" ,")
         if lang != "en":
             company = next((ar for latin, ar in (arabic_names or {}).items() if latin.lower() == company.lower()), company)

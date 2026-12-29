@@ -1,0 +1,16 @@
+Approved by the founder on 2026-12-29 ("Approve answers only"), after the first source check of the Arabic script (public since 2026-12-24) listed 38 unsourced lines.
+Found in our sources:
+(1) (273) IEA: a hyperscale AI centre can use as much electricity as 100,000 households.
+(70) (71) G42 builds and OpenAI and Oracle operate; DatacenterDynamics: servers and chips are typically provided by tenants.
+(85) DatacenterDynamics, 21 January 2026: 200 to 500MW per quarter.
+(104) Knight Frank: UAE vacancy of 2.4 per cent.
+(112) DatacenterDynamics, 28 May 2025: 1.9GW by 2030.
+(116) DatacenterDynamics, 12 March 2026: about 6GW over the next decade.
+(138) Amazon: more than 5.3 billion dollars.
+(177) AGBI: more than 71.5 million dollars.
+(190) Rest of World: 8,808 data centres as of October 2025.
+(249) JLL: a quadrupling by 2030.
+Plain explanations and general knowledge: (14) (38) (39) (42) (46) (47) (48) (130) (135) (173) (184) (210) (211) (212) (241) (258) (267).
+What our own checks found: (77) (83) (96) (120) (140) (278).
+The presenter's experience or opinion: (6) (263) (268).
+Known, not corrected: line 152 (and the English edition) says AGBI links Kuwait's electricity imports to summer demand; AGBI says Kuwait has imported every month since March 2025 and does not blame summer. The founder was offered a description note and chose to record the answers only.

@@ -1,0 +1,2 @@
+Approved by the founder on 2026-12-29 ("Approve answers only"), after the first legal check of the Arabic script (public since 2026-12-24) raised one major flag.
+(259) Not an accusation: AWS advised customers to back up data and consider moving to other regions (The Register, 2 March 2026).

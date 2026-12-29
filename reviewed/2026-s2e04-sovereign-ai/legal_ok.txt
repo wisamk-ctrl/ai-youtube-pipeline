@@ -1,0 +1,7 @@
+Approved by the founder on 2026-12-29 ("Approve answers only"), after the first legal check of the Arabic script (public since 2026-12-17). All six flags are quotations that match their source in meaning; none is an accusation.
+(12) NVIDIA: locally owned, operated and governed AI clouds; models and data on local infrastructure, subject only to local laws.
+(14) Carnegie: a nation's ability to independently design, develop and govern AI systems.
+(29) Tony Blair Institute: strategic agency, not self-sufficiency.
+(164) Tony Blair Institute: secure access to US frontier compute by accepting export controls and limits on Chinese collaboration.
+(170) Brookings: a vehicle for protectionism, fragmented markets and standards, stranded public investment.
+(177) AWS, reported by The Register, 2 March 2026: two UAE facilities were directly struck by drones.

@@ -2546,3 +2546,25 @@ Merged together for one review, two faults appeared that no single branch had.
   single stock line tipped it over, and only the render said so. After any edit to `[Visual]` lines, run
   `pipeline.post.shot_gate.faults` on both editions before starting a render (settings through `apply_language(cfg, week)`).
   Footage over a line shorter than 3 s is folded into the card before it: let one clip run over two short lines.
+
+## 2026-12-29: the Arabic Shorts were translated word for word, and their card lines touched
+- **What the founder heard and saw** (Codex, Indian banks and Gemini encryption): openings that kept the English sentence; «كلها» said
+  "killa" (Lebanese) instead of "kullha"; «فرق الحماية» said "farq" (difference) instead of "firaq" (teams); and the dots of one title
+  line touching the next, so «…جيميناي من / كسر التشفير» could be misread.
+- **Why:** the translator was told that each line "says exactly what the English says", and nothing checked for stiff wording. «كلها»
+  already had a respelling, which did not hold. Arabic card text used the line height of a Latin headline (1.05 to 1.1).
+- **Fix:** meaning first in the translator's prompt, with these three openings as examples; its checker lists word-for-word lines and
+  sends them back once (`pipeline/breaking_ar.py`). «كلها» is refused in a spoken line; «فرق الحماية» and «فرق الأمن» are marked. Arabic
+  card text has a line height of 1.4 (`visual_assets.leading`). Tests: `tests/test_arabic_shorts_meaning.py`.
+- **Also found:** the Codex caption said «زر قلب» ("heart button") for a flip button; the source describes a trick in a snowboarding game.
+- **Same day, the Indian banks Short:** the name cards read "State Bank" and "Bank" in both languages, because the card's name was cut at
+  "of" (`visual_assets.photo_card_text`). It now stops only at a place word. The automatic visual check passed them: a short name
+  is not a visible fault to it, so read every card against its line.
+- **Lesson:** a rule in the style guide does not reach a translator whose own instructions say the opposite; read both together.
+
+## 2026-12-29: no Arabic explainer had ever had its source and legal checks
+Phase `score` refused them (no `critique.json`, a plan without segments), and the render only warned "claims were not
+audited". The Arabic S2E4, S2E5 and S2E6 were uploaded that way. `score` now runs just the two checks on an explainer
+(`run_pipeline.audit_explainer`, `tests/test_audit_explainer.py`) and only reads the script. Run it on each Arabic
+explainer before its 4K. Much of what it flags is noise: it misses figures written as Arabic words, and the second look
+does not see an article's date.

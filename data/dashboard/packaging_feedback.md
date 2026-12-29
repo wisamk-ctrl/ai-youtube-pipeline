@@ -2,7 +2,7 @@
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (22 with views; median 40 views in the first two days)
+## Shorts (23 with views; median 37 views in the first two days)
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (257)
@@ -12,11 +12,14 @@ Drew the most:
 - Neel Nanda Quits Google DeepMind (99)
 
 Drew the least:
-- OpenAI Halts AI Agent Experiment (22)
 - Singapore Charges Megaspeed (16)
 - Mira Lab: Testing Government Agents in Public (16)
 - Abu Dhabi's TAMM Gets GovIQ (7)
+- OpenAI Puts App Previews on iPhone (2)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
+
+Names in the title (in 3+ Shorts), by median views against 37 overall:
+- OpenAI: 2 over 3 Shorts
 
 Watched furthest (average share viewed):
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (75%)
@@ -30,7 +33,7 @@ Watched furthest (average share viewed):
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 140 views, 26% viewed on average, +0 subscribers
 - لماذا أجّلت أنثروبيك نموذجها القادم؟: 120 views, 16% viewed on average, +0 subscribers
 - AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 70 views, 41% viewed on average, +0 subscribers
-- AI Data Centers Explained: The Gulf's Gigawatt Build-Out: 68 views, 27% viewed on average, +1 subscribers
+- AI Data Centers Explained: The Gulf's Gigawatt Build-Out: 69 views, 27% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 44 views, 17% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 33 views, 12% viewed on average, +0 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 27 views, 24% viewed on average, +0 subscribers
