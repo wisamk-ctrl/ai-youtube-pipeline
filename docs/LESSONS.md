@@ -2535,3 +2535,9 @@ Merged together for one review, two faults appeared that no single branch had.
   Microsoft. Five rows were affected, only in this episode.
 - **Fix:** `charts.py` uses `text_dir` for every text, as the other cards already did (test in `tests/test_charts.py`).
 - **Lesson:** read every row of an Arabic chart at full size before a render goes to the founder; a small frame hides this.
+
+## 2026-12-29: the rescue for a dead audio link skipped the episode's last line
+- **What happened:** S2 ep 3's English draft stopped on its sign-off. HeyGen's audio links last a week, and `_last_takes` cut every
+  other expired line from the last render's narration but left the last one out, because the closing silence follows it.
+- **Fix:** the closing silence has a known length, so the last line ends where it starts (`tests/test_last_takes.py`). Nothing is
+  voiced again: it is the take the founder heard. Lines voiced since 25 Dec are kept on the release and cannot expire.

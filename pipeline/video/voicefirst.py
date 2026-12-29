@@ -574,18 +574,20 @@ def level_gains(measured: list[tuple[float, float] | None], most: float = 8.0, l
     return out
 
 
-def _last_takes(entries: list[dict[str, Any]], out_dir: Path, lead: float) -> dict[str, tuple[float, float]]:
-    """Chunk id -> (start, end) in the last render's narration.wav, for the chunks it took from the same audio link."""
+def _last_takes(entries: list[dict[str, Any]], out_dir: Path, lead: float, lead_out: float = 0.0) -> dict[str, tuple[float, float]]:
+    """Chunk id -> (start, end) in the last render's narration.wav, for the chunks it took from the same audio link.
+    The last chunk ends where the closing silence (`lead_out`) starts (2026-12-29: it was left out, and S2 ep 3 stopped
+    on its sign-off's dead link); _retake checks the length, so a render with another lead-out is refused, not cut wrong."""
     try:
         said = dict(ln.split(": ", 1) for ln in (out_dir / "talking_head.source.txt").read_text(encoding="utf-8").splitlines()
                     if ": http" in ln)
         joins = json.loads((out_dir / "voice_joins.json").read_text(encoding="utf-8"))
         ends = [(j["after"], float(j["at"]), float(j["gap"])) for j in joins]
-        ends.append((list(said)[-1], _duration(out_dir / "narration.wav"), 0.0))
+        ends.append((list(said)[-1], _duration(out_dir / "narration.wav") - lead_out, 0.0))
     except (OSError, ValueError, KeyError, IndexError, TypeError, subprocess.CalledProcessError):
         return {}
     now, out, t = {e["id"]: e["audio"] for e in entries}, {}, lead
-    for i, at, gap in ends[:-1]:         # the last chunk's end also holds the lead-out: not taken
+    for i, at, gap in ends:
         if said.get(i, "").split(" ")[0] == now.get(i):
             out[i] = (t, at)
         t = at + gap
@@ -617,7 +619,7 @@ def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, 
     wavs, faces, tops, srcs, t = [], [], [], [], lead
     joins: list[dict[str, Any]] = []   # where one voice chunk ends and the next begins (the x10 review listens there)
     known: list | None = []            # every word of the narration with its time, when all chunks know theirs
-    takes = _last_takes(entries, out_dir, lead) if ends == 1.0 else {}
+    takes = _last_takes(entries, out_dir, lead, lead_out) if ends == 1.0 else {}
     for n, e in enumerate(entries):
         wav, retaken = work / f"{e['id']}.wav", False
         try:
