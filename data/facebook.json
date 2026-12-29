@@ -49,8 +49,10 @@
   "url": "https://www.facebook.com/1746159636866436"
  },
  "story:2026-12-28-brk-megaspeed-nvidia-charges-en#1": {
-  "status": "sending",
+  "status": "posted",
   "attempts": 1,
-  "at": "2026-12-29T02:59:38Z"
+  "at": "2026-12-29T02:59:38Z",
+  "ref": "1491570469130764",
+  "url": "https://www.facebook.com/1491570469130764"
  }
 }
