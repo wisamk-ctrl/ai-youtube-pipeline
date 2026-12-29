@@ -1,0 +1,110 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 0.0,
+  "end": 4.62,
+  "seconds": 4.62,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "6bd420eb5da897bccb9f947f.mp4",
+  "line": "OpenAI's revenue stalled in November, the Wall Street Journal reports"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "$50 billion | OpenAI annualized revenue, end of November",
+  "start": 4.62,
+  "end": 8.46,
+  "seconds": 3.84,
+  "notes": [],
+  "asset": "77c2aee1fbb4c12debd83d6f.mp4",
+  "line": "The ChatGPT maker hit $50 billion in annualized revenue"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 8.46,
+  "end": 12.18,
+  "seconds": 3.72,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "That is almost 20% below its internal fourth-quarter target"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network traffic jamming at a gateway ring",
+  "start": 12.18,
+  "end": 15.7,
+  "seconds": 3.52,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Growth was essentially flat since September the report says"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "8.7% | Oracle stock drop on Friday",
+  "start": 15.7,
+  "end": 20.2,
+  "seconds": 4.5,
+  "notes": [],
+  "asset": "350dc321a987d6606ee1bfc8.mp4",
+  "line": "Oracle stock fell 8.7% on Friday, Yahoo Finance reports"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Oracle headquarters",
+  "start": 20.2,
+  "end": 23.58,
+  "seconds": 3.38,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "af06b8f512d440442a09e702.mp4",
+  "line": "OpenAI is Oracle's anchor AI cloud customer"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU server racks close-up, violet and gold",
+  "start": 23.58,
+  "end": 28.14,
+  "seconds": 4.56,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Broadcom fell 8.4% and Intel 7% as chip stocks slid"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center construction blueprint, digital animation",
+  "start": 28.14,
+  "end": 32.28,
+  "seconds": 4.14,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "Will Gulf data center plans slow if AI demand cools?"
+ }
+]

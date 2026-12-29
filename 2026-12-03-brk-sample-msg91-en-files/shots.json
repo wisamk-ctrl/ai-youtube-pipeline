@@ -1,0 +1,86 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "MSG91 debuts at GITEX Global 2026",
+  "start": 0.0,
+  "end": 5.62,
+  "seconds": 5.62,
+  "notes": [],
+  "asset": "84d15de979856aa12b6ff18e.mp4",
+  "line": "MSG91 makes its GITEX Global debut in Dubai next week, with three things to show"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "1. Hello: an AI helpdesk in Arabic and English",
+  "start": 5.62,
+  "end": 10.16,
+  "seconds": 4.54,
+  "notes": [],
+  "asset": "3d22e40c6d98e5e7b8b19983.mp4",
+  "line": "First, Hello: an AI helpdesk that supports customers in Arabic and English"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "2. WhatsApp commerce: browse, order, pay in chat",
+  "start": 10.16,
+  "end": 15.0,
+  "seconds": 4.84,
+  "notes": [],
+  "asset": "2699dceac05833ec3baddfa8.mp4",
+  "line": "Second, WhatsApp commerce: browse, order and pay, without leaving the chat"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "3. One-page checkout for Shopify",
+  "start": 15.0,
+  "end": 18.0,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "572bbb5f2dae555f201391fb.mp4",
+  "line": "Third, a one-page checkout for Shopify stores"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "30,000 | businesses served, MSG91 says",
+  "start": 18.0,
+  "end": 23.38,
+  "seconds": 5.38,
+  "notes": [],
+  "asset": "3f651e46983ab5a4d57ee7d1.mp4",
+  "line": "MSG91 says it serves more than 30,000 businesses in over 140 countries"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Arabic as a first-class language",
+  "start": 23.38,
+  "end": 28.2,
+  "seconds": 4.82,
+  "notes": [],
+  "asset": "a95f82fabbdecbe74f929804.mp4",
+  "line": "Its co-founder says Arabic was built into Hello as a first-class language, not a translation layer"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Hall N37 · Stand H37-A20.19 · 8–11 December",
+  "start": 28.2,
+  "end": 33.53,
+  "seconds": 5.33,
+  "notes": [],
+  "asset": "c7ad3d5e60b7cd389c4494b4.mp4",
+  "line": "Find MSG91 in Hall N37, December 8th to 11th"
+ }
+]

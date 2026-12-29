@@ -1,0 +1,100 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Amazon Ergo: a frontier model, open weights",
+  "start": 0.0,
+  "end": 4.04,
+  "seconds": 4.04,
+  "notes": [],
+  "asset": "654d4f1b82d88b095d4ab4c0.mp4",
+  "line": "Amazon just released Ergo, a frontier AI model with open weights"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "open model library, glowing data cubes",
+  "start": 4.04,
+  "end": 7.22,
+  "seconds": 3.18,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Open weights means anyone can download it and run it on their own hardware"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1.1 trillion | parameters in Amazon Ergo",
+  "start": 7.22,
+  "end": 12.08,
+  "seconds": 4.86,
+  "notes": [],
+  "asset": "aacbcc4d87c7f1ecd8e1b099.mp4",
+  "line": "It has 1.1 trillion parameters, and uses 55 billion for each token"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Built for coding and AI agents",
+  "start": 12.08,
+  "end": 16.14,
+  "seconds": 4.06,
+  "notes": [],
+  "asset": "041a0d45d6ffe83ed61185fb.mp4",
+  "line": "Amazon built it for coding, and for AI agents that work through long tasks"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Amazon's own tests: first among US open models",
+  "start": 16.14,
+  "end": 21.54,
+  "seconds": 5.4,
+  "notes": [],
+  "asset": "42f12059ae69cb7a1defed27.mp4",
+  "line": "In Amazon's own tests, it ranks first among US open-weights models on seven coding benchmarks"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "$1 | per million input tokens on Amazon Bedrock",
+  "start": 21.54,
+  "end": 26.06,
+  "seconds": 4.52,
+  "notes": [],
+  "asset": "d007e267b83da84d5b5d3255.mp4",
+  "line": "On Amazon Bedrock it costs 1 dollar per million input tokens, and 3 for output"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Free licence, commercial use allowed",
+  "start": 26.06,
+  "end": 31.12,
+  "seconds": 5.06,
+  "notes": [],
+  "asset": "49c634ebba248e8ff5b10920.mp4",
+  "line": "The licence is free and allows commercial products under an acceptable use policy"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Open models inside Gulf data centres?",
+  "start": 31.12,
+  "end": 34.9,
+  "seconds": 3.78,
+  "notes": [],
+  "asset": "e059f71e0bd6f4b937828ae9.mp4",
+  "line": "Would Gulf firms run an open model like this in their own data centres?"
+ }
+]

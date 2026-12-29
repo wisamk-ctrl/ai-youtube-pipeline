@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-03-brk-groq-names-sachin-gupta-ceo-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Groq, the AI chip and cloud company, has a new chief executive. He is Sachin Gupta, until now a vice president and general manager at Google Cloud. Groq invented the LPU, a chip built to make AI models answer fast. It runs about 54 megawatts of capacity across 13 data centres. Gupta says Groq has 1 billion dollars in equity funding, and no debt. After its licence deal with Nvidia, it plans to add new Nvidia systems in 2027. Would faster AI clouds change what Gulf companies build?"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:03,610
+OpenAI's Sam Altman wants limits on superintelligence
+
+2
+00:00:03,660 --> 00:00:05,730
+Altman, Greg Brockman and others posted the
+
+3
+00:00:05,780 --> 00:00:07,270
+call on Monday
+
+4
+00:00:07,320 --> 00:00:09,550
+First principle: limit how smart superintelligence
+
+5
+00:00:09,600 --> 00:00:11,610
+becomes compared with people
+
+6
+00:00:11,660 --> 00:00:13,750
+Second: show sufficient safeguards before models
+
+7
+00:00:13,800 --> 00:00:16,010
+cross certain capability thresholds
+
+8
+00:00:16,060 --> 00:00:18,410
+Shared standards, they say, stop cautious firms
+
+9
+00:00:18,460 --> 00:00:19,710
+falling behind
+
+10
+00:00:19,760 --> 00:00:22,190
+Anthropic CEO Dario Amodei said its next model
+
+11
+00:00:22,240 --> 00:00:23,680
+slips at least 6 weeks
+
+12
+00:00:23,730 --> 00:00:26,630
+Amodei says it was proactive, not after any incident
+
+13
+00:00:26,680 --> 00:00:30,450
+Should Gulf AI developers adopt shared superintelligence
+
+14
+00:00:30,500 --> 00:00:31,310
+safety standards?

@@ -1,0 +1,65 @@
+[
+  {
+    "kind": "onscreen",
+    "text": "One AI tool. Three laws.",
+    "at": 0.0,
+    "seconds": 6.0,
+    "png": "card_01_onscreen.png"
+  },
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 6.5,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "UAE: federal (onshore), DIFC, ADGM",
+    "at": 34.66,
+    "seconds": 6.0,
+    "png": "card_03_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The UAE, three systems in one country",
+    "at": 146.82,
+    "seconds": 125.76000000000003,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "DIFC and ADGM, where AI rules get specific",
+    "at": 273.38,
+    "seconds": 134.14,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "QFC · ADGM · DIFC — mutual adequacy, Jan 2026",
+    "at": 375.02,
+    "seconds": 6.0,
+    "png": "card_11_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Saudi Arabia and Qatar",
+    "at": 408.32,
+    "seconds": 104.14,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Banks first, the sector rules",
+    "at": 513.26,
+    "seconds": 106.33999999999999,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The bottom line",
+    "at": 620.4,
+    "seconds": 42.493999999999986,
+    "png": "topic_05.png"
+  }
+]

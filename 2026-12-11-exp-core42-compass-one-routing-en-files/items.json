@@ -1,0 +1,119 @@
+[
+  {
+    "source": "Gulf News",
+    "source_type": "rss",
+    "title": "Core42 previews Compass One AI platform at Gitex Global",
+    "summary": "",
+    "url": "https://gulfnews.com/business/core42-previews-compass-one-ai-platform-at-gitex-global-1.500774222",
+    "published": "2026-12-07T11:30:40+00:00",
+    "author": "Gulf News Report",
+    "engagement": 0,
+    "source_weight": 1.69,
+    "score": 28.477,
+    "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 0.0,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.7,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 18.0
+    },
+    "track": "models",
+    "region": "gulf",
+    "entities": [
+      "G42",
+      "GITEX"
+    ],
+    "id": "9dbdef9fdd"
+  },
+  {
+    "source": "Zawya",
+    "source_type": "rss",
+    "title": "Core42 unveils Compass One, folding AI into a single sovereign intelligence platform",
+    "summary": "Core42 unveils Compass One, folding AI into a single sovereign intelligence platform Zawya",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOW00OGk1RlNuUDA2NkR1ajJnZHlYdGE0SDJCTHVOUGJNNXpHZlp2OFdZd1oteGNoTXRPZHY1aHh2bFVhdVJyUXRrMWpsTEJ3dk10Z05vRW5sZFhXeF9HdTdDWGg1eVVfWl9xTkpCQjJaVVZnTk43V2dMVkJCbWVNZ0xFemNQRXVrTVhTSWZUcnlMWFd3XzBCY2NoSnZ3anhEVjJLbmpTQkZhVTlCanlMclo5eUdleFlIbzRXbUlpNFgtTmRMbFJVemh6em90b3NFSG41UkIwVGVoZjRNcmc?oc=5",
+    "published": "2026-12-07T13:15:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.521,
+    "score": 25.907,
+    "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 4.0,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.71,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 10.378
+    },
+    "track": "models",
+    "region": "gulf",
+    "entities": [
+      "G42"
+    ],
+    "id": "99d015937e"
+  },
+  {
+    "source": "Middle East AI News",
+    "source_type": "rss",
+    "title": "Core42 announces Compass One sovereign AI platform",
+    "summary": "#UAE #SovereignAI - Abu Dhabi-based sovereign cloud and AI infrastructure company Core42 , a subsidiary of G42 has announced Compass One, a next-generation agentic AI integration platform. Co-engineered with Microsoft ’s Forward Deployed Engineering team, the platform routes each AI request by policy, sovereignty, cost, latency and performance. The offering targets governments and regulated industries, offering one API across models and silicon, aiming to cut inference costs. Cote42 gives no pricing or launch date, but says that the new product will be previewed at GITEX Global this week. SO WHAT? - Core42’s launch of Compass One highlights a shift in industry thinking regarding how to manage enterprise AI. The new platform moves regulated industries away from rigid, manual endpoint selection towards autonomous, policy-driven runtime orchestration. The platform could solve a core dilemma that has been facing governments and critical sectors: how to tap into frontier agentic AI without sacrificing strict data residency. KEY POINTS: Compass One is the next generation of Core42 ’s Compass platform. The current version lets users choose where AI runs, while the new one will determine where it should run, under the customer’s own policies. Core42 co-engineered the platform with Microsoft ’s Forward Deployed Engineering team. It is designed for Microsoft Azure and sovereign private cloud environments, including Core42 Signature Private Cloud . Compass One architecture’s proposition rests on five capabilities: Connect, Control, Route, Execute and Assure. Meanwhile, its capabilities sit behind one API, so customers can plug in any agentic AI platform or model and set rules for data processing. The platform refuses requests that fall outside sovereign policies, together with a clear reason. Real-time guardrails, configurable for each workload, are designed to detect and block harmful content and personal data. Compass One will record every AI decision so it can be explained and traced for observability and accountability. The goal is to enable customers to keep ownership and control of their models, data and systems throughout. The hardware-agnostic foundation aims to avoid vendor lock-in and supports SaaS, hybrid and air-gapped deployments. Customers get unified access to frontier models, open-source models and their own models. A UAE Sovereign catalogue will include the Jais , K2 and Falcon models, giving customers locally developed options alongside frontier…",
+    "url": "https://www.middleeastainews.com/p/core42-announces-compass-one-sovereign",
+    "published": "2026-12-07T14:35:57+00:00",
+    "author": "Carrington Malin",
+    "engagement": 0,
+    "source_weight": 1.3,
+    "score": 24.114,
+    "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 11.9,
+      "regional": 6.0,
+      "engagement": 0.0,
+      "recency": 0.718,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 8.422
+    },
+    "track": "models",
+    "region": "gulf",
+    "entities": [
+      "G42",
+      "GITEX",
+      "TII",
+      "Together AI"
+    ],
+    "id": "83881de9a2"
+  },
+  {
+    "source": "X · TII",
+    "source_type": "x",
+    "title": "Ask anyone at GITEX GLOBAL what they came to talk about: cybersecurity, post-quantum, AI, agentic platforms. TII works in all four, and we'r",
+    "summary": "Ask anyone at GITEX GLOBAL what they came to talk about: cybersecurity, post-quantum, AI, agentic platforms. TII works in all four, and we're bringing it to Expo City Dubai. Bring your questions.\n\n📅 8–11 December\n📍 Cyber Security Council Stand, South Hall 7",
+    "url": "https://x.com/TIIuae/status/2128831698834186254",
+    "published": "2026-12-04T12:40:03.439000+00:00",
+    "author": "TII",
+    "engagement": 0,
+    "source_weight": 0.78,
+    "score": 23.236,
+    "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.3,
+      "regional": 6.0,
+      "engagement": 0.0,
+      "recency": 0.388,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 18.0
+    },
+    "track": "models",
+    "region": "gulf",
+    "entities": [
+      "GITEX",
+      "TII"
+    ],
+    "id": "c796081c0c"
+  }
+]

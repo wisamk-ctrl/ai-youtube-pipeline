@@ -1,0 +1,22 @@
+[
+  {
+    "title": "SBI Records Surface on Dark Web",
+    "start": 0.0,
+    "end": 39.22,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "3,897 SBI customer records hit the dark web",
+    "hook_variant": "A",
+    "question": "Would your company trust its cloud setup after these bank incidents?",
+    "answer": "Our pick: No, because Kotak Mahindra found suspicious activity in parts of its cloud infrastructure.",
+    "hashtags": [
+      "#SBI",
+      "#CyberSecurity",
+      "#UAE"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "security",
+    "cover_face": false
+  }
+]

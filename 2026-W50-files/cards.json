@@ -1,0 +1,100 @@
+[
+  {
+    "kind": "disclosure",
+    "text": "توأم رقمي لوسام — بموافقة وسام",
+    "at": 13.6,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "topic",
+    "text": "الإمارات بترخّص الداتا سنترات",
+    "at": 24.31,
+    "seconds": 170.72,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "وكيل ميتا وصل الإمارات",
+    "at": 195.83,
+    "seconds": 137.04999999999995,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "question",
+    "text": "مين رح يحسّ بهاد الفرق هون؟",
+    "at": 289.2,
+    "seconds": 3.769230769230769,
+    "png": "question_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "إنفيديا قدّام المشرّعين",
+    "at": 333.68,
+    "seconds": 91.81000000000002,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "كوتش بتشتري غونتنر",
+    "at": 426.29,
+    "seconds": 45.959999999999994,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "topic",
+    "text": "وكيل على جهازك",
+    "at": 473.05,
+    "seconds": 68.44000000000001,
+    "png": "topic_05.png"
+  },
+  {
+    "kind": "question",
+    "text": "طيب، وين الفكرة؟",
+    "at": 526.53,
+    "seconds": 3.0,
+    "png": "question_07.png"
+  },
+  {
+    "kind": "topic",
+    "text": "أنثروبيك وكسر التشفير",
+    "at": 542.29,
+    "seconds": 97.57000000000001,
+    "png": "topic_06.png"
+  },
+  {
+    "kind": "question",
+    "text": "وعنّا خطة انتقال؟",
+    "at": 638.46,
+    "seconds": 3.0,
+    "png": "question_09.png"
+  },
+  {
+    "kind": "topic",
+    "text": "رادار الأسبوع",
+    "at": 640.66,
+    "seconds": 71.16000000000004,
+    "png": "topic_07.png"
+  },
+  {
+    "kind": "topic",
+    "text": "خلاصة الأسبوع",
+    "at": 712.62,
+    "seconds": 33.92000000000003,
+    "png": "topic_08.png"
+  },
+  {
+    "kind": "topic",
+    "text": "الختام",
+    "at": 747.34,
+    "seconds": 8.013999999999964,
+    "png": "topic_09.png"
+  },
+  {
+    "kind": "question",
+    "text": "اشتركوا بالقناة واكتبولنا رأيكم: بتخلّوا وكيل ذكي يطلب عنكم أغراض البيت؟",
+    "at": 749.03,
+    "seconds": 6.0769230769230775,
+    "png": "question_10.png"
+  }
+]

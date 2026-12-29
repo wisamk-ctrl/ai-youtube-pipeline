@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:03,410
+Microsoft confirms a major Xbox Live sign-in
+
+2
+00:00:03,460 --> 00:00:04,890
+outage before Christmas
+
+3
+00:00:04,940 --> 00:00:08,250
+Downdetector problem reports passed 3,500
+
+4
+00:00:08,300 --> 00:00:09,950
+Tom's Guide reports
+
+5
+00:00:10,000 --> 00:00:12,350
+Microsoft says features needing sign-in, like
+
+6
+00:00:12,400 --> 00:00:14,770
+most games and apps, won't work
+
+7
+00:00:14,820 --> 00:00:16,830
+Many consoles wrongly showed a no-internet
+
+8
+00:00:16,880 --> 00:00:19,110
+error, Men's Journal reports
+
+9
+00:00:19,160 --> 00:00:22,530
+Users complained they couldn't play games they own offline
+
+10
+00:00:22,580 --> 00:00:26,430
+By 8:55 a.m., Microsoft said it was close to a fix
+
+11
+00:00:26,480 --> 00:00:27,700
+No cause given yet
+
+12
+00:00:27,750 --> 00:00:30,670
+Gulf teams: would your company keep an offline
+
+13
+00:00:30,720 --> 00:00:32,250
+fallback for sign-in failures?

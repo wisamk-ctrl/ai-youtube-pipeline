@@ -1,0 +1,59 @@
+[
+  {
+    "source": "Saudi Gazette",
+    "source_type": "rss",
+    "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
+    "summary": "WASHINGTON — The US Congress has issued another emphatic rebuke of Donald Trump by passing legislation aimed at blocking China’s access to highly sensitive American-manufactured artificial intelligence technology in a move fueled by the backlash to the recent Nvidia scandal.The Export Controls Modernization Act imposes controls on countries that manufacture equipment using American-made AI chips, and requires firms to track semiconductors to prevent smuggling to restricted nations.The House unanimously approved the legislation a day after it was passed in the Senate, even as some analysts warned that it could usher in a new era of tensions between Washington and Beijing.It was unclear whether Donald Trump – who has threatened to veto legislation he dislikes from the forthcoming Democratic-controlled Congress due to be sworn in on 3 January – will sign the bill into law.The move comes in the wake of increased concern over whether advanced chips were illegally diverted to China and after Jensen Huang, the CEO of top chip maker Nvidia, revealed that he had an affair with a businesswoman suspected of being a Chinese spy.Lawmakers have become increasingly concerned in recent weeks about whether the US can maintain its edge over China in chip technology.The House passed the legislation on Monday in a 331-0 vote, a day after the Senate unanimously passed the package. This is considered to be a veto-proof majority.The bill, which has been backed by both Republican and Democratic lawmakers, incorporates parts of three separate proposed bills: the AI Overwatch act, the Chip Security act and the Match act.The European Commission and European Council quickly criticised the adoption of the bill, saying they would continue to oppose any implementation that would harm the EU and its member states.Both took particular issue with the Match Act, which pushes allies to align chipmaking equipment restrictions with the US.The European Council said in a statement that the \"extraterritorial export control measures\" in it run counter to shared goals of \"ensuring economic security and preventing technological leakage\".The legislation will have a particular impact on the Netherlands-based ASML, Europe's most valuable company, which makes the most advanced chipmaking machines in the world.The most advanced of those machines have never been sold to China, but the Match Act will impose restrictions on older machines and their servicing.\"Before the Act enters into force, there is a…",
+    "url": "https://saudigazette.com.sa/article/667134/world/us-congress-passes-ai-chip-export-restrictions-in-wake-of-nvidia-scandal",
+    "published": "2026-12-22T04:48:03+00:00",
+    "author": "Agencies",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "NVIDIA"
+    ],
+    "id": "ad195fc47e"
+  },
+  {
+    "source": "PBS",
+    "source_type": "rss",
+    "title": "WATCH: House passes bill to limit AI chip exports in wake of Nvidia hearings, following the Senate",
+    "summary": "WATCH: House passes bill to limit AI chip exports in wake of Nvidia hearings, following the Senate PBS",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOT3g5VXBnS3ItUW16WWRQN2ZaU0FabkJPWDhNWjJJVVc4ak50NmJCTHVvX1h6OThtV3p2ZDZwdlA3VmZhc1cwVWlIVV83U09oVzN2Vk5fUTZZWC1YalppdjAwanN6cmpkSnh1b2hEZUhJY2FvQ19qY0tsX2t1OVh1ZzZDNGZjZ0ZhVEdGRUc3NWNJSEVmVzhaejMtSGxBM2tmTUl6a1lGNlZ1V1NiVnE5b0hoeXI2a0pEYUlOWFVpM3J0WmRLa3F5aHoxcVNITXM?oc=5",
+    "published": "2026-12-21T23:05:28+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "NVIDIA"
+    ],
+    "id": "dfe4b69b7b"
+  },
+  {
+    "source": "Bloomberg.com",
+    "source_type": "rss",
+    "title": "AI Chip Curbs Passed by Congress in Backlash to Nvidia Scandal",
+    "summary": "AI Chip Curbs Passed by Congress in Backlash to Nvidia Scandal Bloomberg.com",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQWZ1c2g4M1huaEFLQUlTNXFlZHFCQ245RzRQeWpUN19VanV6LUZPOXNrak9OTjVoaGJ3Uy1IWVFvaTNmTlpwOTFQcWVOSjh6UEM2dWhGWGJQRUNqbERaOFNyak1rWUdIN0EyUC1NcDV3aldJYl9Sd1A1bzBDUnRCOXNmTEtxNnQ5MGRYUnBpX0VnMTRfZmNjbmFHb2VlQWpueWZHclFPOWZPYWJvTnBFREx6QQ?oc=5",
+    "published": "2026-12-22T05:27:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "NVIDIA"
+    ],
+    "id": "25b170eddc"
+  }
+]

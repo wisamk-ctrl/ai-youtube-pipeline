@@ -1,0 +1,1235 @@
+1
+00:00:00,000 --> 00:00:03,970
+A new UAE law puts data centres under official licensing
+
+2
+00:00:04,020 --> 00:00:06,670
+So the place where your AI actually runs now
+
+3
+00:00:06,720 --> 00:00:08,930
+has a body that licenses it
+
+4
+00:00:08,980 --> 00:00:11,290
+The same week, Meta brought its agent to the
+
+5
+00:00:11,340 --> 00:00:13,550
+Gulf to book and order for you, and NVIDIA
+
+6
+00:00:13,600 --> 00:00:15,770
+faced lawmakers in Washington
+
+7
+00:00:15,820 --> 00:00:18,510
+So this episode's question: who's writing the
+
+8
+00:00:18,560 --> 00:00:20,730
+rules for AI in our region?
+
+9
+00:00:20,780 --> 00:00:23,970
+Hi everyone, welcome to AI This Week
+
+10
+00:00:24,020 --> 00:00:26,610
+I'm Wissam Kishek, and I've spent 25 years
+
+11
+00:00:26,660 --> 00:00:29,200
+in enterprise software, across the Middle East
+
+12
+00:00:29,250 --> 00:00:31,190
+Türkiye and Africa
+
+13
+00:00:31,240 --> 00:00:34,010
+Let's start with the story closest to home
+
+14
+00:00:34,060 --> 00:00:36,710
+The details come from Gulf News
+
+15
+00:00:36,760 --> 00:00:39,670
+The law gives the telecom regulator, the TDRA
+
+16
+00:00:39,720 --> 00:00:43,290
+a new name: the National Telecommunications Authority
+
+17
+00:00:43,340 --> 00:00:46,110
+More importantly, licensing data centres now
+
+18
+00:00:46,160 --> 00:00:48,450
+falls to that renamed authority
+
+19
+00:00:48,500 --> 00:00:51,430
+And what exactly will the licence require?
+
+20
+00:00:51,480 --> 00:00:53,410
+That's what we still need to see
+
+21
+00:00:53,460 --> 00:00:56,690
+The same week, the Emirates News Agency, WAM
+
+22
+00:00:56,740 --> 00:01:00,490
+carried remarks from G42, the Abu Dhabi AI company
+
+23
+00:01:00,540 --> 00:01:03,170
+The company says the UAE's data centres could
+
+24
+00:01:03,220 --> 00:01:07,850
+serve nearly half of Africa, and more than
+
+25
+00:01:07,900 --> 00:01:09,630
+half of Europe
+
+26
+00:01:09,680 --> 00:01:12,690
+And du, the UAE telecom company, launched a
+
+27
+00:01:12,740 --> 00:01:15,490
+sub-brand dedicated to data centres
+
+28
+00:01:15,540 --> 00:01:17,950
+du announced it at the GITEX tech show in Dubai
+
+29
+00:01:18,000 --> 00:01:19,290
+according to Zawya
+
+30
+00:01:19,340 --> 00:01:22,670
+And Semafor reports that G42 has hit a milestone
+
+31
+00:01:22,720 --> 00:01:25,810
+in building the UAE-US AI campus
+
+32
+00:01:25,860 --> 00:01:27,310
+That's the news
+
+33
+00:01:27,360 --> 00:01:29,050
+Here's what it means
+
+34
+00:01:29,100 --> 00:01:32,370
+The UAE is building a lot of computing power
+
+35
+00:01:32,420 --> 00:01:34,410
+At the same time, it's putting an official
+
+36
+00:01:34,460 --> 00:01:36,830
+body in charge of licensing the buildings that
+
+37
+00:01:36,880 --> 00:01:38,050
+run that power
+
+38
+00:01:38,100 --> 00:01:40,970
+So the question "where does the model run?"
+
+39
+00:01:41,020 --> 00:01:43,490
+now has a licensing authority behind it
+
+40
+00:01:43,540 --> 00:01:46,370
+It's not just a technical question anymore
+
+41
+00:01:46,420 --> 00:01:49,130
+So what does this mean for us?
+
+42
+00:01:49,180 --> 00:01:51,590
+A company hosting data or AI systems in the
+
+43
+00:01:51,640 --> 00:01:55,310
+UAE may end up dealing with a licensed data centre
+
+44
+00:01:55,360 --> 00:01:58,210
+So procurement, data residency and compliance
+
+45
+00:01:58,260 --> 00:02:01,690
+could get a clear reference point: the licence itself
+
+46
+00:02:01,740 --> 00:02:04,190
+And for companies in Africa and Europe, if
+
+47
+00:02:04,240 --> 00:02:07,610
+G42's claim holds up, the UAE becomes a hosting
+
+48
+00:02:07,660 --> 00:02:09,810
+option worth taking seriously
+
+49
+00:02:09,860 --> 00:02:12,110
+And you, as an employee?
+
+50
+00:02:12,160 --> 00:02:14,870
+If your tools run in a UAE data centre, it
+
+51
+00:02:14,920 --> 00:02:17,810
+could soon be licensed, and you can ask about it
+
+52
+00:02:17,860 --> 00:02:20,030
+And that's the first answer to this episode's
+
+53
+00:02:20,080 --> 00:02:22,030
+question: the rules for the buildings where
+
+54
+00:02:22,080 --> 00:02:25,470
+AI runs are being written in the UAE right now
+
+55
+00:02:25,520 --> 00:02:27,350
+Here's a question worth asking your hosting
+
+56
+00:02:27,400 --> 00:02:30,810
+provider: is the facility licensed under the new law?
+
+57
+00:02:30,860 --> 00:02:33,310
+And what does the licence require on data residency
+
+58
+00:02:33,360 --> 00:02:35,090
+and incident reporting?
+
+59
+00:02:35,140 --> 00:02:38,450
+We'll be watching what rules the authority puts out
+
+60
+00:02:38,500 --> 00:02:42,170
+What comes next is my personal view, not news
+
+61
+00:02:42,220 --> 00:02:45,370
+I think licensing is a logical step
+
+62
+00:02:45,420 --> 00:02:47,330
+If you build a facility that runs sensitive
+
+63
+00:02:47,380 --> 00:02:50,930
+systems, you're responsible for what happens inside it
+
+64
+00:02:50,980 --> 00:02:53,030
+Just as a factory owner is responsible for
+
+65
+00:02:53,080 --> 00:02:55,850
+safety there, a data centre owner is responsible
+
+66
+00:02:55,900 --> 00:02:57,550
+for what it hosts
+
+67
+00:02:57,600 --> 00:02:59,850
+The practical part is that a licence gives
+
+68
+00:02:59,900 --> 00:03:02,310
+companies a clear question to ask, instead
+
+69
+00:03:02,360 --> 00:03:04,090
+of general promises
+
+70
+00:03:04,140 --> 00:03:06,010
+And if auditing and logs are built in from
+
+71
+00:03:06,060 --> 00:03:08,310
+day one, this could become an advantage for
+
+72
+00:03:08,360 --> 00:03:10,110
+the region, not a burden
+
+73
+00:03:10,160 --> 00:03:13,430
+But there's another side worth talking about
+
+74
+00:03:13,480 --> 00:03:16,230
+If licensing is complicated or unclear, it
+
+75
+00:03:16,280 --> 00:03:18,690
+slows down small companies and only serves
+
+76
+00:03:18,740 --> 00:03:20,290
+the big players
+
+77
+00:03:20,340 --> 00:03:22,710
+So what matters is that the rules are published
+
+78
+00:03:22,760 --> 00:03:24,065
+and clear to everyone
+
+79
+00:03:24,115 --> 00:03:27,810
+And a licence on its own isn't enough
+
+80
+00:03:27,860 --> 00:03:30,750
+What matters is what it requires, and who checks
+
+81
+00:03:30,800 --> 00:03:32,550
+that it's actually applied
+
+82
+00:03:32,600 --> 00:03:35,210
+From the building where AI runs, to the agent
+
+83
+00:03:35,260 --> 00:03:36,330
+that works for you
+
+84
+00:03:36,380 --> 00:03:39,190
+Meta says it has launched its AI agent in the
+
+85
+00:03:39,240 --> 00:03:41,850
+UAE and the rest of the Gulf, and The National
+
+86
+00:03:41,900 --> 00:03:43,810
+covered the UAE launch
+
+87
+00:03:43,860 --> 00:03:47,330
+It's called Muse, and it doesn't just answer questions
+
+88
+00:03:47,380 --> 00:03:50,330
+It opens a browser, fills in forms and chases
+
+89
+00:03:50,380 --> 00:03:51,890
+up a refund request
+
+90
+00:03:51,940 --> 00:03:54,630
+It books a ride, reorders your groceries, and
+
+91
+00:03:54,680 --> 00:03:57,350
+keeps working even after you close the app
+
+92
+00:03:57,400 --> 00:03:59,830
+The agent runs on a Meta model that the company
+
+93
+00:03:59,880 --> 00:04:03,570
+describes as the first model from its superintelligence labs
+
+94
+00:04:03,620 --> 00:04:06,330
+And according to Meta, it asks for your approval
+
+95
+00:04:06,380 --> 00:04:09,270
+before it sends an email or buys anything
+
+96
+00:04:09,320 --> 00:04:11,970
+Also according to Meta, each Muse runs on its
+
+97
+00:04:12,020 --> 00:04:14,530
+own virtual computer in the cloud, and it doesn't
+
+98
+00:04:14,580 --> 00:04:17,090
+see passwords or payment details
+
+99
+00:04:17,140 --> 00:04:20,730
+Launch partners in the UAE include Careem and Noon
+
+100
+00:04:20,780 --> 00:04:24,250
+Also LuLu and Carrefour, among others
+
+101
+00:04:24,300 --> 00:04:26,590
+With some partners you link your account; with
+
+102
+00:04:26,640 --> 00:04:29,570
+others, Muse works through their website itself
+
+103
+00:04:29,620 --> 00:04:30,410
+according to The National
+
+104
+00:04:30,460 --> 00:04:34,210
+And a few days before that, according to Bloomberg
+
+105
+00:04:34,260 --> 00:04:36,450
+Muse launched in the European Union
+
+106
+00:04:36,500 --> 00:04:39,090
+According to Webrazzi, the Turkish tech site
+
+107
+00:04:39,140 --> 00:04:42,930
+it's free in the EU for most use, with optional subscriptions
+
+108
+00:04:42,980 --> 00:04:45,470
+And here's the regional angle: one day before
+
+109
+00:04:45,520 --> 00:04:48,610
+Muse launched, Careem unveiled its own agent
+
+110
+00:04:48,660 --> 00:04:52,010
+It's called AskCareem, and it's still in beta
+
+111
+00:04:52,060 --> 00:04:54,230
+It's available to Careem Plus subscribers in
+
+112
+00:04:54,280 --> 00:04:58,890
+Dubai and Amman, and it supports 25 languages
+
+113
+00:04:58,940 --> 00:05:01,290
+And it won't go ahead with a booking or a payment
+
+114
+00:05:01,340 --> 00:05:03,310
+until the customer confirms
+
+115
+00:05:03,360 --> 00:05:05,170
+That's the news
+
+116
+00:05:05,220 --> 00:05:07,710
+Now, what does it mean?
+
+117
+00:05:07,760 --> 00:05:10,150
+Brands in the region have three options
+
+118
+00:05:10,200 --> 00:05:12,910
+Be inside Meta's agent, build their own agent
+
+119
+00:05:12,960 --> 00:05:14,970
+or do both, like Careem
+
+120
+00:05:15,020 --> 00:05:18,030
+Who's going to feel this difference here?
+
+121
+00:05:18,080 --> 00:05:20,370
+Stores and apps, first
+
+122
+00:05:20,420 --> 00:05:22,710
+Because the question now is: does the customer
+
+123
+00:05:22,760 --> 00:05:24,750
+reach you through your own app, or through
+
+124
+00:05:24,800 --> 00:05:25,810
+another company's agent?
+
+125
+00:05:25,860 --> 00:05:28,830
+And that changes who owns the customer relationship
+
+126
+00:05:28,880 --> 00:05:31,610
+and where the data flows
+
+127
+00:05:31,660 --> 00:05:33,830
+Security teams may start seeing agents filling
+
+128
+00:05:33,880 --> 00:05:35,690
+in forms on their websites
+
+129
+00:05:35,740 --> 00:05:38,810
+And for you as a user: the agent may be the
+
+130
+00:05:38,860 --> 00:05:40,450
+one placing the order for you
+
+131
+00:05:40,500 --> 00:05:43,550
+And since users can also connect email, calendar
+
+132
+00:05:43,600 --> 00:05:45,970
+and Instagram, according to The National, the
+
+133
+00:05:46,020 --> 00:05:48,150
+agent sees more than your orders
+
+134
+00:05:48,200 --> 00:05:51,850
+So the approval screen is now your oversight tool
+
+135
+00:05:51,900 --> 00:05:54,430
+A question worth asking your brand team: what
+
+136
+00:05:54,480 --> 00:05:57,190
+data does the Meta integration share?
+
+137
+00:05:57,240 --> 00:06:00,810
+And can you see and audit the orders the agent places?
+
+138
+00:06:00,860 --> 00:06:02,510
+Next, chips
+
+139
+00:06:02,560 --> 00:06:07,030
+Jensen Huang, the CEO of NVIDIA, spoke before US lawmakers
+
+140
+00:06:07,080 --> 00:06:09,910
+According to NPR and the BBC, he said NVIDIA
+
+141
+00:06:09,960 --> 00:06:13,190
+will overhaul the way it sells chips outside the US
+
+142
+00:06:13,240 --> 00:06:15,790
+And The New York Times says the pledge is aimed
+
+143
+00:06:15,840 --> 00:06:17,570
+at preventing smuggling
+
+144
+00:06:17,620 --> 00:06:20,050
+After the closed-door hearing, lawmakers slammed
+
+145
+00:06:20,100 --> 00:06:21,970
+him, according to CNBC
+
+146
+00:06:22,020 --> 00:06:24,610
+And a few days earlier, AP wrote that NVIDIA
+
+147
+00:06:24,660 --> 00:06:27,070
+would face more scrutiny after a tough week
+
+148
+00:06:27,120 --> 00:06:28,770
+for Huang in Washington
+
+149
+00:06:28,820 --> 00:06:31,010
+According to Huang's prepared remarks, NVIDIA
+
+150
+00:06:31,060 --> 00:06:33,190
+wants to lease its systems to cloud providers
+
+151
+00:06:33,240 --> 00:06:35,910
+outside the US instead of selling them, and
+
+152
+00:06:35,960 --> 00:06:37,570
+keep ownership itself
+
+153
+00:06:37,620 --> 00:06:41,510
+And who exactly will the change apply to, and from when?
+
+154
+00:06:41,560 --> 00:06:43,930
+That's not clear yet
+
+155
+00:06:43,980 --> 00:06:45,570
+Those are the facts
+
+156
+00:06:45,620 --> 00:06:47,090
+Here's the read
+
+157
+00:06:47,140 --> 00:06:49,230
+If your project, or the cloud you rent, runs
+
+158
+00:06:49,280 --> 00:06:51,610
+on NVIDIA chips, any change to how they're
+
+159
+00:06:51,660 --> 00:06:53,910
+sold outside the US reaches you
+
+160
+00:06:53,960 --> 00:06:55,510
+What could change?
+
+161
+00:06:55,560 --> 00:06:57,450
+Possibly more scrutiny of who the end user
+
+162
+00:06:57,500 --> 00:07:01,350
+is, and maybe changes to purchasing channels and timelines
+
+163
+00:07:01,400 --> 00:07:04,190
+So a Gulf cloud provider might end up renting
+
+164
+00:07:04,240 --> 00:07:07,310
+NVIDIA's newest systems rather than owning them
+
+165
+00:07:07,360 --> 00:07:10,250
+So teams planning AI projects may find delivery
+
+166
+00:07:10,300 --> 00:07:12,230
+timelines less predictable
+
+167
+00:07:12,280 --> 00:07:14,250
+And while the region writes the rules for its
+
+168
+00:07:14,300 --> 00:07:16,750
+infrastructure, the rules for supply are being
+
+169
+00:07:16,800 --> 00:07:18,070
+written in Washington
+
+170
+00:07:18,120 --> 00:07:20,090
+The question worth asking your distributor
+
+171
+00:07:20,140 --> 00:07:22,730
+or cloud provider: what will the new approach
+
+172
+00:07:22,780 --> 00:07:24,630
+require from buyers here?
+
+173
+00:07:24,680 --> 00:07:27,330
+And will it affect delivery timelines?
+
+174
+00:07:27,380 --> 00:07:29,430
+We'll be watching whether NVIDIA publishes
+
+175
+00:07:29,480 --> 00:07:31,250
+the rest of the details
+
+176
+00:07:31,300 --> 00:07:35,250
+From Türkiye, a story about the layer nobody sees
+
+177
+00:07:35,300 --> 00:07:36,910
+This one's from Bloomberg
+
+178
+00:07:36,960 --> 00:07:41,150
+Türkiye's Koç Group is buying 75% of Güntner
+
+179
+00:07:41,200 --> 00:07:42,870
+a German cooling company
+
+180
+00:07:42,920 --> 00:07:45,530
+And the deal values the whole company, according
+
+181
+00:07:45,580 --> 00:07:49,950
+to Bloomberg, at about $1.8 billion
+
+182
+00:07:50,000 --> 00:07:52,870
+And according to TRT World, Koç has its eye
+
+183
+00:07:52,920 --> 00:07:55,670
+on the expansion of AI data centres
+
+184
+00:07:55,720 --> 00:07:58,730
+Why does this matter to us here in the region?
+
+185
+00:07:58,780 --> 00:08:01,490
+Cooling is a big challenge for any data centre
+
+186
+00:08:01,540 --> 00:08:03,710
+especially with Gulf summer heat
+
+187
+00:08:03,760 --> 00:08:06,690
+These are the same buildings the UAE now licenses
+
+188
+00:08:06,740 --> 00:08:10,090
+the AI race isn't only chips, it's cooling too
+
+189
+00:08:10,140 --> 00:08:12,470
+And a group from our region is buying a company
+
+190
+00:08:12,520 --> 00:08:13,850
+in that physical layer
+
+191
+00:08:13,900 --> 00:08:16,290
+We'll see whether Güntner's products reach
+
+192
+00:08:16,340 --> 00:08:18,670
+projects in the Gulf and Türkiye
+
+193
+00:08:18,720 --> 00:08:22,730
+One more agent story, this time on your own device
+
+194
+00:08:22,780 --> 00:08:26,250
+This is NVIDIA's own account, on its blog
+
+195
+00:08:26,300 --> 00:08:28,890
+According to NVIDIA, the agent from Perplexity
+
+196
+00:08:28,940 --> 00:08:31,470
+the AI search engine company, runs on NVIDIA
+
+197
+00:08:31,520 --> 00:08:33,110
+chips in the cloud
+
+198
+00:08:33,160 --> 00:08:35,130
+And there's a version that runs locally on
+
+199
+00:08:35,180 --> 00:08:38,730
+NVIDIA desktop machines, with open models from NVIDIA
+
+200
+00:08:38,780 --> 00:08:41,990
+NVIDIA says that way the data stays fully private
+
+201
+00:08:42,040 --> 00:08:45,230
+And according to NVIDIA, users can let the
+
+202
+00:08:45,280 --> 00:08:47,770
+local agent hand a task to cloud models when
+
+203
+00:08:47,820 --> 00:08:49,730
+it needs wider research
+
+204
+00:08:49,780 --> 00:08:52,330
+On the other hand, etisalat said at GITEX that
+
+205
+00:08:52,380 --> 00:08:54,790
+sovereign AI means control
+
+206
+00:08:54,840 --> 00:08:57,430
+And its AI factory, a data centre built to
+
+207
+00:08:57,480 --> 00:09:00,490
+run AI, runs on American NVIDIA chips, according
+
+208
+00:09:00,540 --> 00:09:01,790
+to Tech Times
+
+209
+00:09:01,840 --> 00:09:04,270
+And Bloomberg describes Huang as turning NVIDIA
+
+210
+00:09:04,320 --> 00:09:07,390
+into the world's gatekeeper of computing power
+
+211
+00:09:07,440 --> 00:09:09,270
+So, what's the point here?
+
+212
+00:09:09,320 --> 00:09:11,950
+Local agents are being pitched as a way to
+
+213
+00:09:12,000 --> 00:09:14,030
+keep control over your data
+
+214
+00:09:14,080 --> 00:09:18,270
+But control over data isn't the same as independence in supply
+
+215
+00:09:18,320 --> 00:09:21,070
+And you: do you know what your agents run locally
+
+216
+00:09:21,120 --> 00:09:23,790
+what they send to the cloud, and who decides?
+
+217
+00:09:23,840 --> 00:09:27,130
+One last story, from the world of models
+
+218
+00:09:27,180 --> 00:09:29,610
+According to Reuters, Anthropic, the company
+
+219
+00:09:29,660 --> 00:09:31,910
+behind the Claude assistant, has expanded its
+
+220
+00:09:31,960 --> 00:09:35,010
+cybersecurity safeguards on three Claude models
+
+221
+00:09:35,060 --> 00:09:37,530
+The goal, according to the company: to stop
+
+222
+00:09:37,580 --> 00:09:39,610
+the models from developing ways to break the
+
+223
+00:09:39,660 --> 00:09:42,590
+encryption used in real-world systems
+
+224
+00:09:42,640 --> 00:09:45,150
+According to CNBC, this came after a joint
+
+225
+00:09:45,200 --> 00:09:47,070
+statement with OpenAI
+
+226
+00:09:47,120 --> 00:09:49,350
+The two companies said their models found weaknesses
+
+227
+00:09:49,400 --> 00:09:52,310
+in some of the encryption that protects the internet
+
+228
+00:09:52,360 --> 00:09:54,510
+And they stressed that this isn't an immediate
+
+229
+00:09:54,560 --> 00:09:55,910
+threat to people
+
+230
+00:09:55,960 --> 00:09:59,430
+Before the companies spoke, the US National Security Agency
+
+231
+00:09:59,480 --> 00:10:01,910
+the NSA, together with the US cybersecurity
+
+232
+00:10:01,960 --> 00:10:05,070
+agency, CISA, put out a joint statement
+
+233
+00:10:05,120 --> 00:10:07,170
+The statement called for an immediate move
+
+234
+00:10:07,220 --> 00:10:10,450
+to encryption that can stand up to quantum computers
+
+235
+00:10:10,500 --> 00:10:12,810
+The agencies said AI companies had disclosed
+
+236
+00:10:12,860 --> 00:10:15,270
+findings that, on top of the quantum risk
+
+237
+00:10:15,320 --> 00:10:18,450
+threaten systems protecting sensitive information
+
+238
+00:10:18,500 --> 00:10:21,350
+And OpenAI's CEO, Sam Altman, talked about
+
+239
+00:10:21,400 --> 00:10:23,030
+this on a podcast
+
+240
+00:10:23,080 --> 00:10:25,710
+According to the BBC, he said the US government
+
+241
+00:10:25,760 --> 00:10:29,090
+wants to oversee AI companies' work on encryption
+
+242
+00:10:29,140 --> 00:10:31,530
+And according to Anthropic, users can still
+
+243
+00:10:31,580 --> 00:10:34,140
+fix old encryption settings in their code
+
+244
+00:10:34,190 --> 00:10:36,890
+And here in the region?
+
+245
+00:10:36,940 --> 00:10:38,950
+Our banks and government bodies use the same
+
+246
+00:10:39,000 --> 00:10:40,670
+kinds of encryption that are common around
+
+247
+00:10:40,720 --> 00:10:44,430
+the world, so the migration question concerns them too
+
+248
+00:10:44,480 --> 00:10:47,430
+And the Technology Innovation Institute, TII
+
+249
+00:10:47,480 --> 00:10:49,850
+in Abu Dhabi said it's working on cybersecurity
+
+250
+00:10:49,900 --> 00:10:52,610
+and on encryption that can stand up to quantum
+
+251
+00:10:52,660 --> 00:10:55,850
+computers, and it brought that work to GITEX
+
+252
+00:10:55,900 --> 00:10:59,190
+So encryption is now an issue right here, not
+
+253
+00:10:59,240 --> 00:11:00,510
+just in Washington
+
+254
+00:11:00,560 --> 00:11:02,550
+The question for your chief information security
+
+255
+00:11:02,600 --> 00:11:05,310
+officer, your CISO: do we have an inventory
+
+256
+00:11:05,360 --> 00:11:07,410
+of where we use encryption?
+
+257
+00:11:07,460 --> 00:11:10,890
+And do we have a migration plan?
+
+258
+00:11:10,940 --> 00:11:13,190
+The week's radar, quickly
+
+259
+00:11:13,240 --> 00:11:16,170
+At GITEX, George Osborne, the former UK finance
+
+260
+00:11:16,220 --> 00:11:19,390
+minister, talked about who's really making the call
+
+261
+00:11:19,440 --> 00:11:22,210
+Osborne now leads OpenAI's work with countries
+
+262
+00:11:22,260 --> 00:11:24,930
+and he said it's governments that are making the call
+
+263
+00:11:24,980 --> 00:11:27,510
+And according to The National, he pointed to
+
+264
+00:11:27,560 --> 00:11:29,390
+the UAE as an example
+
+265
+00:11:29,440 --> 00:11:31,630
+Which brings us back to this episode's question
+
+266
+00:11:31,680 --> 00:11:33,750
+who's writing the rules
+
+267
+00:11:33,800 --> 00:11:35,650
+And from Microsoft
+
+268
+00:11:35,700 --> 00:11:37,970
+The company's president, Brad Smith, called
+
+269
+00:11:38,020 --> 00:11:41,050
+for mandatory safety testing for advanced models
+
+270
+00:11:41,100 --> 00:11:42,530
+according to Khaleej Times
+
+271
+00:11:42,580 --> 00:11:44,790
+And according to Tom's Hardware, Microsoft
+
+272
+00:11:44,840 --> 00:11:47,110
+also called for identity checks on customers
+
+273
+00:11:47,160 --> 00:11:49,470
+of computing power, like banks do
+
+274
+00:11:49,520 --> 00:11:52,270
+So anyone renting computing power might be
+
+275
+00:11:52,320 --> 00:11:54,290
+asked to identify themselves
+
+276
+00:11:54,340 --> 00:11:57,490
+And from Abu Dhabi, according to Zawya: Core42
+
+277
+00:11:57,540 --> 00:11:59,930
+part of G42, announced a new platform
+
+278
+00:11:59,980 --> 00:12:03,030
+It's called Compass One, and it routes every
+
+279
+00:12:03,080 --> 00:12:06,550
+request based on policy, sovereignty and cost
+
+280
+00:12:06,600 --> 00:12:08,710
+And it rejects anything outside the rules
+
+281
+00:12:08,760 --> 00:12:10,390
+with a clear reason
+
+282
+00:12:10,440 --> 00:12:14,170
+It includes a catalogue of Emirati models, like Jais
+
+283
+00:12:14,220 --> 00:12:16,470
+According to Middle East AI News, it was built
+
+284
+00:12:16,520 --> 00:12:18,550
+with Microsoft for governments and regulated
+
+285
+00:12:18,600 --> 00:12:21,790
+sectors, and there's no price or launch date yet
+
+286
+00:12:21,840 --> 00:12:23,410
+Why does it matter?
+
+287
+00:12:23,460 --> 00:12:25,730
+Because it turns the question "where does the
+
+288
+00:12:25,780 --> 00:12:29,140
+model run?" into a rule inside the system itself
+
+289
+00:12:29,190 --> 00:12:32,150
+The week in three points
+
+290
+00:12:32,200 --> 00:12:34,950
+First: in the UAE, where AI runs has become
+
+291
+00:12:35,000 --> 00:12:38,170
+a licensing question, not just a technical one
+
+292
+00:12:38,220 --> 00:12:41,750
+Second: agents now book and order things for us
+
+293
+00:12:41,800 --> 00:12:44,130
+And brands in the region face a decision: be
+
+294
+00:12:44,180 --> 00:12:48,050
+inside someone else's agent, build their own, or both
+
+295
+00:12:48,100 --> 00:12:50,310
+Third: the rules on chip sales and the rules
+
+296
+00:12:50,360 --> 00:12:52,510
+on encryption are being written elsewhere
+
+297
+00:12:52,560 --> 00:12:54,710
+and their impact reaches us here
+
+298
+00:12:54,760 --> 00:12:57,670
+So the answer to this episode's question: some
+
+299
+00:12:57,720 --> 00:12:59,630
+of the rules for AI in our region are being
+
+300
+00:12:59,680 --> 00:13:03,330
+written here in the UAE, and some in Washington
+
+301
+00:13:03,380 --> 00:13:06,090
+So what are we watching?
+
+302
+00:13:06,140 --> 00:13:08,770
+The rules the UAE authority will put out, and
+
+303
+00:13:08,820 --> 00:13:11,530
+the details of NVIDIA's new way of selling
+
+304
+00:13:11,580 --> 00:13:15,110
+And which brands in the region will build their own agent
+
+305
+00:13:15,160 --> 00:13:18,290
+If you found this episode useful, hit like
+
+306
+00:13:18,340 --> 00:13:20,230
+Subscribe to the channel and tell us what you
+
+307
+00:13:20,280 --> 00:13:22,650
+think: would you let an AI agent order your
+
+308
+00:13:22,700 --> 00:13:23,810
+household shopping for you?
+
+309
+00:13:23,860 --> 00:13:24,630
+Take care

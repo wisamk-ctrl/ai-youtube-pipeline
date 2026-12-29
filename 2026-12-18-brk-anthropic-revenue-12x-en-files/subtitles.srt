@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:03,110
+Anthropic's third-quarter revenue rose 12x
+
+2
+00:00:03,160 --> 00:00:06,970
+to $17 billion, The Motley Fool reports
+
+3
+00:00:07,020 --> 00:00:08,550
+But the article says its quarter-on-quarter
+
+4
+00:00:08,600 --> 00:00:11,170
+growth slowed significantly
+
+5
+00:00:11,220 --> 00:00:14,270
+SpaceX, which bought xAI, saw AI revenue rise
+
+6
+00:00:14,320 --> 00:00:18,550
+830% to $7.56 billion
+
+7
+00:00:18,600 --> 00:00:21,450
+AI now makes up more than half of SpaceX's
+
+8
+00:00:21,500 --> 00:00:22,850
+quarterly revenue
+
+9
+00:00:22,900 --> 00:00:25,210
+Both rank among the world's 10 largest listed
+
+10
+00:00:25,260 --> 00:00:27,330
+companies, the article says
+
+11
+00:00:27,380 --> 00:00:29,390
+Anthropic's fourth-quarter results are due
+
+12
+00:00:29,440 --> 00:00:31,490
+in January or February
+
+13
+00:00:31,540 --> 00:00:35,170
+Anthropic or xAI: which would your Gulf team build on?

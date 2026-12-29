@@ -1,0 +1,53 @@
+{
+  "sections": [
+    {
+      "title": "Opening",
+      "start": 0.0
+    },
+    {
+      "title": "The UAE licenses data centres",
+      "start": 36.24
+    },
+    {
+      "title": "Meta's agent arrives in the UAE",
+      "start": 217.6
+    },
+    {
+      "title": "NVIDIA before lawmakers",
+      "start": 397.4
+    },
+    {
+      "title": "Koç buys 75% of Güntner",
+      "start": 456.3
+    },
+    {
+      "title": "An agent on your device",
+      "start": 503.72
+    },
+    {
+      "title": "Anthropic and breaking encryption",
+      "start": 568.84
+    },
+    {
+      "title": "The week's radar",
+      "start": 675.94
+    },
+    {
+      "title": "The week in summary",
+      "start": 754.19
+    },
+    {
+      "title": "Closing",
+      "start": 800.16
+    }
+  ],
+  "sting": {
+    "at": 30.839,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 810.1,
+    "seconds": 15.0
+  },
+  "duration": 825.1
+}

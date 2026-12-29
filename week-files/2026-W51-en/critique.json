@@ -1,0 +1,304 @@
+[
+  {
+    "scores": {
+      "hook": 9,
+      "clarity": 9,
+      "pacing": 7,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    },
+    "minimum": 7,
+    "verdict": "The stories, sourcing and regional lens are solid, but long stretches have no pause and will run together on the ear, and the hook is too long and gets repeated in the first story; fix those before we record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook exceeds 45 words (opening check: 56 words)",
+        "quote": "Anthropic, the company behind Claude, has postponed training its next big model."
+      },
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts instead of carrying on",
+        "quote": "That one was \"low\", and now it's \"uncertain\"."
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Technical term with no few-word explanation",
+        "quote": "Anadolu reported that pre-training has been pushed back to January"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "the people building the models are now asking for rules, the investment keeps flowing"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "any rules that come out of the US could reach our companies through the contracts"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "According to the company itself, there was no incident."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "That's where the delay we mentioned comes in, according to Al Jazeera."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "So, the second story? Anthropic isn't alone on rules."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "According to The National, sovereign wealth funds from around the world headed to Miami"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "OpenAI has released its new model, Astra."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Nvidia has stopped shipping some of its AI chips to China"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "On Sunday, the storage service in Microsoft's Azure cloud went down"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "This week's radar: three quick stories."
+      },
+      {
+        "axis": "arabic",
+        "severity": "major",
+        "rule": "Word-for-word translation that sounds odd to a native speaker",
+        "quote": "The region's card in AI is capital and partnerships."
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "Anthropic isn't alone on rules",
+        "problem": "The rules story runs Altman, Amodei, Smith, the 4-state lawsuit, the sworn statements, the AP Washington trip and Trump's G20 remarks with only a pause splitting \"60 days\" and \"90 days\", so a phone listener loses track of who said what.",
+        "fix": "Insert [Pause] after \"The cap would stay in place until monitoring tools catch up.\" Insert another after \"He said so in an interview with CNBC, and called for legal authority to stop any dangerous release.\" Add one after \"…held liable for the harm their models cause.\" and one after \"…OpenAI didn't respond to a request for comment.\" Remove the mid-figure pause so it reads \"between 60 and 90 days.\" Apply the same rule to Gulf funds, Astra, China chips, the Azure outage, the radar and the Anthropic 'no incident' run: at most 60 words between pauses."
+      },
+      {
+        "where": "That one was \"low\", and",
+        "problem": "The listener hears the low-to-uncertain change again, and its gloss \"AI developing AI on its own\" is close to the hook's \"AI improving itself\", so the first story feels like a replay and not a continuation.",
+        "fix": "Cut the hook's line to keep it short: \"Anthropic, the company behind Claude, has postponed training its next big model by at least six weeks. The reason isn't a glitch: it raised its own risk rating. If your plans depend on that model, what do you do?\" Keep the full low-to-uncertain detail only in the first story. Open the story with \"Here's what Anthropic actually changed in its risk report.\""
+      },
+      {
+        "where": "pre-training has been pushed back",
+        "problem": "A non-specialist doesn't know what \"pre-training\" is, so they can't tell whether the release or something else moved to January.",
+        "fix": "Rewrite as: \"And Anadolu reported that pre-training, the first big training run where the model learns from huge amounts of data, has been pushed back to January.\""
+      }
+    ],
+    "samples": [
+      {
+        "hook": 9,
+        "clarity": 9,
+        "pacing": 7,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      }
+    ],
+    "stable": true,
+    "language": "en"
+  },
+  {
+    "scores": {
+      "hook": 9,
+      "clarity": 8,
+      "pacing": 7,
+      "flow": 10,
+      "arabic": 9,
+      "value": 9
+    },
+    "minimum": 7,
+    "verdict": "The stories, sourcing and regional lens are solid, but the hook is overweight and repeats itself, a few names go unexplained, and long breathless runs will lose phone listeners, so add the pauses and the three explanations before we record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook exceeds 45 words (opening check: 56 words)",
+        "quote": "Anthropic, the company behind Claude, has postponed training its next big model."
+      },
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one number or story",
+        "quote": "The risk of AI improving itself was rated \"low\". Now it's \"uncertain\"."
+      },
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts",
+        "quote": "That one was \"low\", and now it's \"uncertain\"."
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Technical term with no few-word explanation",
+        "quote": "Anadolu reported that pre-training has been pushed back to January."
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Company name a non-specialist wouldn't know, unexplained",
+        "quote": "the Chamber has also brought in Cognition."
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Unexplained name a non-specialist wouldn't know",
+        "quote": "And at GITEX, Dubai's Department of Economy and Tourism showcased"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "the people building the models are now asking for rules, the investment keeps flowing"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "said the fund has invested $49 billion outside the Kingdom since the start"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "could reach our companies through the contracts for the models they license."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "That's where the delay we mentioned comes in, according to Al Jazeera."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Roman Yampolskiy, founder of a cybersecurity lab at a US university"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "This part is my personal opinion, not news."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "And the third is Microsoft."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Now let's turn to investment."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "OpenAI has released its new model, Astra."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "And the controls aren't just on models. They're on chips too."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "On Sunday, the storage service in Microsoft's Azure cloud went down"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "This week's radar: three quick stories."
+      },
+      {
+        "axis": "arabic",
+        "severity": "major",
+        "rule": "Word-for-word calque that sounds odd to a native speaker",
+        "quote": "The region's card in AI is capital and partnerships."
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Transition that reads as translated",
+        "quote": "So, the second story? Anthropic isn't alone on rules."
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Story with no regional-lens beat",
+        "quote": "a single agent that works with more than one provider reduces lock-in"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Unlabelled personal recommendation mixed into reported analysis",
+        "quote": "build the plan on the model that's running now"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "Now let's turn to investment.",
+        "problem": "The listener gets roughly 250 words of funds, trillions and names with no breath, and the $5T, $6T, $49B and 87% figures blur together.",
+        "fix": "Add [Pause] after the I20 $5 trillion line, after the $6 trillion Gulf assets line, and before 'And a new figure came out of Miami itself.' Apply the same rule everywhere a run passes 60 words: Model makers (after Brad Smith, after the Trump G20 lines), Astra, chips, Azure, Radar and Wissam's take."
+      },
+      {
+        "where": "pre-training has been pushed back",
+        "problem": "Non-specialists don't know what pre-training is, so the main consequence of the lead story is lost.",
+        "fix": "Rewrite as: 'And Anadolu reported that pre-training, the first and biggest phase of building a model, has been pushed back to January.'"
+      },
+      {
+        "where": "From \"low\" to \"uncertain\"",
+        "problem": "The hook runs 56 words and carries two facts, and the first story then repeats the low-to-uncertain rating, so it sounds like a rerun.",
+        "fix": "Cut the hook to: 'Anthropic, the company behind Claude, has delayed training its next big model by at least six weeks. Not a glitch: it raised its own assessment of catastrophic risk. [Pause] If your plans are built on the next model, what do you do?' Keep the low-to-uncertain detail only in the first story."
+      }
+    ],
+    "samples": [
+      {
+        "hook": 9,
+        "clarity": 8,
+        "pacing": 7,
+        "flow": 10,
+        "arabic": 9,
+        "value": 9
+      }
+    ],
+    "stable": true,
+    "language": "en"
+  }
+]

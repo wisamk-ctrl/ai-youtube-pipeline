@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Microsoft headquarters",
+  "start": 0.0,
+  "end": 6.52,
+  "seconds": 6.52,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "366eb83c7e34a365de834336.mp4",
+  "line": "شركة مايكروسوفت (Microsoft) أكّدت إنه في انقطاع كبير بتسجيل الدخول على إكس بوكس لايف (Xbox Live) قبل عيد الميلاد"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "3,500 بلاغ | بلاغات داون ديتيكتور حتى 6:45 صباحاً بالتوقيت الشرقي",
+  "start": 6.52,
+  "end": 13.82,
+  "seconds": 7.3,
+  "notes": [],
+  "asset": "d7c4f22d8e7f83d156d9f290.mp4",
+  "line": "حسب موقع توم'ز غايد (Tom's Guide)، عدد البلاغات عن مشاكل على موقع داون ديتيكتور (Downdetector) تعدّى تلات آلاف وخمسمية بلاغ"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cased gold chips at control gate, cyan lanes open, orange lane shuttered",
+  "start": 13.82,
+  "end": 20.52,
+  "seconds": 6.7,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "مايكروسوفت بتقول إنه الميزات اللي بدها تسجيل دخول، زي أغلب الألعاب والتطبيقات، ما رح تشتغل"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro patch cords, one pulse stopped at an inline filter",
+  "start": 20.52,
+  "end": 26.64,
+  "seconds": 6.12,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "وحسب مجلة مينز جورنال (Men's Journal)، أجهزة إكس بوكس كتير طلّعت بالغلط رسالة إنه ما في إنترنت"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty marble bank hall at night, one terminal glowing",
+  "start": 26.64,
+  "end": 31.72,
+  "seconds": 5.08,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "المستخدمين اشتكوا إنهم ما قدروا يلعبوا ألعاب هي ملكهم، بدون إنترنت"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cold aisle between server racks, cyan and magenta LED strips, haze",
+  "start": 31.72,
+  "end": 39.64,
+  "seconds": 7.92,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "الساعة تمانية وخمسة وخمسين الصبح، كانت مايكروسوفت قايلة إنها قرّبت تحلّ المشكلة ولسّا ما حكت شو السبب"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 39.64,
+  "end": 47.97,
+  "seconds": 8.33,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "طيب، بعد هالخبر، يا فرق الشغل بالخليج: هل شركتكم رح تخلّي عندها بديل بيشتغل بدون إنترنت، إذا وقف تسجيل الدخول؟"
+ }
+]

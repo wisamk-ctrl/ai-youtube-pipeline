@@ -1,0 +1,202 @@
+{
+  "episode_title_ar": "الإمارات تطلق «ميرا» للخدمات الحكومية وعودة جنسن هوانغ إلى إنفيديا",
+  "cold_open_hook_en": "Three stories, one question: who controls the AI the Gulf is building? This week the UAE unveiled 'Mira', an AI concierge for Emirates ID, visa and work-permit renewals, with the first services due in March 2027. In Washington, Trump threatened to tax US companies that build data centres overseas, at a time when a 5-gigawatt UAE-US campus is planned in Abu Dhabi. And Nvidia brought Jensen Huang back as CEO less than two weeks after he resigned, with the president saying he personally lobbied the board. AI is moving into public markets and big deals, while US chip policy is moving under the Gulf's feet. Let's go.",
+  "segments": [
+    {
+      "track": "agents",
+      "item_ids": [
+        "301055eace",
+        "722a1127e6",
+        "c47be3663a",
+        "b05e2f3f4b",
+        "be61f4254e"
+      ],
+      "headline_en": "UAE launches 'Mira', an AI concierge agent for government services, first services in March 2027",
+      "angle": "Fact first, attributed to WAM, Arabian Business, Khaleej Times and Gulf News: Sheikh Mohammed bin Rashid witnessed the launch of a new UAE government services model built around an AI concierge agent called Mira. It will handle Emirates ID, residence permit and work permit renewals, and the first services go live in March 2027. Supporting item: the consultancy Artefact presented a white paper in Abu Dhabi, 'Closing the AI Sovereignty Gap'. It sets out how UAE government entities can scale agentic AI while keeping control of the infrastructure, data, models and agents behind it. The 'half of government services' figure in that headline comes from Artefact's press release, so attribute it to them and do not present it as a government figure. Spoken pivot line, with the «شو يعني؟» title card: 'That's the news. Here is what it means.' Analysis on the data frame: when a government agent is the front door, the data behind it has to be ready first, meaning records, permissions and audit trails. Vendors serving government will be asked where the models and agents run and who controls them. End-user line: for a resident or a PRO handling renewals, the form is replaced by a conversation, so accuracy and the ability to escalate to a human become the things to judge it on.",
+      "enterprise_impact": "Any company that integrates with UAE government services (HR, PRO, typing centres, banks doing KYC) should expect agent-to-agent and API-first interactions to replace portals. Sovereignty requirements on data, models and agents are likely to flow down to suppliers in procurement.",
+      "broll_ideas": [
+        "Animated timeline: launch announced Nov 2026, then first services in March 2027",
+        "Graphic of the three named services: Emirates ID, residence permit, work permit renewals",
+        "Title card «شو يعني؟», then a layered diagram of what a sovereign agent stack controls: infrastructure, data, models, agents"
+      ],
+      "approx_seconds": 150,
+      "story_id": "s7240",
+      "watch_next": "Ask a vendor pitching government agent work: where do the models and agents run, who holds the logs, and how does a citizen reach a human when the agent gets it wrong? Watch which services are in the March 2027 first wave."
+    },
+    {
+      "track": "other",
+      "item_ids": [
+        "301055eace",
+        "e9521947b4",
+        "8f025dd00d"
+      ],
+      "headline_en": "Bottom line: the week's three conclusions",
+      "angle": "No new facts or figures. Three conclusions: (1) Gulf governments are putting agents at the front door, so data readiness and sovereignty become requirements for suppliers. (2) US policy on data centres and chip exports is now a planning variable for Gulf AI investment. (3) Supplier concentration on Nvidia is a governance risk, not just a procurement choice. Return to the thesis: AI is moving into public markets and big deals while US chip policy and Nvidia's leadership uncertainty press on Gulf plans. Close on the questions to watch.",
+      "enterprise_impact": "Gives decision-makers a three-point checklist: data, regulation, supplier risk.",
+      "broll_ideas": [
+        "Three numbered cards recapping the conclusions",
+        "Closing question card"
+      ],
+      "approx_seconds": 55,
+      "story_id": "s7240",
+      "watch_next": "Watch the scope of Mira's first wave, any US move on the data-centre tax, and the outcome of the Nvidia probes."
+    },
+    {
+      "track": "models",
+      "item_ids": [
+        "e9521947b4",
+        "d7d63c9370"
+      ],
+      "headline_en": "Trump threatens to tax US firms building data centres abroad: a risk and an opening for Gulf AI",
+      "angle": "Fact, attributed to The National and Forbes: Trump threatened taxes on American companies that build data centres overseas. Last week the US Commerce Department added export restrictions aimed at companies that bypass chip controls through overseas data centres. The stakes in the region: Abu Dhabi's planned 5 GW UAE-US AI campus, expected to cost more than $30bn, will house Stargate UAE, a 1 GW cluster bringing together G42, OpenAI, Oracle, Nvidia, Cisco and SoftBank. Saudi Arabia's Humain expanded its Nvidia partnership with an 84 MW project and targets more than 6 GW by 2034. The UAE joined the US-led Pax Silica initiative in January and was among nine partners that pledged to safeguard sensitive AI technology. Spoken pivot line with the «شو يعني؟» card. Analysis on the regulation frame: Forbes reads this as Gulf AI needing Washington's permission. Experts quoted by The National (INSEAD's Chiara Spina, IMD's David Bach) see an opportunity, if the UAE can prove its data centres are secure. Both readings say the same thing: compliance and security credentials are now part of the product. Tie to the thesis that US policy uncertainty is pressuring Gulf AI investment plans.",
+      "enterprise_impact": "GCC enterprises planning to run workloads on Gulf-hosted US-stack capacity face policy risk on timelines and pricing. Showing that chips and data are safeguarded may decide who gets capacity. Expect US hyperscaler regional plans to be watched closely.",
+      "broll_ideas": [
+        "Map: Abu Dhabi 5 GW campus with 1 GW Stargate UAE inset, Riyadh with Humain 84 MW and the 6 GW by 2034 target",
+        "Split-screen quote cards: Forbes 'needs Washington's permission' vs IMD 'tremendous opportunity'",
+        "Title card «شو يعني؟»"
+      ],
+      "approx_seconds": 135,
+      "story_id": "sa075",
+      "watch_next": "Ask your cloud or colocation provider: if a US tax or new export rule hits overseas data centres, what happens to your capacity commitments and pricing? Watch whether the threatened tax becomes a concrete proposal, and how the new Congress handles AI rules from January."
+    },
+    {
+      "track": "chips",
+      "item_ids": [
+        "8f025dd00d",
+        "4054838678",
+        "56f14548d8",
+        "c8706c74aa",
+        "da5cde5bb2"
+      ],
+      "headline_en": "Jensen Huang returns to Nvidia under a cloud: export-control probes and political pressure",
+      "angle": "Fact, attributed to The National, NYT, BBC, CNN and Reuters: Nvidia's board reinstated Jensen Huang less than two weeks after he resigned. He had resigned after admitting an affair with a tech executive whom US authorities believe was spying for China, and he faces accusations of knowingly circumventing export laws. The shares jumped about 30% at the open, but CNN reports the wider tech sell-off deepened anyway. Trump said he personally spoke with the board and faced backlash for it (BBC). Lawmakers from both parties want inquiries. Media report an SEC probe into accounting and disclosures, which the SEC would not confirm. Reuters says his return has pushed the open-weight AI debate to the forefront in Washington. Spoken pivot line with the «شو يعني؟» card. Analysis on the risk frame: the main supplier behind Gulf AI buildouts is now tied to US politics and active compliance probes. Supplier concentration becomes a governance issue. Information only, no market commentary.",
+      "enterprise_impact": "Gulf data-centre and AI projects built on Nvidia now carry vendor governance and compliance risk. Export-compliance reviews can affect delivery and terms. Boards should treat supplier concentration as an explicit risk item.",
+      "broll_ideas": [
+        "Timeline: resignation, then reinstatement less than two weeks later",
+        "Headline wall from NYT, BBC, CNN and Reuters showing rally vs scepticism",
+        "Title card «شو يعني؟», then a simple supplier-risk checklist graphic"
+      ],
+      "approx_seconds": 130,
+      "story_id": "sa290",
+      "watch_next": "Ask your GPU supplier or integrator: how would Nvidia's internal export-compliance review affect your delivery schedules and end-use paperwork? Watch the congressional inquiries and any confirmed SEC action."
+    },
+    {
+      "track": "chips",
+      "item_ids": [
+        "dab21b3101",
+        "75529b48bd",
+        "d2b742b22e",
+        "2fc9915035",
+        "4f08ed63df"
+      ],
+      "headline_en": "Nvidia buyers told to rule out Chinese renters; curbs squeeze Chinese model labs",
+      "angle": "Fact: CNBC, citing sources, reports that Nvidia chip buyers are being told to rule out Chinese renters before they can buy GPUs. Reuters reports exclusively that US chip curbs and a crackdown on distillation threaten Chinese AI model development. Anadolu cites a report that US-based but Chinese-owned firms are buying Nvidia's most advanced chips. Why it matters here: Gulf GPU clouds and neoclouds will need to know exactly who their tenants are.",
+      "enterprise_impact": "Regional GPU-as-a-service providers and their enterprise customers should expect tenant due-diligence requirements in hardware purchase terms.",
+      "broll_ideas": [
+        "Graphic: chip buyer, then a 'no Chinese renters' checkbox, then GPU delivery",
+        "Reuters 'EXCLUSIVE' headline card"
+      ],
+      "approx_seconds": 40,
+      "story_id": "s3f25",
+      "watch_next": "Ask your GPU cloud provider what tenant screening it now runs and whether it changes onboarding."
+    },
+    {
+      "track": "models",
+      "item_ids": [
+        "2625ea3372",
+        "25e97c2ec0",
+        "ca8799e0e4",
+        "1d04a8973d",
+        "185b32dc2f"
+      ],
+      "headline_en": "Anthropic pushes Claude into enterprise security as its shares slip below their debut price",
+      "angle": "Fact: Yahoo Finance reports that Claude Mythos 5.1 is now inside Zscaler's Endpoint AI Security for threat detection. AWS (vendor post, this episode's one) made a Trusted Access API generally available on Bedrock, with Enterprise Frontier Safeguards and Enterprise Data Controls in preview for Claude models. Webrazzi reports a beta that turns Claude Artifacts into installable Mac and Windows apps, with three permission levels. Coinpaper notes ANT closed at $88.91 on Friday, about 23% below its $111.50 debut. Why it matters: more control over where data is kept is exactly what regulated regional buyers ask for.",
+      "enterprise_impact": "Regulated GCC firms get clearer options for where prompt data is kept when using frontier Claude models. Security teams should vet desktop apps made from Artifacts that ask for full file access.",
+      "broll_ideas": [
+        "Diagram: EFS keeps data in your own AWS account vs EDC with Amazon-managed storage",
+        "Screen-style mock of the three app permission levels"
+      ],
+      "approx_seconds": 40,
+      "story_id": "sa79a",
+      "watch_next": "Ask IT whether staff can install Artifact apps, and at which permission level."
+    },
+    {
+      "track": "other",
+      "item_ids": [
+        "26e93aaa93",
+        "5cf5e13c80",
+        "8b6ba8e70f"
+      ],
+      "headline_en": "CrowdStrike to buy Zscaler for $43.9bn as AI supercharges cyberattacks",
+      "angle": "Fact: CNBC, Daily Sabah and Industrial Cyber report that CrowdStrike will buy Zscaler in a $43.9bn all-stock deal. Zscaler holders get 1.135 CrowdStrike shares per share, and closing is expected in the second half of CrowdStrike's fiscal 2028. CEO George Kurtz pitches it as a single control plane for AI and agentic applications. JPMorgan analysts link it to rising demand for 'AI sovereignty'. It connects to the last story: Zscaler is the product that just embedded Claude. Why it matters here: many regional enterprises run both vendors, so renewals and roadmaps will shift.",
+      "enterprise_impact": "GCC customers of either vendor should plan for consolidation in licensing, support and product roadmaps during a long closing period.",
+      "broll_ideas": [
+        "Deal card: $43.9bn, all-stock, 1.135 ratio",
+        "Logos merging into a 'single control plane' graphic"
+      ],
+      "approx_seconds": 40,
+      "story_id": "s20cc",
+      "watch_next": "Ask your account team how contracts and the Zscaler roadmap are handled until the deal closes."
+    }
+  ],
+  "quick_fire_item_ids": [
+    "fd2820bb32",
+    "995be3b86a",
+    "3df4ffa6f1",
+    "b519d3021e",
+    "9879043dd6",
+    "1cbaa9370d",
+    "f9de940904",
+    "2b600aba7e",
+    "9d32a95feb"
+  ],
+  "thumbnail_text_ar": "ميرا 2027 / هوانغ يعود",
+  "language": "en",
+  "translated_from": "2026-W48",
+  "episode_title_en": "UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA",
+  "description_en": "The UAE has announced Mira, an AI agent for government services, with the first services due in March 2027. This episode also covers Jensen Huang's return as NVIDIA CEO, Trump's threat of a tax on overseas data centers, and CrowdStrike's planned purchase of Zscaler.",
+  "thumbnail_text_en": "Mira 2027 / Huang Returns",
+  "thumbnail_text_b_en": "Data Center Tax",
+  "title_options_en": [
+    "UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA",
+    "Mira Starts March 2027: What UAE's AI Agent Means for Firms",
+    "NVIDIA's Huang Returns: Why Supplier Risk Is Now Governance"
+  ],
+  "short_hooks": [
+    {
+      "section": "Mira: the UAE Government's Agent",
+      "hook": "Would an AI agent renew your residency?"
+    },
+    {
+      "section": "Trump's Tax and Data Centers",
+      "hook": "Could a tax change where AI gets built?"
+    },
+    {
+      "section": "Jensen Huang's Return",
+      "hook": "NVIDIA's CEO was gone less than two weeks"
+    },
+    {
+      "section": "Who's Renting the Chips?",
+      "hook": "Chip buyers must now rule out Chinese renters"
+    },
+    {
+      "section": "Anthropic and Cybersecurity",
+      "hook": "Where does your data go when Claude runs?"
+    },
+    {
+      "section": "CrowdStrike and Zscaler",
+      "hook": "A stock-only cybersecurity deal, about $44 billion"
+    }
+  ],
+  "hashtags": [
+    "#UAE",
+    "#AIAgent"
+  ],
+  "tags": [
+    "UAE",
+    "AI agent",
+    "Mira",
+    "UAE government",
+    "agentic AI"
+  ]
+}

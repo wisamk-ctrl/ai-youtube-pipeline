@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Renting the engine",
+    "start": 158.71,
+    "end": 184.65,
+    "file": "short_01.mp4",
+    "episode_start": 163.71,
+    "hook": "",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "The iceberg",
+    "start": 291.4,
+    "end": 320.93,
+    "file": "short_02.mp4",
+    "episode_start": 296.4,
+    "hook": "",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "People are 70 per cent",
+    "start": 420.69,
+    "end": 450.67,
+    "file": "short_03.mp4",
+    "episode_start": 425.69,
+    "hook": "",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
+  }
+]

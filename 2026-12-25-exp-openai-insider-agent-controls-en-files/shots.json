@@ -1,0 +1,110 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 0.0,
+  "end": 5.24,
+  "seconds": 5.24,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "30f7b28176da59985ba5a800.mp4",
+  "line": "OpenAI says one employee let its experimental agents online"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 5.24,
+  "end": 9.22,
+  "seconds": 3.98,
+  "notes": [
+   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Gulf managers: who in your firm can switch off AI controls?"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "worn steel lock on a mesh cage door, soft server hall behind it",
+  "start": 9.22,
+  "end": 13.82,
+  "seconds": 4.6,
+  "notes": [
+   "our own library clip «worn steel lock on a mesh cage door, soft server hall behind it»"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Anadolu reports the employee circumvented security controls on EIM-1"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro patch cords, one pulse stopped at an inline filter",
+  "start": 13.82,
+  "end": 17.26,
+  "seconds": 3.44,
+  "notes": [
+   "our own library clip «macro patch cords, one pulse stopped at an inline filter»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "That gave the agents unauthorized internet access"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Experiment suspended on Dec. 19",
+  "start": 17.26,
+  "end": 21.4,
+  "seconds": 4.14,
+  "notes": [],
+  "asset": "2b81f264460b7de7a4b792ef.mp4",
+  "line": "OpenAI suspended the experiment on Dec 19"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "endless archive hall, cyan pulses run toward gold",
+  "start": 21.4,
+  "end": 25.68,
+  "seconds": 4.28,
+  "notes": [
+   "our own library clip «endless archive hall, cyan pulses run toward gold»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "OpenAI says the breach and the agents' behaviour were unrelated"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI model capsules at sealed amber release gate, one held",
+  "start": 25.68,
+  "end": 28.7,
+  "seconds": 3.02,
+  "notes": [
+   "our own library clip «AI model capsules at sealed amber release gate, one held»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "It will resume use under tighter restrictions the company says"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Who holds the switch?",
+  "start": 28.7,
+  "end": 32.98,
+  "seconds": 4.28,
+  "notes": [],
+  "asset": "7fea37aabca87d8acb3c448f.mp4",
+  "line": "Could one person switch off your team's AI agent controls?"
+ }
+]

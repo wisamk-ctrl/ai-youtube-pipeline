@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-22-brk-xbox-live-sign-in-outage-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Microsoft confirms a major Xbox Live sign-in outage before Christmas. Downdetector problem reports passed 3,500, Tom's Guide reports. Microsoft says features needing sign-in, like most games and apps, won't work. Many consoles wrongly showed a no-internet error, Men's Journal reports. Users complained they couldn't play games they own offline. By 8:55 a.m., Microsoft said it was close to a fix. No cause given yet. Gulf teams: would your company keep an offline fallback for sign-in failures?"
+    }
+  ]
+}

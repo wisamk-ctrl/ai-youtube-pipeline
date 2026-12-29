@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Sam Altman Wants AI Regulator",
+    "start": 0.0,
+    "end": 30.85,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "Sam Altman wants a federal AI regulator",
+    "hook_variant": "C",
+    "question": "Would your team build on capability-limited frontier AI models?",
+    "answer": "Our pick: yes, because Altman says limits keep people in control and can rise over time.",
+    "hashtags": [
+      "#OpenAI",
+      "#SamAltman",
+      "#AISafety"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "money",
+    "cover_face": true
+  }
+]

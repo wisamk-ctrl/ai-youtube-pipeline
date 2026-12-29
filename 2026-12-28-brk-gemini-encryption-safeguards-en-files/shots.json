@@ -1,0 +1,99 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Google DeepMind headquarters",
+  "start": 0.0,
+  "end": 4.3,
+  "seconds": 4.3,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "8d926f8cc3b3af72403405ca.mp4",
+  "line": "Google DeepMind blocks Gemini from breaking encryption"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "laptop testing an ai model on a software engineer's desk",
+  "start": 4.3,
+  "end": 8.34,
+  "seconds": 4.04,
+  "notes": [
+   "our own library clip «laptop testing an ai model on a software engineer's desk»"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Safeguards are rolling out on Gemini Carbon and Neon, Reuters reports"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cracked encryption key, brass key with a crack",
+  "start": 8.34,
+  "end": 13.12,
+  "seconds": 4.78,
+  "notes": [
+   "our own library clip «cracked encryption key, brass key with a crack»"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Such encryption protects banking, private messages and software updates"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "close-up of code on a monitor, one line marked gold",
+  "start": 13.12,
+  "end": 17.38,
+  "seconds": 4.26,
+  "notes": [
+   "our own library clip «close-up of code on a monitor, one line marked gold»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "The company says AI is rapidly accelerating the risk of breaking it"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Policy bans breaking encryption",
+  "start": 17.38,
+  "end": 21.88,
+  "seconds": 4.5,
+  "notes": [],
+  "asset": "beb26499b885b0b8c26caaf2.mp4",
+  "line": "Its policy will explicitly prohibit undermining cryptographic security"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "gold caret typing in a laptop prompt field, dark keyboard",
+  "start": 21.88,
+  "end": 29.19,
+  "seconds": 7.31,
+  "notes": [
+   "absorbed a 2.9s visual shot",
+   "our own library clip «gold caret typing in a laptop prompt field, dark keyboard»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Defenders can still use Gemini to port code to post-quantum cryptography Google admits it may occasionally block legitimate requests"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 29.19,
+  "end": 34.73,
+  "seconds": 5.54,
+  "notes": [
+   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Gulf security teams: would yours trust Gemini's encryption guardrails, yes or no?"
+ }
+]

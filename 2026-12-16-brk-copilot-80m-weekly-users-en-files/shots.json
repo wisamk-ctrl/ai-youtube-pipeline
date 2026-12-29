@@ -1,0 +1,110 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "80 million | weekly commercial Copilot users",
+  "start": 0.0,
+  "end": 5.38,
+  "seconds": 5.38,
+  "notes": [],
+  "asset": "1b7dfaaa1aab981e3a20ea80.mp4",
+  "line": "Microsoft's Copilot doubles to 80 million weekly commercial users"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jacob Andreou | Jacob Andreou, Copilot Executive VP",
+  "start": 5.38,
+  "end": 9.36,
+  "seconds": 3.98,
+  "notes": [
+   "no reusable photo found on Wikimedia Commons; name card instead"
+  ],
+  "asset": "5504c7eca67900e27693c0dc.mp4",
+  "line": "Bloomberg says executive Jacob Andreou told staff on Tuesday"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 9.36,
+  "end": 12.6,
+  "seconds": 3.24,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "The count blends paid and free users"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "170 million | consumer users moved into unified Copilot",
+  "start": 12.6,
+  "end": 18.28,
+  "seconds": 5.68,
+  "notes": [],
+  "asset": "0cded97c4cf8d501c04d3800.mp4",
+  "line": "Microsoft moved 170 million consumer users into one Copilot system"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Microsoft headquarters",
+  "start": 18.28,
+  "end": 23.42,
+  "seconds": 5.14,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "5fd7aaef37e40311d0514ce3.mp4",
+  "line": "In June, Microsoft said Copilot had more than 30 million paid users"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land",
+  "start": 23.42,
+  "end": 27.7,
+  "seconds": 4.28,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Its office tools have more than 450 million corporate users"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+  "start": 27.7,
+  "end": 31.46,
+  "seconds": 3.76,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Andreou says retention and answer quality improved"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 31.46,
+  "end": 36.13,
+  "seconds": 4.67,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "In the Gulf, Copilot or ChatGPT: which does your team use daily?"
+ }
+]

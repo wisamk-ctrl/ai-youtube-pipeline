@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:02,970
+OpenAI is missing its revenue targets, the
+
+2
+00:00:03,020 --> 00:00:04,290
+Journal reports
+
+3
+00:00:04,340 --> 00:00:08,030
+It ended November at about $50 billion in annualized revenue
+
+4
+00:00:08,080 --> 00:00:10,730
+That is roughly unchanged from two months earlier
+
+5
+00:00:10,780 --> 00:00:12,770
+And nearly 20% below the company's internal
+
+6
+00:00:12,820 --> 00:00:14,330
+target for the quarter
+
+7
+00:00:14,380 --> 00:00:17,210
+Nvidia shares fell 7% as the AI trade came
+
+8
+00:00:17,260 --> 00:00:18,390
+under pressure
+
+9
+00:00:18,440 --> 00:00:20,790
+Neocloud providers CoreWeave and Nebius both
+
+10
+00:00:20,840 --> 00:00:22,170
+fell more than 8%
+
+11
+00:00:22,220 --> 00:00:26,010
+OpenAI has projected around $750 billion in
+
+12
+00:00:26,060 --> 00:00:27,610
+computing spending through 2030
+
+13
+00:00:27,660 --> 00:00:30,970
+Would your company still build on OpenAI after this?

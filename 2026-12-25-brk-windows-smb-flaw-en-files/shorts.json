@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Microsoft Warns of Windows Flaw",
+    "start": 0.0,
+    "end": 36.05,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "Windows file-sharing flaw, no patch, 3 workarounds",
+    "hook_variant": "C",
+    "question": "Encrypt now or wait for the patch: what would your team pick?",
+    "answer": "Our pick: encrypt now, because Microsoft says no fix is out yet for the flaw.",
+    "hashtags": [
+      "#Microsoft",
+      "#WindowsSecurity",
+      "#SMB"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "security",
+    "cover_face": false
+  }
+]

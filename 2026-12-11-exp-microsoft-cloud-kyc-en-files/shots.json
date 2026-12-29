@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Microsoft headquarters",
+  "start": 0.0,
+  "end": 4.38,
+  "seconds": 4.38,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "f17627b7d79693299409284c.mp4",
+  "line": "Microsoft wants cloud compute checked like a bank account"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Know Your Customer for compute",
+  "start": 4.38,
+  "end": 8.76,
+  "seconds": 4.38,
+  "notes": [],
+  "asset": "f1f094fa49cd4bf044c07a7a.mp4",
+  "line": "Tom's Hardware reports it wants banking-style Know Your Customer checks for compute"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 8.76,
+  "end": 12.9,
+  "seconds": 4.14,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "In plain words: know who rents the power behind AI"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU server racks close-up, violet and gold",
+  "start": 12.9,
+  "end": 17.1,
+  "seconds": 4.2,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Microsoft also wants governments able to halt frontier AI releases"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 17.1,
+  "end": 22.82,
+  "seconds": 5.72,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Its president urges mandatory safety testing for advanced models, Khaleej Times reports"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty boardroom table, dark blue light",
+  "start": 22.82,
+  "end": 26.16,
+  "seconds": 3.34,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "The company says AI will not save itself"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 26.16,
+  "end": 29.7,
+  "seconds": 3.54,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Should Gulf cloud providers vet who rents their AI compute?"
+ }
+]

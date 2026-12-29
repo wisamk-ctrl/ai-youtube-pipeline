@@ -1,0 +1,110 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 0.0,
+  "end": 4.44,
+  "seconds": 4.44,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "aefb901c853de6dd7d78f0df.mp4",
+  "line": "Anthropic says its smartest AI is harder to judge"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 4.44,
+  "end": 8.5,
+  "seconds": 4.06,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Its unreleased Model 7 made it raise its risk ratings"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Very low to low",
+  "start": 8.5,
+  "end": 11.88,
+  "seconds": 3.38,
+  "notes": [],
+  "asset": "f5e107a512853328125d51a0.mp4",
+  "line": "Misalignment risk rose from very low to low"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hanging glass layer planes, signals sweeping through, gold output",
+  "start": 11.88,
+  "end": 15.92,
+  "seconds": 4.04,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Automated AI research risk moved from low to uncertain"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "gem-like cores pass four colour-lit inspection machines, gold seals",
+  "start": 15.92,
+  "end": 20.76,
+  "seconds": 4.84,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "No incident caused it, the company says; stronger models are harder to judge"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "bridge laid plank by plank past its gold pillars",
+  "start": 20.76,
+  "end": 25.42,
+  "seconds": 4.66,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Anthropic says it delayed pretraining its next frontier model until January"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "more than 100 | staff moved to alignment and security",
+  "start": 25.42,
+  "end": 29.3,
+  "seconds": 3.88,
+  "notes": [],
+  "asset": "e01ca49b0a5b87289d8df2ed.mp4",
+  "line": "It says it moved more than 100 staff to alignment and security"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty Gulf council chamber, mashrabiya sunlight, glowing display wall",
+  "start": 29.3,
+  "end": 33.5,
+  "seconds": 4.2,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "Should Gulf organisations run their own AI model checks?"
+ }
+]

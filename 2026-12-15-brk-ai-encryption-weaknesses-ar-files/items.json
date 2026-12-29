@@ -1,0 +1,60 @@
+[
+  {
+    "source": "Yahoo Finance",
+    "source_type": "rss",
+    "title": "How Anthropic (ANT) Is Using AI to Make the Internet More Secure",
+    "summary": "We just published our list of the 10 Best Quantum Computing and Post-Quantum Cybersecurity Stocks to Buy for 2027 and Anthropic, PBC (NASDAQ: ANT ) ranked 10th on this list. Picture someone breaking into your house and taking a safe. They can't get into it at the time, so they hide it until they have the means to open it. Essentially, this is what is happening now with cyberattacks. Adversaries, including some nations, are stealing encrypted information with the goal of decrypting it in the future with quantum computers. This is referred to as ' Harvest Now, Decrypt Later '. The stolen information could be of many types, including financial and medical records of individuals, as well as sensitive communications of governments and their militaries. Unlike other types of information that may be stolen, some of this information could be of value to the thief for the rest of their life. Anthropic's AI models can help identify weaknesses in existing encryption, while the company is also working to prevent its technology from being used to develop cyberattacks. As of Q3 2026, the number of hedge fund holders was not available as the company recently IPO'd. Anthropic develops Claude, its AI assistant. The company is also using its AI models to find weaknesses in computer security. In December 2026, Anthropic and OpenAI announced that researchers at both companies had used unreleased AI models to identify weaknesses in some of the mathematics used to protect information on the internet. They were quick to point out that this did not mean the encryption currently in use had been broken. The findings also did not affect the new post-quantum encryption standards. The discoveries show that AI can help researchers find weaknesses in existing encryption methods. The same technology could also be used by hackers to find vulnerabilities. Anthropic reported its findings to the US government and has restricted access to the research. Both Anthropic and OpenAI are now moving their own systems to post-quantum encryption earlier than planned, with the transition expected to be completed in the first half of 2027. Anthropic has also partnered with Cloudflare to provide secure environments for Claude agents , allowing businesses to use AI agents while keeping their access to company information controlled. While we acknowledge the risk and potential of ANT as an investment, we believe certain AI stocks offer greater upside potential and carry less downside risk. If you're…",
+    "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-ant-using-ai-internet-014727951.html",
+    "published": "2026-12-15T01:47:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "id": "7c8c9e5ee0"
+  },
+  {
+    "source": "Forbes",
+    "source_type": "rss",
+    "title": "Anthropic CEO Says Risk Of AI Wiping Out Humanity Is ‘Much Lower’ Than 10%",
+    "summary": "Anthropic CEO Says Risk Of AI Wiping Out Humanity Is ‘Much Lower’ Than 10% Forbes",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNczA0THNOcmloYXFQRFV2eUUzN1hEOEdNWkZNbG4zWnZuWE5ic0tyYzB5X0E0RTBfY1dWVDFWQTBXaEVGRm9OcGNhQ0pxUFVJekJhNFhBR3pjSXFLRUNMcDVlWGh5QWRkQkFJMnpWMkhDNDlWTUExNEZpVjIyem5YNmQ4TmUyWGZ2ZGpfekk5bmVLNnUxeVQyckEyczVBUThIRWJNN1ducDA0R0lCMUlBQXgxYVFod2VrbDZZNlVvZDlUTUk?oc=5",
+    "published": "2026-12-14T06:47:30+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic"
+    ],
+    "id": "08bf35be08"
+  },
+  {
+    "source": "Bloomberg",
+    "source_type": "rss",
+    "title": "Anthropic CEO Says None of Its AI Too Risky to Release",
+    "summary": "Anthropic CEO Says None of Its AI Too Risky to Release Bloomberg",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOaklacXhDTUJIazBJa0ppSTBZbzFxenZhSE1TTFNweUl1MTRQalRjTml3NGpJalpubUtmMWJNNkJ4SWdXRXphYlF6UDBIQkFQSlB3T1l1RkxyWERtZm9PRUxSUEZzbVpqVWVablVKWnRvcThkUlZSdkthazBuNUh0NVNyWUVqdUhvSWlMOUo4ZTFzR1lWZlpfQVM5bGt0Z242MTRxQ29oeFJ3TUJr?oc=5",
+    "published": "2026-12-14T23:56:35+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic"
+    ],
+    "id": "59dfbca126"
+  }
+]

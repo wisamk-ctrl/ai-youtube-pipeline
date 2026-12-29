@@ -1,0 +1,11 @@
+[
+  {
+    "id": "gemini4live",
+    "source": "Google blog (official)",
+    "source_type": "official",
+    "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+    "summary": "Gemini 4 Live cuts time to first audio by over 3x compared to Gemini 3.8 Live, cutting initial latency down to 0.39 seconds (from over a second). It reaches a 79.6% Tau Voice v2 score (up from 65.1% on Gemini 3.8 Live). Gemini 4 Live Translate cuts initial live translation start time nearly in half across more than 70 languages, reducing wait times from over three seconds to under two seconds. More than 2,000 preset voices for developers in Google AI Studio and the Gemini Live API. Every audio stream carries an imperceptible SynthID watermark. Both models are rolling out in Google AI Studio and the Gemini Live API; Gemini 4 Live Translate is rolling out in Google Translate and Google Meet. Intelligent eyewear on shelves on December 10.",
+    "published": "2026-12-02T00:00:00Z"
+  }
+]

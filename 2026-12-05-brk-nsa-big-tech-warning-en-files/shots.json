@@ -1,0 +1,110 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Apple headquarters",
+  "start": 0.0,
+  "end": 4.72,
+  "seconds": 4.72,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "96f26e9baed4a2c179bce505.mp4",
+  "line": "Apple, Google, Microsoft and OpenAI issued a joint warning"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "NSA Warns of AI Threats",
+  "start": 4.72,
+  "end": 7.8,
+  "seconds": 3.08,
+  "notes": [],
+  "asset": "3033dbb3380a2dfd2a2090e5.mp4",
+  "line": "It follows a warning from the US National Security Agency"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 7.8,
+  "end": 11.64,
+  "seconds": 3.84,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "They say AI-driven threats can overcome existing security measures"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 11.64,
+  "end": 16.66,
+  "seconds": 5.02,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "517d7f3f26d53a9e895595a4.mp4",
+  "line": "Amazon, Anthropic and Oracle also urge organisations to update fast"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hall with one dark row of racks",
+  "start": 16.66,
+  "end": 20.06,
+  "seconds": 3.4,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Neither the NSA nor the companies specified their findings"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "chips linked by beams of gold light",
+  "start": 20.06,
+  "end": 25.32,
+  "seconds": 5.26,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "The NSA points to post-quantum cryptography built to withstand quantum computer attacks"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "2035 | UK target to complete migration",
+  "start": 25.32,
+  "end": 28.76,
+  "seconds": 3.44,
+  "notes": [],
+  "asset": "0d8695b0e69693e8da8d67d4.mp4",
+  "line": "Britain's cyber centre targets completion of that migration by 2035"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 28.76,
+  "end": 33.43,
+  "seconds": 4.67,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "Will Gulf organisations speed up their switch to post-quantum encryption?"
+ }
+]

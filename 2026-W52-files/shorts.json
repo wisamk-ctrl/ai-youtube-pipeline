@@ -1,0 +1,35 @@
+[
+  {
+    "title": "الخبر الأول: قانون تتبّع الشرائح",
+    "start": 34.57,
+    "end": 62.58,
+    "file": "short_01.mp4",
+    "episode_start": 34.57,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "الخبر التاني: موديلات جديدة وقيود",
+    "start": 193.86,
+    "end": 222.4,
+    "file": "short_02.mp4",
+    "episode_start": 198.86,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "الخبر التالت: مجمّع هيوماين",
+    "start": 376.42,
+    "end": 404.34,
+    "file": "short_03.mp4",
+    "episode_start": 381.42,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
+  }
+]

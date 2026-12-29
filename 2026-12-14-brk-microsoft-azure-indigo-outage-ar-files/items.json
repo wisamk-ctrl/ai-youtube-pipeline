@@ -1,0 +1,53 @@
+[
+  {
+    "source": "CNBC",
+    "source_type": "rss",
+    "title": "India's largest airline cancels hundreds of flights amid global Microsoft outage",
+    "summary": "India's largest airline IndiGo has canceled more than 250 flights scheduled for Monday amid a global Microsoft service outage, according to the carrier's website. The outage has prompted India's aviation authorities to coordinate with airports and IndiGo to assist affected passengers, while the extent of the disruption to the broader aviation industry remains unclear. India's Ministry of Civil Aviation confirmed in a post on X that a disruption to Microsoft's Azure cloud computing services had affected IndiGo's systems, resulting in flight cancellations and schedule changes. The ministry said it was monitoring the situation \"round the clock\" and coordinating with IndiGo and airports to assist affected passengers. The cancellations span domestic routes across India, including flights serving major cities such as New Delhi, Mumbai, Bengaluru, Kolkata and Hyderabad, according to a list of canceled flights published by the airline. IndiGo said in a post on X Monday that its systems were back online and services were gradually stabilizing. The carrier is offering affected passengers full refunds or free rebooking on the same route. Passengers have been advised to check their flight status before heading to the airport. Microsoft said the outage began at around 5:30 p.m. UTC on Sunday, affecting its Azure storage infrastructure and several dependent services across multiple regions. The company's preliminary investigation pointed to a possible recent software or configuration change, with no evidence of a cybersecurity incident, according to its service status page. A Microsoft spokesperson told CNBC that the company had identified the cause of the outage, contained its spread and was working to restore affected services, with some customers already seeing improvements. \"This is not a cyberattack and customer data is not at risk of being lost,\" the spokesperson said in an emailed statement. IndiGo did not immediately respond to CNBC's request for comment on the extent of the disruption.",
+    "url": "https://www.cnbc.com/2026/12/14/india-indigo-flights-cancelled-microsoft-outage.html",
+    "published": "2026-12-14T03:17:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "",
+    "entities": [],
+    "id": "b595109a7b"
+  },
+  {
+    "source": "Reuters",
+    "source_type": "rss",
+    "title": "India's IndiGo says systems back up after Microsoft outage disrupts flights",
+    "summary": "India's IndiGo says systems back up after Microsoft outage disrupts flights Reuters",
+    "url": "https://www.reuters.com/world/india/indias-indigo-adjusts-flight-schedule-amid-global-microsoft-outage-2026-12-14/",
+    "published": "2026-12-14T02:04:50+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "",
+    "entities": [],
+    "id": "c86933f510"
+  },
+  {
+    "source": "Bloomberg.com",
+    "source_type": "rss",
+    "title": "India’s IndiGo Cancels Flights Amid Microsoft Services Outage",
+    "summary": "India’s IndiGo Cancels Flights Amid Microsoft Services Outage Bloomberg.com",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-14/india-s-indigo-cancels-flights-amid-microsoft-services-outage",
+    "published": "2026-12-14T00:44:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "",
+    "entities": [],
+    "id": "9bf3de3545"
+  }
+]

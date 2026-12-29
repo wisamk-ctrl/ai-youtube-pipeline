@@ -1,0 +1,35 @@
+[
+  {
+    "title": "أنثروبيك ترفع تقييم المخاطر",
+    "start": 26.82,
+    "end": 56.12,
+    "file": "short_01.mp4",
+    "episode_start": 31.82,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "صنّاع الموديلات بيطلبوا ضوابط",
+    "start": 284.5,
+    "end": 315.75,
+    "file": "short_02.mp4",
+    "episode_start": 289.5,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "صناديق الخليج بميامي",
+    "start": 497.57,
+    "end": 524.68,
+    "file": "short_03.mp4",
+    "episode_start": 502.57,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
+  }
+]

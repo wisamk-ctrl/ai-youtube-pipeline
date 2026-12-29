@@ -1,0 +1,112 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Neel Nanda | Neel Nanda, former DeepMind interpretability lead",
+  "start": 0.0,
+  "end": 4.54,
+  "seconds": 4.54,
+  "notes": [
+   "no reusable photo found on Wikimedia Commons; name card instead"
+  ],
+  "asset": "5e1ad8296c2991c4f88e197b.mp4",
+  "line": "Google DeepMind's Neel Nanda quits, warning of an AI Chernobyl"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 4.54,
+  "end": 8.5,
+  "seconds": 3.96,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "He led DeepMind's team studying how AI models work inside"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land",
+  "start": 8.5,
+  "end": 12.42,
+  "seconds": 3.92,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "He warns about AI agents working with minimal human supervision"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Google headquarters",
+  "start": 12.42,
+  "end": 17.28,
+  "seconds": 4.86,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "12a3eb60baa83ca77d93855b.mp4",
+  "line": "Google, OpenAI and Anthropic are racing to build such agents"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 17.28,
+  "end": 21.84,
+  "seconds": 4.56,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Nanda says safeguards are falling behind increasingly autonomous systems"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Urgently slow AI development",
+  "start": 21.84,
+  "end": 26.04,
+  "seconds": 4.2,
+  "notes": [],
+  "asset": "30acb4a9fa588515b2de3ec5.mp4",
+  "line": "He wrote that we urgently need to slow the pace of AI development"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "METR headquarters",
+  "start": 26.04,
+  "end": 30.2,
+  "seconds": 4.16,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "748a8c916acbfa1da5382c3d.mp4",
+  "line": "He joins METR, a nonprofit that evaluates advanced AI"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 30.2,
+  "end": 34.57,
+  "seconds": 4.37,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "Pause or press on: what would your team do with AI agents?"
+ }
+]

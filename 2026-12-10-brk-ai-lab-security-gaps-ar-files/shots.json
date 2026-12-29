@@ -1,0 +1,114 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 0.0,
+  "end": 7.32,
+  "seconds": 7.32,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "fdfb2c27d43f588fc51806c1.mp4",
+  "line": "مسؤولين بيحذّروا: موديلات الذكاء الاصطناعي تبعت أوبن إيه آي (OpenAI) وأنثروبيك (Anthropic) موجودة بمكاتب حمايتها ضعيفة"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office tower at night, floors going dark",
+  "start": 7.32,
+  "end": 14.66,
+  "seconds": 7.34,
+  "notes": [
+   "absorbed a 2.2s visual shot",
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "المسؤولين حكوا لأكسيوس (Axios) إنّه المباني بمنطقة باي إيريا (Bay Area) حمايتها ضعيفة"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "3 | مستوى أمان راند، عنده أو أدنى",
+  "start": 14.66,
+  "end": 19.37,
+  "seconds": 4.71,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "f3bed2bd79b101373fbf10f1.mp4",
+  "line": "وجوجل (Google) كمان من المختبرات المعرّضة للاختراق والتجسس والتقييمات بتحط موديلات الشركتين عند مستوى"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "3 | مستوى أمان راند، عنده أو أدنى",
+  "start": 19.37,
+  "end": 24.08,
+  "seconds": 4.71,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "f3bed2bd79b101373fbf10f1.mp4",
+  "line": "الأمان رقم تلاتة حسب مقياس راند (Rand)، أو أقل منه"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hall with one dark row of racks",
+  "start": 24.08,
+  "end": 28.36,
+  "seconds": 4.28,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "وهاد المستوى بيعتبروه مش كافي قدّام هجمات من دول"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 28.36,
+  "end": 32.2,
+  "seconds": 3.84,
+  "notes": [
+   "no checked photo; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "dbe765e67703ed13d2f38acf.mp4",
+  "line": "تقرير المخاطر تبع أنثروبيك بشهر آب اعتبر تهديدات"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 32.2,
+  "end": 41.16,
+  "seconds": 8.96,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "الدول برّا نطاقه والشركتين بيتعهّدوا يستعملوا تشفير مقاوم للحوسبة الكمومية قبل نُص سنة 2027"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "قرارك؟",
+  "start": 41.16,
+  "end": 46.77,
+  "seconds": 5.61,
+  "notes": [],
+  "asset": "469d3ff21dbd59a2c402658b.mp4",
+  "line": "طيب، بعد ما سمعت هالخبر، شركتك بتأمّن شركات الذكاء الاصطناعي على بياناتها؟"
+ }
+]

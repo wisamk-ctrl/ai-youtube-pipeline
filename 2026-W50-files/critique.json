@@ -1,0 +1,260 @@
+[
+  {
+    "scores": {
+      "hook": 9,
+      "clarity": 10,
+      "pacing": 7,
+      "flow": 10,
+      "arabic": 10,
+      "value": 9
+    },
+    "minimum": 7,
+    "verdict": "Solid regional angle and clean Ammani; the opening story repeats the hook, and the Meta, NVIDIA and Anthropic stretches need breathing pauses before we record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts instead of carrying on",
+        "quote": "حسب الشركة نفسها، داتا سنترات الإمارات بتقدر تخدم قرابة نص أفريقيا"
+      },
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story",
+        "quote": "وكمان: وكيل ميتا{Meta} وصل الإمارات، وإنفيديا{NVIDIA} قدّام المشرّعين"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "خلّينا نبلّش بالخبر الأقرب إلنا."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "الشركة اللي بتستضيف بيانات أو أنظمة ذكاء اصطناعي بالإمارات"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "الجزء الجاي رأيي الشخصي، مش خبر."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "هلّأ نروح عالوكلاء. بحسب صحيفة ذا ناشونال"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "جنسن هوانغ{Jensen Huang}، الرئيس التنفيذي لإنفيديا، حكى قدّام مشرّعين"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "هاد كلام إنفيديا نفسها، على مدوّنتها."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "أنثروبيك{Anthropic} وسّعت ضوابط الأمن السيبراني على تلات موديلات"
+      },
+      {
+        "axis": "flow",
+        "severity": "major",
+        "rule": "Story appears in two segments without a cross-reference",
+        "quote": "وبلومبيرغ بتوصف هوانغ إنّه عم يحوّل إنفيديا لحارس بوّابة"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "MSA word the §5 table replaces («مدوّنة»)",
+        "quote": "هاد كلام إنفيديا نفسها، على مدوّنتها."
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Vendor figure with no spoken caveat in the same sentence",
+        "quote": "وهون بعمّان، وبيدعم [Pause] خمسة وعشرين لغة."
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "حسب الشركة نفسها، داتا سنترات الإمارات",
+        "problem": "The listener hears the 'half of Africa' claim a second time thirty seconds after the hook and feels the story is stalling.",
+        "fix": "Replace «وبنفس الأسبوع، نقلت وكالة أنباء الإمارات{WAM} كلام لجي فورتي تو، شركة الذكاء الاصطناعي من أبوظبي. حسب الشركة نفسها، داتا سنترات الإمارات بتقدر تخدم [Pause] قرابة نص أفريقيا، [Pause] وأكتر من نص أوروبا.» with «ورقم جي فورتي تو اللي بلّشنا فيه نقلته وكالة أنباء الإمارات{WAM}، وكمان قالت الشركة نفسها إنّه نفس الداتا سنترات بتقدر تخدم [Pause] أكتر من نص أوروبا.»"
+      },
+      {
+        "where": "هلّأ نروح عالوكلاء. بحسب",
+        "problem": "More than a hundred words of Muse features run without a breath, so the listener loses track of what the agent actually does.",
+        "fix": "Insert [Pause] after «اسمه ميوز{Muse}، ومش بس بيجاوب على أسئلة.», another after «بيحجز مشوار، وبيعيد طلب أغراض البقالة، وبيكمّل شغله حتى لو سكّرت التطبيق.», and another after «وكل ميوز بيشتغل على كمبيوتر افتراضي خاص فيه بالكلاود، وما بيشوف كلمات السر ولا تفاصيل الدفع.»"
+      },
+      {
+        "where": "وبيدعم خمسة وعشرين لغة",
+        "problem": "Careem's own claim reaches the listener as a checked fact.",
+        "fix": "Replace «متاح للمشتركين بكريم بلس{Careem Plus} بدبي، وهون بعمّان، وبيدعم [Pause] خمسة وعشرين لغة.» with «متاح للمشتركين بكريم بلس{Careem Plus} بدبي، وهون بعمّان. وحسب كريم نفسها، بيدعم [Pause] خمسة وعشرين لغة.»"
+      }
+    ],
+    "samples": [
+      {
+        "hook": 9,
+        "clarity": 10,
+        "pacing": 7,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      },
+      {
+        "hook": 9,
+        "clarity": 10,
+        "pacing": 8,
+        "flow": 10,
+        "arabic": 10,
+        "value": 9
+      }
+    ],
+    "stable": true
+  },
+  {
+    "scores": {
+      "hook": 9,
+      "clarity": 10,
+      "pacing": 8,
+      "flow": 10,
+      "arabic": 9,
+      "value": 10
+    },
+    "minimum": 8,
+    "verdict": "Strong regional spine and clean Ammani, but cut the doubled introduction, stop the first story re-reading the hook, and give the long segments room to breathe before we record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "Host introduction appears again later",
+        "quote": "معكم وسام كِشِّك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية"
+      },
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts",
+        "quote": "حسب الشركة نفسها، داتا سنترات الإمارات بتقدر تخدم"
+      },
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story",
+        "quote": "وبنفس الأسبوع، جي فورتي تو{G42} بتقول إنّه داتا سنترات"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across 60+ spoken words",
+        "quote": "خلّينا نبلّش بالخبر الأقرب إلنا."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across 60+ spoken words",
+        "quote": "هلّأ نروح عالوكلاء."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across 60+ spoken words",
+        "quote": "جنسن هوانغ{Jensen Huang}، الرئيس التنفيذي لإنفيديا{NVIDIA}، حكى قدّام مشرّعين"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across 60+ spoken words",
+        "quote": "هاد كلام إنفيديا نفسها، على مدوّنتها."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across 60+ spoken words",
+        "quote": "وخبر أخير من عالم الموديلات."
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Harakat in the spoken text",
+        "quote": "معكم وسام كِشِّك"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "MSA word the §5 table replaces («مدوّنة»)",
+        "quote": "هاد كلام إنفيديا نفسها، على مدوّنتها."
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Large number written in digits instead of words",
+        "quote": "حوالي 1.8 مليار دولار."
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Vendor figure with no spoken caveat in same sentence",
+        "quote": "متاح للمشتركين بكريم بلس{Careem Plus} بدبي، وهون بعمّان، وبيدعم"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "فخطط التوريد لمشاريع الذكاء الاصطناعي بدها هامش وقت."
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "معكم وسام كِشِّك. صرلي",
+        "problem": "The listener hears the host introduce himself twice in a row, which sounds like a recording error and wastes the seconds where viewers leave.",
+        "fix": "Delete the whole second block «[Pause 2s] [Face] معكم وسام كِشِّك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا.» and keep only the first introduction line, then go straight to the first story."
+      },
+      {
+        "where": "حسب الشركة نفسها، داتا سنترات الإمارات",
+        "problem": "The first story repeats the hook's G42 claim almost word for word, so the listener feels they are hearing the cold open again.",
+        "fix": "Drop the G42 claim from the hook and keep it in the story: replace «وبنفس الأسبوع، جي فورتي تو{G42} بتقول إنّه داتا سنترات الإمارات بتقدر تخدم [Pause] قرابة نص أفريقيا.» with nothing. The hook then has one story and still asks its question. Keep the first G42 mention in the story with its full form «جي فورتي تو{G42}»."
+      },
+      {
+        "where": "اسمه آسك كريم، ولسّا تجريبي",
+        "problem": "The Meta/Careem segment runs well over 60 words with no breath, and the 25-language figure is Careem's own claim but is stated as fact.",
+        "fix": "Add [Pause] after «وبيكمّل شغله حتى لو سكّرت التطبيق.» and replace «متاح للمشتركين بكريم بلس{Careem Plus} بدبي، وهون بعمّان، وبيدعم [Pause] 25 لغة.» with «متاح للمشتركين بكريم بلس{Careem Plus} بدبي، وهون بعمّان. [Pause] وحسب كريم نفسها، بيدعم خمسة وعشرين لغة.» Add a similar [Pause] after the second or third sentence in the UAE, NVIDIA, Perplexity and Anthropic segments."
+      }
+    ],
+    "samples": [
+      {
+        "hook": 9,
+        "clarity": 10,
+        "pacing": 8,
+        "flow": 10,
+        "arabic": 9,
+        "value": 9
+      },
+      {
+        "hook": 9,
+        "clarity": 10,
+        "pacing": 10,
+        "flow": 10,
+        "arabic": 9,
+        "value": 10
+      },
+      {
+        "hook": 9,
+        "clarity": 10,
+        "pacing": 8,
+        "flow": 10,
+        "arabic": 9,
+        "value": 10
+      }
+    ],
+    "stable": false
+  }
+]

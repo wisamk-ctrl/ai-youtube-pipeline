@@ -1,0 +1,144 @@
+[
+  {
+    "source": "Al Jazeera",
+    "source_type": "rss",
+    "title": "Anthropic says ‘catastrophic’ AI risks have grown since last assessment",
+    "summary": "Anthropic has raised its assessment of the catastrophic risks posed by AI, citing advances in unreleased models. The Claude creator said on Thursday that it assessed “catastrophic risk” from both misalignment and automated AI research and development to have risen since August based on the capabilities of its latest internal models. The AI giant said it now assessed the threat of misalignment – referring to scenarios where systems act against human wishes – as “low,” compared with “very low” in August. It said it assessed the risk from automated AI R&D as “uncertain”, compared with “low” previously. Anthropic said it revised the assessment in response to the “substantially” improved capabilities of its newest unreleased model, dubbed “Model 7”. The $1.5 trillion company said it had beefed up risk mitigation measures in response to the updated assessment, including delaying the training of its next frontier model by at least six weeks and moving more than 100 staff to alignment and security work. Anthropic’s announcement comes as the potential dangers of frontier AI systems are stoking growing alarm in Silicon Valley and global capitals. Australian Prime Minister Anthony Albanese this week called for urgent global coordination on AI following a slew of cyberattacks against major companies and government bodies, echoing a similar call last month by British Prime Minister Andy Burnham. While AI is expected to be a major topic of discussion at the annual gathering of the G20 in Florida next week, there is no international consensus on regulating the technology. The United States and China, the world’s leading AI powers, have done little to cooperate on managing the risks of the technology, with their coordination limited to commitments to establish a regular dialogue and a hotline for AI-related incidents. US President Donald Trump has rejected the idea of “globalist regulation”, insisting that the US must not fall behind China in the race to dominate AI. Roman V Yampolskiy, founder and director of the Cybersecurity Lab at the University of Louisville, described Anthropic’s updated assessment as “deeply concerning”. “Anthropic is essentially acknowledging that as AI capabilities increase, our ability to reliably assess their safety decreases,” Yampolskiy told Al Jazeera. “The absence of observed dangerous behaviour is not evidence of safety, particularly for systems approaching or exceeding human intelligence.” Governments should not wait for a catastrophic…",
+    "url": "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment",
+    "published": "2026-12-11T06:33:35+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 23.061,
+    "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 5.7,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.911,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 13.571
+    },
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic"
+    ],
+    "id": "202c4b7a92"
+  },
+  {
+    "source": "Reuters",
+    "source_type": "rss",
+    "title": "Anthropic raises catastrophic AI risk assessment, CEO criticizes tech leaders",
+    "summary": "Anthropic raises catastrophic AI risk assessment, CEO criticizes tech leaders Reuters",
+    "url": "https://www.reuters.com/legal/legalindustry/anthropic-ceo-amodei-says-tech-leaders-misunderstand-ai-risks-2026-12-11/",
+    "published": "2026-12-11T10:40:54+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 9.032,
+    "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.943,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 15.51,
+      "repeat": -13.549
+    },
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic"
+    ],
+    "id": "9e9fe65e8a"
+  },
+  {
+    "source": "SiliconANGLE",
+    "source_type": "rss",
+    "title": "Anthropic shares AI risk update based on data from internal ‘Model 7’",
+    "summary": "Anthropic PBC has shared an update about the risks posed by its artificial intelligence models and the steps that it’s taking to address them. The update took the form of two lengthy reports published on Thursday. Anthropic also released a third, 45-page paper about its efforts to predict AI advances. A blog post that accompanied the latter document stated that the “authors’ subjective guess” is that AI will outperform humans at “most cognitive tasks” by the end of 2028. All three reports are partly based on data that Anthropic collected about Model 7, an unreleased large language model. The company says it’s more capable than its publicly available LLMs. Anthropic started using Model 7 internally a few weeks ago. The first of the company’s new AI safety reports focuses on alignment. The company evaluates its models’ alignment, or compliance with its safety rules, using an internal risk scale. The report estimates that the “risk of catastrophic risk from misalignment” currently stands at “low.” That’s an increase from the “very low” risk rating that Anthropic gave its models in August. The change wasn’t motivated by any new observations about AI dangers. The report instead ties the decision to the advanced reasoning capabilities of Model 7. According to Anthropic, the fact that the LLM is more capable than earlier iterations of Claude “makes it inherently harder than before to be confident in our assessments.” The second safety report focused on RSI, or recursive self-improvement. That’s a term for workflows through which AI models automatically enhance their own capabilities. LLMs can’t yet train new frontier models on a fully autonomous basis, but they’re already helping machine learning researchers complete some tasks faster. The company’s August safety report stated that “catastrophic risk from automating AI R&D” was low. It believes that the risk is now somewhere between “low” and “medium,” the second and third lowest ratings on its risk scales, respectively. Anthropic revealed that its LLMs have reached a point where they can develop production-ready neural network improvements. The report suggests that only some of the code changes generated by the LLMs can be deployed without manual revisions. However, that still represents a major advance. “Historically, we’ve seen essentially no area of the model training and deployment pipeline for which models were capable of end-to-end development of improvements worthy of being used directly in production,”…",
+    "url": "https://siliconangle.com/2026/12/11/anthropic-shares-ai-risk-update-based-on-data-from-internal-model-7/",
+    "published": "2026-12-11T23:39:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 20.333,
+    "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 5.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.051,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 13.177
+    },
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic"
+    ],
+    "id": "9aaca1a7ea"
+  },
+  {
+    "source": "Daily Sabah",
+    "source_type": "rss",
+    "title": "Anthropic upgrades catastrophic AI risk assessment",
+    "summary": "Anthropic upgrades catastrophic AI risk assessment Daily Sabah",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeUVLRzZ6U2I5U2ladWNZQWJFajc2WUVlQVRHOG95VkQ5ZTZrNXp6enBrRjV0RnlYYTl3YzgwT0hJcmg0ZV9ZbFlqbDNmcnZEcXQtN0hMblhhVFN5cGtXSkZRODNsZzlvaVlfdVVueWNkX0IwSEtDaHlNWTM1dXlIUWpsME1lT3N1YkJKa0RNbnRCcktRV19mbXZn?oc=5",
+    "published": "2026-12-11T08:38:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 16.289,
+    "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.927,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 12.262
+    },
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic"
+    ],
+    "id": "f7707953e9"
+  },
+  {
+    "source": "Anadolu Ajansı",
+    "source_type": "rss",
+    "title": "Anthropic raises AI risk assessment, says security concerns cloud automated AI research",
+    "summary": "Artificial intelligence company Anthropic said Thursday that it has raised its assessment of catastrophic risks from AI misalignment and automated AI research and development, citing the growing capabilities of its newest models and concerns over security. In an update to its August 2026 Risk Report, the company said it now considers catastrophic risk from AI misalignment \"low,\" up from its previous assessment of \"very low,\" while warning that the capabilities of its latest internal model have made risk assessments more difficult. Anthropic said the change was not prompted by any internal incident or specific observation of alignment-related behavior, but rather by the increased capabilities of its latest model, referred to as \"Model 7.\" The company said more capable models are inherently harder to evaluate with confidence, leaving room for a wide range of views about potential risks. Anthropic also changed its assessment of risks from automated AI research and development, moving from \"low\" to \"uncertain.\" The company said this means it can no longer confidently conclude that the risk is low, although describing it as \"medium\" or \"high\" would be an overstatement. A central factor behind the revised assessment is security, according to Anthropic, which said frontier AI developers still lack sufficiently strong protections against sophisticated and well-resourced threat actors seeking to steal model weights and other critical assets. The company said it has not fully automated AI research and development, meaning its models cannot yet independently build their successors entirely from scratch. However, it has begun observing cases in which models independently develop improvements from start to finish that are good enough for direct use in production. Anthropic warned that without deliberate efforts to control the pace of technological development, AI progress could accelerate significantly and increase a broad range of risks. To address those concerns, the company said it has delayed pretraining for its next frontier model until January while working to strengthen the security of its model weights and improve alignment. The company said it publishes its risk assessments to provide transparency about the potential dangers associated with developing increasingly powerful AI systems and encourage other leading AI developers to disclose risks posed by their own models, including those used internally. Anthropic said it plans to publish its next full Risk…",
+    "url": "https://www.aa.com.tr/en/americas/anthropic-raises-ai-risk-assessment-says-security-concerns-cloud-automated-ai-research/4155253",
+    "published": "2026-12-11T03:23:56+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 9.677,
+    "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 5.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.888,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 17.184,
+      "repeat": -14.516
+    },
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic"
+    ],
+    "id": "032758e188"
+  }
+]

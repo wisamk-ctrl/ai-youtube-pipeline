@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:02,910
+Microsoft's Outlook, Teams and Copilot went
+
+2
+00:00:02,960 --> 00:00:04,350
+down for days
+
+3
+00:00:04,400 --> 00:00:07,270
+The FAA grounded nearly 3,500 flights over
+
+4
+00:00:07,320 --> 00:00:09,130
+a communications equipment failure
+
+5
+00:00:09,180 --> 00:00:12,670
+The Observer reports an estimated 633,000 travelers
+
+6
+00:00:12,720 --> 00:00:13,870
+were displaced
+
+7
+00:00:13,920 --> 00:00:16,090
+Microsoft blames a bug that rerouted connections
+
+8
+00:00:16,140 --> 00:00:18,010
+and overloaded servers
+
+9
+00:00:18,060 --> 00:00:20,370
+Chase, Apple and United Airlines also suffered
+
+10
+00:00:20,420 --> 00:00:21,270
+outages between Nov
+
+11
+00:00:21,320 --> 00:00:22,790
+12 and 17
+
+12
+00:00:22,840 --> 00:00:25,450
+Many online blame AI, though reported causes
+
+13
+00:00:25,500 --> 00:00:27,030
+point to bugs and equipment failures
+
+14
+00:00:27,080 --> 00:00:29,710
+Would Gulf businesses still trust one provider
+
+15
+00:00:29,760 --> 00:00:30,630
+for email and chat?

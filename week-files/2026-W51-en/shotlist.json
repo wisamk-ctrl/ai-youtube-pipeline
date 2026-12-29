@@ -1,0 +1,30 @@
+{
+  "face_share": 0.03,
+  "shots": 166,
+  "kinds": {
+    "source": 30,
+    "number": 12,
+    "title": 41,
+    "stock": 65,
+    "photo": 7,
+    "generated": 0,
+    "motion": 7,
+    "timeline": 0,
+    "map": 0,
+    "list": 0,
+    "gulfmap": 0
+  },
+  "corner": 0,
+  "warnings": [
+    "13s title card at 322s (max 11s still)",
+    "11s photo shot at 349s (max 9s; the clip will loop or hold)",
+    "10s photo shot at 369s (max 9s; the clip will loop or hold)",
+    "13s photo shot at 392s (max 9s; the clip will loop or hold)",
+    "14s title card at 465s (max 11s still)",
+    "13s source card at 479s (max 11s still)",
+    "12s photo shot at 709s (max 9s; the clip will loop or hold)",
+    "14s title card at 785s (max 11s still)",
+    "19s face stretch at 1197s (max 12s)",
+    "13 digital shots in a row before a real one (aim for no more than 2)"
+  ]
+}

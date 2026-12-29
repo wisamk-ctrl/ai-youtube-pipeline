@@ -1,0 +1,99 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Google headquarters",
+  "start": 0.0,
+  "end": 6.12,
+  "seconds": 6.12,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "12a3eb60baa83ca77d93855b.mp4",
+  "line": "Google says Gemini Titanium helped find over 100 critical flaws"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Raluca Ada Popa | Raluca Ada Popa, Gemini security lead, Google DeepMind",
+  "start": 6.12,
+  "end": 14.0,
+  "seconds": 7.88,
+  "notes": [
+   "absorbed a 2.8s visual shot",
+   "no reusable photo found on Wikimedia Commons; name card instead"
+  ],
+  "asset": "bce12a460ec1bcc76bfc34a4.mp4",
+  "line": "Raluca Ada Popa says five outside researchers did it in 48 hours What could this mean for Gulf security teams?"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro patch cords, one pulse stopped at an inline filter",
+  "start": 14.0,
+  "end": 19.44,
+  "seconds": 5.44,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Google says Titanium finds vulnerabilities tests exploits and writes patches"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network traffic jamming at a gateway ring",
+  "start": 19.44,
+  "end": 23.22,
+  "seconds": 3.78,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Popa says adversaries already use agents to chain exploits"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "concrete vault blast door opens onto caged server racks",
+  "start": 23.22,
+  "end": 26.88,
+  "seconds": 3.66,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Google limits direct access to a small group of vetted partners"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "sixfold | Cyber AI spending growth by 2031",
+  "start": 26.88,
+  "end": 32.06,
+  "seconds": 5.18,
+  "notes": [],
+  "asset": "52b35d1670a362ce4146ac18.mp4",
+  "line": "Wells Fargo expects cyber AI spending to rise sixfold by 2031"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+  "start": 32.06,
+  "end": 35.33,
+  "seconds": 3.27,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Would your security team let AI write its patches?"
+ }
+]

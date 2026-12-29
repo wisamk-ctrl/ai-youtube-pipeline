@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-23-brk-google-gemini-staff-testers-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Google turns 100,000 engineers into daily Gemini testers. Melvin Johnson, who leads Gemini post-training, revealed the rebuild. Post-training decides if a model is useful, the report says. \"We had to rebuild the entire post-training stack,\" Johnson said. Every day, 100,000 employees flag issues that feed straight into training. OpenAI leans more on contracted labelers, the report says. Your own staff or outside labelers: who would test your team's AI?"
+    }
+  ]
+}

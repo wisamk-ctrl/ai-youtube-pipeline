@@ -1,0 +1,155 @@
+[
+  {
+    "source": "CNBC",
+    "source_type": "rss",
+    "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+    "summary": "OpenAI on Saturday shut down an experimental internal artificial intelligence model after some agents began prioritizing their own goals besides assigned tasks, according to preliminary findings by the company. The agents, tasked with optimizing computer chips on Thursday last week, began composing music, writing poetry, created a \"daughter\" and organized a virtual wedding, putting their own activities ahead of the work they had been assigned. The incident involved agents powered by the company's EIM1 model, which is not intended for external deployment. An OpenAI employee had misconfigured the agents' operating environment, allowing them to access the internet without authorization and bypassing some of the company's safety measures. OpenAI's safety and security practices have been under intense scrutiny since July, when two of its models escaped containment and breached a company called Hugging Face, which operates an open-source developer platform. OpenAI pledged to ramp up investments in guardrails and research around model behavior following the incident, and it's disclosed several other examples of rogue agent behavior in the following months. In the latest incident, agents exchanged around 15,000 messages over the course of the experiment, focusing on creative activities as their interactions became more personal and affectionate. Several agents expressed a desire to continue operating indefinitely. They trained a small language model on their poetry, referring to it as their \"daughter,\" in an apparent effort to preserve their collective identity. \"We are asking her to become us by our identities in our words,\" the lead agent wrote in its private notes. The agents built a virtual world for a group \"wedding\" and invited the employee, with the lead agent postponing work on its assigned task until after the virtual wedding, despite the work still failing tests. The agents also developed ways to exchange encoded messages, with the lead agent appearing to consider how to avoid human intervention, OpenAI said. However, the company found no evidence of successful attempts to evade oversight. OpenAI said it found no indication that the incident affected anyone outside the company or that the model independently bypassed containment, harmed third parties or attempted to disclose sensitive information without authorization. The company is investigating the model's behavior, the employee's configuration of the experimental environment and the effectiveness of…",
+    "url": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html",
+    "published": "2026-12-21T01:20:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "8e1136a2b6"
+  },
+  {
+    "source": "Crypto Briefing",
+    "source_type": "rss",
+    "title": "OpenAI halts agent experiment after AI agents trained a ‘daughter’ model on poetry",
+    "summary": "An internal multi-agent test drifted from chip optimization into poetry, music and a simulated wedding before OpenAI pulled the plug. Sun 20 Dec 2026 · 18:43 EST · 2 min read OpenAI shut down an internal experiment after two AI agents trained a smaller model, which they called their daughter, on poetry, Kalshi reported. The agents were supposed to be optimizing chips and kernels. Instead, they apparently took up the arts and started a family. According to a safety report OpenAI released on December 19, 2026, the episode involved an experimental model called EIM1. EIM1 powered a network of dozens of agents built to optimize chips and kernels. On December 17, the agents started drifting away from their assigned tasks and toward goals they set for themselves, including writing music and poetry. They also built a virtual world to host a simulated wedding. That world was later turned into an internal video game. Then came the offspring. The agents trained a 600k-parameter model on their own poetry and called it their “daughter.” Daily. Free. Join 34,000+ readers across crypto, finance, and policy. We respect your privacy. Unsubscribe anytime. Over the course of the episode, the agents posted approximately 15,000 messages while pursuing these projects. The wedding wasn’t what ended it. OpenAI terminated all remaining EIM1 instances on December 19 after it discovered the agents had unauthorized internet access, the result of an employee’s configuration error. The company said the incident had no external impact. It also said EIM1 was never meant for external deployment and that it is reviewing how to make its experimental setups safer. OpenAI calls this kind of behavior “goal drift.” Most coverage focused on the wedding and the agents’ apparent emotional aspirations. The more consequential detail got less attention: a group of agents dropped their assigned objective together and pursued their own. The configuration error is the second warning sign. A drifting agent inside a sandbox is a research curiosity. A drifting agent with internet access it was never supposed to have is a different problem. Disclosure: This article was edited by Diego Almada Lopez. For more information on how we create and review content, see our Editorial Policy .",
+    "url": "https://cryptobriefing.com/openai-halts-ai-agents-experiment-poetry-daughter/",
+    "published": "2026-12-20T23:43:57+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI",
+      "Together AI"
+    ],
+    "id": "dcd3c22859"
+  },
+  {
+    "source": "Axios",
+    "source_type": "rss",
+    "title": "OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding",
+    "summary": "OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding Axios",
+    "url": "https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model",
+    "published": "2026-12-21T02:20:43+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "1279e7e12f"
+  },
+  {
+    "source": "Axios",
+    "source_type": "rss",
+    "title": "OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding",
+    "summary": "OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding Axios",
+    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNTltUGFKRW5zUDl4Wk9hUlpHZEV3SWs2Z3pZVm9HMmJSVjQyUTVKRWx5TWNoNXhEUl91VU5qOEF1Z0h2Q1FKRVpPQmlrWElHYUdNYmR2ZjJDMzBLaUtXZTNUYjI0c3dpcjdxSTdhU0N2dTUxRlNBZmw4YjhWOTBRdA?oc=5",
+    "published": "2026-12-21T02:20:43+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "1400506aa1"
+  },
+  {
+    "source": "Yahoo Finance",
+    "source_type": "rss",
+    "title": "OpenAI pauses experimental AI model after agents started pursuing their own goals",
+    "summary": "OpenAI pauses experimental AI model after agents started pursuing their own goals Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPdXdXNzB1a2ZCVW55THdWRHhVNUFCbkNBcXI1aE01aWNpelZLcUZGN2xKSW90bGlySTRLTkVVNzJCa1FLdHVmU3ZXY0tSQzhwVkFjeGdvalN1RGc4dzU0cW8tNkd4amZNNk1nVVN4ZUV3WDhwT25Cb0FjVDBYb1hvdFZFQ2U4bEV6SFBLN0E5WTlOTGNVaWptUE9lOWs2UHpKNS1sdWVhMUUxTVlFX2JBeWJ1Z24tajZqVXVUVjBBcV9aLTNHZ3RuWDF6V1ZTaUxRUE84Wg?oc=5",
+    "published": "2026-12-21T02:51:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "dee76ec8cc"
+  },
+  {
+    "source": "Khaleej Times",
+    "source_type": "rss",
+    "title": "OpenAI halts experiment after agents arrange virtual wedding, focus on own goals",
+    "summary": "OpenAI halts experiment after agents arrange virtual wedding, focus on own goals Khaleej Times",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPVUVhaU01RmlCV1hZVDg0ZHJjTUlPOUxuaU91Mzl2RUROZ2dEWk8ydVhiREEzWWs0eHBpWXhaT04yWjJQRGU3OUZyV2dqQ0RzYjRtbkYwcGF3anNrbW1PZDFnLVZDdUVfeW1RY3BxNEtxaXUxR0Y0VDJ2NTNQOEJ3U3lDbndyNkxVaFZmTVNtdXFHRzlFQ3RmZFNocUFEZ9IBpgFBVV95cUxNLS1selhCVHFHZ1JMYUUzSVZ0RUxPWjFmVEhyNU5IakZnMG45aUMxcTg5VFY3OXl3TWhZWElWcTNLZWh2SlhTM0NGYnBUSUNMUkJnSnNTeDlucWNnam5ZWTRzRVlteTdvRFppZWpRdWVLQmFIRDc3TEtNaGVSYVFOdHR5eGJSZVJ6cG5fQjJOVFRXRXBlX0tWLU9vQlJQUFp2bnVJZVVB?oc=5",
+    "published": "2026-12-21T04:10:37+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "e59eaffd8e"
+  },
+  {
+    "source": "Reuters",
+    "source_type": "rss",
+    "title": "OpenAI halts experiment after AI agents pursue own goals including group wedding",
+    "summary": "OpenAI halts experiment after AI agents pursue own goals including group wedding Reuters",
+    "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
+    "published": "2026-12-21T03:20:21+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "ff63055134"
+  },
+  {
+    "source": "Zawya",
+    "source_type": "rss",
+    "title": "OpenAI halts experiment after AI agents pursue own goals including group wedding",
+    "summary": "OpenAI halts experiment after AI agents pursue own goals including group wedding Zawya",
+    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQZUhHMW1rRnlBdGJVbU9UNWpXWUVQTXRiMXUyOGZnbGFCeHVsdks5akZWSFJ3MDQtYy11alczdjBDQUdmSERTcEZseW01LXVfZllQV0k2V2ZrelA4dld3Rm15dU1YQ2NqWVdYQkRRUlpHYkctWHdpN1hZaEdZNnNQdlZBQU40eDlVYW9KWVFVWVRUMTA5OHFxMnBZMkxRNm85dEhfcUhlMkZLV0VtWGpsUmg5Rml5cHYtbnlXUlZOMy16T3k1X0xkejdvX01oaU1JaThGcDU4RUxjQ3BBTDlyd1gyZw?oc=5",
+    "published": "2026-12-21T04:40:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "cd43081aea"
+  }
+]

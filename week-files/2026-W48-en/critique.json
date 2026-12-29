@@ -1,0 +1,195 @@
+[
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 8,
+      "pacing": 6,
+      "flow": 10,
+      "arabic": 9,
+      "value": 9
+    },
+    "minimum": 6,
+    "verdict": "Solid stories, sourcing and regional analysis, but it reads like a document: add pauses to the long blocks, fix two ambiguous pronouns and the translated-sounding lines, and give every radar item a Gulf angle before we record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Cold open exceeds 45 words (opening check: 63 words)",
+        "quote": "Mira. A new AI agent for the UAE government"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Pronoun whose referent could be two different things",
+        "quote": "he faced criticism over that statement"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Pronoun whose referent could be two different things",
+        "quote": "Its CEO, George Kurtz, is pitching it"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Technical term with no few-word explanation",
+        "quote": "a single control plane for running AI"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "Sheikh Mohammed bin Rashid Al Maktoum, Vice President of the UAE"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "Any bank or government entity in the Gulf using either company"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "if an app asks for full access to your files"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "if a tax or a new export rule comes in"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "According to the Emirates News Agency, Sheikh Mohammed"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "That's the news. Now let's look at what it means."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "And any business tied to government services"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Hi everyone, welcome to AI This Week."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "And to be fair, there's a reasonable counterview"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Trump told CNBC he personally spoke with the board"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "According to Reuters, his return has brought the debate"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "When one supplier is that big"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Now to the models. Anthropic is the company"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Banks and regulated sectors in the Gulf always ask"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "The bottom line: whoever knows their data"
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "Transition that reads as translated",
+        "quote": "So, what's the other story from that same world?"
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "Transition that reads as translated",
+        "quote": "And the story continues with Zscaler itself."
+      },
+      {
+        "axis": "arabic",
+        "severity": "major",
+        "rule": "Word-for-word translation, odd from a native speaker",
+        "quote": "any 2- or 3-year AI plan now makes sense to have"
+      },
+      {
+        "axis": "arabic",
+        "severity": "major",
+        "rule": "Word-for-word translation, odd from a native speaker",
+        "quote": "built on AI from day one, and in our wider region"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Story with no regional-lens beat",
+        "quote": "chip restrictions are now reaching the cloud companies themselves"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Story with no regional-lens beat",
+        "quote": "now have an example of running the model in-house"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "Trump told CNBC he personally",
+        "problem": "Over 70 words of rapid-fire claims about Trump, Congress, the SEC and NVIDIA arrive with no breath, so the listener loses track of who is investigating what.",
+        "fix": "Insert [Pause] after 'he faced criticism over that statement' and again after 'The SEC declined to comment.' Apply the same rule everywhere a block passes 60 words: Mira opening, Wissam's Take, Anthropic opener, 'Banks and regulated sectors', 'When one supplier is that big', and the Closing before 'Next week'."
+      },
+      {
+        "where": "he faced criticism over that",
+        "problem": "After 'Trump told CNBC he personally spoke with the board to bring him back', the listener cannot tell whether Huang or Trump faced criticism; similarly 'Its CEO, George Kurtz' could mean Zscaler's CEO.",
+        "fix": "Rewrite as 'According to the BBC, Trump faced criticism over that statement.' and 'CrowdStrike's CEO, George Kurtz, is pitching the deal as one system to run AI, monitor it and keep agents safe.' (this also removes the unexplained 'control plane')."
+      },
+      {
+        "where": "any 2- or 3-year AI",
+        "problem": "The sentence is ungrammatical and sounds translated, so the key takeaway of the Washington story stumbles.",
+        "fix": "Rewrite as 'So any AI plan for the next two or three years now needs a political scenario alongside the technical one.'"
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 8,
+        "pacing": 6,
+        "flow": 10,
+        "arabic": 9,
+        "value": 9
+      }
+    ],
+    "stable": true,
+    "language": "en"
+  }
+]

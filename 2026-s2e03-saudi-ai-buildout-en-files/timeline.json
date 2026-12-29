@@ -1,0 +1,37 @@
+{
+  "sections": [
+    {
+      "title": "From strategy to champion",
+      "start": 0.0
+    },
+    {
+      "title": "The deal sheet",
+      "start": 129.4
+    },
+    {
+      "title": "Power, land and money",
+      "start": 298.28
+    },
+    {
+      "title": "Arabic AI and the people problem",
+      "start": 482.76
+    },
+    {
+      "title": "Saudi and the UAE: two playbooks",
+      "start": 553.41
+    },
+    {
+      "title": "The bottom line",
+      "start": 609.21
+    }
+  ],
+  "sting": {
+    "at": 25.513,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 654.68,
+    "seconds": 15.0
+  },
+  "duration": 669.68
+}

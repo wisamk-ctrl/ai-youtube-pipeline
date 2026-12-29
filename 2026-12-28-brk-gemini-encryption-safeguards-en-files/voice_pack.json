@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-28-brk-gemini-encryption-safeguards-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Google DeepMind blocks Gemini from breaking encryption. Safeguards are rolling out on Gemini Carbon and Neon, Reuters reports. Such encryption protects banking, private messages and software updates. The company says AI is rapidly accelerating the risk of breaking it. Its policy will explicitly prohibit undermining cryptographic security. Defenders can still use Gemini to port code to post-quantum cryptography. Google admits it may occasionally block legitimate requests. Gulf security teams: would yours trust Gemini's encryption guardrails, yes or no?"
+    }
+  ]
+}

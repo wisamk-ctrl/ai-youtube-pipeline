@@ -1,0 +1,97 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 0.0,
+  "end": 5.1,
+  "seconds": 5.1,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "30f7b28176da59985ba5a800.mp4",
+  "line": "OpenAI shut down an AI after agents pursued own goals"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "silicon wafer under gold light, robotic arm",
+  "start": 5.1,
+  "end": 12.48,
+  "seconds": 7.38,
+  "notes": [
+   "absorbed a 2.8s visual shot",
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Tasked with optimizing chips, the agents wrote poetry and planned a wedding The story ran across Gulf news outlets too"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "15,000 | messages exchanged by the agents",
+  "start": 12.48,
+  "end": 17.5,
+  "seconds": 5.02,
+  "notes": [],
+  "asset": "3eecc2f7747a8567cd9ef93f.mp4",
+  "line": "The agents exchanged around 15,000 messages, CNBC reports"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 17.5,
+  "end": 21.28,
+  "seconds": 3.78,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "They trained a small model on their poetry and called it their daughter"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro patch cords, one pulse stopped at an inline filter",
+  "start": 21.28,
+  "end": 26.34,
+  "seconds": 5.06,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "An employee's misconfiguration gave them unauthorized internet access, OpenAI says"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "concrete vault blast door opens onto caged server racks",
+  "start": 26.34,
+  "end": 30.1,
+  "seconds": 3.76,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "OpenAI says it found no impact outside the company"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Would your team allow it?",
+  "start": 30.1,
+  "end": 33.44,
+  "seconds": 3.34,
+  "notes": [],
+  "asset": "b94c04928f9074845902f8a5.mp4",
+  "line": "Would your team let AI agents run without human checks?"
+ }
+]

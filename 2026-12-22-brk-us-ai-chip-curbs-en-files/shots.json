@@ -1,0 +1,85 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Nvidia headquarters",
+  "start": 0.0,
+  "end": 4.88,
+  "seconds": 4.88,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "d6be7c098fa0839c05cb02d0.mp4",
+  "line": "US Congress passes AI chip curbs after the Nvidia scandal"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "331-0 | House vote on AI chip bill",
+  "start": 4.88,
+  "end": 10.24,
+  "seconds": 5.36,
+  "notes": [],
+  "asset": "493cd4c7371151fe39d053dd.mp4",
+  "line": "The House voted 331-0, a day after the Senate passed it unanimously"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "chips linked by beams of gold light",
+  "start": 10.24,
+  "end": 15.58,
+  "seconds": 5.34,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Saudi Gazette reports it controls countries making equipment with American AI chips"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cased gold chips at control gate, cyan lanes open, orange lane shuttered",
+  "start": 15.58,
+  "end": 20.28,
+  "seconds": 4.7,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Firms must also track semiconductors to stop smuggling to restricted nations"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jensen Huang | Jensen Huang, CEO of Nvidia",
+  "start": 20.28,
+  "end": 28.44,
+  "seconds": 8.16,
+  "notes": [
+   "absorbed a 2.5s visual shot",
+   "photo: File:Jensen Huang 20231109.jpg (CC BY 2.0)"
+  ],
+  "asset": "shot_004_photo.mp4",
+  "line": "It follows Nvidia CEO Jensen Huang revealing an affair with a suspected Chinese spy Whether Donald Trump will sign it remains unclear"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "aerial desert AI data-centre campus at golden hour, pylons, solar",
+  "start": 28.44,
+  "end": 32.71,
+  "seconds": 4.27,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Would your team still build on American AI chips: yes or no?"
+ }
+]

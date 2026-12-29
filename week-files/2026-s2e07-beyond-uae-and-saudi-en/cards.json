@@ -1,0 +1,65 @@
+[
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 4.0,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Brookfield + Qai: $20 billion AI infrastructure venture (Dec 2025)",
+    "at": 75.94,
+    "seconds": 6.0,
+    "png": "card_02_onscreen.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Anthropic valuation, per QIA: $183bn (Sep 2025) · $965bn (May 2026)",
+    "at": 84.16,
+    "seconds": 6.0,
+    "png": "card_03_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Kuwait, Bahrain, Oman: three playbooks",
+    "at": 172.82,
+    "seconds": 134.16,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Egypt and Jordan: talent and delivery",
+    "at": 307.78,
+    "seconds": 121.80000000000003,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Türkiye: the industrial-scale plan",
+    "at": 430.38,
+    "seconds": 105.18000000000002,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Morocco and the scorecard",
+    "at": 536.36,
+    "seconds": 103.91999999999992,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Wissam's view",
+    "at": 602.8,
+    "seconds": 6.0,
+    "png": "card_11_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The bottom line",
+    "at": 641.08,
+    "seconds": 42.97800000000002,
+    "png": "topic_05.png"
+  }
+]

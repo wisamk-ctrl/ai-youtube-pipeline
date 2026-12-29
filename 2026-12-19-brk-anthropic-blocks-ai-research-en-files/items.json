@@ -1,0 +1,138 @@
+[
+  {
+    "source": "TechCrunch",
+    "source_type": "rss",
+    "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+    "summary": "When Anthropic co-founder Sam McCandlish announced new restrictions Friday around how the company’s models can be used for AI research, he wrote, “We expect this approach to be unpopular.” His expectations seem to have been met — at least judging from the response on social media, where numerous posts accused the company of anti-competitive behavior. In his announcement, McCandlish said that in the next version of Opus — one of Anthropic’s most advanced models — the company “will block research on pretraining, the first stage of building large language models.” Users will be told when their work is blocked, McCandlish said, and they’ll have the option to continue that work on an older model. He also claimed that the company isn’t “blocking all AI research” — so if you’re trying to build financial models or fraud prevention tools, that shouldn’t be blocked, though he acknowledged, “the blocks won’t be perfect and may flag some work we didn’t mean to block, especially work related to LLM training.” McCandlish said that with these blocks, along with previously announced restrictions on the training of Claude Fable, the company is hoping to “keep these models from advancing substantially beyond the capabilities of Claude Opus 5.5” when it comes to AI research. Why is that necessary? McCandlish suggested that AI research could help find “compute multipliers,” which could make an AI model more powerful, “so that it can do the same work with fewer chips.” In his argument, that could lead to the spread of “dangerous models,” accelerate AI development beyond human control, or allow China to catch up in the AI race. “I don’t want Claude to help build dangerous models without safeguards, or to feed an intelligence explosion that humans can’t control,” McCandlish wrote. “I also don’t want Claude to help authoritarian governments such as China’s close the gap with democracies.” He said Anthropic is taking these steps voluntarily, but that the company would “prefer” that the government pass laws “that would apply to every frontier developer, including us, with waiting periods of perhaps 60–90 days and government power to block training runs or model releases.” In many ways, this announcement is in line with Anthropic’s public stance on AI risks and regulation, with CEO Dario Amodei publishing multiple posts about “pacing the frontier” and giving interviews warning of the technology’s dangers. ( Saturday Night Live satirized his argument as, “I urge you to urge me to…",
+    "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+    "published": "2026-12-19T20:05:57+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic"
+    ],
+    "id": "a064e79973"
+  },
+  {
+    "source": "Seeking Alpha",
+    "source_type": "rss",
+    "title": "Anthropic boosting safeguards for using Claude in AI research",
+    "summary": "Anthropic ( ANT ) on Friday said it is expanding safeguards for AI research using its large learning model (LLM) series, Claude, starting with preventing research on pretraining with the launch of the next Opus model. However, c oding and machine-learning research",
+    "url": "https://seekingalpha.com/news/4684845-anthropic-boosting-safeguards-using-claude-ai-research",
+    "published": "2026-12-19T15:53:29+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic"
+    ],
+    "id": "82729b22d4"
+  },
+  {
+    "source": "AI Weekly",
+    "source_type": "rss",
+    "title": "Fake-Fix Malware Campaign Hits 45 GitHub Repos Including OpenAI Codex and Anthropic Claude Code Issues",
+    "summary": "Fake-Fix Malware Campaign Hits 45 GitHub Repos Including OpenAI Codex and Anthropic Claude Code Issues AI Weekly",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSHV0WHJVbDYtclpoTldCenlWSWFST0ZKQlZIUTZGZy1kMXRFOG10UzRta3JqUTNjcDRKRE1rXzBUY3ctNkp5ZXk1LXh3SmdvZ01jREdNNGVIWDNILXJmSFd0dGJBYlVDT3UwQ1FDYWlQU1Vxek82Ym5fNUpHRXR6VU95N0dhYTg2bnBheFE2SEc0TDhBNi1sU2Q2MVJLbUtaeVE?oc=5",
+    "published": "2026-12-19T20:00:26+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "Claude Code",
+      "OpenAI",
+      "OpenAI Codex"
+    ],
+    "id": "941de24c4f"
+  },
+  {
+    "source": "Business Insider",
+    "source_type": "rss",
+    "title": "A new tech backlash is erupting over Anthropic’s latest Claude safeguards: 'Very bad decision'",
+    "summary": "A new tech backlash is erupting over Anthropic’s latest Claude safeguards: 'Very bad decision' Business Insider",
+    "url": "https://www.businessinsider.com/anthropic-claude-ai-safety-backlash-distillation-china-model-training-2026-12",
+    "published": "2026-12-19T18:36:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic"
+    ],
+    "id": "18583316f0"
+  },
+  {
+    "source": "Anadolu Ajansı",
+    "source_type": "rss",
+    "title": "Anthropic expands Claude safeguards to prevent uncontrolled AI development",
+    "summary": "Anthropic expands Claude safeguards to prevent uncontrolled AI development Anadolu Ajansı",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOY0REb3FuWjE3aVNyd19uZ2k4dUtqSUlPMzFOLU5YNlRsYVBCSl9yd0tjaFNyLUVaNFo4eWpzRGQ4QXpRNEZLSzhDSi1ZNXNNRF9kQ0RIZmR3OVBXYW9aNlpsLTl1eHN3eWRhZTVSblZyM0s3X2wxZ25xMGM4aHowcHg3SkxHdUNmM0Qwd3Fac0FmWmpYckdCRHNvNTZnOV9jN2F2WnRTTXBwWUVWNzRPTEVyUUJxRWh4N3dNeVFZQTJlbGhKVkE?oc=5",
+    "published": "2026-12-19T15:17:20+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic"
+    ],
+    "id": "8673fd4e7e"
+  },
+  {
+    "source": "The Verge",
+    "source_type": "rss",
+    "title": "Anthropic, Jensen, and the year of AI’s reputation problem",
+    "summary": "Anthropic, Jensen, and the year of AI’s reputation problem The Verge",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxON0FMNnZoWjZtbHVKdDVWWGZNYU5Edl9BTlNUT1BScGhIblJYMkw3UVdSLWxZQTNLOU95ZEFrYWhHNDZXRWw5VDBjWFh6aHBOVC1fT1pBbWV6c3RuZHFEQklmWjVmUUN4WkdqTEY3M1Nqd09hcndxSzFXS0o0RlNxZTBzSEhaUDBQWHdiYndOTEhBOXVSTWE1WE1NZnNIOENCMTREQmt6bHpqVTlNTFB3?oc=5",
+    "published": "2026-12-19T15:00:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic"
+    ],
+    "id": "94bcefa3a0"
+  },
+  {
+    "source": "Reuters",
+    "source_type": "rss",
+    "title": "Anthropic expands Claude safeguards on AI research",
+    "summary": "Anthropic expands Claude safeguards on AI research Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNYjFsOWpZZmhyZEVFSTVtWnRpWVZfWXNXLTRpLXktd2c5cUUweC0xOEhiSEFqTWZydzAyaS1mRzZmUXJZNDg4a3VtMmJMQmFEeUpLRmdJOUlXYzZkeVRUZWdoMWtRYVVPdkh1QVRqODZvNUJiY0llOWtmX3BCUnBtQkdkNTkzM29YMmlocUNoNzd0S0dYWUwxLURNYkFsb3hjdzZSWjNFWFZhMTA?oc=5",
+    "published": "2026-12-19T05:19:09+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic"
+    ],
+    "id": "4cf71af6f7"
+  }
+]

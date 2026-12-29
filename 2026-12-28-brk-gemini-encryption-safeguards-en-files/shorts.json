@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Google Bars Gemini Codebreaking",
+    "start": 0.0,
+    "end": 34.68,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "Gemini Carbon and Neon blocked from breaking encryption",
+    "hook_variant": "C",
+    "question": "Would your security team trust Gemini's encryption guardrails, yes or no?",
+    "answer": "Our pick: yes, because Google says only a limited number of highly specific requests are affected.",
+    "hashtags": [
+      "#GoogleDeepMind",
+      "#Gemini",
+      "#PostQuantum"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "security",
+    "cover_face": true
+  }
+]

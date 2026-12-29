@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-16-brk-google-gemini-titanium-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Google says Gemini Titanium helped find over 100 critical flaws. Raluca Ada Popa says five outside researchers did it in 48 hours. What could this mean for Gulf security teams? Google says Titanium finds vulnerabilities, tests exploits and writes patches. Popa says adversaries already use agents to chain exploits. Google limits direct access to a small group of vetted partners. Wells Fargo expects cyber AI spending to rise sixfold by 2031. Would your security team let AI write its patches?"
+    }
+  ]
+}

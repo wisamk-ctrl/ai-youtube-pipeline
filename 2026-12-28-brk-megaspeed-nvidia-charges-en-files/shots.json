@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "$162 million | Nvidia servers allegedly transferred",
+  "start": 0.0,
+  "end": 6.68,
+  "seconds": 6.68,
+  "notes": [],
+  "asset": "454230dd6a3e5d68d1a5befd.mp4",
+  "line": "Singapore charges Megaspeed over $162 million in Nvidia servers"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Nvidia headquarters",
+  "start": 6.68,
+  "end": 12.56,
+  "seconds": 5.88,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "d6be7c098fa0839c05cb02d0.mp4",
+  "line": "Prosecutors allege 576 servers with Nvidia chips were illegally transferred"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro of AI accelerator die, memory stacks, gold capacitors",
+  "start": 12.56,
+  "end": 17.46,
+  "seconds": 4.9,
+  "notes": [
+   "our own library clip «macro of AI accelerator die, memory stacks, gold capacitors»"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "The US is also investigating Megaspeed over alleged AI chip smuggling"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cased gold chips at control gate, cyan lanes open, orange lane shuttered",
+  "start": 17.46,
+  "end": 23.26,
+  "seconds": 5.8,
+  "notes": [
+   "our own library clip «cased gold chips at control gate, cyan lanes open, orange lane shuttered»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Court documents seen by Reuters say the alleged conspiracy ran January to May 2024"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "trays of finished processors, smoke-grey anti-static bag, gold contacts",
+  "start": 23.26,
+  "end": 26.96,
+  "seconds": 3.7,
+  "notes": [
+   "our own library clip «trays of finished processors, smoke-grey anti-static bag, gold contacts»"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Washington accuses partner firm Aperia of diverting chips to China"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "thick open law book on a walnut lectern, lattice sunlight across pages",
+  "start": 26.96,
+  "end": 31.92,
+  "seconds": 4.96,
+  "notes": [
+   "our own library clip «thick open law book on a walnut lectern, lattice sunlight across pages»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Singapore is the first country to bring charges against Megaspeed"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU server rack front, steel pull handle, green status lights",
+  "start": 31.92,
+  "end": 35.97,
+  "seconds": 4.05,
+  "notes": [
+   "our own library clip «GPU server rack front, steel pull handle, green status lights»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Gulf teams buying AI servers: would you audit your supplier's chip trail?"
+ }
+]

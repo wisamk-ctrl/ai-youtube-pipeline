@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:04,970
+Microsoft Azure outage grounds over 250 IndiGo flights
+
+2
+00:00:05,020 --> 00:00:07,030
+India's largest airline cancelled more than
+
+3
+00:00:07,080 --> 00:00:09,910
+250 flights on Monday
+
+4
+00:00:09,960 --> 00:00:12,030
+Microsoft says Azure storage failed across
+
+5
+00:00:12,080 --> 00:00:14,150
+multiple regions on Sunday
+
+6
+00:00:14,200 --> 00:00:18,170
+Its first look points to a software or configuration change
+
+7
+00:00:18,220 --> 00:00:22,210
+Microsoft told CNBC it was not a cyberattack
+
+8
+00:00:22,260 --> 00:00:24,930
+India's aviation ministry is monitoring round the clock
+
+9
+00:00:24,980 --> 00:00:28,250
+IndiGo now says its systems are back online
+
+10
+00:00:28,300 --> 00:00:30,730
+offering refunds or free rebooking
+
+11
+00:00:30,780 --> 00:00:33,250
+One cloud or two: which would your company
+
+12
+00:00:33,300 --> 00:00:34,630
+run critical systems on?

@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-13-exp-anthropic-risk-ratings-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Anthropic says its smartest AI is harder to judge. Its unreleased Model 7 made it raise its risk ratings. Misalignment risk rose from very low to low. Automated AI research risk moved from low to uncertain. No incident caused it, the company says; stronger models are harder to judge. Anthropic says it delayed pretraining its next frontier model until January. It says it moved more than 100 staff to alignment and security. Should Gulf organisations run their own AI model checks?"
+    }
+  ]
+}

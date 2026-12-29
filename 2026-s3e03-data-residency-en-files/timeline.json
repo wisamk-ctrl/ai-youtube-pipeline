@@ -1,0 +1,37 @@
+{
+  "sections": [
+    {
+      "title": "Three words that get mixed up",
+      "start": 0.0
+    },
+    {
+      "title": "What must stay home in the Gulf",
+      "start": 143.9
+    },
+    {
+      "title": "Storage is not processing",
+      "start": 304.14
+    },
+    {
+      "title": "What is actually in the region",
+      "start": 468.46
+    },
+    {
+      "title": "Five questions and the resilience catch",
+      "start": 573.2
+    },
+    {
+      "title": "The bottom line",
+      "start": 696.7
+    }
+  ],
+  "sting": {
+    "at": 32.512,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 744.38,
+    "seconds": 15.0
+  },
+  "duration": 759.38
+}

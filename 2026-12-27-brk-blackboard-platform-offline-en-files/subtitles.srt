@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:02,890
+Blackboard takes its learning platform offline
+
+2
+00:00:02,940 --> 00:00:06,270
+worldwide after security incident
+
+3
+00:00:06,320 --> 00:00:08,190
+Thousands of Belgian students lost course material
+
+4
+00:00:08,240 --> 00:00:11,690
+before exams, VRT NWS reports
+
+5
+00:00:11,740 --> 00:00:14,850
+Over 980 institutions in over 70 countries
+
+6
+00:00:14,900 --> 00:00:16,750
+use it, Blackboard says
+
+7
+00:00:16,800 --> 00:00:19,110
+Blackboard calls it a precaution and has not
+
+8
+00:00:19,160 --> 00:00:20,510
+confirmed a hack
+
+9
+00:00:20,560 --> 00:00:23,630
+It names no attacker and gives no return time
+
+10
+00:00:23,680 --> 00:00:26,460
+The University of Antwerp may delay its exams
+
+11
+00:00:26,510 --> 00:00:29,330
+Gulf businesses, would your team have a backup
+
+12
+00:00:29,380 --> 00:00:30,670
+if your platform went dark?

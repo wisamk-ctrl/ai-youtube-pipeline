@@ -1,0 +1,112 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "aerial desert AI data-centre campus at golden hour, pylons, solar",
+  "start": 0.0,
+  "end": 4.28,
+  "seconds": 4.28,
+  "notes": [
+   "our own library clip «aerial desert AI data-centre campus at golden hour, pylons, solar»"
+  ],
+  "asset": "shot_000_stock.mp4",
+  "line": "Iran's Guards threaten US AI sites in the Gulf"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "US AI Investment Threatened",
+  "start": 4.28,
+  "end": 8.18,
+  "seconds": 3.9,
+  "notes": [],
+  "asset": "43215efa6be916785ceb8474.mp4",
+  "line": "They say US AI investment will be turned to ashes"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Middle East at night seen from orbit, dawn limb",
+  "start": 8.18,
+  "end": 11.44,
+  "seconds": 3.26,
+  "notes": [
+   "our own library clip «Middle East at night seen from orbit, dawn limb»"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "The threat applies if US air strikes on Iran resume"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Hossein Mohebbi | Hossein Mohebbi, Revolutionary Guards spokesman",
+  "start": 11.44,
+  "end": 14.62,
+  "seconds": 3.18,
+  "notes": [
+   "Hossein Mohebbi: no hand-checked photo pinned; name card instead"
+  ],
+  "asset": "a751da11719746f0f670d2a2.mp4",
+  "line": "Spokesman Hossein Mohebbi repeated it in Tehran"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cold aisle between server racks, cyan and magenta LED strips, haze",
+  "start": 14.62,
+  "end": 18.76,
+  "seconds": 4.14,
+  "notes": [
+   "our own library clip «cold aisle between server racks, cyan and magenta LED strips, haze»"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "The message names no company or building, Outlook India reports"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Amazon headquarters",
+  "start": 18.76,
+  "end": 23.16,
+  "seconds": 4.4,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "9b767f7ecd81fc8b85970d05.mp4",
+  "line": "In March, Iranian drones struck Amazon data centres in the UAE"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hard drive pulled half out of a storage server full of drives",
+  "start": 23.16,
+  "end": 27.04,
+  "seconds": 3.88,
+  "notes": [
+   "our own library clip «hard drive pulled half out of a storage server full of drives»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Amazon says some Bahrain and UAE customer data is unrecoverable"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "museum relief model of Arabian Peninsula, Gulf capitals linked by light",
+  "start": 27.04,
+  "end": 31.77,
+  "seconds": 4.73,
+  "notes": [
+   "our own library clip «museum relief model of Arabian Peninsula, Gulf capitals linked by light»"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "Would your company keep critical data in one Gulf cloud region?"
+ }
+]

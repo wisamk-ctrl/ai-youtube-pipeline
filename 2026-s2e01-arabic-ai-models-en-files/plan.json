@@ -1,0 +1,37 @@
+{
+  "language": "en",
+  "episode_title_en": "Arabic AI Models Explained: Jais, Falcon, ALLaM, Fanar",
+  "segments": [],
+  "thumbnail_text_en": "HALF A PERCENT",
+  "cold_open_hook_en": "Arabic is spoken by hundreds of millions, yet it is about half a percent of web data. This episode explains why that makes Arabic hard for AI, who builds the region's Arabic models (Jais, Falcon, ALLaM, Fanar), and how to read the leaderboard claims.",
+  "hashtags": [
+    "#ArabicAI",
+    "#UAE",
+    "#SaudiArabia",
+    "#Qatar"
+  ],
+  "tags": [
+    "Arabic LLM",
+    "best Arabic AI model",
+    "Jais vs Falcon",
+    "Falcon Arabic",
+    "Jais 2",
+    "ALLaM HUMAIN",
+    "Fanar Qatar",
+    "Open Arabic LLM Leaderboard",
+    "Arabic tokenization",
+    "Arabic AI"
+  ],
+  "chapters_draft": [
+    "Arabic is half a percent of the web",
+    "Why Arabic is hard for AI",
+    "Jais and Falcon (UAE)",
+    "ALLaM and HUMAIN Chat (Saudi Arabia)",
+    "Fanar (Qatar) and others",
+    "Which Arabic model is best?",
+    "Wissam's view",
+    "The bottom line"
+  ],
+  "theme": "paper",
+  "series_badge": "AI IN THE GULF · EP 1"
+}

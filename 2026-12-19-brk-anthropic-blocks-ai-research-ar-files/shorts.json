@@ -1,0 +1,17 @@
+[
+  {
+    "title": "أنثروبيك تحجب أبحاث AI",
+    "start": 0.0,
+    "end": 43.35,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "نموذج أوبس التالي من أنثروبيك يحجب أبحاث التدريب المسبق",
+    "hook_variant": "A",
+    "question": "هل سيواصل فريقك البناء على كلود بعد هذا الحجب؟",
+    "answer": "اختيارنا: نعم، لأن ماكاندليش يقول إن النماذج المالية وأدوات منع الاحتيال لا ينبغي حجبها.",
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "security",
+    "cover_face": true
+  }
+]

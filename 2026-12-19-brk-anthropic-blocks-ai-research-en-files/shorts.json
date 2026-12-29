@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Anthropic Blocks AI Research",
+    "start": 0.0,
+    "end": 30.98,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "Anthropic's next Opus blocks pretraining research",
+    "hook_variant": "A",
+    "question": "Would your team keep building on Claude after these blocks?",
+    "answer": "Our pick: yes, because McCandlish says financial models and fraud prevention tools should not be blocked.",
+    "hashtags": [
+      "#Anthropic",
+      "#Claude",
+      "#AISafety"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "security",
+    "cover_face": true
+  }
+]

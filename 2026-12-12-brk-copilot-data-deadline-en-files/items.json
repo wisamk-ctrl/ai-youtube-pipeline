@@ -1,0 +1,100 @@
+[
+  {
+    "source": "Bangkok Post",
+    "source_type": "rss",
+    "title": "Microsoft urges inactive Copilot users to log in by Dec 31 to save data",
+    "summary": "Microsoft is urging users who have not accessed Copilot for some time to log in again before Dec 31 to ensure their chat histories and other content are transferred to the new version of the AI assistant. Users who miss the deadline risk losing their previous conversations and data, which will no longer be eligible for migration. Microsoft is gradually moving users to a new version of Copilot by integrating the consumer-facing Copilot service with Microsoft 365 Copilot. The move brings AI conversations, image generation and access to applications such as Word, Excel and Outlook together in a single application. As part of the transition, Microsoft is transferring user data from the previous version to the new platform. According to Microsoft’s support website, users must sign in to the new version of Copilot by Dec 31, 2026, if they want to retain their chat histories and other important content. The deadline primarily affects users of the previous Microsoft Copilot service who signed in with personal accounts, including personal Microsoft accounts and accounts linked to Google or Apple. Users accessing Copilot through work or school accounts will also see changes, mainly involving the interface and application icon. However, personal and organisational accounts will remain separate, with their data kept distinct. Users can check whether their accounts have been migrated by opening a web browser in incognito mode and visiting copilot.microsoft.com. After signing in with the account they want to check, users will be redirected to copilot.com if their account has already been migrated. If they remain on copilot.microsoft.com, the migration has not yet taken place and they can continue using the old website for the time being. To preserve their Microsoft Copilot chat histories before the Dec 31 deadline, users should follow these steps : If chat histories or previous data do not immediately appear after signing into the new version, the migration may still be in progress. The time required will vary depending on the type and volume of data associated with each account. Copilot users who have stored important information in the service are advised to log in before the end of the year and keep separate backups of essential content to reduce the risk of losing data during the transition. Source: Microsoft ( 1 ) ( 2 ), Notebookcheck",
+    "url": "https://www.bangkokpost.com/life/tech/3371171/microsoft-urges-inactive-copilot-users-to-save-data-by-dec-31",
+    "published": "2026-12-12T04:44:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Microsoft Copilot",
+      "Together AI"
+    ],
+    "id": "f84884853c"
+  },
+  {
+    "source": "Adobe",
+    "source_type": "rss",
+    "title": "Adobe brings creativity and productivity tools to Meta’s Muse, expands capabilities for Microsoft Copilot and Anthropic’s Claude",
+    "summary": "Adobe brings creativity and productivity tools to Meta’s Muse, expands capabilities for Microsoft Copilot and Anthropic’s Claude Adobe",
+    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQVDVqZExPbGtubElhbWVmVDh5UWJfbTF1UkdaVFVLRVVxZFBQQjF1cU80OWxHRG4zUFp4V2JrMjRtSzNReURfNWswV01FdWxZZHFHUlVlZEFVQ0t5eHhidlZWejBBMXlKYk01eEd4UmE5dkI2akQzb2ZoSS1KRFRGQXMwZndaVVZtQ1E?oc=5",
+    "published": "2026-12-10T16:10:48+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "Microsoft Copilot"
+    ],
+    "id": "1327195c5d"
+  },
+  {
+    "source": "Computerworld",
+    "source_type": "rss",
+    "title": "Microsoft gives Copilot Studio customers until December 23 to preserve real-time AI agent protections",
+    "summary": "Microsoft gives Copilot Studio customers until December 23 to preserve real-time AI agent protections Computerworld",
+    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNSFBSRDBvOG9ldmNWTlhEZUJXY1U2V1Zkc0N4dlg2dkZ2bm1vaDl5M0hJQTVzQmFTUWJSTE9zekxubzVuLVRnZ3EyR2tIVXliaXZIeDJTN1FLNjRXZjJTQWdXMjFKUzRJQnhhTU1oOU1EZk9yWURFWU5zTDhIMGIxYTBGVkxBMEU3SkYwbERibVpUVHhoeTR2NGNaeFNwQXpFcHBTWTU2NDBkZTdHb0Q3T2JZMXVJTlFFdjNCc29tQklmUEJPd3JmWXlnOFh5Z1FNbnlubl9rTl9GbGZzZVZSNVZHbFJTNHc?oc=5",
+    "published": "2026-12-12T00:33:14+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Copilot Studio",
+      "Microsoft Copilot"
+    ],
+    "id": "9f50ec9fa7"
+  },
+  {
+    "source": "MSDynamicsWorld.com",
+    "source_type": "rss",
+    "title": "Microsoft launches a new version of in-app Copilot chat for Dynamics 365 ERP apps",
+    "summary": "Microsoft launches a new version of in-app Copilot chat for Dynamics 365 ERP apps MSDynamicsWorld.com",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOV1NDNVdyc1NIdmU4ejIzLTQ3RFpraHdPT2YyTkRKUWViZXA2WGtEWTMtMC1qay1BcmtnRVl4bnRuaUVtWEFhX2ZXUEJqSUdyN3hLd2w4cmtqaDFWQ3JUUEFSVVpnNXI0cktzd1Q4aWM2ZW1qNXdqREozZ0tETGZrQk93bGtpTE5MSFM5dy1yZnZlVG9wb3QzUDNnM3V3akx1LXhjY1ZB?oc=5",
+    "published": "2026-12-11T15:21:16+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Microsoft Copilot"
+    ],
+    "id": "8a5e055c2a"
+  },
+  {
+    "source": "Inshorts",
+    "source_type": "rss",
+    "title": "Microsoft Copilot chief demands employees to be ‘1,000% all in’",
+    "summary": "Microsoft Copilot chief demands employees to be ‘1,000% all in’ Inshorts",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOR3pMWnJrUnI3UGJuT00waGdEM3VYRUJUTXg4SVF1YjlkaHFBckt1Mk1obzBoV3VMa3hFSVplY3JUdnRPTkYxdURVZktUWTdrVzJFZENZSG0xQnRBSmFUZ3I4SE9ocHNvWHRKMUxJaC1GUDQtRDBSYmMxMnk2dWdwWWZPR0xnMFdYSUsyRjlUWmpQOUwzcmQ2ci00SnBzdk04U21iaXpCRWQxQQ?oc=5",
+    "published": "2026-12-12T04:40:19+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Microsoft Copilot"
+    ],
+    "id": "63a3472df3"
+  }
+]

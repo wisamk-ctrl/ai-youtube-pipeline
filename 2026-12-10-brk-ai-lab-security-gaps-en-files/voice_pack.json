@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-10-brk-ai-lab-security-gaps-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "OpenAI and Anthropic models sit in vulnerable offices, officials warn. Officials told Axios the Bay Area buildings are loosely secured. Google is among the labs exposed to hacking and espionage. Assessments put both labs' models at or below Rand Security Level 3. That level is considered inadequate against nation-state attackers. Anthropic's August risk report called nation-state threats out of scope. Both labs pledge post-quantum encryption by mid-2027. Would your company trust an AI lab with its data now?"
+    }
+  ]
+}

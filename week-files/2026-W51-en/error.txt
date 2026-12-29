@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/run_pipeline.py", line 1224, in _entry
+    main()
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/run_pipeline.py", line 1142, in main
+    log.info("English score → %s", translate.score(out, cfg, reviewed=ROOT / "reviewed" / out.name / "script.md"))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/scripting/translate.py", line 431, in score
+    sents, smap = smap_mod.build(script_en, sources, model, client, lang="en", second=second_look.options(cfg))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/scripting/source_map.py", line 102, in build
+    second_look(sents, smap, items, client, second)
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/scripting/source_map.py", line 113, in second_look
+    res = sl.look(claims, items, opts["model"], client, batch=int(opts.get("batch", 30)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/scripting/second_look.py", line 125, in look
+    reraise_billing(exc)
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/budget.py", line 78, in reraise_billing
+    raise exc
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/scripting/second_look.py", line 118, in look
+    resp = client.messages.parse(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/budget.py", line 382, in parse
+    return self._go("parse", kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/budget.py", line 368, in _go
+    check_anthropic(estimate(kwargs))
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/budget.py", line 275, in check_anthropic
+    raise BudgetStop(f"Claude budget: this {job()} run has spent ${spent:.2f} and the next call needs about "
+pipeline.budget.BudgetStop: Claude budget: this script run has spent $0.50 and the next call needs about $0.15; today's Claude spend would reach $15.58, over the $15.00 daily limit. The call was not made. To go ahead, run it again with claude_ok=0.90 (ANTHROPIC_APPROVED_USD).

@@ -1,0 +1,35 @@
+[
+  {
+    "title": "رهان الإمارات: ستارغيت وخزنة ومايكروسوفت",
+    "start": 214.95,
+    "end": 242.63,
+    "file": "short_01.mp4",
+    "episode_start": 219.95,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "هيوماين السعودية، وباقي الخليج",
+    "start": 486.13,
+    "end": 515.72,
+    "file": "short_02.mp4",
+    "episode_start": 491.13,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "من أين تأتي الكهرباء",
+    "start": 724.11,
+    "end": 752.93,
+    "file": "short_03.mp4",
+    "episode_start": 729.11,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
+  }
+]

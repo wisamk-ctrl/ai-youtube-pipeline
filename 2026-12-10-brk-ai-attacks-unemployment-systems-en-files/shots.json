@@ -1,0 +1,83 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "17 | states' unemployment systems hit",
+  "start": 0.0,
+  "end": 6.14,
+  "seconds": 6.14,
+  "notes": [],
+  "asset": "78eada2958a2fd6b450dd5d6.mp4",
+  "line": "AI attacks hit at least 17 states' jobless systems, AP reports"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "7 | states took portals offline",
+  "start": 6.14,
+  "end": 9.76,
+  "seconds": 3.62,
+  "notes": [],
+  "asset": "8560de687e18dc90143613b5.mp4",
+  "line": "At least 7 states took their unemployment portals offline"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hall with one dark row of racks",
+  "start": 9.76,
+  "end": 13.48,
+  "seconds": 3.72,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "A government official told AP the attacks began Friday"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "card in a glass vault, gold tokens leaving",
+  "start": 13.48,
+  "end": 17.33,
+  "seconds": 3.85,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Claims spiked from deceased people, with unusual changes to banking details"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Haywood Talcove | Haywood Talcove, CEO, LexisNexis Risk Solutions Government",
+  "start": 17.33,
+  "end": 26.18,
+  "seconds": 8.85,
+  "notes": [
+   "absorbed a 2.8s visual shot",
+   "no checked photo; house network animation"
+  ],
+  "asset": "50f047c69a85ffcd63698998.mp4",
+  "line": "Haywood Talcove of LexisNexis Risk Solutions Government says attacks may be more widespread He says agencies should block AI agents for now"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office tower at night, floors going dark",
+  "start": 26.18,
+  "end": 30.8,
+  "seconds": 4.62,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Should Gulf governments block AI agents from public portals for now?"
+ }
+]

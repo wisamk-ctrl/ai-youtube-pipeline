@@ -1,0 +1,22 @@
+[
+  {
+    "source": "Gulf Coast News and Weather",
+    "source_type": "rss",
+    "title": "DoorDash says customer data exposed in AI-assisted breach",
+    "summary": "DoorDash revealed Thursday that apparent hackers recently used “AI tools” to access customer data, including home addresses and contact details, of its users across the U.S., Canada, Australia and New Zealand. Video above: How to protect yourself against cyber outages Disclosure of the breach comes a day after the world’s biggest technology companies called for organizations to adopt a more advanced form of encryption as AI advancements expose cybersecurity vulnerabilities worldwide. In a help page on its website, the delivery platform said it discovered the breach in November. “We shut down the unauthorized access, launched an investigation, and quickly patched the affected systems,” it said. No passwords or payment details were accessed, and affected customers were notified, the company said. It did not say how many customers were impacted. “The vast majority of information impacted was contact information, such as names, email addresses, phone numbers, and delivery addresses or drop-off locations,” DoorDash said. It also said it found no evidence to identify the “unauthorized actors” or their motive. DoorDash said it is coordinating with law enforcement and has engaged an independent cybersecurity firm “to help us with our response and support us as we further secure our systems.” “AI is changing how attacks happen,” DoorDash said. “We were already using AI to find and fix vulnerabilities, and we’re expanding that work and applying lessons from this incident to help make our systems more secure.” The notice to customers came just hours after a rare, unified statement was released late Wednesday in which Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle said they “strongly support” guidance issued this week by the U.S. government urging organizations to immediately begin adopting advanced encryption algorithms to protect their digital systems and information. The National Security Agency warned that advancements in AI models threaten to break today’s cryptography, the complex math problems used to protect information. It said frontier AI companies engaged with the U.S. government to “disclose recent discoveries that impact the security of some cryptographic systems currently in use” and urged organizations to “immediately accelerate the transition to post-quantum cryptography” – a new generation of encryption designed to withstand cyber attacks from quantum computers.",
+    "url": "https://www.gulfcoastnewsnow.com/article/doordash-ai-tools-breach-customer-data/74610761",
+    "published": "2026-12-04T11:23:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "id": "a9ec0641b1"
+  }
+]

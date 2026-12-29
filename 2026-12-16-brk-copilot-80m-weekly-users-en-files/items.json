@@ -1,0 +1,62 @@
+[
+  {
+    "source": "AI Weekly",
+    "source_type": "rss",
+    "title": "Microsoft's Copilot Doubles to 80M Weekly Commercial Users",
+    "summary": "Microsoft's Copilot has crossed 80 million weekly commercial users across paid and free tiers, more than double the figure from a year ago, Bloomberg reported on Tuesday. The number came from an internal staff meeting led by Copilot Executive Vice President Jacob Andreou, according to the report. The figure does work in context. As of June, Microsoft said Copilot had more than 30 million paid users, a small portion of the more than 450 million corporate users of its office tools. The 80 million weekly active count, by contrast, blends paid and free usage, and it lands after Microsoft migrated 170 million people from the consumer version of Copilot into a new unified system that combines the consumer and business AI assistants. Per Bloomberg, Andreou also told staff that \"user retention and Copilot's quality of responses have also gotten better.\" This is our 91st tracked Microsoft alert in the last 90 days, and it lands the same day Google made its Gemini Computer Use agent free across four large markets. Copilot competes with OpenAI's ChatGPT and Anthropic's Claude. The source here is a single internal meeting, not an earnings disclosure, and the 80M count is not broken out between paid seats and migrated consumer users. Original headline: Microsoft Says Copilot Has Crossed 80M Weekly Commercial Users, More Than Double a Year Ago",
+    "url": "https://aiweekly.co/alerts/microsofts-copilot-doubles-to-80m-weekly-commercial-users",
+    "published": "2026-12-15T21:26:59+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "Google DeepMind",
+      "Microsoft Copilot",
+      "OpenAI"
+    ],
+    "id": "c99937032d"
+  },
+  {
+    "source": "Quartz",
+    "source_type": "rss",
+    "title": "Microsoft's Copilot tops 80 million commercial weekly users, doubling",
+    "summary": "Microsoft $MSFT 's Copilot AI assistant counts more than 80 million business customers who use it each week, up from less than half that number a year earlier, according to Bloomberg . Executive Vice President Jacob Andreou shared the figure with employees at an internal meeting on Tuesday, Bloomberg said, citing sources with knowledge of his comments who spoke on condition of anonymity since the session was not open to the public.",
+    "url": "https://qz.com/microsoft-copilot-80-million-weekly-users-121626",
+    "published": "2026-12-16T13:26:35+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Microsoft Copilot"
+    ],
+    "id": "7e05336ccf"
+  },
+  {
+    "source": "Stocktwits",
+    "source_type": "rss",
+    "title": "Microsoft’s Copilot AI Reportedly Hits 80M Weekly Users",
+    "summary": "Microsoft’s Copilot AI Reportedly Hits 80M Weekly Users Stocktwits",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOdlFvci1UekZiOTlwNzJnbWlhZTRJanJybTU2cmg4MUJUMTdGQldrbVdkclowRkRRQzZ5WE1sZDhIREVZdWZkNGRrMjVlWFRNQkNXYUZjNnBwdVp4NmZDYkxwWldwUTkzWjlfbUFWS1c1bG9JZHFSZjZKOHVRTFFzRWNocmpwRFVTdlJWakFhcEQtZ002N2JtR2pfdnh2ZXYyTmZhckozMkhHMmNZN0QyZlRiekhVdjBybkZOUQ?oc=5",
+    "published": "2026-12-15T20:39:37+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Microsoft Copilot"
+    ],
+    "id": "bb1db71c3e"
+  }
+]

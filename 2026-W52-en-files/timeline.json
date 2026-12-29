@@ -1,0 +1,53 @@
+{
+  "sections": [
+    {
+      "title": "Opening",
+      "start": 0.0
+    },
+    {
+      "title": "Story One: The Chip Tracking Law",
+      "start": 40.06
+    },
+    {
+      "title": "Story Two: New Models and Restrictions",
+      "start": 202.58
+    },
+    {
+      "title": "Story Three: HUMAIN's Campus",
+      "start": 386.66
+    },
+    {
+      "title": "Story Four: Oversight of AI Agents",
+      "start": 474.92
+    },
+    {
+      "title": "Story Five: AI Funding in Saudi Arabia",
+      "start": 600.86
+    },
+    {
+      "title": "Story Six: Altman and a Regulator",
+      "start": 641.8
+    },
+    {
+      "title": "Story Seven: AI for Oil Wells",
+      "start": 677.08
+    },
+    {
+      "title": "The Week in Review",
+      "start": 729.74
+    },
+    {
+      "title": "Closing",
+      "start": 778.4
+    }
+  ],
+  "sting": {
+    "at": 34.426,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 786.57,
+    "seconds": 15.0
+  },
+  "duration": 801.57
+}

@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-19-brk-anthropic-blocks-ai-research-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Anthropic will block pretraining research in its next Opus model. Co-founder Sam McCandlish announced it Friday, expecting it to be unpopular. He says financial models or fraud prevention tools should not be blocked. But he admits the blocks may flag some work by mistake. His reason: research could find compute multipliers, doing the same work with fewer chips. Critics on social media accuse Anthropic of anti-competitive behavior, TechCrunch reports. Would your team keep building on Claude after these blocks?"
+    }
+  ]
+}

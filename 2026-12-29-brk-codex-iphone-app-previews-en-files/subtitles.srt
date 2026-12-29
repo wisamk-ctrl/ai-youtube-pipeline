@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:04,910
+OpenAI's Codex now previews iPhone apps without a Mac
+
+2
+00:00:04,960 --> 00:00:08,830
+Users describe an app in ChatGPT and test it live
+
+3
+00:00:08,880 --> 00:00:12,270
+It reaches ChatGPT Plus, Pro and Business users
+
+4
+00:00:12,320 --> 00:00:14,590
+with Codex Cloud access
+
+5
+00:00:14,640 --> 00:00:17,250
+In OpenAI's demo, Codex adds a flip button
+
+6
+00:00:17,300 --> 00:00:18,570
+to a game
+
+7
+00:00:18,620 --> 00:00:21,430
+Users can ask Codex to move that button
+
+8
+00:00:21,480 --> 00:00:23,450
+Previews run in a browser, supporting part
+
+9
+00:00:23,500 --> 00:00:25,610
+of Apple's SwiftUI
+
+10
+00:00:25,660 --> 00:00:28,290
+Installing on an iPhone still needs a Mac with Xcode
+
+11
+00:00:28,340 --> 00:00:31,410
+Phone or laptop: where would your Gulf team
+
+12
+00:00:31,460 --> 00:00:32,290
+prototype apps?

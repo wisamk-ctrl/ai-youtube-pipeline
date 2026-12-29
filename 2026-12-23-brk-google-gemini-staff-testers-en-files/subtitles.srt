@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:05,570
+Google turns 100,000 engineers into daily Gemini testers
+
+2
+00:00:05,620 --> 00:00:08,290
+Melvin Johnson, who leads Gemini post-training
+
+3
+00:00:08,340 --> 00:00:09,680
+revealed the rebuild
+
+4
+00:00:09,730 --> 00:00:12,190
+Post-training decides if a model is useful
+
+5
+00:00:12,240 --> 00:00:13,570
+the report says
+
+6
+00:00:13,620 --> 00:00:15,750
+"We had to rebuild the entire post-training
+
+7
+00:00:15,800 --> 00:00:17,590
+stack," Johnson said
+
+8
+00:00:17,640 --> 00:00:20,910
+Every day, 100,000 employees flag issues that
+
+9
+00:00:20,960 --> 00:00:22,810
+feed straight into training
+
+10
+00:00:22,860 --> 00:00:26,690
+OpenAI leans more on contracted labelers, the report says
+
+11
+00:00:26,740 --> 00:00:29,470
+Your own staff or outside labelers: who would
+
+12
+00:00:29,520 --> 00:00:30,530
+test your team's AI?

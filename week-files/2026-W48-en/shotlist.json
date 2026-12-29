@@ -1,0 +1,16 @@
+{
+  "face_share": 0.026,
+  "shots": 134,
+  "kinds": {
+    "source": 14,
+    "number": 9,
+    "title": 16,
+    "stock": 83,
+    "photo": 9,
+    "generated": 0
+  },
+  "corner": 0,
+  "warnings": [
+    "17 digital shots in a row before a real one (aim for no more than 2)"
+  ]
+}

@@ -1,0 +1,85 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Blackboard headquarters",
+  "start": 0.0,
+  "end": 6.32,
+  "seconds": 6.32,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "570cc47ce0c5bdadab83023e.mp4",
+  "line": "Blackboard takes its learning platform offline worldwide after security incident"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "trainees at laptops from behind, glowing agent graph above desks",
+  "start": 6.32,
+  "end": 11.74,
+  "seconds": 5.42,
+  "notes": [
+   "our own library clip «trainees at laptops from behind, glowing agent graph above desks»"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Thousands of Belgian students lost course material before exams, VRT NWS reports"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "980 | institutions use Blackboard, company says",
+  "start": 11.74,
+  "end": 16.8,
+  "seconds": 5.06,
+  "notes": [],
+  "asset": "f992edf948ae9a0101ddd558.mp4",
+  "line": "Over 980 institutions in over 70 countries use it, Blackboard says"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "log rows scrolling on a server-room monitor, one row gold",
+  "start": 16.8,
+  "end": 20.56,
+  "seconds": 3.76,
+  "notes": [
+   "our own library clip «log rows scrolling on a server-room monitor, one row gold»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Blackboard calls it a precaution and has not confirmed a hack"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "worn steel padlock, brass key in it, spare key swaying, cage gate",
+  "start": 20.56,
+  "end": 26.51,
+  "seconds": 5.95,
+  "notes": [
+   "absorbed a 2.8s visual shot",
+   "our own library clip «worn steel padlock, brass key in it, spare key swaying, cage gate»"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "It names no attacker and gives no return time The University of Antwerp may delay its exams"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 26.51,
+  "end": 31.1,
+  "seconds": 4.59,
+  "notes": [
+   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Gulf businesses, would your team have a backup if your platform went dark?"
+ }
+]

@@ -1,0 +1,96 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "17 مليار دولار | إيرادات أنثروبيك في الربع الثالث",
+  "start": 0.0,
+  "end": 8.28,
+  "seconds": 8.28,
+  "notes": [],
+  "asset": "737141905b7461e0c1e51ce5.mp4",
+  "line": "إيرادات شركة أنثروبيك (Anthropic) بالربع التالت زادت اتناعش ضعف، ووصلت لسبعتاش مليار دولار حسب موقع ذا موتلي فول (The Motley Fool)"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 8.28,
+  "end": 13.76,
+  "seconds": 5.48,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "2e884222cd01414424732f08.mp4",
+  "line": "بس المقال بيقول إنّه نموّها من ربع للربع اللي بعده تباطأ بشكل كبير"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "SpaceX headquarters",
+  "start": 13.76,
+  "end": 24.36,
+  "seconds": 10.6,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "461cdf2e45aae8fcf6154b4d.mp4",
+  "line": "وشركة سبيس إكس (SpaceX)، اللي اشترت شركة إكس إيه آي (xAI)، إيراداتها من الذكاء الاصطناعي زادت تمنمية وتلاتين بالمية، ووصلت لسبعة فاصلة ستة وخمسين مليار دولار"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 24.36,
+  "end": 29.36,
+  "seconds": 5.0,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "هلّأ الذكاء الاصطناعي صار أكتر من نُص إيرادات سبيس إكس بالربع"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 29.36,
+  "end": 34.68,
+  "seconds": 5.32,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "والشركتين من بين أكبر عشر شركات مدرجة بالبورصة بالعالم، حسب المقال"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "نتائج أنثروبيك للربع الرابع قادمة",
+  "start": 34.68,
+  "end": 39.52,
+  "seconds": 4.84,
+  "notes": [],
+  "asset": "0fc03e1a0f63366d1b074a3e.mp4",
+  "line": "ونتائج أنثروبيك للربع الرابع متوقّعة بكانون التاني أو شباط"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 39.52,
+  "end": 45.77,
+  "seconds": 6.25,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "طيب، بعد هالخبر، أنثروبيك ولا إكس إيه آي: على أي وحدة فيهم رح يبني فريقك بالخليج؟"
+ }
+]

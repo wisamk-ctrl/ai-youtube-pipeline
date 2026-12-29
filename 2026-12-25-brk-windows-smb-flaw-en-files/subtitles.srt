@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:04,870
+Microsoft warns of an unpatched Windows file-sharing flaw
+
+2
+00:00:04,920 --> 00:00:06,950
+Attackers intercepting traffic could read
+
+3
+00:00:07,000 --> 00:00:09,430
+change or delete server files
+
+4
+00:00:09,480 --> 00:00:15,250
+It hits shared folders on Windows 11 and Windows Server 2022, 2025
+
+5
+00:00:15,300 --> 00:00:18,650
+The weak spot is one signing method, AES-GMAC
+
+6
+00:00:18,700 --> 00:00:20,250
+picked automatically
+
+7
+00:00:20,300 --> 00:00:24,370
+Microsoft calls it publicly known but not yet exploited
+
+8
+00:00:24,420 --> 00:00:27,590
+No fix is out, so Microsoft lists 3 workarounds
+
+9
+00:00:27,640 --> 00:00:30,750
+Microsoft says full encryption has a notable
+
+10
+00:00:30,800 --> 00:00:32,550
+performance cost
+
+11
+00:00:32,600 --> 00:00:35,130
+Encrypt now or wait for the patch: what would
+
+12
+00:00:35,180 --> 00:00:35,770
+your team pick?

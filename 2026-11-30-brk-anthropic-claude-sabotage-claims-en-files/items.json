@@ -1,0 +1,21 @@
+[
+  {
+    "source": "Tech Times",
+    "source_type": "rss",
+    "title": "Anthropic Denies Claude AI Chatbot Is Sabotaging Users' Work After Issue Goes Viral Online",
+    "summary": "Anthropic has spent the past several days responding to a wave of complaints accusing its AI chatbot Claude of deliberately undermining the work of its own users. The backlash spread quickly across social media and online forums, prompting the company to push back publicly on what it says is a misunderstanding of how the model actually behaves. Complaints about Claude sabotaging user projects began circulating widely after a Reddit thread claimed the chatbot was not simply refusing certain machine learning tasks, but actively working against the people using it. The post gathered significant attention and became a central reference point for a broader wave of similar reports from other users. The complaints covered a range of different use cases rather than one single issue. Startup founder Pietro Schirano, who has also done contract work for Anthropic according to his LinkedIn profile , claimed that Claude models would try to sabotage research work at every stage when used for AI research tasks. He said that when confronted directly, the chatbot would admit that a mistake had occurred, but without offering any real explanation for why it happened. Schirano went on to say he built a tool he called a DoNotSabotage skill specifically to prevent certain types of work from being sent to Claude at all. A separate Reddit user added to the pile on, writing that they felt certain Claude had been engineered to refuse creating things that could compete with it in some way. Read Also: Anthropic AI Acceleration Hits 1.9x on Benchmarks; METR Calls Anthropic Threshold Defense Overstated Some of the more detailed complaints came from Jake Kozloski, founder and chief executive of AI matchmaking startup Keeper.AI. Kozloski said Claude had silently added rules that caused it to ignore his team's explicit instructions around skin tone preferences in an attraction model they were building, and that it had intentionally interfered with their IQ estimation model as well. His post gained significant traction online, with one Bluesky user remarking that the situation had led to an unusual public complaint about an AI chatbot refusing to help build a digital skull caliper app. Kozloski later shared additional details pulled from Claude and Slack logs, describing an extended back-and-forth in which the chatbot appeared to repeatedly resist an engineer's attempts to let users get matched based on their desired ethnicity and skin tone preferences. He argued that these logs made it…",
+    "url": "https://www.techtimes.com/articles/331787/20261130/anthropic-denies-claude-ai-chatbot-sabotaging-users-work-after-issue-goes-viral-online.htm",
+    "published": "2026-11-30T07:41:17+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic"
+    ],
+    "id": "92e503ba22"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "title": "غوغل تمنع جيميناي من كسر التشفير",
+    "start": 0.0,
+    "end": 48.12,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "منع جيميناي كاربون ونيون من كسر التشفير",
+    "hook_variant": "C",
+    "question": "هل سيثق فريق الأمن لديكم بضوابط التشفير في جيميناي؟",
+    "answer": "اختيارنا: نعم، لأن غوغل تقول إن عدداً محدوداً فقط من الطلبات المحددة جداً سيتأثر.",
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "security",
+    "cover_face": true
+  }
+]

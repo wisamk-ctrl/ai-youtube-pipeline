@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:04,730
+OpenAI says its AI helped find two critical PHP flaws
+
+2
+00:00:04,780 --> 00:00:07,750
+PHP is estimated to power nearly 70% of the internet
+
+3
+00:00:07,800 --> 00:00:10,590
+The flaws are rated 9.2 out of 10 for danger
+
+4
+00:00:10,640 --> 00:00:13,470
+Experts say attackers could use them to take over servers
+
+5
+00:00:13,520 --> 00:00:16,350
+PHP released fixes Wednesday; US agency CISA
+
+6
+00:00:16,400 --> 00:00:18,190
+urges immediate patching
+
+7
+00:00:18,240 --> 00:00:20,830
+CISA says it has not seen the flaws exploited yet
+
+8
+00:00:20,880 --> 00:00:24,050
+OpenAI calls it a new phase for AI-found bugs
+
+9
+00:00:24,100 --> 00:00:26,730
+Would your company let AI hunt for its security bugs?

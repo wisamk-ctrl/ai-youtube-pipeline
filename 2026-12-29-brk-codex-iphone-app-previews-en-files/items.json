@@ -1,0 +1,97 @@
+[
+  {
+    "source": "Webrazzi",
+    "source_type": "rss",
+    "title": "OpenAI, iPhone üzerinden uygulama geliştirmeyi sağlayan özelliği Codex'e ekledi",
+    "summary": "OpenAI , Codex Cloud 'a iPhone ve iPad uygulamaları için canlı ön izleme özelliği getirdi. Yeni özellikle birlikte kullanıcılar, Mac bilgisayara ihtiyaç duymadan iPhone'larındaki ChatGPT üzerinden geliştirmek istedikleri uygulamayı tarif edebiliyor, oluşturulan uygulamayı deneyebiliyor ve sohbet üzerinden değişiklik talep edebiliyor. OpenAI, geçtiğimiz mayıs ayında Codex'i ChatGPT'nin iPhone uygulamasına taşımıştı . Bu sayede kullanıcılar telefonlarından Mac için Codex'te görev başlatabiliyor ve geliştirme sürecini takip edebiliyordu. Codex Cloud ile birlikte ise uygulamanın canlı önizlemesi doğrudan sohbet ekranında görüntülenebiliyor. Codex'in yaptığı değişiklikler de ön izlemeye yansıyor. OpenAI'ın paylaştığı örnekte, Powderline adlı snowboard oyununa takla hareketi eklenmesi isteniyor. Codex, oyunun kodunu düzenleyerek yeni bir Flip butonu oluşturuyor. Kullanıcı, oyundaki karakteri rampadan yukarı çıkarıp havadayken bu butona dokunarak hareketi deneyebiliyor. Butonun konumunu değiştirmek de yine Codex'ten istenebiliyor. Ancak yeni özellik, uygulamanın doğrudan iPhone'a yüklenmesini sağlamıyor. Ön izlemeler tarayıcı üzerinden çalışıyor ve Apple'ın SwiftUI teknolojisinin belirli bir bölümünü destekliyor. Uygulamayı derlemek, imzalamak ve iPhone'a yüklemek için hala Xcode yüklü bir Mac bilgisayar gerekiyor. OpenAI, yeni ön izleme özelliğini Codex Cloud erişimine sahip ChatGPT Plus, Pro ve Business kullanıcılarına sunuyor. Kullanıcılar, iPhone'daki ChatGPT uygulamasında Codex'i açıp bir bulut ortamı seçerek geliştirmek istedikleri uygulamayı tarif edebiliyor.",
+    "url": "https://webrazzi.com/2026/12/29/openai-iphone-uzerinden-uygulama-gelistirmeyi-saglayan-ozelligi-codex-e-ekledi/",
+    "published": "2026-12-29T08:00:00+00:00",
+    "author": "Candeğer Muradoğlu",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "9ca932d7d8"
+  },
+  {
+    "source": "SiliconANGLE",
+    "source_type": "rss",
+    "title": "OpenAI’s Codex Cloud adds support for live app previews on iPhones and iPads",
+    "summary": "OpenAI’s Codex Cloud adds support for live app previews on iPhones and iPads SiliconANGLE",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONGN3dzFUR0VWbXVta2tiWXN0SmRsdHlMaWE5NXo3U3g3TVlEMnRwOXhvYlJmWk5lWURyQldfZWJOdWlrOXJqREtLSE9WVm9PRFB6QlVUUjZwODc4aUhtZjZuaVI2a2N5dGF4N09DQ250aGZNWlY4Sm5WdS1iMm1mSzJNZW8wYkVIbDQ0aEFad2tRVXpQWnBPSVIwQXhuSkczemlMSVVBaFU1bmdLeUx0REtn?oc=5",
+    "published": "2026-12-29T04:10:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "8b0f3ca538"
+  },
+  {
+    "source": "Kingy AI",
+    "source_type": "rss",
+    "title": "OpenAI’s Codex Cloud Lets You Prototype iPhone Apps Right From Your Phone",
+    "summary": "OpenAI’s Codex Cloud Lets You Prototype iPhone Apps Right From Your Phone Kingy AI",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1JTTJoZFVtRDVZalZlMVpCejdYOUlTNVo4dkh1S2w2am45bnAzY2hxc0hQb1JjRkVlUzFLLXVOYWlZaXlxS3FUXzlaMVNySU9EYmNNZmZlbDFZUktIb29mcjR2SnluZUVKUnc?oc=5",
+    "published": "2026-12-29T04:45:18+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "38e0485539"
+  },
+  {
+    "source": "MLQ.ai",
+    "source_type": "rss",
+    "title": "OpenAI adds live iPhone and iPad app previews to Codex Cloud",
+    "summary": "OpenAI adds live iPhone and iPad app previews to Codex Cloud MLQ.ai",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNWUtVaGJrWEVWdjVlaG50WGYxejFmQ2huUG1TY0ZhVXk5TXJhR2hlajEtSGdsNGtMbE5ySTZWRHBkWjZDMGtvaTcyc0Qxa2JHUDhURklYRF8xRk9xYUgzdXdPSXBjd2UzV1c1YzV2LVZGX3M0NW0wOF9OMzQwdHM0cC1oUWxHUHJJaFhNeDQyWVBTRHY4WVpCX0JXUDIydEx2X2Y0?oc=5",
+    "published": "2026-12-28T19:25:39+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "d8fc73c55e"
+  },
+  {
+    "source": "WeRSM",
+    "source_type": "rss",
+    "title": "OpenAI Brings Codex Cloud iPhone App Previews to Mobile",
+    "summary": "OpenAI Brings Codex Cloud iPhone App Previews to Mobile WeRSM",
+    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1fN0U1SWJJbi1OOHUzRFFuSGFDZGlCWnFjdzNUZU9UTmszdHNDYUFTN1p1ZG1lTTZXeGs1aVVLWnJGTW1XTEloS1FYb3ktcDBacDNvRTJpMndrS0dkRVZ3UHVDUVN6bF9v?oc=5",
+    "published": "2026-12-28T23:31:37+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "2dceed1c5f"
+  }
+]

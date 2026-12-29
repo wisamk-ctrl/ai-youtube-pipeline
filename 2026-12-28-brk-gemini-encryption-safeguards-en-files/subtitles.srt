@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:04,250
+Google DeepMind blocks Gemini from breaking encryption
+
+2
+00:00:04,300 --> 00:00:05,970
+Safeguards are rolling out on Gemini Carbon
+
+3
+00:00:06,020 --> 00:00:08,290
+and Neon, Reuters reports
+
+4
+00:00:08,340 --> 00:00:11,370
+Such encryption protects banking, private messages
+
+5
+00:00:11,420 --> 00:00:13,070
+and software updates
+
+6
+00:00:13,120 --> 00:00:15,510
+The company says AI is rapidly accelerating
+
+7
+00:00:15,560 --> 00:00:17,330
+the risk of breaking it
+
+8
+00:00:17,380 --> 00:00:19,830
+Its policy will explicitly prohibit undermining
+
+9
+00:00:19,880 --> 00:00:21,830
+cryptographic security
+
+10
+00:00:21,880 --> 00:00:23,950
+Defenders can still use Gemini to port code
+
+11
+00:00:24,000 --> 00:00:26,210
+to post-quantum cryptography
+
+12
+00:00:26,260 --> 00:00:29,140
+Google admits it may occasionally block legitimate requests
+
+13
+00:00:29,190 --> 00:00:32,610
+Gulf security teams: would yours trust Gemini's
+
+14
+00:00:32,660 --> 00:00:34,410
+encryption guardrails, yes or no?

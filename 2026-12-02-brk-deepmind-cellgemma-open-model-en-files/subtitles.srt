@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:02,750
+Google DeepMind just released CellGemma, an
+
+2
+00:00:02,800 --> 00:00:04,010
+open AI model
+
+3
+00:00:04,060 --> 00:00:06,030
+It predicts how human cells respond to drugs
+
+4
+00:00:06,080 --> 00:00:07,190
+and gene edits
+
+5
+00:00:07,240 --> 00:00:09,630
+It has 4.5 billion effective parameters and
+
+6
+00:00:09,680 --> 00:00:11,410
+runs on one GPU
+
+7
+00:00:11,460 --> 00:00:14,110
+Weights are free on Hugging Face under Apache 2.0
+
+8
+00:00:14,160 --> 00:00:17,870
+Its virtual screens covered 19,880 genes and
+
+9
+00:00:17,920 --> 00:00:19,290
+15,000 compounds
+
+10
+00:00:19,340 --> 00:00:22,320
+But the preprint shows not every ranked drug worked
+
+11
+00:00:22,370 --> 00:00:27,190
+Top-ranked drug NVP-BHG712 boosted CAR T killing
+
+12
+00:00:27,240 --> 00:00:28,470
+of thyroid cancer cells
+
+13
+00:00:28,520 --> 00:00:31,590
+Would Gulf research teams trust an open model like this?

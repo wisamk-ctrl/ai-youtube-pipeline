@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Claude Code's New Data Default",
+    "start": 0.0,
+    "end": 35.72,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "Claude Code default: retention unless zero-retention confirmed",
+    "hook_variant": "A",
+    "question": "Does your team check retention terms before accepting new model defaults?",
+    "answer": "Our pick: yes, because Claude Code's new default Opus requires data retention unless zero retention is confirmed.",
+    "hashtags": [
+      "#ClaudeCode",
+      "#Anthropic",
+      "#DataRetention"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
+  }
+]

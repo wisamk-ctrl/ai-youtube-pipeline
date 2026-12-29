@@ -1,0 +1,37 @@
+{
+  "sections": [
+    {
+      "title": "Exposure is not unemployment",
+      "start": 0.0
+    },
+    {
+      "title": "What changes first",
+      "start": 148.62
+    },
+    {
+      "title": "The Gulf starts from high adoption",
+      "start": 335.92
+    },
+    {
+      "title": "Who is most exposed",
+      "start": 435.98
+    },
+    {
+      "title": "The skilling race and what to ask",
+      "start": 521.8
+    },
+    {
+      "title": "The bottom line",
+      "start": 653.1
+    }
+  ],
+  "sting": {
+    "at": 24.585,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 713.26,
+    "seconds": 15.0
+  },
+  "duration": 728.26
+}

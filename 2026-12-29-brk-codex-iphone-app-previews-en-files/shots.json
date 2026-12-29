@@ -1,0 +1,88 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 0.0,
+  "end": 4.96,
+  "seconds": 4.96,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "30f7b28176da59985ba5a800.mp4",
+  "line": "OpenAI's Codex now previews iPhone apps without a Mac"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro across phone glass, chat text, black gold pen",
+  "start": 4.96,
+  "end": 8.88,
+  "seconds": 3.92,
+  "notes": [
+   "our own library clip «macro across phone glass, chat text, black gold pen»"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Users describe an app in ChatGPT and test it live"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 8.88,
+  "end": 14.64,
+  "seconds": 5.76,
+  "notes": [
+   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "It reaches ChatGPT Plus, Pro and Business users with Codex Cloud access"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "close-up of code on a monitor, one line marked gold",
+  "start": 14.64,
+  "end": 21.48,
+  "seconds": 6.84,
+  "notes": [
+   "absorbed a 2.9s visual shot",
+   "our own library clip «close-up of code on a monitor, one line marked gold»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "In OpenAI's demo, Codex adds a flip button to a game Users can ask Codex to move that button"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Apple headquarters",
+  "start": 21.48,
+  "end": 28.34,
+  "seconds": 6.86,
+  "notes": [
+   "absorbed a 2.7s visual shot",
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "3a65c1434353f449b6961185.mp4",
+  "line": "Previews run in a browser, supporting part of Apple's SwiftUI Installing on an iPhone still needs a Mac with Xcode"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+  "start": 28.34,
+  "end": 32.83,
+  "seconds": 4.49,
+  "notes": [
+   "our own library clip «engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Phone or laptop: where would your Gulf team prototype apps?"
+ }
+]

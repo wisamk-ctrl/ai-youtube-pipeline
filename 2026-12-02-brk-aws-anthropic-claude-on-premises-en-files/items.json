@@ -1,0 +1,29 @@
+[
+  {
+    "id": "6d582ac6e0",
+    "source": "About Amazon (official)",
+    "source_type": "official",
+    "title": "AWS and Anthropic extend partnership to help even more organizations expand their use of AI",
+    "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+    "summary": "For the first time, Claude models are available on-premises in AWS AI Factories, through Amazon Bedrock. AWS deploys and operates AWS AI Factories inside a customer's data center; customers provide the physical space and power. AWS Nitro v7 provides Zero Operator Access; Amazon Bedrock enforces restrictions designed to prevent anyone, including AWS operators and model providers, from accessing customer data. Akbank (Türkiye), Forlex (Brazil) and Petrobras (Brazil) are among the organizations looking to bring Claude on-premises with AWS AI Factories. Claude Managed Agents for Amazon Bedrock is available today in preview.",
+    "published": "2026-12-02T14:00:05Z"
+  },
+  {
+    "id": "b8d920698c",
+    "source": "TechCrunch",
+    "source_type": "official",
+    "title": "AWS is making Anthropic Claude available on-premises for the first time",
+    "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
+    "summary": "Enterprise customers will be able to run Claude in their own data centers for the first time, through AWS AI Factories and Bedrock. Customers provide the power and data center space; Amazon provides and manages the rest. Nitro v7 isolates workloads so the model provider and AWS cannot access the enterprise's data.",
+    "published": "2026-12-02T14:00:00Z"
+  },
+  {
+    "id": "ce4928c297",
+    "source": "OpenAI (official)",
+    "source_type": "official",
+    "title": "OpenAI and AWS expand partnership at re:Invent",
+    "url": "https://openai.com/index/openai-aws-reinvent-2026/",
+    "summary": "December 1, 2026. We're also bringing OpenAI models to customers' own data centers through Amazon Bedrock via AWS AI Factories. AWS deploys and operates the dedicated infrastructure, with inference processed within the customer's security perimeter.",
+    "published": "2026-12-01T00:00:00Z"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-29-brk-codex-iphone-app-previews-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "OpenAI's Codex now previews iPhone apps without a Mac. Users describe an app in ChatGPT and test it live. It reaches ChatGPT Plus, Pro and Business users with Codex Cloud access. In OpenAI's demo, Codex adds a flip button to a game. Users can ask Codex to move that button. Previews run in a browser, supporting part of Apple's SwiftUI. Installing on an iPhone still needs a Mac with Xcode. Phone or laptop: where would your Gulf team prototype apps?"
+    }
+  ]
+}

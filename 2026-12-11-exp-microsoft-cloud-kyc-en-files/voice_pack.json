@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-11-exp-microsoft-cloud-kyc-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Microsoft wants cloud compute checked like a bank account. Tom's Hardware reports it wants banking-style Know Your Customer checks for compute. In plain words: know who rents the power behind AI. Microsoft also wants governments able to halt frontier AI releases. Its president urges mandatory safety testing for advanced models, Khaleej Times reports. The company says AI will not save itself. Should Gulf cloud providers vet who rents their AI compute?"
+    }
+  ]
+}

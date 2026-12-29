@@ -1,0 +1,967 @@
+1
+00:00:00,000 --> 00:00:03,710
+In late 2025, HUMAIN, Saudi Arabia's national
+
+2
+00:00:03,760 --> 00:00:06,810
+AI company, said its NVIDIA project would include
+
+3
+00:00:06,860 --> 00:00:09,010
+about 600,000 chips
+
+4
+00:00:09,060 --> 00:00:12,530
+US approvals so far cover up to 35,000
+
+5
+00:00:12,580 --> 00:00:14,270
+So how much is actually plugged in?
+
+6
+00:00:14,320 --> 00:00:16,590
+By the end, you'll know how to tell
+
+7
+00:00:16,640 --> 00:00:18,930
+Hi everyone, welcome to AI This Week
+
+8
+00:00:18,980 --> 00:00:20,170
+I'm Wissam Kishek
+
+9
+00:00:20,220 --> 00:00:22,590
+I've spent 25 years in enterprise software
+
+10
+00:00:22,640 --> 00:00:25,590
+across the Middle East, Türkiye and Africa
+
+11
+00:00:25,640 --> 00:00:28,290
+Start with how the kingdom got here: five years
+
+12
+00:00:28,340 --> 00:00:31,030
+from a strategy document to a national company
+
+13
+00:00:31,080 --> 00:00:33,750
+The first building block is SDAIA, the Saudi Data
+
+14
+00:00:33,800 --> 00:00:35,310
+and AI Authority
+
+15
+00:00:35,360 --> 00:00:37,670
+It was set up by Royal Order and reports directly
+
+16
+00:00:37,720 --> 00:00:38,870
+to the Prime Minister
+
+17
+00:00:38,920 --> 00:00:41,730
+Its research arm, the National Center for AI
+
+18
+00:00:41,780 --> 00:00:45,390
+known as NCAI, built the kingdom's Arabic model
+
+19
+00:00:45,440 --> 00:00:46,730
+More on that later
+
+20
+00:00:46,780 --> 00:00:49,510
+In July 2020, the National Strategy for Data
+
+21
+00:00:49,560 --> 00:00:50,610
+and AI was approved
+
+22
+00:00:50,660 --> 00:00:52,990
+It was unveiled that October, at the first
+
+23
+00:00:53,040 --> 00:00:55,150
+Global AI Summit in Riyadh
+
+24
+00:00:55,200 --> 00:00:57,850
+According to SDAIA, its 2030 targets include
+
+25
+00:00:57,900 --> 00:01:00,890
+a place among the top 15 AI countries
+
+26
+00:01:00,940 --> 00:01:03,650
+They also include more than 20,000 data and
+
+27
+00:01:03,700 --> 00:01:04,710
+AI specialists
+
+28
+00:01:04,760 --> 00:01:08,730
+SDAIA cites about 75 billion riyals of investment
+
+29
+00:01:08,780 --> 00:01:11,570
+It also targets over 300 startups
+
+30
+00:01:11,620 --> 00:01:14,800
+Its priority sectors are education, government
+
+31
+00:01:14,850 --> 00:01:16,630
+healthcare, energy and mobility
+
+32
+00:01:16,680 --> 00:01:19,170
+Then came Arabic AI
+
+33
+00:01:19,220 --> 00:01:22,970
+NCAI developed ALLaM, a family of large language models
+
+34
+00:01:23,020 --> 00:01:24,850
+A large language model is software trained
+
+35
+00:01:24,900 --> 00:01:28,190
+on huge amounts of text, so it can read and write
+
+36
+00:01:28,240 --> 00:01:31,770
+The ALLaM research paper went public in July 2024
+
+37
+00:01:31,820 --> 00:01:36,570
+Then, on May 12, 2025, Saudi Arabia announced HUMAIN
+
+38
+00:01:36,620 --> 00:01:39,950
+It was launched under the Public Investment Fund, or PIF
+
+39
+00:01:40,000 --> 00:01:42,190
+The fund says HUMAIN's job is to build the
+
+40
+00:01:42,240 --> 00:01:46,310
+entire AI stack: data centres, cloud infrastructure
+
+41
+00:01:46,360 --> 00:01:48,110
+models and applications
+
+42
+00:01:48,160 --> 00:01:51,310
+At launch, Tareq Amin was named chief executive
+
+43
+00:01:51,360 --> 00:01:54,270
+Amin's ambition, as he told CNBC: "We want
+
+44
+00:01:54,320 --> 00:01:56,550
+to be the third-largest AI provider in the
+
+45
+00:01:56,600 --> 00:02:00,210
+world, behind the United States and China." Next
+
+46
+00:02:00,260 --> 00:02:02,590
+the partners, and the gap between chips announced
+
+47
+00:02:02,640 --> 00:02:04,210
+and chips approved
+
+48
+00:02:04,260 --> 00:02:06,050
+First, two terms
+
+49
+00:02:06,100 --> 00:02:07,750
+A GPU is a graphics chip
+
+50
+00:02:07,800 --> 00:02:10,490
+It does the heavy maths that trains and runs AI
+
+51
+00:02:10,540 --> 00:02:13,630
+Data centre size is measured in power
+
+52
+00:02:13,680 --> 00:02:15,890
+A megawatt is a million watts
+
+53
+00:02:15,940 --> 00:02:18,430
+A gigawatt is a thousand megawatts
+
+54
+00:02:18,480 --> 00:02:21,830
+In May 2025, NVIDIA and HUMAIN announced AI
+
+55
+00:02:21,880 --> 00:02:24,610
+factories of up to 500 megawatts
+
+56
+00:02:24,660 --> 00:02:27,350
+An AI factory is NVIDIA's name for a data centre
+
+57
+00:02:27,400 --> 00:02:28,970
+built to run AI
+
+58
+00:02:29,020 --> 00:02:31,050
+They would run on several hundred thousand
+
+59
+00:02:31,100 --> 00:02:33,610
+NVIDIA GPUs over five years
+
+60
+00:02:33,660 --> 00:02:36,697
+The first phase is a supercomputer with 18,000
+
+61
+00:02:36,747 --> 00:02:40,910
+GB300 chips, NVIDIA's high-end AI processors
+
+62
+00:02:40,960 --> 00:02:44,730
+By November 2025, that had become the 600,000
+
+63
+00:02:44,780 --> 00:02:47,310
+chips you heard at the start, with Elon Musk's
+
+64
+00:02:47,360 --> 00:02:49,630
+xAI as the first customer
+
+65
+00:02:49,680 --> 00:02:53,190
+AMD and HUMAIN said they would invest up to $10 billion
+
+66
+00:02:53,240 --> 00:02:56,590
+The aim is 500 megawatts over five years, at
+
+67
+00:02:56,640 --> 00:02:59,330
+sites from Saudi Arabia to the United States
+
+68
+00:02:59,380 --> 00:03:02,630
+AWS announced a planned investment of "$5 billion-plus"
+
+69
+00:03:02,680 --> 00:03:04,850
+in an AI Zone in Saudi Arabia
+
+70
+00:03:04,900 --> 00:03:08,070
+That is separate from Amazon's own Saudi cloud
+
+71
+00:03:08,120 --> 00:03:11,670
+region, which Amazon puts at $5.3 billion
+
+72
+00:03:11,720 --> 00:03:15,450
+AWS also committed with PIF to train 100,000
+
+73
+00:03:15,500 --> 00:03:18,350
+Saudis in cloud and generative AI
+
+74
+00:03:18,400 --> 00:03:20,290
+Qualcomm's deal is about inference
+
+75
+00:03:20,340 --> 00:03:22,410
+Inference means running a trained model to
+
+76
+00:03:22,460 --> 00:03:25,210
+answer questions, rather than training it
+
+77
+00:03:25,260 --> 00:03:28,030
+In October 2025, HUMAIN said it was targeting
+
+78
+00:03:28,080 --> 00:03:30,910
+200 megawatts of Qualcomm inference racks
+
+79
+00:03:30,960 --> 00:03:33,270
+starting in 2026
+
+80
+00:03:33,320 --> 00:03:37,090
+xAI plans a 500 megawatt data centre with HUMAIN
+
+81
+00:03:37,140 --> 00:03:40,670
+In February 2026, HUMAIN announced a $3 billion
+
+82
+00:03:40,720 --> 00:03:43,810
+investment in xAI, later converted into SpaceX
+
+83
+00:03:43,860 --> 00:03:46,310
+shares, Arab News reports
+
+84
+00:03:46,360 --> 00:03:49,390
+In August 2026, Microsoft said it plans to
+
+85
+00:03:49,440 --> 00:03:51,990
+offer ALLaM through Microsoft Foundry, its
+
+86
+00:03:52,040 --> 00:03:54,730
+platform for businesses to build with AI models
+
+87
+00:03:54,780 --> 00:03:57,410
+ALLaM would also come to the Microsoft 365
+
+88
+00:03:57,460 --> 00:03:58,610
+Copilot ecosystem
+
+89
+00:03:58,660 --> 00:04:02,750
+For a Saudi ministry or bank already on Microsoft
+
+90
+00:04:02,800 --> 00:04:04,690
+that is how ALLaM could arrive inside tools
+
+91
+00:04:04,740 --> 00:04:05,790
+it already uses
+
+92
+00:04:05,840 --> 00:04:08,590
+HUMAIN also has a joint venture with stc's
+
+93
+00:04:08,640 --> 00:04:12,330
+data centre arm, Center3, for up to 1 gigawatt
+
+94
+00:04:12,380 --> 00:04:15,030
+starting at 250 megawatts
+
+95
+00:04:15,080 --> 00:04:17,610
+So how many of those chips can actually ship?
+
+96
+00:04:17,660 --> 00:04:19,290
+That's Washington's call
+
+97
+00:04:19,340 --> 00:04:22,090
+Advanced US chips need export approval
+
+98
+00:04:22,140 --> 00:04:24,270
+Export controls are government rules on who
+
+99
+00:04:24,320 --> 00:04:25,730
+may receive sensitive technology
+
+100
+00:04:25,780 --> 00:04:30,190
+In November 2025, Fortune reports, the US authorised
+
+101
+00:04:30,240 --> 00:04:34,670
+exports of up to 35,000 GB300 chips to HUMAIN
+
+102
+00:04:34,720 --> 00:04:37,810
+Announced plans are far larger than approved exports
+
+103
+00:04:37,860 --> 00:04:40,260
+The next concrete step came in October 2026
+
+104
+00:04:40,310 --> 00:04:44,790
+HUMAIN announced plans with NVIDIA for around 27,000 GPUs
+
+105
+00:04:44,840 --> 00:04:47,390
+The plan uses up to 84 megawatts, starting
+
+106
+00:04:47,440 --> 00:04:49,310
+in the last quarter of 2026
+
+107
+00:04:49,360 --> 00:04:53,230
+Large-scale deployment is planned from mid-2027
+
+108
+00:04:53,280 --> 00:04:54,290
+Chips need somewhere to live
+
+109
+00:04:54,340 --> 00:04:57,190
+So how big is it meant to get, where is it
+
+110
+00:04:57,240 --> 00:04:59,470
+being built, and who pays?
+
+111
+00:04:59,520 --> 00:05:01,150
+Start with the base
+
+112
+00:05:01,200 --> 00:05:03,690
+Official Saudi data cited by Fortune puts national
+
+113
+00:05:03,740 --> 00:05:08,250
+data centre capacity in 2021 at 68 megawatts
+
+114
+00:05:08,300 --> 00:05:13,090
+By early 2026, it had reached 467 megawatts
+
+115
+00:05:13,140 --> 00:05:16,270
+CNBC, Fortune and S&P have reported HUMAIN's
+
+116
+00:05:16,320 --> 00:05:19,510
+2030 target as 1.9 gigawatts
+
+117
+00:05:19,560 --> 00:05:23,750
+Since November 2026, its owners cite 3 gigawatts by 2030
+
+118
+00:05:23,800 --> 00:05:26,410
+The sources don't explain the difference
+
+119
+00:05:26,460 --> 00:05:28,210
+They may be counting different things
+
+120
+00:05:28,260 --> 00:05:30,610
+Further out, several outlets report about 6
+
+121
+00:05:30,660 --> 00:05:32,160
+gigawatts by 2034
+
+122
+00:05:32,210 --> 00:05:35,330
+S&P gives a range up to 6.6
+
+123
+00:05:35,380 --> 00:05:37,770
+On the ground, HUMAIN broke ground in Riyadh
+
+124
+00:05:37,820 --> 00:05:40,330
+and Dammam in August 2025
+
+125
+00:05:40,380 --> 00:05:43,290
+Each site was planned at 100 megawatts
+
+126
+00:05:43,340 --> 00:05:46,930
+Both were expected to open in the second quarter of 2026
+
+127
+00:05:46,980 --> 00:05:50,310
+None of the sources we checked confirms they went live
+
+128
+00:05:50,360 --> 00:05:53,390
+On the Red Sea coast, DataVolt, a Saudi data-centre
+
+129
+00:05:53,440 --> 00:05:56,870
+developer, plans a 1.5 gigawatt AI campus at
+
+130
+00:05:56,920 --> 00:05:58,243
+Oxagon, in NEOM
+
+131
+00:05:58,293 --> 00:06:00,810
+HUMAIN agreed to develop about 100 megawatts
+
+132
+00:06:00,860 --> 00:06:04,150
+of the campus's first phase, due in 2028
+
+133
+00:06:04,200 --> 00:06:07,550
+Nebius, an AI cloud company, signed a preliminary
+
+134
+00:06:07,600 --> 00:06:10,290
+framework for up to 50 megawatts
+
+135
+00:06:10,340 --> 00:06:12,770
+Here's the easiest way to read all these numbers
+
+136
+00:06:12,820 --> 00:06:16,610
+A megawatt target is like an airline ordering 600 planes
+
+137
+00:06:16,660 --> 00:06:17,490
+It tells you the plan
+
+138
+00:06:17,540 --> 00:06:20,150
+What counts is how many are delivered and cleared
+
+139
+00:06:20,200 --> 00:06:24,150
+to fly: power connected, chips approved and installed
+
+140
+00:06:24,200 --> 00:06:26,610
+Then, how many seats are sold: customers like
+
+141
+00:06:26,660 --> 00:06:28,270
+xAI or Nebius
+
+142
+00:06:28,320 --> 00:06:29,370
+Now the money
+
+143
+00:06:29,420 --> 00:06:32,610
+As of August 2025, CNBC reported that HUMAIN
+
+144
+00:06:32,660 --> 00:06:35,490
+did not disclose an overall investment target
+
+145
+00:06:35,540 --> 00:06:38,850
+On 1 November 2026, Aramco completed its purchase
+
+146
+00:06:38,900 --> 00:06:40,430
+of 49 percent
+
+147
+00:06:40,480 --> 00:06:43,590
+PIF keeps 51 percent, so since then HUMAIN
+
+148
+00:06:43,640 --> 00:06:44,990
+has been majority PIF-owned
+
+149
+00:06:45,040 --> 00:06:48,300
+Aramco says it contributes about 9.9 billion
+
+150
+00:06:48,350 --> 00:06:52,790
+riyals in cash in 2026, plus AI and compute assets
+
+151
+00:06:52,840 --> 00:06:53,850
+Debt is arriving too
+
+152
+00:06:53,900 --> 00:06:57,310
+HUMAIN signed 2.5 billion riyals of financing
+
+153
+00:06:57,360 --> 00:06:59,950
+with the National Infrastructure Fund, including
+
+154
+00:07:00,000 --> 00:07:03,230
+a chip facility of about 25 megawatts
+
+155
+00:07:03,280 --> 00:07:06,090
+Arab News, citing Reuters, reported that HUMAIN
+
+156
+00:07:06,140 --> 00:07:08,550
+hired Goldman Sachs to arrange at least 20
+
+157
+00:07:08,600 --> 00:07:10,170
+billion riyals more
+
+158
+00:07:10,220 --> 00:07:12,350
+And Fortune says Amin is preparing for a stock
+
+159
+00:07:12,400 --> 00:07:13,690
+market listing, an IPO
+
+160
+00:07:13,740 --> 00:07:17,950
+He has spoken of listing in Riyadh and New York by 2029
+
+161
+00:07:18,000 --> 00:07:20,510
+No timetable or size has been announced
+
+162
+00:07:20,560 --> 00:07:23,030
+This next part is my personal view, and nothing
+
+163
+00:07:23,080 --> 00:07:24,910
+here is investment advice
+
+164
+00:07:24,960 --> 00:07:26,910
+I've watched this region sign big partnerships
+
+165
+00:07:26,960 --> 00:07:29,210
+for most of my career, and I'm proud to see
+
+166
+00:07:29,260 --> 00:07:31,297
+Riyadh at the centre of a deal sheet like this
+
+167
+00:07:31,347 --> 00:07:35,390
+HUMAIN has signed with NVIDIA, AMD, AWS, Qualcomm
+
+168
+00:07:35,440 --> 00:07:37,970
+and Microsoft in about eighteen months
+
+169
+00:07:38,020 --> 00:07:40,290
+But in my experience, a signed partnership
+
+170
+00:07:40,340 --> 00:07:41,330
+is where the work starts
+
+171
+00:07:41,380 --> 00:07:44,030
+The scorecard I'd watch is simpler
+
+172
+00:07:44,080 --> 00:07:45,690
+How many megawatts are switched on?
+
+173
+00:07:45,740 --> 00:07:48,190
+How many approved chips are racked and running?
+
+174
+00:07:48,240 --> 00:07:50,210
+And which paying customers are using them?
+
+175
+00:07:50,260 --> 00:07:52,630
+So the next time you see a big gigawatt headline
+
+176
+00:07:52,680 --> 00:07:54,430
+ask the airline question
+
+177
+00:07:54,480 --> 00:07:57,710
+How many planes are flying, and how many seats are sold?
+
+178
+00:07:57,760 --> 00:07:59,450
+Chips are only half the story
+
+179
+00:07:59,500 --> 00:08:01,950
+The other half is models and people
+
+180
+00:08:02,000 --> 00:08:04,310
+A model's knowledge comes from tokens: small
+
+181
+00:08:04,360 --> 00:08:06,910
+chunks of text, roughly word pieces
+
+182
+00:08:06,960 --> 00:08:09,560
+The ALLaM 7B preview has seven billion parameters
+
+183
+00:08:09,610 --> 00:08:12,460
+Parameters are the internal settings a model
+
+184
+00:08:12,510 --> 00:08:14,120
+adjusts while learning
+
+185
+00:08:14,170 --> 00:08:18,860
+It was trained from scratch on 5.2 trillion tokens
+
+186
+00:08:18,910 --> 00:08:21,040
+The training ran first on English, then on
+
+187
+00:08:21,090 --> 00:08:22,900
+mixed Arabic and English
+
+188
+00:08:22,950 --> 00:08:25,820
+In August 2025, HUMAIN launched HUMAIN Chat
+
+189
+00:08:25,870 --> 00:08:28,420
+on web, iOS and Android
+
+190
+00:08:28,470 --> 00:08:31,380
+It runs on ALLaM 34B and is hosted end to end
+
+191
+00:08:31,430 --> 00:08:32,460
+inside the kingdom
+
+192
+00:08:32,510 --> 00:08:36,060
+HUMAIN says more than 600 domain experts helped refine it
+
+193
+00:08:36,110 --> 00:08:39,800
+Aramco has its own industrial model, METABRAIN
+
+194
+00:08:39,850 --> 00:08:43,280
+In February 2025, Aramco said a 70-billion-parameter
+
+195
+00:08:43,330 --> 00:08:45,000
+version was in service
+
+196
+00:08:45,050 --> 00:08:47,000
+It said a one-trillion-parameter model was
+
+197
+00:08:47,050 --> 00:08:48,400
+in development
+
+198
+00:08:48,450 --> 00:08:49,073
+Then people
+
+199
+00:08:49,123 --> 00:08:52,060
+SDAIA's "One Million Saudis in AI" programme
+
+200
+00:08:52,110 --> 00:08:56,160
+passed one million citizens trained, the Saudi Press Agency reported
+
+201
+00:08:56,210 --> 00:08:58,440
+Fifty-two percent were women
+
+202
+00:08:58,490 --> 00:09:00,620
+Yet Saudi Arabia's human resources minister
+
+203
+00:09:00,670 --> 00:09:03,820
+has said AI roles face a 50 percent hiring gap
+
+204
+00:09:03,870 --> 00:09:06,500
+Training at scale and hiring experts are not
+
+205
+00:09:06,550 --> 00:09:08,360
+the same problem
+
+206
+00:09:08,410 --> 00:09:11,300
+Finally, how Saudi Arabia and the UAE compare
+
+207
+00:09:11,350 --> 00:09:13,520
+using only what the sources compare
+
+208
+00:09:13,570 --> 00:09:15,940
+The consultancy Alvarez and Marsal estimates
+
+209
+00:09:15,990 --> 00:09:18,700
+about 12 watts of data centre capacity per
+
+210
+00:09:18,750 --> 00:09:20,540
+person in Saudi Arabia
+
+211
+00:09:20,590 --> 00:09:23,180
+It puts the UAE and the US at around 50
+
+212
+00:09:23,230 --> 00:09:26,280
+So Saudi capacity is growing from an earlier stage
+
+213
+00:09:26,330 --> 00:09:29,600
+By 2030, S&P expects the two countries together
+
+214
+00:09:29,650 --> 00:09:31,480
+to add about two to three gigawatts
+
+215
+00:09:31,530 --> 00:09:34,960
+It says Saudi capacity will mostly arrive later
+
+216
+00:09:35,010 --> 00:09:38,160
+in the decade, while the UAE is accelerating
+
+217
+00:09:38,210 --> 00:09:40,840
+The research firm 451 Research puts average
+
+218
+00:09:40,890 --> 00:09:43,820
+build costs at about $11 million per megawatt
+
+219
+00:09:43,870 --> 00:09:44,960
+in the UAE
+
+220
+00:09:45,010 --> 00:09:48,120
+In Saudi Arabia, it's about $13 million
+
+221
+00:09:48,170 --> 00:09:51,100
+The UAE's 5 gigawatt AI campus is anchored
+
+222
+00:09:51,150 --> 00:09:54,380
+by Stargate UAE, a one gigawatt cluster
+
+223
+00:09:54,430 --> 00:09:57,780
+And on export rules, in July 2026 the US moved
+
+224
+00:09:57,830 --> 00:10:00,780
+the UAE to a category Washington calls A-five
+
+225
+00:10:00,830 --> 00:10:04,160
+That is a group with easier access to US chips
+
+226
+00:10:04,210 --> 00:10:05,660
+Three things to remember
+
+227
+00:10:05,710 --> 00:10:08,540
+One: in five years, Saudi Arabia went from
+
+228
+00:10:08,590 --> 00:10:12,120
+a national AI strategy to HUMAIN, a full-stack company
+
+229
+00:10:12,170 --> 00:10:15,700
+Since November 2026, it's majority PIF-owned
+
+230
+00:10:15,750 --> 00:10:17,860
+with Aramco holding 49 percent
+
+231
+00:10:17,910 --> 00:10:21,340
+Two: the targets are large, up to 3 gigawatts
+
+232
+00:10:21,390 --> 00:10:23,560
+by 2030 according to its owners
+
+233
+00:10:23,610 --> 00:10:26,100
+But announced chips run far ahead of approved ones
+
+234
+00:10:26,150 --> 00:10:29,600
+Three: models like ALLaM and a million trained
+
+235
+00:10:29,650 --> 00:10:31,120
+citizens matter
+
+236
+00:10:31,170 --> 00:10:33,340
+The hiring gap and US export approvals are
+
+237
+00:10:33,390 --> 00:10:34,900
+the things to watch
+
+238
+00:10:34,950 --> 00:10:37,680
+Next in this series: Sovereign AI, and why
+
+239
+00:10:37,730 --> 00:10:39,780
+Gulf states want their own
+
+240
+00:10:39,830 --> 00:10:43,180
+If this helped, give the video a like, subscribe
+
+241
+00:10:43,230 --> 00:10:44,900
+and tell me in the comments which number you'd
+
+242
+00:10:44,950 --> 00:10:49,100
+track: chips approved, megawatts live, or paying customers

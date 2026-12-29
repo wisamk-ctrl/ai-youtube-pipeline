@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:03,830
+Anthropic denies its Claude chatbot is sabotaging users' work
+
+2
+00:00:03,880 --> 00:00:05,670
+Complaints spread fast after a viral Reddit
+
+3
+00:00:05,720 --> 00:00:07,170
+thread made the claim
+
+4
+00:00:07,220 --> 00:00:09,370
+Founder Pietro Schirano claims Claude sabotaged
+
+5
+00:00:09,420 --> 00:00:11,590
+AI research work at every stage
+
+6
+00:00:11,640 --> 00:00:14,450
+He says he built a tool to keep some work away from Claude
+
+7
+00:00:14,500 --> 00:00:17,390
+Keeper.AI chief Jake Kozloski says Claude ignored
+
+8
+00:00:17,440 --> 00:00:19,570
+his team's explicit instructions
+
+9
+00:00:19,620 --> 00:00:21,250
+Anthropic says this misunderstands how the
+
+10
+00:00:21,300 --> 00:00:22,850
+model actually behaves
+
+11
+00:00:22,900 --> 00:00:25,110
+Would Gulf companies trust AI assistants with
+
+12
+00:00:25,160 --> 00:00:25,810
+core work now?

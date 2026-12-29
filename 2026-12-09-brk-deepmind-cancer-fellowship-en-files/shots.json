@@ -1,0 +1,99 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Google DeepMind headquarters",
+  "start": 0.0,
+  "end": 4.94,
+  "seconds": 4.94,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "b2d90ec3a3cb037341506d28.mp4",
+  "line": "Google DeepMind is funding an AI fellowship for cancer research"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Cancer Research UK headquarters",
+  "start": 4.94,
+  "end": 9.1,
+  "seconds": 4.16,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "fc4333fb364b8a4eebc9fefd.mp4",
+  "line": "The post will be hosted at the Cancer Research UK Scotland Institute"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "open model library, glowing data cubes",
+  "start": 9.1,
+  "end": 13.36,
+  "seconds": 4.26,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "The fellow will join up scattered genomics imaging and lab data"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 13.36,
+  "end": 17.7,
+  "seconds": 4.34,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Google says the goal is earlier detection and more targeted treatment"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Crispin Miller | Crispin Miller, computational biology lead, CRUK Scotland",
+  "start": 17.7,
+  "end": 22.42,
+  "seconds": 4.72,
+  "notes": [
+   "asset failed: 429 Client Error: Too Many Requests (015d12c) for url: https://upload.wikimedia.org/wikipedia/commons/0/00/Mark_Crispin_Miller.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "asset failed; house backdrop"
+  ],
+  "asset": "59b5b73a272a6351957779dc.mp4",
+  "line": "Professor Crispin Miller, who runs computational biology there, will mentor the fellow"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "DeepMind Does Not Direct Research",
+  "start": 22.42,
+  "end": 25.76,
+  "seconds": 3.34,
+  "notes": [],
+  "asset": "78ce6497b0ad8a4d59fcc5ec.mp4",
+  "line": "The Next Web reports DeepMind does not direct the research it funds"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 25.76,
+  "end": 30.88,
+  "seconds": 5.12,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Would Gulf research institutes welcome a similar big tech AI fellowship?"
+ }
+]

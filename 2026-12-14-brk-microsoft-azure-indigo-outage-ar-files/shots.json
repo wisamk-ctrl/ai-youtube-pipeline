@@ -1,0 +1,112 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Microsoft headquarters",
+  "start": 0.0,
+  "end": 6.76,
+  "seconds": 6.76,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "366eb83c7e34a365de834336.mp4",
+  "line": "انقطاع بخدمة أزور (Azure) تبعت مايكروسوفت (Microsoft) وقّف أكتر من ميتين وخمسين رحلة لشركة الطيران إنديغو (IndiGo)"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "250 رحلة | رحلات إنديغو الملغاة يوم الاثنين",
+  "start": 6.76,
+  "end": 11.88,
+  "seconds": 5.12,
+  "notes": [],
+  "asset": "8b88b2ee28665c843df536b9.mp4",
+  "line": "أكبر شركة طيران بالهند لغت أكتر من ميتين وخمسين رحلة يوم الاتنين"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hall with one dark row of racks",
+  "start": 11.88,
+  "end": 18.6,
+  "seconds": 6.72,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "مايكروسوفت بتقول إنّه خدمة التخزين بأزور وقفت عن الشغل بأكتر من منطقة كلاود يوم الأحد"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 18.6,
+  "end": 22.86,
+  "seconds": 4.26,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "وأول تقييم إلها بيشير لتغيير بالسوفتوير أو بالإعدادات"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network traffic jamming at a gateway ring",
+  "start": 22.86,
+  "end": 27.56,
+  "seconds": 4.7,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "ومايكروسوفت حكت لقناة سي إن بي سي (CNBC) إنّه ما كان هجوم إلكتروني"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office tower at night, floors going dark",
+  "start": 27.56,
+  "end": 31.36,
+  "seconds": 3.8,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "ووزارة الطيران بالهند بتراقب الوضع ليل نهار"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "IndiGo headquarters",
+  "start": 31.36,
+  "end": 38.6,
+  "seconds": 7.24,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "a466cb5ef41be13a6ac9a8f2.mp4",
+  "line": "وهلّأ إنديغو بتقول إنّه أنظمتها رجعت تشتغل وبتعرض ترجّع المصاري أو تعمل حجز جديد ببلاش"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "three data centers linked by bridges of light",
+  "start": 38.6,
+  "end": 45.48,
+  "seconds": 6.88,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "طيب، بعد هالخبر، لو شركتك بدها تشغّل أنظمتها الحساسة، بتختار مزوّد كلاود واحد ولا اتنين؟"
+ }
+]

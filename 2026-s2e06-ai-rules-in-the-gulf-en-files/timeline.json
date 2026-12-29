@@ -1,0 +1,37 @@
+{
+  "sections": [
+    {
+      "title": "One region, many rulebooks",
+      "start": 0.0
+    },
+    {
+      "title": "The UAE, three systems in one country",
+      "start": 151.42
+    },
+    {
+      "title": "DIFC and ADGM, where AI rules get specific",
+      "start": 277.98
+    },
+    {
+      "title": "Saudi Arabia and Qatar",
+      "start": 412.92
+    },
+    {
+      "title": "Banks first, the sector rules",
+      "start": 517.86
+    },
+    {
+      "title": "The bottom line",
+      "start": 625.0
+    }
+  ],
+  "sting": {
+    "at": 23.101,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 668.31,
+    "seconds": 15.0
+  },
+  "duration": 683.31
+}

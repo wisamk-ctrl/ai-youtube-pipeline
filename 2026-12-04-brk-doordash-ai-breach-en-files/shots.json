@@ -1,0 +1,96 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "DoorDash headquarters",
+  "start": 0.0,
+  "end": 4.46,
+  "seconds": 4.46,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "f1d05a27f2752179da44dd6b.mp4",
+  "line": "DoorDash says hackers used AI tools to reach customer data"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hall with one dark row of racks",
+  "start": 4.46,
+  "end": 9.26,
+  "seconds": 4.8,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Names, emails, phone numbers and delivery addresses were exposed, the company says"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "How Many Customers? Unknown",
+  "start": 9.26,
+  "end": 12.26,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "605bfe8668a316abe658b29e.mp4",
+  "line": "DoorDash has not said how many customers were hit"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "smartphone with a shield of light, secure checkout",
+  "start": 12.26,
+  "end": 15.26,
+  "seconds": 3.0,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "No passwords or payment details were accessed, DoorDash says"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "chips linked by beams of gold light",
+  "start": 15.26,
+  "end": 20.98,
+  "seconds": 5.72,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "A day earlier, Apple, Google, Microsoft and OpenAI backed new US encryption guidance"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 20.98,
+  "end": 24.62,
+  "seconds": 3.64,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "The NSA warns advancing AI models threaten today's cryptography"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Your Call, Gulf Business",
+  "start": 24.62,
+  "end": 27.91,
+  "seconds": 3.29,
+  "notes": [],
+  "asset": "8fc5f6bf4968842280873926.mp4",
+  "line": "Would your company trust AI to guard customer data?"
+ }
+]

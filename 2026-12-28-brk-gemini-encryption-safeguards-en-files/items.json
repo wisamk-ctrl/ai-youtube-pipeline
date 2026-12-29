@@ -1,0 +1,156 @@
+[
+  {
+    "source": "Telangana Today",
+    "source_type": "rss",
+    "title": "Google DeepMind rolls out new Gemini safeguards to prevent AI-powered cyber threats",
+    "summary": "Google DeepMind is introducing safeguards in Gemini Carbon and Neon to block attempts to weaken widely used encryption, while allowing legitimate cybersecurity work amid concerns over AI and quantum-computing risks New Delhi: Google DeepMind has started rolling out new security safeguards for its latest Gemini artificial intelligence (AI) models to prevent their misuse in breaking widely used encryption systems that protect online communications, banking services and other digital platforms. The company said the new protections were being introduced in its Gemini Carbon and Neon models amid growing concerns that advances in AI and quantum computing could make existing encryption systems more vulnerable. Encryption is widely used to protect sensitive information, including private messages, financial transactions, software updates and cloud-based services. However, recent developments in cryptanalysis, which involves studying ways to break encryption systems, have raised concerns about the security of some commonly used technologies. “AI is increasingly making it easier to identify weaknesses in encryption systems, creating new risks for digital security,” Google DeepMind said. To address these concerns, the company is updating its Generative AI Prohibited Use Policy to clearly prohibit the use of its models to weaken or break widely used cryptographic systems. The new safeguards are designed to prevent Gemini from assisting users in breaking encryption methods or developing mathematical approaches that could undermine their security. The company said the decision followed discussions with cybersecurity experts and engagement with the US government. Earlier this month, US agencies — the National Security Agency (NSA), the Cybersecurity and Infrastructure Security Agency (CISA), and the Office of the National Cyber Director — issued an advisory calling for a faster transition to post-quantum encryption. Post-quantum encryption refers to security technologies designed to protect digital information against potential attacks from powerful quantum computers. Google DeepMind said it had joined seven other AI laboratories and internet companies in supporting efforts to accelerate this transition. However, the company clarified that the new restrictions would not prevent cybersecurity professionals, developers and researchers from using Gemini for legitimate security-related work. The company said it had designed the safeguards to affect only a limited number of…",
+    "url": "https://telanganatoday.com/google-deepmind-rolls-out-new-gemini-safeguards-to-prevent-ai-powered-cyber-threats",
+    "published": "2026-12-28T05:30:23+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "e50aaec014"
+  },
+  {
+    "source": "Livemint",
+    "source_type": "rss",
+    "title": "Google adds new Gemini AI safeguards to prevent models from breaking internet encryption",
+    "summary": "Google DeepMind has launched new security measures for its latest AI models, Carbon and Neon, to prevent them from being misused to break widely used cryptographic systems. The announcement was made on December 27, 2026, amid growing concerns about the potential risks posed by advanced artificial intelligence modelsto internet security and encryption technologies. The actions are meant to prevent requests that might compromise existing encryption protections or reveal weaknesses in popular encryption programmes, the Google-backed artificial intelligence research firm said. Google will also be adding a new prohibition on cryptographic security compromises to its Generative AI Prohibited Use Policy, along with the technical changes. Google DeepMind is adding more guardrails to help ensure that Gemini is not used to compromise cryptographic schemes, weaken the mathematical underpinnings of cryptography, or find any other means of breaking cryptographic protections, in a blog post on December 27. The safeguards are being added in the Gemini Carbon and Neon and will be enhanced in the future. The changes have been made based on discussions with cybersecurity defenders and interactions with the US government, Google said. The company hasn't said what it would do to users who break the new policy. However, it said the restrictions are expected to affect only a limited number of highly specific requests. Google explained that the new protections won't block people from doing legitimate cybersecurity research and defensive actions. Developers and security researchers will be free to move their existing code to post-quantum cryptography and make software more secure with cryptographic libraries through Gemini. The company admitted it can sometimes prevent valid requests. It said it would continue refining the system to reduce unnecessary refusals while protecting sensitive cryptographic technologies. The announcement follows weeks of worries, expressed by the US National Security Agency and other government bodies, regarding new threats to digital infrastructure. Government agencies released a statement on December 8, 2026, calling for more speedy cybersecurity system upgrades. This was followed by a coalition of Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle declaring an urgent need to move away from quantum cryptography. The concerns also coincided with a series of research studies by Anthropic and OpenAI that found…",
+    "url": "https://www.livemint.com/ai/google-adds-new-gemini-ai-safeguards-to-prevent-models-from-breaking-internet-encryption-11798428085488.html",
+    "published": "2026-12-28T03:28:20+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "Google DeepMind",
+      "OpenAI"
+    ],
+    "id": "522711d4ff"
+  },
+  {
+    "source": "BusinessToday Malaysia",
+    "source_type": "rss",
+    "title": "Google Tightens Gemini Restrictions Over Encryption Security Risks",
+    "summary": "# Google Tightens Gemini Restrictions Over Encryption Security Risks Google DeepMind, Google’s artificial intelligence (AI) research division, is tightening restrictions on the use of its Gemini models to break widely used encryption systems amid growing concerns over advances in AI-assisted cryptanalysis. In a blog post on Sunday, the company said it would update its generative AI usage policy to explicitly prohibit the use of its models to undermine cryptographic security. The move follows discussions with cybersecurity professionals and consultations with the US government. Google DeepMind said it had begun rolling out safeguards on its latest Gemini models, Carbon and Neon, to prevent users from breaking cryptographic systems or weakening the mathematical foundations underpinning their security. The restrictions are expected to affect only a limited range of requests, with Gemini continuing to support legitimate cybersecurity activities, including defensive security operations, research and the transition to quantum-resistant encryption. However, the company acknowledged that the safeguards could occasionally block legitimate requests and said it was working to minimise such disruptions. Google DeepMind warned that recent advances in cryptanalysis — the study of methods used to break encryption systems — suggest that some widely deployed encryption methods may be more vulnerable than previously thought to attacks involving AI and quantum computing. “In particular, the use of AI in cryptanalysis is rapidly accelerating the risk of breaking widely used cryptography,” the company said. Cryptographic systems form the backbone of digital security, protecting private communications, securing financial transactions and safeguarding software updates and critical digital infrastructure. The policy update underscores growing concerns over the potential misuse of increasingly capable AI models and the need to strengthen safeguards as emerging technologies reshape the cybersecurity landscape. #### Google DeepMind Opens First AI Lab In Singapore ### Zeekr X: Compact In Size, Big On Performance ### The Changing Landscape Of Intellectual Curiosity ### High-Value Tourism Segments To Shape 2027 Outlook ### How Communities Can Back Local Entrepreneurs",
+    "url": "https://www.businesstoday.com.my/2026/12/28/google-tightens-gemini-restrictions-over-encryption-security-risks/",
+    "published": "2026-12-28T02:06:29+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "20b65c6531"
+  },
+  {
+    "source": "Lexington Herald Leader",
+    "source_type": "rss",
+    "title": "Google rolls out Gemini safeguards to curb cryptography risks",
+    "summary": "# Google rolls out Gemini safeguards to curb cryptography risks Dec 27 (Reuters) - Alphabet-owned Google DeepMind said on Sunday that it has begun rolling out safeguards on its latest Gemini models, Carbon and Neon, in order to to prevent usage of Gemini to break widely used cryptographic schemes. Google DeepMind, an AI lab under Google, also said in a blog post that it will be updating its Generative AI Prohibited Use Policy to make it even more explicit that using their models to reduce the security of widely used encyrption software is prohibited. It did not specify any action against users who violated this policy. Google added that defenders engaging in cybersecurity work could still use Gemini to port their code to post-quantum cryptography and to secure their software with cryptographic libraries. Earlier this month, Google and other major US technology companies urged organizations to move to post-quantum cryptography \"as soon as possible,\" after the US National Security Agency said undisclosed discoveries by leading AI companies posed \"a significant threat\" to systems that protect sensitive information. (Reporting by Sathvi G Bhat in Bengaluru; Editing by Chizu Nomiyama ) Copyright Reuters or USA Today via Reuters Connect This story was originally published December 27, 2026 at 4:36 PM.",
+    "url": "https://www.kentucky.com/news/business/article318750598.html",
+    "published": "2026-12-27T22:08:07+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "d107133e5d"
+  },
+  {
+    "source": "A News",
+    "source_type": "rss",
+    "title": "Google tightens restrictions on use of Gemini to break encryption",
+    "summary": "Google DeepMind, Google's artificial intelligence research division, announced Sunday that it would tighten restrictions on the use of its Gemini AI models to break widely used encryption systems. In a blog post, the company said it would update its generative AI usage policy to more explicitly prohibit the use of its models to undermine cryptographic security, following discussions with cybersecurity professionals and consultations with the US government. The company said it had begun rolling out safeguards on its latest Gemini models, Carbon and Neon, aimed at preventing users from breaking cryptographic systems or weakening the mathematical principles underpinning their security. Google DeepMind said it expects the restrictions to affect only a limited number of specific requests, with Gemini continuing to support defensive cybersecurity operations, migration to quantum-resistant encryption and academic research. The company acknowledged, however, that the safeguards could occasionally block legitimate requests and said it was working to minimize such instances.",
+    "url": "https://www.anews.com.tr/tech/2026/12/28/google-tightens-restrictions-on-use-of-gemini-to-break-encryption",
+    "published": "2026-12-28T03:43:47+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "133d1178a7"
+  },
+  {
+    "source": "Business Standard",
+    "source_type": "rss",
+    "title": "Google DeepMind rolls out Gemini safeguards to curb cryptography risks",
+    "summary": "Google added ‌that defenders engaging ​in cybersecurity ‌work could still use Gemini to port ‌their ⁠code to post-quantum cryptography and to secure ​their software with cryptographic libraries (Photo: Reuters) Don't miss the most important news and views of the day. Get them on our Telegram channel First Published: Dec 28 2026 | 8:00 AM IST",
+    "url": "https://www.business-standard.com/technology/artificial-intelligence/google-deepmind-rolls-out-gemini-safeguards-to-curb-cryptography-risks-126122800082_1.html",
+    "published": "2026-12-28T02:30:09+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "7779f962dc"
+  },
+  {
+    "source": "Anadolu Ajansı",
+    "source_type": "rss",
+    "title": "Google tightens restrictions on use of Gemini to break encryption",
+    "summary": "Google tightens restrictions on use of Gemini to break encryption Anadolu Ajansı",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNLTBSWGxKWU54emtYaTVLZTFzZzJSTVJmbEpfSWh4eGtMd3I5Q3R4SnlxNWt1TXdYSkVpd2VWdDZ0SG9iSjV0YVZvaU9oaEItMUtNNWZudG9KUkFKWEt0S0M2d2pOdUI0X29ndThKb1JjWTJBd20wWGZOT3J0alluT0U3VjBDSDU3d2VNZXRhRDNXdncyUHRYQ19hOWpwSnVWa2xXVHgwYzRyY29lTXUtLWxxUQ?oc=5",
+    "published": "2026-12-27T20:25:01+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "65a0767565"
+  },
+  {
+    "source": "A News",
+    "source_type": "rss",
+    "title": "Google tightens restrictions on use of Gemini to break encryption",
+    "summary": "Google tightens restrictions on use of Gemini to break encryption A News",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVWQ0cGhKQnVWUlY2bTFfM3pYTjlhWkViaEM0emdXTkdaQlRHOE1mdjZ6ZkQzUUpNc2xRN0h3OXc3OVRDbUZ4UnBYazE5VnlEUXJKX0F0SmlXSE05aU9GNm5KVENYNGNGVml2SzBKYzgtOFI1UGFwdnlKT08taTZMTHZ0RDIxTDlDSEJfNUFscXVIRjAwUXRNZFJ4bHdVTlBGT0Vzc3dRbWlnQdIBrwFBVV95cUxNN1ZjNWtHdTM4WWxQbW5FVmFhMGZSV0hzNC1FeTU3cFBDcEFrRDdkd2gxT25pb1VwZU0zXy1CUEFOcWpWeGQ1Sloxb0poejAxcXg3VGlvbGVBTEVsSThkTVIzRlJpNm5TU1l5V2RIZ1dITjVmeHVxbGZNN0FoT1hUbnVuLV9Wc3plRXREUlQ3aVZIQmI4RkppZ2R0OUpaeV8teHV0VHVLa3hZOG42OHg0?oc=5",
+    "published": "2026-12-28T03:43:47+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "4f6a3db09b"
+  }
+]

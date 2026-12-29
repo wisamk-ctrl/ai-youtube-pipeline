@@ -1,0 +1,57 @@
+{
+  "sections": [
+    {
+      "title": "Opening",
+      "start": 0.0
+    },
+    {
+      "title": "Mira: the UAE Government's Agent",
+      "start": 26.2
+    },
+    {
+      "title": "Wissam's Take",
+      "start": 167.44
+    },
+    {
+      "title": "Trump's Tax and Data Centers",
+      "start": 212.22
+    },
+    {
+      "title": "Jensen Huang's Return",
+      "start": 365.5
+    },
+    {
+      "title": "Who's Renting the Chips?",
+      "start": 472.12
+    },
+    {
+      "title": "Anthropic and Cybersecurity",
+      "start": 517.08
+    },
+    {
+      "title": "CrowdStrike and Zscaler",
+      "start": 574.1
+    },
+    {
+      "title": "Radar of the Week",
+      "start": 638.8
+    },
+    {
+      "title": "The Week in Summary",
+      "start": 688.52
+    },
+    {
+      "title": "Closing",
+      "start": 729.78
+    }
+  ],
+  "sting": {
+    "at": 20.999,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 754.32,
+    "seconds": 15.0
+  },
+  "duration": 769.32
+}

@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:02,690
+Anthropic will block pretraining research in
+
+2
+00:00:02,740 --> 00:00:04,180
+its next Opus model
+
+3
+00:00:04,230 --> 00:00:07,050
+Co-founder Sam McCandlish announced it Friday
+
+4
+00:00:07,100 --> 00:00:09,030
+expecting it to be unpopular
+
+5
+00:00:09,080 --> 00:00:11,650
+He says financial models or fraud prevention
+
+6
+00:00:11,700 --> 00:00:13,650
+tools should not be blocked
+
+7
+00:00:13,700 --> 00:00:17,050
+But he admits the blocks may flag some work by mistake
+
+8
+00:00:17,100 --> 00:00:19,850
+His reason: research could find compute multipliers
+
+9
+00:00:19,900 --> 00:00:22,590
+doing the same work with fewer chips
+
+10
+00:00:22,640 --> 00:00:25,100
+Critics on social media accuse Anthropic of
+
+11
+00:00:25,150 --> 00:00:27,190
+anti-competitive behavior, TechCrunch reports
+
+12
+00:00:27,240 --> 00:00:30,490
+Would your team keep building on Claude after these blocks?

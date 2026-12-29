@@ -1,0 +1,83 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jensen Huang | Jensen Huang, CEO of NVIDIA",
+  "start": 0.0,
+  "end": 4.4,
+  "seconds": 4.4,
+  "notes": [
+   "photo: File:Jensen huang stanford 2026-04-30 011.jpg (CC BY 4.0)"
+  ],
+  "asset": "shot_000_photo.mp4",
+  "line": "NVIDIA's Jensen Huang reportedly admits chips were diverted to China"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Closed-Door Interview in Congress",
+  "start": 4.4,
+  "end": 8.02,
+  "seconds": 3.62,
+  "notes": [],
+  "asset": "e7406202006fc1cb67e51fd9.mp4",
+  "line": "The Times of India says he said it in a closed-door congressional interview"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "12-hour | Length of the congressional interview",
+  "start": 8.02,
+  "end": 11.36,
+  "seconds": 3.34,
+  "notes": [],
+  "asset": "9e453a7ab4437253f1018c56.mp4",
+  "line": "That interview reportedly lasted nearly 12 hours"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Gregory Meeks | Gregory Meeks, US Representative",
+  "start": 11.36,
+  "end": 14.7,
+  "seconds": 3.34,
+  "notes": [
+   "photo: File:Gregory Meeks, official portrait, 115th congress.jpg (Public domain)"
+  ],
+  "asset": "shot_003_photo.mp4",
+  "line": "Representative Gregory Meeks says it marks a shift from earlier denials"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "chips linked by beams of gold light",
+  "start": 14.7,
+  "end": 18.94,
+  "seconds": 4.24,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Huang reportedly did not plead the Fifth, but often could not recall details"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "NVIDIA headquarters",
+  "start": 18.94,
+  "end": 25.87,
+  "seconds": 6.93,
+  "notes": [
+   "absorbed a 2.8s visual shot",
+   "no checked photo; house network animation"
+  ],
+  "asset": "23ba5abe1a1bf8c76e268070.mp4",
+  "line": "Congress now wants testimony from Trump administration officials and NVIDIA board members Will this slow AI chip deliveries to the Gulf?"
+ }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Singapore Charges Megaspeed",
+    "start": 0.0,
+    "end": 35.92,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "Megaspeed charged over $162 million Nvidia servers",
+    "hook_variant": "A",
+    "question": "Would your company audit its AI server supplier's chip trail?",
+    "answer": "Our pick: yes, because prosecutors allege 576 servers with Nvidia chips moved through criminal conduct.",
+    "hashtags": [
+      "#Singapore",
+      "#Nvidia",
+      "#Megaspeed"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "money",
+    "cover_face": true
+  }
+]

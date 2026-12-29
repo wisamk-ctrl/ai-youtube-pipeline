@@ -1,0 +1,112 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Google DeepMind headquarters",
+  "start": 0.0,
+  "end": 4.36,
+  "seconds": 4.36,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "bb2d0fe9850ff3cb7ed303d1.mp4",
+  "line": "شركة غوغل ديب مايند (Google DeepMind) منعت موديل جيميناي (Gemini) من كسر التشفير"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "laptop testing an ai model on a software engineer's desk",
+  "start": 4.36,
+  "end": 11.8,
+  "seconds": 7.44,
+  "notes": [
+   "our own library clip «laptop testing an ai model on a software engineer's desk»"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "حسب وكالة رويترز (Reuters)، في ضوابط حماية بلّشت تنزل هاي الضوابط على جيميناي كاربون (Carbon) وجيميناي نيون (Neon)"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cracked encryption key, brass key with a crack",
+  "start": 11.8,
+  "end": 17.92,
+  "seconds": 6.12,
+  "notes": [
+   "our own library clip «cracked encryption key, brass key with a crack»"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "هاد النوع من التشفير بيحمي المعاملات البنكية والرسايل الخاصة، وتحديثات البرامج"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "close-up of code on a monitor, one line marked gold",
+  "start": 17.92,
+  "end": 23.32,
+  "seconds": 5.4,
+  "notes": [
+   "our own library clip «close-up of code on a monitor, one line marked gold»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "والشركة بتقول إنه الذكاء الاصطناعي بيزيد خطر كسر التشفير بسرعة كبيرة"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "السياسة تحظر كسر التشفير",
+  "start": 23.32,
+  "end": 28.48,
+  "seconds": 5.16,
+  "notes": [],
+  "asset": "7a725bb3948fafa4a4184773.mp4",
+  "line": "وسياسة الشركة رح تمنع بشكل صريح أي إشي بيضعف أمان التشفير"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "gold caret typing in a laptop prompt field, dark keyboard",
+  "start": 28.48,
+  "end": 36.7,
+  "seconds": 8.22,
+  "notes": [
+   "our own library clip «gold caret typing in a laptop prompt field, dark keyboard»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "بس فرق الحماية بيقدروا يضلّوا يستخدموا جيميناي عشان ينقلوا الكود لتشفير مصمّم يصمد قدّام الكمبيوترات الكمومية"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro patch cords, one pulse stopped at an inline filter",
+  "start": 36.7,
+  "end": 41.2,
+  "seconds": 4.5,
+  "notes": [
+   "our own library clip «macro patch cords, one pulse stopped at an inline filter»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "وغوغل (Google) بتعترف إنه ممكن أحياناً توقّف طلبات مشروعة"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 41.2,
+  "end": 48.17,
+  "seconds": 6.97,
+  "notes": [
+   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "طيب، بعد هالخبر، يا فرق الأمن بالخليج: هل فريقكم رح يثق بضوابط جيميناي على التشفير؟"
+ }
+]

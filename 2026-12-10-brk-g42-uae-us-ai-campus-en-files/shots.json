@@ -1,0 +1,72 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "G42 headquarters",
+  "start": 0.0,
+  "end": 5.09,
+  "seconds": 5.09,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "7f25ccd6de9c4d62737c0cbe.mp4",
+  "line": "G42 hits a major milestone at the UAE-US AI Campus"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Khazna Data Centers headquarters",
+  "start": 5.09,
+  "end": 10.52,
+  "seconds": 5.43,
+  "notes": [
+   "no checked photo; our own library clip «data center server racks, blue light, animation»"
+  ],
+  "asset": "eb3c60bc440ed7573660d6de.mp4",
+  "line": "Khazna Data Centers has completed the first 200 megawatts of compute capacity"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 10.52,
+  "end": 13.64,
+  "seconds": 3.12,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Two data centre buildings there are now entering commissioning"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center construction blueprint, digital animation",
+  "start": 13.64,
+  "end": 17.98,
+  "seconds": 4.34,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "TradeArabia calls it a major construction milestone for G42"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "200MW | first compute capacity at the campus",
+  "start": 17.98,
+  "end": 26.27,
+  "seconds": 8.29,
+  "notes": [
+   "absorbed a 2.8s visual shot"
+  ],
+  "asset": "acdb866efa512babbbe06fa9.mp4",
+  "line": "That is 200 megawatts of AI compute, built and moving toward operation Will the Gulf become a top home for AI compute?"
+ }
+]

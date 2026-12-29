@@ -1,0 +1,162 @@
+[
+  {
+    "source": "The Verge",
+    "source_type": "rss",
+    "title": "OpenAI thinks AI agents need to get simpler",
+    "summary": "The company wants to expand agents’ reach in 2027, even as public safety concerns loom. The company wants to expand agents’ reach in 2027, even as public safety concerns loom. Since the hype around AI agents picked up speed, the industry has declared a loose annual theme for the tech’s development: There was the year of ideation, the year of experimentation, the year of deployment, and — most recently — the year of actually becoming able to handle real-world tasks. Thibault Sottiaux, OpenAI’s head of core products and platforms, frames the next year as one of streamlining: making it as simple as possible for people to use agentic AI. It’s a strategy that OpenAI and other labs hope will expand their customer bases in 2027, even as public concerns about AI loom. In an interview with The Verge , Sottiaux says OpenAI is aiming to integrate as many of ChatGPT’s capabilities as possible into a single interface — the most recent advancement being merging ChatGPT and ChatGPT Work. “Simplicity” is what the company is going for, he says, recalling that AI search was also a separate experience for a while before it was brought into ChatGPT. The company has widely publicized its hopes to make AI agents frictionless, allowing people to integrate the products and tools they use every day. Sottiaux envisions AI agents that people use in actuality , not just in theory, to handle emails, order meals, book travel, and shop. “You don’t need to over-complexify things in order to deliver a lot of value,” he says. The goal fits with OpenAI’s 2026 move away from so-called “side quests” (like AI video generation, a standalone browser, and ChatGPT sexting) and toward key revenue drivers like enterprise and coding, particularly as reports suggest the company is planning an IPO in early 2027. OpenAI has been marshalling compute resources to debut AI tools for personal work — namely, OpenAI’s newest AI agents, Dots — as well as for large enterprise clients. Sottiaux says the company plans to push even further into the enterprise market in 2027, working on things “hand in hand” with company clients to help address their problem areas. In the past few days, the company has announced a new AI-powered computer use interface called Skydive (which Sottiaux calls a “magical” experience) and GPT-6.3 Astra . (Sottiaux said heavy usage around Astra’s launch really “put the compute to the test,” particularly around science, math, and animation, and the team was “really scrambling over the…",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview",
+    "published": "2026-12-16T16:33:19+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "b58f395e0b"
+  },
+  {
+    "source": "CNBC",
+    "source_type": "rss",
+    "title": "Google launches its most powerful cyber AI model as rival labs weigh hacking risks",
+    "summary": "Alphabet on Wednesday launched Gemini Titanium, its most advanced artificial intelligence model for cybersecurity , and it's using Wiz — the security company it bought for $32 billion — to help get the technology to customers. Titanium is designed to find software vulnerabilities, test whether they can be exploited and write patches to fix them. Google DeepMind executives told CNBC the model won't be generally available. Instead, direct access will be limited to a small group of partners through Fairwind Beacon, a new tier of Google's cyber defense program with stricter vetting requirements and additional security controls. Wider enterprise access will come through products built on the model, including Wiz's Red Agent, an AI testing tool now in private preview. Google didn't disclose pricing. \"Our adversaries are using agents to chain complex exploits,\" Raluca Ada Popa, who leads Gemini security at Google DeepMind, said in a briefing with reporters on Tuesday. Defenders, she said, \"have to cover every hole, every weakness, whereas attackers have to only find one.\" Selling Titanium through Wiz gives Google a way to generate revenue from two of its costliest investments: its push into AI and its largest-ever acquisition, which closed in March. Wiz offers Google an established security business that stand-alone AI labs such as OpenAI and Anthropic lack. It's also another way to show investors how its AI spending can pay off beyond growth in its cloud infrastructure business. Wall Street is increasingly looking to cybersecurity as the next big commercial opportunity for AI after coding. Wells Fargo analysts said in a Monday research note that they expect cyber-related AI spending to increase sixfold by 2031, as the technology itself creates new security threats that businesses will need to defend against. Wiz was among more than 10 internal Google teams that tested Titanium before launch. Popa said Wiz had spent more than 400 hours scanning a critical codebase with Gemini 4 Neon, Google's latest general purpose model, until it stopped turning up new flaws. Titanium surfaced additional vulnerabilities in the same code within 10 hours. In a separate 48-hour test, five outside security researchers used the model to uncover more than 100 previously unknown critical vulnerabilities in open-source software, web frameworks and other systems, according to Popa. She said they have disclosed the flaws or are in the process of doing so. Early testers described…",
+    "url": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
+    "published": "2026-12-16T16:00:01+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "Google DeepMind",
+      "OpenAI"
+    ],
+    "id": "c7aeeb00af"
+  },
+  {
+    "source": "Arageek",
+    "source_type": "rss",
+    "title": "Four US States Sue OpenAI, Anthropic, Meta and Google Over AI Safety - Arageek - أراجيك",
+    "summary": "Four US States Sue OpenAI, Anthropic, Meta and Google Over AI Safety - Arageek أراجيك - Arageek",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNYWJ6TEhBY1g2Vy00RGJJOXpNRkJXUlJqalFaME1IOHVncUsxdUhwXzNjaWdKcTdqUnJjVkFneEZ6M3NYS3owclFSVzNqT1VHa1pKS3NOempQQ3c5YVNrQTVUbUdSSzlrS1Vyb1RvelVIVkZaSllpVlBRTEJBUFh4WkxEUUhGSDR5OGJyMzc4Vjl2RFBMaVJ2RQ?oc=5",
+    "published": "2026-12-16T15:14:49+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "id": "57a4e765fe"
+  },
+  {
+    "source": "PCMag Middle East",
+    "source_type": "rss",
+    "title": "Google's Free Gemini Agent Handles All Your Tasks in One Continuous Chat",
+    "summary": "Google's Free Gemini Agent Handles All Your Tasks in One Continuous Chat PCMag Middle East",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMGEwSEM3b2VHUUNJLWduY2FnMGdkSUEzZDRlV1FfWHp5bVF5bWFuTjVfMkVQVFl3TEZSOVBPdi1mdk1aczBxMDY3R1FFYnY2UEVxVXg2S0l0LW80S3o0YlhRSjA3dGp5dDQ2RmJGeU9pZnNQXzBXRFJxLW9SRV9rZTI4R3ZCdUFpWlhQN01CNkdzM1FGT0ZpWm84WmVlSEV5OHNWZGw0MA?oc=5",
+    "published": "2026-12-16T04:40:13+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Gemini Agent",
+      "Google DeepMind"
+    ],
+    "id": "eab7e0b8cf"
+  },
+  {
+    "source": "AI: Reset to Zero",
+    "source_type": "rss",
+    "title": "‘Paying Up’ in AI. OpenAI’s Skydive, Nvidia & Gemini Agent. ARD #229",
+    "summary": "‘Paying Up’ in AI. OpenAI’s Skydive, Nvidia & Gemini Agent. ARD #229 AI: Reset to Zero",
+    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVTBtaUNubzBSY213bU5oQWdZV0loQlkxbGt4SXRZcGxQbVhBM3drWUtkZlVEbjFpd3gxMG9nUGJSaWt2bnFPNVV4WHlNRW9lWVhMaGhNUHc3alZ3cXZZN3hRZlhXT1I0REREb3JXeWhMV3RyNnNYeEVrdEU5elpHNQ?oc=5",
+    "published": "2026-12-16T18:02:30+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Gemini Agent",
+      "Google DeepMind",
+      "NVIDIA",
+      "OpenAI"
+    ],
+    "id": "518d23e104"
+  },
+  {
+    "source": "CNBC",
+    "source_type": "rss",
+    "title": "Google overhauls its Gemini AI agent to better compete with Muse and Dots",
+    "summary": "Google overhauls its Gemini AI agent to better compete with Muse and Dots CNBC",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNMlUwcVNZTkVIWGp0TnlGUHNxLWRiUmdReHJlSE03X1BJOWl1ZEc4cDhGTjBjc3RTNk5FdmszQWZrMjJSaF9KTklNeV9pcHN1azFVZmhyR0kteVFESUFOWjdMalhSTkd5TlpuZUZDNkk4ZWI5LTNQcnlmYnpYdXc3ZTNoSnduNlozekRFRDlxR3dNYU5nd1RKSFIxNkdGekdfcTJDN2NFWG9lSmlJaDBPU2luM2UxeVU?oc=5",
+    "published": "2026-12-14T18:54:29+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "2efe7620bd"
+  },
+  {
+    "source": "Arab News",
+    "source_type": "rss",
+    "title": "Google launches Gemini AI assistant to handle emails and errands",
+    "summary": "Google launches Gemini AI assistant to handle emails and errands Arab News",
+    "url": "https://www.arabnews.com/world/google-launches-gemini-ai-assistant-to-handle-emails-and-errands-3016492",
+    "published": "2026-12-14T22:12:19+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "840372bee1"
+  },
+  {
+    "source": "Finextra Research",
+    "source_type": "rss",
+    "title": "Google's revamped Gemini agent gets purchasing power",
+    "summary": "Google's revamped Gemini agent gets purchasing power Finextra Research",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPM2NyQ09wTl9EMm1IbTFyOW5NLTlpVXlmN0ZFdjZPYV9iUjdtcHNFTDFMN293QmM0NllqOEdFc2c0eERrOEloVGhTdnNIUjZ5SlZ2YlRXNGZDaTk2NVBzQlhVejZXazRuZ0NDOHZTZlU2bXYzRndsS0pnTjROMnNwRDlkYjVWdjQ1MVktSUQzdmlWVFROMkduYWZR?oc=5",
+    "published": "2026-12-16T15:30:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Gemini Agent",
+      "Google DeepMind"
+    ],
+    "id": "f053a4881c"
+  }
+]

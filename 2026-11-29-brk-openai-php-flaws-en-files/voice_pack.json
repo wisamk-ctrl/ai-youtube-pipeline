@@ -1,0 +1,10 @@
+{
+  "week": "2026-11-29-brk-openai-php-flaws-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "OpenAI says its AI helped find two critical PHP flaws. PHP is estimated to power nearly 70% of the internet. The flaws are rated 9.2 out of 10 for danger. Experts say attackers could use them to take over servers. PHP released fixes Wednesday; US agency CISA urges immediate patching. CISA says it has not seen the flaws exploited yet. OpenAI calls it a new phase for AI-found bugs. Would your company let AI hunt for its security bugs?"
+    }
+  ]
+}

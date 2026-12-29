@@ -1,0 +1,19 @@
+[
+  {
+    "source": "Digital Boom",
+    "source_type": "rss",
+    "title": "Windows SMB Flaw: No Patch Yet, 3 Workarounds From Microsoft",
+    "summary": "Microsoft warned on Wednesday, December 23, 2026, that Windows has a flaw in SMB, the system behind shared folders and network drives, and that no fix is out yet. Somebody who can intercept the traffic between your PC and a file server could read, change or delete your files there. Microsoft’s advisory lists the flaw as publicly known but not exploited, and rates exploitation as “less likely.” The advisory has no advice for home users, so this part is our reading of it. Microsoft lists Windows 11 versions 23H2, 24H2, 25H2, 26H1 and 26H2, plus Windows Server 2022 and Windows Server 2025 . The weak spot is one method of signing, AES-GMAC, which Microsoft’s documentation says Windows 11 and Windows Server 2022 pick automatically when the other computer supports it. Systems that don’t use it aren’t exposed, the advisory says. Windows 10 and Windows 11 21H2 and 22H2 aren’t on the list, which isn’t a promise of safety. Regular updates have ended for Windows 11 23H2, and for Home and Pro on 24H2, which stopped on October 13, 2026 . They ended earlier for 21H2 and 22H2. Microsoft hasn’t said which versions will get the patch. From any of these, move to one still in support: 25H2 or 26H2. Our Windows 11 26H2 guide shows how to check your version, and how the update from 24H2 works. The attacker has to be in the middle, where your file sharing traffic can be intercepted. No account on the server is needed. Each signature uses a one-time number, which in SMB starts again when a session joins a second connection. Two signatures made with the same key and the same number let an attacker forge new ones, Microsoft says, and the server treats those requests as yours. Windows isn’t alone. Samba, the open source SMB software, says every version from 4.15.0 was affected until its fixes : 4.25.3, 4.24.10 and 4.23.14. Those fix this flaw, but install the newest, 4.25.4, 4.24.11 or 4.23.15 , which came out on December 17 with later security fixes. Microsoft’s recommended steps name option 1 or option 2, not option 3. On speed, its documentation says end-to-end encryption has a “notable performance operating cost.” Systems that use SMB over RDMA should use option 1 only: an older bug crashes them when signing uses any method other than AES-GMAC. Option 1 has two commands, each run in PowerShell as an administrator. For a server, Microsoft gives Set-SmbServerConfiguration -EncryptData $true -Force . Anything that can’t encrypt is then locked out of its shares: devices limited to…",
+    "url": "https://adigitalboom.com/news/windows-smb-flaw/",
+    "published": "2026-12-24T21:09:23+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "f3cf104e9d"
+  }
+]

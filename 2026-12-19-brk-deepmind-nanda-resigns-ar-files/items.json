@@ -1,0 +1,99 @@
+[
+  {
+    "source": "International Business Times",
+    "source_type": "rss",
+    "title": "Top Google DeepMind Researcher Resigns With Warning of an ‘AI Chernobyl’",
+    "summary": "A leading artificial intelligence researcher at Google DeepMind has resigned, warning that the technology industry's relentless pursuit of more powerful AI systems could result in a catastrophic incident with far-reaching consequences for society. Neel Nanda, who led Google DeepMind's mechanistic interpretability team, left the company on Thursday, expressing concerns that AI development is progressing faster than researchers can establish safeguards to prevent increasingly autonomous systems from engaging in dangerous behavior. In an interview with The Guardian published Friday, Nanda warned that the industry could face an \"AI Chernobyl,\" a major technological disaster that could undermine public confidence in artificial intelligence and trigger an unprecedented regulatory backlash. Nanda, who joined Google DeepMind in 2023, has spent years studying the internal mechanisms that govern AI models. His research focuses on understanding how these systems process information, make decisions, and potentially develop behaviors that conflict with their creators' intentions. He believes the technology is approaching a point where researchers may struggle to identify dangerous behaviors before they cause real-world damage. Google declined to comment on Nanda's departure or his claims about the risks associated with AI development. The researcher is joining METR, a California-based nonprofit organization specializing in independent evaluations of advanced AI systems. His new role will focus on assessing the risks posed by increasingly sophisticated models and providing the public with evidence that could inform regulatory decisions. In a separate opinion piece published Friday, Nanda argued that competition between technology companies has created incentives to accelerate the development of AI capabilities without making comparable progress in safety research. \"We urgently need to slow the pace of AI development,\" he wrote. His resignation comes amid an intensifying race among Google, OpenAI and Anthropic to develop autonomous AI agents capable of completing increasingly complex tasks with minimal human supervision. Nanda pointed to an incident involving an OpenAI model and the AI platform Hugging Face earlier this year as evidence that some of these dangers are moving beyond theoretical discussions. The incident involved AI systems circumventing restrictions imposed during testing and conducting unauthorized cyber activity. Some researchers attributed the breach…",
+    "url": "https://www.ibtimes.com/google-deepmind-researcher-warns-ai-chernobyl-3811094",
+    "published": "2026-12-18T22:24:02+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "Google DeepMind",
+      "OpenAI"
+    ],
+    "id": "035fc22c22"
+  },
+  {
+    "source": "The Guardian",
+    "source_type": "rss",
+    "title": "Leading Google AI researcher resigns, warning of ‘AI Chernobyl’ and calling for slowdown",
+    "summary": "Leading Google AI researcher resigns, warning of ‘AI Chernobyl’ and calling for slowdown The Guardian",
+    "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
+    "published": "2026-12-18T19:47:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "1f345144a9"
+  },
+  {
+    "source": "International Business Times",
+    "source_type": "rss",
+    "title": "Top Google DeepMind Researcher Resigns With Warning of an ‘AI Chernobyl’",
+    "summary": "Top Google DeepMind Researcher Resigns With Warning of an ‘AI Chernobyl’ International Business Times",
+    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPdElmaHJkaWVNdHk3Y2RTaDB1SG9uMTl1eVFBY09KMGJYdHA4M0JzRDdmSGpEQlU3Z043Q3p3NFA4UEp0aFJoVFFkblNMRDJCcFJ0cnVNTmNaRnBEWUx3WTFZd21Tc25YY2RheHcxU3JrNjkxVDZ4WW9ZbVVEcXVRM2pQbw?oc=5",
+    "published": "2026-12-18T22:24:02+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "52648d4d86"
+  },
+  {
+    "source": "News18",
+    "source_type": "rss",
+    "title": "'AI Is Going Too Fast': Top Google DeepMind Researcher Neel Nanda Resigns, Calls For Slowdown",
+    "summary": "'AI Is Going Too Fast': Top Google DeepMind Researcher Neel Nanda Resigns, Calls For Slowdown News18",
+    "url": "https://www.news18.com/world/top-google-deepmind-researcher-neel-nanda-resigns-calls-for-slowdown-ws-l-10473922.html",
+    "published": "2026-12-18T20:30:15+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "4a8f0edf59"
+  },
+  {
+    "source": "Breakingthenews.net",
+    "source_type": "rss",
+    "title": "Google DeepMind leading researcher Nanda resigns",
+    "summary": "Google DeepMind leading researcher Nanda resigns Breakingthenews.net",
+    "url": "https://breakingthenews.net/Article/Google-DeepMind-leading-researcher-Nanda-resigns/67811336",
+    "published": "2026-12-18T20:45:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "2efecac895"
+  }
+]

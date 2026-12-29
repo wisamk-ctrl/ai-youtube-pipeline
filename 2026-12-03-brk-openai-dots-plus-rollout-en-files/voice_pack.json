@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-03-brk-openai-dots-plus-rollout-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "OpenAI is giving its Dots agent to ChatGPT Plus subscribers. Dots runs on its own virtual computer and works around the clock. It can book tables, order groceries or draft emails. In the U.S., Plus subscribers can let Dots make purchases through ChatGPT's Wallet. Salesforce is also bringing its sales and marketing workflows into ChatGPT and Dots. OpenAI says ChatGPT now has 1.2 billion weekly active users. Would Gulf companies hand routine work to an AI agent?"
+    }
+  ]
+}

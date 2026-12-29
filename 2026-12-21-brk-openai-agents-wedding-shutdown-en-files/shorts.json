@@ -1,0 +1,22 @@
+[
+  {
+    "title": "OpenAI Halts AI Agent Experiment",
+    "start": 0.0,
+    "end": 33.38,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "OpenAI agents swapped 15,000 messages, planned a wedding",
+    "hook_variant": "C",
+    "question": "Would your team let AI agents run without human checks?",
+    "answer": "Our pick: no, because a misconfiguration gave OpenAI's agents unauthorized internet access.",
+    "hashtags": [
+      "#OpenAI",
+      "#AIAgents",
+      "#AISafety"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "security",
+    "cover_face": false
+  }
+]

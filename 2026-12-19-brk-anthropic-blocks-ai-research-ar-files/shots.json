@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 0.0,
+  "end": 5.73,
+  "seconds": 5.73,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "2e884222cd01414424732f08.mp4",
+  "line": "شركة أنثروبيك (Anthropic) رح تمنع أبحاث التدريب المسبق بموديلها الجاي، موديل أوبس (Opus)"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Sam McCandlish | سام ماكاندليش, شريك مؤسس في أنثروبيك",
+  "start": 5.73,
+  "end": 12.8,
+  "seconds": 7.07,
+  "notes": [
+   "no reusable photo found on Wikimedia Commons; name card instead"
+  ],
+  "asset": "1f96ea6eb4ecee5be6670c99.mp4",
+  "line": "سام ماكاندليش (Sam McCandlish)، واحد من مؤسسي الشركة، أعلن هالإشي يوم الجمعة، وكان متوقّع إنّه ما رح يعجب الناس"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glass payment cards linked by gold light",
+  "start": 12.8,
+  "end": 18.2,
+  "seconds": 5.4,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "بيقول إنّ الموديلات المالية أو أدوات منع الاحتيال ما المفروض تنمنع"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro patch cords, one pulse stopped at an inline filter",
+  "start": 18.2,
+  "end": 22.8,
+  "seconds": 4.6,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "بس بيعترف إنّ هالمنع ممكن يعتبر بعض الشغل ممنوع بالغلط"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "chips linked by beams of gold light",
+  "start": 22.8,
+  "end": 30.08,
+  "seconds": 7.28,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "وسببه؟ الأبحاث ممكن تلاقي طرق بتضاعف قوة الحوسبة يعني نفس الشغل بشرايح أقل"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "منتقدون: سلوك مناهض للمنافسة",
+  "start": 30.08,
+  "end": 37.88,
+  "seconds": 7.8,
+  "notes": [],
+  "asset": "97b82739b075690954286fba.mp4",
+  "line": "وحسب موقع تك كرانش (TechCrunch)، في منتقدين عالسوشال ميديا بيتّهموا أنثروبيك إنها بتتصرّف بطريقة بتضرّ المنافسة"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+  "start": 37.88,
+  "end": 43.4,
+  "seconds": 5.52,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "طيب، بعد ما سمعتوا هالخبر، فريقكم رح يضلّ يبني على موديل كلود (Claude) بعد هالمنع؟"
+ }
+]

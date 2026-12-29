@@ -1,0 +1,22 @@
+[
+  {
+    "title": "OpenAI Puts App Previews on iPhone",
+    "start": 0.0,
+    "end": 32.78,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "OpenAI Codex previews iPhone apps without a Mac",
+    "hook_variant": "A",
+    "question": "Phone or laptop: where would your team prototype apps?",
+    "answer": "Our pick: laptop, because installing the app on an iPhone still needs a Mac with Xcode.",
+    "hashtags": [
+      "#OpenAI",
+      "#Codex",
+      "#iPhone"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "money",
+    "cover_face": false
+  }
+]

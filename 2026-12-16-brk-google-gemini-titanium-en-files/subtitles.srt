@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:03,530
+Google says Gemini Titanium helped find over
+
+2
+00:00:03,580 --> 00:00:06,070
+100 critical flaws
+
+3
+00:00:06,120 --> 00:00:08,770
+Raluca Ada Popa says five outside researchers
+
+4
+00:00:08,820 --> 00:00:11,110
+did it in 48 hours
+
+5
+00:00:11,160 --> 00:00:13,950
+What could this mean for Gulf security teams?
+
+6
+00:00:14,000 --> 00:00:16,650
+Google says Titanium finds vulnerabilities
+
+7
+00:00:16,700 --> 00:00:19,390
+tests exploits and writes patches
+
+8
+00:00:19,440 --> 00:00:21,730
+Popa says adversaries already use agents to
+
+9
+00:00:21,780 --> 00:00:23,170
+chain exploits
+
+10
+00:00:23,220 --> 00:00:25,430
+Google limits direct access to a small group
+
+11
+00:00:25,480 --> 00:00:26,830
+of vetted partners
+
+12
+00:00:26,880 --> 00:00:29,840
+Wells Fargo expects cyber AI spending to rise
+
+13
+00:00:29,890 --> 00:00:32,010
+sixfold by 2031
+
+14
+00:00:32,060 --> 00:00:34,710
+Would your security team let AI write its patches?

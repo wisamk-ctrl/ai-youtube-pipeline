@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Blackboard Takes Platform Offline",
+    "start": 0.0,
+    "end": 31.05,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "Blackboard offline worldwide; thousands of students locked out",
+    "hook_variant": "C",
+    "question": "Would your team have a backup if your main platform went dark?",
+    "answer": "Our pick: yes, because Antwerp students still had printed courses and notes when Blackboard went dark.",
+    "hashtags": [
+      "#Blackboard",
+      "#EdTech",
+      "#Cybersecurity"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "security",
+    "cover_face": false
+  }
+]

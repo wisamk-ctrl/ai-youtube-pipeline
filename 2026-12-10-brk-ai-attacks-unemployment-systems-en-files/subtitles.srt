@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:03,730
+AI attacks hit at least 17 states' jobless
+
+2
+00:00:03,780 --> 00:00:06,090
+systems, AP reports
+
+3
+00:00:06,140 --> 00:00:09,710
+At least 7 states took their unemployment portals offline
+
+4
+00:00:09,760 --> 00:00:13,430
+A government official told AP the attacks began Friday
+
+5
+00:00:13,480 --> 00:00:15,590
+Claims spiked from deceased people, with unusual
+
+6
+00:00:15,640 --> 00:00:17,280
+changes to banking details
+
+7
+00:00:17,330 --> 00:00:20,250
+Haywood Talcove of LexisNexis Risk Solutions Government
+
+8
+00:00:20,300 --> 00:00:23,350
+says attacks may be more widespread
+
+9
+00:00:23,400 --> 00:00:26,130
+He says agencies should block AI agents for now
+
+10
+00:00:26,180 --> 00:00:29,310
+Should Gulf governments block AI agents from
+
+11
+00:00:29,360 --> 00:00:30,410
+public portals for now?

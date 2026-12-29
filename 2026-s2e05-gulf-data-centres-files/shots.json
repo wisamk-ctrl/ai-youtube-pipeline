@@ -1,0 +1,2653 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 0.0,
+  "end": 9.97,
+  "seconds": 9.97,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "5fa8021bec0ee0c1d61fe0c8.mp4",
+  "line": "داتا سنتر واحد للذكاء الاصطناعي ممكن يصرف كهربا قد مية ألف بيت، حسب وكالة الطاقة الدولية (IEA) والخليج مخطّط لكتير منهم"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks with blinking lights",
+  "start": 9.97,
+  "end": 18.38,
+  "seconds": 8.41,
+  "notes": [
+   "our own library clip «data center server racks, blue light, animation»"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "بآخر الحلقة، رح تفهموا شو يعني غيغاواط ذكاء اصطناعي، ومين بيبنيه، وشو اللي غيّرته سنة 2026"
+ },
+ {
+  "n": 3,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 18.38,
+  "end": 28.7,
+  "seconds": 10.32,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي» معكم وسام كيشك صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "walking down a data center aisle between server racks",
+  "start": 28.7,
+  "end": 37.03,
+  "seconds": 8.33,
+  "notes": [
+   "our own library clip «cold aisle between server racks, cyan and magenta LED strips, haze»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "نبلّش بالأساسيات الداتا سنتر بناية مليانة كمبيوترات، بتشغّل المواقع والتطبيقات والذكاء الاصطناعي"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "كيف يُقاس مركز البيانات؟",
+  "start": 37.03,
+  "end": 41.03,
+  "seconds": 4.0,
+  "notes": [],
+  "asset": "e17bec08bb91016853e6ec51.mp4",
+  "line": "طيب، كيف بنقيسه؟ مش بالمساحة، بالكهربا"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "10 إلى 25 ميغاواط | مركز بيانات تقليدي، حسب IEA",
+  "start": 41.03,
+  "end": 48.23,
+  "seconds": 7.2,
+  "notes": [],
+  "asset": "853dbf8595209988e1f4e91e.mp4",
+  "line": "حسب وكالة الطاقة الدولية، الداتا سنتر التقليدي بيصرف من عشرة ميغاواط، لخمسة وعشرين"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "100 ميغاواط | مركز البيانات الضخم للذكاء الاصطناعي قد يتجاوزها، حسب IEA",
+  "start": 48.23,
+  "end": 57.47,
+  "seconds": 9.24,
+  "notes": [],
+  "asset": "548e15868b38bb0dba245739.mp4",
+  "line": "والداتا سنتر الضخم للذكاء الاصطناعي، يعني موقع عملاق مبني مخصوص للذكاء الاصطناعي، ممكن يتعدّى مية ميغاواط"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "مليونا بيت | كهرباء أكبر مركز بيانات قيد البناء، حسب IEA",
+  "start": 57.47,
+  "end": 64.07,
+  "seconds": 6.6,
+  "notes": [],
+  "asset": "b512d7be27ac40519eb566ec.mp4",
+  "line": "والوكالة بتقول إنه أكبر داتا سنتر بينبنى هلّأ ممكن يصرف كهربا قد مليونين بيت"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "ما معنى ميغاواط؟",
+  "start": 64.07,
+  "end": 67.07,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "f900d26ffb75ca8d39eca7cf.mp4",
+  "line": "طيب، شو يعني ميغاواط هون؟"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "مليون واط | ميغاواط واحد، حسب Knight Frank",
+  "start": 67.07,
+  "end": 70.47,
+  "seconds": 3.4,
+  "notes": [],
+  "asset": "c058ebe3428d781ec3f9c356.mp4",
+  "line": "شركة الاستشارات نايت فرانك (Knight Frank) بتعرّفه إنه مليون واط"
+ },
+ {
+  "n": 11,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU servers in a rack, close-up",
+  "start": 70.47,
+  "end": 77.83,
+  "seconds": 7.36,
+  "notes": [
+   "our own library clip «GPU server racks close-up, violet and gold»"
+  ],
+  "asset": "shot_010_stock.mp4",
+  "line": "وبالداتا سنتر، غالباً المقصود فيه حمل الأجهزة يعني قديش أجهزة حوسبة بيقدر الموقع يشغّل"
+ },
+ {
+  "n": 12,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1,000 ميغاواط | غيغاواط واحد",
+  "start": 77.83,
+  "end": 80.83,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "b2cc51c1009dbc01ddd57c28.mp4",
+  "line": "والغيغاواط هو ألف ميغاواط"
+ },
+ {
+  "n": 13,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الكهرباء، لا المساحة",
+  "start": 80.83,
+  "end": 86.83,
+  "seconds": 6.0,
+  "notes": [],
+  "asset": "ec1ab0fce28d03714c4e8189.mp4",
+  "line": "خلّيني أقرّبلكم الصورة تخيّلوا خط الكهربا اللي داخل عبيتكم، بعزّ صيف الخليج"
+ },
+ {
+  "n": 14,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "high voltage power lines over the desert",
+  "start": 86.83,
+  "end": 93.95,
+  "seconds": 7.12,
+  "notes": [
+   "our own library clip «low drone pass over desert solar trackers, power line, data-centre horizon»"
+  ],
+  "asset": "shot_013_stock.mp4",
+  "line": "عدد الغرف ما بيقلّكم كم مكيّف بيقدر يشتغل مع بعض اللي بيقلّكم هو قديش هاد الخط كبير"
+ },
+ {
+  "n": 15,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الميغاواطات: حجم خط الكهرباء الداخل",
+  "start": 93.95,
+  "end": 97.83,
+  "seconds": 3.88,
+  "notes": [],
+  "asset": "87e6d411e06ad2e6b428be27.mp4",
+  "line": "والميغاواطات تبعت الداتا سنتر هي هاد الخط"
+ },
+ {
+  "n": 16,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "100,000 بيت | موقع ذكاء اصطناعي واحد بقدرة 100 ميغاواط",
+  "start": 97.83,
+  "end": 107.55,
+  "seconds": 9.72,
+  "notes": [
+   "absorbed a 2.7s visual shot"
+  ],
+  "asset": "fd2f6943ff812f0629518429.mp4",
+  "line": "بتتذكّروا المية ألف بيت من أول الحلقة؟ هاد قدّ موقع ذكاء اصطناعي واحد، بمية ميغاواط وبالعالم كله، الأرقام بتتجمّع"
+ },
+ {
+  "n": 17,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1.5 بالمئة | من كهرباء العالم ذهبت إلى مراكز البيانات، 2025 (IEA)",
+  "start": 107.55,
+  "end": 115.63,
+  "seconds": 8.08,
+  "notes": [],
+  "asset": "2c2ad2f261949235d1e076fa.mp4",
+  "line": "الوكالة بتقول إنه الداتا سنترات صرفت سنة 2025 واحد فاصلة خمسة بالمية من كهربا العالم"
+ },
+ {
+  "n": 18,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "حوالي 3 بالمئة | حصة مراكز البيانات في 2030، السيناريو الأساسي لـIEA",
+  "start": 115.63,
+  "end": 122.11,
+  "seconds": 6.48,
+  "notes": [],
+  "asset": "7ce81be623c4c7cbd90cc103.mp4",
+  "line": "وبسنة 2030، وبالسيناريو الأساسي تبعها، النسبة بتطلع لحوالي تلاتة بالمية"
+ },
+ {
+  "n": 19,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "حوالي 950 تيراواط ساعة | استهلاك مراكز البيانات في 2030، السيناريو الأساسي لـIEA",
+  "start": 122.11,
+  "end": 127.91,
+  "seconds": 5.8,
+  "notes": [],
+  "asset": "ea6c16fc5f61bb765208553e.mp4",
+  "line": "وبلغة الطاقة، الوكالة بتحطّها حوالي تسعمية وخمسين تيراواط ساعة"
+ },
+ {
+  "n": 20,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "غيغاواط أم تيراواط ساعة؟",
+  "start": 127.91,
+  "end": 136.23,
+  "seconds": 8.32,
+  "notes": [],
+  "asset": "96bb09650d2c050c29f9d32d.mp4",
+  "line": "الغيغاواط بيقيس قديش كهربا ماشية بلحظة وحدة والتيراواط ساعة بيقيس قديش انصرف على مدة من الوقت"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Tokyo city lights at night, aerial view",
+  "start": 136.23,
+  "end": 141.03,
+  "seconds": 4.8,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "96470ca452520c32fdc7103d.mp4",
+  "line": "والوكالة بتقول إنه التسعمية وخمسين تيراواط"
+ },
+ {
+  "n": 22,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Tokyo city lights at night, aerial view",
+  "start": 141.03,
+  "end": 145.83,
+  "seconds": 4.8,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "dd54082e9b8829e1aa4557c0.mp4",
+  "line": "ساعة أكتر بشوي من كل الكهربا اللي بتصرفها اليابان اليوم فكرة كمان: المسافة"
+ },
+ {
+  "n": 23,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "fibre optic cables with pulses of light",
+  "start": 145.83,
+  "end": 152.11,
+  "seconds": 6.28,
+  "notes": [
+   "our own library clip «armoured subsea fibre cable on Gulf seabed, cyan pulse»"
+  ],
+  "asset": "shot_022_stock.mp4",
+  "line": "والتأخير هو الوقت اللي بتاخده البيانات وهي رايحة جاية بين المستخدم والكمبيوتر"
+ },
+ {
+  "n": 24,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "programmer watching code run on several monitors",
+  "start": 152.11,
+  "end": 159.99,
+  "seconds": 7.88,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c62b7a36cad9c0b809871749.mp4",
+  "line": "شركة العقارات جيه إل إل (JLL) بتقول إنه تدريب الذكاء الاصطناعي، يعني تعليم الموديل، ما بيفرق معه إذا في تأخير"
+ },
+ {
+  "n": 25,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "giant amber training pod beside cyan request-lit inference cabinets",
+  "start": 159.99,
+  "end": 166.27,
+  "seconds": 6.28,
+  "notes": [
+   "our own library clip «giant amber training pod beside cyan request-lit inference cabinets»"
+  ],
+  "asset": "shot_024_stock.mp4",
+  "line": "فمواقع التدريب اللي من مية ميغاواط وطالع بتروح للأماكن اللي فيها كهربا متوفّرة"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "busy city center traffic at night",
+  "start": 166.27,
+  "end": 170.47,
+  "seconds": 4.2,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "e1f772cd21e4defde314c8d7.mp4",
+  "line": "والشغل اللي بدّه جواب سريع بيضل قريب من المدن الكبيرة"
+ },
+ {
+  "n": 27,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "machined model core, request capsules, gold coins stacking on conveyor",
+  "start": 170.47,
+  "end": 176.21,
+  "seconds": 5.74,
+  "notes": [
+   "split: long visual",
+   "our own library clip «machined model core, request capsules, gold coins stacking on conveyor»"
+  ],
+  "asset": "shot_026_stock.mp4",
+  "line": "والنوع التاني من الشغل إله اسم: تشغيل الموديل يعني نستخدم موديل متدرّب عشان يجاوب"
+ },
+ {
+  "n": 28,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "machined model core, request capsules, gold coins stacking on conveyor",
+  "start": 176.21,
+  "end": 181.95,
+  "seconds": 5.74,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_027_stock.mp4",
+  "line": "كل مرة حدا بيسأل شات بوت سؤال، هاد تشغيل الموديل"
+ },
+ {
+  "n": 29,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "نوعان من المواقع | التدريب يتبع الكهرباء | التشغيل يتبع الناس",
+  "start": 181.95,
+  "end": 190.15,
+  "seconds": 8.2,
+  "notes": [
+   "list «نوعان من المواقع» (2 items)"
+  ],
+  "asset": "1da3a8d67c49251be5a55250.mp4",
+  "line": "يعني عنا نوعين مواقع مواقع التدريب بتروح وين الكهربا ومواقع التشغيل بتروح وين الناس"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital globe with network connections spreading",
+  "start": 190.15,
+  "end": 194.35,
+  "seconds": 4.2,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "9ee2405bb34c253f522d2550.mp4",
+  "line": "وعشان هيك، موقع بالخليج بيقدر يخدم ناس بعاد كتير"
+ },
+ {
+  "n": 31,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "b33ba03bcd",
+  "start": 194.35,
+  "end": 204.15,
+  "seconds": 9.8,
+  "notes": [],
+  "asset": "effcf0f8a90a3ec891aef13f.mp4",
+  "line": "أوبن إيه آي (OpenAI) بتقول إنه ستارغيت الإمارات (Stargate UAE) مشروع الحوسبة العملاق تبعها بأبوظبي، ممكن يوصل لمستخدمين لحد ألفين ميل بعيد عنه"
+ },
+ {
+  "n": 32,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "crowded city street with people walking, aerial view",
+  "start": 204.15,
+  "end": 210.95,
+  "seconds": 6.8,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "d60f2fcb58530996cc2f7628.mp4",
+  "line": "وهدول ممكن يكونوا لحد نص سكان العالم بتتخيّلوا موقع واحد بيخدم كل هالناس؟"
+ },
+ {
+  "n": 33,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Drone over a Gulf corniche at blue hour",
+  "start": 210.95,
+  "end": 215.07,
+  "seconds": 4.12,
+  "notes": [
+   "our own library clip «Drone over a Gulf corniche at blue hour»"
+  ],
+  "asset": "shot_032_stock.mp4",
+  "line": "خلّينا نروح لأكبر خطة لحالها بالمنطقة، بأبوظبي"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "f2a13ffab4",
+  "start": 215.07,
+  "end": 219.69,
+  "seconds": 4.62,
+  "notes": [],
+  "asset": "2fb17eef66d8c2319e8139e3.mp4",
+  "line": "ستارغيت الإمارات انعلن عنه باتنين وعشرين أيار، سنة 2025"
+ },
+ {
+  "n": 35,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "أول مشروع لـStargate خارج أمريكا",
+  "start": 219.69,
+  "end": 227.72,
+  "seconds": 8.03,
+  "notes": [],
+  "asset": "ed1e305da18e045b899f2aa2.mp4",
+  "line": "وأوبن إيه آي سمّته أول مشروع لستارغيت برّا أمريكا، وستارغيت هو برنامجها للداتا سنترات الضخمة جداً"
+ },
+ {
+  "n": 36,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1 غيغاواط | ستارغيت الإمارات، حسب OpenAI",
+  "start": 227.72,
+  "end": 234.96,
+  "seconds": 7.24,
+  "notes": [],
+  "asset": "56eb0149cb0a2404fb50047a.mp4",
+  "line": "والشركة بتوصف المشروع إنه مجموعة حوسبة بغيغاواط واحد: بنايات حوسبة كتير بتشتغل مع بعض"
+ },
+ {
+  "n": 37,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "5 غيغاواط | مجمّع الإمارات وأمريكا للذكاء الاصطناعي",
+  "start": 234.96,
+  "end": 242.68,
+  "seconds": 7.72,
+  "notes": [],
+  "asset": "1c9c6f3035b507c62bbb5677.mp4",
+  "line": "وهالمجموعة جزء من خطة أكبر بكتير: مجمّع الإمارات وأمريكا للذكاء الاصطناعي، بخمسة غيغاواط"
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "حوالي 10 أميال مربعة | مساحة المجمّع، حسب G42",
+  "start": 242.68,
+  "end": 251.48,
+  "seconds": 8.8,
+  "notes": [],
+  "asset": "0cd51f6390ed1827afe8a327.mp4",
+  "line": "جي فورتي تو (G42)، مجموعة التكنولوجيا الأبوظبية قالت سنة 2025، إنه المجمّع مساحته حوالي عشر أميال مربعة"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "solar panel farm in the desert",
+  "start": 251.48,
+  "end": 256.56,
+  "seconds": 5.08,
+  "notes": [
+   "our own library clip «aerial desert AI data-centre campus at golden hour, pylons, solar»"
+  ],
+  "asset": "shot_038_stock.mp4",
+  "line": "وبتقول إنه رح يشتغل على كهربا نووية، وشمسية، وغاز طبيعي"
+ },
+ {
+  "n": 40,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "construction workers building a large data center",
+  "start": 256.56,
+  "end": 264.45,
+  "seconds": 7.89,
+  "notes": [
+   "our own library clip «data center construction blueprint, digital animation»"
+  ],
+  "asset": "shot_039_stock.mp4",
+  "line": "طيب، مين بيعمل شو؟ حسب المجموعة نفسها، هي بتبني ستارغيت الإمارات عن طريق شركتها خزنة للداتا سنترات (Khazna Data Centers)"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "التشغيل: OpenAI وOracle",
+  "start": 264.45,
+  "end": 267.6,
+  "seconds": 3.15,
+  "notes": [],
+  "asset": "c7dc3626955ec8d54f2cbe4a.mp4",
+  "line": "وأوبن إيه آي وأوراكل (Oracle) بيشغّلوه"
+ },
+ {
+  "n": 42,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "low glide over chip surface, gold cores lighting",
+  "start": 267.6,
+  "end": 274.93,
+  "seconds": 7.33,
+  "notes": [
+   "our own library clip «low glide over chip surface, gold cores lighting»"
+  ],
+  "asset": "shot_041_stock.mp4",
+  "line": "وإنفيديا (NVIDIA)، شركة الشرايح، بتورّد أنظمة حوسبة للذكاء الاصطناعي اسمها غريس بلاكويل (Grace Blackwell GB300)"
+ },
+ {
+  "n": 43,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro patch cords, one pulse stopped at an inline filter",
+  "start": 274.93,
+  "end": 279.4,
+  "seconds": 4.47,
+  "notes": [
+   "our own library clip «macro patch cords, one pulse stopped at an inline filter»"
+  ],
+  "asset": "shot_042_stock.mp4",
+  "line": "وسيسكو (Cisco) عليها الأمن والشبكات، وسوفت بانك (SoftBank) شريك"
+ },
+ {
+  "n": 44,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "البناء غير التشغيل",
+  "start": 279.4,
+  "end": 283.84,
+  "seconds": 4.44,
+  "notes": [],
+  "asset": "00f2f8567afdf47dd936bc7a.mp4",
+  "line": "والفرق بين اللي بيبني واللي بيشغّل بيستاهل نوقف عنده شوي"
+ },
+ {
+  "n": 45,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers commissioning electrical equipment in a new data hall",
+  "start": 283.84,
+  "end": 289.32,
+  "seconds": 5.48,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "8f3d19f2854133f07fb4af3e.mp4",
+  "line": "اللي بيبني بيسلّم الهيكل: الأرض، وخط الكهربا والتبريد، والقاعات"
+ },
+ {
+  "n": 46,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud operations team monitoring dashboards",
+  "start": 289.32,
+  "end": 294.92,
+  "seconds": 5.6,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "ca9695c642dd6e341e4a0c22.mp4",
+  "line": "واللي بيشغّل بيدير الكمبيوترات اللي جوّا، وبيبيع قوة الحوسبة للزباين"
+ },
+ {
+  "n": 47,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "200 ميغاواط | أول مرحلة من ستارغيت الإمارات",
+  "start": 294.92,
+  "end": 297.92,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "c7484d8c68d3c007b3342de1.mp4",
+  "line": "أول مرحلة هي ميتين ميغاواط"
+ },
+ {
+  "n": 48,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "tower cranes over a large construction site",
+  "start": 297.92,
+  "end": 302.84,
+  "seconds": 4.92,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "dcf3b2bb21f28e24aba1307f.mp4",
+  "line": "ولما انعلن المشروع، كان متوقّع إنه هالمرحلة تشتغل سنة 2026"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "تحديث G42، تشرين الأول 2025: البناء \"قطع شوطاً كبيراً\"",
+  "start": 302.84,
+  "end": 311.76,
+  "seconds": 8.92,
+  "notes": [],
+  "asset": "8d0649198e28f9a373f6c702.mp4",
+  "line": "وبتشرين الأول 2025، المجموعة قالت إنه أعمال الإنشاء \"قاطعة شوط كبير\"، وإنه كل المعدّات اللي بتطوّل اشترتها"
+ },
+ {
+  "n": 50,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "large electrical transformer delivered on a heavy truck",
+  "start": 311.76,
+  "end": 318.4,
+  "seconds": 6.64,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "a3801f124959983318c0d844.mp4",
+  "line": "والمعدّات اللي بتطوّل يعني أشيا بتاخد شهور كتير لتنصنع وتوصل، فبتنطلب أول إشي"
+ },
+ {
+  "n": 51,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers in hard hats inspecting a building site",
+  "start": 318.4,
+  "end": 326.24,
+  "seconds": 7.84,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "2502e0ab398b0db963009971.mp4",
+  "line": "ومبادلة (Mubadala)، المستثمر الأبوظبي، قالت إنه إنشاء أول مرحلة متوقّع يخلص بالربع التالت من 2026"
+ },
+ {
+  "n": 52,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "لم يؤكّد أي مصدر بعدُ أنه يعمل",
+  "start": 326.24,
+  "end": 331.32,
+  "seconds": 5.08,
+  "notes": [],
+  "asset": "3f10e7cc2a6e11682c3326db.mp4",
+  "line": "ولما حضّرنا هالحلقة، ولا مصدر من اللي فحصناهم أكّد إنه صار شغّال"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "8d59c6217c",
+  "start": 331.32,
+  "end": 334.32,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "aa89d24d95df15b10ec081c0.mp4",
+  "line": "والسعر كبر معالي عمر سلطان العلماء (Omar Sultan Al Olama)"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Omar Sultan Al Olama | عمر سلطان العلماء، وزير الدولة للذكاء الاصطناعي",
+  "start": 334.32,
+  "end": 343.32,
+  "seconds": 9.0,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "e7f1545a70efa172c45fc977.mp4",
+  "line": "هو وزير الدولة للذكاء الاصطناعي وبكانون التاني 2026، حكى إنه الكلفة أكتر من تلاتين مليار دولار"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "حوالي 20 مليار | أول تقدير، ربيع 2025",
+  "start": 343.32,
+  "end": 353.48,
+  "seconds": 10.16,
+  "notes": [],
+  "asset": "a87bfb4b01ba8c5aac64069a.mp4",
+  "line": "وقال إنه هاد تقريباً مرة ونص أول تقدير وأول تقدير كان حوالي عشرين مليار دولار، بربيع 2025"
+ },
+ {
+  "n": 56,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "التقارير مختلفة",
+  "start": 353.48,
+  "end": 356.96,
+  "seconds": 3.48,
+  "notes": [],
+  "asset": "9a6086086532cb3364ff7675.mp4",
+  "line": "والتقارير مختلفة على شو بالزبط بيشمل هالرقم"
+ },
+ {
+  "n": 57,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Peng Xiao | بينغ شياو، الرئيس التنفيذي لـG42",
+  "start": 356.96,
+  "end": 364.6,
+  "seconds": 7.64,
+  "notes": [
+   "no reusable photo found on Wikimedia Commons; name card instead"
+  ],
+  "asset": "b5cd1d8adeba08b6ff75ba4a.mp4",
+  "line": "وبكانون التاني 2026، الرئيس التنفيذي لجي فورتي تو، بينغ شياو (Peng Xiao)، حكى عن السرعة بعد أول مرحلة"
+ },
+ {
+  "n": 58,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "200 إلى 500 ميغاواط | تُضاف كل ربع سنة، حسب الرئيس التنفيذي لـG42",
+  "start": 364.6,
+  "end": 369.56,
+  "seconds": 4.96,
+  "notes": [],
+  "asset": "3d452b79500b400e2e3f35d9.mp4",
+  "line": "قال إنهم رح يضيفوا \"بين ميتين وخمسمية ميغاواط كل ربع سنة\""
+ },
+ {
+  "n": 59,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "CPU, GPU, TPU and phone NPU chips on lab bench",
+  "start": 369.56,
+  "end": 376.96,
+  "seconds": 7.4,
+  "notes": [
+   "our own library clip «CPU, GPU, TPU and phone NPU chips on lab bench»"
+  ],
+  "asset": "shot_058_stock.mp4",
+  "line": "وقال إنه أغلب الشرايح رح تكون من إنفيديا، وشوي من إيه إم دي (AMD) وسيريبراس (Cerebras)، وهدول شركتين شرايح تانيات"
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "0fbb2932e5",
+  "start": 376.96,
+  "end": 385.52,
+  "seconds": 8.56,
+  "notes": [
+   "absorbed a 2.7s visual shot"
+  ],
+  "asset": "349e6d08ea97ce49b2fe8994.mp4",
+  "line": "وعشان ياخدوا رخص تصدير إلها، جي فورتي تو عطت الحكومة الأمريكية ضمانات أمنية والهدف الخمسة غيغاواط كاملين"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "أكثر من 1 غيغاواط | قدرة جديدة تخطّط لها خزنة خلال 5 سنوات",
+  "start": 385.52,
+  "end": 390.76,
+  "seconds": 5.24,
+  "notes": [],
+  "asset": "394bcfb9be1cf2032f200603.mp4",
+  "line": "وغير ستارغيت، خزنة ناوية تضيف أكتر من غيغاواط جديد خلال خمس سنين"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "workers installing server racks in a new data hall",
+  "start": 390.76,
+  "end": 394.8,
+  "seconds": 4.04,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "b73368b16a9e46ca861efa5c.mp4",
+  "line": "وأعلنت عن هالخطة بتشرين الأول 2025"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "أكثر من 400 ميغاواط | قدرة خزنة المخطّطة خارج الإمارات",
+  "start": 394.8,
+  "end": 400.04,
+  "seconds": 5.24,
+  "notes": [],
+  "asset": "b51d0de667c5ddaede7b826d.mp4",
+  "line": "وأكتر من أربعمية ميغاواط منها برّا، بأسواق متل السعودية وإيطاليا"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "خزنة في الإمارات | أبوظبي | دبي | عجمان",
+  "start": 400.04,
+  "end": 406.04,
+  "seconds": 6.0,
+  "notes": [
+   "list «خزنة في الإمارات» (3 items)"
+  ],
+  "asset": "a86076028b5146f81e9ac4e6.mp4",
+  "line": "وجوّا الإمارات، خزنة عم تطوّر مواقع كبيرة بأبوظبي ودبي وعجمان"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d9c3043a1f",
+  "start": 406.04,
+  "end": 410.88,
+  "seconds": 4.84,
+  "notes": [],
+  "asset": "1c979f4574f44e6ac00b9840.mp4",
+  "line": "ومايكروسوفت (Microsoft) وجي فورتي تو أعلنوا كمان عن ميتين ميغاواط بالإمارات، بتسلّمهم خزنة"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "15.2 مليار دولار | استثمار مايكروسوفت في الإمارات",
+  "start": 410.88,
+  "end": 416.93,
+  "seconds": 6.05,
+  "notes": [],
+  "asset": "35e3feca79188cdd6c2ccb61.mp4",
+  "line": "وهاد جزء من خمسطعش فاصلة اتنين مليار دولار بتقول مايكروسوفت إنها عم تستثمرهم بالإمارات"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "تشغيل متوقّع قبل نهاية 2026",
+  "start": 416.93,
+  "end": 425.41,
+  "seconds": 8.48,
+  "notes": [],
+  "asset": "1ed70eb5d1c7d75bb90ca9a8.mp4",
+  "line": "والشركة قالت بتشرين التاني 2025، إنه هالقدرة المفروض تبلّش تشتغل قبل آخر 2026"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "exploded isometric tower of four slabs, gold cables",
+  "start": 425.41,
+  "end": 432.53,
+  "seconds": 7.12,
+  "notes": [
+   "our own library clip «exploded isometric tower of four slabs, gold cables»"
+  ],
+  "asset": "shot_067_stock.mp4",
+  "line": "وقالت كمان إنها بتقوّي \"خدمات الكلاود السيادية\" تبعها بالإمارات ورح نرجع لهالمصطلح بعدين"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d9c3043a1f",
+  "start": 432.53,
+  "end": 441.21,
+  "seconds": 8.68,
+  "notes": [],
+  "asset": "1c979f4574f44e6ac00b9840.mp4",
+  "line": "والبنايات بدها ناس كمان مايكروسوفت بتقول إنها التزمت تدرّب مليون شخص بالإمارات، لحد 2027"
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "544 مليون دولار | منشأة ضخمة لمايكروسوفت ودو في دبي (Knight Frank)",
+  "start": 441.21,
+  "end": 452.81,
+  "seconds": 11.6,
+  "notes": [
+   "absorbed a 2.3s visual shot"
+  ],
+  "asset": "43934d5fbbe9d68c9a5ce4e7.mp4",
+  "line": "وبدبي، نايت فرانك بتذكر منشأة ضخمة بقيمة خمسمية وأربعة وأربعين مليون دولار، أعلنت عنها مايكروسوفت ودو (du)، شركة الاتصالات طيب، قديش السوق مزحوم؟"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "376 ميغاواط | القدرة العاملة في الإمارات، تشرين الأول 2025 (Knight Frank)",
+  "start": 452.81,
+  "end": 460.25,
+  "seconds": 7.44,
+  "notes": [],
+  "asset": "98ffd53a99a23765a15a891b.mp4",
+  "line": "وبتشرين الأول 2025، القدرة الشغّالة بالإمارات تعدّت تلتمية وستة وسبعين ميغاواط"
+ },
+ {
+  "n": 72,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "2.4 بالمئة | نسبة الشاغر في مراكز بيانات الإمارات (Knight Frank)",
+  "start": 460.25,
+  "end": 465.97,
+  "seconds": 5.72,
+  "notes": [],
+  "asset": "b8362ce1cab0ee6c93111023.mp4",
+  "line": "والشاغر، يعني المساحة اللي لسّا فاضية للإيجار كان بس اتنين فاصلة أربعة بالمية"
+ },
+ {
+  "n": 73,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "من أدنى النسب في أوروبا والشرق الأوسط وأفريقيا",
+  "start": 465.97,
+  "end": 469.73,
+  "seconds": 3.76,
+  "notes": [],
+  "asset": "54ae1e987c8356e3f5dbfaf1.mp4",
+  "line": "وحسب نفس الشركة، هاي من أقل النسب بأوروبا والشرق"
+ },
+ {
+  "n": 74,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "19.2 ميغاواط | قدرة جديدة بدأت العمل في الإمارات في 2025 (Knight Frank)",
+  "start": 469.73,
+  "end": 481.33,
+  "seconds": 11.6,
+  "notes": [],
+  "asset": "4e057fac97b7d679bfe7335b.mp4",
+  "line": "الأوسط وأفريقيا وجزء من السبب هو العرض والشركة عدّت القدرة الجديدة اللي اشتغلت بالإمارات سنة 2025، وطلعت تسعطعش فاصلة اتنين ميغاواط"
+ },
+ {
+  "n": 75,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "المساحة الموجودة تمتلئ",
+  "start": 481.33,
+  "end": 486.73,
+  "seconds": 5.4,
+  "notes": [],
+  "asset": "72d00e1be37ebf0953c8d207.mp4",
+  "line": "ولما المساحة الجديدة قليلة، والطلب ضايل يكبر المساحة الموجودة بتتعبّى"
+ },
+ {
+  "n": 76,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Middle East at night seen from orbit, dawn limb",
+  "start": 486.73,
+  "end": 490.51,
+  "seconds": 3.78,
+  "notes": [
+   "our own library clip «Middle East at night seen from orbit, dawn limb»"
+  ],
+  "asset": "shot_075_stock.mp4",
+  "line": "وبعدين السعودية، وبعدها لفّة سريعة عالجيران"
+ },
+ {
+  "n": 77,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "006be0b648",
+  "start": 490.51,
+  "end": 496.81,
+  "seconds": 6.3,
+  "notes": [],
+  "asset": "85024c29b920ab92a3b42814.mp4",
+  "line": "هيوماين (HUMAIN) تأسّست بأيار 2025، شركة من شركات صندوق الاستثمارات العامة"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1.9 غيغاواط | هدف هيوماين لعام 2030 (أيار 2025)",
+  "start": 496.81,
+  "end": 503.97,
+  "seconds": 7.16,
+  "notes": [],
+  "asset": "df4e2d0c6e1b437dc6d637a8.mp4",
+  "line": "وبأيار 2025، كان هدفها واحد فاصلة تسعة غيغاواط، لحد 2030"
+ },
+ {
+  "n": 79,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "6.6 غيغاواط | هدف هيوماين لعام 2034",
+  "start": 503.97,
+  "end": 509.33,
+  "seconds": 5.36,
+  "notes": [],
+  "asset": "9ede6e782c9ff21f7ab34e75.mp4",
+  "line": "ولسنة 2034، كان الهدف ستة فاصلة ستة غيغاواط"
+ },
+ {
+  "n": 80,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "77 مليار دولار | كلفة هدف 2034، حسب الرئيس التنفيذي لهيوماين",
+  "start": 509.33,
+  "end": 515.77,
+  "seconds": 6.44,
+  "notes": [],
+  "asset": "bc93534c90627fb1b2d38d79.mp4",
+  "line": "والرئيس التنفيذي تبعها قال إنه هاد بيكلّف سبعة وسبعين مليار دولار، بأسعار السوق وقتها"
+ },
+ {
+  "n": 81,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الأهداف تحرّكت",
+  "start": 515.77,
+  "end": 518.77,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "642ec81d17a27a0ba6548f28.mp4",
+  "line": "وهالأهداف تحرّكت من وقتها"
+ },
+ {
+  "n": 82,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "21a9f26ee7",
+  "start": 518.77,
+  "end": 522.01,
+  "seconds": 3.24,
+  "notes": [],
+  "asset": "7fc69785366b99ad86d689d3.mp4",
+  "line": "هيوماين أمّنت ميتين وإحدعش قطعة أرض بكل المملكة"
+ },
+ {
+  "n": 83,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "100 ميغاواط لكل موقع | الرياض والدمّام، الخطة الأولى لهيوماين",
+  "start": 522.01,
+  "end": 527.89,
+  "seconds": 5.88,
+  "notes": [],
+  "asset": "db737bb8c1dd41d31a26e251.mp4",
+  "line": "ومواقعها بالرياض والدمّام كانت مخطّطة، بالبداية بمية ميغاواط لكل واحد"
+ },
+ {
+  "n": 84,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "concrete building frame at a construction site",
+  "start": 527.89,
+  "end": 534.19,
+  "seconds": 6.3,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "f9443f735f97bde0ef401ba1.mp4",
+  "line": "والموعد كان الربع التاني من 2026 بس مصادرنا ما أكّدت إنهم اشتغلوا"
+ },
+ {
+  "n": 85,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "006be0b648",
+  "start": 534.19,
+  "end": 542.61,
+  "seconds": 8.42,
+  "notes": [],
+  "asset": "85024c29b920ab92a3b42814.mp4",
+  "line": "وهيوماين قالت كمان إنه أرضها بالمنطقة الشرقية ممكن تستوعب عشر داتا سنترات، كل واحد بميتين ميغاواط"
+ },
+ {
+  "n": 86,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "قائمة الشركاء طويلة",
+  "start": 542.61,
+  "end": 546.41,
+  "seconds": 3.8,
+  "notes": [],
+  "asset": "7419eb51caf750a25509cd64.mp4",
+  "line": "قائمة الشركا طويلة بس في كم واحد بيهمّونا هون"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "أكثر من 5 مليارات دولار | منطقة الذكاء الاصطناعي لهيوماين وAWS",
+  "start": 546.41,
+  "end": 554.73,
+  "seconds": 8.32,
+  "notes": [],
+  "asset": "5c23da650360f4a51796fc3b.mp4",
+  "line": "هيوماين أعلنت عن \"منطقة ذكاء اصطناعي\" مع إيه دبليو إس (AWS)، شركة الكلاود تبعت أمازون (Amazon) بقيمة أكتر من خمسة مليار دولار"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud computing data hall with blue lights",
+  "start": 554.73,
+  "end": 559.25,
+  "seconds": 4.52,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c7be26242d0e3f03fe66dc5d.mp4",
+  "line": "وهي مساحة مخصّصة لحوسبة الذكاء الاصطناعي وخدماته"
+ },
+ {
+  "n": 89,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "16da9041dc",
+  "start": 559.25,
+  "end": 569.69,
+  "seconds": 10.44,
+  "notes": [],
+  "asset": "dc0ac1c53c432c8800389a91.mp4",
+  "line": "وبآب 2026، إيه دبليو إس قالت إنها رح توفّر لحد خمسين ميغاواط بمنطقة الذكاء الاصطناعي هاي، بسنة 2028"
+ },
+ {
+  "n": 90,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الدولار والميغاواط يقيسان أمرين مختلفين",
+  "start": 569.69,
+  "end": 575.83,
+  "seconds": 6.14,
+  "notes": [],
+  "asset": "6e6030db2687a40e3a8ee1e7.mp4",
+  "line": "وهاد تذكير مفيد: رقم الدولار ورقم الميغاواط بيقيسوا شغلتين مختلفات"
+ },
+ {
+  "n": 91,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "مشاريع هيوماين المشتركة | stc: 1 غيغاواط | AMD وCisco",
+  "start": 575.83,
+  "end": 586.29,
+  "seconds": 10.46,
+  "notes": [
+   "list «مشاريع هيوماين المشتركة» (2 items)"
+  ],
+  "asset": "35cbc25b81ae59702121a7ca.mp4",
+  "line": "وهيوماين عندها مشروع مشترك بغيغاواط واحد مع إس تي سي (stc)، مجموعة الاتصالات السعودية وعندها مشروع تاني مع إيه إم دي وسيسكو"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "المشروع المشترك: شركة واحدة، لها مالكون",
+  "start": 586.29,
+  "end": 590.78,
+  "seconds": 4.49,
+  "notes": [],
+  "asset": "81e82779744d40c8a0dc02d4.mp4",
+  "line": "والمشروع المشترك هو شركة بيأسّسها شريكين، وبيملكوها مع بعض"
+ },
+ {
+  "n": 93,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "92126cf11f",
+  "start": 590.78,
+  "end": 596.81,
+  "seconds": 6.03,
+  "notes": [],
+  "asset": "ead6f1b73f39bbf0fcc53047.mp4",
+  "line": "وإكس إيه آي (xAI)، الشركة اللي ورا الشات بوت غروك (Grok)، ناوية تبني أول داتا سنتر إلها"
+ },
+ {
+  "n": 94,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "chatbot conversation on a laptop screen",
+  "start": 596.81,
+  "end": 605.02,
+  "seconds": 8.21,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "89e2446cc53107698acdbe60.mp4",
+  "line": "برّا أمريكا مع هيوماين وداتا سنتر داينامكس (DatacenterDynamics)، أو دي سي دي، مجلة متخصّصة بالداتا سنترات، نشرت"
+ },
+ {
+  "n": 95,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "المنطقة السحابية: مزوّد واحد، بلد واحد",
+  "start": 605.02,
+  "end": 614.14,
+  "seconds": 9.12,
+  "notes": [],
+  "asset": "ff13ea3d05cf8868b8946bdf.mp4",
+  "line": "بتشرين التاني 2025 إنه غروك رح ينزل بالمملكة وشركات الكلاود العالمية؟ هي كمان جاية ومنطقة الكلاود هي مجموعة داتا سنترات بيشغّلها"
+ },
+ {
+  "n": 96,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "16da9041dc",
+  "start": 614.14,
+  "end": 623.7,
+  "seconds": 9.56,
+  "notes": [],
+  "asset": "dc0ac1c53c432c8800389a91.mp4",
+  "line": "مزوّد واحد ببلد واحد بآب 2026، إيه دبليو إس قالت إنه أول منطقة كلاود إلها بالسعودية ماشية عالموعد"
+ },
+ {
+  "n": 97,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "أكثر من 5.3 مليار دولار | استثمار AWS المخطّط في منطقة السعودية",
+  "start": 623.7,
+  "end": 629.9,
+  "seconds": 6.2,
+  "notes": [],
+  "asset": "9599eb4248c523a4494b6f9c.mp4",
+  "line": "والموعد كانون الأول 2026 والشركة بتقدّر استثمارها المخطّط بهالمنطقة"
+ },
+ {
+  "n": 98,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "2e3409a71d",
+  "start": 629.9,
+  "end": 643.66,
+  "seconds": 13.76,
+  "notes": [],
+  "asset": "e65eae6260c7cac2486ef04f.mp4",
+  "line": "بأكتر من خمسة فاصلة تلاتة مليار دولار ومايكروسوفت قالت بآب 2026 إنه منطقة \"شرق السعودية\" تبعها رح تفتح بتشرين التاني ولحد أول كانون الأول، ما لقينا أي تأكيد رسمي"
+ },
+ {
+  "n": 99,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "f6d98e8d20",
+  "start": 643.66,
+  "end": 651.91,
+  "seconds": 8.25,
+  "notes": [],
+  "asset": "df20f5a714ff9b15882e9b46.mp4",
+  "line": "إنه أي وحدة من المنطقتين فتحت ولفّة عالخليج: بعُمان، تحالف بتقوده الشركة العُمانية مبادرة (Mubbadrah) ناوي يبني داتا"
+ },
+ {
+  "n": 100,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "91a989ed7b",
+  "start": 651.91,
+  "end": 665.86,
+  "seconds": 13.95,
+  "notes": [],
+  "asset": "79afe83b978c1125ebc944e8.mp4",
+  "line": "سنتر ذكاء اصطناعي، لحد أربعمية ميغاواط، بصلالة وبقطر، شركة الذكاء الاصطناعي الوطنية كاي (Qai) عملت مشروع بنية تحتية للذكاء الاصطناعي بعشرين مليار دولار، مع بروكفيلد (Brookfield)، شركة الاستثمار"
+ },
+ {
+  "n": 101,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "سينتيس تبدأ البناء: 20 ميغاواط في قطر، تشرين الثاني 2026",
+  "start": 665.86,
+  "end": 677.16,
+  "seconds": 11.3,
+  "notes": [],
+  "asset": "b055a7d5a34b2ef8bf15cc53.mp4",
+  "line": "وهاد كان بكانون الأول 2025 سينتيس (Syntys) شركة داتا سنترات انفصلت عن مجموعة الاتصالات أوريدو (Ooredoo) وبتشرين التاني 2026، بلّشت تبني موقع بعشرين ميغاواط بقطر"
+ },
+ {
+  "n": 102,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "small edge box, 2U server and big GPU chassis on bench",
+  "start": 677.16,
+  "end": 683.26,
+  "seconds": 6.1,
+  "notes": [
+   "our own library clip «small edge box, 2U server and big GPU chassis on bench»"
+  ],
+  "asset": "shot_101_stock.mp4",
+  "line": "وهو مصمّم لخزاين GPU مليانة أكتر"
+ },
+ {
+  "n": 103,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "سينتيس في قطر | أربعة مجمّعات | سحابة Ooredoo السيادية",
+  "start": 683.26,
+  "end": 693.32,
+  "seconds": 10.06,
+  "notes": [
+   "list «سينتيس في قطر» (2 items)"
+  ],
+  "asset": "834b1c4b18c475cb87042d44.mp4",
+  "line": "يعني شرايح أكتر، وكهربا أكتر، بكل خزانة وسينتيس هلّأ بتملك أربع مجمّعات بقطر، وبتشغّل المنشآت اللي فيها الكلاود السيادي للذكاء الاصطناعي تبع أوريدو"
+ },
+ {
+  "n": 104,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الاستضافة داخل البلد",
+  "start": 693.32,
+  "end": 701.46,
+  "seconds": 8.14,
+  "notes": [
+   "absorbed a 2.7s visual shot"
+  ],
+  "asset": "19400807a3f2404e2abf5df9.mp4",
+  "line": "وسينتيس بتقول إنه الاستضافة جوّا البلد بتخلّي البيانات الحساسة جوّا الحدود"
+ },
+ {
+  "n": 105,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "649483b5c6",
+  "start": 701.46,
+  "end": 711.58,
+  "seconds": 10.12,
+  "notes": [],
+  "asset": "03dd9003fac2b38c0eaed01c.mp4",
+  "line": "وبالكويت، السؤال الأول بالتخطيط هو الكهربا حسب موقع الأخبار الاقتصادية إيه جي بي آي (AGBI) الطلب العالي بالصيف خلّى الكويت تستورد كهربا"
+ },
+ {
+  "n": 106,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "2019 | AWS تفتح منطقة سحابية في البحرين",
+  "start": 711.58,
+  "end": 717.62,
+  "seconds": 6.04,
+  "notes": [],
+  "asset": "ecc544aa66edba1759c14390.mp4",
+  "line": "عن طريق هيئة الربط الكهربائي الخليجي والبحرين كانت سبّاقة: إيه دبليو إس فتحت منطقة"
+ },
+ {
+  "n": 107,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "a245cf65a8",
+  "start": 717.62,
+  "end": 720.62,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "0e292687477e33107d7c6255.mp4",
+  "line": "كلاود فيها سنة 2019"
+ },
+ {
+  "n": 108,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "من أين تأتي الكهرباء",
+  "start": 720.62,
+  "end": 728.06,
+  "seconds": 7.44,
+  "notes": [],
+  "asset": "0e3a721e1370bbd4a04ad43a.mp4",
+  "line": "ومنطقتها بالإمارات إجت بعدها، سنة 2022 طيب، من وين بتيجي كل هالكهربا، ومين بيدفع حقها؟"
+ },
+ {
+  "n": 109,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "الكهرباء في عرض المنطقة | مواقع التدريب تتبع الكهرباء | أبوظبي: نووي وشمسي وغاز",
+  "start": 728.06,
+  "end": 735.66,
+  "seconds": 7.6,
+  "notes": [
+   "list «الكهرباء في عرض المنطقة» (2 items)"
+  ],
+  "asset": "c4d686af83155ba852b392f6.mp4",
+  "line": "تذكّروا: مواقع التدريب الكبيرة بتلحق الكهربا وهاد بيخلّي الكهربا جزء من عرض المنطقة للمستثمرين"
+ },
+ {
+  "n": 110,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "006be0b648",
+  "start": 735.66,
+  "end": 743.22,
+  "seconds": 7.56,
+  "notes": [],
+  "asset": "85024c29b920ab92a3b42814.mp4",
+  "line": "وشفنا خلطة أبوظبي: نووي، وشمسي، وغاز بالسعودية، دي سي دي بتقول إنه الرياض رح تدعم"
+ },
+ {
+  "n": 111,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "switch room energy meters spinning, copper busbars, cyan server-hall door",
+  "start": 743.22,
+  "end": 748.1,
+  "seconds": 4.88,
+  "notes": [
+   "split: long visual",
+   "our own library clip «switch room energy meters spinning, copper busbars, cyan server-hall door»"
+  ],
+  "asset": "shot_110_stock.mp4",
+  "line": "أسعار الكهربا للداتا سنترات تبعت هيوماين"
+ },
+ {
+  "n": 112,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "switch room energy meters spinning, copper busbars, cyan server-hall door",
+  "start": 748.1,
+  "end": 752.98,
+  "seconds": 4.88,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_111_stock.mp4",
+  "line": "موقع بيسحب ميات الميغاواطات، ليل نهار، فاتورة الكهربا تبعه ضخمة"
+ },
+ {
+  "n": 113,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "f6d98e8d20",
+  "start": 752.98,
+  "end": 758.94,
+  "seconds": 5.96,
+  "notes": [],
+  "asset": "df20f5a714ff9b15882e9b46.mp4",
+  "line": "فسعر كل وحدة بيفرق وبعُمان، مشروع صلالة ناوي يكون عنده كهربا خاصة"
+ },
+ {
+  "n": 114,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "400 ميغاواط | طاقة شمسية مع بطاريات تخزين لموقع صلالة",
+  "start": 758.94,
+  "end": 767.02,
+  "seconds": 8.08,
+  "notes": [],
+  "asset": "f17fcf300eade38b9e01217b.mp4",
+  "line": "فيه، جنب الشبكة أو تو جلوبال إنرجي (O2 Global Energy) رح تطوّر أربعمية ميغاواط طاقة شمسية، مع بطاريات تخزين"
+ },
+ {
+  "n": 115,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الشمس تغيب، ومركز البيانات يعمل طوال الليل",
+  "start": 767.02,
+  "end": 770.66,
+  "seconds": 3.64,
+  "notes": [],
+  "asset": "66fc019d6880119cfee37d3b.mp4",
+  "line": "والبطاريات مهمة لأنه الشمس بتغيب، والداتا سنتر"
+ },
+ {
+  "n": 116,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "3 مليارات دولار | الاستثمار الأولي، مركز بيانات صلالة للذكاء الاصطناعي",
+  "start": 770.66,
+  "end": 777.82,
+  "seconds": 7.16,
+  "notes": [],
+  "asset": "6c422fc4c3c511875f20b9a7.mp4",
+  "line": "تبع الذكاء الاصطناعي شغّال طول الليل والتحالف بيحط الاستثمار الأولي بتلات مليارات دولار"
+ },
+ {
+  "n": 117,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "layered technology stack animation, chips and data centers",
+  "start": 777.82,
+  "end": 786.18,
+  "seconds": 8.36,
+  "notes": [
+   "our own library clip «layered technology stack animation, chips and data centers»"
+  ],
+  "asset": "shot_116_stock.mp4",
+  "line": "والرئيس التنفيذي لشركة مبادرة حكى نقطة كتير ناس بتفوتهم قال إنه السيرفرات والشرايح عادةً بيجيبها المستأجرين"
+ },
+ {
+  "n": 118,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "البناء والكهرباء أولاً. والشرائح فوقهما.",
+  "start": 786.18,
+  "end": 792.26,
+  "seconds": 6.08,
+  "notes": [],
+  "asset": "8eeff77acd91125e9d0323a9.mp4",
+  "line": "يعني استثمار زيادة عليهم يعني سعر البناية والكهربا جزء بس من الفاتورة"
+ },
+ {
+  "n": 119,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "649483b5c6",
+  "start": 792.26,
+  "end": 799.11,
+  "seconds": 6.85,
+  "notes": [],
+  "asset": "03dd9003fac2b38c0eaed01c.mp4",
+  "line": "والكويت بتفرجينا الوجه التاني: شبكة تحت ضغط إيه جي بي آي بتقول إنه الكويت قطعت الكهربا"
+ },
+ {
+  "n": 120,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "3 محطات تحويل | مناقصة الكويت لمراكز بيانات Google Cloud وMicrosoft",
+  "start": 799.11,
+  "end": 812.83,
+  "seconds": 13.72,
+  "notes": [],
+  "asset": "9eb53116c1a7a6ee2d423924.mp4",
+  "line": "وقت ذروة الطلب سنة 2025 والكويت طرحت مناقصة لتلات محطات تحويل، عشان تغذّي داتا سنترات غوغل كلاود (Google Cloud) ومايكروسوفت ومحطة التحويل بتنزّل الكهربا عالية الجهد، عشان"
+ },
+ {
+  "n": 121,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "اتفاقيات الكويت السحابية | Google Cloud، 2023 | Microsoft Azure، 2025",
+  "start": 812.83,
+  "end": 822.91,
+  "seconds": 10.08,
+  "notes": [
+   "list «اتفاقيات الكويت السحابية» (2 items)"
+  ],
+  "asset": "a9789ae585496f9dd4d7c20a.mp4",
+  "line": "الموقع يقدر يستخدمها والمحطات جاية بعد اتفاقيتين الأولى سنة 2023 مع غوغل كلاود، لمنطقة كلاود بالكويت"
+ },
+ {
+  "n": 122,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "منطقة Azure في الكويت",
+  "start": 822.91,
+  "end": 827.56,
+  "seconds": 4.65,
+  "notes": [],
+  "asset": "f74151389842a3b1871e3349.mp4",
+  "line": "والتانية شراكة مع مايكروسوفت سنة 2025، لمنطقة أزور (Azure)"
+ },
+ {
+  "n": 123,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "أكثر من 71.5 مليون دولار | الكلفة المقدّرة لمحطات الكويت الثلاث (AGBI)",
+  "start": 827.56,
+  "end": 831.99,
+  "seconds": 4.43,
+  "notes": [],
+  "asset": "63b37324f332a9e979e59271.mp4",
+  "line": "وإيه جي بي آي بتحط الكلفة بأكتر من واحد وسبعين"
+ },
+ {
+  "n": 124,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "لا توليد جديداً كبيراً للكهرباء \"قبل 2028\"",
+  "start": 831.99,
+  "end": 840.87,
+  "seconds": 8.88,
+  "notes": [],
+  "asset": "7b82ea79c61dc7990d66b54e.mp4",
+  "line": "فاصلة خمسة مليون دولار والمحللين اللي بتنقل عنهم ما بيتوقّعوا أي توليد كهربا جديد كبير \"قبل 2028\""
+ },
+ {
+  "n": 125,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "الكهرباء ترسم الخريطة | السعودية: أسعار مدعومة | عُمان: شمس وبطاريات | الكويت: شبكة تحت ضغط",
+  "start": 840.87,
+  "end": 852.07,
+  "seconds": 11.2,
+  "notes": [
+   "list «الكهرباء ترسم الخريطة» (3 items)"
+  ],
+  "asset": "c78beeabe1f2a6405cfa2f10.mp4",
+  "line": "بالكويت، الشبكة هي اللي بتحدّد السرعة يعني الكهربا بترسم الخريطة: أسعار مدعومة بالسعودية وشمس مع بطاريات بعُمان، وشبكة تحت ضغط بالكويت"
+ },
+ {
+  "n": 126,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "ما الذي قد يتعطّل؟",
+  "start": 852.07,
+  "end": 859.03,
+  "seconds": 6.96,
+  "notes": [
+   "absorbed a 0.9s visual shot"
+  ],
+  "asset": "44b28ea36b5b2e30a57b7f49.mp4",
+  "line": "ووين برأيكم الموقع الأريح؟ وهلّأ للجزء الصعب: شو ممكن يخرب"
+ },
+ {
+  "n": 127,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "18 إلى 27 درجة مئوية | النطاق الذي توصي به ASHRAE",
+  "start": 859.03,
+  "end": 864.39,
+  "seconds": 5.36,
+  "notes": [],
+  "asset": "d8ee08d259c20a7c1d09641a.mp4",
+  "line": "الكمبيوترات بتحب البرد وآشري (ASHRAE)، الهيئة الهندسية، بتنصح يضلّوا"
+ },
+ {
+  "n": 128,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro of liquid-cooled server blade, glass coolant tubes, amber and cyan",
+  "start": 864.39,
+  "end": 869.83,
+  "seconds": 5.44,
+  "notes": [
+   "split: long visual",
+   "our own library clip «macro of liquid-cooled server blade, glass coolant tubes, amber and cyan»"
+  ],
+  "asset": "shot_127_stock.mp4",
+  "line": "بين تمنطعش درجة مئوية، وسبعة وعشرين وفوق هالنطاق، المشغّلين مضطرّين يتعبوا أكتر"
+ },
+ {
+  "n": 129,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro of liquid-cooled server blade, glass coolant tubes, amber and cyan",
+  "start": 869.83,
+  "end": 875.27,
+  "seconds": 5.44,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_128_stock.mp4",
+  "line": "ويصرفوا أكتر، عشان يخلّوا حرارة الأجهزة ضمن هالنطاق"
+ },
+ {
+  "n": 130,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "جهتان درستا الحرّ | Rest of World | Climate Central",
+  "start": 875.27,
+  "end": 881.27,
+  "seconds": 6.0,
+  "notes": [
+   "list «جهتان درستا الحرّ» (2 items)"
+  ],
+  "asset": "20b3e47e531f8fbcbf49eb33.mp4",
+  "line": "في جهتين درسوا الحر: رست أوف ورلد (Rest of World) موقع أخبار تكنولوجيا، وكلايمت سنترال (Climate Central)"
+ },
+ {
+  "n": 131,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai skyline in summer heat haze",
+  "start": 881.27,
+  "end": 885.95,
+  "seconds": 4.68,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "7ae584aed5c3260060a4ba11.mp4",
+  "line": "مجموعة أبحاث مناخ ولقوا إنه كل داتا سنتر بالإمارات قاعد بمنطقة"
+ },
+ {
+  "n": 132,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "تقريباً كل مراكز البيانات في السعودية: في مناطق شديدة الحرارة",
+  "start": 885.95,
+  "end": 892.87,
+  "seconds": 6.92,
+  "notes": [],
+  "asset": "88cc8a585c973be74066058e.mp4",
+  "line": "متوسّط حرارتها فوق سبعة وعشرين درجة ولقوا كمان إنه تقريباً كل الداتا سنترات بالسعودية"
+ },
+ {
+  "n": 133,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "600 من 8,808 | مركز بيانات في العالم في مناطق متوسّطها فوق 27°، تشرين الأول 2025",
+  "start": 892.87,
+  "end": 903.19,
+  "seconds": 10.32,
+  "notes": [],
+  "asset": "28fcdecda0e04ce13012eaf7.mp4",
+  "line": "بمناطق حرّها زيادة وعشان نقارن: بتشرين الأول 2025، كان في بالعالم تمن آلاف وتمنمية وتمانية داتا سنتر شغّال"
+ },
+ {
+  "n": 134,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "rooftop chillers on an industrial building",
+  "start": 903.19,
+  "end": 911.83,
+  "seconds": 8.64,
+  "notes": [
+   "absorbed a 1.6s visual shot",
+   "reused from the last render"
+  ],
+  "asset": "f089ecce56b8f25337f60a3d.mp4",
+  "line": "بس ستمية منهم كانوا بمناطق بهالحر والحر يعني تبريد أكتر، والتبريد بيكلّف كهربا أو مي، أو الاتنين"
+ },
+ {
+  "n": 135,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "industrial water pipes and valves",
+  "start": 911.83,
+  "end": 916.69,
+  "seconds": 4.86,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "3a6fbd6f0c8e1c4fea9aef7e.mp4",
+  "line": "والتبريد بدّه مي ورست أوف ورلد، وهي بتنقل عن شركة أبحاث السوق"
+ },
+ {
+  "n": 136,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "industrial water pipes and valves",
+  "start": 916.69,
+  "end": 920.59,
+  "seconds": 3.9,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "b72587c82e7ada02e72af4f4.mp4",
+  "line": "موردور إنتليجنس (Mordor Intelligence)، بتقول إنه استهلاك الداتا سنترات للمي بالشرق الأوسط"
+ },
+ {
+  "n": 137,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "119 مليار لتر | استهلاك مراكز بيانات الشرق الأوسط وأفريقيا للماء، 2025",
+  "start": 920.59,
+  "end": 923.59,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "164ffc3db47cc10d2b5b6881.mp4",
+  "line": "وأفريقيا عم يطلع بقوة"
+ },
+ {
+  "n": 138,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "أكثر من 426 مليار | لتر متوقّعة في 2030",
+  "start": 923.59,
+  "end": 931.75,
+  "seconds": 8.16,
+  "notes": [],
+  "asset": "ac58479230d36da6e7fcb11f.mp4",
+  "line": "سنة 2025، كان مية وتسعطعش مليار لتر وبسنة 2030، متوقّع يكون أكتر من أربعمية وستة وعشرين مليار"
+ },
+ {
+  "n": 139,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "61 مليار لتر | استهلاك مراكز بيانات الإمارات للماء سنوياً حتى 2030 (متوقّع)",
+  "start": 931.75,
+  "end": 937.91,
+  "seconds": 6.16,
+  "notes": [],
+  "asset": "eff5399eabd6303a68ab7a4f.mp4",
+  "line": "والإمارات لحالها متوقّع تصرف واحد وستين مليار"
+ },
+ {
+  "n": 140,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "industrial cooling towers with water vapour",
+  "start": 937.91,
+  "end": 944.6,
+  "seconds": 6.69,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "6057f1234aa77aec15aa3fda.mp4",
+  "line": "لتر بالسنة، بسنة 2030 وصيف الخليج بيدفع المشغّلين للتبريد بالتبخير"
+ },
+ {
+  "n": 141,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "water droplets evaporating from a hot surface, macro",
+  "start": 944.6,
+  "end": 949.27,
+  "seconds": 4.67,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "d7e73a00c16e2afea383f77a.mp4",
+  "line": "اللي بيستخدم المية عشان يشيل الحرارة بيشتغل متل العرق عالجلد"
+ },
+ {
+  "n": 142,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "wastewater treatment plant tanks",
+  "start": 949.27,
+  "end": 955.63,
+  "seconds": 6.36,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "dc25173c8c2e8ba722d210f2.mp4",
+  "line": "المية بتتبخّر، وبتاخد الحرارة معها وخزنة بتقول إنها عم تدرس إنها تعيد استخدام"
+ },
+ {
+  "n": 143,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "خزنة: بناء بوحدات جاهزة، وماء شرب أقل",
+  "start": 955.63,
+  "end": 961.51,
+  "seconds": 5.88,
+  "notes": [],
+  "asset": "bf02021b0fdf7a1e458eb964.mp4",
+  "line": "مية الصرف الصحي المعالجة وبتقول كمان إنه طريقتها بالإنشاء، بوحدات جاهزة"
+ },
+ {
+  "n": 144,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d7c53a0530",
+  "start": 961.51,
+  "end": 970.59,
+  "seconds": 9.08,
+  "notes": [],
+  "asset": "adb3903071670bffda5b4d78.mp4",
+  "line": "بتقلّل استخدام مي الشرب وبعدين إجت الضربات بآذار 2026، إيه دبليو إس قالت إنه منشأتين إلها"
+ },
+ {
+  "n": 145,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "أضرار مادية في البحرين",
+  "start": 970.59,
+  "end": 977.91,
+  "seconds": 7.32,
+  "notes": [],
+  "asset": "db9f60276f5a5dcf21b5dde2.mp4",
+  "line": "بالإمارات \"انضربوا مباشرة\" بطيارات مسيّرة وقالت كمان إنه ضربة قريبة من منشأة إلها بالبحرين"
+ },
+ {
+  "n": 146,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hall with one dark row of racks",
+  "start": 977.91,
+  "end": 983.78,
+  "seconds": 5.87,
+  "notes": [
+   "our own library clip «server hall with one dark row of racks»"
+  ],
+  "asset": "shot_145_stock.mp4",
+  "line": "سبّبت أضرار مادية وحسب الشركة، الحرايق شغّلت رشّاشات المية، والرشّاشات خرّبت معدّات"
+ },
+ {
+  "n": 147,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "منطقة التوفّر: مراكز بيانات منفصلة داخل المنطقة السحابية",
+  "start": 983.78,
+  "end": 991.84,
+  "seconds": 8.06,
+  "notes": [],
+  "asset": "8f205a12f9d72e4eb1f2a84e.mp4",
+  "line": "وعشان نفهم الضرر، بدنا مصطلح واحد منطقة التوفّر هي مجموعة داتا سنترات منفصلة"
+ },
+ {
+  "n": 148,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "backup storage drives in a rack",
+  "start": 991.84,
+  "end": 1000.4,
+  "seconds": 8.56,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "8bc05ccf2f52ba8c3251c1b6.mp4",
+  "line": "جوّا منطقة الكلاود والكلاود بيوزّع نسخ على أكتر من منطقة توفّر فإذا راحت وحدة، المفروض ما تروح بياناتك"
+ },
+ {
+  "n": 149,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d7c53a0530",
+  "start": 1000.4,
+  "end": 1007.28,
+  "seconds": 6.88,
+  "notes": [],
+  "asset": "adb3903071670bffda5b4d78.mp4",
+  "line": "وحسب تحديثات إيه دبليو إس اللي نقلتها ذا ريجستر (The Register) منطقة توفّر وحدة بالإمارات انضربت، والانقطاع"
+ },
+ {
+  "n": 150,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network traffic jamming at a gateway ring",
+  "start": 1007.28,
+  "end": 1012.48,
+  "seconds": 5.2,
+  "notes": [
+   "our own library clip «network traffic jamming at a gateway ring»"
+  ],
+  "asset": "shot_149_stock.mp4",
+  "line": "امتدّ لمنطقة توفّر تانية والشركة قالت إنه زباين إس ثري (S3)، خدمة التخزين"
+ },
+ {
+  "n": 151,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "بيان AWS، أيلول 2026",
+  "start": 1012.48,
+  "end": 1022.69,
+  "seconds": 10.21,
+  "notes": [],
+  "asset": "ca9aeeded6a748fb5052f2ab.mp4",
+  "line": "الرئيسية تبعها، كانوا عم يشوفوا نسب فشل عالية وبأيلول 2026، الشركة قالت إنها ما بتقدر ترجّع البيانات اللي كانت محفوظة بس بمنطقة توفّر وحدة بالإمارات"
+ },
+ {
+  "n": 152,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "dark server room with equipment switched off",
+  "start": 1022.69,
+  "end": 1027.3,
+  "seconds": 4.62,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "c79256b0a7b240e014f0bd6d.mp4",
+  "line": "وبالبحرين، قالت إنه الضرر كان أكبر من اللي"
+ },
+ {
+  "n": 153,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "dark server room with equipment switched off",
+  "start": 1027.3,
+  "end": 1031.92,
+  "seconds": 4.62,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "c96d5b82261293e5151b0533.mp4",
+  "line": "خدماتها الموزّعة على كذا منطقة توفّر مصمّمة تتحمّله"
+ },
+ {
+  "n": 154,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "a245cf65a8",
+  "start": 1031.92,
+  "end": 1039.4,
+  "seconds": 7.48,
+  "notes": [],
+  "asset": "0e292687477e33107d7c6255.mp4",
+  "line": "والشركة بتقول إنها عم تبدّل البنية التحتية اللي تضرّرت، ووعدت بتحديث عن البحرين بأول 2027"
+ },
+ {
+  "n": 155,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مثال افتراضي: بنك في دبي",
+  "start": 1039.4,
+  "end": 1042.52,
+  "seconds": 3.12,
+  "notes": [],
+  "asset": "30ebc6b45d85d75066f5002d.mp4",
+  "line": "خلّيني أعطيكم مثال من عندي، مش حقيقي، عن شو"
+ },
+ {
+  "n": 156,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty marble bank hall at night, one terminal glowing",
+  "start": 1042.52,
+  "end": 1047.32,
+  "seconds": 4.8,
+  "notes": [
+   "split: long visual",
+   "our own library clip «empty marble bank hall at night, one terminal glowing»"
+  ],
+  "asset": "shot_155_stock.mp4",
+  "line": "يعني هاد: بنك بدبي إذا سجلّاته كانت محفوظة بس بمنطقة التوفّر هاي"
+ },
+ {
+  "n": 157,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty marble bank hall at night, one terminal glowing",
+  "start": 1047.32,
+  "end": 1052.12,
+  "seconds": 4.8,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_156_stock.mp4",
+  "line": "بالإمارات، بيان إيه دبليو إس نفسها بيقول إنها ما بتنرجع"
+ },
+ {
+  "n": 158,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "النسخ عبر مناطق التوفّر: خط الدفاع الأول",
+  "start": 1052.12,
+  "end": 1056.32,
+  "seconds": 4.2,
+  "notes": [],
+  "asset": "fd70376cf6191a4aef435339.mp4",
+  "line": "النسخ على أكتر من منطقة توفّر هي خط الدفاع الأول"
+ },
+ {
+  "n": 159,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "تضرّرت المنطقتان في الخليج | الإمارات | البحرين",
+  "start": 1056.32,
+  "end": 1067.56,
+  "seconds": 11.24,
+  "notes": [
+   "list «تضرّرت المنطقتان في الخليج» (2 items)"
+  ],
+  "asset": "e8f973dd1d30a4d9a3001930.mp4",
+  "line": "بس بالبحرين، حتى هاد ما كفّى والمنطقتين بالخليج، الإمارات والبحرين، الضربات أثّرت عالاتنين يعني نسخة احتياطية محفوظة بس بمنطقة البلد الجار"
+ },
+ {
+  "n": 160,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business team meeting in an office with a city view",
+  "start": 1067.56,
+  "end": 1074.94,
+  "seconds": 7.38,
+  "notes": [
+   "absorbed a 2.8s visual shot",
+   "reused from the last render"
+  ],
+  "asset": "4eb81e6524d51acefa614d85.mp4",
+  "line": "كانت بخطر كمان طيب، شو يعني كل هاد إذا عندك شركة هون؟ مناطق الكلاود المحلية بتيجي بوعدين"
+ },
+ {
+  "n": 161,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "miniature border gates, cyan crates cross, gold crates turned back",
+  "start": 1074.94,
+  "end": 1083.36,
+  "seconds": 8.42,
+  "notes": [
+   "our own library clip «miniature border gates, cyan crates cross, gold crates turned back»"
+  ],
+  "asset": "shot_160_stock.mp4",
+  "line": "مايكروسوفت بتوصفها إنها \"توطين محلي للبيانات\" يعني بياناتك بتضل جوّا البلد، و\"وصول بتأخير قليل\""
+ },
+ {
+  "n": 162,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "3 مناطق توفّر | منطقة مايكروسوفت شرق السعودية",
+  "start": 1083.36,
+  "end": 1086.64,
+  "seconds": 3.28,
+  "notes": [],
+  "asset": "ec38e99c13c196a014d9bf49.mp4",
+  "line": "والشركة قالت إنه منطقة شرق السعودية تبعها رح"
+ },
+ {
+  "n": 163,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مثال افتراضي: وزارة في الرياض",
+  "start": 1086.64,
+  "end": 1092.04,
+  "seconds": 5.4,
+  "notes": [],
+  "asset": "403191a941460cc1997c55ad.mp4",
+  "line": "يكون فيها تلات مناطق توفّر تخيّلوا وزارة بالرياض، مثال مش حقيقي، مطلوب"
+ },
+ {
+  "n": 164,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "2 | منطقتان سحابيتان عالميتان موعودتان في السعودية بنهاية 2026",
+  "start": 1092.04,
+  "end": 1102.24,
+  "seconds": 10.2,
+  "notes": [],
+  "asset": "b4b525cf482a1c6e12feaba8.mp4",
+  "line": "منها تخلّي بياناتها جوّا المملكة منطقتين كلاود عالميات كانوا موعودين هناك لآخر 2026: منطقة مايكروسوفت بالمنطقة الشرقية، وأول"
+ },
+ {
+  "n": 165,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "أسئلة تستحق أن تُطرح | كم منطقة توفّر؟ | أين النسخة الاحتياطية؟ | موقع ثانٍ داخل البلد؟",
+  "start": 1102.24,
+  "end": 1110.68,
+  "seconds": 8.44,
+  "notes": [
+   "list «أسئلة تستحق أن تُطرح» (3 items)"
+  ],
+  "asset": "320b1d2e8c4e19eee470829d.mp4",
+  "line": "منطقة لإيه دبليو إس بالسعودية بس توطين البيانات بيجاوب على سؤال واحد وفي كم سؤال كمان بيستاهلوا ينسألوا"
+ },
+ {
+  "n": 166,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "three data centers linked by bridges of light",
+  "start": 1110.68,
+  "end": 1118.45,
+  "seconds": 7.77,
+  "notes": [
+   "our own library clip «three data centers linked by bridges of light»"
+  ],
+  "asset": "shot_165_stock.mp4",
+  "line": "أنظمتها رح تستخدم كم منطقة توفّر؟ وين قاعدة النسخة الاحتياطية؟ وفي موقع تاني، بس برضه جوّا البلد؟"
+ },
+ {
+  "n": 167,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "thick open law book on a walnut lectern, lattice sunlight across pages",
+  "start": 1118.45,
+  "end": 1124.57,
+  "seconds": 6.11,
+  "notes": [
+   "split: long visual",
+   "our own library clip «thick open law book on a walnut lectern, lattice sunlight across pages»"
+  ],
+  "asset": "shot_166_stock.mp4",
+  "line": "ونايت فرانك بتقول إنه الاستراتيجية الرقمية"
+ },
+ {
+  "n": 168,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "thick open law book on a walnut lectern, lattice sunlight across pages",
+  "start": 1124.57,
+  "end": 1130.68,
+  "seconds": 6.11,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_167_stock.mp4",
+  "line": "لأبوظبي، من 2025 لـ2027، بتفرض الكلاود السيادي يعني خدمات كلاود تحت سيطرة الدولة"
+ },
+ {
+  "n": 169,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "13 مليار درهم | الاستراتيجية الرقمية لأبوظبي 2025–2027 (حكومة أبوظبي)",
+  "start": 1130.68,
+  "end": 1134.08,
+  "seconds": 3.4,
+  "notes": [],
+  "asset": "f688196d83b68a4f90afab38.mp4",
+  "line": "وحكومة أبوظبي بتقول إنه الاستراتيجية وراها"
+ },
+ {
+  "n": 170,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "منطقة محلية أم سحابة سيادية؟",
+  "start": 1134.08,
+  "end": 1137.08,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "cc6df39e096e6527953223ef.mp4",
+  "line": "تلتطعش مليار درهم"
+ },
+ {
+  "n": 171,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "concrete vault blast door opens onto caged server racks",
+  "start": 1137.08,
+  "end": 1141.62,
+  "seconds": 4.54,
+  "notes": [
+   "split: long visual",
+   "our own library clip «concrete vault blast door opens onto caged server racks»"
+  ],
+  "asset": "shot_170_stock.mp4",
+  "line": "وهالمصطلحين سهل ينخلطوا المنطقة المحلية يعني الداتا سنترات تبعت المزوّد موجودة ببلدك"
+ },
+ {
+  "n": 172,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "concrete vault blast door opens onto caged server racks",
+  "start": 1141.62,
+  "end": 1147.08,
+  "seconds": 5.46,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_171_stock.mp4",
+  "line": "والكلاود السيادي بيزيد عليها سيطرة الدولة"
+ },
+ {
+  "n": 173,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "tabbed contract under lamp, vendor laptop, Gulf boardroom night",
+  "start": 1147.08,
+  "end": 1152.32,
+  "seconds": 5.24,
+  "notes": [
+   "absorbed a 1.5s visual shot",
+   "our own library clip «tabbed contract under lamp, vendor laptop, Gulf boardroom night»"
+  ],
+  "asset": "shot_172_stock.mp4",
+  "line": "فسؤال بيستاهل ينسأل: أيّ وحدة من الاتنين العقد فعلاً بيوعد فيها؟"
+ },
+ {
+  "n": 174,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1.6 غيغاواط | القدرة العاملة في الشرق الأوسط، منتصف 2026 (JLL)",
+  "start": 1152.32,
+  "end": 1162.36,
+  "seconds": 10.04,
+  "notes": [],
+  "asset": "edb43ef86b63d984afa6c084.mp4",
+  "line": "وقصة النمو مكمّلة بتقريرها لنص 2026، جيه إل إل حطّت القدرة الشغّالة بالشرق الأوسط بواحد فاصلة ستة غيغاواط"
+ },
+ {
+  "n": 175,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "13.8 غيغاواط | مخطّطة في الشرق الأوسط (JLL)",
+  "start": 1162.36,
+  "end": 1166.56,
+  "seconds": 4.2,
+  "notes": [],
+  "asset": "c4dacc5414cfe9778868c1b9.mp4",
+  "line": "وعدّت اتنين فاصلة ستة غيغاواط عم تنبنى، وتلتطعش"
+ },
+ {
+  "n": 176,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "idle construction site with cranes standing still",
+  "start": 1166.56,
+  "end": 1175.28,
+  "seconds": 8.72,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "72928cec229584516394502c.mp4",
+  "line": "فاصلة تمانية غيغاواط مخطّطة ونفس التقرير بيقول إنه في مشاريع كبيرة وقفت قبل ما تخلص، بس المشاريع \"تأجّلت، ما انلغت\""
+ },
+ {
+  "n": 177,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cranes building a large industrial facility",
+  "start": 1175.28,
+  "end": 1180.85,
+  "seconds": 5.57,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "32f623de4d485c58d3d08efb.mp4",
+  "line": "وبرضه بتتوقّع إنه القدرة تصير أربع أضعاف، بسنة 2030"
+ },
+ {
+  "n": 178,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "أربعة أضعاف القدرة العاملة اليوم",
+  "start": 1180.85,
+  "end": 1183.85,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "7b25ab5a87909012ac676f88.mp4",
+  "line": "يعني أربع أضعاف القدرة اللي شغّالة اليوم"
+ },
+ {
+  "n": 179,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "ثلاث كلمات فارقة | مخطّط | قيد البناء | يعمل",
+  "start": 1183.85,
+  "end": 1189.53,
+  "seconds": 5.68,
+  "notes": [
+   "list «ثلاث كلمات فارقة» (3 items)"
+  ],
+  "asset": "8a60ade8e2de9cc67c71f62b.mp4",
+  "line": "ولما تقرأوا هالأرقام، في تلات كلمات بيفرقوا المخطّط لسّا عالورق"
+ },
+ {
+  "n": 180,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "low drone pass over data-hall steel frame rising in Saudi desert",
+  "start": 1189.53,
+  "end": 1192.53,
+  "seconds": 3.0,
+  "notes": [
+   "our own library clip «low drone pass over data-hall steel frame rising in Saudi desert»"
+  ],
+  "asset": "shot_179_stock.mp4",
+  "line": "واللي عم ينبنى يعني الشغل ماشي فيه"
+ },
+ {
+  "n": 181,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "المخطّط أكبر بكثير من العامل",
+  "start": 1192.53,
+  "end": 1203.21,
+  "seconds": 10.68,
+  "notes": [],
+  "asset": "ff8eb3526e0b5e5b0598e743.mp4",
+  "line": "والشغّال يعني اشتغل فعلاً وبأرقام التقرير، الرقم المخطّط أكبر بكتير من الشغّال والشغّال بس هو اللي بيخدم الزباين"
+ },
+ {
+  "n": 182,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "توطين البيانات أم الصمود؟",
+  "start": 1203.21,
+  "end": 1210.09,
+  "seconds": 6.88,
+  "notes": [],
+  "asset": "61825dd44bc1a756b16ecad1.mp4",
+  "line": "وفي هون شد بين شغلتين قوانين توطين البيانات بتطلب منك تخلّي بياناتك جوّا البلد"
+ },
+ {
+  "n": 183,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "dotted globe, gold Gulf hubs, arcs fanning outward",
+  "start": 1210.09,
+  "end": 1218.61,
+  "seconds": 8.52,
+  "notes": [
+   "our own library clip «dotted globe, gold Gulf hubs, arcs fanning outward»"
+  ],
+  "asset": "shot_182_stock.mp4",
+  "line": "وبعد الضربات، إيه دبليو إس نصحت زباينها ياخدوا نسخ احتياطية من بياناتهم، ويفكّروا ينقلوا شغلهم لمناطق كلاود تانية"
+ },
+ {
+  "n": 184,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty Gulf council chamber, mashrabiya sunlight, glowing display wall",
+  "start": 1218.61,
+  "end": 1225.09,
+  "seconds": 6.48,
+  "notes": [
+   "our own library clip «empty Gulf council chamber, mashrabiya sunlight, glowing display wall»"
+  ],
+  "asset": "shot_183_stock.mp4",
+  "line": "وكل شركة عليها رقابة مضطرّة توفّق بين الاتنين وإنتو، كيف بتوفّقوا بيناتهم؟"
+ },
+ {
+  "n": 185,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "رأي شخصي، وليس نصيحة استثمارية",
+  "start": 1225.09,
+  "end": 1229.37,
+  "seconds": 4.28,
+  "notes": [],
+  "asset": "e5ac361abb095317230a389d.mp4",
+  "line": "هلّأ رح أحكيلكم رأيي الشخصي، وهو مش نصيحة استثمارية"
+ },
+ {
+  "n": 186,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الخليج: مكان تُبنى فيه حوسبة الذكاء الاصطناعي",
+  "start": 1229.37,
+  "end": 1238.13,
+  "seconds": 8.76,
+  "notes": [],
+  "asset": "7974f77423850d9a8a6d9cc3.mp4",
+  "line": "اشتغلت أغلب عمري ببزنس التكنولوجيا بهالمنطقة وأنا فخور إني أشوف الخليج صار مكان بتنبنى فيه حوسبة ذكاء اصطناعي جدّية"
+ },
+ {
+  "n": 187,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "«داخل البلد» ليس «في مكان آمن»",
+  "start": 1238.13,
+  "end": 1243.61,
+  "seconds": 5.48,
+  "notes": [],
+  "asset": "ed8f65216826a183c055a7d1.mp4",
+  "line": "وهاد اللي طلعت فيه من 2026: \"جوّا البلد\" مش نفس \"بمكان آمن\""
+ },
+ {
+  "n": 188,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 1243.61,
+  "end": 1247.97,
+  "seconds": 4.36,
+  "notes": [
+   "our own library clip «data center corridor, blue light»"
+  ],
+  "asset": "shot_187_stock.mp4",
+  "line": "منطقة الكلاود المحلية هي خط البداية، مش خط النهاية"
+ },
+ {
+  "n": 189,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "single server rack with a red warning light",
+  "start": 1247.97,
+  "end": 1254.97,
+  "seconds": 7.0,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "a03ddc752f96992ea9f4b3f2.mp4",
+  "line": "إذا أنظمتك كلها بمنطقة توفّر وحدة، هاي المنطقة نقطة ضعف، إذا وقعت بيوقع كل إشي"
+ },
+ {
+  "n": 190,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "receipt printer beside server rack feeding blank paper onto a floor pile",
+  "start": 1254.97,
+  "end": 1260.93,
+  "seconds": 5.96,
+  "notes": [
+   "our own library clip «receipt printer beside server rack feeding blank paper onto a floor pile»"
+  ],
+  "asset": "shot_189_stock.mp4",
+  "line": "وتوزيع الأنظمة المهمة على كذا منطقة توفّر وكذا منطقة كلاود بيكلّف مصاري"
+ },
+ {
+  "n": 191,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business owner shaking hands with a customer",
+  "start": 1260.93,
+  "end": 1265.53,
+  "seconds": 4.6,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "91f91c8459965e5e2c9360a8.mp4",
+  "line": "بس من خبرتي، بيكلّف أقل بكتير من إنك ترجّع ثقة زباينك"
+ },
+ {
+  "n": 192,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty boardroom table, dark blue light",
+  "start": 1265.53,
+  "end": 1268.53,
+  "seconds": 3.0,
+  "notes": [
+   "our own library clip «empty boardroom table, dark blue light»"
+  ],
+  "asset": "shot_191_stock.mp4",
+  "line": "فالسؤال لكل مجلس إدارة بسيط: إذا بناية وحدة"
+ },
+ {
+  "n": 193,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "ثلاثة أمور نتذكّرها | تُقاس بالكهرباء | خطط ضخمة | الحرّ والماء والصمود",
+  "start": 1268.53,
+  "end": 1274.53,
+  "seconds": 6.0,
+  "notes": [
+   "list «ثلاثة أمور نتذكّرها» (3 items)"
+  ],
+  "asset": "b9c9c52f728bc7631edd5b99.mp4",
+  "line": "طفت، شغلك بيضل ماشي؟ تلات شغلات بدنا نتذكّرها"
+ },
+ {
+  "n": 194,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "تُقاس بالكهرباء",
+  "start": 1274.53,
+  "end": 1277.73,
+  "seconds": 3.2,
+  "notes": [],
+  "asset": "6ebfcceee8dfc4512abcb7a3.mp4",
+  "line": "أولاً، داتا سنترات الذكاء الاصطناعي بتنقاس بالكهربا"
+ },
+ {
+  "n": 195,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "100,000 بيت | موقع ذكاء اصطناعي ضخم، حسب IEA",
+  "start": 1277.73,
+  "end": 1284.25,
+  "seconds": 6.52,
+  "notes": [],
+  "asset": "2affea59abae1f0b72d77d4f.mp4",
+  "line": "وموقع ذكاء اصطناعي ضخم ممكن يصرف كهربا قد مية ألف بيت، حسب وكالة الطاقة الدولية"
+ },
+ {
+  "n": 196,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "museum relief model of Arabian Peninsula, Gulf capitals linked by light",
+  "start": 1284.25,
+  "end": 1289.73,
+  "seconds": 5.48,
+  "notes": [
+   "our own library clip «museum relief model of Arabian Peninsula, Gulf capitals linked by light»"
+  ],
+  "asset": "shot_195_stock.mp4",
+  "line": "فمن وين بتيجي الكهربا، وقديش بتكلّف، هاد اللي بيحدّد وين بتنبنى المواقع"
+ },
+ {
+  "n": 197,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "خطط ضخمة",
+  "start": 1289.73,
+  "end": 1292.73,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "a3abbfd8f57dda069f68954c.mp4",
+  "line": "تانياً، خطط الخليج ضخمة"
+ },
+ {
+  "n": 198,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "huge data center campus at night, aerial",
+  "start": 1292.73,
+  "end": 1295.73,
+  "seconds": 3.0,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "6dab9fe735f43d47c68ef9bf.mp4",
+  "line": "منها مجمّع بخمسة غيغاواط بالإمارات"
+ },
+ {
+  "n": 199,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "6.6 غيغاواط | هدف هيوماين لعام 2034",
+  "start": 1295.73,
+  "end": 1305.69,
+  "seconds": 9.96,
+  "notes": [],
+  "asset": "9ede6e782c9ff21f7ab34e75.mp4",
+  "line": "وبالسعودية، هدف هيوماين، بأيار 2025، كان ستة فاصلة ستة غيغاواط، بسنة 2034"
+ },
+ {
+  "n": 200,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مواعيد تشغيل لم تتأكّد بعد",
+  "start": 1305.69,
+  "end": 1310.13,
+  "seconds": 4.44,
+  "notes": [],
+  "asset": "ba5467cff7342d161982ab0d.mp4",
+  "line": "وكذا موعد تشغيل مهم كان لسّا مش مأكّد لما حضّرنا الحلقة"
+ },
+ {
+  "n": 201,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "جزء من الفاتورة | الحرّ | الماء | الصمود",
+  "start": 1310.13,
+  "end": 1316.13,
+  "seconds": 6.0,
+  "notes": [
+   "list «جزء من الفاتورة» (3 items)"
+  ],
+  "asset": "140123bb6f26a58e9f9d72f8.mp4",
+  "line": "تالتاً، الحر والمي والصمود جزء من الفاتورة"
+ },
+ {
+  "n": 202,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "storage array of hard drives with blinking lights",
+  "start": 1316.13,
+  "end": 1320.41,
+  "seconds": 4.28,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "3438b80868d34050882f6784.mp4",
+  "line": "وضربات 2026 فرجتنا إنه البيانات المحفوظة بمنطقة توفّر وحدة ممكن تروح"
+ },
+ {
+  "n": 203,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 1320.41,
+  "end": 1329.98,
+  "seconds": 9.57,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "5fa8021bec0ee0c1d61fe0c8.mp4",
+  "line": "إذا الحلقة فادتكم، اعملولها لايك، واشتركوا بالقناة، واكتبولي بالتعليقات: إذا بناية وحدة طفت، أنظمتكم بتضل شغّالة؟ يعطيكم العافية"
+ }
+]

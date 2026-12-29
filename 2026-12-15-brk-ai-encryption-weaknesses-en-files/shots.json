@@ -1,0 +1,110 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 0.0,
+  "end": 5.18,
+  "seconds": 5.18,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "aefb901c853de6dd7d78f0df.mp4",
+  "line": "Anthropic and OpenAI used AI to find weaknesses in encryption"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 5.18,
+  "end": 9.14,
+  "seconds": 3.96,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Both used unreleased models on maths protecting internet data"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Encryption Not Broken",
+  "start": 9.14,
+  "end": 12.92,
+  "seconds": 3.78,
+  "notes": [],
+  "asset": "ef7317a4ebbb532772247b8f.mp4",
+  "line": "The firms say today's encryption has not been broken"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "card in a glass vault, gold tokens leaving",
+  "start": 12.92,
+  "end": 18.1,
+  "seconds": 5.18,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "The worry: attackers steal encrypted data now to decrypt it later"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "sealed steel vault cabinet beside a lit glass server cabinet",
+  "start": 18.1,
+  "end": 22.3,
+  "seconds": 4.2,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Anthropic reported its findings to the US government and restricted access"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 22.3,
+  "end": 25.94,
+  "seconds": 3.64,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "30f7b28176da59985ba5a800.mp4",
+  "line": "Both are moving to post-quantum encryption earlier than planned"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Post-Quantum Switch By 2027",
+  "start": 25.94,
+  "end": 28.94,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "deac4cfa66927d6df7e99b90.mp4",
+  "line": "They expect to finish in the first half of 2027"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "dotted globe, gold Gulf hubs, arcs fanning outward",
+  "start": 28.94,
+  "end": 33.2,
+  "seconds": 4.26,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "In the Gulf, would your organisation move to post-quantum early too?"
+ }
+]

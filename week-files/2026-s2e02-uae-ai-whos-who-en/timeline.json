@@ -1,0 +1,37 @@
+{
+  "sections": [
+    {
+      "title": "Two layers of government",
+      "start": 0.0
+    },
+    {
+      "title": "G42, a family of companies",
+      "start": 147.0
+    },
+    {
+      "title": "The money and the brains",
+      "start": 295.24
+    },
+    {
+      "title": "Dubai's lane",
+      "start": 556.42
+    },
+    {
+      "title": "The US partnership",
+      "start": 606.6
+    },
+    {
+      "title": "The bottom line",
+      "start": 808.08
+    }
+  ],
+  "sting": {
+    "at": 24.591,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 848.98,
+    "seconds": 15.0
+  },
+  "duration": 863.98
+}

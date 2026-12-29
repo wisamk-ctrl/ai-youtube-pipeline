@@ -1,0 +1,112 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "State Bank of India headquarters",
+  "start": 0.0,
+  "end": 6.92,
+  "seconds": 6.92,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "c867223ba69280a126c3d7e2.mp4",
+  "line": "SBI says 3,897 customer records surfaced on the dark web"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty marble bank hall at night, one terminal glowing",
+  "start": 6.92,
+  "end": 11.4,
+  "seconds": 4.48,
+  "notes": [
+   "our own library clip «empty marble bank hall at night, one terminal glowing»"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Gulf News reports more Indian banks hit cyber incidents in December"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Drone over a Gulf corniche at blue hour",
+  "start": 11.4,
+  "end": 15.3,
+  "seconds": 3.9,
+  "notes": [
+   "our own library clip «Drone over a Gulf corniche at blue hour»"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Indian expats in the UAE banking back home may be concerned"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Bank of Maharashtra headquarters",
+  "start": 15.3,
+  "end": 20.88,
+  "seconds": 5.58,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "01412266583879a6ea657867.mp4",
+  "line": "Bank of Maharashtra reports an alleged Rs 92.54 crore fraud"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1,113 | unauthorised transactions at Bank of Maharashtra",
+  "start": 20.88,
+  "end": 26.8,
+  "seconds": 5.92,
+  "notes": [],
+  "asset": "a2080c0d987849a06bde1d67.mp4",
+  "line": "It involved 1,113 unauthorised transactions across 57 banks"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Kotak Mahindra Bank headquarters",
+  "start": 26.8,
+  "end": 31.36,
+  "seconds": 4.56,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "4c2a8188794d411c4a7967de.mp4",
+  "line": "Kotak Mahindra restricted digital services over suspicious cloud activity"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cybersecurity shield, steel shield deflecting steel balls",
+  "start": 31.36,
+  "end": 35.4,
+  "seconds": 4.04,
+  "notes": [
+   "our own library clip «cybersecurity shield, steel shield deflecting steel balls»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "No evidence links them to one coordinated attack Gulf News says"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 35.4,
+  "end": 39.27,
+  "seconds": 3.87,
+  "notes": [
+   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "Would your company trust its cloud setup after these bank incidents?"
+ }
+]

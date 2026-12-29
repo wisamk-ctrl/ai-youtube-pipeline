@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 0.0,
+  "end": 4.23,
+  "seconds": 4.23,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "aefb901c853de6dd7d78f0df.mp4",
+  "line": "Anthropic will block pretraining research in its next Opus model"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Sam McCandlish | Sam McCandlish, Anthropic co-founder",
+  "start": 4.23,
+  "end": 9.08,
+  "seconds": 4.85,
+  "notes": [
+   "no reusable photo found on Wikimedia Commons; name card instead"
+  ],
+  "asset": "391e50770c08eba10294c04b.mp4",
+  "line": "Co-founder Sam McCandlish announced it Friday expecting it to be unpopular"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glass payment cards linked by gold light",
+  "start": 9.08,
+  "end": 13.7,
+  "seconds": 4.62,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "He says financial models or fraud prevention tools should not be blocked"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro patch cords, one pulse stopped at an inline filter",
+  "start": 13.7,
+  "end": 17.1,
+  "seconds": 3.4,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "But he admits the blocks may flag some work by mistake"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "chips linked by beams of gold light",
+  "start": 17.1,
+  "end": 22.64,
+  "seconds": 5.54,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "His reason: research could find compute multipliers doing the same work with fewer chips"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Critics Cry Anti-Competitive",
+  "start": 22.64,
+  "end": 27.24,
+  "seconds": 4.6,
+  "notes": [],
+  "asset": "180203fabb7fd3b5d2c72f41.mp4",
+  "line": "Critics on social media accuse Anthropic of anti-competitive behavior, TechCrunch reports"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+  "start": 27.24,
+  "end": 31.05,
+  "seconds": 3.81,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Would your team keep building on Claude after these blocks?"
+ }
+]

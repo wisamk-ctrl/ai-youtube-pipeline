@@ -1,0 +1,100 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Meta headquarters",
+  "start": 0.0,
+  "end": 4.56,
+  "seconds": 4.56,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "908c58c1de84fa63194d3b35.mp4",
+  "line": "Meta's WhatsApp and Instagram went down for thousands of users"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hall with one dark row of racks",
+  "start": 4.56,
+  "end": 7.74,
+  "seconds": 3.18,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "The Jerusalem Post reports Facebook was hit too"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Drone over a Gulf corniche at blue hour",
+  "start": 7.74,
+  "end": 12.36,
+  "seconds": 4.62,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "In the UAE, many users could not share images The National reports"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "museum relief model of Arabian Peninsula, Gulf capitals linked by light",
+  "start": 12.36,
+  "end": 17.66,
+  "seconds": 5.3,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Reddit users in Oman, Bahrain, Qatar and Kuwait reported similar issues"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 17.66,
+  "end": 21.18,
+  "seconds": 3.52,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Some said WhatsApp Business stopped working in the UAE"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Meta Says Services Restored",
+  "start": 21.18,
+  "end": 27.1,
+  "seconds": 5.92,
+  "notes": [
+   "absorbed a 2.7s visual shot"
+  ],
+  "asset": "cdab17372dc25e4c4cebe6d0.mp4",
+  "line": "Meta blamed a technical issue and says services are back It follows similar Meta outages in June and July"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "mobile network towers over a city at night, gold signal waves",
+  "start": 27.1,
+  "end": 31.41,
+  "seconds": 4.31,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Does your business rely on WhatsApp to reach customers: yes or no?"
+ }
+]

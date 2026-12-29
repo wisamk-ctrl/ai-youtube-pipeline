@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-03-brk-post-quantum-encryption-warning-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "OpenAI, Google and Apple just backed an NSA encryption warning. The NSA says AI discoveries threaten systems protecting sensitive information. Amazon, Microsoft and Oracle signed too. They urge a move to post-quantum cryptography as soon as possible. Anthropic says Claude found a way to crack a decades-old math problem. Anthropic says it poses no immediate threat to today's systems. Cloudflare CEO Matthew Prince warned: do not ignore this. Will Gulf governments switch to post-quantum encryption by next year?"
+    }
+  ]
+}

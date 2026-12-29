@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:03,410
+Anthropic has delayed an AI model by 6 weeks
+
+2
+00:00:03,460 --> 00:00:05,530
+Yahoo Finance discussed the move with Jeff Richards
+
+3
+00:00:05,580 --> 00:00:07,070
+of Notable Capital
+
+4
+00:00:07,120 --> 00:00:09,170
+His firm was an early investor in Anthropic
+
+5
+00:00:09,220 --> 00:00:10,670
+now a public company
+
+6
+00:00:10,720 --> 00:00:12,750
+Richards says Anthropic has always called itself
+
+7
+00:00:12,800 --> 00:00:14,510
+the responsible AI company
+
+8
+00:00:14,560 --> 00:00:16,550
+He says slowing down signals confidence in
+
+9
+00:00:16,600 --> 00:00:18,210
+where the company is headed
+
+10
+00:00:18,260 --> 00:00:20,510
+Letters from Dario and Sam Altman say AI must
+
+11
+00:00:20,560 --> 00:00:21,950
+stay under control
+
+12
+00:00:22,000 --> 00:00:24,250
+Should Gulf companies prefer AI vendors that
+
+13
+00:00:24,300 --> 00:00:25,170
+slow down for safety?

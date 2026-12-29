@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:05,410
+SBI says 3,897 customer records surfaced on
+
+2
+00:00:05,460 --> 00:00:06,870
+the dark web
+
+3
+00:00:06,920 --> 00:00:09,550
+Gulf News reports more Indian banks hit cyber
+
+4
+00:00:09,600 --> 00:00:11,350
+incidents in December
+
+5
+00:00:11,400 --> 00:00:13,790
+Indian expats in the UAE banking back home
+
+6
+00:00:13,840 --> 00:00:15,250
+may be concerned
+
+7
+00:00:15,300 --> 00:00:20,830
+Bank of Maharashtra reports an alleged Rs 92.54 crore fraud
+
+8
+00:00:20,880 --> 00:00:24,330
+It involved 1,113 unauthorised transactions
+
+9
+00:00:24,380 --> 00:00:26,750
+across 57 banks
+
+10
+00:00:26,800 --> 00:00:29,030
+Kotak Mahindra restricted digital services
+
+11
+00:00:29,080 --> 00:00:31,310
+over suspicious cloud activity
+
+12
+00:00:31,360 --> 00:00:34,090
+No evidence links them to one coordinated attack
+
+13
+00:00:34,140 --> 00:00:35,350
+Gulf News says
+
+14
+00:00:35,400 --> 00:00:37,770
+Would your company trust its cloud setup after
+
+15
+00:00:37,820 --> 00:00:38,630
+these bank incidents?
