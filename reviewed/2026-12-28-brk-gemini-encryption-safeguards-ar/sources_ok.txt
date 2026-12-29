@@ -13,5 +13,5 @@ Arabic twin of 2026-12-28-brk-gemini-encryption-safeguards-en, translated automa
   EN: Defenders can still use Gemini to port code to post-quantum cryptography.  ← Lexington Herald Leader (d107133e5d)
 - (7) وغوغل بتعترف إنه أحياناً ممكن ينرفض طلب سليم.
   EN: Google admits it may occasionally block legitimate requests.  ← A News (133d1178a7), Livemint (522711d4ff)
-- (8) طيب، بعد هالخبر، فريق الأمن عندكم بالخليج بيوثق بهالحماية اللي حطّتها غوغل على جيميناي؟
+- (8) طيب، بعد هالخبر، فريق الأمن عندكم بالخليج مطمّن للحماية اللي حطّتها غوغل على جيميناي؟
   EN: Gulf security teams: would yours trust Gemini's encryption guardrails, yes or no?  ← regional line, no facts

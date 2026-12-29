@@ -64,3 +64,10 @@ def test_a_wrong_fact_still_does():
     bad = breaking_ar.Fidelity(unfaithful=[2], literal=[0])
     client = FakeClient([ar_draft(), bad, ar_draft(), bad])
     assert breaking_ar.make(good_draft(_ids()), ON, client) is None
+
+
+def test_trusts_is_not_written_with_the_word_that_also_reads_documents():
+    """Founder 2026-12-29: «بيوثق» (trusts) was said as «بيوثّق» (documents)."""
+    lines = ar_draft().lines
+    lines[7] = lines[7].model_copy(update={"spoken": "طيب، بعد هالخبر، شركتك بتوثق بهالحماية؟"})
+    assert any("بتوثق" in p for p in breaking_ar.mechanical(ar_draft(lines=lines), good_draft(_ids())))
