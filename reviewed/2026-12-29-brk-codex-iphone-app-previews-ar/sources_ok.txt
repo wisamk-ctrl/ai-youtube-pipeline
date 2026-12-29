@@ -1,17 +1,17 @@
-Arabic twin of 2026-12-29-brk-codex-iphone-app-previews-en, translated automatically 2026-12-29 08:49 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
-- (1) شركة أوبن إيه آي{OpenAI} عندها أداة اسمها كوديكس{Codex}. هلّأ صارت تعرض معاينة لتطبيقات الآيفون{iPhone} بدون جهاز ماك{Mac}.
+Arabic twin of 2026-12-29-brk-codex-iphone-app-previews-en, translated automatically 2026-12-29 08:49 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Reworded by meaning 2026-12-29 after the founder's listen; founder to listen again before posting.
+- (1) إذا عندك فكرة تطبيق للآيفون{iPhone}، هلّأ بتقدر تجرّبها بدون جهاز ماك{Mac}، من خلال كوديكس{Codex}، أداة شركة أوبن إيه آي{OpenAI}.
   EN: OpenAI's Codex now previews iPhone apps without a Mac.  ← Webrazzi (9ca932d7d8), SiliconANGLE (8b0f3ca538), MLQ.ai (d8fc73c55e)
-- (2) المستخدم بيوصف التطبيق اللي بدّه إياه بتشات جي بي تي{ChatGPT}، وبيجرّبه مباشرة.
+- (2) بتكتب لتشات جي بي تي{ChatGPT} شو التطبيق اللي ببالك، وبيطلع قدّامك تجرّبه على طول.
   EN: Users describe an app in ChatGPT and test it live.  ← Webrazzi (9ca932d7d8), Kingy AI (38e0485539)
-- (3) الميزة واصلة لمشتركين تشات جي بي تي بلس{Plus} وبرو{Pro} وبيزنس{Business}، اللي عندهم وصول لكوديكس كلاود{Codex Cloud}.
+- (3) الميزة لمشتركين تشات جي بي تي بلس{Plus} وبرو{Pro} وبيزنس{Business}، بس بشرط يكون عندهم كوديكس كلاود{Codex Cloud}.
   EN: It reaches ChatGPT Plus, Pro and Business users with Codex Cloud access.  ← Webrazzi (9ca932d7d8)
-- (4) بالعرض التجريبي تبع أوبن إيه آي، كوديكس بيضيف زر فليب{flip} للعبة.
+- (4) بالمثال اللي عرضته أوبن إيه آي، كوديكس ضاف للعبة زر بيعمل حركة شقلبة.
   EN: In OpenAI's demo, Codex adds a flip button to a game.  ← Webrazzi (9ca932d7d8)
-- (5) والمستخدم بيقدر يطلب من كوديكس ينقل هاد الزر.
+- (5) وإذا مكان الزر ما عجبك، بتطلب من كوديكس ينقله.
   EN: Users can ask Codex to move that button.  ← Webrazzi (9ca932d7d8)
-- (6) المعاينة بتشتغل بالمتصفّح، وبتدعم جزء من سويفت يو آي{SwiftUI} تبع شركة آبل{Apple}.
+- (6) التجربة بتصير جوّا المتصفّح، وبتدعم بس جزء من سويفت يو آي{SwiftUI}، أداة آبل{Apple} لتصميم التطبيقات.
   EN: Previews run in a browser, supporting part of Apple's SwiftUI.  ← Webrazzi (9ca932d7d8)
 - (7) بس عشان تنزّل التطبيق على الآيفون، لسّا بدّك جهاز ماك عليه إكس كود{Xcode}.
   EN: Installing on an iPhone still needs a Mac with Xcode.  ← Webrazzi (9ca932d7d8)
-- (8) طيب، بعد هالخبر، وين فريقك بالخليج رح يعمل النماذج الأولى للتطبيقات: عالموبايل ولا عاللابتوب؟
+- (8) طيب، بعد هالخبر، لو فريقك بالخليج بدّه يجرّب فكرة تطبيق، بيبلّش من الموبايل ولا من اللابتوب؟
   EN: Phone or laptop: where would your Gulf team prototype apps?  ← regional line, no facts

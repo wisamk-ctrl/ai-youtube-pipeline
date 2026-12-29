@@ -2535,3 +2535,15 @@ Merged together for one review, two faults appeared that no single branch had.
   Microsoft. Five rows were affected, only in this episode.
 - **Fix:** `charts.py` uses `text_dir` for every text, as the other cards already did (test in `tests/test_charts.py`).
 - **Lesson:** read every row of an Arabic chart at full size before a render goes to the founder; a small frame hides this.
+
+## 2026-12-29: the Arabic Shorts were translated word for word, and their card lines touched
+- **What the founder heard and saw** (Codex, Indian banks and Gemini encryption): openings that kept the English sentence; «كلها» said
+  "killa" (Lebanese) instead of "kullha"; «فرق الحماية» said "farq" (difference) instead of "firaq" (teams); and the dots of one title
+  line touching the next, so «…جيميناي من / كسر التشفير» could be misread.
+- **Why:** the translator was told that each line "says exactly what the English says", and nothing checked for stiff wording. «كلها»
+  already had a respelling, which did not hold. Arabic card text used the line height of a Latin headline (1.05 to 1.1).
+- **Fix:** meaning first in the translator's prompt, with these three openings as examples; its checker lists word-for-word lines and
+  sends them back once (`pipeline/breaking_ar.py`). «كلها» is refused in a spoken line; «فرق الحماية» and «فرق الأمن» are marked. Arabic
+  card text has a line height of 1.4 (`visual_assets.leading`). Tests: `tests/test_arabic_shorts_meaning.py`.
+- **Also found:** the Codex caption said «زر قلب» ("heart button") for a flip button; the source describes a trick in a snowboarding game.
+- **Lesson:** a rule in the style guide does not reach a translator whose own instructions say the opposite; read both together.
