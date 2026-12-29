@@ -4288,7 +4288,7 @@
     },
     "after": "2026-12-12-brk-oracle-ai-spending-openai-en#1",
     "after_minutes": 0,
-    "held": "2026-12-28-brk-megaspeed-nvidia-charges-en#1 went out Mon 21:26 UTC; one clip per 20 h"
+    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-12-brk-copilot-data-deadline-ar#1",
@@ -4336,7 +4336,7 @@
     },
     "after": "2026-12-12-brk-copilot-data-deadline-en#1",
     "after_minutes": 0,
-    "held": "2026-12-28-brk-megaspeed-nvidia-charges-en#1 went out Mon 21:26 UTC; one clip per 20 h"
+    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-13-brk-ai-safety-insiders-lawmakers-ar#1",
@@ -4384,7 +4384,7 @@
     },
     "after": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",
     "after_minutes": 0,
-    "held": "2026-12-28-brk-megaspeed-nvidia-charges-en#1 went out Mon 21:26 UTC; one clip per 20 h"
+    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-16-brk-google-gemini-titanium-en#1",
@@ -5032,7 +5032,7 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-28-brk-megaspeed-nvidia-charges-en#1 went out Mon 21:26 UTC; one clip per 20 h"
+    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-28-brk-gemini-encryption-safeguards-en#1",
@@ -5093,7 +5093,7 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-28-brk-megaspeed-nvidia-charges-en#1 went out Mon 21:26 UTC; one clip per 20 h"
+    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-28-brk-megaspeed-nvidia-charges-en#1",
@@ -5199,11 +5199,11 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: Instagram leads with ar: waits for that version until Tue 17:07 UTC"
+        "note": "waits: instagram posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Tue 11:27 UTC; 10 h apart"
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: Facebook leads with ar: waits for that version until Tue 17:07 UTC"
+        "note": "waits: facebook posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Tue 13:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -5217,7 +5217,7 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-28-brk-megaspeed-nvidia-charges-en#1 went out Mon 21:26 UTC; one clip per 20 h"
+    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-29-brk-codex-iphone-app-previews-en#1",
@@ -5244,7 +5244,17 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-29T17:26:10Z",
+        "url": "https://youtube.com/shorts/pIIKE4Ns-ik",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "UgzXwX22H1gv72_tUIV4AaABAg"
       },
       "instagram": {
         "status": "queued",
@@ -5263,9 +5273,13 @@
         "url": "https://tiktok.com/@aithisweek/video/7724716819117903110"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-29T17:26:10Z",
+        "post": "urn:li:ugcPost:7543729187707052032",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543729187707052032",
+        "cover": "set"
       }
-    },
-    "held": "2026-12-28-brk-megaspeed-nvidia-charges-en#1 went out Mon 21:26 UTC; one clip per 20 h"
+    }
   }
 ]
