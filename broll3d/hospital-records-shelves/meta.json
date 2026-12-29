@@ -1,0 +1,31 @@
+{
+  "slug": "hospital-records-shelves",
+  "key": "archived patient files on shelves in a records room",
+  "says": "Years of patient files stand packed on rolling shelves in a hospital's records room, with nobody there.",
+  "topics": [
+    "patient records and medical archives",
+    "health data and privacy",
+    "digitising paper medical records",
+    "training AI on medical data",
+    "hospital administration"
+  ],
+  "avoid": "A line about a doctor, nurse or patient, or anyone reading or taking a file (nobody is in the picture); a line about a screen, a computer, a server or a backup (none is seen); a line about a leak or a theft (nothing is removed); a line that says whose files these are or what is in them (no label can be read); a named hospital or health authority shown as if this were its archive.",
+  "also": [
+    "patient record folders on hospital shelves",
+    "colour-coded medical folders on shelving, close-up",
+    "old paper medical records archive"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 195,
+  "sec_per_frame_1080_note": "Measured 2026-12-29, frame 112, --threads 4, under the shared lock.",
+  "version": 1,
+  "colours": [
+    "warm grey shelf enamel, rubbed at the edges",
+    "manila and grey card with faded slate, brick, teal, green and brown colour blocks",
+    "blue-green clinic wall and door, cool corridor light",
+    "brass (the label holder on the shelf only)"
+  ]
+}
