@@ -6,7 +6,6 @@
 والموافقات الأمريكية، بتشرين التاني 2025، غطّت لحدّ خمسة وتلاتين ألف.
 [Visual: stock gloved hands slide a server into a data centre rack]
 طيب، قدّيش منهم شغّال فعلاً؟
-[Visual: stock technician checking cables in a server room]
 بآخر الحلقة، رح تعرفوا كيف تحكموا.
 
 [Pause]
