@@ -3512,7 +3512,7 @@
           "video_id": "2323490178597845",
           "url": "https://www.facebook.com/reel/2323490178597845"
         },
-        "note": "waits: facebook posted 2026-12-27-brk-blackboard-platform-offline-en#1 at Mon 16:27 UTC; 10 h apart"
+        "note": "waits: facebook posted 2026-12-28-brk-megaspeed-nvidia-charges-en#1 at Tue 02:50 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "queued",
@@ -5067,7 +5067,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posted 2026-12-27-brk-blackboard-platform-offline-en#1 at Mon 16:27 UTC; 10 h apart"
+        "note": "waits: facebook posted 2026-12-28-brk-megaspeed-nvidia-charges-en#1 at Tue 02:50 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -5132,8 +5132,13 @@
         "first_comment": "18110145890345644"
       },
       "facebook": {
-        "status": "queued",
-        "note": "waits: facebook posted 2026-12-27-brk-blackboard-platform-offline-en#1 at Mon 16:27 UTC; 10 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-29T02:50:39Z",
+        "video_id": "1937461653918350",
+        "url": "https://www.facebook.com/reel/1937461653918350",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
         "status": "posted",
