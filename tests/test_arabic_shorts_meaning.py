@@ -71,3 +71,11 @@ def test_trusts_is_not_written_with_the_word_that_also_reads_documents():
     lines = ar_draft().lines
     lines[7] = lines[7].model_copy(update={"spoken": "طيب، بعد هالخبر، شركتك بتوثق بهالحماية؟"})
     assert any("بتوثق" in p for p in breaking_ar.mechanical(ar_draft(lines=lines), good_draft(_ids())))
+
+
+def test_words_heard_wrong_in_the_gemini_short_are_sent_back():
+    """Founder 2026-12-29: «بيضعف» (weakens) was said "doubles", and «مطمّن» was said wrong."""
+    for spoken, word in (("ممنوع أي إشي بيضعف التشفير.", "بيضعف"), ("فريقكم مطمّن للحماية؟", "مطمن")):
+        lines = ar_draft().lines
+        lines[4] = lines[4].model_copy(update={"spoken": spoken})
+        assert any(f"«{word}»" in p for p in breaking_ar.mechanical(ar_draft(lines=lines), good_draft(_ids())))

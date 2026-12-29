@@ -43,8 +43,10 @@ NOT_AMMANI = {"هسا": "هلّأ", "هسه": "هلّأ", "سوف": "رح", "ل�
 # written without them (founder 2026-12-29: «كلها» came out "killa", which is Lebanese; Ammani is "kullha").
 VOICE_WRONG = {"كلها": "leave the word out, or name the things",
                # the same letters are «documents»: the Gemini Short's "trusts" was heard as that (founder 2026-12-29)
-               **{w: "for trusts say «مطمّن لـ» or «عنده ثقة بـ»; for documents say «بيسجّل»"
-                  for w in ("بيوثق", "بتوثق", "بوثق", "بنوثق", "بيوثقوا", "بتوثقوا")}}
+               **{w: "for trusts say «عنده ثقة بـ»; for documents say «بيسجّل»"
+                  for w in ("بيوثق", "بتوثق", "بوثق", "بنوثق", "بيوثقوا", "بتوثقوا")},
+               # same day: «weakens» was heard as «بيضاعف» (doubles), and «مطمّن» came out wrong
+               "بيضعف": "say «بيخلّي … أضعف»", "بتضعف": "say «بتخلّي … أضعف»", "مطمن": "say «عنده ثقة بـ»"}
 # Style guide §7: no advice, in either register.
 ADVICE_AR = re.compile(r"(?<![؀-ۿ])(?:و|ف)?(اشتروا|اشتري|بيعوا|استثمروا|استثمر|لازم|عليكم|يجب عليكم|ننصح)(?![؀-ۿ])")
 SCALE = (1.0, 1e3, 1e6, 1e9, 1e12)
@@ -141,7 +143,8 @@ grammar; talk to the listener («بتقدر»، «معاملاتك») where the 
   a "flip button" in a snowboarding game is a trick («شقلبة»), not «زر قلب».
 - The title and the hook follow the same rule in Modern Standard Arabic: a headline an Arab editor would write.
 - Never «كلها»: the voice says it the Lebanese way.
-- Never «بيوثق» for "trusts": the voice says "documents". Say «مطمّن لـ» or «عنده ثقة بـ».
+- Never «بيوثق» for "trusts": the voice says "documents". Say «عنده ثقة بـ», not
+  «مطمّن». Never «بيضعف» for "weakens" (heard as "doubles"): say «بيخلّي التشفير أضعف».
 
 Clear before short (founder 2026-12-11, after six twins nobody could follow by ear): translate the meaning, never
 word for word. A listener hears each line once, with no English beside it.
