@@ -1,0 +1,37 @@
+{
+ "week": "2026-s2e02-uae-ai-whos-who",
+ "at": "2026-12-29T13:20:58Z",
+ "open": true,
+ "approved": 35,
+ "clips": [
+  {
+   "key": "5f85295060d4fa0c67e6",
+   "chunk": "01-face",
+   "image": "https://raw.githubusercontent.com/wisamk-ctrl/ai-youtube-pipeline/main/assets/brand/presenter/look_d_navy_blazer_rest_v4.png",
+   "audio": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-01-face-1043c6be.mp3",
+   "engine": "heygen-avatar-6",
+   "size": "2k",
+   "seconds": 9.16,
+   "motion": "Calm, natural delivery to camera. Both hands stay together at waist height with small, relaxed movements. No raised hand, no finger counting, no pointing."
+  },
+  {
+   "key": "916b33406943803238fc",
+   "chunk": "03-face",
+   "image": "https://raw.githubusercontent.com/wisamk-ctrl/ai-youtube-pipeline/main/assets/brand/presenter/look_d_navy_blazer_rest_v4.png",
+   "audio": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-03-face-8c244d0c.mp3",
+   "engine": "heygen-avatar-6",
+   "size": "2k",
+   "seconds": 10.16,
+   "motion": "Calm, natural delivery to camera. Both hands stay together at waist height with small, relaxed movements. No raised hand, no finger counting, no pointing."
+  },
+  {
+   "key": "7768d54f4b018a9db6a4",
+   "chunk": "12-face",
+   "image": "https://raw.githubusercontent.com/wisamk-ctrl/ai-youtube-pipeline/main/assets/brand/presenter/look_d_navy_blazer_rest_v4.png",
+   "audio": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-12-face-530c9855.mp3",
+   "engine": "heygen-avatar-6",
+   "size": "2k",
+   "seconds": 14.76
+  }
+ ]
+}
