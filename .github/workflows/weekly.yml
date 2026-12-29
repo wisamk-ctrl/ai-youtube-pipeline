@@ -1066,7 +1066,7 @@ jobs:
         run: |
           d="output/$WEEK"
           [ -f "$d/legal.md" ] && { echo "===== legal.md"; cat "$d/legal.md"; }
-          [ -f "$d/source_map.md" ] && { echo "===== unsourced claims"; awk '/^## ⚠️ Unsourced claims/{f=1} f&&/^\| #/{exit} f' "$d/source_map.md"; }
+          [ -f "$d/source_map.md" ] && { echo "===== source map: doubts, partial support, unsourced claims"; awk '/^\| #/{exit} 1' "$d/source_map.md"; }
           [ -f "$d/critique.json" ] && { echo "===== critique (last round)"; python3 -c "import json,sys
           r=json.load(open(sys.argv[1]))[-1]
           print('scores:', r.get('scores'))
