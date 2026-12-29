@@ -4,7 +4,7 @@
 In late 2025, HUMAIN, Saudi Arabia's national AI company, said its NVIDIA project would include about 600,000 chips. [Pause]
 [Visual: number up to 35,000 | chips covered by US approvals so far]
 US approvals, in November 2025, covered up to 35,000.
-[Visual: stock GPU server racks being installed in a data center]
+[Visual: stock gloved hands slide a server into a data centre rack]
 So how much is actually plugged in?
 [Visual: stock technician checking cables in a server room]
 By the end, you'll know how to tell.
