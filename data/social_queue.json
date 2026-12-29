@@ -5202,5 +5202,50 @@
       }
     },
     "held": "2026-12-28-brk-megaspeed-nvidia-charges-en#1 went out Mon 21:26 UTC; one clip per 20 h"
+  },
+  {
+    "id": "2026-12-29-brk-codex-iphone-app-previews-en#1",
+    "week": "2026-12-29-brk-codex-iphone-app-previews-en",
+    "lang": "en",
+    "file": "2026-12-29-brk-codex-iphone-app-previews-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-29-brk-codex-iphone-app-previews-en/2026-12-29-brk-codex-iphone-app-previews-en-short-01.mp4",
+    "title": "OpenAI Puts App Previews on iPhone",
+    "due": "2026-12-29T08:57:25Z",
+    "question": "Phone or laptop: where would your team prototype apps?",
+    "answer": "Our pick: laptop, because installing the app on an iPhone still needs a Mac with Xcode.",
+    "variant": "A",
+    "cover": "2026-12-29-brk-codex-iphone-app-previews-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-29-brk-codex-iphone-app-previews-en/2026-12-29-brk-codex-iphone-app-previews-en-short-01-cover.png",
+    "cover_jpg": "2026-12-29-brk-codex-iphone-app-previews-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-29-brk-codex-iphone-app-previews-en/2026-12-29-brk-codex-iphone-app-previews-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Phone or laptop: where would your team prototype apps? Answer in the comments.\n\nOpenAI Puts App Previews on iPhone\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #OpenAI #Codex #iPhone",
+      "instagram": "Phone or laptop: where would your team prototype apps? Answer in the comments.\n\nOpenAI Puts App Previews on iPhone\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #Codex #iPhone #UAE #SaudiArabia",
+      "facebook": "Phone or laptop: where would your team prototype apps? Answer in the comments.\n\nOpenAI Puts App Previews on iPhone\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #Codex #iPhone",
+      "tiktok": "Phone or laptop: where would your team prototype apps? Answer in the comments.\n\nOpenAI Puts App Previews on iPhone\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #Codex #iPhone #AI #CyberSecurity",
+      "linkedin": "OpenAI's Codex can now preview iPhone and iPad apps without a Mac. Users describe an app in ChatGPT on their iPhone, try a live preview in the chat and request changes by message. Previews run in a browser and support part of Apple's SwiftUI, while building and installing the app still needs a Mac with Xcode; the feature is for ChatGPT Plus, Pro and Business users with Codex Cloud access. For Gulf teams, it could let app ideas be sketched and shown on a phone before any developer machine is involved.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued",
+        "note": "waits: Instagram leads with ar: waits for that version until Tue 20:57 UTC"
+      },
+      "facebook": {
+        "status": "queued",
+        "note": "waits: Facebook leads with ar: waits for that version until Tue 20:57 UTC"
+      },
+      "tiktok": {
+        "status": "queued",
+        "note": "waits: tiktok slot Tue 13:00 UTC"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-28-brk-megaspeed-nvidia-charges-en#1 went out Mon 21:26 UTC; one clip per 20 h"
   }
 ]
