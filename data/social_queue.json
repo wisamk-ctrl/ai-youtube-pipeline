@@ -3503,7 +3503,7 @@
           "media_id": "18122616821005138",
           "url": "https://www.instagram.com/reel/DhdyHiHMgi3/"
         },
-        "note": "waits: instagram posted 2026-12-27-brk-blackboard-platform-offline-en#1 at Mon 14:28 UTC; 10 h apart"
+        "note": "waits: instagram posted 2026-12-28-brk-megaspeed-nvidia-charges-en#1 at Tue 00:51 UTC; 10 h apart"
       },
       "facebook": {
         "status": "queued",
@@ -5063,7 +5063,7 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: instagram posted 2026-12-27-brk-blackboard-platform-offline-en#1 at Mon 14:28 UTC; 10 h apart"
+        "note": "waits: instagram posted 2026-12-28-brk-megaspeed-nvidia-charges-en#1 at Tue 00:51 UTC; 10 h apart"
       },
       "facebook": {
         "status": "queued",
@@ -5121,8 +5121,15 @@
         "first_comment": "UgzZG86gFaofjhw4V2t4AaABAg"
       },
       "instagram": {
-        "status": "queued",
-        "note": "waits: instagram posted 2026-12-27-brk-blackboard-platform-offline-en#1 at Mon 14:28 UTC; 10 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-29T00:51:32Z",
+        "media_id": "18133979584893868",
+        "url": "https://www.instagram.com/reel/Dhg1PwMz6gB/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18110145890345644"
       },
       "facebook": {
         "status": "queued",
