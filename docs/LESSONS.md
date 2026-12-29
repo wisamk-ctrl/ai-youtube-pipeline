@@ -2541,3 +2541,8 @@ Merged together for one review, two faults appeared that no single branch had.
   other expired line from the last render's narration but left the last one out, because the closing silence follows it.
 - **Fix:** the closing silence has a known length, so the last line ends where it starts (`tests/test_last_takes.py`). Nothing is
   voiced again: it is the take the founder heard. Lines voiced since 25 Dec are kept on the release and cannot expire.
+
+- **2026-12-29, S2 ep 3: removing one footage marker failed the render.** The episode sat at the 75% card limit, so dropping a
+  single stock line tipped it over, and only the render said so. After any edit to `[Visual]` lines, run
+  `pipeline.post.shot_gate.faults` on both editions before starting a render (settings through `apply_language(cfg, week)`).
+  Footage over a line shorter than 3 s is folded into the card before it: let one clip run over two short lines.

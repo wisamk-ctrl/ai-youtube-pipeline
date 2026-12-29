@@ -267,7 +267,7 @@ Each site was planned at 100 megawatts. [Pause]
 Both were expected to open in the second quarter of 2026.
 [Visual: source aa9b6ea111]
 That same month, CNBC reported the planned pace: 50 megawatts built by the fourth quarter of 2025, then 50 more each quarter into 2026.
-[Visual: title A schedule to check against reality]
+[Visual: stock technician checking cables in a server room]
 That's exactly the kind of schedule worth checking against what is actually switched on.
 [Visual: title Not confirmed live]
 None of the sources we checked confirms the two sites went live.
