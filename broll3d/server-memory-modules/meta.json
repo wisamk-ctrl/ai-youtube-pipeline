@@ -1,0 +1,32 @@
+{
+  "slug": "server-memory-modules",
+  "key": "memory chips on modules standing in their slots",
+  "says": "This is the memory: chips on modules, pressed into a server board.",
+  "topics": [
+    "computer memory and memory chips",
+    "memory prices and shortages",
+    "server hardware for AI",
+    "upgrading or building servers",
+    "automated assembly and testing of hardware"
+  ],
+  "avoid": "A named memory, chip or server maker shown as if this were its product (the hardware is invented); a line about stacked high-bandwidth memory beside an AI chip (these are ordinary plug-in modules); a line about a processor or graphics card (none is seen in focus); a line about a person fitting memory (a machine does it); a capacity, speed or count of modules; a line about a fault or a failed part.",
+  "also": [
+    "computer memory chips close-up",
+    "computer memory modules close-up",
+    "memory chips on a circuit board, macro"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 155,
+  "sec_per_frame_1080_note": "Measured 2026-12-29, frame 34, --threads 4, renders taking turns on the shared 4-core machine: 155.3 s.",
+  "version": 1,
+  "colours": [
+    "dark green solder mask",
+    "black moulded epoxy and slot plastic",
+    "ground steel (the gripper)",
+    "#F6BF55 (the edge contacts of the moving module only)",
+    "blue-grey soft background"
+  ]
+}

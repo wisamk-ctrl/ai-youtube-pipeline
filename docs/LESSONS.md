@@ -2588,3 +2588,13 @@ does not see an article's date.
 - **Spacing, found while releasing these Shorts:** the gaps between posts counted only `posted`, so a post still being confirmed
   (`unconfirmed`) let the next Short go out in the same minute (TikTok, 28 Dec 13:28 UTC). They now count a post in flight too
   (`social.OUT`). Tests: `tests/test_social_unconfirmed_spacing.py`.
+
+## 2026-12-29: small shiny things under a small lamp twinkle, for two different reasons
+- **What happened:** in the first motion test of `planning-notes-glass-wall` a tumbler on the table flashed at about ten frames. In
+  `server-memory-modules` the blurred solder dots at the edge of the picture did the same.
+- **What it was:** both mirror the lamp as a point too small to sample evenly. The glass was close to a mirror (roughness 0.12) and was a fault in
+  the scene; at 0.5 its largest jump fell from 53 to 3 of 255. The solder dots held steady at 64 samples, so that was only the test's 16.
+- **Lesson:** before changing a scene for a twinkle, render five frames of that spot at 1920x1080 and 64 samples (`--border`, about a
+  minute). If it stays, make the thing less shiny; if it goes, leave the scene alone.
+- **Keys again:** "computer memory chips on modules in a server board" would have answered about ten searches for AI, graphics and phone
+  chips. "Computer", "chip", "server" and "board" are in too many searches; the key now says what is seen.

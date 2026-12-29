@@ -1,0 +1,20 @@
+{
+  "slug": "planning-notes-glass-wall",
+  "key": "sticky notes and workflow lines on a glass planning wall",
+  "says": "The plan is up on the wall: the steps, the order, and the one that matters most.",
+  "topics": ["planning work as a team", "workflows and processes", "redesigning how work gets done", "project progress and priorities", "office work and AI adoption"],
+  "avoid": "A line that needs people in the picture (nobody is there); a line about someone writing, moving or ticking a note; a named company, tool or method; a count of steps or a figure; a line about a screen or an app (this is paper and marker).",
+  "also": [
+    "business team planning with sticky notes on a glass wall",
+    "team mapping a workflow on a whiteboard",
+    "team redesigning workflows on a whiteboard"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 197,
+  "sec_per_frame_1080_note": "Measured 2026-12-29, frame 114, --threads 4, on the shared 4-core machine under render.lock: 197.2 s.",
+  "version": 1,
+  "colours": ["muted off-white paper", "faded teal", "grey-blue", "pale marker ink", "amber-gold #D2A03E (one note only)", "dark dusk blue and charcoal room"]
+}
