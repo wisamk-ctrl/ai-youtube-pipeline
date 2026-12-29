@@ -1,4 +1,4 @@
 kind,item,since,link,latest,latest_at,number
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s1e04-open-vs-closed-models)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/317,,,317
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s3e01-questions-for-ai-vendors)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/316,,,316
-Renew,LinkedIn token expires in 19 days,2026-12-28,https://www.linkedin.com/developers/tools/oauth/token-generator,,,
+Renew,LinkedIn token expires in 18 days,2026-12-29,https://www.linkedin.com/developers/tools/oauth/token-generator,,,
