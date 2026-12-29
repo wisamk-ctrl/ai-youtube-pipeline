@@ -130,6 +130,8 @@ def created(ref: str, via: str) -> None:
 # automatically, settled by the next run (settle_unconfirmed) instead.
 IN_FLIGHT = ("sending", "unconfirmed")
 DONE = ("posted", "skipped") + IN_FLIGHT
+OUT = ("posted",) + IN_FLIGHT   # what the gaps count: a post still being confirmed may be live. 2026-12-28: TikTok was slow
+#                                 to confirm one Short, so the next went out in the same minute (founder 2026-12-29)
 
 
 class Unconfirmed(RuntimeError):
@@ -1051,7 +1053,7 @@ def story_key(entry_id: str) -> str:
 
 def _posted_at(e: dict[str, Any], skip: set[str] | frozenset[str]) -> list[datetime]:
     return [_ts(r["at"]) for p, r in e.get("posts", {}).items()
-            if p not in skip and r.get("status") == "posted" and r.get("at")]
+            if p not in skip and r.get("status") in OUT and r.get("at")]
 
 
 def own_spacing(s: dict[str, Any]) -> set[str]:
@@ -1160,7 +1162,7 @@ def lead_rule(e: dict[str, Any], p: str, pp: dict[str, Any], queue: list[dict[st
     leads = [x for x in queue if x is not e and story_key(x["id"]) == key and x.get("lang") == lead]
     for x in leads:
         r = (x.get("posts") or {}).get(p) or {}
-        if r.get("status") == "posted" and r.get("at"):
+        if r.get("status") in OUT and r.get("at"):
             at = _ts(r["at"])
             if now - at < timedelta(hours=twin):
                 return f"the {lead} version went out on {NAMES.get(p, p)} {at:%a %H:%M} UTC; {twin:g} h apart"
@@ -1216,7 +1218,7 @@ def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: d
         gap = timedelta(hours=float(pp["min_gap_hours"]))
         for x in queue:
             r = (x.get("posts") or {}).get(p) or {}
-            if x is not e and r.get("status") == "posted" and r.get("at") and now - _ts(r["at"]) < gap:
+            if x is not e and r.get("status") in OUT and r.get("at") and now - _ts(r["at"]) < gap:
                 return "wait", f"{p} posted {x['id']} at {_ts(r['at']):%a %H:%M} UTC; {pp['min_gap_hours']} h apart"
     if pp.get("max_per_24h") and not daily_cap_ok(e, p, queue, now, int(pp["max_per_24h"]), episode_times(now)):
         return "wait", f"{NAMES.get(p, p)} already has {pp['max_per_24h']} uploads within 24 h, episodes included"
