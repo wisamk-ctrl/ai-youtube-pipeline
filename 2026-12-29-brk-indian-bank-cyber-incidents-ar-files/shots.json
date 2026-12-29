@@ -5,75 +5,75 @@
   "kind": "photo",
   "payload": "State Bank of India headquarters",
   "start": 0.0,
-  "end": 8.6,
-  "seconds": 8.6,
+  "end": 8.52,
+  "seconds": 8.52,
   "notes": [
    "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
   ],
   "asset": "db5134dd2a561d93dc9d90a7.mp4",
-  "line": "بنك الدولة الهندي، إس بي آي (SBI)، بيقول إنه تلات آلاف وتمنمية وسبعة وتسعين سجل لعملائه ظهروا على الإنترنت المظلم"
+  "line": "بيانات عملاء عند بنك الدولة الهندي (State Bank of India) طلعت على الإنترنت المظلم: تلات آلاف وتمنمية وسبعة وتسعين سجل، حسب البنك نفسه"
  },
  {
   "n": 2,
   "mode": "visual",
   "kind": "stock",
   "payload": "empty marble bank hall at night, one terminal glowing",
-  "start": 8.6,
-  "end": 15.68,
-  "seconds": 7.08,
+  "start": 8.52,
+  "end": 16.2,
+  "seconds": 7.68,
   "notes": [
    "our own library clip «empty marble bank hall at night, one terminal glowing»"
   ],
   "asset": "shot_001_stock.mp4",
-  "line": "وحسب جريدة جلف نيوز (Gulf News)، بنوك هندية تانية كمان تعرّضت لحوادث أمن إلكتروني بشهر كانون الأول"
+  "line": "ومش هالبنك لحاله حسب جريدة جلف نيوز (Gulf News)، في بنوك هندية تانية صار معها مشاكل أمن إلكتروني بكانون الأول"
  },
  {
   "n": 3,
   "mode": "visual",
   "kind": "stock",
   "payload": "Drone over a Gulf corniche at blue hour",
-  "start": 15.68,
-  "end": 21.27,
-  "seconds": 5.59,
+  "start": 16.2,
+  "end": 21.73,
+  "seconds": 5.53,
   "notes": [
    "our own library clip «Drone over a Gulf corniche at blue hour»"
   ],
   "asset": "shot_002_stock.mp4",
-  "line": "الهنود المغتربين بالإمارات، اللي إلهم حسابات ببنوك ببلدهم، ممكن يكونوا قلقانين"
+  "line": "وهالأخبار ممكن تقلق الهنود اللي عايشين بالإمارات وحساباتهم ببنوك بلدهم"
  },
  {
   "n": 4,
   "mode": "visual",
   "kind": "photo",
   "payload": "Bank of Maharashtra headquarters",
-  "start": 21.27,
-  "end": 28.56,
-  "seconds": 7.29,
+  "start": 21.73,
+  "end": 30.04,
+  "seconds": 8.31,
   "notes": [
    "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
   ],
   "asset": "b77c2069e2c4ad2e52a2424e.mp4",
-  "line": "بنك ماهاراشترا (Bank of Maharashtra) بلّغ عن احتيال مزعوم بقيمة اتنين وتسعين فاصلة أربعة وخمسين كرور روبية"
+  "line": "بنك ماهاراشترا (Bank of Maharashtra) بلّغ عن عملية احتيال مشتبه فيها، بقيمة تسعمية وخمسة وعشرين فاصلة أربعة مليون روبية"
  },
  {
   "n": 5,
   "mode": "visual",
   "kind": "number",
   "payload": "1,113 | عملية غير مصرّح بها في بنك ماهاراشترا",
-  "start": 28.56,
-  "end": 35.48,
-  "seconds": 6.92,
+  "start": 30.04,
+  "end": 36.88,
+  "seconds": 6.84,
   "notes": [],
   "asset": "db10c3fdd946314acc8dcf22.mp4",
-  "line": "الاحتيال هاد شمل ألف ومية وتلتاشر عملية ما إلها إذن، موزّعة على سبعة وخمسين بنك"
+  "line": "هاي ألف ومية وتلتاشر عملية ما حدا سمح فيها مرّت على حسابات بسبعة وخمسين بنك"
  },
  {
   "n": 6,
   "mode": "visual",
   "kind": "photo",
   "payload": "Kotak Mahindra Bank headquarters",
-  "start": 35.48,
-  "end": 41.6,
+  "start": 36.88,
+  "end": 43.0,
   "seconds": 6.12,
   "notes": [
    "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
@@ -86,27 +86,27 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "cybersecurity shield, steel shield deflecting steel balls",
-  "start": 41.6,
-  "end": 47.48,
-  "seconds": 5.88,
+  "start": 43.0,
+  "end": 48.16,
+  "seconds": 5.16,
   "notes": [
    "our own library clip «cybersecurity shield, steel shield deflecting steel balls»"
   ],
   "asset": "shot_006_stock.mp4",
-  "line": "وحسب جلف نيوز، ما في دليل إنه هالحوادث كلها جزء من هجوم واحد منسّق"
+  "line": "بس حسب جلف نيوز، ما في دليل إنه ورا هالحوادث هجوم واحد منسّق"
  },
  {
   "n": 8,
   "mode": "visual",
   "kind": "stock",
   "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
-  "start": 47.48,
-  "end": 53.33,
-  "seconds": 5.85,
+  "start": 48.16,
+  "end": 52.88,
+  "seconds": 4.72,
   "notes": [
    "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
   ],
   "asset": "shot_007_stock.mp4",
-  "line": "طيب، بعد هالخبر، هل شركتك رح تضل واثقة بالكلاود تبعها بعد اللي صار بهالبنوك؟"
+  "line": "طيب، بعد هالخبر، شركتك لسّا مطمّنة للكلاود اللي بتشتغل عليه؟"
  }
 ]
