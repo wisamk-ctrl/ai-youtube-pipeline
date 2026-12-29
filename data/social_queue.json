@@ -5157,5 +5157,50 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-29-brk-indian-bank-cyber-incidents-en#1",
+    "week": "2026-12-29-brk-indian-bank-cyber-incidents-en",
+    "lang": "en",
+    "file": "2026-12-29-brk-indian-bank-cyber-incidents-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-29-brk-indian-bank-cyber-incidents-en/2026-12-29-brk-indian-bank-cyber-incidents-en-short-01.mp4",
+    "title": "SBI Records Surface on Dark Web",
+    "due": "2026-12-29T05:07:23Z",
+    "question": "Would your company trust its cloud setup after these bank incidents?",
+    "answer": "Our pick: No, because Kotak Mahindra found suspicious activity in parts of its cloud infrastructure.",
+    "variant": "A",
+    "cover": "2026-12-29-brk-indian-bank-cyber-incidents-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-29-brk-indian-bank-cyber-incidents-en/2026-12-29-brk-indian-bank-cyber-incidents-en-short-01-cover.png",
+    "cover_jpg": "2026-12-29-brk-indian-bank-cyber-incidents-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-29-brk-indian-bank-cyber-incidents-en/2026-12-29-brk-indian-bank-cyber-incidents-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your company trust its cloud setup after these bank incidents? Answer in the comments.\n\nSBI Records Surface on Dark Web\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #SBI #CyberSecurity #UAE",
+      "instagram": "Would your company trust its cloud setup after these bank incidents? Answer in the comments.\n\nSBI Records Surface on Dark Web\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#SBI #CyberSecurity #UAE #SaudiArabia #GCC",
+      "facebook": "Would your company trust its cloud setup after these bank incidents? Answer in the comments.\n\nSBI Records Surface on Dark Web\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#SBI #CyberSecurity #UAE",
+      "tiktok": "Would your company trust its cloud setup after these bank incidents? Answer in the comments.\n\nSBI Records Surface on Dark Web\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#SBI #CyberSecurity #UAE #AI #Dubai",
+      "linkedin": "State Bank of India says 3,897 customer records surfaced on the dark web. Gulf News reports a string of December cyber incidents at Indian banks, including an alleged Rs 92.54 crore fraud at Bank of Maharashtra involving 1,113 unauthorised transactions. Kotak Mahindra Bank temporarily restricted digital services after suspicious activity in its cloud, and there is no established evidence of one coordinated attack. For Gulf businesses serving large expat communities, the incidents are a reminder that digital banking resilience reaches across borders.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued",
+        "note": "waits: Instagram leads with ar: waits for that version until Tue 17:07 UTC"
+      },
+      "facebook": {
+        "status": "queued",
+        "note": "waits: Facebook leads with ar: waits for that version until Tue 17:07 UTC"
+      },
+      "tiktok": {
+        "status": "queued",
+        "note": "waits: tiktok slot Tue 13:00 UTC"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-28-brk-megaspeed-nvidia-charges-en#1 went out Mon 21:26 UTC; one clip per 20 h"
   }
 ]
