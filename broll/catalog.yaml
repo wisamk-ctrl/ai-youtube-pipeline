@@ -3621,3 +3621,98 @@ clips:
   - cool blue-grey racks, near-black gaps, small green and amber lights
   luma: 54.9
   loop_score: 2.17
+- slug: approval-stamp-press
+  key: official stamp and seal on a certificate, approval
+  says: 'It is official: the document has been stamped and sealed.'
+  topics:
+  - approvals and permits
+  - official documents and certificates
+  - licences, registration and compliance
+  - regulators signing off a rule or a product
+  - certification and accreditation
+  also:
+  - official approval stamp on a contract
+  - certificate with an official stamp, close-up
+  - embossed seal pressed into paper
+  - old seal press embossing a document
+  avoid: A named government, ministry, regulator, university or company shown as if this were its seal (it is a plain star,
+    rays and beads); a line about a refusal, a rejection or a revoked licence (the sheet is only sealed); a line about a
+    signature, a wax seal or red ink (none is seen); a line about a person or an official (nobody is seen); a line that
+    quotes the document (its rows are plain strokes); a line about digital signatures.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/approval-stamp-press.mp4
+  colours:
+  - black stove enamel worn to steel at the edges
+  - cream paper under a warm raking lamp
+  - blued steel bed, blue evening window
+  - aged brass (the die ring only)
+  - dark walnut, muted green tin and ledger spines behind
+  luma: 91.8
+  loop_score: 0.68
+- slug: confidential-file-drawer
+  key: confidential document folders in a filing cabinet drawer
+  says: 'Private paper records are kept in a locked steel drawer: worn card folders, packed tight, with the key in the lock.'
+  topics:
+  - confidential documents and records
+  - company files and archives
+  - data protection and privacy
+  - internal documents and disclosure
+  - paper records and digitisation
+  also:
+  - labelled folders in a filing cabinet
+  - stack of paper documents and folders, close-up
+  - old records room with steel filing cabinets
+  avoid: A line about a person reading, searching or taking a file (nobody is in the picture); a line about a theft, a leak
+    or a break-in (the drawer rolls out and back and nothing is removed); a line that says whose files these are or what
+    is in them (no label can be read); a named office, court, agency or company shown as if this were its archive; a line
+    about digital files or servers only.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/confidential-file-drawer.mp4
+  colours:
+  - dark grey-green stove enamel, rubbed to brown primer and steel
+  - manila and grey-green card, aged paper
+  - warm lamp from the front right, cool window light behind
+  - brass (the lock and its two keys only)
+  luma: 50.0
+  loop_score: 1.68
+- slug: construction-cranes-dusk
+  key: data center construction site with cranes, building frame
+  says: The buildings behind it are still going up.
+  topics:
+  - new data centre construction and investment
+  - AI infrastructure build-out
+  - data centre capacity still being built
+  - construction time and delays before new computing capacity opens
+  - sovereign and in-country hosting
+  also:
+  - tower cranes over a large construction site
+  - concrete building frame at a construction site
+  - crane hook lifting steel reinforcement bars
+  avoid: A named company, country, city or site shown as if this were its building site (it is an invented site); a line
+    about a finished or running data centre, servers, chips or cooling (only the bare frame, cable drums and ducts are seen);
+    a line about workers, jobs or a visit (nobody is there); a line about an accident, a fault or a stopped site (the crane
+    is working normally); a line about a tower block or housing; a count, a cost, a power figure or a date.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/construction-cranes-dusk.mp4
+  colours:
+  - worn orange-red crane paint, dark forged steel, grey concrete
+  - 'early dusk sky: muted teal above, amber-peach at the horizon'
+  - warm work lamps under the slab
+  - brass (the grease cap on the sheave axle only)
+  luma: 77.2
+  loop_score: 1.15
