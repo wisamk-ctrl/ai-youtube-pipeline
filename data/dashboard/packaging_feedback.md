@@ -13,8 +13,8 @@ Drew the most:
 
 Drew the least:
 - OpenAI Halts AI Agent Experiment (22)
+- Singapore Charges Megaspeed (16)
 - Mira Lab: Testing Government Agents in Public (16)
-- Singapore Charges Megaspeed (14)
 - Abu Dhabi's TAMM Gets GovIQ (5)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
