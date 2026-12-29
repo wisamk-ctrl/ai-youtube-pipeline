@@ -14,7 +14,7 @@ Drew the most:
 Drew the least:
 - OpenAI Halts AI Agent Experiment (22)
 - Mira Lab: Testing Government Agents in Public (16)
-- Singapore Charges Megaspeed (10)
+- Singapore Charges Megaspeed (14)
 - Abu Dhabi's TAMM Gets GovIQ (5)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
@@ -29,7 +29,7 @@ Watched furthest (average share viewed):
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 171 views, 33% viewed on average, +1 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 140 views, 26% viewed on average, +0 subscribers
 - لماذا أجّلت أنثروبيك نموذجها القادم؟: 120 views, 16% viewed on average, +0 subscribers
-- AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 70 views, 36% viewed on average, +0 subscribers
+- AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 70 views, 41% viewed on average, +0 subscribers
 - AI Data Centers Explained: The Gulf's Gigawatt Build-Out: 68 views, 27% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 44 views, 17% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 33 views, 12% viewed on average, +0 subscribers
