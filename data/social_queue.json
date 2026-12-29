@@ -3503,7 +3503,7 @@
           "media_id": "18122616821005138",
           "url": "https://www.instagram.com/reel/DhdyHiHMgi3/"
         },
-        "note": "waits: instagram posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Tue 11:27 UTC; 10 h apart"
+        "note": "waits: instagram posted 2026-12-29-brk-codex-iphone-app-previews-ar#1 at Tue 22:26 UTC; 10 h apart"
       },
       "facebook": {
         "status": "queued",
@@ -5258,7 +5258,7 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: Instagram leads with ar: that version is approved and goes first"
+        "note": "waits: the ar version went out on Instagram Tue 22:26 UTC; 24 h apart"
       },
       "facebook": {
         "status": "queued",
@@ -5311,7 +5311,7 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: instagram posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Tue 11:27 UTC; 10 h apart"
+        "note": "waits: instagram posted 2026-12-29-brk-codex-iphone-app-previews-ar#1 at Tue 22:26 UTC; 10 h apart"
       },
       "facebook": {
         "status": "queued",
@@ -5358,7 +5358,7 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: instagram posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Tue 11:27 UTC; 10 h apart"
+        "note": "waits: instagram posted 2026-12-29-brk-codex-iphone-app-previews-ar#1 at Tue 22:26 UTC; 10 h apart"
       },
       "facebook": {
         "status": "queued",
@@ -5404,8 +5404,15 @@
         "status": "queued"
       },
       "instagram": {
-        "status": "queued",
-        "note": "waits: instagram posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Tue 11:27 UTC; 10 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-29T22:26:30Z",
+        "media_id": "18121922213021122",
+        "url": "https://www.instagram.com/reel/DhjJcdevgNd/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18124687718008623"
       },
       "facebook": {
         "status": "queued",
