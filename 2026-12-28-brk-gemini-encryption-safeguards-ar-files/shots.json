@@ -5,108 +5,108 @@
   "kind": "photo",
   "payload": "Google DeepMind headquarters",
   "start": 0.0,
-  "end": 4.36,
-  "seconds": 4.36,
+  "end": 4.92,
+  "seconds": 4.92,
   "notes": [
    "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
   ],
-  "asset": "bb2d0fe9850ff3cb7ed303d1.mp4",
-  "line": "شركة غوغل ديب مايند (Google DeepMind) منعت موديل جيميناي (Gemini) من كسر التشفير"
+  "asset": "2e10603a280d1960087e7c89.mp4",
+  "line": "غوغل ديب مايند (Google DeepMind) صارت تمنع أي حدا يستخدم جيميناي (Gemini) عشان يكسر التشفير"
  },
  {
   "n": 2,
   "mode": "visual",
   "kind": "stock",
   "payload": "laptop testing an ai model on a software engineer's desk",
-  "start": 4.36,
-  "end": 11.8,
-  "seconds": 7.44,
+  "start": 4.92,
+  "end": 10.8,
+  "seconds": 5.88,
   "notes": [
    "our own library clip «laptop testing an ai model on a software engineer's desk»"
   ],
   "asset": "shot_001_stock.mp4",
-  "line": "حسب وكالة رويترز (Reuters)، في ضوابط حماية بلّشت تنزل هاي الضوابط على جيميناي كاربون (Carbon) وجيميناي نيون (Neon)"
+  "line": "المنع بلّش بموديلين، جيميناي كاربون (Carbon) وجيميناي نيون (Neon)، حسب وكالة رويترز (Reuters)"
  },
  {
   "n": 3,
   "mode": "visual",
   "kind": "stock",
   "payload": "cracked encryption key, brass key with a crack",
-  "start": 11.8,
-  "end": 17.92,
-  "seconds": 6.12,
+  "start": 10.8,
+  "end": 17.16,
+  "seconds": 6.36,
   "notes": [
    "our own library clip «cracked encryption key, brass key with a crack»"
   ],
   "asset": "shot_002_stock.mp4",
-  "line": "هاد النوع من التشفير بيحمي المعاملات البنكية والرسايل الخاصة، وتحديثات البرامج"
+  "line": "وهاد التشفير هو اللي بيحمي معاملاتك البنكية ورسايلك الخاصة، وتحديثات البرامج"
  },
  {
   "n": 4,
   "mode": "visual",
   "kind": "stock",
   "payload": "close-up of code on a monitor, one line marked gold",
-  "start": 17.92,
-  "end": 23.32,
-  "seconds": 5.4,
+  "start": 17.16,
+  "end": 23.28,
+  "seconds": 6.12,
   "notes": [
    "our own library clip «close-up of code on a monitor, one line marked gold»"
   ],
   "asset": "shot_003_stock.mp4",
-  "line": "والشركة بتقول إنه الذكاء الاصطناعي بيزيد خطر كسر التشفير بسرعة كبيرة"
+  "line": "وغوغل بتقول إنه خطر كسر التشفير بيكبر بسرعة والسبب الذكاء الاصطناعي"
  },
  {
   "n": 5,
   "mode": "visual",
   "kind": "title",
-  "payload": "السياسة تحظر كسر التشفير",
-  "start": 23.32,
-  "end": 28.48,
-  "seconds": 5.16,
+  "payload": "سياسة غوغل: ممنوع إضعاف التشفير",
+  "start": 23.28,
+  "end": 29.24,
+  "seconds": 5.96,
   "notes": [],
-  "asset": "7a725bb3948fafa4a4184773.mp4",
-  "line": "وسياسة الشركة رح تمنع بشكل صريح أي إشي بيضعف أمان التشفير"
+  "asset": "d035df0105ffbc6152eb1637.mp4",
+  "line": "ورح تكتبها بشكل واضح بسياسة الاستخدام: ممنوع أي إشي بيضعف التشفير"
  },
  {
   "n": 6,
   "mode": "visual",
   "kind": "stock",
   "payload": "gold caret typing in a laptop prompt field, dark keyboard",
-  "start": 28.48,
-  "end": 36.7,
-  "seconds": 8.22,
+  "start": 29.24,
+  "end": 37.28,
+  "seconds": 8.04,
   "notes": [
    "our own library clip «gold caret typing in a laptop prompt field, dark keyboard»"
   ],
   "asset": "shot_005_stock.mp4",
-  "line": "بس فرق الحماية بيقدروا يضلّوا يستخدموا جيميناي عشان ينقلوا الكود لتشفير مصمّم يصمد قدّام الكمبيوترات الكمومية"
+  "line": "بس فرق الحماية بتقدر تكمّل شغلها على جيميناي وتنقل برامجها لتشفير جديد بيصمد قدّام الكمبيوترات الكمومية"
  },
  {
   "n": 7,
   "mode": "visual",
   "kind": "stock",
   "payload": "macro patch cords, one pulse stopped at an inline filter",
-  "start": 36.7,
-  "end": 41.2,
-  "seconds": 4.5,
+  "start": 37.28,
+  "end": 41.4,
+  "seconds": 4.12,
   "notes": [
    "our own library clip «macro patch cords, one pulse stopped at an inline filter»"
   ],
   "asset": "shot_006_stock.mp4",
-  "line": "وغوغل (Google) بتعترف إنه ممكن أحياناً توقّف طلبات مشروعة"
+  "line": "وغوغل بتعترف إنه أحياناً ممكن ينرفض طلب سليم"
  },
  {
   "n": 8,
   "mode": "visual",
   "kind": "stock",
   "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
-  "start": 41.2,
-  "end": 48.17,
-  "seconds": 6.97,
+  "start": 41.4,
+  "end": 48.04,
+  "seconds": 6.64,
   "notes": [
    "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
   ],
   "asset": "shot_007_stock.mp4",
-  "line": "طيب، بعد هالخبر، يا فرق الأمن بالخليج: هل فريقكم رح يثق بضوابط جيميناي على التشفير؟"
+  "line": "طيب، بعد هالخبر، فريق الأمن عندكم بالخليج بيوثق بهالحماية اللي حطّتها غوغل على جيميناي؟"
  }
 ]
