@@ -61,19 +61,19 @@
   "kind": "title",
   "payload": "سياسة غوغل: ممنوع إضعاف التشفير",
   "start": 23.28,
-  "end": 29.24,
-  "seconds": 5.96,
+  "end": 30.84,
+  "seconds": 7.56,
   "notes": [],
   "asset": "d035df0105ffbc6152eb1637.mp4",
-  "line": "ورح تكتبها بشكل واضح بسياسة الاستخدام: ممنوع أي إشي بيضعف التشفير"
+  "line": "ورح تكتبها بشكل واضح بسياسة الاستخدام: ممنوع تستخدم جيميناي عشان تكسر التشفير أو تخلّيه أضعف"
  },
  {
   "n": 6,
   "mode": "visual",
   "kind": "stock",
   "payload": "gold caret typing in a laptop prompt field, dark keyboard",
-  "start": 29.24,
-  "end": 37.28,
+  "start": 30.84,
+  "end": 38.88,
   "seconds": 8.04,
   "notes": [
    "our own library clip «gold caret typing in a laptop prompt field, dark keyboard»"
@@ -86,8 +86,8 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "macro patch cords, one pulse stopped at an inline filter",
-  "start": 37.28,
-  "end": 41.4,
+  "start": 38.88,
+  "end": 43.0,
   "seconds": 4.12,
   "notes": [
    "our own library clip «macro patch cords, one pulse stopped at an inline filter»"
@@ -100,13 +100,13 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
-  "start": 41.4,
-  "end": 48.04,
-  "seconds": 6.64,
+  "start": 43.0,
+  "end": 49.97,
+  "seconds": 6.97,
   "notes": [
    "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
   ],
   "asset": "shot_007_stock.mp4",
-  "line": "طيب، بعد هالخبر، فريق الأمن عندكم بالخليج بيوثق بهالحماية اللي حطّتها غوغل على جيميناي؟"
+  "line": "طيب، بعد هالخبر، فريق الأمن بشركتكم بالخليج عنده ثقة بالحماية اللي حطّتها غوغل على جيميناي؟"
  }
 ]
