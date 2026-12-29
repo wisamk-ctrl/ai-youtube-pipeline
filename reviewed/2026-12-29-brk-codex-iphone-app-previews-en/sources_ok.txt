@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-29 08:49 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) OpenAI's Codex now previews iPhone apps without a Mac.  ← Webrazzi (9ca932d7d8), SiliconANGLE (8b0f3ca538), MLQ.ai (d8fc73c55e)
+- (2) Users describe an app in ChatGPT and test it live.  ← Webrazzi (9ca932d7d8), Kingy AI (38e0485539)
+- (3) It reaches ChatGPT Plus, Pro and Business users with Codex Cloud access.  ← Webrazzi (9ca932d7d8)
+- (4) In OpenAI's demo, Codex adds a flip button to a game.  ← Webrazzi (9ca932d7d8)
+- (5) Users can ask Codex to move that button.  ← Webrazzi (9ca932d7d8)
+- (6) Previews run in a browser, supporting part of Apple's SwiftUI.  ← Webrazzi (9ca932d7d8)
+- (7) Installing on an iPhone still needs a Mac with Xcode.  ← Webrazzi (9ca932d7d8)
+- (8) Phone or laptop: where would your Gulf team prototype apps?  ← regional line, no facts

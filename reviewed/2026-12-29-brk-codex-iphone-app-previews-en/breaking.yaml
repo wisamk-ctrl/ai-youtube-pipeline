@@ -1,0 +1,18 @@
+title: OpenAI Puts App Previews on iPhone
+end_text: More on this in Sunday's episode
+question: 'Phone or laptop: where would your team prototype apps?'
+answer: 'Our pick: laptop, because installing the app on an iPhone still needs a Mac
+  with Xcode.'
+hashtags:
+- '#OpenAI'
+- '#Codex'
+- '#iPhone'
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: OpenAI's Codex can now preview iPhone and iPad apps without a Mac. Users
+  describe an app in ChatGPT on their iPhone, try a live preview in the chat and request
+  changes by message. Previews run in a browser and support part of Apple's SwiftUI,
+  while building and installing the app still needs a Mac with Xcode; the feature
+  is for ChatGPT Plus, Pro and Business users with Codex Cloud access. For Gulf teams,
+  it could let app ideas be sketched and shown on a phone before any developer machine
+  is involved.
+drafted: automatically
