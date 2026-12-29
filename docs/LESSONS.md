@@ -2546,6 +2546,9 @@ Merged together for one review, two faults appeared that no single branch had.
   sends them back once (`pipeline/breaking_ar.py`). «كلها» is refused in a spoken line; «فرق الحماية» and «فرق الأمن» are marked. Arabic
   card text has a line height of 1.4 (`visual_assets.leading`). Tests: `tests/test_arabic_shorts_meaning.py`.
 - **Also found:** the Codex caption said «زر قلب» ("heart button") for a flip button; the source describes a trick in a snowboarding game.
+- **Same day, the Indian banks Short:** the name cards read "State Bank" and "Bank" in both languages, because the card's name was cut at
+  "of" (`visual_assets.photo_card_text`). It now stops only at a place word. The automatic visual check passed them: a short name
+  is not a visible fault to it, so read every card against its line.
 - **Lesson:** a rule in the style guide does not reach a translator whose own instructions say the opposite; read both together.
 
 ## 2026-12-29: no Arabic explainer had ever had its source and legal checks
