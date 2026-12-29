@@ -1,0 +1,9 @@
+Approved by the founder on 2026-12-29 ("Approve both sets"), after the legal check of the Arabic script raised eight major flags. None is an accusation against anyone: line 105 reports an action the regulator published, the others describe a rule.
+(105) ADGM published one other action, a direction in June 2023; no company is named (Stephenson Harwood).
+(106) a rule: ADGM must give notice before a fine, with at least 21 days to respond (ADGM Rulebook, section 55).
+(157) a proposal: SDAIA's October 2026 consultation on breach-notification amendments (Stephenson Harwood).
+(182) a rule: in Qatar, breaches likely to cause damage must be notified within 72 hours (DLA Piper).
+(188) a rule: in Oman, express consent is generally needed before data leaves the country (HFW).
+(197) a rule: Kuwait's licensed telecom and internet providers must report a breach within 24 hours (Chambers and Partners).
+(255) a rule: in Saudi Arabia, breaches are reported to SDAIA within 72 hours (DLA Piper).
+(257) a rule: in Saudi Arabia, a fine of up to SAR 3 million for disclosing sensitive data with intent to harm (DLA Piper).
