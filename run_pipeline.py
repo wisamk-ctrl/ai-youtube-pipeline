@@ -433,7 +433,7 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
     with TIMER.stage("captions (Whisper + script alignment)"):
         video, hides, heard = _repair_speech(cfg, out, video, spoken_text(script))
         result = run_post(video, spoken_text(script), out, [], burn=False, heard=heard)   # Shorts: post/shorts.py below
-    base, skip, accents = video, [], []
+    base, skip, accents, on_screen = video, [], [], []
     if cfg.get("visuals", {}).get("enabled"):
         # The premium cut (config/visual_standard.md): face for ~a quarter, visuals for the rest.
         from pipeline.post import edit, visual_assets
@@ -448,6 +448,7 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
                                 sections=section_times(script, result["srt"], cfg["scripting"]["words_per_minute"]))
         skip = [(s.start, s.end) for n, s in enumerate(shots) if n in clips and s.kind in ("number", "title", "source", "timeline", "map",
                                                                                           "list", "gulfmap")]
+        on_screen = [(s.start, s.end) for n, s in enumerate(shots) if n not in clips]     # the presenter himself
         accents = [s.start for n, s in enumerate(shots) if n in clips and s.kind in ("number", "title") and s.start > 1.0]
         _check_length("edited cut", base, edit.duration(video))
     brk = _breaking(out)
@@ -468,9 +469,10 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
         with TIMER.stage("cue cards"):
             if ov.get("one_pass", True):
                 # 2026-11-30: the labels go on in the final pass (one full-length encode fewer, 13 minutes at 4K)
-                labels = overlays_mod.plan_overlays(base, script, cfg, out, result["srt"], _faces(out), skip)
+                labels = overlays_mod.plan_overlays(base, script, cfg, out, result["srt"], _faces(out), skip, on_screen)
             else:
-                base = overlays_mod.run_overlays(base, script, cfg, out, result["srt"], face=_faces(out), skip_spans=skip)
+                base = overlays_mod.run_overlays(base, script, cfg, out, result["srt"], face=_faces(out), skip_spans=skip,
+                                                 on_screen=on_screen)
                 _check_length("with cue cards", base, _dur(video))
     # Final audio (music bed, whooshes, loudness) and the sting, then the one high-quality encode.
     from pipeline.post import audio

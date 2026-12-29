@@ -374,19 +374,41 @@ def labels_drawn(before: Path, after: Path, cards: list[Card], sting: tuple[floa
 DISCLOSURE_TEXT = "توأم رقمي لوسام — بموافقة وسام"
 
 
+def _on_the_face(busy: list[tuple[float, float]], faces: list[tuple[float, float]], at: float, secs: float,
+                 least: float = 3.0) -> tuple[float, float] | None:
+    """(start, seconds) of the first free stretch of the presenter in the first minute that holds the label for at
+    least `least` seconds; None when there is none."""
+    for a, b in faces:
+        t, end = max(a + 0.5, at), min(b, 60.0)
+        for x, y in busy + [(end, end)]:
+            room = min(x, end) - t
+            if room >= min(least, secs):
+                return t, min(secs, room)
+            t = max(t, y + 0.5)
+    return None
+
+
 def disclosure_card(cards: list[Card], d: dict[str, Any], out_dir: Path,
-                    spans: list[tuple[float, float]] | None = None) -> Card | None:
+                    spans: list[tuple[float, float]] | None = None,
+                    on_screen: list[tuple[float, float]] | None = None) -> Card | None:
     """The AI-twin disclosure lower-third inside the first minute (review 2026-11-07, Tier 1 #11):
     at `at` seconds, moved past any cue card or full-screen card (`spans`: a number card's label sits where the
-    disclosure does, 2026-11-30 Saudi draft) it would sit on, never later than 60 s."""
+    disclosure does, 2026-11-30 Saudi draft) it would sit on, never later than 60 s.
+    `on_screen`: when the presenter is really in the picture. The label names him, so it takes the first of those
+    moments with room for it (2026-12-29: it sat on a stock clip of someone else's hands, 4 s before he appeared);
+    with no such moment in the first minute, the rule above."""
     if not d.get("enabled", True):
         return None
     secs, at = float(d.get("seconds", 6)), float(d.get("at", 4))
     busy = sorted([(c.at, c.at + c.seconds) for c in cards] + list(spans or []))
-    for a, b in busy:
-        if a < at + secs and at < b:
-            at = b + 0.5
-    at = min(at, 60.0 - secs)
+    spot = _on_the_face(busy, sorted(on_screen or []), at, secs)
+    if spot:
+        at, secs = spot
+    else:
+        for a, b in busy:
+            if a < at + secs and at < b:
+                at = b + 0.5
+        at = min(at, 60.0 - secs)
     from pipeline.language import _current, ui
     text = str(d.get("text") or DISCLOSURE_TEXT) if _current == "ar" else str(d.get(f"text_{_current}") or ui("disclosure"))
     cue = Cue(kind="disclosure", text=text, at_word=0, at_seconds=at)
@@ -395,16 +417,18 @@ def disclosure_card(cards: list[Card], d: dict[str, Any], out_dir: Path,
 
 def run_overlays(video: Path, script: str, cfg: dict[str, Any], out_dir: Path, srt: Path | None = None,
                  face: list[tuple[float, float]] | None = None,
-                 skip_spans: list[tuple[float, float]] | None = None) -> Path:
+                 skip_spans: list[tuple[float, float]] | None = None,
+                 on_screen: list[tuple[float, float]] | None = None) -> Path:
     """The labels in a pass of their own (with_cards.mp4): the fallback when the one-pass final cut loses
     frames or a label (run_pipeline.phase_post), and the path with post.overlays.one_pass off."""
-    cards = plan_overlays(video, script, cfg, out_dir, srt, face, skip_spans)
+    cards = plan_overlays(video, script, cfg, out_dir, srt, face, skip_spans, on_screen)
     return overlay(video, cards, out_dir / "with_cards.mp4", enc=intermediate(cfg))
 
 
 def plan_overlays(video: Path, script: str, cfg: dict[str, Any], out_dir: Path, srt: Path | None = None,
                   face: list[tuple[float, float]] | None = None,
-                  skip_spans: list[tuple[float, float]] | None = None) -> list[Card]:
+                  skip_spans: list[tuple[float, float]] | None = None,
+                  on_screen: list[tuple[float, float]] | None = None) -> list[Card]:
     """The labels, placed and drawn as images, not yet on the picture. With the visual edit on, B-roll
     placeholders are gone (real footage replaced them) and a lower-third is skipped where a full-screen card
     already shows the same moment."""
@@ -427,7 +451,8 @@ def plan_overlays(video: Path, script: str, cfg: dict[str, Any], out_dir: Path, 
                     continue
                 busy.append((c.at, c.at + c.seconds))      # nor on the question before it
             cards.append(c)
-    d = disclosure_card([c for c in cards if c.cue.kind != "topic"], o.get("disclosure", {}), out_dir, skip_spans)
+    d = disclosure_card([c for c in cards if c.cue.kind != "topic"], o.get("disclosure", {}), out_dir, skip_spans,
+                        **({"on_screen": on_screen} if on_screen else {}))
     if d:   # compliance: never dropped for a full-screen card
         cards = sorted(cards + [d], key=lambda c: c.at)
     scale = label_scale(video)

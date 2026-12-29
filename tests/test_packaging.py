@@ -375,6 +375,17 @@ def test_the_disclosure_moves_off_a_full_screen_card(tmp_path):
     assert d.at >= 9.0
 
 
+def test_the_disclosure_waits_for_the_presenter(tmp_path):
+    """2026-12-29, S2 ep 3: "Wissam's AI digital twin" sat on a clip of gloved hands, 4 s before he appeared."""
+    cue = Card(Cue("onscreen", "x", 0, 0.0), 0.0, 6.0, tmp_path / "c.png")
+    d = disclosure_card([cue], {}, tmp_path, spans=[(7.8, 13.1)], on_screen=[(0.0, 7.8), (17.6, 26.7)])
+    assert d.at == 18.1 and d.seconds == 6.0
+    short = disclosure_card([], {}, tmp_path, on_screen=[(10.0, 15.0)])          # a short stretch holds it for less
+    assert short.at == 10.5 and short.seconds == 4.5
+    late = disclosure_card([], {}, tmp_path, on_screen=[(70.0, 80.0)])           # never later than the first minute
+    assert late.at + late.seconds <= 60
+
+
 def test_end_card_key_follows_what_the_picture_is_made_of():
     k = packaging.end_card_key("<card>", "<ring>", "[0:v]scale", 15.0, 1920, 1080, 30)
     assert k == packaging.end_card_key("<card>", "<ring>", "[0:v]scale", 15.0, 1920, 1080, 30)
