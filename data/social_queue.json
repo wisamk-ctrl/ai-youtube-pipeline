@@ -3512,7 +3512,7 @@
           "video_id": "2323490178597845",
           "url": "https://www.facebook.com/reel/2323490178597845"
         },
-        "note": "waits: facebook posted 2026-12-28-brk-megaspeed-nvidia-charges-en#1 at Tue 02:50 UTC; 10 h apart"
+        "note": "waits: facebook posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Tue 13:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "queued",
@@ -3521,7 +3521,7 @@
           "buffer_id": "6b2e996f73b72b98a4be0302",
           "url": "https://tiktok.com/@aithisweek/video/7723279104719506696"
         },
-        "note": "waits: tiktok posts between 13:00 and 19:00 UTC"
+        "note": "waits: tiktok posted 2026-12-29-brk-codex-iphone-app-previews-en#1 at Tue 13:26 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "posted",
@@ -5073,8 +5073,13 @@
         "first_comment": "18444523189199895"
       },
       "facebook": {
-        "status": "queued",
-        "note": "waits: facebook posted 2026-12-28-brk-megaspeed-nvidia-charges-en#1 at Tue 02:50 UTC; 10 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-29T13:26:24Z",
+        "video_id": "1888974738803655",
+        "url": "https://www.facebook.com/reel/1888974738803655",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
         "status": "posted",
@@ -5202,7 +5207,7 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok slot Tue 13:00 UTC"
+        "note": "waits: tiktok posted 2026-12-29-brk-codex-iphone-app-previews-en#1 at Tue 13:26 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "queued"
@@ -5246,8 +5251,12 @@
         "note": "waits: Facebook leads with ar: waits for that version until Tue 20:57 UTC"
       },
       "tiktok": {
-        "status": "queued",
-        "note": "waits: tiktok slot Tue 13:00 UTC"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-29T13:26:24Z",
+        "via": "buffer",
+        "buffer_id": "6b33b505f825697b223e4b1f",
+        "url": "https://tiktok.com/@aithisweek/video/7724716819117903110"
       },
       "linkedin": {
         "status": "queued"
