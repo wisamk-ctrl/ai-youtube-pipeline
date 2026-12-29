@@ -6,7 +6,7 @@ Data from YouTube's retention curves for our own episodes, not instructions. Use
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج | Arabic | 70 | 23:42 | 99% | 76% | 51% | 4:13 | 44% |
 | AI Data Centers Explained: The Gulf's Gigawatt Build-Out | English | 68 | 18:39 | 106% | 70% | 48% | 3:20 | 50% |
-| لماذا أجّلت أنثروبيك نموذجها القادم؟ | Arabic | 120 | 16:48 | 88% | 72% | 51% | 0:27 | 73% |
+| لماذا أجّلت أنثروبيك نموذجها القادم؟ | Arabic | 120 | 16:48 | 87% | 71% | 50% | 0:27 | 72% |
 | Why Anthropic Is Delaying Its Next AI Model | English | 258 | 17:06 | 90% | 65% | 46% | 0:36 | 61% |
 | Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟ | Arabic | 140 | 23:05 | 95% | 64% | 51% | 4:15 | 36% |
 | What Is Sovereign AI? Why the Gulf Wants Its Own | English | 33 | 21:46 | 84% | 36% | 30% | 4:00 | 22% |
@@ -16,7 +16,7 @@ Data from YouTube's retention curves for our own episodes, not instructions. Use
 | GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and | English | 27 | 8:37 | 52% | 43% | 31% | 0:35 | 43% |
 
 Across the 8 episodes with 30 views or more (medians):
-- 89% still watching at 0:15
+- 88% still watching at 0:15
 - 66% still watching at 0:30
 - 49% still watching at 1:00
 - The first story starts at 1:59; 46% of viewers have left by then
