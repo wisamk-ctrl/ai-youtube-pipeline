@@ -3,14 +3,14 @@
   "n": 1,
   "mode": "visual",
   "kind": "photo",
-  "payload": "State Bank of India headquarters",
+  "payload": "State Bank of India headquarters | بنك الدولة الهندي",
   "start": 0.0,
   "end": 8.52,
   "seconds": 8.52,
   "notes": [
    "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
   ],
-  "asset": "db5134dd2a561d93dc9d90a7.mp4",
+  "asset": "18a0684def42c78f674318ec.mp4",
   "line": "بيانات عملاء عند بنك الدولة الهندي (State Bank of India) طلعت على الإنترنت المظلم: تلات آلاف وتمنمية وسبعة وتسعين سجل، حسب البنك نفسه"
  },
  {
@@ -45,14 +45,14 @@
   "n": 4,
   "mode": "visual",
   "kind": "photo",
-  "payload": "Bank of Maharashtra headquarters",
+  "payload": "Bank of Maharashtra headquarters | بنك ماهاراشترا",
   "start": 21.73,
   "end": 30.04,
   "seconds": 8.31,
   "notes": [
    "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
   ],
-  "asset": "b77c2069e2c4ad2e52a2424e.mp4",
+  "asset": "dcd06c7a680d37359ed10b7e.mp4",
   "line": "بنك ماهاراشترا (Bank of Maharashtra) بلّغ عن عملية احتيال مشتبه فيها، بقيمة تسعمية وخمسة وعشرين فاصلة أربعة مليون روبية"
  },
  {
@@ -71,14 +71,14 @@
   "n": 6,
   "mode": "visual",
   "kind": "photo",
-  "payload": "Kotak Mahindra Bank headquarters",
+  "payload": "Kotak Mahindra Bank headquarters | بنك كوتاك ماهيندرا",
   "start": 36.88,
   "end": 43.0,
   "seconds": 6.12,
   "notes": [
    "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
   ],
-  "asset": "453216a3076e91f8e43dfca8.mp4",
+  "asset": "419ac18caab4d2dce9390e38.mp4",
   "line": "وبنك كوتاك ماهيندرا (Kotak Mahindra) حدّ من خدماته الرقمية، بعد ما لاحظ نشاط مشبوه بالكلاود تبعه"
  },
  {
