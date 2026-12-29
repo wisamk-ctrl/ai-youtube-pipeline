@@ -559,7 +559,7 @@ def _mirror(lay: TimelineLayout, w: int) -> TimelineLayout:
 
 
 def timeline_html(spec: dict, w: int, h: int, lang: str = "en", theme: Theme = HOUSE) -> str:
-    from pipeline.post.visual_assets import _page
+    from pipeline.post.visual_assets import _page, text_dir
     t = theme
     lay = timeline_layout(spec, w, h, lang, t)
     css, _ = _css(lay.title_size, lay.title_lines, w, h, t, False)
@@ -590,7 +590,7 @@ def timeline_html(spec: dict, w: int, h: int, lang: str = "en", theme: Theme = H
     for c, d in enumerate(lay.dates):
         b = d["box"]
         delay = col_delay.get(c, start) if lay.mode == "horizontal" else start + c * step
-        body.append(f'<div class="dt {kind} a-fade" dir="auto" style="left:{b.x:.1f}px;top:{b.y:.1f}px;width:{b.w + 2:.1f}px;'
+        body.append(f'<div class="dt {kind} a-fade" dir="{text_dir(d["text"])}" style="left:{b.x:.1f}px;top:{b.y:.1f}px;width:{b.w + 2:.1f}px;'
                     f'height:{b.h:.1f}px;{_d(delay)}">{_e(d["text"])}</div>')
     r = max(3.0, h * 0.009)
     for rank, k in enumerate(order):
@@ -600,18 +600,18 @@ def timeline_html(spec: dict, w: int, h: int, lang: str = "en", theme: Theme = H
         dx, dy = e["dot"]
         svg.append(f'<circle class="a-pop" cx="{dx:.1f}" cy="{dy:.1f}" r="{r:.1f}" fill="{e["colour"]}" '
                    f'stroke="{t.ground}" stroke-width="{r * 0.5:.1f}" style="{_d(delay)}"/>')
-        body.append(f'<div class="ev {kind} a-rise" dir="auto" style="left:{b.x:.1f}px;top:{b.y:.1f}px;width:{b.w:.1f}px;'
+        body.append(f'<div class="ev {kind} a-rise" dir="{text_dir(e["label"])}" style="left:{b.x:.1f}px;top:{b.y:.1f}px;width:{b.w:.1f}px;'
                     f'{_d(delay + 0.08)}">{_e(e["label"])}</div>')
     for i, l in enumerate(lay.lanes):
         b = l["box"]
         sw = l["font"] * 0.7
         swatch = (f'<span style="display:inline-block;width:{sw:.1f}px;height:{sw:.1f}px;border-radius:50%;'
                   f'background:{l["colour"]};margin-inline-end:{sw * 0.6:.1f}px;vertical-align:.05em"></span>')
-        body.append(f'<div class="ln a-fade" dir="auto" style="left:{b.x:.1f}px;top:{b.y:.1f}px;width:{b.w + 4:.1f}px;'
+        body.append(f'<div class="ln a-fade" dir="{text_dir(l["name"])}" style="left:{b.x:.1f}px;top:{b.y:.1f}px;width:{b.w + 4:.1f}px;'
                     f'font-size:{l["font"]:.1f}px;color:{l["colour"]};text-align:{align};{_d(start - 0.2 + i * 0.1)}">'
                     f'{swatch}{_e(l["name"])}</div>')
     css = css.replace("VAR", f"{h * 0.022:.1f}px")
-    page = (f'<div class="ct" dir="auto">{_e(spec["title"])}</div>'
+    page = (f'<div class="ct" dir="{text_dir(spec["title"])}">{_e(spec["title"])}</div>'
             f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{"".join(svg)}</svg>{"".join(body)}')
     return _page(page, w, h, css, bg=t.ground, fg=t.text, accent=t.accent, theme=t)
 
@@ -865,7 +865,7 @@ def _free_x(x: float, row: list[Box], margin: float, w: int) -> float | None:
 
 
 def map_html(spec: dict, w: int, h: int, lang: str = "en", theme: Theme = HOUSE) -> str:
-    from pipeline.post.visual_assets import _page
+    from pipeline.post.visual_assets import _page, text_dir
     t = theme
     lay = map_layout(spec, w, h, t)
     css, _ = _css(lay.title_size, lay.title_lines, w, h, t, True)
@@ -885,9 +885,9 @@ font:700 {lay.edge_font:.1f}px/1 {t.mono};letter-spacing:.08em;text-transform:up
     body, svg = [], []
     for k, i in enumerate(order):
         b, n = lay.boxes[i], nodes[i]
-        role = f'<div class="rl" dir="auto">{_e(n["role"])}</div>' if n["role"] else ""
+        role = f'<div class="rl" dir="{text_dir(n["role"])}">{_e(n["role"])}</div>' if n["role"] else ""
         body.append(f'<div class="nd {n["kind"]} a-rise" style="left:{b.x:.1f}px;top:{b.y:.1f}px;width:{b.w:.1f}px;'
-                    f'height:{b.h:.1f}px;{_d(0.35 + k * step_n)}"><div class="nm" dir="auto">{_e(n["label"])}</div>{role}</div>')
+                    f'height:{b.h:.1f}px;{_d(0.35 + k * step_n)}"><div class="nm" dir="{text_dir(n["label"])}">{_e(n["label"])}</div>{role}</div>')
     start = 0.35 + len(order) * step_n + 0.15
     step_e = min(0.14, 1.8 / max(1, len(lay.edges)))
     sw = max(1.5, h * 0.0028)
@@ -898,9 +898,9 @@ font:700 {lay.edge_font:.1f}px/1 {t.mono};letter-spacing:.08em;text-transform:up
         svg.append(f'<path class="a-fade" d="{e["arrow"]}" fill="none" stroke="{t.quiet}" stroke-width="{sw:.1f}" '
                    f'stroke-linecap="round" stroke-linejoin="round" style="{_d(delay + 0.4)}"/>')
         b = e["label_box"]
-        body.append(f'<div class="el a-fade" dir="auto" style="left:{b.x:.1f}px;top:{b.y:.1f}px;width:{b.w:.1f}px;'
+        body.append(f'<div class="el a-fade" dir="{text_dir(e["label"])}" style="left:{b.x:.1f}px;top:{b.y:.1f}px;width:{b.w:.1f}px;'
                     f'height:{b.h:.1f}px;{_d(delay + 0.3)}">{_e(e["label"])}</div>')
-    page = (f'<div class="ct" dir="auto">{_e(spec["title"])}</div><div class="ctbar"></div>'
+    page = (f'<div class="ct" dir="{text_dir(spec["title"])}">{_e(spec["title"])}</div><div class="ctbar"></div>'
             f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{"".join(svg)}</svg>{"".join(body)}')
     return _page(page, w, h, css, bg=t.ground, fg=t.text, accent=t.accent, theme=t)
 

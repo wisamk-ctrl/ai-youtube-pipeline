@@ -1,5 +1,6 @@
 """Explainer charts (founder 2026-11-30): a timeline and a relationship map from reviewed/<week>/charts.yaml."""
 
+import re
 import itertools
 
 import pytest
@@ -230,3 +231,20 @@ def test_theme_files_override_the_house_and_refuse_typos(tmp_path):
     (tmp_path / "bad.yaml").write_text("grond: '#000000'\n", encoding="utf-8")
     with pytest.raises(ValueError, match="unknown keys grond"):
         load_theme("bad", tmp_path)
+
+
+def test_an_arabic_row_that_starts_with_an_english_name_reads_right_to_left():
+    """S2E2 Arabic: "Microsoft invests in G42" was laid out left to right, so it read "G42 invests in Microsoft"."""
+    label = "Microsoft تستثمر 1.5 مليار دولار في G42"
+    tl = {"title": "ماذا بعد", "lanes": ["المال", "G42 والأبحاث"], "events": [{"when": "2024-04", "label": label, "lane": "المال"},
+                                         {"when": "2024-09", "label": "OpenAI", "lane": "المال"},
+                                         {"when": "2025-02", "label": "توسيع المجلس", "lane": "G42 والأبحاث"}]}
+    page = charts.timeline_html(tl, 1920, 1080, "ar")
+    assert re.search(r'<div class="ev [hv] a-rise" dir="rtl"[^>]*>' + re.escape(label), page)
+    assert re.search(r'dir="rtl"[^>]*><span[^>]*></span>G42 والأبحاث', page)
+    assert re.search(r'dir="auto"[^>]*>OpenAI<', page)         # a name alone stays as it is
+    node = {"title": "من", "nodes": [{"id": "a", "label": "G42 القابضة", "role": "AI من أبوظبي", "kind": "org"},
+                                     {"id": "b", "label": "خزنة", "role": "", "kind": "org"}],
+            "edges": [{"from": "a", "to": "b", "label": "تملكها"}]}
+    page = charts.map_html(node, 1920, 1080, "ar")
+    assert 'class="nm" dir="rtl">G42 القابضة' in page and 'class="rl" dir="rtl">AI من أبوظبي' in page

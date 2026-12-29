@@ -2529,3 +2529,9 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Lesson:** leave it off in new scenes, and compare a frame where the moving part has already stopped, not only one where it moves.
 - **Also:** don't run two copies of one scene from the same folder at once. A frame of `approval-stamp-press` came out pink that way,
   most likely because both runs were writing the same texture files. Rendered alone, it was right.
+
+## 2026-12-29: An Arabic timeline row that began with an English name read backwards (S2E2 Arabic)
+- **What happened:** the chart text took its direction from its first letter, so «Microsoft تستثمر … في G42» showed as G42 investing in
+  Microsoft. Five rows were affected, only in this episode.
+- **Fix:** `charts.py` uses `text_dir` for every text, as the other cards already did (test in `tests/test_charts.py`).
+- **Lesson:** read every row of an Arabic chart at full size before a render goes to the founder; a small frame hides this.
