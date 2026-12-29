@@ -260,6 +260,8 @@ def phase_score(cfg: dict, out: Path) -> None:
     Reads reviewed/<week>/script.md when present, so a hand-edited script is what gets scored."""
     from pipeline.scripting.script_engine import ScriptEngine
 
+    if _no_script_run(out):
+        return audit_explainer(cfg, out)
     items, plan, script, rounds = _load_week(out)
     reviewed = ROOT / "reviewed" / out.name / "script.md"
     if reviewed.exists():
@@ -267,6 +269,38 @@ def phase_score(cfg: dict, out: Path) -> None:
         log.info("Scoring the reviewed script %s", reviewed)
     result = ScriptEngine(cfg).score(plan, script, items, rounds, week=out.name)
     _write_script_result(cfg, out, result, plan_too=False)
+
+
+def _no_script_run(out: Path) -> bool:
+    """An explainer: written outside the weekly script phase, so its plan names no segments."""
+    plan = out / "plan.json"
+    return plan.exists() and not json.loads(plan.read_text(encoding="utf-8")).get("segments")
+
+
+def audit_explainer(cfg: dict, out: Path, client=None) -> dict:
+    """The source map and the legal flags of an Arabic explainer, and nothing else (2026-12-29).
+
+    No Arabic explainer had ever been audited: phase score wants critique.json and a weekly plan, would have checked
+    the script against no sources (its plan names none), and would have added the host line to an approved script.
+    Checked against every item in items.json, as the English editions are. The script is only read."""
+    from pipeline.budget import anthropic_client
+    from pipeline.scripting import legal, second_look, translate
+    from pipeline.scripting import source_map as smap_mod
+
+    reviewed = ROOT / "reviewed" / out.name / "script.md"
+    script = (reviewed if reviewed.exists() else out / "script.md").read_text(encoding="utf-8").rstrip("\n")
+    items = _items(out)
+    if not items:
+        sys.exit(f"{out / 'items.json'} not found or empty: there is nothing to check the script against.")
+    sources = translate._sources(json.loads((out / "plan.json").read_text(encoding="utf-8")), items, script)
+    scfg = cfg["scripting"]
+    sents, smap = smap_mod.build(script, sources, scfg.get("aux_model", scfg["model"]),
+                                 client or anthropic_client(max_retries=4), lang="ar", second=second_look.options(cfg))
+    (out / "source_map.md").write_text(smap_mod.render_md(sents, smap, sources), encoding="utf-8")
+    stats = smap_mod.stats(smap)
+    log.info("Sources: %s (checked against %d items)", stats, len(sources))
+    log.info("Legal: %s", legal.write(out, items))
+    return stats
 
 
 def phase_polish(cfg: dict, out: Path) -> None:
