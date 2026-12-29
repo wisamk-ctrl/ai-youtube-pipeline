@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-29 04:58 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) SBI says 3,897 customer records surfaced on the dark web.  ← Gulf News (2fe6cdb762)
+- (2) Gulf News reports more Indian banks hit cyber incidents in December.  ← Gulf News (2fe6cdb762)
+- (3) Indian expats in the UAE banking back home may be concerned.  ← Gulf News (2fe6cdb762)
+- (4) Bank of Maharashtra reports an alleged Rs 92.54 crore fraud.  ← Gulf News (2fe6cdb762)
+- (5) It involved 1,113 unauthorised transactions across 57 banks.  ← Gulf News (2fe6cdb762)
+- (6) Kotak Mahindra restricted digital services over suspicious cloud activity.  ← Gulf News (2fe6cdb762)
+- (7) No evidence links them to one coordinated attack, Gulf News says.  ← Gulf News (2fe6cdb762)
+- (8) Would your company trust its cloud setup after these bank incidents?  ← regional line, no facts
