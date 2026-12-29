@@ -7,11 +7,11 @@ Arabic twin of 2026-12-28-brk-gemini-encryption-safeguards-en, translated automa
   EN: Such encryption protects banking, private messages and software updates.  ← Telangana Today (e50aaec014), BusinessToday Malaysia (20b65c6531)
 - (4) وغوغل بتقول إنه خطر كسر التشفير بيكبر بسرعة، والسبب الذكاء الاصطناعي.
   EN: The company says AI is rapidly accelerating the risk of breaking it.  ← BusinessToday Malaysia (20b65c6531)
-- (5) ورح تكتبها بشكل واضح بسياسة الاستخدام: ممنوع أي إشي بيضعف التشفير.
+- (5) ورح تكتبها بشكل واضح بسياسة الاستخدام: ممنوع تستخدم جيميناي عشان تكسر التشفير أو تخلّيه أضعف.
   EN: Its policy will explicitly prohibit undermining cryptographic security.  ← A News (133d1178a7), BusinessToday Malaysia (20b65c6531)
 - (6) بس فرق الحماية بتقدر تكمّل شغلها على جيميناي، وتنقل برامجها لتشفير جديد بيصمد قدّام الكمبيوترات الكمومية.
   EN: Defenders can still use Gemini to port code to post-quantum cryptography.  ← Lexington Herald Leader (d107133e5d)
 - (7) وغوغل بتعترف إنه أحياناً ممكن ينرفض طلب سليم.
   EN: Google admits it may occasionally block legitimate requests.  ← A News (133d1178a7), Livemint (522711d4ff)
-- (8) طيب، بعد هالخبر، فريق الأمن عندكم بالخليج مطمّن للحماية اللي حطّتها غوغل على جيميناي؟
+- (8) طيب، بعد هالخبر، فريق الأمن بشركتكم بالخليج عنده ثقة بالحماية اللي حطّتها غوغل على جيميناي؟
   EN: Gulf security teams: would yours trust Gemini's encryption guardrails, yes or no?  ← regional line, no facts
