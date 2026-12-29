@@ -1,0 +1,2 @@
+Approved by the founder on 2026-12-29 ("Approve both answers"), after the legal check of the Arabic script raised one major flag:
+(162) Not an allegation. The line describes AI71's service: clients can host Falcon themselves and keep control of their data. Source: the Advanced Technology Research Council's launch announcement, 28 November 2023.

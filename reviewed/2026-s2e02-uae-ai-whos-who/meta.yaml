@@ -22,7 +22,8 @@ theme: paper
 series_badge: "AI IN THE GULF · EP 2"
 
 # Publishing (drafted 2026-12-09 for the founder, mirroring the English twin's block in
-# reviewed/2026-s2e02-uae-ai-whos-who-en/meta.yaml). No release_at: the date is the founder's to set.
+# reviewed/2026-s2e02-uae-ai-whos-who-en/meta.yaml).
+release_at: "2027-01-07T14:00:00Z"   # founder 2026-12-29: Thursday 7 January, Arabic 18:00 Gulf
 # Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
 # Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
 hashtags: ["#الذكاء_الاصطناعي_في_الامارات", "#الذكاء_الاصطناعي", "#شركات_الذكاء_الاصطناعي"]   # searched forms (YouTube suggestions AE+SA, 2026-12-09): «الامارات» is typed without the hamza; G42/MGX/MBZUAI are searched in Latin (tags)

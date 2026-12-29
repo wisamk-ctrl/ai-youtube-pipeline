@@ -1,0 +1,18 @@
+Approved by the founder on 2026-12-29 ("Approve both answers"), after the source check of the Arabic script listed 25 unsourced lines. Each was read against items.json and the episode's research file:
+The presenter: (7) his bio; (259) (260) his own view.
+General knowledge and plain definitions, no news claim: (15) the UAE has a federal government; (99) megawatts and gigawatts measure power; (226) what a GPU is.
+(40) Abu Dhabi Media Office, 12 Feb 2025 and 23 Oct 2025: the council reconstituted, twice.
+(41) Count of the members named in the Media Office's item of 23 Oct 2025: 11.
+(61) (63) G42, "About G42": investors Mubadala, Silver Lake, Microsoft and the Dalio Family Office (four; that the three other than Mubadala are American is general knowledge).
+(68) (69) G42, 16 Oct 2023: Core42 formed by merging G42 Cloud, Inception and Injazat. Middle East AI News, 12 Oct 2023: Injazat acquired in 2020 via an equity deal with Mubadala.
+(87) Presight: 51% of AIQ in an AED 4.9B deal.
+(104) G42, 15 May 2026: commercial framework with the Government of India for Condor Galaxy India.
+(122) Mubadala, 8 May 2025: AED 1.2 trillion under management for 2024.
+(209) (210) Microsoft, 3 Nov 2025: 59.4 percent of the UAE population uses generative AI; Singapore 58.6 percent.
+(219) (223) Microsoft, 3 Nov 2025: $15.2 billion from 2023 to 2029; more than $7.9 billion of it in 2026-2029.
+(227) (228) Microsoft, 3 Nov 2025: the equivalent of 21,500 Nvidia A100 GPUs under the earlier licences; 60,400 more under those of September 2025.
+(230) Bloomberg in The Business Times, 20 Nov 2025: the equivalent of 35,000 Nvidia GB300 processors.
+Three lines rest on the episode's research file (explainers/series-2-ai-in-the-gulf/02-uae-ai-whos-who/research.md), whose item summaries in items.json do not carry the wording:
+(218) research fact 38, citing Microsoft: the assurance agreement covers cybersecurity, export controls, KYC and responsible AI.
+(242) our own search, recorded in the research file: no official page found confirms that Stargate UAE's first 200MW is live.
+(253) research fact 72, citing the Abu Dhabi Media Office, 2 Nov 2026: the first pilot is already in production.
