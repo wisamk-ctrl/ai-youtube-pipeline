@@ -5199,11 +5199,11 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: instagram posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Tue 11:27 UTC; 10 h apart"
+        "note": "waits: Instagram leads with ar: that version is approved and goes first"
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Tue 13:26 UTC; 10 h apart"
+        "note": "waits: Facebook leads with ar: that version is approved and goes first"
       },
       "tiktok": {
         "status": "posted",
@@ -5216,7 +5216,8 @@
       "linkedin": {
         "status": "queued"
       }
-    }
+    },
+    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-29-brk-codex-iphone-app-previews-en#1",
@@ -5257,11 +5258,11 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: Instagram leads with ar: waits for that version until Tue 20:57 UTC"
+        "note": "waits: Instagram leads with ar: that version is approved and goes first"
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: Facebook leads with ar: waits for that version until Tue 20:57 UTC"
+        "note": "waits: Facebook leads with ar: that version is approved and goes first"
       },
       "tiktok": {
         "status": "posted",
