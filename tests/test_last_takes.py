@@ -1,12 +1,14 @@
 """A line whose HeyGen link has died is cut from the last render's narration, the last line of the episode too
 (2026-12-29: S2 ep 3's draft stopped on its sign-off)."""
 import json
+import shutil
 import subprocess
 
 import pytest
 
 from pipeline.video import voicefirst as vf
 
+pytestmark = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")
 LEAD, GAP, OUT = 0.5, 0.25, 1.5
 IDS = [("01-face", 2.0), ("02-voice", 3.0), ("03-face", 1.0)]
 
