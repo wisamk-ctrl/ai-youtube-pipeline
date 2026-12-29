@@ -1,5 +1,6 @@
 # Our own clip for one shot (visual_assets.own_clips). HeyGen Seedance 2.6 Flash, 2026-12-29, 7 plan credits, video
-# 082742a8d9395d12a90635e3b751ea15; HeyGen's terms allow publishing on the paid plan. Cut to start at 1.5 s and run at 1.25x,
-# so the green lights come on within the line. 720p: the founder judges it in the draft, then a 1080p take or not.
+# 082742a8d9395d12a90635e3b751ea15; HeyGen's terms allow publishing on the paid plan. It runs over the opening question and the
+# line after it: each alone is under the 3 s a footage shot needs (visuals.min_shot_seconds), and was folded into the card
+# before it. Cut from 1.0 s, so the green lights come on as the question ends. 720p: the founder judges it in the draft.
 gloved hands slide a server into a data centre rack:
-- https://raw.githubusercontent.com/wisamk-ctrl/ai-youtube-pipeline/main/broll/heygen/server-slides-into-rack-hands.mp4
+- https://raw.githubusercontent.com/wisamk-ctrl/ai-youtube-pipeline/main/broll/heygen/server-into-rack-green-lights.mp4

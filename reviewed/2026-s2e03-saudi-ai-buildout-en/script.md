@@ -6,7 +6,6 @@ In late 2025, HUMAIN, Saudi Arabia's national AI company, said its NVIDIA projec
 US approvals, in November 2025, covered up to 35,000.
 [Visual: stock gloved hands slide a server into a data centre rack]
 So how much is actually plugged in?
-[Visual: stock technician checking cables in a server room]
 By the end, you'll know how to tell.
 
 [Pause]
