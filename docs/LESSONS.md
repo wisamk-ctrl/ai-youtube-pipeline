@@ -2585,3 +2585,6 @@ does not see an article's date.
   "hospital medical records system on a monitor" and "medical data backup on a hospital server", none of which it shows.
 - **Fix:** the key became "archived patient files on shelves in a records room"; it still answers the search it was made for.
 - **Lesson:** test a new key against every stock search in the scripts, not only the past failed ones, before the clip goes to the repo.
+- **Spacing, found while releasing these Shorts:** the gaps between posts counted only `posted`, so a post still being confirmed
+  (`unconfirmed`) let the next Short go out in the same minute (TikTok, 28 Dec 13:28 UTC). They now count a post in flight too
+  (`social.OUT`). Tests: `tests/test_social_unconfirmed_spacing.py`.
