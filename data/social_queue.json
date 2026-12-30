@@ -3521,7 +3521,7 @@
           "buffer_id": "6b2e996f73b72b98a4be0302",
           "url": "https://tiktok.com/@aithisweek/video/7723279104719506696"
         },
-        "note": "waits: tiktok posted 2026-12-30-brk-meta-ai-chief-apology-en#1 at Wed 13:27 UTC; 3 h apart"
+        "note": "waits: tiktok posted 2026-12-29-brk-codex-iphone-app-previews-ar#1 at Wed 17:26 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "posted",
@@ -5319,7 +5319,7 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok posted 2026-12-30-brk-meta-ai-chief-apology-en#1 at Wed 13:27 UTC; 3 h apart"
+        "note": "waits: tiktok posted 2026-12-29-brk-codex-iphone-app-previews-ar#1 at Wed 17:26 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "queued"
@@ -5378,7 +5378,7 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: its other-language version went out Tue 16:28 UTC; 24 h apart"
+        "note": "waits: tiktok posted 2026-12-29-brk-codex-iphone-app-previews-ar#1 at Wed 17:26 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "queued"
@@ -5436,8 +5436,12 @@
         "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued",
-        "note": "waits: tiktok posted 2026-12-30-brk-meta-ai-chief-apology-en#1 at Wed 13:27 UTC; 3 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-30T17:26:24Z",
+        "via": "buffer",
+        "buffer_id": "6b353ec4897ea290669f0001",
+        "url": "https://tiktok.com/@aithisweek/video/7725149758125329685"
       },
       "linkedin": {
         "status": "queued"
@@ -5445,7 +5449,7 @@
     },
     "after": "2026-12-29-brk-codex-iphone-app-previews-en#1",
     "after_minutes": 0,
-    "held": "its other-language version went out Tue 17:26 UTC; 24 h apart"
+    "held": "2026-12-30-brk-meta-ai-chief-apology-en#1 went out Wed 13:27 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-30-brk-meta-ai-chief-apology-en#1",
