@@ -3512,7 +3512,7 @@
           "video_id": "2323490178597845",
           "url": "https://www.facebook.com/reel/2323490178597845"
         },
-        "note": "waits: facebook posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Tue 13:26 UTC; 10 h apart"
+        "note": "waits: facebook posted 2026-12-29-brk-codex-iphone-app-previews-ar#1 at Wed 00:42 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "queued",
@@ -5262,7 +5262,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: Facebook leads with ar: that version is approved and goes first"
+        "note": "waits: the ar version went out on Facebook Wed 00:42 UTC; 24 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -5315,7 +5315,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Tue 13:26 UTC; 10 h apart"
+        "note": "waits: facebook posted 2026-12-29-brk-codex-iphone-app-previews-ar#1 at Wed 00:42 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "queued",
@@ -5362,7 +5362,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Tue 13:26 UTC; 10 h apart"
+        "note": "waits: facebook posted 2026-12-29-brk-codex-iphone-app-previews-ar#1 at Wed 00:42 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "queued",
@@ -5415,8 +5415,13 @@
         "first_comment": "18124687718008623"
       },
       "facebook": {
-        "status": "queued",
-        "note": "waits: facebook posted 2026-12-28-brk-gemini-encryption-safeguards-en#1 at Tue 13:26 UTC; 10 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-30T00:42:30Z",
+        "video_id": "1525409859524280",
+        "url": "https://www.facebook.com/reel/1525409859524280",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
         "status": "queued",
