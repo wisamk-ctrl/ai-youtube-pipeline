@@ -12,9 +12,9 @@ Drew the most:
 - Neel Nanda Quits Google DeepMind (99)
 
 Drew the least:
-- Singapore Charges Megaspeed (19)
 - Mira Lab: Testing Government Agents in Public (16)
 - Abu Dhabi's TAMM Gets GovIQ (8)
+- Meta AI Chief Says He's Sorry (4)
 - OpenAI Puts App Previews on iPhone (2)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
