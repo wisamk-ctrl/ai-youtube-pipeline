@@ -4144,3 +4144,95 @@ clips:
   - brass (the label holder on the shelf only)
   luma: 62.5
   loop_score: 3.11
+- slug: planning-notes-glass-wall
+  key: sticky notes and workflow lines on a glass planning wall
+  says: 'The plan is up on the wall: the steps, the order, and the one that matters most.'
+  topics:
+  - planning work as a team
+  - workflows and processes
+  - redesigning how work gets done
+  - project progress and priorities
+  - office work and AI adoption
+  also:
+  - business team planning with sticky notes on a glass wall
+  - team mapping a workflow on a whiteboard
+  - team redesigning workflows on a whiteboard
+  avoid: A line that needs people in the picture (nobody is there); a line about someone writing, moving or ticking a note;
+    a named company, tool or method; a count of steps or a figure; a line about a screen or an app (this is paper and marker).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/planning-notes-glass-wall.mp4
+  colours:
+  - muted off-white paper
+  - faded teal
+  - grey-blue
+  - pale marker ink
+  - 'amber-gold #D2A03E (one note only)'
+  - dark dusk blue and charcoal room
+  luma: 41.2
+  loop_score: 0.69
+- slug: server-memory-modules
+  key: memory chips on modules standing in their slots
+  says: 'This is the memory: chips on modules, pressed into a server board.'
+  topics:
+  - computer memory and memory chips
+  - memory prices and shortages
+  - server hardware for AI
+  - upgrading or building servers
+  - automated assembly and testing of hardware
+  also:
+  - computer memory chips close-up
+  - computer memory modules close-up
+  - memory chips on a circuit board, macro
+  avoid: A named memory, chip or server maker shown as if this were its product (the hardware is invented); a line about
+    stacked high-bandwidth memory beside an AI chip (these are ordinary plug-in modules); a line about a processor or graphics
+    card (none is seen in focus); a line about a person fitting memory (a machine does it); a capacity, speed or count of
+    modules; a line about a fault or a failed part.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/server-memory-modules.mp4
+  colours:
+  - dark green solder mask
+  - black moulded epoxy and slot plastic
+  - ground steel (the gripper)
+  - '#F6BF55 (the edge contacts of the moving module only)'
+  - blue-grey soft background
+  luma: 53.9
+  loop_score: 0.7
+- slug: warehouse-conveyor-boxes
+  key: cardboard boxes moving on a conveyor in a warehouse
+  says: Everything that is ordered has to move through a place like this, one box after another.
+  topics:
+  - supply chains and deliveries
+  - goods and hardware being shipped or imported
+  - orders moving through a warehouse
+  - automated handling with nobody in the picture
+  - steady volume, one item after another
+  also:
+  - supply chain boxes moving on a conveyor in a warehouse
+  - shipping cartons on a roller conveyor
+  avoid: A line that names what is in the boxes as if it were seen (they are closed and unmarked); a line about shipping
+    containers, ports, lorries or a data centre (none is in the picture); a line about workers or robots (nobody and no
+    robot is seen); a line about a stop, delay or shortage (the line runs steadily); a named company, country or number.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/warehouse-conveyor-boxes.mp4
+  colours:
+  - brown kraft board
+  - worn galvanised steel, dark green-grey rails
+  - '#C9973F brass and amber glass (the lamp only)'
+  - low warm sun, cool fill, dusk through a dock door
+  luma: 54.6
+  loop_score: 3.15
