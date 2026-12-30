@@ -1061,6 +1061,10 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   2.0), but the news watch reads the same posts and a flagged item skips that score. `fetch_people_posts` now passes
   only posts that `ai_filter.is_ai_relevant` calls AI news (English, Arabic, Turkish) and logs how many it left out.
   Test: `test_an_off_topic_post_never_becomes_a_lead`.
+- **2026-12-29, LinkedIn dropped (founder):** pages opened by the Mac task showed their posts, then turned into a 404 within
+  about 13 seconds, even with no script run on them; the same page stayed open for the founder. Probably a block on
+  automated tabs, so it is not worked around. The 8 LinkedIn accounts left the list and the Mac task reads X only.
+  Test: `test_the_settings_list_is_usable_by_the_mac_task`.
 
 ## 2026-12-04: a hand-written episode came out as a slideshow (W49-en)
 - The first W49 script was written in the chat session, not by the pipeline's writer and director, and it leaned on

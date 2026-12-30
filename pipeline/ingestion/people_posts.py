@@ -124,7 +124,7 @@ def stale_problems(store: dict[str, Any], now: datetime, max_age_days: float) ->
         return ["People posts: the store has never been filled (the Mac task has not run)"]
     age = now - datetime.fromisoformat(at)
     if age > timedelta(days=max_age_days):
-        return [f"People posts: last read {age.days} days ago (the Mac task reads LinkedIn and X daily; is the Mac on "
+        return [f"People posts: last read {age.days} days ago (the Mac task reads X daily; is the Mac on "
                 f"and Chrome signed in?)"]
     return []
 

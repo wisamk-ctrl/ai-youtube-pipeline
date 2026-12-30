@@ -91,7 +91,8 @@ ingestion:
   # People worth following (founder 2026-12-03). Neither LinkedIn nor X lets a program read another member's posts
   # for free, so a daily task on the founder's Mac reads these profiles in his Chrome and keeps the posts in the
   # `people-watch` release (pipeline/ingestion/people_posts.py). A post is a lead to verify, never a source: weight
-  # below 1, publisher tier C. To follow someone, add a line here; X accounts also need `handle`.
+  # below 1, publisher tier C. To follow someone, add a line here with their X `handle`. X only: LinkedIn was dropped on
+  # 2026-12-29 (founder), because its pages turn into a 404 when the task opens them.
   people:
     enabled: true
     store_url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/people-watch/people_posts.json
@@ -100,13 +101,8 @@ ingestion:
     batches: 3                # the Mac task reads one batch a day (`people_posts.py today`); an account is read every `batches` days
     quiet_days: 7             # ...and names each account with no post for this long (`quiet_ok: true` on one opts it out)
     accounts:
-      - {name: Giorgio Torre, platform: linkedin, url: "https://www.linkedin.com/in/giorgiotorre1234/", region: gulf}
       # Added 2026-12-04 (founder: "add all 10"), each checked in Chrome that day for followers, posts in the last
       # 30 days, and news rather than opinion or engagement bait. `region: ""` = global: tagged by the names it mentions.
-      - {name: Carrington Malin,   platform: linkedin, url: "https://www.linkedin.com/in/carrington-malin/", region: gulf}    # Gulf AI news daily
-      - {name: Philip Bahoshy,     platform: linkedin, url: "https://www.linkedin.com/in/philipbahoshy/",    region: gulf}    # MAGNiTT: MENA funding data
-      - {name: Jamie Lane,         platform: linkedin, url: "https://www.linkedin.com/in/jamienlane/",       region: gulf}    # FWDstart: MENA startups and VC
-      - {name: Tareq Amin,         platform: linkedin, url: "https://www.linkedin.com/in/tareq-amin/",       region: gulf}    # heads HUMAIN (Saudi); Jordanian
       - {name: Matthew Martin,     platform: x, handle: MattMartin128, url: "https://x.com/MattMartin128",   region: gulf}    # Semafor, Saudi bureau chief
       - {name: Mohammed Sergie,    platform: x, handle: msergie,       url: "https://x.com/msergie",         region: gulf}    # Semafor, Gulf editor
       - {name: Yinka Adegoke,      platform: x, handle: YinkaWrites,   url: "https://x.com/YinkaWrites",     region: africa}  # Semafor, Africa editor
@@ -127,7 +123,6 @@ ingestion:
       - {name: Jeff Bezos, platform: x, handle: JeffBezos, url: "https://x.com/JeffBezos", region: ""}  # Amazon founder; posts Amazon AI news among other topics; 10.2M
       - {name: Andy Jassy, platform: x, handle: ajassy, url: "https://x.com/ajassy", region: ""}  # Amazon CEO, AWS news; 5.8M
       - {name: Omar Sultan AlOlama, platform: x, handle: OmarSAlOlama, url: "https://x.com/OmarSAlOlama", region: gulf, quiet_ok: true}  # UAE Minister of State for AI; posts rarely; 67K
-      - {name: Peng Xiao, platform: linkedin, url: "https://www.linkedin.com/in/reachpeng/", region: gulf}  # G42 Group CEO
       # Expansion to 75 regional + 75 global (founder 2026-12-06). Every handle checked in Chrome that day: followers and
       # posts within ~3 weeks. Read in rotating batches (ingestion.people.batches); off-topic posts are filtered out.
       - {name: Hamdan bin Mohammed, platform: x, handle: HamdanMohammed, url: "https://x.com/HamdanMohammed", region: "gulf"}  # Crown Prince of Dubai; AI and future initiatives
@@ -177,8 +172,6 @@ ingestion:
       - {name: AI in Arabic, platform: x, handle: AI_Arabic1, url: "https://x.com/AI_Arabic1", region: ""}  # Arabic AI tools
       - {name: Arabhardware, platform: x, handle: arabhardware, url: "https://x.com/arabhardware", region: ""}  # Arabic tech
       - {name: Tech Planet, platform: x, handle: planetoftechs, url: "https://x.com/planetoftechs", region: ""}  # Arabic tech and AI
-      - {name: Fadi Ghandour, platform: linkedin, url: "https://www.linkedin.com/in/fadi-ghandour-52353b/", region: levant}  # Wamda founder
-      - {name: Mohamed Aboulnaga, platform: linkedin, url: "https://www.linkedin.com/in/nagaty/", region: egypt}
       - {name: OpenAI, platform: x, handle: OpenAI, url: "https://x.com/OpenAI", region: ""}
       - {name: OpenAI Developers, platform: x, handle: OpenAIDevs, url: "https://x.com/OpenAIDevs", region: ""}
       - {name: Anthropic, platform: x, handle: AnthropicAI, url: "https://x.com/AnthropicAI", region: ""}

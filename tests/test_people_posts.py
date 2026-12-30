@@ -174,7 +174,9 @@ def test_the_settings_list_is_usable_by_the_mac_task():
         assert a["platform"] != "x" or (a.get("handle") and a["url"] == f"https://x.com/{a['handle']}")
     names = [a["name"] for a in p["accounts"]]
     assert len(names) == len(set(names)), "an account is listed twice"
-    assert "Giorgio Torre" in names and len(names) >= 25          # founder 2026-12-04 ten accounts; 2026-12-05 fourteen industry leaders
+    assert len(names) >= 25          # founder 2026-12-04 ten accounts; 2026-12-05 fourteen industry leaders
+    assert not [a["name"] for a in p["accounts"] if a["platform"] == "linkedin"], \
+        "LinkedIn was dropped (founder 2026-12-29): the Mac task no longer reads it, so the account would only look quiet"
 
 
 def test_the_file_runs_alone_on_the_mac():
