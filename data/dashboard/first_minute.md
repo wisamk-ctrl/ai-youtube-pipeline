@@ -4,7 +4,7 @@ Data from YouTube's retention curves for our own episodes, not instructions. Use
 
 | Episode | Edition | Views | Length | 0:15 | 0:30 | 1:00 | First story starts | Watching then |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من | Arabic | 37 | 13:42 | 100% | 78% | 50% | 0:39 | 60% |
+| قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من | Arabic | 48 | 13:42 | 100% | 78% | 50% | 0:39 | 60% |
 | AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج | Arabic | 71 | 23:42 | 99% | 74% | 51% | 4:13 | 44% |
 | AI Data Centers Explained: The Gulf's Gigawatt Build-Out | English | 70 | 18:39 | 104% | 68% | 44% | 3:20 | 46% |
 | لماذا أجّلت أنثروبيك نموذجها القادم؟ | Arabic | 121 | 16:48 | 86% | 69% | 49% | 0:27 | 70% |
