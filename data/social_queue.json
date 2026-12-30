@@ -3503,7 +3503,7 @@
           "media_id": "18122616821005138",
           "url": "https://www.instagram.com/reel/DhdyHiHMgi3/"
         },
-        "note": "waits: instagram posted 2026-12-29-brk-codex-iphone-app-previews-ar#1 at Tue 22:26 UTC; 10 h apart"
+        "note": "waits: instagram posted 2026-12-29-brk-indian-bank-cyber-incidents-ar#1 at Wed 08:30 UTC; 10 h apart"
       },
       "facebook": {
         "status": "queued",
@@ -5199,7 +5199,7 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: Instagram leads with ar: that version is approved and goes first"
+        "note": "waits: the ar version went out on Instagram Wed 08:30 UTC; 24 h apart"
       },
       "facebook": {
         "status": "queued",
@@ -5311,7 +5311,7 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: instagram posted 2026-12-29-brk-codex-iphone-app-previews-ar#1 at Tue 22:26 UTC; 10 h apart"
+        "note": "waits: instagram posted 2026-12-29-brk-indian-bank-cyber-incidents-ar#1 at Wed 08:30 UTC; 10 h apart"
       },
       "facebook": {
         "status": "queued",
@@ -5357,8 +5357,15 @@
         "status": "queued"
       },
       "instagram": {
-        "status": "queued",
-        "note": "waits: instagram posted 2026-12-29-brk-codex-iphone-app-previews-ar#1 at Tue 22:26 UTC; 10 h apart"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-30T08:30:03Z",
+        "media_id": "17973196419236403",
+        "url": "https://www.instagram.com/reel/DhkOlZvIzqU/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18083919989441655"
       },
       "facebook": {
         "status": "queued",
