@@ -4047,3 +4047,100 @@ clips:
   - cool window light, warm work lamp
   luma: 64.7
   loop_score: 1.46
+- slug: call-centre-headset
+  key: customer service headset on a call centre desk
+  says: 'A call comes in at an empty desk: the amber lamp pulses beside the hanging headset and the screen changes to an
+    incoming-call card.'
+  topics:
+  - customer service and support
+  - call centres and AI
+  - phone agents and voice assistants
+  - jobs that AI may change
+  - incoming calls and waiting customers
+  also:
+  - customer service agent with a headset
+  - customer service agents with headsets
+  - customer care agents with headsets in a call centre
+  avoid: A line that says an agent is seen talking, answering or typing (nobody is in the picture, and the call is not picked
+    up); a named headset, phone or software maker shown as if this were its product (all of it is invented); a line about
+    a busy or crowded call centre (the floor is empty); a line about a number, a waiting time or a score on the wall board
+    (it shows one plain, dim line).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/call-centre-headset.mp4
+  colours:
+  - charcoal plastic, dark leatherette raked by a warm key
+  - brushed steel
+  - dark wood desk
+  - dim blue-grey office, dull teal call card
+  - amber-gold (the lamp only)
+  luma: 31.4
+  loop_score: 0.54
+- slug: contract-clause-highlighter
+  key: contract clause highlighted with a marker pen
+  says: One clause in this contract is the one that matters.
+  topics:
+  - contract terms and small print
+  - legal wording that can be read two ways
+  - AI supplier and licence agreements
+  - terms of service
+  - legal review of documents
+  - liability and data clauses
+  also:
+  - highlighted wording in a printed contract
+  - marked-up contract pages in a binder clip
+  - uncapped highlighter pen on a legal document
+  avoid: A line about a person writing, highlighting, reading or signing (nobody is in the picture and the marker lies still);
+    a circled date, a renewal date or any date (none is shown); tracked changes or an edited draft on a screen (this is
+    ink on paper); a red pen as the subject (there are only two short red lines); a named law, company or contract, or what
+    the clause says (no word can be read); a signature or a seal.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/contract-clause-highlighter.mp4
+  colours:
+  - cream paper, black print
+  - amber gold (the highlighter ink and the felt it came from, nothing else)
+  - dark green-grey marker, black clip
+  - low warm sun in soft bars, dark brown and navy office behind
+  - two short red pen lines
+  luma: 103.5
+  loop_score: 0.74
+- slug: hospital-records-shelves
+  key: archived patient files on shelves in a records room
+  says: Years of patient files stand packed on rolling shelves in a hospital's records room, with nobody there.
+  topics:
+  - patient records and medical archives
+  - health data and privacy
+  - digitising paper medical records
+  - training AI on medical data
+  - hospital administration
+  also:
+  - patient record folders on hospital shelves
+  - colour-coded medical folders on shelving, close-up
+  - old paper medical records archive
+  avoid: A line about a doctor, nurse or patient, or anyone reading or taking a file (nobody is in the picture); a line
+    about a screen, a computer, a server or a backup (none is seen); a line about a leak or a theft (nothing is removed);
+    a line that says whose files these are or what is in them (no label can be read); a named hospital or health authority
+    shown as if this were its archive.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/hospital-records-shelves.mp4
+  colours:
+  - warm grey shelf enamel, rubbed at the edges
+  - manila and grey card with faded slate, brick, teal, green and brown colour blocks
+  - blue-green clinic wall and door, cool corridor light
+  - brass (the label holder on the shelf only)
+  luma: 62.5
+  loop_score: 3.11
