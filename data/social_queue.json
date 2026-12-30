@@ -5519,5 +5519,50 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-30-brk-anthropic-spacex-claude-en#1",
+    "week": "2026-12-30-brk-anthropic-spacex-claude-en",
+    "lang": "en",
+    "file": "2026-12-30-brk-anthropic-spacex-claude-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-30-brk-anthropic-spacex-claude-en/2026-12-30-brk-anthropic-spacex-claude-en-short-01.mp4",
+    "title": "Anthropic Cuts SpaceX Off Claude",
+    "due": "2026-12-30T20:56:10Z",
+    "question": "Would your company rely on one AI supplier: yes or no?",
+    "answer": "Our pick: no, because SpaceX engineers reportedly lost Claude access more than once.",
+    "variant": "A",
+    "cover": "2026-12-30-brk-anthropic-spacex-claude-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-30-brk-anthropic-spacex-claude-en/2026-12-30-brk-anthropic-spacex-claude-en-short-01-cover.png",
+    "cover_jpg": "2026-12-30-brk-anthropic-spacex-claude-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-30-brk-anthropic-spacex-claude-en/2026-12-30-brk-anthropic-spacex-claude-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your company rely on one AI supplier: yes or no? Answer in the comments.\n\nAnthropic Cuts SpaceX Off Claude\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #Anthropic #SpaceX #Grok",
+      "instagram": "Would your company rely on one AI supplier: yes or no? Answer in the comments.\n\nAnthropic Cuts SpaceX Off Claude\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Anthropic #SpaceX #Grok #UAE #SaudiArabia",
+      "facebook": "Would your company rely on one AI supplier: yes or no? Answer in the comments.\n\nAnthropic Cuts SpaceX Off Claude\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Anthropic #SpaceX #Grok",
+      "tiktok": "Would your company rely on one AI supplier: yes or no? Answer in the comments.\n\nAnthropic Cuts SpaceX Off Claude\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Anthropic #SpaceX #Grok #AI #CyberSecurity",
+      "linkedin": "Anthropic has reportedly cut SpaceX engineers off from Claude.\n\nThe New York Times reports that SpaceX spent more than a year using Anthropic's models to improve its own Grok chatbot, a practice known as distillation. Anthropic prohibits customers from training competing systems on its models without permission. SpaceX reportedly shut down projects involving hundreds of workers, and Anthropic has yet to comment publicly.\n\nFor Gulf businesses building on outside AI models, the story raises a practical question: how much of your work depends on one supplier's terms?\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued",
+        "note": "waits: instagram posts between 5:00 and 19:00 UTC"
+      },
+      "facebook": {
+        "status": "queued",
+        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+      },
+      "tiktok": {
+        "status": "queued",
+        "note": "waits: tiktok slot Thu 13:00 UTC"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-30-brk-meta-ai-chief-apology-en#1 went out Wed 13:27 UTC; one clip per 20 h"
   }
 ]
