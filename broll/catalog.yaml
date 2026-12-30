@@ -3810,3 +3810,99 @@ clips:
   - green-black desk, grey-green shelving, kraft boxes
   luma: 84.0
   loop_score: 0.63
+- slug: office-tower-night
+  key: glass office tower at night, lights switching off floor by floor
+  says: Floor by floor, the lights went out.
+  topics:
+  - companies cutting staff and layoffs
+  - offices emptying
+  - AI changing office jobs
+  - remote work and empty offices
+  - a company switching a service off
+  - cost cutting
+  also:
+  - office lights turning off at night
+  - empty office seen through glass windows at night
+  - last lit office in a dark tower
+  avoid: A named company, city or building shown as if this were its office (the tower and the city are invented); a line
+    about a power cut, a fire or a break-in (the lights are switched off room by room and come back on); a line about people
+    at work, meetings or staff walking out (nobody is seen); a line about growth or hiring over the dark half of the clip;
+    a line about homes or flats; a count of jobs, floors or companies; a line set in daylight.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/office-tower-night.mp4
+  colours:
+  - blue-grey anodised aluminium and panels, dusk mirrored in the glass
+  - dark slate-blue dusk sky
+  - warm office light on off-white walls, one dark green wall
+  - brass (the floor lamp in the last lit room only)
+  luma: 49.6
+  loop_score: 1.37
+- slug: policy-document-stack
+  key: stack of policy documents and compliance reports on an office desk
+  says: There is a lot of written policy here, and it is still waiting on the desk.
+  topics:
+  - company AI policies
+  - AI regulation and new rules
+  - compliance reports and audits
+  - drafts waiting for approval
+  - paperwork and documentation duties
+  also:
+  - tall pile of paperwork on a desk
+  - stack of printed reports with binder clips
+  - paper documents under a brass paperweight
+  avoid: A line about a person reading, writing, signing or approving (nobody is in the picture and nothing is written or
+    stamped); a named law, regulator or company shown as if these were its papers (no word can be read); a count of documents
+    or pages; a line that says the documents are secret or locked away; a line about software or digital files only.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/policy-document-stack.mp4
+  colours:
+  - off-white and cream paper edges
+  - low warm sun in bars, cool window fill
+  - dark navy and black comb bindings, rust report covers, a manila folder
+  - brass (the paperweight only)
+  - dark-stained oak desk, dark binders behind
+  luma: 55.8
+  loop_score: 1.03
+- slug: water-pipe-valve
+  key: industrial water pipes and valves, plant pipeline valve
+  says: Behind every data centre there is a water supply, and somebody decides how far it is open.
+  topics:
+  - the water that data centres and power plants use
+  - industrial plants and utilities
+  - a supply being opened, limited or shut
+  - pressure building up or easing off
+  - controls and limits on a flow
+  also:
+  - motor driven gate valve opening and closing
+  - valve handwheel turned by a chain drive
+  - pressure gauge needle rising on a water pipe
+  - pump room with pipes and valves
+  avoid: A line about a leak, a burst or a fault (everything runs normally); a line about oil, gas or steam (this is a cold
+    water main); a line about a person or an operator (nobody is seen; a motor turns the valve); a line that says the supply
+    stays open or stays shut (it opens and closes again in every loop); a named utility, plant, country or maker; a pressure
+    or water figure.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/water-pipe-valve.mp4
+  colours:
+  - grey-blue enamel on cast iron, lightly chipped
+  - deep green water main
+  - black handwheel worn to bare iron, oiled steel chain
+  - '#D6A556 (the brass stem nut only)'
+  - cool window light, warm work lamp
+  luma: 64.7
+  loop_score: 1.46
