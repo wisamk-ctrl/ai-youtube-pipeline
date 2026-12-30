@@ -105,6 +105,8 @@ Review 2026-12-15: the strongest channel. 6,394 impressions in 28 days, 21 comme
 Episode posts lead (744 and 684 impressions). Its numbers go in the sponsor media kit; no ads here (organic already
 reaches the right people).
 
+Shorts go out 09:00-23:00 Gulf only (founder 2026-12-30, `per_platform.linkedin.hours_utc`), 20 h apart.
+
 ## Facebook and LinkedIn (captions)
 
 Unchanged. Captions name and link the episode; LinkedIn keeps its own three tags.

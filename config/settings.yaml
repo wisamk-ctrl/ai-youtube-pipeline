@@ -921,6 +921,9 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
       min_gap_hours: 10       # two Reels a day at most (today's Arabic, yesterday's English); was the shared 20 h
       hours_utc: [5, 19]      # 09:00-23:00 Gulf only (founder 2026-12-30: one had gone out at 02:26); two still fit, 10 h apart
     facebook: *meta_lead
+    linkedin:
+      hours_utc: [5, 19]      # 09:00-23:00 Gulf only (founder 2026-12-30, "LinkedIn too")
+      min_gap_hours: 20       # the shared gap counts from YouTube, so a night post held to 09:00 could land 12 h from the next
     tiktok:
       more: {en: "", ar: ""}  # no "Full episode on YouTube" line: launch posts with it drew 0-2 views; the link stays in the bio
       hashtags_en: ["#AI", "#CyberSecurity", "#UAE", "#Dubai"]   # the Short's own company tag comes first (5 max)
