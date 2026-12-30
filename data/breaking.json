@@ -1135,6 +1135,12 @@
    "at": "2026-12-30T18:48+00:00",
    "title": "SpaceX covertly trained Grok on Anthropic’s AI, report says; its own terms ban using Grok that way",
    "skipped": true
+  },
+  "spacex reportedly used anthropic s ai models to train grok": {
+   "at": "2026-12-30T20:48+00:00",
+   "title": "SpaceX Reportedly Used Anthropic's AI Models To Train Grok",
+   "week": "2026-12-30-brk-anthropic-spacex-claude-en",
+   "twin_skipped": true
   }
  }
 }

@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-30 20:48 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Anthropic has cut SpaceX engineers off Claude, a report says.  ← Engadget (bc499828f5), Hindustan Times (c7ba79e2eb)
+- (2) For over a year, SpaceX used Anthropic's models on Grok, the Times reports.  ← Engadget (bc499828f5)
+- (3) Gulf teams, note the rule: Anthropic bans training rival AI without permission.  ← Engadget (bc499828f5)
+- (4) Some engineers reportedly used personal accounts to dodge an earlier block.  ← Engadget (bc499828f5)
+- (5) SpaceX reportedly shut down projects involving hundreds of workers.  ← Engadget (bc499828f5)
+- (6) Anthropic has yet to comment publicly.  ← Engadget (bc499828f5)
+- (7) Would your company rely on one AI supplier: yes or no?  ← regional line, no facts

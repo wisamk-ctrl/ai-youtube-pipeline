@@ -1,0 +1,23 @@
+title: Anthropic Cuts SpaceX Off Claude
+end_text: More on this in Sunday's episode
+question: 'Would your company rely on one AI supplier: yes or no?'
+answer: 'Our pick: no, because SpaceX engineers reportedly lost Claude access more
+  than once.'
+hashtags:
+- '#Anthropic'
+- '#SpaceX'
+- '#Grok'
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: 'Anthropic has reportedly cut SpaceX engineers off from Claude.
+
+
+  The New York Times reports that SpaceX spent more than a year using Anthropic''s
+  models to improve its own Grok chatbot, a practice known as distillation. Anthropic
+  prohibits customers from training competing systems on its models without permission.
+  SpaceX reportedly shut down projects involving hundreds of workers, and Anthropic
+  has yet to comment publicly.
+
+
+  For Gulf businesses building on outside AI models, the story raises a practical
+  question: how much of your work depends on one supplier''s terms?'
+drafted: automatically
