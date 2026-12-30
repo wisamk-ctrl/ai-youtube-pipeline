@@ -14,7 +14,7 @@ Drew the most:
 Drew the least:
 - Mira Lab: Testing Government Agents in Public (16)
 - Abu Dhabi's TAMM Gets GovIQ (8)
-- Meta AI Chief Says He's Sorry (6)
+- Meta AI Chief Says He's Sorry (5)
 - OpenAI Puts App Previews on iPhone (2)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
