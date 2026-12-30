@@ -2,7 +2,8 @@
 
 The show's own clips, made entirely in code (an HTML page drawn with Canvas 2D, SVG or WebGL, rendered frame by
 frame by headless Chromium and ffmpeg), plus the earlier HeyGen clips. Every future video (weekly episodes,
-explainers, breaking Shorts) can use them. No AI image or video service, no stock footage, no downloaded pictures.
+explainers, breaking Shorts) can use them. No stock footage, no downloaded pictures. AI-generated clips are allowed only
+one by one, when the founder has seen the clip and said yes (founder 2026-12-30; the first seven are `origin: ltx`).
 
 - `broll/<slug>/`: one clip's source: `clip.html`, any extra `.js`, `meta.json` (its maker's notes) and
   `package.json` (the npm packages the page loads from its own `node_modules`; never commit `node_modules`).
@@ -12,6 +13,11 @@ explainers, breaking Shorts) can use them. No AI image or video service, no stoc
 - `broll3d/<slug>/scene.py`: the production clips (v3), Blender scenes rendered with Cycles on GitHub in parallel
   chunks (`.github/workflows/broll-blender.yml`); masters on `broll-v3`, `origin: blender` in the catalogue. See
   `broll3d/README.md`.
+- AI-generated clips (`origin: ltx`): made with LTX-2.3, an open model, on a rented GPU; masters on `broll-ltx`,
+  1280x720, 24 fps, 15 s, no sound, not loops. Each sits beside the Blender clip of the same subject and has its own
+  key, so a script that names the Blender clip still gets it. Softer than the 4K clips, so prefer a Blender clip for a
+  long full-screen shot. A new one is watched start to end first: no people, readable text, logos or misshapen objects.
+  Uploads to YouTube, Instagram, Facebook and TikTok already carry the platform's AI label.
 - Masters are GitHub release assets, never git: `broll-v2` (3840x2160), `broll-v1` (1920x1080 first pass),
   `broll-heygen` (our copies of the HeyGen clips). The repository is public, so they are public files.
 

@@ -40,7 +40,7 @@ def test_the_real_catalogue_is_valid_and_the_library_is_generated_from_it():
     entries = cat.load()
     assert cat.problems(entries) == []
     assert LIBRARY_TEXT() == cat.library_text(entries), "run python scripts/broll_catalog.py"
-    assert {"code", "heygen"} <= {e["origin"] for e in entries} <= {"code", "heygen", "blender"}
+    assert {"code", "heygen"} <= {e["origin"] for e in entries} <= {"code", "heygen", "blender", "ltx"}
     for e in entries:
         if e["origin"] == "code":
             assert (ROOT / "broll" / e["slug"] / "clip.html").exists()
@@ -340,7 +340,7 @@ def test_retired_clips_stay_in_the_catalogue_and_leave_the_library():
     entries = cat.load()
     assert all(e.get("retired") for e in entries if e["origin"] in ("code", "heygen"))
     lib = cat.library(entries)
-    assert lib and all(e["origin"] == "blender" for e in entries if e["key"] in lib)
+    assert lib and all(e["origin"] in ("blender", "ltx") for e in entries if e["key"] in lib)
     assert cat.library([{"key": "a", "url": "u", "retired": True}, {"key": "b", "url": "v"}]) == {"b": "v"}
 
 
@@ -365,3 +365,21 @@ def test_a_library_clip_listed_in_visuals_yaml_is_named_as_ours_at_every_use(tmp
     shots = [stock(key, 0), stock(key, 2), stock("a clip from elsewhere", 4)]
     _build(tmp_path, monkeypatch, shots, LIB[:1])
     assert [s.notes[0] for s in shots] == [f"our own library clip «{key}»"] * 2 + ["our own generated clip"]
+
+
+LTX_BESIDE = {"container-yard-aerial": "automated-port", "desert-data-halls-flyin": "gigawatt-campus",
+              "desert-road-mirage-lake": "desert-mirage", "solar-farm-sunrise-dust": "solar-power-ai",
+              "gulf-waterfront-dusk": "uae-skyline-dusk", "dhows-gulf-evening": "qatar-bay-night",
+              "warehouse-robot-arms": "agent-robot-cell"}
+
+
+def test_the_ai_generated_clips_join_the_library_and_leave_the_blender_ones_in_place():
+    """Founder 2026-12-30: seven clips made with LTX-2.3 added beside the Blender clip of the same subject. A script that
+    names either clip by its key gets that clip, so no script written before then changes its picture."""
+    entries = {e["slug"]: e for e in cat.load()}
+    lib = list(cat.library(cat.load()).items())
+    assert {s for s, e in entries.items() if e["origin"] == "ltx"} == set(LTX_BESIDE)
+    for new, old in LTX_BESIDE.items():
+        assert "/broll-ltx/" in entries[new]["url"] and "/broll-v3/" in entries[old]["url"]
+        for slug in (new, old):
+            assert visual_assets.library_pick(entries[slug]["key"], lib)[1] == entries[slug]["url"]
