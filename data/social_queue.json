@@ -3521,7 +3521,7 @@
           "buffer_id": "6b2e996f73b72b98a4be0302",
           "url": "https://tiktok.com/@aithisweek/video/7723279104719506696"
         },
-        "note": "waits: tiktok posts between 13:00 and 19:00 UTC"
+        "note": "waits: tiktok posted 2026-12-30-brk-meta-ai-chief-apology-en#1 at Wed 13:27 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "posted",
@@ -4288,7 +4288,7 @@
     },
     "after": "2026-12-12-brk-oracle-ai-spending-openai-en#1",
     "after_minutes": 0,
-    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
+    "held": "2026-12-30-brk-meta-ai-chief-apology-en#1 went out Wed 13:27 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-12-brk-copilot-data-deadline-ar#1",
@@ -4336,7 +4336,7 @@
     },
     "after": "2026-12-12-brk-copilot-data-deadline-en#1",
     "after_minutes": 0,
-    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
+    "held": "2026-12-30-brk-meta-ai-chief-apology-en#1 went out Wed 13:27 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-13-brk-ai-safety-insiders-lawmakers-ar#1",
@@ -4384,7 +4384,7 @@
     },
     "after": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",
     "after_minutes": 0,
-    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
+    "held": "2026-12-30-brk-meta-ai-chief-apology-en#1 went out Wed 13:27 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-16-brk-google-gemini-titanium-en#1",
@@ -5032,7 +5032,7 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
+    "held": "2026-12-30-brk-meta-ai-chief-apology-en#1 went out Wed 13:27 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-28-brk-gemini-encryption-safeguards-en#1",
@@ -5093,7 +5093,7 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
+    "held": "2026-12-30-brk-meta-ai-chief-apology-en#1 went out Wed 13:27 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-28-brk-megaspeed-nvidia-charges-en#1",
@@ -5217,7 +5217,7 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
+    "held": "2026-12-30-brk-meta-ai-chief-apology-en#1 went out Wed 13:27 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-29-brk-codex-iphone-app-previews-en#1",
@@ -5319,7 +5319,7 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok slot Wed 13:00 UTC"
+        "note": "waits: tiktok posted 2026-12-30-brk-meta-ai-chief-apology-en#1 at Wed 13:27 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "queued"
@@ -5327,7 +5327,7 @@
     },
     "after": "2026-12-28-brk-gemini-encryption-safeguards-en#1",
     "after_minutes": 0,
-    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
+    "held": "2026-12-30-brk-meta-ai-chief-apology-en#1 went out Wed 13:27 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-29-brk-indian-bank-cyber-incidents-ar#1",
@@ -5378,7 +5378,7 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok slot Wed 13:00 UTC"
+        "note": "waits: its other-language version went out Tue 16:28 UTC; 24 h apart"
       },
       "linkedin": {
         "status": "queued"
@@ -5386,7 +5386,7 @@
     },
     "after": "2026-12-29-brk-indian-bank-cyber-incidents-en#1",
     "after_minutes": 0,
-    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
+    "held": "2026-12-30-brk-meta-ai-chief-apology-en#1 went out Wed 13:27 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-29-brk-codex-iphone-app-previews-ar#1",
@@ -5437,7 +5437,7 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok slot Wed 13:00 UTC"
+        "note": "waits: tiktok posted 2026-12-30-brk-meta-ai-chief-apology-en#1 at Wed 13:27 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "queued"
@@ -5445,7 +5445,7 @@
     },
     "after": "2026-12-29-brk-codex-iphone-app-previews-en#1",
     "after_minutes": 0,
-    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
+    "held": "its other-language version went out Tue 17:26 UTC; 24 h apart"
   },
   {
     "id": "2026-12-30-brk-meta-ai-chief-apology-en#1",
@@ -5472,7 +5472,16 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-30T13:27:06Z",
+        "url": "https://youtube.com/shorts/HiKaER4GrDg",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "Ugy3a41TPjiVrLnFLEl4AaABAg"
       },
       "instagram": {
         "status": "queued",
@@ -5483,13 +5492,21 @@
         "note": "waits: Facebook leads with ar: waits for that version until Wed 18:59 UTC"
       },
       "tiktok": {
-        "status": "queued",
-        "note": "waits: tiktok slot Wed 13:00 UTC"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-30T13:27:06Z",
+        "via": "buffer",
+        "buffer_id": "6b3506b52d966fc1e39f64d6",
+        "url": "https://tiktok.com/@aithisweek/video/7725088141840764180"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-30T13:27:06Z",
+        "post": "urn:li:ugcPost:7544031903830671360",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544031903830671360",
+        "cover": "set"
       }
-    },
-    "held": "2026-12-29-brk-codex-iphone-app-previews-en#1 went out Tue 17:26 UTC; one clip per 20 h"
+    }
   }
 ]
