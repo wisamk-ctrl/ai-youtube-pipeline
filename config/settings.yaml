@@ -919,6 +919,7 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
       lead_wait_hours: 12     # an English breaking Short waits at most this long for its Arabic twin's `post`, then goes alone
       own_spacing: true       # Arabic can go out here while the shared 24 h twin gap still holds it elsewhere
       min_gap_hours: 10       # two Reels a day at most (today's Arabic, yesterday's English); was the shared 20 h
+      hours_utc: [5, 19]      # 09:00-23:00 Gulf only (founder 2026-12-30: one had gone out at 02:26); two still fit, 10 h apart
     facebook: *meta_lead
     tiktok:
       more: {en: "", ar: ""}  # no "Full episode on YouTube" line: launch posts with it drew 0-2 views; the link stays in the bio

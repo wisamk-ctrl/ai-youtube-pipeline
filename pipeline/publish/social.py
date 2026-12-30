@@ -1183,8 +1183,9 @@ def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: d
                   s: dict[str, Any]) -> tuple[str, str]:
     """A platform's own rules (social.per_platform.<p>) for one clip: ("skip", why), ("wait", why) or ("", "").
     topics + topics_until: while the tests run, only those topics go there; hour_utc: not before that hour on or
-    after the clip's due day; until_hour_utc: with it, only between the two hours on any day; min_gap_hours: that far
-    after the platform's last post; own_spacing: the shared gap does not apply there, so the story's other language is
+    after the clip's due day; until_hour_utc: with it, only between the two hours on any day; hours_utc: only between
+    these two hours, and a clip due inside them goes the same day; min_gap_hours: that far after the platform's last
+    post; own_spacing: the shared gap does not apply there, so the story's other language is
     kept twin_gap_hours apart here; max_per_24h: at most that many uploads in any 24 h, the episodes of
     data/releases.json included."""
     pp = (s.get("per_platform") or {}).get(p) or {}
@@ -1204,6 +1205,10 @@ def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: d
             return "wait", f"{p} slot {slot:%a %H:%M} UTC"
         if pp.get("until_hour_utc") is not None and not int(pp["hour_utc"]) <= now.hour < int(pp["until_hour_utc"]):
             return "wait", f"{p} posts between {pp['hour_utc']}:00 and {pp['until_hour_utc']}:00 UTC"
+    if pp.get("hours_utc"):
+        start, end = (int(h) for h in pp["hours_utc"])
+        if not start <= now.hour < end:
+            return "wait", f"{p} posts between {start}:00 and {end}:00 UTC"
     if pp.get("lead_lang"):
         held = lead_rule(e, p, pp, queue, now, s)
         if held:
