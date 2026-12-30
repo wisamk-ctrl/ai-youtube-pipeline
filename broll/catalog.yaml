@@ -2,6 +2,7 @@
 # origin code: made in code (sources in broll/<slug>/, masters on the broll-v2 (4K) and broll-v1 (1080p) releases).
 # origin heygen: generated with HeyGen earlier; our copy goes on the broll-heygen release, the HeyGen link stays as
 # source_url. origin blender: rendered in Blender Cycles (sources in broll3d/<slug>/scene.py, masters on broll-v3).
+# origin ltx: AI-generated with the open LTX-2.3 model (founder 2026-12-30), 1280x720, masters on broll-ltx; no source kept.
 # `url` is the best master we hold a link to (4K when there is one); `url_1080` the 1080p first pass.
 # A clip with no url yet (master not uploaded) is listed but not offered to the pipeline.
 # key: what is SEEN, plainly (the director and the Short drafts ask for clips by key; keys are unique).
@@ -930,6 +931,27 @@ clips:
   ground: violet
   luma: 95.5
   retired: true
+- slug: desert-data-halls-flyin
+  key: drone fly-in over desert data halls, rooftop fans and rising vapour
+  says: 'AI capacity as a physical place: long data halls in the dunes, rows of rooftop cooling fans, vapour in the evening
+    air and pylons on the horizon.'
+  topics:
+  - gulf data centres
+  - gigawatt
+  - ai power demand
+  - cooling
+  - compute campus
+  - ai infrastructure
+  - sovereign compute
+  avoid: Lines about chips, models or software alone; any named real site where an accurate picture of that site is expected;
+    lines about solar power (no panels are clearly seen).
+  origin: ltx
+  width: 1280
+  height: 720
+  seconds: 15.0
+  loop: false
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-ltx/desert-data-halls-flyin.mp4
+  luma: 93.2
 - slug: gigawatt-campus
   key: aerial desert AI data-centre campus at golden hour, pylons, solar
   says: 'AI capacity is now measured in power: high-voltage lines cross the dunes into a substation and on into the data
@@ -1448,6 +1470,25 @@ clips:
   ground: violet
   luma: 51.8
   retired: true
+- slug: container-yard-aerial
+  key: aerial over stacked shipping containers, quay cranes and harbour boats
+  says: 'Trade and supply chains at full scale: rows of containers, cranes on the quay and boats crossing the harbour.'
+  topics:
+  - trade
+  - logistics
+  - supply chains
+  - port automation
+  - tariffs and export controls
+  - Gulf economy
+  avoid: Lines naming a real port, operator or shipping line; lines about a ship being loaded (no cargo ship is in the frame);
+    lines about driverless vehicles (trucks look ordinary).
+  origin: ltx
+  width: 1280
+  height: 720
+  seconds: 15.0
+  loop: false
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-ltx/container-yard-aerial.mp4
+  luma: 73.4
 - slug: automated-port
   key: automated container port at dusk, cranes and driverless carriers
   says: 'Gulf trade runs on automated terminals: cranes and driverless straddle carriers move boxes with few people on the
@@ -1573,6 +1614,27 @@ clips:
   - warm white 2700-3300K
   - 'blue-hour sky #0B1A4A-#283A5E'
   luma: 52.7
+- slug: warehouse-robot-arms
+  key: warehouse robot arms lift boxes along a conveyor line
+  says: 'Automation doing real, repetitive work: robot arms pick a box, lift it and set it down along a conveyor in a busy
+    warehouse.'
+  topics:
+  - AI agents
+  - automation
+  - robotics
+  - warehouse and logistics
+  - manufacturing
+  - physical AI
+  - multi-step tasks
+  avoid: Lines about humanoid robots, robots replacing named workers or jobs, chatbots or screens, or specific companies
+    or products.
+  origin: ltx
+  width: 1280
+  height: 720
+  seconds: 15.0
+  loop: false
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-ltx/warehouse-robot-arms.mp4
+  luma: 88.1
 - slug: agent-robot-cell
   key: three robot arms pick, inspect and place parcels
   says: 'AI agents in the physical world already run real, repetitive multi-step tasks end to end: pick an item, check it,
@@ -1607,6 +1669,25 @@ clips:
   - 'violet/indigo haze #3A2F78 / #6D4BE0'
   - 'indigo #0B0A24'
   luma: 56.8
+- slug: desert-road-mirage-lake
+  key: empty desert road toward a mirage lake and a reflected distant city
+  says: 'The road ahead seems to end in water with a city on its shore: a mirage, seen as clearly as a fluent AI answer
+    that is not true.'
+  topics:
+  - AI hallucinations
+  - why AI makes things up
+  - fluent but false answers
+  - trust and verification
+  - fact-checking AI output
+  avoid: Lines about real cities, specific roads or countries, or travel; lines claiming the city is real; data-centre,
+    chip or company lines.
+  origin: ltx
+  width: 1280
+  height: 720
+  seconds: 15.0
+  loop: false
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-ltx/desert-road-mirage-lake.mp4
+  luma: 106.9
 - slug: desert-mirage
   key: low glide down desert highway into a shimmering mirage
   says: 'What looks like water and a city on the road ahead is a heat mirage: the eye confidently sees something that is
@@ -1788,6 +1869,26 @@ clips:
   - warm white 3000-3500K
   luma: 103.4
   loop_score: 1.2
+- slug: dhows-gulf-evening
+  key: wooden dhows at their moorings, city lights across the evening bay
+  says: 'Heritage and the modern Gulf in one frame: wooden dhows rock at their moorings while city towers light up across
+    the water.'
+  topics:
+  - Qatar
+  - Gulf states
+  - Middle East AI ambitions
+  - national AI strategy
+  - investment in the Gulf
+  - heritage and modernisation
+  avoid: Lines naming a specific building, company or landmark (the towers are invented); lines about deserts, oil fields,
+    data centres or chips.
+  origin: ltx
+  width: 1280
+  height: 720
+  seconds: 15.0
+  loop: false
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-ltx/dhows-gulf-evening.mp4
+  luma: 62.2
 - slug: qatar-bay-night
   key: lantern-lit dhows moored before a Gulf skyline at night
   says: 'The Gulf at night: heritage and the modern city in one frame. Traditional wooden dhows with lanterns rock gently
@@ -1887,6 +1988,26 @@ clips:
   - '#D9B13B (gold LED on the presiding microphone)'
   - warm white 3000K (cove and downlights)
   luma: 70.3
+- slug: solar-farm-sunrise-dust
+  key: low flight over desert solar panels, sun glint and blowing dust
+  says: 'The energy behind AI at desert scale: rows of solar panels catch a low sun while wind lifts dust between them,
+    a power line running to the horizon.'
+  topics:
+  - energy for AI
+  - solar power
+  - renewables for data centres
+  - power grid and transmission
+  - electricity demand of AI
+  - Gulf gigawatt build-out
+  avoid: Lines about a specific named plant, company or country; lines about chips, models or people at work; nuclear or
+    gas power.
+  origin: ltx
+  width: 1280
+  height: 720
+  seconds: 15.0
+  loop: false
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-ltx/solar-farm-sunrise-dust.mp4
+  luma: 102.0
 - slug: solar-power-ai
   key: low drone pass over desert solar trackers, power line, data-centre horizon
   says: 'The energy for AI is being built at gigawatt scale in the Gulf desert: endless solar tracker rows feed a high-voltage
@@ -2126,6 +2247,26 @@ clips:
   - '#0B0A2A (world)'
   - cool white pendant spots, warm white grazing spots
   luma: 38.8
+- slug: gulf-waterfront-dusk
+  key: Gulf waterfront towers under pink clouds, palms and boats
+  says: 'A Gulf city as evening falls: lit towers under pink clouds, a palm-lined waterfront and small boats on the water.
+    A neutral establishing shot for a Gulf story.'
+  topics:
+  - UAE
+  - Gulf tech hub
+  - national AI strategy
+  - investment in the Gulf
+  - smart cities
+  - MENA tech ecosystem
+  avoid: Lines naming a specific building, company headquarters or city district (the towers are invented, not landmarks);
+    lines about deserts, oil or data centres.
+  origin: ltx
+  width: 1280
+  height: 720
+  seconds: 15.0
+  loop: false
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-ltx/gulf-waterfront-dusk.mp4
+  luma: 72.3
 - slug: uae-skyline-dusk
   key: Drone over a Gulf corniche at blue hour
   says: 'Blue-hour drone footage of a Gulf waterfront: the corniche with palms and lamps runs from a heritage quarter (wind
