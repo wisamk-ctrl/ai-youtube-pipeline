@@ -85,7 +85,7 @@ one clip a day (two from 26 Dec: the 10 h gap below), the two languages a day ap
 
 Arabic first, English kept (founder 2026-12-26; also under Facebook): the Arabic version goes out here first and the
 English one 24 h after it; an English breaking Short waits at most 12 h for its Arabic twin's `post`, then goes alone.
-Meta keeps its own 10 h gap. Evidence: Instagram Arabic Reels 99-128 views vs English mostly 10-55; Facebook before 13
+Meta keeps its own 10 h gap and posts 09:00-23:00 Gulf only (founder 2026-12-30, `hours_utc`). Evidence: Instagram Arabic Reels 99-128 views vs English mostly 10-55; Facebook before 13
 Dec, Arabic median about 48 vs English about 21. Enforced by `per_platform.{instagram,facebook}.lead_lang`.
 
 ## Facebook
@@ -96,7 +96,7 @@ views in 28 days; Stars: 500 followers for 30 days; Subscriptions: 5,000); there
 
 Arabic first, English kept (founder 2026-12-26; also under Instagram): the Arabic version goes out here first and the
 English one 24 h after it; an English breaking Short waits at most 12 h for its Arabic twin's `post`, then goes alone.
-Meta keeps its own 10 h gap. Evidence: Instagram Arabic Reels 99-128 views vs English mostly 10-55; Facebook before 13
+Meta keeps its own 10 h gap and posts 09:00-23:00 Gulf only (founder 2026-12-30, `hours_utc`). Evidence: Instagram Arabic Reels 99-128 views vs English mostly 10-55; Facebook before 13
 Dec, Arabic median about 48 vs English about 21. Enforced by `per_platform.{instagram,facebook}.lead_lang`.
 
 ## LinkedIn
