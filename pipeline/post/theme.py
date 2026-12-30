@@ -190,7 +190,8 @@ def week_badge(week: str | None, root: Path | None = None) -> str:
 
 def apply_theme(cfg: dict[str, Any], week: str, root: Path | None = None) -> dict[str, Any]:
     """Write the week's theme and series badge into cfg["visuals"] (in place), like apply_language does for the
-    language. A week with no theme of its own keeps the settings' visuals.theme."""
+    language. A week with no theme of its own keeps the settings' visuals.theme. `music_db:` in meta.yaml sets the
+    music level of that episode only (post.audio.music_db)."""
     v = cfg.setdefault("visuals", {})
     name = week_theme(week, root)
     if name:
@@ -198,6 +199,9 @@ def apply_theme(cfg: dict[str, Any], week: str, root: Path | None = None) -> dic
     badge = week_badge(week, root)
     if badge:
         v["series_badge"] = badge
+    music_db = _meta(week, root).get("music_db")
+    if music_db is not None:                  # this episode's own music level (founder 2026-12-30)
+        cfg.setdefault("post", {}).setdefault("audio", {})["music_db"] = float(music_db)
     return cfg
 
 

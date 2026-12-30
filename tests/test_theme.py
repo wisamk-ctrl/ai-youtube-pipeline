@@ -82,6 +82,16 @@ def test_explainer_weeks_wear_paper_and_news_weeks_the_house(tmp_path):
     assert "theme" not in news["visuals"] and theme_for(news) is HOUSE
 
 
+def test_a_week_can_set_its_own_music_level(tmp_path):
+    d = tmp_path / "reviewed" / "2026-s2e02-x"
+    d.mkdir(parents=True)
+    (d / "meta.yaml").write_text("music_db: -32\n", encoding="utf-8")
+    cfg = apply_theme({"post": {"audio": {"music_db": -24, "lra": 7}}}, "2026-s2e02-x", tmp_path)
+    assert cfg["post"]["audio"] == {"music_db": -32.0, "lra": 7}
+    other = apply_theme({"post": {"audio": {"music_db": -24}}}, "2026-s2e03-x", tmp_path)
+    assert other["post"]["audio"]["music_db"] == -24
+
+
 def test_every_explainer_folder_names_its_theme_and_badge():
     import re
 

@@ -42,3 +42,7 @@ linkedin_post_ar: |-
   #الذكاء_الاصطناعي_في_الامارات #الذكاء_الاصطناعي #شركات_الذكاء_الاصطناعي
 thumbnail_text_b_ar: "ثلاث جهات، استراتيجية واحدة؟"
 title_options_ar: ["G42 وMGX وMBZUAI: من يدير الذكاء الاصطناعي في الإمارات؟", "من يدير الذكاء الاصطناعي في الإمارات فعلًا؟", "شرح منظومة الذكاء الاصطناعي في الإمارات: من يقرر؟"]
+
+# Founder 2026-12-30: "lower the music". 8 dB under the usual -24: in the pauses the bed sat about 17 dB under the
+# voice, measured on this episode; at -32 it sits about 25 dB under.
+music_db: -32
