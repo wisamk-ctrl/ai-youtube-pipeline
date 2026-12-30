@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Anthropic Cuts SpaceX Off Claude",
+    "start": 0.0,
+    "end": 29.48,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "SpaceX engineers lose Claude over Grok training",
+    "hook_variant": "A",
+    "question": "Would your company rely on one AI supplier: yes or no?",
+    "answer": "Our pick: no, because SpaceX engineers reportedly lost Claude access more than once.",
+    "hashtags": [
+      "#Anthropic",
+      "#SpaceX",
+      "#Grok"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "money",
+    "cover_face": true
+  }
+]

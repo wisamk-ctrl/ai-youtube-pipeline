@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-30-brk-anthropic-spacex-claude-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Anthropic has cut SpaceX engineers off Claude, a report says. For over a year, SpaceX used Anthropic's models on Grok, the Times reports. Gulf teams, note the rule: Anthropic bans training rival AI without permission. Some engineers reportedly used personal accounts to dodge an earlier block. SpaceX reportedly shut down projects involving hundreds of workers. Anthropic has yet to comment publicly. Would your company rely on one AI supplier: yes or no?"
+    }
+  ]
+}

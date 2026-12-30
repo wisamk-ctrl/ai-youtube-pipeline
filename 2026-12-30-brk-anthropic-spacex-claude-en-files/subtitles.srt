@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:03,230
+Anthropic has cut SpaceX engineers off Claude
+
+2
+00:00:03,280 --> 00:00:04,770
+a report says
+
+3
+00:00:04,820 --> 00:00:07,430
+For over a year, SpaceX used Anthropic's models
+
+4
+00:00:07,480 --> 00:00:09,710
+on Grok, the Times reports
+
+5
+00:00:09,760 --> 00:00:12,810
+Gulf teams, note the rule: Anthropic bans training
+
+6
+00:00:12,860 --> 00:00:14,970
+rival AI without permission
+
+7
+00:00:15,020 --> 00:00:17,270
+Some engineers reportedly used personal accounts
+
+8
+00:00:17,320 --> 00:00:19,130
+to dodge an earlier block
+
+9
+00:00:19,180 --> 00:00:21,450
+SpaceX reportedly shut down projects involving
+
+10
+00:00:21,500 --> 00:00:23,170
+hundreds of workers
+
+11
+00:00:23,220 --> 00:00:25,890
+Anthropic has yet to comment publicly
+
+12
+00:00:25,940 --> 00:00:28,230
+Would your company rely on one AI supplier
+
+13
+00:00:28,280 --> 00:00:29,210
+yes or no?

@@ -1,0 +1,103 @@
+[
+  {
+    "source": "Engadget",
+    "source_type": "rss",
+    "title": "SpaceX Reportedly Used Anthropic's AI Models To Train Grok",
+    "summary": "Anthropic has yet to publicly comment on the allegations. SpaceX spent more than a year using Anthropic's AI models to improve the performance of its own Grok chatbot, reports The New York Times . The practice, known as \"distillation,\" involves using the outputs of one large language model to train another. Anthropic and many other AI labs prohibit customers from using their models to train competing systems without permission. If SpaceX was in fact distilling Anthropic's models, it would not be the first time the company has copied the work of one of its competitors. During his testimony in this year's high-profile Musk v. Altman trial , Elon Musk said xAI had \"partly\" used OpenAI's models to train Grok. The Times interviewed more than a dozen current and former SpaceX employees who told the outlet Anthropic has repeatedly cut off the company's AI division, formerly xAI , from Claude. Each time, the company would try to find a new workaround to regain access. At the start of the year, for instance, when Anthropic temporarily revoked the company's access, some xAI engineers continued using Anthropic's models through their own personal Claude accounts. When the company cut off those accounts as well, xAI turned to Blackbox AI , which offers encrypted access to models from other AI providers, to circumvent the ban. Around that time, Musk wrote on X that Claude was \"misanthropic and evil.\" Relations between the two companies reportedly improved in April, when Musk told engineers SpaceX had agreed to provide Anthropic with computing power. Many engineers regained access to Claude that month. On May 6, Anthropic publicly announced a deal to use SpaceX's Colossus 1 data center in Tennessee. By July, Musk was publicly praising Anthropic's models . According to Anthropic's IPO prospectus , the company agreed to pay SpaceX about $3.1 billion a month once all the contracted computing capacity is delivered. Sometime in November, SpaceX and Tesla engineers were told \"per executive leadership\" their access to Claude was once again being revoked. After Anthropic learned the extent of SpaceX's distillation efforts, The Times reports the company's senior leadership complained to their counterparts at SpaceX. SpaceX reportedly shut down projects involving hundreds of workers who had been using Anthropic's models to train Grok. Per The Times , those employees would sometimes upload answers from Claude \"directly into Grok.\" SpaceX appears to have run that operation for more…",
+    "url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/",
+    "published": "2026-12-30T18:56:55+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI",
+      "xAI"
+    ],
+    "id": "bc499828f5"
+  },
+  {
+    "source": "Hindustan Times",
+    "source_type": "rss",
+    "title": "Anthropic blocks SpaceX engineers from Claude AI over use in training Grok, report says | Hindustan Times",
+    "summary": "Anthropic blocks SpaceX engineers from Claude AI over use in training Grok, report says | Hindustan Times Hindustan Times",
+    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQNEMza2lXaW0ycnlNR2NpUF92cjlNY1BwOWd4Mjkwa2xETUhRbFFPZUpRajUyb2ljZEVBY2tiM3VYdVVqUmtQV1VGb1V6U3RSUVBIMl9NMTdCeFhjTXNrMkZhOFVZV05lRm9oOUIxcmZOYWxFTllMR29tSmk0a19GYVk1R2lrcFpucEhiLWhwU1ozNkhDNWI5aXdvQjYxcFdNSHBoSFFGcXZwVUp2aTlrMVpZcjFTM3NyUmV0V3RwaHVxMUt1Z2wxS3lEaDM4QjhkR19wQXFRQURVdkJoWHJka1dKMWRRYTlYaXlmd0x30gHzAUFVX3lxTE50SDh0V0lsdVhGRGFmbHI1cTJud2hGMUJ4andRRk1ob3Q4ZVpiVC1WMGRXemtxSXEyVUtNZUc5ZHpYbnhCMHhTZVJnanNVWndBQXVHTFZEN2pIcVdiNGRNeUs5d2xXTy1qNzlpTkRnVTJiSzN3OG1PQzh4ZTYzTVlCeVFxZTVIMi1Eck1mWjRubjk2VWNidTkzblB4M0RjT2VCZnhwU292ekhGeTl3R0owWkZZWGRvZkhBV09KWHBLY1JQaU84VFBFRmlRYTFSczAtdnZaUi1sZWJKUFBxLWhOdWd4cExYRzhhTWFTTUpVbGtkVQ?oc=5",
+    "published": "2026-12-30T18:06:16+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "xAI"
+    ],
+    "id": "c7ba79e2eb"
+  },
+  {
+    "source": "Firstpost",
+    "source_type": "rss",
+    "title": "Anthropic flags SpaceX for using Claude to train rival chatbot Grok, restricts employees' access to its AI ...",
+    "summary": "Anthropic flags SpaceX for using Claude to train rival chatbot Grok, restricts employees' access to its AI ... Firstpost",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeUh2bE9QUVN3MGhNYTdva2dfN2Jra1dBNGVwUWtYckMycUM4WVhZV3FqWFJOX0l3OFU0M3BCUl8ydmpuTkZXam1yck5lOTl6ajR0TEdQWUlfTnRLSGUwMUk0ZE82Zlp6YUZ1RWxFaGktQXRnMHFVSUlPR0dyS3ZrckR1QU4zTTdnd3dZREtJaWRaYXV2RlE3OWRmTk1GYUVXbWpuazBkaEzSAa4BQVVfeXFMTWxsVmp0Z1EtSWdMT1NPVjZadmJYZUNsdjM0eUVrbzBIR3FJRzJrd0hQMjg2RnZ0VWNsd0J6NF9PbFpDTngwU1B0cjNWWTYwNHpsR09SdDdUdFFqbmJ2eEd2SmM2N3BhSWdlWkR6ZFhCUVB5Sm8tbzF0SEYzY2ZtWGFkRm5CWlowZlR6a3kzRXpFd3NoVHhRdXR5OHlRNlNNOWJCQlY4djZVRTh4R3J3?oc=5",
+    "published": "2026-12-30T17:56:22+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "xAI"
+    ],
+    "id": "d1466fa646"
+  },
+  {
+    "source": "Electrek",
+    "source_type": "rss",
+    "title": "Tesla lost access to Claude after SpaceX used it to train Grok: report",
+    "summary": "Tesla lost access to Claude after SpaceX used it to train Grok: report Electrek",
+    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9fc0xQTFVhZ2c1M2FWQ3FNVFBVV3NObS1MazJyUW9VenlEM09wbGpBbmlWbVBMTVN4ZUpoSWRVaF8zZEdvR2R3a0dRTkw1bzV2MHRCMXA4Rm9Oa244YWlnUllYTnR3Si1fMExSLWJPcWR3VmphNjNYUXpadjc?oc=5",
+    "published": "2026-12-30T16:08:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "xAI"
+    ],
+    "id": "0394d033f4"
+  },
+  {
+    "source": "Notebookcheck",
+    "source_type": "rss",
+    "title": "SpaceX lifted Claude to train Grok until Anthropic caught on",
+    "summary": "SpaceX lifted Claude to train Grok until Anthropic caught on Notebookcheck",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQdzc1em9oa2JKTVNTa3RsWWlSSklYZ1M3bXcyRzl0U09NdXVUaVF6ajBNV2R5U0J4UWpvUHpWRGdfbTVyOFE0dmdzQVNCQkNpSmRZcEJRZEI1ZVBqT1VoLTk5a2p6SmxyUV83VnBNLS1zSmgtZTY3NEVTUWl5V05MNHdZdkRIRk5PX2hVV3h6Q2RXR1RxcDg1Yi1LUzNIRXNlSE5XZm5sY1k?oc=5",
+    "published": "2026-12-30T17:33:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "xAI"
+    ],
+    "id": "d8e2709efb"
+  }
+]

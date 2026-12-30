@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 0.0,
+  "end": 4.82,
+  "seconds": 4.82,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "aefb901c853de6dd7d78f0df.mp4",
+  "line": "Anthropic has cut SpaceX engineers off Claude a report says"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "SpaceX headquarters",
+  "start": 4.82,
+  "end": 9.76,
+  "seconds": 4.94,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "f28141c4e8597ee2053233bc.mp4",
+  "line": "For over a year, SpaceX used Anthropic's models on Grok, the Times reports"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "museum relief model of Arabian Peninsula, Gulf capitals linked by light",
+  "start": 9.76,
+  "end": 15.02,
+  "seconds": 5.26,
+  "notes": [
+   "our own library clip «museum relief model of Arabian Peninsula, Gulf capitals linked by light»"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Gulf teams, note the rule: Anthropic bans training rival AI without permission"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "gold caret typing in a laptop prompt field, dark keyboard",
+  "start": 15.02,
+  "end": 19.18,
+  "seconds": 4.16,
+  "notes": [
+   "our own library clip «gold caret typing in a laptop prompt field, dark keyboard»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Some engineers reportedly used personal accounts to dodge an earlier block"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glass office tower at night, lights switching off floor by floor",
+  "start": 19.18,
+  "end": 23.22,
+  "seconds": 4.04,
+  "notes": [
+   "our own library clip «glass office tower at night, lights switching off floor by floor»"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "SpaceX reportedly shut down projects involving hundreds of workers"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Anthropic: no public comment yet",
+  "start": 23.22,
+  "end": 26.22,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "1b923ca05c85aa5536c73b94.mp4",
+  "line": "Anthropic has yet to comment publicly"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 26.22,
+  "end": 29.55,
+  "seconds": 3.33,
+  "notes": [
+   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Would your company rely on one AI supplier yes or no?"
+ }
+]
