@@ -1,0 +1,100 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Alexandr Wang | Alexandr Wang, Meta's chief AI officer",
+  "start": 0.0,
+  "end": 4.45,
+  "seconds": 4.45,
+  "notes": [
+   "Alexandr Wang: no hand-checked photo pinned; name card instead"
+  ],
+  "asset": "43cd5a40f72afff71ac10c7f.mp4",
+  "line": "Meta's AI chief apologized for calling humans \"so stupid\""
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty conference room with a city view, long table and chairs",
+  "start": 4.45,
+  "end": 9.08,
+  "seconds": 4.63,
+  "notes": [
+   "our own library clip «empty conference room with a city view, long table and chairs»"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Alexandr Wang spoke at a private retreat, The New York Times reports"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Meta headquarters",
+  "start": 9.08,
+  "end": 12.7,
+  "seconds": 3.62,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "908c58c1de84fa63194d3b35.mp4",
+  "line": "If your Gulf team uses Meta's AI, he leads it"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "room where startup founders pitch to a panel",
+  "start": 12.7,
+  "end": 16.82,
+  "seconds": 4.12,
+  "notes": [
+   "our own library clip «room where startup founders pitch to a panel»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "AI will soon be better at creating businesses he reportedly said"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glass office tower at night, lights switching off floor by floor",
+  "start": 16.82,
+  "end": 20.28,
+  "seconds": 3.46,
+  "notes": [
+   "our own library clip «glass office tower at night, lights switching off floor by floor»"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Big tech would hollow out society, he reportedly added"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "\"Totally dumb and wrong\"",
+  "start": 20.28,
+  "end": 26.4,
+  "seconds": 6.12,
+  "notes": [
+   "absorbed a 2.3s visual shot"
+  ],
+  "asset": "0e85e921629e7fb3e4d49f35.mp4",
+  "line": "On X, he called it \"totally dumb and wrong\" He also says he was taken out of context"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 26.4,
+  "end": 30.6,
+  "seconds": 4.2,
+  "notes": [
+   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Would an AI boss's words change your company's tools?"
+ }
+]
