@@ -12,8 +12,8 @@ Drew the most:
 - Iran Threatens Gulf AI Sites (98)
 
 Drew the least:
-- Anthropic Cuts SpaceX Off Claude (21)
-- Singapore Charges Megaspeed (20)
+- OpenAI Halts AI Agent Experiment (22)
+- Singapore Charges Megaspeed (18)
 - Meta AI Chief Says He's Sorry (11)
 - Abu Dhabi's TAMM Gets GovIQ (9)
 - OpenAI Puts App Previews on iPhone (5)
@@ -30,8 +30,8 @@ Watched furthest (average share viewed):
 
 - Why Anthropic Is Delaying Its Next AI Model: 263 views, 23% viewed on average, +1 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 143 views, 25% viewed on average, +1 subscribers
-- لماذا أجّلت أنثروبيك نموذجها القادم؟: 124 views, 15% viewed on average, +0 subscribers
-- AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 79 views, 38% viewed on average, +0 subscribers
+- لماذا أجّلت أنثروبيك نموذجها القادم؟: 125 views, 15% viewed on average, +0 subscribers
+- AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 78 views, 38% viewed on average, +0 subscribers
 - قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق: 77 views, 24% viewed on average, +1 subscribers
 - AI Data Centers Explained: The Gulf's Gigawatt Build-Out: 72 views, 24% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 35 views, 12% viewed on average, +0 subscribers
