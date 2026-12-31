@@ -5596,7 +5596,7 @@
         "note": "waits: facebook posted 2026-12-31-brk-oracle-openai-jalapeno-chips-ar#1 at Thu 16:27 UTC; 10 h apart"
       },
       "tiktok": {
-        "status": "unconfirmed",
+        "status": "posted",
         "hashtags": {
           "at": "2026-12-31T16:30:43Z",
           "from": "tiktok",
@@ -5624,8 +5624,8 @@
         "attempts": 1,
         "at": "2026-12-31T16:27:59Z",
         "via": "buffer",
-        "ref": "6b3683365871fb99d5f44255",
-        "error": "Buffer tiktok: post 6b3683365871fb99d5f44255 still sending after 120 s"
+        "buffer_id": "6b3683365871fb99d5f44255",
+        "url": "https://tiktok.com/@aithisweek/video/7725506499123989780"
       },
       "linkedin": {
         "status": "posted",
