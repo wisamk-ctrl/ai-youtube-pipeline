@@ -1,0 +1,17 @@
+Arabic twin of 2026-12-31-brk-oracle-openai-jalapeno-chips-en, translated automatically 2026-12-31 10:47 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) شركة أوراكل{Oracle} عم تتديّن مبلغ بيوصل لستّعشر مليار دولار، عشان تشتري شرايح أوبن إيه آي{OpenAI}.
+  EN: Oracle is borrowing up to $16 billion for OpenAI's chips.  ← Dealroom (4627fb179f), ET CIO (c8b25bf871), The Information (20513066b0)
+- (2) واللي بيديّنها هي شركة برودكوم{Broadcom}، بفايدة خمسة ونُص بالمية، حسب موقع ذي إنفورميشن{The Information}.
+  EN: The Information reports Broadcom is the lender, at 5.5% interest.  ← Dealroom (4627fb179f)
+- (3) لكل اللي بيتابعونا من الخليج، هاد هو الهدف: هامش الربح الإجمالي عند إنفيديا{NVIDIA}، اللي بالعادة أكتر من سبعين بالمية.
+  EN: Gulf viewers, here's the target: Nvidia's gross margins, usually more than 70%.  ← Dealroom (4627fb179f)
+- (4) الشريحة اسمها هالابينيو{Jalapeño}، صمّمتها أوبن إيه آي مع برودكوم، وشغلها الأساسي تشغيل موديلات الذكاء الاصطناعي.
+  EN: OpenAI designed Jalapeño with Broadcom, mainly to run AI models.  ← Dealroom (4627fb179f)
+- (5) وإذا نجحت الشريحة، ممكن تنزّل تكلفة الحوسبة على أوبن إيه آي خمسين بالمية، حسب تقدير مراسل ذي إنفورميشن.
+  EN: The Information's reporter estimates success could cut OpenAI's compute costs 50%.  ← Dealroom (4627fb179f)
+- (6) أوبن إيه آي بتقول إنه أداء شريحتها بمستوى شريحة بلاكويل{Blackwell} من إنفيديا، ببعض اختباراتها الداخلية.
+  EN: OpenAI says it matches Nvidia's Blackwell on some internal tests.  ← Dealroom (4627fb179f)
+- (7) بس لسّا مش واضح كيف رح يكون أداءها لما تشتغل على نطاق واسع.
+  EN: Performance at scale is still unclear.  ← Dealroom (4627fb179f)
+- (8) طيب، بعد هالخبر، شو بتختار شركتك: شرايح إنفيديا، ولا شرايح مصمّمة حسب الطلب؟
+  EN: Nvidia or custom chips: which would your company choose?  ← regional line, no facts

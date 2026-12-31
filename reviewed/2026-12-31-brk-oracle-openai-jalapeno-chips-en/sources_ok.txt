@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-31 10:47 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Oracle is borrowing up to $16 billion for OpenAI's chips.  ← Dealroom (4627fb179f), ET CIO (c8b25bf871), The Information (20513066b0)
+- (2) The Information reports Broadcom is the lender, at 5.5% interest.  ← Dealroom (4627fb179f)
+- (3) Gulf viewers, here's the target: Nvidia's gross margins, usually more than 70%.  ← Dealroom (4627fb179f)
+- (4) OpenAI designed Jalapeño with Broadcom, mainly to run AI models.  ← Dealroom (4627fb179f)
+- (5) The Information's reporter estimates success could cut OpenAI's compute costs 50%.  ← Dealroom (4627fb179f)
+- (6) OpenAI says it matches Nvidia's Blackwell on some internal tests.  ← Dealroom (4627fb179f)
+- (7) Performance at scale is still unclear.  ← Dealroom (4627fb179f)
+- (8) Nvidia or custom chips: which would your company choose?  ← regional line, no facts
