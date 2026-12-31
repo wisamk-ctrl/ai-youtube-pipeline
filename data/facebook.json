@@ -86,5 +86,9 @@
   "at": "2026-12-31T05:52:42Z",
   "ref": "1090974683401279",
   "url": "https://www.facebook.com/1090974683401279"
+ },
+ "story:2026-12-31-brk-oracle-openai-jalapeno-chips-ar#1": {
+  "status": "skipped",
+  "note": "61 s: a Story takes 3 to 60 s"
  }
 }
