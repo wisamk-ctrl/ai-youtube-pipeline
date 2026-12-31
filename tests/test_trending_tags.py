@@ -187,3 +187,12 @@ def test_never_off_topic_on_youtube_or_linkedin():
 def test_the_off_topic_tag_never_takes_the_subject_or_a_place():
     assert trending.widen(["#Meta", "#UAE"], ["Food"], 2, []) == (["#Meta", "#UAE"], [], [])
     assert trending.widen(["#Meta", "#MetaAI", "#Llama"], ["Food"], 3, []) == (["#Meta", "#MetaAI", "#Food"], ["#Food"], ["#Llama"])
+
+
+def test_a_main_subject_is_not_pushed_out_for_room():
+    assert trending.widen(["#Anthropic", "#SpaceX", "#Claude"], ["Weekend"], 3, ["#Claude"])[0] == ["#Anthropic", "#SpaceX", "#Weekend"]
+    assert trending.widen(["#Anthropic", "#AI", "#Claude"], ["Weekend"], 3, ["#Claude"], {"ai"})[0] == ["#Anthropic", "#Claude", "#Weekend"]
+
+
+def test_a_tag_is_written_as_the_headline_writes_it():
+    assert trending.fits(_entry(), [Tag("claude", 4, 1)], "m", Client("#claude")) == ["Claude"]
