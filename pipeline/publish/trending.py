@@ -38,7 +38,8 @@ DEFAULTS = {"enabled": True, "days": 7, "max_new": 2, "min_accounts": 2, "model"
 # What the off-topic tags are looked up by: everyday Gulf subjects (a search for "UAE" alone gives a dozen posts and no
 # trend). The platform is asked both; YouTube, which is free and gives fifty at a time, is asked them too.
 GULF = {"en": ("Dubai weekend", "Riyadh events"), "ar": ("فعاليات دبي", "موسم الرياض")}
-TAG = re.compile(r"#([^\W_]\w{1,40})")
+# A tag needs a letter: #2027 went out on TikTok as plain text, not a link (founder 2026-12-31: block them). #GPT5 stays.
+TAG = re.compile(r"#(?=\w*[^\W\d_])([^\W_]\w{1,40})")
 _ARABIC = re.compile(r"[؀-ۿ]")
 # Reach-bait and format tags: they say nothing about a clip, on any platform.
 NOISE = {"fyp", "foryou", "foryoupage", "fypage", "fypシ", "viral", "viralvideo", "viralreels", "trending", "trend", "explore",
