@@ -32,11 +32,14 @@ jobs:
     steps:
       - name: Download the newest artifact for the week
         run: |
-          id=$(gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
-                --jq "[.artifacts[] | select(.name==\"week-$WEEK\" or .name==\"partial-week-$WEEK\") | select(.expired|not)] | sort_by(.created_at) | last | .id")
+          # asked for by name (2026-12-31): the newest 100 of all artifacts no longer reached last week's episodes
+          id=$(for n in "week-$WEEK" "partial-week-$WEEK"; do
+                 gh api "repos/${{ github.repository }}/actions/artifacts?name=$n&per_page=100" \
+                   --jq '.artifacts[] | select(.expired|not) | "\(.created_at) \(.id)"'
+               done | sort | tail -n1 | cut -d' ' -f2)
           [ -n "$id" ] || { echo "no artifact for $WEEK"; exit 1; }
           gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > a.zip
-          mkdir -p src && unzip -q a.zip -d src
+          mkdir -p src && unzip -q a.zip '*.md' '*.yaml' '*.json' '*.txt' '*.srt' -d src || [ $? = 11 ]
       - name: Push the text files to previews
         run: |
           git clone -q --depth 1 --branch previews "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" p
