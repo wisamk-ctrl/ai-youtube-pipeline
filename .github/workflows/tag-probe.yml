@@ -22,4 +22,7 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python -c "import logging,runpy,sys; logging.basicConfig(level=logging.INFO, format='%(name)s %(message)s'); sys.argv=['social.py','tags']; runpy.run_path('scripts/social.py', run_name='__main__')"
+        run: |
+          for id in 2026-12-29-brk-indian-bank-cyber-incidents-ar#1 2026-12-30-brk-anthropic-spacex-claude-en#1 2026-12-29-brk-codex-iphone-app-previews-en#1; do
+            ONE="$id" python -c "import logging,os,runpy,sys; logging.basicConfig(level=logging.INFO, format='%(name)s %(message)s'); sys.argv=['social.py','tags','--id',os.environ['ONE']]; runpy.run_path('scripts/social.py', run_name='__main__')" &
+          done; wait
