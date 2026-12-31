@@ -837,14 +837,14 @@
   "n": 64,
   "mode": "visual",
   "kind": "stock",
-  "payload": "New York City skyline at dusk",
+  "payload": "New York City Manhattan skyline at night",
   "start": 518.57,
   "end": 525.13,
   "seconds": 6.56,
   "notes": [
-   "reused from the last render"
+   "pinned pixabay_10866"
   ],
-  "asset": "9210e84cd4b0365f45ebb768.mp4",
+  "asset": "shot_063_stock.mp4",
   "line": "وبحزيران 2026، أعلنت إنها رح توسّع موقعها بنيويورك لستين ميغاواط"
  },
  {

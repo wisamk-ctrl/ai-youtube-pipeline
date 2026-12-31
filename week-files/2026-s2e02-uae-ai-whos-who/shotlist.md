@@ -112,7 +112,7 @@ Face on screen **2%** · 205 shots · 8 source · 28 number · 62 title · 60 st
 | 8:09–8:19 | title | المساهمون في خزنة: G42 · سيلفر ليك · MGX |
 | 8:19–8:28 | title | مبادلة وG42: خزنة · M42 · Space42 |
 | 8:28–8:38 | number | 10 / مواقع عاملة لـ Core42 حول العالم، حسب الشركة |
-| 8:38–8:45 | stock | New York City skyline at dusk |
+| 8:38–8:45 | stock | New York City Manhattan skyline at night |
 | 8:45–8:52 | stock | low drone pass over desert solar trackers, power line, data-centre horizon |
 | 8:52–9:06 | number | حتى مليار دولار / التزامات استهلاك وراء اتفاقية فيتنام الإطارية |
 | 9:06–9:16 | title | Condor Galaxy India: اتفاق على الشروط، أيار 2026 |
