@@ -158,6 +158,8 @@ def merge_posts(remote: list[dict[str, Any]], ours: list[dict[str, Any]]) -> lis
             theirs = e["posts"].get(p, {})
             if int(r.get("attempts", 0)) > int(theirs.get("attempts", 0)):
                 e["posts"][p] = r
+                if r.get("hashtags") and (o.get("captions") or {}).get(p):     # the text that went out goes with its record
+                    e.setdefault("captions", {})[p] = o["captions"][p]
     have = {e["id"] for e in remote}
     return remote + [e for e in ours if e["id"] not in have]
 
@@ -1233,8 +1235,12 @@ def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: d
 def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[dict[str, Any]], Path],
              posters: dict[str, Callable[[dict[str, Any], Path], dict[str, Any]]],
              now: datetime | None = None, only: str | None = None,
-             persist: Callable[[], None] | None = None) -> list[str]:
+             persist: Callable[[], None] | None = None,
+             tags: Callable[[dict[str, Any], str], dict[str, Any] | None] | None = None) -> list[str]:
     """Post every approved, due entry on each platform not yet done. Returns one line per attempt.
+
+    `tags(entry, platform)` updates the caption's hashtags with one or two in use now, once per post and before the
+    record says `sending`, so a retry and the duplicate check see the same text (publish/trending.py, 2026-12-31).
 
     `persist` saves the queue to disk. It is called before each post (the record says `sending`, attempts
     counted) and again the moment a service gives the post an id (`created`), so a run killed while waiting
@@ -1293,6 +1299,17 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
             continue
         for p in todo:
             r = e["posts"][p]
+            if tags and not r.get("attempts") and not r.get("hashtags"):
+                try:
+                    seen = tags(e, p)
+                except Exception as exc:  # noqa: BLE001 — hashtags never hold back a post
+                    seen = None
+                    log.warning("Hashtags of %s on %s left as they were: %s", e["id"], p, str(exc)[:200])
+                if seen:
+                    r["hashtags"] = seen
+                    if seen["added"]:
+                        lines.append(f"#️⃣ {e['id']} {p}: {' '.join(seen['added'])} in"
+                                     + (f", {' '.join(seen['dropped'])} out" if seen["dropped"] else ""))
             r["attempts"] = int(r.get("attempts", 0)) + 1
             stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
             # On disk before the call: from here a killed run can no longer lead to a second post.

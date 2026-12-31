@@ -2602,3 +2602,10 @@ does not see an article's date.
   minute). If it stays, make the thing less shiny; if it goes, leave the scene alone.
 - **Keys again:** "computer memory chips on modules in a server board" would have answered about ten searches for AI, graphics and phone
   chips. "Computer", "chip", "server" and "board" are in too many searches; the key now says what is seen.
+
+## 2026-12-31: hashtags are checked for what is in use, just before each Short posts
+- **Fault:** every Arabic Short carried the same tags whatever its story, LinkedIn's three never changed, and TikTok put
+  #CyberSecurity on stories that had nothing to do with it.
+- **Fix:** `pipeline/publish/trending.py`, rules in `config/platform_playbook.md`. A general trends chart is not used: TikTok's
+  public one shows three US tags whatever country is asked for (#christmaseve, #clinteastwood).
+- **Never pick a trend from its name alone:** the model that clears an off-topic tag is shown what the posts say.

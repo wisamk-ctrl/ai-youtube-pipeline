@@ -110,3 +110,19 @@ Shorts go out 09:00-23:00 Gulf only (founder 2026-12-30, `per_platform.linkedin.
 ## Facebook and LinkedIn (captions)
 
 Unchanged. Captions name and link the episode; LinkedIn keeps its own three tags.
+
+## Hashtags in use now, on every Short (founder, 31 December 2026)
+
+Checked just before each post (`pipeline/publish/trending.py`, settings `social.trending_tags`). At most two new tags; the
+platform's cap, the Short's first tag and one place tag stay.
+
+| Rule | Why |
+|---|---|
+| One tag in use on the story's own topic, read on that platform this week and confirmed true of the Short | the raw list for a story on one Indian bank held #vodafone, #australia and other banks' names |
+| One light, neutral tag may be off topic, for reach: TikTok, Instagram, Facebook | founder: "it's okay if we use one or two hashtags off topic just to get the reach initially" |
+| Never off topic on YouTube | its help page: unrelated hashtags "may result in the removal of your video" (support.google.com/youtube/answer/6390658) |
+| Not off topic on LinkedIn | it bars irrelevant posts, and shows no such trends |
+| Never war, deaths, religion, politics, named people, places or brands as the off-topic tag | that day's top Gulf trend was a deadly missile attack on Riyadh |
+
+What a waiting post would get: workflow `social`, action `tags` (posts nothing). What each post got: `hashtags` on its record in
+`data/social_queue.json`. Instagram says hashtags help search and do not add reach, so judge this by views, not by belief.

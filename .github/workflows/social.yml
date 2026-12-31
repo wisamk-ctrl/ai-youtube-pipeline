@@ -8,7 +8,7 @@ on:
     inputs:
       action:
         type: choice
-        options: [post, plan, replan, approve, status, cover]
+        options: [post, plan, replan, approve, status, cover, tags]
         default: post
       week:
         description: "plan / replan / approve: the week folder, e.g. 2026-W45-en"
@@ -48,6 +48,8 @@ jobs:
       LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
       FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
       FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+      FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}   # hashtags in use on the story: TikTok, Instagram, LinkedIn (publish/trending.py)
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # keeps only the hashtags true of the Short
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}   # Instagram and the Facebook Page through Buffer
       COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}   # Instagram and the Facebook Page through Composio
       COMPOSIO_USER_ID: ${{ secrets.COMPOSIO_USER_ID }}
@@ -106,6 +108,7 @@ jobs:
           case "$ACTION" in
             post) python scripts/social.py post ${ONLY:+--id "$ONLY"} ;;
             cover) python scripts/social.py cover --id "$ONLY" ;;
+            tags) python scripts/social.py tags ${ONLY:+--id "$ONLY"} ;;   # shows the hashtags each waiting post would get; posts nothing
             *) python scripts/social.py "$ACTION" $WEEK ;;
           esac
           # Approving a week also uploads its episode (scheduled, see publish: in settings.yaml); the upload
