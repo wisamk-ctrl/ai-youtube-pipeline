@@ -1,0 +1,27 @@
+{
+ "ran": true,
+ "why": "",
+ "shots": 112,
+ "flags": [
+  {
+   "n": 105,
+   "problem": "too_short",
+   "why": "2.7 s on screen; the minimum is 3.0 s",
+   "severity": "minor",
+   "confidence": 1.0,
+   "seen": ""
+  },
+  {
+   "n": 2,
+   "problem": "other",
+   "why": "A lower-third reading 'House: 331 to 0' (a vote tally) is burned over a conveyor chip-gate shot whose line is about chips proving their location, so a viewer would see an unrelated, mismatched card.",
+   "severity": "minor",
+   "confidence": 0.5,
+   "seen": "Conveyor lanes with cased chips at a gate, cyan and orange lanes, with a lower-third reading 'House: 331 to 0'.",
+   "checked_twice": true
+  }
+ ],
+ "unchecked": [],
+ "reused": 0,
+ "doubted": 4
+}

@@ -1,0 +1,12 @@
+# Rules check
+
+⚠️ **8 rules broken** (24 kept, 17 not applicable).
+
+- **Vary «ليش بيهمّنا».** «So what difference does this make for us?»: Keep at most three 'what does this mean for us' questions across the episode, each worded differently (Stories 2, 3, 4, 6 and 7 all use one). In the other stories, cut the question and state the consequence directly.
+- **Explain every unfamiliar name the moment it appears** «Washington approved the UAE's G42 and Saudi Arabia's HUMAIN to buy NVIDIA's most powerful chips»: Add a few plain words in this sentence saying what the two are, e.g. "the UAE's AI company G42 and Saudi Arabia's state-backed AI company HUMAIN".
+- **One introduction, right after the hook, in the words of the earlier episodes** «across the Middle East, Turkey and Africa.»: Use the approved wording exactly: change "Turkey" to "Türkiye".
+- **No employer line** «This next part is my personal opinion, not news.»: Open the view with the set line: "This next part is my personal view."
+- **The "why it matters" line comes within the first ~40 seconds of a story** «So who's going to feel this difference here?»: In Story two, move the line about banks, telecoms and security teams up to just after the opening sentence on restrictions. In Story three, do the same with the line about Saudi banks, energy companies and government getting a local option, putting it right after the Q1 2027 opening line, so each lands within about 40 seconds.
+- **Attribution travels with the claim, the hook included.** «If it's signed, the most powerful AI chips will have to prove where they are.»: Attribute the hook's claim as the body does, e.g. "If it's signed, a US law firm's analysis says, the most powerful AI chips will have to prove where they are."
+- **At most three unfamiliar names per story, each explained in the same sentence.** «Washington approved the UAE's G42 and Saudi Arabia's HUMAIN to buy NVIDIA's most powerful chips»: Explain G42 and HUMAIN in this same sentence ("the UAE's AI company G42", "Saudi Arabia's state-backed AI company HUMAIN"), or drop the names and describe them.
+- **A numbered title card under that line.** «[Visual: title Story 2 of 7: New models, and invite-only doors]»: Move this title card out of the end of Story one and place it directly under the line "Story two: new models, and restrictions on who gets the most powerful one.", before [Visual: source 8cfdd04464].

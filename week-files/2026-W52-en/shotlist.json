@@ -1,0 +1,24 @@
+{
+  "face_share": 0.152,
+  "shots": 112,
+  "kinds": {
+    "source": 12,
+    "number": 4,
+    "title": 4,
+    "stock": 43,
+    "photo": 3,
+    "generated": 0,
+    "motion": 4,
+    "timeline": 0,
+    "map": 0,
+    "list": 6,
+    "gulfmap": 2,
+    "illustration": 21
+  },
+  "corner": 0,
+  "warnings": [
+    "18s face stretch at 316s (max 12s)",
+    "12s motion shot at 334s (max 9s; the clip will loop or hold)",
+    "29 digital shots in a row before a real one (aim for no more than 2)"
+  ]
+}

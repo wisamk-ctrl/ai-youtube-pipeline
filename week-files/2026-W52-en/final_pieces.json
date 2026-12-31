@@ -1,0 +1,91 @@
+{
+ "version": 3,
+ "main": "final_subtitled.mp4",
+ "master": null,
+ "settings": {
+  "w": 3840,
+  "h": 2160,
+  "rate": "30/1",
+  "preset": "veryfast",
+  "crf": 16,
+  "font": "Noto Naskh Arabic",
+  "font_size": 54,
+  "master": null
+ },
+ "reused": 0,
+ "encoded": 12,
+ "pieces": [
+  {
+   "kind": "programme",
+   "key": "f3b532d12e22a6175a9b78eedd82dc3435521103a093f191173c70e2bbeade81",
+   "start": 0,
+   "frames": 1033
+  },
+  {
+   "kind": "sting",
+   "key": "a249eea2f1b93f0d8509adde236326d895df501bcb2da9e932be00cbf0101a57",
+   "start": 1033,
+   "frames": 150
+  },
+  {
+   "kind": "programme",
+   "key": "aa3d4da14b5ba20fe9cb9f2b2ee817b58aa7ba6bb2528901eed3a25d3403aa78",
+   "start": 1183,
+   "frames": 4894
+  },
+  {
+   "kind": "programme",
+   "key": "18076f1f6cf9ab39b71999ed90c38e2ddd73c430d2c4241d49dbf30f782cb8b6",
+   "start": 6077,
+   "frames": 5523
+  },
+  {
+   "kind": "programme",
+   "key": "5d6ff4fd69f8db6c67527634dfb48f1234da76cf4290dfbfd20c1c4475d62025",
+   "start": 11600,
+   "frames": 2648
+  },
+  {
+   "kind": "programme",
+   "key": "aa728ad950676d5d089b1a66d8721c506c79f5eeb811c85a1ba06e7d864dcdcc",
+   "start": 14248,
+   "frames": 3778
+  },
+  {
+   "kind": "programme",
+   "key": "6a4ce3a97e2b262ea48c2a8e9b95f5dfba02c08c01baf3c5aef79fc6c633c22f",
+   "start": 18026,
+   "frames": 1228
+  },
+  {
+   "kind": "programme",
+   "key": "e2e8bb3d9f892aca16d93f04fa9f90d2ed7a74262a1443a6d04df7e07db3c1dd",
+   "start": 19254,
+   "frames": 1058
+  },
+  {
+   "kind": "programme",
+   "key": "3cdec40fa76872234a6da895a349a6da2cbdb9d42a292db3a507c19fb998cb06",
+   "start": 20312,
+   "frames": 1580
+  },
+  {
+   "kind": "programme",
+   "key": "e0279330a7ec6a1b2a5f88aeb0cdc0bdca04f01ac0ac209b2d431f1b159f8905",
+   "start": 21892,
+   "frames": 1460
+  },
+  {
+   "kind": "programme",
+   "key": "1c1c249910459d27796360a717de5e3817f61fba27f64075c914a1dd1fb8a3ac",
+   "start": 23352,
+   "frames": 245
+  },
+  {
+   "kind": "tail",
+   "key": "b1f35b5266fec48eff91a4551ad677c718a5477506c503ea695577f141986ecc",
+   "start": 23597,
+   "frames": 450
+  }
+ ]
+}

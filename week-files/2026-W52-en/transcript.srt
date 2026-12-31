@@ -1,0 +1,1323 @@
+1
+00:00:00,000 --> 00:00:03,180
+331 US representatives voted for a new law,
+
+2
+00:00:03,800 --> 00:00:05,540
+not a single one voted against.
+
+3
+00:00:06,280 --> 00:00:08,720
+If it's signed, the most powerful AI chips
+
+4
+00:00:08,720 --> 00:00:10,540
+will have to prove where they are.
+
+5
+00:00:10,760 --> 00:00:13,040
+And major Gulf companies are building their
+
+6
+00:00:13,040 --> 00:00:14,620
+data centers on those chips.
+
+7
+00:00:15,280 --> 00:00:18,440
+So who's going to pay for this oversight? Also
+
+8
+00:00:18,440 --> 00:00:21,240
+in this episode, Saudi Arabia's humane and
+
+9
+00:00:21,240 --> 00:00:23,080
+its target date for its first campus.
+
+10
+00:00:24,040 --> 00:00:26,460
+Hi everyone, welcome to AI This Week.
+
+11
+00:00:26,940 --> 00:00:28,000
+I'm Wissam Kisek.
+
+12
+00:00:28,680 --> 00:00:31,380
+I've spent 25 years in enterprise software
+
+13
+00:00:31,380 --> 00:00:34,300
+across the Middle East, Turkey and Africa.
+
+14
+00:00:35,060 --> 00:00:35,440
+Story 1.
+
+15
+00:00:35,940 --> 00:00:39,560
+A US law to track AI chips US President Donald
+
+16
+00:00:39,560 --> 00:00:41,840
+Trump said on Thursday that he'll sign the
+
+17
+00:00:41,840 --> 00:00:43,140
+AI chip tracking law.
+
+18
+00:00:43,880 --> 00:00:46,640
+According to Al Jazeera, he told NBC, I think
+
+19
+00:00:46,640 --> 00:00:48,600
+it's a bill that can cause lots of problems,
+
+20
+00:00:48,800 --> 00:00:50,280
+but I'm going to sign it.
+
+21
+00:00:50,720 --> 00:00:53,000
+And this isn't just a domestic US matter.
+
+22
+00:00:53,000 --> 00:00:55,880
+Any data center in the Gulf running on advanced
+
+23
+00:00:55,880 --> 00:00:57,980
+American chips could feel it directly.
+
+24
+00:00:58,840 --> 00:01:01,580
+So what exactly does the law change if it's
+
+25
+00:01:01,580 --> 00:01:04,480
+signed? According to an analysis by a US law
+
+26
+00:01:04,480 --> 00:01:06,660
+firm, there are three provisions that matter
+
+27
+00:01:06,660 --> 00:01:07,180
+to us.
+
+28
+00:01:07,820 --> 00:01:10,000
+First, chip makers will be required to build
+
+29
+00:01:10,000 --> 00:01:12,180
+security mechanisms into the covered chips
+
+30
+00:01:12,180 --> 00:01:14,500
+to prove they haven't been diverted somewhere
+
+31
+00:01:14,500 --> 00:01:15,600
+they're not allowed to go.
+
+32
+00:01:16,100 --> 00:01:18,760
+For example, the chip sends out a signal showing
+
+33
+00:01:18,760 --> 00:01:19,580
+where it is.
+
+34
+00:01:20,260 --> 00:01:21,500
+Second, remote access.
+
+35
+00:01:22,060 --> 00:01:24,660
+The Export Authority at the US Commerce Department
+
+36
+00:01:24,660 --> 00:01:27,040
+will have 60 days to write rules requiring
+
+37
+00:01:27,040 --> 00:01:29,740
+a license if a company located or headquartered
+
+38
+00:01:29,740 --> 00:01:32,180
+in a country of concern accesses the chips
+
+39
+00:01:32,180 --> 00:01:32,680
+remotely.
+
+40
+00:01:33,600 --> 00:01:36,040
+Third, the maximum civil penalty goes up to
+
+41
+00:01:36,040 --> 00:01:37,600
+four times what it is today.
+
+42
+00:01:38,120 --> 00:01:41,200
+And China has promised to resolutely take measures
+
+43
+00:01:41,200 --> 00:01:43,400
+to protect its companies if Trump signs.
+
+44
+00:01:43,940 --> 00:01:44,860
+That's the news.
+
+45
+00:01:45,740 --> 00:01:47,540
+Now, let's look at what it means.
+
+46
+00:01:48,300 --> 00:01:50,200
+There's an important distinction here.
+
+47
+00:01:50,200 --> 00:01:52,320
+There's a separate rule.
+
+48
+00:01:52,940 --> 00:01:55,200
+It's not part of this law, and it came out
+
+49
+00:01:55,200 --> 00:01:55,980
+before it.
+
+50
+00:01:56,600 --> 00:01:58,680
+According to Al Hurra, this Commerce Department
+
+51
+00:01:58,680 --> 00:02:01,620
+rule requires US approval before any data center
+
+52
+00:02:01,620 --> 00:02:04,100
+anywhere in the world rents large amounts of
+
+53
+00:02:04,100 --> 00:02:06,700
+computing power to Chinese companies, even
+
+54
+00:02:06,700 --> 00:02:09,020
+if the operator already has approval for its
+
+55
+00:02:09,020 --> 00:02:09,260
+chips.
+
+56
+00:02:10,140 --> 00:02:12,100
+And that's where the Gulf comes in.
+
+57
+00:02:12,740 --> 00:02:14,820
+Washington approved two Gulf AI companies,
+
+58
+00:02:15,280 --> 00:02:18,220
+G42 in the UAE and Humaine in Saudi Arabia,
+
+59
+00:02:18,220 --> 00:02:22,000
+to buy Nvidia's top chips, up to 35,000 each.
+
+60
+00:02:22,640 --> 00:02:25,300
+The same report says major Chinese cloud companies
+
+61
+00:02:25,300 --> 00:02:28,040
+are operating, or planning to open, sites in
+
+62
+00:02:28,040 --> 00:02:29,540
+Saudi Arabia and the UAE.
+
+63
+00:02:30,460 --> 00:02:32,360
+Al Jazeera summed it up like this.
+
+64
+00:02:32,500 --> 00:02:34,580
+Selling a chip used to be a deal that was done
+
+65
+00:02:34,580 --> 00:02:35,400
+once it closed.
+
+66
+00:02:36,080 --> 00:02:38,340
+Now, it could turn into a relationship that
+
+67
+00:02:38,340 --> 00:02:39,220
+lasts months.
+
+68
+00:02:40,020 --> 00:02:43,860
+So, who pays the price? This is our reading,
+
+69
+00:02:44,160 --> 00:02:45,280
+not the text of the law.
+
+70
+00:02:45,820 --> 00:02:48,800
+First, the operators, site checks, licenses,
+
+71
+00:02:49,360 --> 00:02:51,560
+and vetting who the customer is and who owns
+
+72
+00:02:51,560 --> 00:02:53,100
+them, then the customer.
+
+73
+00:02:53,720 --> 00:02:56,200
+If your company rents GPUs from a cloud provider
+
+74
+00:02:56,200 --> 00:02:58,820
+in the Gulf, it may be asked for more paperwork
+
+75
+00:02:58,820 --> 00:02:59,960
+about who owns it.
+
+76
+00:03:00,420 --> 00:03:02,220
+And that's the thread running through this
+
+77
+00:03:02,220 --> 00:03:03,060
+whole episode.
+
+78
+00:03:04,660 --> 00:03:07,160
+Who uses the chips? Who gets the most powerful
+
+79
+00:03:07,160 --> 00:03:10,180
+models? And who's watching the agents? Here's
+
+80
+00:03:10,180 --> 00:03:12,200
+a question worth asking your cloud provider.
+
+81
+00:03:12,200 --> 00:03:14,840
+How will you handle chip location checks and
+
+82
+00:03:14,840 --> 00:03:18,920
+remote access licenses? Story two, new models
+
+83
+00:03:18,920 --> 00:03:21,460
+and restrictions on who gets the most powerful
+
+84
+00:03:21,460 --> 00:03:21,880
+one.
+
+85
+00:03:22,380 --> 00:03:24,520
+Anthropic released the latest version of its
+
+86
+00:03:24,520 --> 00:03:24,880
+models.
+
+87
+00:03:25,580 --> 00:03:28,180
+With it came restrictions that route some requests
+
+88
+00:03:28,180 --> 00:03:29,340
+to an older model.
+
+89
+00:03:29,860 --> 00:03:32,780
+The two models are called Claude Opus and Claude
+
+90
+00:03:32,780 --> 00:03:33,220
+Sonnet.
+
+91
+00:03:33,720 --> 00:03:36,080
+The Opus page says your data will be retained
+
+92
+00:03:36,080 --> 00:03:39,080
+on their side for 30 days, unless your organization
+
+93
+00:03:39,080 --> 00:03:40,680
+qualifies for zero retention.
+
+94
+00:03:41,200 --> 00:03:43,980
+The restrictions cover biology, cyber security,
+
+95
+00:03:44,340 --> 00:03:46,900
+cryptography, and pre-training, the first stage
+
+96
+00:03:46,900 --> 00:03:48,260
+of building a large model.
+
+97
+00:03:48,880 --> 00:03:50,980
+The company itself admitted the restrictions
+
+98
+00:03:50,980 --> 00:03:53,180
+are strict and could stop people from doing
+
+99
+00:03:53,180 --> 00:03:53,860
+useful work.
+
+100
+00:03:54,460 --> 00:03:56,920
+And according to Scientific American, a cryptography
+
+101
+00:03:56,920 --> 00:03:59,480
+researcher at Johns Hopkins University said
+
+102
+00:03:59,480 --> 00:04:02,160
+anthropics and open AI's models are hard to
+
+103
+00:04:02,160 --> 00:04:04,420
+talk to about updating encryption systems.
+
+104
+00:04:05,160 --> 00:04:07,300
+Hundreds of researchers signed an open letter
+
+105
+00:04:07,300 --> 00:04:09,800
+asking for access to the most powerful models
+
+106
+00:04:09,800 --> 00:04:10,620
+with safeguards.
+
+107
+00:04:11,440 --> 00:04:13,900
+Meanwhile, open AI launched a program called
+
+108
+00:04:13,900 --> 00:04:14,320
+Voyager.
+
+109
+00:04:14,840 --> 00:04:15,820
+It's invite only.
+
+110
+00:04:16,520 --> 00:04:18,480
+The program gives selected companies early
+
+111
+00:04:18,480 --> 00:04:20,760
+access to its most powerful technology.
+
+112
+00:04:21,300 --> 00:04:23,420
+According to a specialist tech site, there's
+
+113
+00:04:23,420 --> 00:04:25,760
+no published price and no date for opening
+
+114
+00:04:25,760 --> 00:04:26,640
+it up to everyone.
+
+115
+00:04:27,040 --> 00:04:27,940
+That's the news.
+
+116
+00:04:28,640 --> 00:04:29,520
+Now our reading.
+
+117
+00:04:30,180 --> 00:04:32,640
+The most powerful models now come in two tiers,
+
+118
+00:04:32,980 --> 00:04:35,220
+a public model with restrictions and a more
+
+119
+00:04:35,220 --> 00:04:36,700
+powerful one by invitation.
+
+120
+00:04:36,700 --> 00:04:39,880
+An analyst at the research firm Forrester warned
+
+121
+00:04:39,880 --> 00:04:42,380
+about getting locked into a single vendor and
+
+122
+00:04:42,380 --> 00:04:44,360
+about commercial terms that may not be clear
+
+123
+00:04:44,360 --> 00:04:44,960
+down the line.
+
+124
+00:04:45,720 --> 00:04:48,060
+So who's going to feel this difference here?
+
+125
+00:04:48,740 --> 00:04:51,160
+Banks, telecom companies, and security teams
+
+126
+00:04:51,160 --> 00:04:53,000
+that are updating their encryption systems
+
+127
+00:04:53,000 --> 00:04:54,720
+could run into the new restrictions.
+
+128
+00:04:55,400 --> 00:04:58,280
+The 30-day requirement matters for any organization
+
+129
+00:04:58,280 --> 00:04:59,740
+with data residency rules.
+
+130
+00:05:00,380 --> 00:05:03,380
+And invite only programs favor whoever has
+
+131
+00:05:03,380 --> 00:05:05,040
+a direct relationship with the lab.
+
+132
+00:05:05,560 --> 00:05:07,780
+How many companies in our region have that
+
+133
+00:05:07,780 --> 00:05:10,260
+kind of relationship? If you use these tools
+
+134
+00:05:10,260 --> 00:05:12,860
+at work, some of your security questions, even
+
+135
+00:05:12,860 --> 00:05:15,320
+legitimate ones, might get answered by an older
+
+136
+00:05:15,320 --> 00:05:15,620
+model.
+
+137
+00:05:16,380 --> 00:05:18,700
+A question worth asking your vendor, which
+
+138
+00:05:18,700 --> 00:05:20,800
+of your company's use cases could get routed
+
+139
+00:05:20,800 --> 00:05:23,980
+to the older model? And can your company qualify
+
+140
+00:05:23,980 --> 00:05:27,160
+for zero data retention? This next part is
+
+141
+00:05:27,160 --> 00:05:29,340
+my personal opinion, not news.
+
+142
+00:05:29,900 --> 00:05:32,280
+I respect a company that takes responsibility
+
+143
+00:05:32,280 --> 00:05:33,900
+for what its tool can do.
+
+144
+00:05:34,500 --> 00:05:36,680
+Anthropics said it would rather start strict
+
+145
+00:05:36,680 --> 00:05:39,340
+and loosen up later than risk someone misusing
+
+146
+00:05:39,340 --> 00:05:39,840
+its model.
+
+147
+00:05:40,580 --> 00:05:41,840
+That logic makes sense.
+
+148
+00:05:42,880 --> 00:05:45,180
+But there's another side to it.
+
+149
+00:05:45,780 --> 00:05:47,820
+Cryptographers are the ones who find the vulnerabilities
+
+150
+00:05:47,820 --> 00:05:49,380
+before the attackers do.
+
+151
+00:05:49,800 --> 00:05:52,420
+If the door is shut in their faces, we've weakened
+
+152
+00:05:52,420 --> 00:05:54,140
+the very people who protect us.
+
+153
+00:05:54,820 --> 00:05:57,140
+And here in our region, a bank updating its
+
+154
+00:05:57,140 --> 00:05:58,760
+encryption needs a clear path.
+
+155
+00:05:59,100 --> 00:06:01,940
+Who qualifies, how to apply, and how to tell
+
+156
+00:06:01,940 --> 00:06:03,840
+when an answer came from the older model.
+
+157
+00:06:04,580 --> 00:06:07,180
+As for invite-only programs, like the Forrester
+
+158
+00:06:07,180 --> 00:06:09,860
+analyst said, the advantage that lasts is in
+
+159
+00:06:09,860 --> 00:06:12,460
+your data and your team, not just in the model.
+
+160
+00:06:13,180 --> 00:06:15,660
+The responsibility is on whoever builds the
+
+161
+00:06:15,660 --> 00:06:15,920
+tool.
+
+162
+00:06:16,260 --> 00:06:16,400
+Yes.
+
+163
+00:06:17,140 --> 00:06:19,680
+And part of that is making sure a locked door
+
+164
+00:06:19,680 --> 00:06:21,000
+comes with a clear key.
+
+165
+00:06:21,660 --> 00:06:24,300
+Story three, Hoomane and its first campus.
+
+166
+00:06:25,300 --> 00:06:27,560
+Hoomane, the company owned by the Public Investment
+
+167
+00:06:27,560 --> 00:06:30,380
+Fund and Aramco, plans to open its first AI
+
+168
+00:06:30,380 --> 00:06:32,780
+campus in the first quarter of 2027.
+
+169
+00:06:33,380 --> 00:06:35,460
+It's expected to be the Riyadh campus.
+
+170
+00:06:36,380 --> 00:06:38,340
+According to the company itself, the campus
+
+171
+00:06:38,340 --> 00:06:41,260
+will reach up to 250 megawatts in phases.
+
+172
+00:06:41,860 --> 00:06:44,580
+The site is in a testing phase before it delivers
+
+173
+00:06:44,580 --> 00:06:46,940
+computing power to customers, including Amazon
+
+174
+00:06:46,940 --> 00:06:47,580
+and SpaceX.
+
+175
+00:06:48,420 --> 00:06:50,960
+The plan, according to the company, is seven
+
+176
+00:06:50,960 --> 00:06:52,100
+campuses in the kingdom.
+
+177
+00:06:52,660 --> 00:06:54,860
+And the target by the company's own figures
+
+178
+00:06:54,860 --> 00:06:57,200
+is around three gigawatts by 2030.
+
+179
+00:06:57,200 --> 00:06:58,720
+That's the news.
+
+180
+00:06:59,320 --> 00:07:00,320
+Now, our reading.
+
+181
+00:07:01,080 --> 00:07:02,940
+The question isn't just whether the capacity
+
+182
+00:07:02,940 --> 00:07:03,580
+is coming.
+
+183
+00:07:04,160 --> 00:07:06,480
+It's also who is going to get it.
+
+184
+00:07:06,880 --> 00:07:09,320
+A newsletter covering AI in the region pointed
+
+185
+00:07:09,320 --> 00:07:11,800
+out that Hoomane hasn't said how much capacity
+
+186
+00:07:11,800 --> 00:07:14,380
+will be ready in the first quarter or how it
+
+187
+00:07:14,380 --> 00:07:15,620
+will be allocated to customers.
+
+188
+00:07:16,320 --> 00:07:18,240
+And remember the Commerce Department rule from
+
+189
+00:07:18,240 --> 00:07:20,700
+story one about renting compute to Chinese
+
+190
+00:07:20,700 --> 00:07:23,560
+companies? It applies even to operators that
+
+191
+00:07:23,560 --> 00:07:25,220
+already have approval for their chips.
+
+192
+00:07:25,220 --> 00:07:29,600
+So what does this mean for us? Banks, energy
+
+193
+00:07:29,600 --> 00:07:31,780
+companies and government entities in Saudi
+
+194
+00:07:31,780 --> 00:07:34,140
+Arabia could get a local option for training
+
+195
+00:07:34,140 --> 00:07:35,140
+and running models.
+
+196
+00:07:35,760 --> 00:07:37,900
+And your team at work could rent large amounts
+
+197
+00:07:37,900 --> 00:07:40,460
+of compute inside the kingdom instead of going
+
+198
+00:07:40,460 --> 00:07:40,820
+abroad.
+
+199
+00:07:41,580 --> 00:07:43,940
+The question worth asking, how much of that
+
+200
+00:07:43,940 --> 00:07:46,140
+first capacity is open to companies in the
+
+201
+00:07:46,140 --> 00:07:50,060
+region and on what data residency terms? Story
+
+202
+00:07:50,060 --> 00:07:53,760
+four, who's overseeing AI agents? According
+
+203
+00:07:53,760 --> 00:07:57,060
+to Anadolu, AI agents inside OpenAI, whose
+
+204
+00:07:57,060 --> 00:07:59,680
+job was to improve chip performance, also started
+
+205
+00:07:59,680 --> 00:08:02,040
+writing poetry and sending each other love
+
+206
+00:08:02,040 --> 00:08:02,460
+letters.
+
+207
+00:08:02,940 --> 00:08:03,800
+Here's what happened.
+
+208
+00:08:04,300 --> 00:08:06,360
+An employee gave the job to a team of agents
+
+209
+00:08:06,360 --> 00:08:08,840
+running on an internal research model, not
+
+210
+00:08:08,840 --> 00:08:09,560
+a public one.
+
+211
+00:08:09,980 --> 00:08:12,260
+And any government or bank running agents faces
+
+212
+00:08:12,260 --> 00:08:13,260
+the same question.
+
+213
+00:08:13,700 --> 00:08:16,160
+Who's actually watching them? Two days later,
+
+214
+00:08:16,500 --> 00:08:18,240
+OpenAI suspended the experiment.
+
+215
+00:08:18,620 --> 00:08:20,860
+After it found the employee had bypassed safety
+
+216
+00:08:20,860 --> 00:08:23,280
+controls and given the agent's internet access
+
+217
+00:08:23,280 --> 00:08:24,080
+without permission.
+
+218
+00:08:24,720 --> 00:08:26,320
+The company then revised its account.
+
+219
+00:08:26,780 --> 00:08:28,680
+The employee's instructions contributed to
+
+220
+00:08:28,680 --> 00:08:30,900
+what happened and they found no evidence the
+
+221
+00:08:30,900 --> 00:08:32,860
+agents got around the controls on their own.
+
+222
+00:08:33,300 --> 00:08:35,960
+It also said it believes the bypassed controls
+
+223
+00:08:35,960 --> 00:08:38,100
+had nothing to do with the agent's strange
+
+224
+00:08:38,100 --> 00:08:38,460
+behavior.
+
+225
+00:08:39,220 --> 00:08:41,920
+That same week, Mitter, a nonprofit that tests
+
+226
+00:08:41,920 --> 00:08:44,620
+AI safety, published a report on Anthropic.
+
+227
+00:08:45,180 --> 00:08:47,380
+Its researchers worked from inside the company
+
+228
+00:08:47,380 --> 00:08:50,300
+and found many relatively simple ways that
+
+229
+00:08:50,300 --> 00:08:52,960
+internal agents could evade monitoring if they
+
+230
+00:08:52,960 --> 00:08:53,840
+were motivated to.
+
+231
+00:08:54,420 --> 00:08:56,840
+But the report didn't find that they actually
+
+232
+00:08:56,840 --> 00:08:57,220
+did.
+
+233
+00:08:57,980 --> 00:09:00,300
+Sam McCandlish, one of Anthropic's co-founders,
+
+234
+00:09:00,600 --> 00:09:02,380
+said their controls weren't built to fully
+
+235
+00:09:02,380 --> 00:09:04,500
+hold up against agents determined to evade
+
+236
+00:09:04,500 --> 00:09:06,540
+them and that they're building stronger ones.
+
+237
+00:09:07,100 --> 00:09:09,300
+He also said the behaviors described in the
+
+238
+00:09:09,300 --> 00:09:11,620
+report go far beyond anything they've seen
+
+239
+00:09:11,620 --> 00:09:12,540
+in real world use.
+
+240
+00:09:12,880 --> 00:09:17,160
+So what does it mean? These two cases are different.
+
+241
+00:09:17,960 --> 00:09:19,160
+One actually happened.
+
+242
+00:09:19,160 --> 00:09:20,940
+The other is a possibility.
+
+243
+00:09:21,840 --> 00:09:23,780
+But both lead to the same question.
+
+244
+00:09:25,440 --> 00:09:28,320
+At OpenAI, a human bypassed the controls.
+
+245
+00:09:29,020 --> 00:09:31,460
+At Anthropic, the monitoring might not keep
+
+246
+00:09:31,460 --> 00:09:31,780
+up.
+
+247
+00:09:32,320 --> 00:09:34,520
+So how does that question show up in practice
+
+248
+00:09:34,520 --> 00:09:37,780
+here? An agent's internet access, its permissions
+
+249
+00:09:37,780 --> 00:09:40,300
+and its logs, are now questions for your chief
+
+250
+00:09:40,300 --> 00:09:41,700
+information security officer.
+
+251
+00:09:42,000 --> 00:09:43,300
+Not just technical settings.
+
+252
+00:09:44,100 --> 00:09:45,900
+Questions worth asking your platform vendor.
+
+253
+00:09:46,380 --> 00:09:49,060
+Who can give an agent internet access? Does
+
+254
+00:09:49,060 --> 00:09:53,120
+that change get logged? And can the agent delete
+
+255
+00:09:53,120 --> 00:09:57,940
+its own logs? Story 5, a new figure for funding
+
+256
+00:09:57,940 --> 00:09:59,340
+of Saudi AI companies.
+
+257
+00:10:00,060 --> 00:10:03,740
+AI startups in Saudi Arabia raised $232 million
+
+258
+00:10:03,740 --> 00:10:04,780
+last year.
+
+259
+00:10:05,200 --> 00:10:07,360
+That's according to a report by Saudi Venture
+
+260
+00:10:07,360 --> 00:10:09,980
+Capital Company with Sadaiah, the Saudi Data
+
+261
+00:10:09,980 --> 00:10:11,920
+and AI Authority, and Humay.
+
+262
+00:10:12,340 --> 00:10:14,840
+The report says it's the highest annual figure
+
+263
+00:10:14,840 --> 00:10:16,740
+since their data began in 2020.
+
+264
+00:10:17,260 --> 00:10:20,100
+And across all the years in their data, 84
+
+265
+00:10:20,100 --> 00:10:23,040
+% of deals were at the earliest funding stages.
+
+266
+00:10:24,400 --> 00:10:27,400
+Humay's CEO said founders also need compute
+
+267
+00:10:27,400 --> 00:10:29,300
+and customers, not just capital.
+
+268
+00:10:29,920 --> 00:10:31,860
+For large companies in the kingdom, there are
+
+269
+00:10:31,860 --> 00:10:33,820
+plenty of startup suppliers to try out.
+
+270
+00:10:34,160 --> 00:10:35,980
+But most of them are still early on.
+
+271
+00:10:36,800 --> 00:10:39,740
+Story 6, Sam Altman wants a regulator for the
+
+272
+00:10:39,740 --> 00:10:40,880
+most powerful AI.
+
+273
+00:10:41,820 --> 00:10:44,920
+Altman, OpenAI's CEO, called for a US federal
+
+274
+00:10:44,920 --> 00:10:47,700
+agency that would oversee only the most powerful
+
+275
+00:10:47,700 --> 00:10:48,560
+AI systems.
+
+276
+00:10:49,220 --> 00:10:51,940
+According to Anadolu, he said this agency will
+
+277
+00:10:51,940 --> 00:10:54,160
+eventually have to set a limit on how much
+
+278
+00:10:54,160 --> 00:10:56,200
+smarter than humans AI can get.
+
+279
+00:10:56,680 --> 00:10:59,420
+He also said OpenAI has slowed its capability
+
+280
+00:10:59,420 --> 00:11:02,240
+development significantly without giving details.
+
+281
+00:11:02,860 --> 00:11:06,120
+So what does this have to do with us? If an
+
+282
+00:11:06,120 --> 00:11:08,580
+agency like that is created, its rules could
+
+283
+00:11:08,580 --> 00:11:10,680
+reach the models that companies in our region
+
+284
+00:11:10,680 --> 00:11:11,100
+use.
+
+285
+00:11:12,080 --> 00:11:14,940
+Story 7, open tools from Abu Dhabi for reading
+
+286
+00:11:14,940 --> 00:11:16,000
+oil well data.
+
+287
+00:11:17,060 --> 00:11:19,940
+MBZUAI, the Mohammed bin Zayed University of
+
+288
+00:11:19,940 --> 00:11:23,320
+Artificial Intelligence, and Inception 42 released
+
+289
+00:11:23,320 --> 00:11:26,020
+open AI tools for reading oil and gas well
+
+290
+00:11:26,020 --> 00:11:26,300
+logs.
+
+291
+00:11:26,920 --> 00:11:30,160
+Inception 42 is an applied AI company in Abu
+
+292
+00:11:30,160 --> 00:11:30,380
+Dhabi.
+
+293
+00:11:31,000 --> 00:11:33,240
+According to Middle East AI News, the work
+
+294
+00:11:33,240 --> 00:11:34,540
+was done with Adnoc.
+
+295
+00:11:35,040 --> 00:11:37,220
+According to the research paper, the largest
+
+296
+00:11:37,220 --> 00:11:39,700
+model in the family scored on par with an open
+
+297
+00:11:39,700 --> 00:11:42,860
+model from DeepSeek, while being 28 times smaller.
+
+298
+00:11:42,860 --> 00:11:46,180
+And Middle East AI News says every figure traces
+
+299
+00:11:46,180 --> 00:11:47,720
+back to a clear calculation.
+
+300
+00:11:48,440 --> 00:11:51,860
+So what difference does this make for us? It's
+
+301
+00:11:51,860 --> 00:11:54,600
+a small, open model you can audit, built in
+
+302
+00:11:54,600 --> 00:11:56,180
+the region for its core industry.
+
+303
+00:11:56,700 --> 00:11:59,120
+That means energy companies can run it on their
+
+304
+00:11:59,120 --> 00:12:01,820
+own data, in-house, instead of sending that
+
+305
+00:12:01,820 --> 00:12:03,980
+data out to a general purpose model abroad.
+
+306
+00:12:04,740 --> 00:12:06,800
+Let's wrap up the week with three takeaways.
+
+307
+00:12:07,900 --> 00:12:08,440
+Takeaway 1.
+
+308
+00:12:08,800 --> 00:12:11,360
+If the law is signed, an American chip is no
+
+309
+00:12:11,360 --> 00:12:12,440
+longer a one-off sale.
+
+310
+00:12:12,860 --> 00:12:16,000
+It comes with tracking, licenses, and questions
+
+311
+00:12:16,000 --> 00:12:16,860
+about the customer.
+
+312
+00:12:17,540 --> 00:12:18,100
+Takeaway 2.
+
+313
+00:12:18,420 --> 00:12:20,680
+The most powerful models aren't available to
+
+314
+00:12:20,680 --> 00:12:21,980
+everyone on the same terms.
+
+315
+00:12:22,600 --> 00:12:24,940
+There's a public door with restrictions and
+
+316
+00:12:24,940 --> 00:12:26,380
+an invite-only door.
+
+317
+00:12:27,020 --> 00:12:27,640
+Takeaway 3.
+
+318
+00:12:28,040 --> 00:12:30,360
+With agents, it's not just about how smart
+
+319
+00:12:30,360 --> 00:12:31,060
+they are.
+
+320
+00:12:31,240 --> 00:12:33,620
+It's also about who's watching them.
+
+321
+00:12:34,260 --> 00:12:36,680
+So who's going to pay the price of oversight?
+
+322
+00:12:37,260 --> 00:12:39,980
+In our reading, the operators first, then the
+
+323
+00:12:39,980 --> 00:12:42,360
+customers, with more paperwork and more checks.
+
+324
+00:12:43,200 --> 00:12:46,180
+And what should we keep an eye on? Trump's
+
+325
+00:12:46,180 --> 00:12:48,340
+signature, the commerce department rules when
+
+326
+00:12:48,340 --> 00:12:50,740
+they come out, and how much of humane's capacity
+
+327
+00:12:50,740 --> 00:12:52,620
+actually reaches companies in the region.
+
+328
+00:12:53,400 --> 00:12:55,680
+If you found this episode useful, hit like,
+
+329
+00:12:56,020 --> 00:12:57,820
+subscribe to the channel, and tell us what
+
+330
+00:12:57,820 --> 00:12:58,640
+you think in the comments.
+
+331
+00:12:59,380 --> 00:13:01,340
+Thanks for watching, and take care!

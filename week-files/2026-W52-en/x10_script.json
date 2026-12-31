@@ -1,0 +1,393 @@
+{
+ "stage": "script",
+ "week": "2026-W52-en",
+ "findings": [
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "Opening: [hook-words] «331 US representatives voted for a new law. Not a single one…» (71 words).",
+   "fix": "the cold open (before the first [Section] that follows it) runs over 50 spoken words: keep one story, its number and one question, then one sentence on what's coming",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "cold open"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "About 14.1 minutes at 150 words a minute; the playbook asks 11 to 12.",
+   "fix": "Cut or deepen the analysis, never pad with stories.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "whole episode"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "«Story One: The Chip Tracking Law» runs about 181 s; a deep story is 60 to 180.",
+   "fix": "Cut the second example or the repeated figure.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Story One: The Chip Tracking Law"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "«Story Two: New Models and Restrictions» runs about 201 s; a deep story is 60 to 180.",
+   "fix": "Cut the second example or the repeated figure.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Story Two: New Models and Restrictions"
+  },
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "No «Wissam's view» segment: every episode carries one.",
+   "fix": "Add a 45 to 90 s view after the facts of the week's biggest story, opened by its title card.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "whole episode"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "4 deep stories without the «What it means» switch: «Story One: The Chip Tracking Law», «Story Two: New Models and Restrictions», «Story Three: HUMAIN's Campus», «Story Four: Oversight of AI Agents».",
+   "fix": "One spoken line and a [Visual: title What it means] card where the news ends.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Story One: The Chip Tracking Law"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "No bottom-line segment before the sign-off.",
+   "fix": "45 to 60 s: the week's three conclusions and the questions to watch.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "whole episode"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "«Opening» drags: After the hook, a teaser and a credentials line delay Story One.",
+   "fix": "Cut the repeat or the run of figures there.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Opening"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "«Story One: The Chip Tracking Law» drags: At 181 s, three provisions and a figures run come before the analysis; the law/rule split is only clear late.",
+   "fix": "Cut the repeat or the run of figures there.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Story One: The Chip Tracking Law"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "«Story Two: New Models and Restrictions» drags: At 201 s it is the longest story, with price, retention, restrictions, a quote, the letter and Voyager all in the news half, then a Take that restates the analysis.",
+   "fix": "Cut the repeat or the run of figures there.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Story Two: New Models and Restrictions"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "«Story Five: AI Funding in Saudi Arabia» rushed: 44 s with no 'why it matters' beat and no closing question.",
+   "fix": "Give it room: a [Pause] or one more sentence of why it matters.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Story Five: AI Funding in Saudi Arabia"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "«Story Six: Altman and a Regulator» rushed: Thin news, and the regional lens is one vague line.",
+   "fix": "Give it room: a [Pause] or one more sentence of why it matters.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Story Six: Altman and a Regulator"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "«The Week in Review» drags: 52 s that repeats the takeaways and then leaves out stories 3, 5, 6 and 7.",
+   "fix": "Cut the repeat or the run of figures there.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "The Week in Review"
+  },
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "At 14.1 minutes the episode runs about two minutes over the 11 to 12 minute target, and the viewer feels it in the middle of Stories One and Two.",
+   "fix": "Cut about two minutes: trim Story Two's news half (price line, Voyager details), drop the second Forrester mention in the Take, and shorten the Story One provisions.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "whole episode"
+  },
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "The Gulf stake is claimed before the law is explained, and the Commerce rule only separates from the law later, so the viewer blurs the two (the council's main point).",
+   "fix": "Cut the early Gulf line and open the 'What does it mean?' beat with 'This is a separate rule, not part of this law', then bring in the 35,000-chip approvals as the regional lens.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Story One: \"Any data center in the Gulf running on advanced American chips could feel it directly.\""
+  },
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "The Take comes after a full analysis and a vendor question, so it feels like a third ending to Story Two, and it adds a claim ('rather start strict and loosen up later') that the news never made.",
+   "fix": "Shorten the Take to about 45 s, cut the claim that is not in the news half, and move it to follow the agents story or the chip law, the week's thread.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Story Two: \"Wissam's Take\""
+  },
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "The reorder the council asked for is not done: HUMAIN sits after the Anthropic story, so the Commerce-rule callback in Story Three lands two stories after it is explained.",
+   "fix": "Put HUMAIN's campus right after the chip law and move Altman's regulator next to the agents story.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Story Two: \"Story 2 of 7: New models, and invite-only doors\""
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "Three quick stories end flat ('most of them are still early on', 'could reach the models') with no question to ask, unlike Stories One to Four.",
+   "fix": "Give each one a closing question in the same style, for example for Story Five: 'ask a startup supplier how much compute and which customers it already has'.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Story Five, Story Six, Story Seven"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "The recap covers only Stories One, Two and Four, so Story Three, the funding, Altman and the oil wells vanish and the ending feels narrow.",
+   "fix": "Tie each takeaway to the stories behind it, and add HUMAIN to the three takeaways or the watch list.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "The Week in Review: \"Takeaway three\""
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "The HUMAIN teaser and the credentials line add about 15 s after the hook and weaken the single story.",
+   "fix": "Cut the teaser and state the thread right after the question: 'who uses the chips, who gets the top models, who's watching the agents'.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Opening: \"Also in this episode: Saudi Arabia's HUMAIN\""
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "A run of facts (price, retention, four restriction areas, a quote, the letter, Voyager) crowds the news half before any analysis.",
+   "fix": "Keep the restrictions and Voyager, move the retention line into the analysis, and drop the price on-screen text.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Story Two: \"The Opus page says your data will be retained\""
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "A commentary line sits between the poetry anecdote and the suspension, so the facts are interrupted before the key clarification.",
+   "fix": "Move that line down into 'What does it mean?' after the two-case contrast.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Story Four: \"who's actually watching them?\""
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "The writer ends nearly every story with 'So what does this mean for us?' and then adds a vendor question, so the structure feels formulaic every week.",
+   "fix": "Cap the 'for us' question at three per episode, vary its wording, and give a bare consequence in the other stories.",
+   "at": null,
+   "kind": "pipeline change",
+   "gate": false,
+   "where": "whole episode"
+  }
+ ],
+ "measures": {
+  "minutes": 14.1,
+  "sections": 10,
+  "wpm": 150.0,
+  "first_30s": "331 US representatives voted for a new law. Not a single one voted against. If it's signed, the most powerful AI chips will have to prove where they are. And major Gulf companies are building their data centers on those chips. So who's going to pay for this oversight? Also in this episode: Saudi Arabia's HUMAIN, and its target date for its first campus. Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've",
+  "sections_table": [
+   {
+    "title": "Opening",
+    "kind": "cold open",
+    "words": 88,
+    "seconds": 35,
+    "start": 0,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "Story One: The Chip Tracking Law",
+    "kind": "story",
+    "words": 452,
+    "seconds": 181,
+    "start": 35,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "Story Two: New Models and Restrictions",
+    "kind": "story",
+    "words": 502,
+    "seconds": 201,
+    "start": 216,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "Story Three: HUMAIN's Campus",
+    "kind": "story",
+    "words": 243,
+    "seconds": 97,
+    "start": 417,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "Story Four: Oversight of AI Agents",
+    "kind": "story",
+    "words": 328,
+    "seconds": 131,
+    "start": 514,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "Story Five: AI Funding in Saudi Arabia",
+    "kind": "story",
+    "words": 109,
+    "seconds": 44,
+    "start": 645,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "Story Six: Altman and a Regulator",
+    "kind": "story",
+    "words": 94,
+    "seconds": 38,
+    "start": 689,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "Story Seven: AI for Oil Wells",
+    "kind": "story",
+    "words": 141,
+    "seconds": 56,
+    "start": 726,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "The Week in Review",
+    "kind": "story",
+    "words": 130,
+    "seconds": 52,
+    "start": 783,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "Closing",
+    "kind": "sign-off",
+    "words": 27,
+    "seconds": 11,
+    "start": 835,
+    "view": false,
+    "means": false
+   }
+  ],
+  "hook": {
+   "lands": true,
+   "note": "The 331-to-0 vote and the Gulf stake land inside 15 seconds, but the HUMAIN teaser and a long intro push the real start past 30 seconds."
+  },
+  "pacing": [
+   {
+    "section": "Opening",
+    "verdict": "drags",
+    "why": "After the hook, a teaser and a credentials line delay Story One."
+   },
+   {
+    "section": "Story One: The Chip Tracking Law",
+    "verdict": "drags",
+    "why": "At 181 s, three provisions and a figures run come before the analysis; the law/rule split is only clear late."
+   },
+   {
+    "section": "Story Two: New Models and Restrictions",
+    "verdict": "drags",
+    "why": "At 201 s it is the longest story, with price, retention, restrictions, a quote, the letter and Voyager all in the news half, then a Take that restates the analysis."
+   },
+   {
+    "section": "Story Three: HUMAIN's Campus",
+    "verdict": "holds",
+    "why": "97 s, with clear facts and a question at the end."
+   },
+   {
+    "section": "Story Four: Oversight of AI Agents",
+    "verdict": "holds",
+    "why": "Two cases are balanced, and the analysis ends on three concrete questions."
+   },
+   {
+    "section": "Story Five: AI Funding in Saudi Arabia",
+    "verdict": "rushed",
+    "why": "44 s with no 'why it matters' beat and no closing question."
+   },
+   {
+    "section": "Story Six: Altman and a Regulator",
+    "verdict": "rushed",
+    "why": "Thin news, and the regional lens is one vague line."
+   },
+   {
+    "section": "Story Seven: AI for Oil Wells",
+    "verdict": "holds",
+    "why": "The regional lens is concrete, but the 'clear calculation' line is filler."
+   },
+   {
+    "section": "The Week in Review",
+    "verdict": "drags",
+    "why": "52 s that repeats the takeaways and then leaves out stories 3, 5, 6 and 7."
+   },
+   {
+    "section": "Closing",
+    "verdict": "holds",
+    "why": "A short call to action."
+   }
+  ]
+ },
+ "notes": [],
+ "ran": true,
+ "cost_usd": 0.0535
+}

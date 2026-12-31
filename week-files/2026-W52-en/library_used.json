@@ -1,0 +1,266 @@
+[
+  {
+    "shot": 1,
+    "start": 5.8,
+    "end": 10.8,
+    "search": "cased gold chips at control gate, cyan lanes open, orange lane shuttered",
+    "key": "cased gold chips at control gate, cyan lanes open, orange lane shuttered",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/chip-export-gate.mp4"
+  },
+  {
+    "shot": 2,
+    "start": 10.8,
+    "end": 18.0,
+    "search": "cold aisle between server racks, cyan and magenta LED strips, haze",
+    "key": "cold aisle between server racks, cyan and magenta LED strips, haze",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/data-centre-hall.mp4"
+  },
+  {
+    "shot": 8,
+    "start": 51.7,
+    "end": 57.2,
+    "search": "GPU server rack front, steel pull handle, green status lights",
+    "key": "GPU server rack front, steel pull handle, green status lights",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/gpu-rack-status-lights.mp4"
+  },
+  {
+    "shot": 10,
+    "start": 62.8,
+    "end": 67.8,
+    "search": "thick open law book on a walnut lectern, lattice sunlight across pages",
+    "key": "thick open law book on a walnut lectern, lattice sunlight across pages",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/rulebook-lectern.mp4"
+  },
+  {
+    "shot": 11,
+    "start": 67.8,
+    "end": 76.1,
+    "search": "macro of AI accelerator die, memory stacks, gold capacitors",
+    "key": "macro of AI accelerator die, memory stacks, gold capacitors",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/gpu-chip-macro.mp4"
+  },
+  {
+    "shot": 14,
+    "start": 86.7,
+    "end": 93.6,
+    "search": "armoured subsea fibre cable on Gulf seabed, cyan pulse",
+    "key": "armoured subsea fibre cable on Gulf seabed, cyan pulse",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/subsea-cable.mp4"
+  },
+  {
+    "shot": 16,
+    "start": 98.1,
+    "end": 103.2,
+    "search": "automated container port at dusk, cranes and driverless carriers",
+    "key": "automated container port at dusk, cranes and driverless carriers",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/automated-port.mp4"
+  },
+  {
+    "shot": 22,
+    "start": 142.6,
+    "end": 150.5,
+    "search": "switch room energy meters spinning, copper busbars, cyan server-hall door",
+    "key": "switch room energy meters spinning, copper busbars, cyan server-hall door",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/power-cost-meters.mp4"
+  },
+  {
+    "shot": 23,
+    "start": 150.5,
+    "end": 158.1,
+    "search": "signed contract on walnut desk, gold foil seal, black pen",
+    "key": "signed contract on walnut desk, gold foil seal, black pen",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/contract-seal-desk.mp4"
+  },
+  {
+    "shot": 26,
+    "start": 172.2,
+    "end": 180.3,
+    "search": "navy passport booklet, identity card with gold chip on it",
+    "key": "navy passport booklet, identity card with gold chip on it",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/passport-id-chip.mp4"
+  },
+  {
+    "shot": 31,
+    "start": 213.7,
+    "end": 221.2,
+    "search": "robot shuttle pulls glowing gold bin from storage aisle",
+    "key": "robot shuttle pulls glowing gold bin from storage aisle",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/rag-retrieval-shuttle.mp4"
+  },
+  {
+    "shot": 33,
+    "start": 228.9,
+    "end": 234.5,
+    "search": "AI model capsules at sealed amber release gate, one held",
+    "key": "AI model capsules at sealed amber release gate, one held",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/release-hold-gate.mp4"
+  },
+  {
+    "shot": 41,
+    "start": 276.7,
+    "end": 282.7,
+    "search": "tabbed contract under lamp, vendor laptop, Gulf boardroom night",
+    "key": "tabbed contract under lamp, vendor laptop, Gulf boardroom night",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/vendor-due-diligence.mp4"
+  },
+  {
+    "shot": 43,
+    "start": 288.7,
+    "end": 295.4,
+    "search": "empty marble bank hall at night, one terminal glowing",
+    "key": "empty marble bank hall at night, one terminal glowing",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/bank-branch-after-hours.mp4"
+  },
+  {
+    "shot": 44,
+    "start": 295.4,
+    "end": 300.4,
+    "search": "concrete vault blast door opens onto caged server racks",
+    "key": "concrete vault blast door opens onto caged server racks",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/sovereign-data-vault.mp4"
+  },
+  {
+    "shot": 45,
+    "start": 300.4,
+    "end": 309.4,
+    "search": "Drone over a Gulf corniche at blue hour",
+    "key": "Drone over a Gulf corniche at blue hour",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/uae-skyline-dusk.mp4"
+  },
+  {
+    "shot": 46,
+    "start": 309.4,
+    "end": 316.1,
+    "search": "gold caret typing in a laptop prompt field, dark keyboard",
+    "key": "gold caret typing in a laptop prompt field, dark keyboard",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/search-field-typing.mp4"
+  },
+  {
+    "shot": 49,
+    "start": 345.8,
+    "end": 350.3,
+    "search": "close-up of code on a monitor, one line marked gold",
+    "key": "close-up of code on a monitor, one line marked gold",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/code-line-flagged.mp4"
+  },
+  {
+    "shot": 56,
+    "start": 398.9,
+    "end": 401.9,
+    "search": "aerial desert AI data-centre campus at golden hour, pylons, solar",
+    "key": "aerial desert AI data-centre campus at golden hour, pylons, solar",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/gigawatt-campus.mp4"
+  },
+  {
+    "shot": 57,
+    "start": 401.9,
+    "end": 408.4,
+    "search": "macro of liquid-cooled server blade, glass coolant tubes, amber and cyan",
+    "key": "macro of liquid-cooled server blade, glass coolant tubes, amber and cyan",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/liquid-cooling.mp4"
+  },
+  {
+    "shot": 58,
+    "start": 408.4,
+    "end": 414.8,
+    "search": "low drone pass over data-hall steel frame rising in Saudi desert",
+    "key": "low drone pass over data-hall steel frame rising in Saudi desert",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/saudi-desert-buildout.mp4"
+  },
+  {
+    "shot": 61,
+    "start": 426.9,
+    "end": 431.6,
+    "search": "glass order wall filling with gold allocation bars, trading hall",
+    "key": "glass order wall filling with gold allocation bars, trading hall",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/share-order-book.mp4"
+  },
+  {
+    "shot": 63,
+    "start": 436.3,
+    "end": 442.6,
+    "search": "macro patch cords, one pulse stopped at an inline filter",
+    "key": "macro patch cords, one pulse stopped at an inline filter",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/security-pulse-filter.mp4"
+  },
+  {
+    "shot": 65,
+    "start": 448.8,
+    "end": 455.8,
+    "search": "giant amber training pod beside cyan request-lit inference cabinets",
+    "key": "giant amber training pod beside cyan request-lit inference cabinets",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/training-vs-inference.mp4"
+  },
+  {
+    "shot": 66,
+    "start": 455.8,
+    "end": 461.3,
+    "search": "small edge box, 2U server and big GPU chassis on bench",
+    "key": "small edge box, 2U server and big GPU chassis on bench",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/model-sizes-bench.mp4"
+  },
+  {
+    "shot": 70,
+    "start": 490.0,
+    "end": 495.4,
+    "search": "three robot arms pick, inspect and place parcels",
+    "key": "three robot arms pick, inspect and place parcels",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/agent-robot-cell.mp4"
+  },
+  {
+    "shot": 74,
+    "start": 513.3,
+    "end": 519.2,
+    "search": "log rows scrolling on a server-room monitor, one row gold",
+    "key": "log rows scrolling on a server-room monitor, one row gold",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/log-lines-monitor.mp4"
+  },
+  {
+    "shot": 79,
+    "start": 547.1,
+    "end": 555.3,
+    "search": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+    "key": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/office-ai-work.mp4"
+  },
+  {
+    "shot": 91,
+    "start": 629.9,
+    "end": 636.3,
+    "search": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+    "key": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/team-workshop.mp4"
+  },
+  {
+    "shot": 96,
+    "start": 665.8,
+    "end": 671.6,
+    "search": "empty Gulf council chamber, mashrabiya sunlight, glowing display wall",
+    "key": "empty Gulf council chamber, mashrabiya sunlight, glowing display wall",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/regulation-chamber.mp4"
+  },
+  {
+    "shot": 101,
+    "start": 702.9,
+    "end": 711.6,
+    "search": "CMM probe checks a row of machined parts; one stopped",
+    "key": "CMM probe checks a row of machined parts; one stopped",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/benchmark-gauge-lab.mp4"
+  },
+  {
+    "shot": 102,
+    "start": 711.6,
+    "end": 716.7,
+    "search": "sealed steel vault cabinet beside a lit glass server cabinet",
+    "key": "sealed steel vault cabinet beside a lit glass server cabinet",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/open-closed-vault.mp4"
+  },
+  {
+    "shot": 103,
+    "start": 716.7,
+    "end": 724.5,
+    "search": "worn steel lock on a mesh cage door, soft server hall behind it",
+    "key": "worn steel lock on a mesh cage door, soft server hall behind it",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/server-hall-locked-door.mp4"
+  }
+]

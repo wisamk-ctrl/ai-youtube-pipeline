@@ -1,0 +1,394 @@
+{
+ "stage": "draft",
+ "week": "2026-W52-en",
+ "findings": [
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "The picture stands still for about 15 s.",
+   "fix": "Cards hold 5 s, then motion: give this stretch a moving shot.",
+   "at": 332.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 25.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 12 s.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 122.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 30 s: 3 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 185.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 262.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 18 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 377.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 412.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 18 s.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 467.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 530.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 38 s: 4 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 570.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 15 s: 3 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 617.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 12 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 677.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 730.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 25 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 760.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "major",
+   "problem": "Filler shot: 0:24–0:38 motion «house animation»: house shot → house backdrop (still purple).",
+   "fix": "Give it a new search, a library clip or a card; or say why it stays in reviewed/<week>/visuals_ok.txt.",
+   "at": null,
+   "kind": "fix now",
+   "gate": true,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "major",
+   "problem": "Filler shot: 5:16–5:45 motion «house animation»: house shot → house backdrop (still purple).",
+   "fix": "Give it a new search, a library clip or a card; or say why it stays in reviewed/<week>/visuals_ok.txt.",
+   "at": null,
+   "kind": "fix now",
+   "gate": true,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "major",
+   "problem": "Filler shot: 6:13–6:24 motion «house animation»: house shot → house backdrop (still purple).",
+   "fix": "Give it a new search, a library clip or a card; or say why it stays in reviewed/<week>/visuals_ok.txt.",
+   "at": null,
+   "kind": "fix now",
+   "gate": true,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "major",
+   "problem": "Filler shot: 7:41–7:53 motion «house animation»: house shot → house backdrop (still purple).",
+   "fix": "Give it a new search, a library clip or a card; or say why it stays in reviewed/<week>/visuals_ok.txt.",
+   "at": null,
+   "kind": "fix now",
+   "gate": true,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "major",
+   "problem": "Filler shot: 9:44–10:00 motion «house animation»: house shot → house backdrop (still purple).",
+   "fix": "Give it a new search, a library clip or a card; or say why it stays in reviewed/<week>/visuals_ok.txt.",
+   "at": null,
+   "kind": "fix now",
+   "gate": true,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "major",
+   "problem": "Filler shot: 11:12–11:17 motion «house animation»: house shot → house backdrop (still purple).",
+   "fix": "Give it a new search, a library clip or a card; or say why it stays in reviewed/<week>/visuals_ok.txt.",
+   "at": null,
+   "kind": "fix now",
+   "gate": true,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "major",
+   "problem": "Filler shot: 12:04–12:07 motion «house animation»: house shot → house backdrop (still purple).",
+   "fix": "Give it a new search, a library clip or a card; or say why it stays in reviewed/<week>/visuals_ok.txt.",
+   "at": null,
+   "kind": "fix now",
+   "gate": true,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "major",
+   "problem": "Filler shot: 12:34–12:45 motion «house animation»: house shot → house backdrop (still purple).",
+   "fix": "Give it a new search, a library clip or a card; or say why it stays in reviewed/<week>/visuals_ok.txt.",
+   "at": null,
+   "kind": "fix now",
+   "gate": true,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "major",
+   "problem": "Filler shot: 12:53–13:01 motion «house animation»: house shot → house backdrop (still purple).",
+   "fix": "Give it a new search, a library clip or a card; or say why it stays in reviewed/<week>/visuals_ok.txt.",
+   "at": null,
+   "kind": "fix now",
+   "gate": true,
+   "where": ""
+  },
+  {
+   "area": "words",
+   "severity": "minor",
+   "problem": "«Opening» drags: 132 words a minute against the episode's 160 (40 s).",
+   "fix": "Look for long pauses, a slow chunk or a section that says one thing twice; cut there.",
+   "at": 0.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "words",
+   "severity": "major",
+   "problem": "A name may be said wrong: script «Türkiye», heard as heard «Turkey». Türkiye heard as English 'Turkey', a different pronunciation",
+   "fix": "Listen there; if it is wrong, add it to config/pronunciation.yaml (or pronunciations_en.yaml) and voice the line again (phase voicelisten first).",
+   "at": 33.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "words",
+   "severity": "major",
+   "problem": "A name may be said wrong: script «METR,», heard as heard «Mitter,». METR read as 'Mitter' vs. 'meter'; sounds differ",
+   "fix": "Listen there; if it is wrong, add it to config/pronunciation.yaml (or pronunciations_en.yaml) and voice the line again (phase voicelisten first).",
+   "at": 525.2,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "words",
+   "severity": "major",
+   "problem": "A name may be said wrong: script «HUMAIN.», heard as heard «Humay.». Humay lacks the final n sound of HUMAIN",
+   "fix": "Listen there; if it is wrong, add it to config/pronunciation.yaml (or pronunciations_en.yaml) and voice the line again (phase voicelisten first).",
+   "at": 616.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "words",
+   "severity": "major",
+   "problem": "A name may be said wrong: script «Tareq Amin, HUMAIN's», heard as heard «Arikameen, Humay's». Arikameen sounds clearly different from Tareq Amin",
+   "fix": "Listen there; if it is wrong, add it to config/pronunciation.yaml (or pronunciations_en.yaml) and voice the line again (phase voicelisten first).",
+   "at": 628.9,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  }
+ ],
+ "measures": {
+  "file": {
+   "name": "final_subtitled.mp4",
+   "width": 1280,
+   "height": 720,
+   "duration": 801.566667,
+   "video": true,
+   "audio": true
+  },
+  "sound": {
+   "loudness": {
+    "lufs": -14.1,
+    "lra": 2.6,
+    "true_peak": -1.9
+   },
+   "dead_air": [],
+   "pauses": {
+    "count": 235,
+    "median_s": 0.56,
+    "longest_s": 0.86
+   },
+   "music_bed_db": -17.3
+  },
+  "picture": {
+   "frames": 321,
+   "every_s": 2.5,
+   "same_background_s": 217.5
+  },
+  "words": {
+   "captions_match": 1.0,
+   "heard_match": 0.979,
+   "pace": [
+    {
+     "title": "Opening",
+     "start": 0.0,
+     "seconds": 40.1,
+     "words": 88,
+     "wpm": 131.8
+    },
+    {
+     "title": "Story One: The Chip Tracking Law",
+     "start": 40.06,
+     "seconds": 162.5,
+     "words": 452,
+     "wpm": 166.9
+    },
+    {
+     "title": "Story Two: New Models and Restrictions",
+     "start": 202.56,
+     "seconds": 184.1,
+     "words": 502,
+     "wpm": 163.6
+    },
+    {
+     "title": "Story Three: HUMAIN's Campus",
+     "start": 386.68,
+     "seconds": 88.0,
+     "words": 243,
+     "wpm": 165.6
+    },
+    {
+     "title": "Story Four: Oversight of AI Agents",
+     "start": 474.72,
+     "seconds": 126.1,
+     "words": 328,
+     "wpm": 156.0
+    },
+    {
+     "title": "Story Five: AI Funding in Saudi Arabia",
+     "start": 600.86,
+     "seconds": 40.9,
+     "words": 109,
+     "wpm": 159.8
+    },
+    {
+     "title": "Story Six: Altman and a Regulator",
+     "start": 641.78,
+     "seconds": 35.3,
+     "words": 94,
+     "wpm": 159.8
+    },
+    {
+     "title": "Story Seven: AI for Oil Wells",
+     "start": 677.08,
+     "seconds": 52.6,
+     "words": 141,
+     "wpm": 160.8
+    },
+    {
+     "title": "The Week in Review",
+     "start": 729.68,
+     "seconds": 48.7,
+     "words": 130,
+     "wpm": 160.2
+    },
+    {
+     "title": "Closing",
+     "start": 778.38,
+     "seconds": 8.2,
+     "words": 27,
+     "wpm": 197.8
+    }
+   ]
+  }
+ },
+ "notes": [],
+ "ran": true,
+ "cost_usd": 0.0087
+}
