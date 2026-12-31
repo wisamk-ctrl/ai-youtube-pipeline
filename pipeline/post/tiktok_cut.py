@@ -371,8 +371,9 @@ def make(edited: Path, srt: Path, shots: list, clips: dict[int, Path], hook: str
             if e.get("name"):
                 put(f"name_{i}", name_html(e["name"], e.get("role", "")), max(e["a"], hook_t), min(e["b"], ask or total))
         if hook:
-            put("hook", lines_html(hook, 84 if len(hook) <= 30 else 70 if len(hook) <= 48 else 60, 960 if face else 215,   # below his chin, never on his face
-                                    "#fff", dark), 0.0, hook_t)
+            size, low = 84 if len(hook) <= 30 else 70 if len(hook) <= 48 else 60, shots_[0]["b"] if face else 0.0
+            put("hook_face", lines_html(hook, size, 960, "#fff", dark), 0.0, low)     # below his chin, never on his face
+            put("hook", lines_html(hook, size, 215, "#fff", dark), low, hook_t)
         caps = captions(text, hook_t if hook else 0.0, total)
         for k, (a, b, words) in enumerate(caps):
             strong = bool(re.search(r"\d", words)) or k == len(caps) - 1
