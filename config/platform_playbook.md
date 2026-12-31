@@ -113,13 +113,13 @@ Unchanged. Captions name and link the episode; LinkedIn keeps its own three tags
 
 ## Hashtags in use now, on every Short (founder, 31 December 2026)
 
-Checked just before each post (`pipeline/publish/trending.py`, settings `social.trending_tags`). At most two new tags; the
-platform's cap, the Short's first tag and one place tag stay.
+Checked just before each post (`pipeline/publish/trending.py`, settings `social.trending_tags`). At most two new tags on
+topic and two off topic; the platform's cap (Instagram and TikTok accept 5; Facebook 6), the Short's first tag and one place tag stay.
 
 | Rule | Why |
 |---|---|
 | One tag in use on the story's own topic, read on that platform this week and confirmed true of the Short | the raw list for a story on one Indian bank held #vodafone, #australia and other banks' names |
-| One light, neutral tag may be off topic, for reach: TikTok, Instagram, Facebook | founder: "it's okay if we use one or two hashtags off topic just to get the reach initially" |
+| Up to two light, neutral tags may be off topic, for reach: TikTok, Instagram, Facebook. The most viewed first, never under 50,000 views in the week | founder: "we can do even 2 off topic, as long as they're very high rank and gives us more reach" |
 | Never off topic on YouTube | its help page: unrelated hashtags "may result in the removal of your video" (support.google.com/youtube/answer/6390658) |
 | Not off topic on LinkedIn | it bars irrelevant posts, and shows no such trends |
 | Never war, deaths, religion, politics, named people, places or brands as the off-topic tag | that day's top Gulf trend was a deadly missile attack on Riyadh |
