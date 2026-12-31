@@ -2673,3 +2673,9 @@ does not see an article's date.
   takes the 20 best scores, `/story` only moves a story already listed, and marking it as big gives no promise (three seats, over 1,300 marked).
 - **Fix:** `data/ranking/picks.yaml` holds the founder's candidates by week. `pipeline/ranking/picks.py` puts them on the list, and the Ranking
   issue names one that got no slot, with the `/story` line that brings it in. Tests: `tests/test_ranking_picks.py`.
+
+## 2026-12-31: a flicker number says little when the thing itself moves
+- **What happened:** the there-and-back number of the motion test (flicker) was 0.1 to 0.2 on still scenes and 1.03 on `chip-production-line`, with
+  40 tile steps. Nothing flickers: the row of carriers moves up to 4 mm a frame and a dark machine is behind the moving head.
+- **Lesson:** where the subject moves, crop four to six neighbouring frames at the worst tiles and look; judge the number only on parts that stand still.
+  Small repeated parts can also seem to run backward when their spacing is close to one frame's travel: look at them at full speed.
