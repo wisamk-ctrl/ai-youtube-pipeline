@@ -312,5 +312,11 @@
     "release_at": "2027-01-07T13:00:00Z",
     "status": "waiting",
     "last_check": "2026-12-31T21:24Z: frame previews not made yet"
+  },
+  {
+    "week": "2026-s2e02-uae-ai-whos-who",
+    "video_id": "ESmBJtqF6WM",
+    "release_at": "2027-01-07T14:00:00Z",
+    "status": "waiting"
   }
 ]
