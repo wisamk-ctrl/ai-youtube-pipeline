@@ -1,0 +1,66 @@
+# Voiced automatically through the HeyGen API (pipeline/video/tts.py).
+01-face:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/25dd1b60a483415185d86ecc1465a8ff/id=75c989f9dd72448da2aac33f7c0229d9.wav
+  duration: 5.465
+  text_sha: b95eb172a1984630
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/face-617b7d503330b8e26ab6.mp4
+  video_at: '2026-12-17T18:42:40Z'
+02-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-02-voice-19aaf217.wav
+  duration: 12.535
+  text_sha: 19aaf2170838d3ed
+  voice_sig: heygen:629e19b7e047
+03-face:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-26adef0a5d6b58ad13c9.wav
+  duration: 10.309
+  text_sha: 110f4bad8f913ca5
+  voice_sig: heygen:629e19b7e047
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/face-4849d211915b8269c09b.mp4
+  video_at: '2026-12-17T18:42:40Z'
+04-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-04-voice-1ea1cb7f.wav
+  duration: 153.864
+  text_sha: 1ea1cb7fc29ded1a
+  voice_sig: heygen:629e19b7e047
+05-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-05-voice-4f7a15a5.wav
+  duration: 161.216
+  text_sha: 4f7a15a57965e6a9
+  voice_sig: heygen:629e19b7e047
+06-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-06-voice-ea8b18ce.wav
+  duration: 162.197
+  text_sha: ea8b18cecfbd3cb5
+  voice_sig: heygen:629e19b7e047
+07-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-07-voice-09fd53e3.wav
+  duration: 160.923
+  text_sha: 09fd53e38cafb523
+  voice_sig: heygen:629e19b7e047
+08-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-08-voice-98a852d2.wav
+  duration: 154.482
+  text_sha: 98a852d21cb9d327
+  voice_sig: heygen:629e19b7e047
+09-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-09-voice-d1807049.wav
+  duration: 158.059
+  text_sha: d1807049fc1fbfda
+  voice_sig: heygen:629e19b7e047
+10-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-10-voice-c9a65611.wav
+  duration: 148.959
+  text_sha: c9a656113b90b91f
+  voice_sig: heygen:629e19b7e047
+11-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-11-voice-b534bd43.wav
+  duration: 78.02
+  text_sha: b534bd4383d78618
+  voice_sig: heygen:629e19b7e047
+12-face:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-12-face-db68bcc3.wav
+  duration: 9.669
+  text_sha: db68bcc3e6700b94
+  voice_sig: heygen:629e19b7e047
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/face-8db51ac48e8f3d8cd2bc.mp4
+  video_at: '2026-12-17T18:42:40Z'

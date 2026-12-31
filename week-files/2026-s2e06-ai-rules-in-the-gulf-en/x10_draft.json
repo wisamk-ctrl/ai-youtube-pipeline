@@ -1,0 +1,663 @@
+{
+ "stage": "draft",
+ "week": "2026-s2e06-ai-rules-in-the-gulf-en",
+ "findings": [
+  {
+   "area": "sound",
+   "severity": "minor",
+   "problem": "join after chunk 01-face: the voice jumps +4.0 dB from one chunk to the next.",
+   "fix": "Level the two chunks (the master's loudnorm does not even out a jump inside the voice).",
+   "at": 4.84,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 12 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 30.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 30 s: 5 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 107.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 12 s.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 145.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 22 s: 4 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 172.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 18 s: 3 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 205.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 12 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 245.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 28 s: 5 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 265.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 20 s: 5 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 310.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 40 s: 7 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 365.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 42 s: 6 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 432.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 38 s: 8 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 515.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 62 s: 10 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 572.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 22 s: 3 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 645.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 58 s: 10 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 675.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 52 s: 9 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 740.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 52 s: 11 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 800.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 62 s: 11 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 865.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 15 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 947.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 22 s: 5 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 975.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 15 s: 3 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 1002.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 48 s: 11 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 1025.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 4, a number card, is on screen 3.0 s for 8 words: about 4.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 18.44,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 12, a title card, is on screen 3.0 s for 8 words: about 4.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 60.66,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 19, a title card, is on screen 3.2 s for 8 words: about 4.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 91.88,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 31, a title card, is on screen 3.9 s for 8 words: about 4.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 163.6,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 53, a title card, is on screen 3.0 s for 7 words: about 3.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 292.02,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 60, a title card, is on screen 3.0 s for 7 words: about 3.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 321.18,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 67, a number card, is on screen 3.1 s for 6 words: about 3.5 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 355.08,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 71, a number card, is on screen 3.6 s for 7 words: about 3.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 376.6,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 72, a title card, is on screen 3.0 s for 5 words: about 3.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 380.24,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 90, a title card, is on screen 3.0 s for 8 words: about 4.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 481.72,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 92, a title card, is on screen 3.0 s for 6 words: about 3.5 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 490.6,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 93, a title card, is on screen 3.1 s for 7 words: about 3.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 493.6,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 95, a title card, is on screen 3.1 s for 12 words: about 5.5 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 501.62,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 101, a number card, is on screen 3.1 s for 7 words: about 3.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 524.38,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 102, a number card, is on screen 4.3 s for 9 words: about 4.5 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 527.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 104, a number card, is on screen 3.0 s for 7 words: about 3.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 539.08,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 106, a list card, is on screen 6.0 s for 16 words: about 6.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 548.1,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 129, a title card, is on screen 3.8 s for 9 words: about 4.5 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 685.36,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 133, a number card, is on screen 3.9 s for 11 words: about 5.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 709.82,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 135, a number card, is on screen 3.8 s for 12 words: about 5.5 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 719.7,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 146, a title card, is on screen 3.2 s for 9 words: about 4.5 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 791.91,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 150, a title card, is on screen 3.0 s for 7 words: about 3.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 811.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 155, a title card, is on screen 3.2 s for 6 words: about 3.5 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 837.68,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 157, a title card, is on screen 3.0 s for 8 words: about 4.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 844.98,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 158, a list card, is on screen 6.0 s for 18 words: about 7.5 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 847.98,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 163, a title card, is on screen 3.0 s for 5 words: about 3.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 879.6,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 166, a title card, is on screen 3.3 s for 11 words: about 5.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 893.34,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 172, a list card, is on screen 6.6 s for 18 words: about 7.5 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 922.32,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 184, a number card, is on screen 3.7 s for 7 words: about 3.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 988.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 193, a title card, is on screen 3.0 s for 7 words: about 3.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 1036.54,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 194, a list card, is on screen 1.7 s for 19 words: about 7.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 1039.54,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 195, a title card, is on screen 3.0 s for 5 words: about 3.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 1041.22,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 194: shot too short. 1.7 s on screen; the minimum is 3.0 s",
+   "fix": "New search, a library clip or a card; or answer it in reviewed/<week>/visual_ok.txt.",
+   "at": 1039.54,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "words",
+   "severity": "major",
+   "problem": "Said twice in a row: «a harm threshold.».",
+   "fix": "Repair the phrase (reviewed/<week>/repairs.yaml) or voice the line again; hear it first (phase voicelisten).",
+   "at": 612.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "words",
+   "severity": "major",
+   "problem": "A name may be said wrong: script «Abu Dhabi», heard as heard «the». Abu Dhabi heard as 'the', name not said or lost",
+   "fix": "Listen there; if it is wrong, add it to config/pronunciation.yaml (or pronunciations_en.yaml) and voice the line again (phase voicelisten first).",
+   "at": 76.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  }
+ ],
+ "measures": {
+  "file": {
+   "name": "final_subtitled.mp4",
+   "width": 1280,
+   "height": 720,
+   "duration": 1098.633,
+   "video": true,
+   "audio": true
+  },
+  "sound": {
+   "loudness": {
+    "lufs": -14.0,
+    "lra": 2.7,
+    "true_peak": -1.8
+   },
+   "dead_air": [],
+   "pauses": {
+    "count": 388,
+    "median_s": 0.58,
+    "longest_s": 0.94
+   },
+   "music_bed_db": -16.8
+  },
+  "picture": {
+   "frames": 439,
+   "every_s": 2.5,
+   "same_background_s": 685.0
+  },
+  "words": {
+   "captions_match": 1.0,
+   "heard_match": 0.974,
+   "pace": [
+    {
+     "title": "One region, many rulebooks",
+     "start": 0.0,
+     "seconds": 163.6,
+     "words": 452,
+     "wpm": 165.8
+    },
+    {
+     "title": "The UAE, three systems in one country",
+     "start": 163.6,
+     "seconds": 128.5,
+     "words": 350,
+     "wpm": 163.4
+    },
+    {
+     "title": "DIFC and ADGM, where AI rules get specific",
+     "start": 292.1,
+     "seconds": 209.5,
+     "words": 565,
+     "wpm": 161.8
+    },
+    {
+     "title": "Saudi Arabia and the rest of the Gulf",
+     "start": 501.62,
+     "seconds": 290.3,
+     "words": 777,
+     "wpm": 160.6
+    },
+    {
+     "title": "Banks first, the sector rules",
+     "start": 791.91,
+     "seconds": 101.4,
+     "words": 321,
+     "wpm": 189.9
+    },
+    {
+     "title": "Two cases: a bank and a hospital",
+     "start": 893.34,
+     "seconds": 144.0,
+     "words": 458,
+     "wpm": 190.8
+    },
+    {
+     "title": "The bottom line",
+     "start": 1037.36,
+     "seconds": 46.3,
+     "words": 136,
+     "wpm": 176.4
+    }
+   ]
+  }
+ },
+ "notes": [],
+ "ran": true,
+ "cost_usd": 0.0132
+}

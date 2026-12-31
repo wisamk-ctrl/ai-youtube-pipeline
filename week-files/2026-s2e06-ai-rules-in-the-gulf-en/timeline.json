@@ -1,0 +1,41 @@
+{
+  "sections": [
+    {
+      "title": "One region, many rulebooks",
+      "start": 0.0
+    },
+    {
+      "title": "The UAE, three systems in one country",
+      "start": 163.6
+    },
+    {
+      "title": "DIFC and ADGM, where AI rules get specific",
+      "start": 292.1
+    },
+    {
+      "title": "Saudi Arabia and the rest of the Gulf",
+      "start": 501.62
+    },
+    {
+      "title": "Banks first, the sector rules",
+      "start": 791.91
+    },
+    {
+      "title": "Two cases: a bank and a hospital",
+      "start": 893.34
+    },
+    {
+      "title": "The bottom line",
+      "start": 1037.36
+    }
+  ],
+  "sting": {
+    "at": 8.602,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 1083.63,
+    "seconds": 15.0
+  },
+  "duration": 1098.63
+}

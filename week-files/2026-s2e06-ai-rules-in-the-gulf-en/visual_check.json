@@ -1,0 +1,27 @@
+{
+ "ran": true,
+ "why": "",
+ "shots": 202,
+ "flags": [
+  {
+   "n": 194,
+   "problem": "too_short",
+   "why": "1.7 s on screen; the minimum is 3.0 s",
+   "severity": "minor",
+   "confidence": 1.0,
+   "seen": ""
+  },
+  {
+   "n": 89,
+   "problem": "invented_chart",
+   "why": "This is stock footage whose monitor shows a bar chart tile, donut chart and waveform dashboard UI that are not one of the show's own cards, so it matches invented_chart, even though the charts are small and stylised.",
+   "severity": "minor",
+   "confidence": 0.55,
+   "seen": "Dim office at dusk with a monitor showing colourful dashboard tiles and a waveform, city skyline behind.",
+   "checked_twice": true
+  }
+ ],
+ "unchecked": [],
+ "reused": 4,
+ "doubted": 12
+}

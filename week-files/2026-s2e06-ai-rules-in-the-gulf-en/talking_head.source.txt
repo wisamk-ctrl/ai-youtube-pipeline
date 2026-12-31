@@ -1,0 +1,14 @@
+voice-first assemble
+01-face: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/25dd1b60a483415185d86ecc1465a8ff/id=75c989f9dd72448da2aac33f7c0229d9.wav https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/face-617b7d503330b8e26ab6.mp4
+02-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-02-voice-19aaf217.wav
+03-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-26adef0a5d6b58ad13c9.wav https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/face-4849d211915b8269c09b.mp4
+04-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-04-voice-1ea1cb7f.wav
+05-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-05-voice-4f7a15a5.wav
+06-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-06-voice-ea8b18ce.wav
+07-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-07-voice-09fd53e3.wav
+08-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-08-voice-98a852d2.wav
+09-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-09-voice-d1807049.wav
+10-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-10-voice-c9a65611.wav
+11-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-11-voice-b534bd43.wav
+12-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/2026-s2e06-ai-rules-in-the-gulf-en-12-face-db68bcc3.wav https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e06-ai-rules-in-the-gulf-en/face-8db51ac48e8f3d8cd2bc.mp4
+{"duration": 1078.636, "width": 3840, "height": 2160, "faces": 3, "voice": "03dea01a52f90b68ec688dfe67374129"}

@@ -1,0 +1,29 @@
+In the UAE, one AI tool can fall under any of three data protection laws. This episode maps the Gulf's AI and data rules: the UAE's three regimes, Saudi Arabia, Qatar, moving data across borders, and the banks' AI guidance.
+
+This video is episode 6 of 7 in the series "AI in the Gulf": who is building AI in the Gulf, and with what money, chips, models and rules.
+Watch the whole series, including the episodes already out: https://www.youtube.com/playlist?list=PLBwaRPUWmsyA
+
+In this episode:
+00:00 One region, many rulebooks
+02:47 The UAE, three systems in one country
+05:18 DIFC and ADGM, where AI rules get specific
+09:26 Saudi Arabia and the rest of the Gulf
+15:11 Banks first, the sector rules
+17:09 Two cases: a bank and a hospital
+19:58 The bottom line
+
+Sources:
+- AI Ethics Principles (September 2023): https://dgp.sdaia.gov.sa/wps/wcm/connect/3fceaa0d-bbb6-4ead-9cab-c141c2eca42d/ai-principles-EN.pdf?MOD=AJPERES&CONVERT_TO=url&CACHEID=ROOTWORKSPACE-3fceaa0d-bbb6-4ead-9cab-c141c2eca42d-p735I9a
+- SDAIA Supports Saudi Arabia's Leadership in Shaping Global AI Ethics, Policy, and Research: https://spa.gov.sa/en/N2367884
+- SDAIA Issues Deepfakes Guidelines to Regulate Responsible AI Use: https://spa.gov.sa/en/N2580753
+
+About the host:
+Wissam Kishek has spent 25 years in enterprise software across the Middle East, Turkey and Africa, at companies including Microsoft, Oracle and TIBCO. He now advises AI and software companies entering the region and builds AI products of his own.
+
+Stock footage: Pixabay (RicardoVallejos, blackmarketmusic, engrahmad2653, HazarMan, DespiertaYa, 26285248, Sergey_Anikovich, Mohamed_hassan, Coverr-Free-Footage, doktorkleinmusic, olenchic, Dx21, Damnwell_Media, Nico_NCO, conte_public, Life-Of-Vids, Hassas_Arts) · Wikimedia Commons (Foundations World Economic Forum, CC BY 2.0)
+
+Partnerships: aithisweek.partnerships@gmail.com
+
+Note: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.
+
+#AIRegulation #AI #ArtificialIntelligence
