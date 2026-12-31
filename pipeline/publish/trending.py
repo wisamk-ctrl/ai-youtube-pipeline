@@ -35,7 +35,9 @@ from pipeline import firecrawl
 log = logging.getLogger(__name__)
 DEFAULTS = {"enabled": True, "days": 7, "max_new": 2, "min_accounts": 2, "model": "claude-haiku-5-5",
             "off_topic": ["tiktok", "instagram", "facebook"]}
-GULF = {"en": "Dubai UAE Saudi", "ar": "دبي الإمارات السعودية"}     # what the off-topic tags are looked up by
+# What the off-topic tags are looked up by: everyday Gulf subjects (a search for "UAE" alone gives a dozen posts and no
+# trend). The platform is asked both; YouTube, which is free and gives fifty at a time, is asked them too.
+GULF = {"en": ("Dubai weekend", "Riyadh events"), "ar": ("فعاليات دبي", "موسم الرياض")}
 TAG = re.compile(r"#([^\W_]\w{1,40})")
 _ARABIC = re.compile(r"[؀-ۿ]")
 # Reach-bait and format tags: they say nothing about a clip, on any platform.
@@ -162,7 +164,7 @@ def search_words(e: dict[str, Any], model: str, client: Any = None) -> str:
         said = "\n".join(str(x) for x in (e.get("title"), e.get("question"), e.get("answer"),
                                           str((e.get("captions") or {}).get("linkedin") or "")[:600]) if x)
         got = client.messages.parse(
-            model=model, max_tokens=100, output_format=Search,
+            model=model, max_tokens=500, output_format=Search,
             system=f"Give the words someone would type into TikTok or YouTube to find videos on this news story, in {lang}: "
                    "the main company, product or subject, plus one or two words that narrow it. No sentence.",
             messages=[{"role": "user", "content": said}]).parsed_output
@@ -226,7 +228,7 @@ def fits(e: dict[str, Any], tags: list[Tag], model: str, client: Any = None) -> 
         text = "\n".join(str(e.get(k) or "") for k in ("title", "question", "answer")) + "\n" + str(
             (e.get("captions") or {}).get("linkedin") or "")[:1200]
         body = f"VIDEO\n{text}\n\nHASHTAGS IN USE\n" + "\n".join(f"#{t.name}" for t in tags[:30])
-        r = client.messages.parse(model=model, max_tokens=300, system=SYSTEM,
+        r = client.messages.parse(model=model, max_tokens=1000, system=SYSTEM,
                                   messages=[{"role": "user", "content": body}], output_format=Pick)
         got = [key(t) for t in (r.parsed_output.hashtags if r.parsed_output else [])]
     except Exception as exc:  # noqa: BLE001 — the Short goes out with the tags it has
@@ -261,7 +263,14 @@ def reach(platform: str, e: dict[str, Any], o: dict[str, Any], cache: dict, clie
     cache[k] = []
     try:
         noise = {key(n) for n in NOISE}
-        seen = [t for t in tally(fn(GULF[lang], int(o["days"]), lang))
+        posts: list[tuple[str, int, str]] = []
+        for f in dict.fromkeys((fn, (sources or SOURCES)["youtube"])):
+            for q in GULF[lang]:
+                try:
+                    posts += f(q, int(o["days"]), lang)
+                except Exception as exc:  # noqa: BLE001 — the others may still answer
+                    log.warning("Trending tags: Gulf posts not read (%s)", str(exc)[:160])
+        seen = [t for t in tally(posts)
                 if t.accounts >= int(o["min_accounts"]) and key(t.name) not in noise | PLACES
                 and bool(_ARABIC.search(t.name)) == (lang == "ar")][:25]
         if seen:
@@ -274,7 +283,7 @@ def reach(platform: str, e: dict[str, Any], o: dict[str, Any], cache: dict, clie
                 client = budget.anthropic_client(max_retries=1, timeout=40)
             day = today or datetime.now(timezone(timedelta(hours=4))).strftime("%A %d %B %Y")
             body = f"TODAY: {day}\n\n" + "\n".join(f"#{t.name}  |  {t.said}" for t in seen)
-            got = client.messages.parse(model=str(o["model"]), max_tokens=200, system=REACH, output_format=Safe,
+            got = client.messages.parse(model=str(o["model"]), max_tokens=1000, system=REACH, output_format=Safe,
                                         messages=[{"role": "user", "content": body}]).parsed_output
             by = {key(t.name): t.name for t in seen}
             log.info("Off-topic tags on %s (%s): seen %s; safe %s", platform, lang, [t.name for t in seen], got.hashtags if got else [])
