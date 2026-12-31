@@ -6,32 +6,32 @@
     },
     {
       "title": "G42, a family of companies",
-      "start": 147.0
+      "start": 207.82
     },
     {
       "title": "The money and the brains",
-      "start": 295.24
+      "start": 474.4
     },
     {
       "title": "Dubai's lane",
-      "start": 556.42
+      "start": 787.58
     },
     {
       "title": "The US partnership",
-      "start": 606.6
+      "start": 891.28
     },
     {
       "title": "The bottom line",
-      "start": 808.08
+      "start": 1130.24
     }
   ],
   "sting": {
-    "at": 24.591,
+    "at": 43.854,
     "seconds": 5.0
   },
   "end_card": {
-    "start": 848.98,
+    "start": 1174.2,
     "seconds": 15.0
   },
-  "duration": 863.98
+  "duration": 1189.2
 }

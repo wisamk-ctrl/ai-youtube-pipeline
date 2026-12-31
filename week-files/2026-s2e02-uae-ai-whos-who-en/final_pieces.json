@@ -1,0 +1,73 @@
+{
+ "version": 3,
+ "main": "final_subtitled.mp4",
+ "master": null,
+ "settings": {
+  "w": 3840,
+  "h": 2160,
+  "rate": "30/1",
+  "preset": "veryfast",
+  "crf": 16,
+  "font": "Noto Naskh Arabic",
+  "font_size": 54,
+  "master": null
+ },
+ "reused": 0,
+ "encoded": 9,
+ "pieces": [
+  {
+   "kind": "programme",
+   "key": "4c36f6c87eaa32159ef8faf5f078dec899601dbcb4dedb6f260d1d00b9607bec",
+   "start": 0,
+   "frames": 1316
+  },
+  {
+   "kind": "sting",
+   "key": "a249eea2f1b93f0d8509adde236326d895df501bcb2da9e932be00cbf0101a57",
+   "start": 1316,
+   "frames": 150
+  },
+  {
+   "kind": "programme",
+   "key": "8d5485aebdeae48adec0da7ba2feae370e805204957cd1393d24f009af6f75c7",
+   "start": 1466,
+   "frames": 4769
+  },
+  {
+   "kind": "programme",
+   "key": "b56aefc1df782a94a9f9f9f4be6637e2a0587fe98c7de7bf58fe6b7ef030db6d",
+   "start": 6235,
+   "frames": 7997
+  },
+  {
+   "kind": "programme",
+   "key": "60cba24ac083870f9d7f3977985666225da2000d0745b8b65719259aa87d060a",
+   "start": 14232,
+   "frames": 9395
+  },
+  {
+   "kind": "programme",
+   "key": "82c100d418d8c34336b88c7b66d113cc4c6b7995bf29af2899316f4f66dc7d8d",
+   "start": 23627,
+   "frames": 3111
+  },
+  {
+   "kind": "programme",
+   "key": "8854bc3953690267fecedecab8c97ca3f78c85c7ba09842ec095d171db117354",
+   "start": 26738,
+   "frames": 7169
+  },
+  {
+   "kind": "programme",
+   "key": "0c69c56e6b85f2fcf0f7ab1a22ea8ea0a9f7dbc3f78026022d3f9b41d5332821",
+   "start": 33907,
+   "frames": 1319
+  },
+  {
+   "kind": "tail",
+   "key": "1af7f68259e3ae5e66be80172db434729a5af33aaf4cd889fd5191c3d3079ad5",
+   "start": 35226,
+   "frames": 450
+  }
+ ]
+}

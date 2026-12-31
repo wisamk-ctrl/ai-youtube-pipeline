@@ -1,41 +1,67 @@
 # Voiced automatically through the HeyGen API (pipeline/video/tts.py).
 01-face:
-  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=8102d1f64bcc4903b17ed76583eecda3.wav
-  duration: 6.603
-  text_sha: 85d3efafd1956a32
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/25dd1b60a483415185d86ecc1465a8ff/id=4ec0ffe343d34cc0b4ebe84bf29d9d9d.wav
+  duration: 7.033
+  text_sha: 2773d39dc9e9b281
+  motion: Calm, natural delivery to camera. Both hands stay together at waist height
+    with small, relaxed movements. No raised hand, no finger counting, no pointing.
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who-en/face-61c4e5106c6913bf5451.mp4
+  video_at: '2026-12-24T13:36:42Z'
 02-voice:
-  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=2613bd9e799d48108e5f56b95efcafc6.wav
-  duration: 7.079
-  text_sha: e194ebc1f6c5a785
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/25dd1b60a483415185d86ecc1465a8ff/id=5c6c15a529284672a67e7fe432f5fa67.wav
+  duration: 8.147
+  text_sha: 8c68e6aed14cd620
 03-face:
-  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=ac11e29a367d4343b2aeda2691e6d107.wav
-  duration: 8.821
-  text_sha: b1cdcd0085564d4a
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-26adef0a5d6b58ad13c9.wav
+  duration: 10.309
+  text_sha: 110f4bad8f913ca5
+  voice_sig: heygen:629e19b7e047
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who-en/face-4849d211915b8269c09b.mp4
+  video_at: '2026-12-24T10:14:47Z'
 04-voice:
-  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=aeef873cd8114298bfd87521bbfe7a7b.wav
-  duration: 133.806
-  text_sha: a795c52675f070c3
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who-en/2026-s2e02-uae-ai-whos-who-en-04-voice-d63471c7.wav
+  duration: 154.545
+  text_sha: d63471c707c67fcd
+  voice_sig: heygen:629e19b7e047
 05-voice:
-  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=a4caa1ecdf9a40b49cf38827af6f4550.wav
-  duration: 156.566
-  text_sha: fa979823900b9c28
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who-en/2026-s2e02-uae-ai-whos-who-en-05-voice-96f6fe98.wav
+  duration: 167.786
+  text_sha: 96f6fe98120651b7
+  voice_sig: heygen:629e19b7e047
 06-voice:
-  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=5bdc86594a7f45cabf924b891265ed5a.wav
-  duration: 153.189
-  text_sha: c6df12b98b906db0
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who-en/2026-s2e02-uae-ai-whos-who-en-06-voice-e1191949.wav
+  duration: 175.756
+  text_sha: e119194960032a21
+  voice_sig: heygen:629e19b7e047
 07-voice:
-  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=2ab84f0707aa4521ad11834c6ec79d37.wav
-  duration: 141.045
-  text_sha: 754b87f198e110cf
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who-en/2026-s2e02-uae-ai-whos-who-en-07-voice-e2e78fac.wav
+  duration: 172.329
+  text_sha: e2e78fac199e862c
+  voice_sig: heygen:629e19b7e047
 08-voice:
-  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=b5783ab7e19d4711afed9d0713da7311.wav
-  duration: 145.757
-  text_sha: 45331571df513383
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who-en/2026-s2e02-uae-ai-whos-who-en-08-voice-490ae5e4.wav
+  duration: 170.258
+  text_sha: 490ae5e4d7bd24dd
+  voice_sig: heygen:629e19b7e047
 09-voice:
-  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=f17bd7f7b30f48e2bbc462e02f64f61f.wav
-  duration: 28.215
-  text_sha: e3a2b7c9dbefd473
-10-face:
-  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=20497bd8c9dc4e719f057184737ae6d4.wav
-  duration: 10.191
-  text_sha: 7918f40d18724e9c
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who-en/2026-s2e02-uae-ai-whos-who-en-09-voice-5023fe7a.wav
+  duration: 159.945
+  text_sha: 5023fe7a366b701d
+  voice_sig: heygen:629e19b7e047
+10-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who-en/2026-s2e02-uae-ai-whos-who-en-10-voice-f53f591e.wav
+  duration: 170.986
+  text_sha: f53f591e3aba6872
+  voice_sig: heygen:629e19b7e047
+11-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who-en/2026-s2e02-uae-ai-whos-who-en-11-voice-3f2ad15d.wav
+  duration: 111.924
+  text_sha: 3f2ad15d2bccd90d
+  voice_sig: heygen:629e19b7e047
+12-face:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who-en/2026-s2e02-uae-ai-whos-who-en-12-face-b515315a.wav
+  duration: 9.031
+  text_sha: b515315ac4cd385a
+  voice_sig: heygen:629e19b7e047
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who-en/face-52fc48ec712546b2a4ef.mp4
+  video_at: '2026-12-24T10:14:47Z'

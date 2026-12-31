@@ -1,27 +1,9 @@
 {
   "language": "en",
-  "episode_title_en": "Who Runs AI in the UAE? G42, MGX and MBZUAI Explained",
+  "episode_title_en": "G42, MGX and MBZUAI Explained: Who Runs AI in the UAE?",
   "segments": [],
   "thumbnail_text_en": "WHO RUNS UAE AI?",
   "cold_open_hook_en": "Three institutions sit at the centre of the UAE's AI plans: a council, a company and an investment firm. This episode maps who sets the rules, who holds the money, who builds, and how the US partnership fits.",
-  "hashtags": [
-    "#UAE",
-    "#AbuDhabi",
-    "#AI",
-    "#G42"
-  ],
-  "tags": [
-    "G42 explained",
-    "what is MGX",
-    "UAE AI strategy 2031",
-    "Stargate UAE",
-    "Microsoft G42",
-    "MBZUAI",
-    "Falcon TII",
-    "Abu Dhabi AI companies",
-    "AIATC",
-    "UAE AI"
-  ],
   "chapters_draft": [
     "One council, one company, one fund",
     "Who sets the rules",
@@ -34,5 +16,28 @@
     "The bottom line"
   ],
   "theme": "paper",
-  "series_badge": "AI IN THE GULF · EP 2"
+  "series_badge": "AI IN THE GULF · EP 2",
+  "release_at": "2027-01-07T13:00:00Z",
+  "hashtags": [
+    "#G42",
+    "#AI",
+    "#UAE"
+  ],
+  "tags": [
+    "G42",
+    "G42 explained",
+    "MGX",
+    "MBZUAI",
+    "AI in the UAE",
+    "Abu Dhabi AI",
+    "Stargate UAE",
+    "UAE"
+  ],
+  "linkedin_post_en": "Three institutions sit at the centre of the UAE's AI plans: a council, a company and an investment firm.\n\nNew explainer: who sets the rules, who holds the money, who builds, and where America fits. G42 builds and operates, Mubadala and MGX hold the money, ATRC, TII and MBZUAI do the research, and Dubai drives adoption.\n\nWhat would you like explained next?\n\nWatch on YouTube: {url}\n\nPresented by my AI digital twin, with my consent. Informational only, not financial advice.",
+  "thumbnail_text_b_en": "3 NAMES, 1 PLAN?",
+  "title_options_en": [
+    "G42, MGX and MBZUAI Explained: Who Runs AI in the UAE?",
+    "Who Really Runs AI in the UAE?",
+    "UAE AI Explained: Who Decides What Gets Built?"
+  ]
 }

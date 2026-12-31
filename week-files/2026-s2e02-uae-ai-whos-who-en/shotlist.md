@@ -1,158 +1,218 @@
 ## Shot list
 
-Face on screen **0%** · 142 shots · 7 source · 16 number · 6 title · 92 stock · 14 photo · 2 generated · 1 motion · 2 timeline · 2 map · 0 corner
+Face on screen **2%** · 186 shots · 9 source · 32 number · 56 title · 50 stock · 14 photo · 1 generated · 0 motion · 2 timeline · 2 map · 14 list · 3 gulfmap · 0 illustration · 0 corner
 
 ⚠️ Against the visual standard:
-- 10s stock shot at 15s (max 9s; the clip will loop or hold)
-- 11s stock shot at 833s (max 9s; the clip will loop or hold)
-- 27 digital shots in a row before a real one (aim for no more than 2)
+- 9s photo shot at 54s (max 9s; the clip will loop or hold)
+- 14s photo shot at 206s (max 9s; the clip will loop or hold)
+- 3 cards in a row from 248s (max 2: put a picture between them)
+- 4 cards in a row from 276s (max 2: put a picture between them)
+- 10 cards in a row from 309s (max 2: put a picture between them)
+- 3 cards in a row from 376s (max 2: put a picture between them)
+- 5 cards in a row from 408s (max 2: put a picture between them)
+- 3 cards in a row from 469s (max 2: put a picture between them)
+- 3 cards in a row from 497s (max 2: put a picture between them)
+- 6 cards in a row from 528s (max 2: put a picture between them)
+- 5 cards in a row from 592s (max 2: put a picture between them)
+- 4 cards in a row from 663s (max 2: put a picture between them)
+- 4 cards in a row from 705s (max 2: put a picture between them)
+- 8 cards in a row from 845s (max 2: put a picture between them)
+- 9 cards in a row from 899s (max 2: put a picture between them)
+- 4 cards in a row from 990s (max 2: put a picture between them)
+- 3 cards in a row from 1037s (max 2: put a picture between them)
+- 5 cards in a row from 1125s (max 2: put a picture between them)
+- 19 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
 
 | time | shot | content |
 |---|---|---|
-| 0:00–0:07 | stock | neural network animation, glowing nodes |
-| 0:07–0:15 | generated | three glowing nodes merging into one bright central hub, slow push-in |
-| 0:15–0:24 | stock | code on screen, dark editor |
-| 0:24–0:31 | timeline | building_the_system |
-| 0:31–0:36 | photo | Omar Sultan Al Olama / Omar Sultan Al Olama, UAE Minister of State for AI |
-| 0:36–0:41 | photo | Omar Sultan Al Olama / Omar Sultan Al Olama, UAE Minister of State for AI |
-| 0:41–0:47 | stock | government building facade with columns and flags |
-| 0:47–0:51 | stock | neural network animation, glowing nodes |
-| 0:51–0:56 | stock | neural network animation, glowing nodes |
-| 0:56–1:05 | stock | code on a laptop screen in an office |
-| 1:05–1:10 | stock | Dubai skyline aerial |
-| 1:10–1:14 | stock | Dubai skyline aerial |
-| 1:14–1:23 | stock | executives in a boardroom meeting |
-| 1:23–1:29 | stock | government officials entering a modern office building |
-| 1:29–1:34 | stock | empty conference room with a city view |
-| 1:34–1:39 | stock | empty conference room with a city view |
-| 1:39–1:44 | stock | modern boardroom with a long meeting table and city view |
-| 1:44–1:49 | stock | modern boardroom with a long meeting table and city view |
-| 1:49–1:52 | photo | Khaldoon Al Mubarak / Khaldoon Al Mubarak, Secretary General of AIATC |
-| 1:52–1:58 | stock | digital data flow, glowing streams |
-| 1:58–2:04 | stock | digital city hologram animation |
-| 2:04–2:09 | stock | circuit board macro |
-| 2:09–2:14 | stock | circuit board macro |
-| 2:14–2:20 | photo | File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (01).jpg / Etihad Airways, Abu Dhabi's airline |
-| 2:20–2:26 | photo | File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (01).jpg / Etihad Airways, Abu Dhabi's airline |
-| 2:26–2:33 | source | G42: About G42 |
-| 2:33–2:43 | map | g42_family |
-| 2:43–2:47 | motion | house animation |
-| 2:47–2:53 | stock | data center corridor with servers |
-| 2:53–2:57 | photo | Brad Smith / Brad Smith, Vice Chair and President of Microsoft |
-| 2:57–3:03 | stock | cloud computing server room |
-| 3:03–3:09 | source | G42: G42 launches Core42 to deliver national-scale enterprise cloud and AI capabilities |
-| 3:09–3:16 | stock | secure data vault digital animation |
-| 3:16–3:23 | stock | office workers at desks with computers |
-| 3:23–3:30 | stock | abstract AI brain made of light particles |
-| 3:30–3:35 | stock | open laptop with a colourful programming interface |
-| 3:35–3:39 | source | The National: Abu Dhabi's G42 raises $100m from stake sale in Presight AI |
-| 3:39–3:46 | number | 496 million dollars / Presight listing proceeds, March 2023 |
-| 3:46–3:53 | stock | server racks in a data centre, blue light |
-| 3:53–3:59 | stock | cooling systems of a server farm |
-| 3:59–4:05 | stock | cooling systems of a server farm |
-| 4:05–4:12 | stock | glowing data streams over a city at night |
-| 4:12–4:18 | stock | New York City skyline at dusk |
-| 4:18–4:23 | stock | Ho Chi Minh City skyline aerial |
-| 4:23–4:27 | stock | Ho Chi Minh City skyline aerial |
-| 4:27–4:35 | stock | supercomputer cluster with glowing lights |
-| 4:35–4:39 | stock | digital globe with network connections |
-| 4:39–4:44 | stock | digital globe with network connections |
-| 4:44–4:50 | stock | futuristic data network animation, blue nodes |
-| 4:50–4:54 | stock | financial district skyscrapers at sunset |
-| 4:54–4:59 | stock | microchip close-up under light |
-| 4:59–5:04 | stock | microchip close-up under light |
-| 5:04–5:10 | stock | semiconductor chips on a production line |
-| 5:10–5:16 | photo | Khaldoon Al Mubarak / Khaldoon Al Mubarak, Vice-Chair of MGX |
-| 5:16–5:25 | number | 1.2 trillion dirhams / Mubadala assets under management, 2024 |
-| 5:25–5:34 | stock | software developers working in a modern office |
-| 5:34–5:40 | stock | partners signing an agreement at a table |
-| 5:40–5:47 | stock | business handshake in a glass office |
-| 5:47–5:54 | number | 30 billion dollars / AIP equity target |
-| 5:54–5:59 | number | about 40 billion dollars / Aligned Data Centers enterprise value |
-| 5:59–6:04 | number | about 40 billion dollars / Aligned Data Centers enterprise value |
-| 6:04–6:10 | stock | data center building exterior, aerial view |
-| 6:10–6:16 | stock | high voltage power lines at sunset |
-| 6:16–6:22 | stock | rotating digital globe, glowing connections across continents |
-| 6:22–6:31 | number | 122 billion dollars / OpenAI funding round co-led by MGX |
-| 6:31–6:37 | number | 65 billion dollars / Anthropic funding round, October 2026 |
-| 6:37–6:45 | stock | engineers walking through a data center |
-| 6:45–6:52 | stock | Paris city skyline aerial |
-| 6:52–6:57 | stock | researchers working at computers in a lab |
-| 6:57–7:02 | stock | researchers working at computers in a lab |
-| 7:02–7:07 | number | 851 / researchers at ATRC, February 2024 |
-| 7:07–7:13 | stock | glowing text and language animation, abstract AI |
-| 7:13–7:19 | stock | glowing text and language animation, abstract AI |
-| 7:19–7:23 | stock | open source code branching animation |
-| 7:23–7:28 | stock | padlock over a digital circuit |
-| 7:28–7:32 | stock | padlock over a digital circuit |
-| 7:32–7:36 | stock | lecture hall with students using laptops |
-| 7:36–7:43 | stock | modern university campus building with students |
-| 7:43–7:49 | stock | modern university campus building with students |
-| 7:49–7:54 | photo | Khaldoon Al Mubarak / Khaldoon Al Mubarak, Chair of the MBZUAI board |
-| 7:54–8:01 | stock | typing code on a keyboard, close up |
-| 8:01–8:07 | stock | typing code on a keyboard, close up |
-| 8:07–8:14 | stock | light pulses travelling through fibre optic cables |
-| 8:14–8:20 | stock | light pulses travelling through fibre optic cables |
-| 8:20–8:28 | number | 653 students / MBZUAI, February 2026 |
-| 8:28–8:34 | photo | File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (02).jpg / |
-| 8:34–8:39 | photo | File:Etihad Airways, A6-BMC, Boeing 787-10 Dreamliner (46906832904).jpg / |
-| 8:39–8:46 | photo | File:Etihad Airways, A6-BLS, Boeing 787-9 Dreamliner (47631114591).jpg / |
-| 8:46–8:55 | photo | File:Etihad Airways, A6-BMD, Boeing 787-10 Dreamliner (47578327312).jpg / |
-| 8:55–9:04 | map | who_runs_it |
-| 9:04–9:11 | photo | Peng Xiao / Peng Xiao, Group CEO of G42 |
-| 9:11–9:15 | photo | File:Emirates A380 A6-EDM.jpg / Emirates, Dubai's airline |
-| 9:15–9:23 | stock | Dubai skyline at night |
-| 9:23–9:28 | stock | government employees in a training workshop |
-| 9:28–9:33 | stock | futuristic city skyline animation with light trails |
-| 9:33–9:38 | stock | futuristic city skyline animation with light trails |
-| 9:38–9:45 | number | 100 billion dirhams a year / Digital economy target |
-| 9:45–9:53 | stock | administrative office employees at desks |
-| 9:53–9:58 | stock | city council meeting room with screens |
-| 9:58–10:03 | stock | startup team working in a co-working space |
-| 10:03–10:08 | stock | startup team working in a co-working space |
-| 10:08–10:15 | title | Two emirates, two roles |
-| 10:15–10:20 | stock | Abu Dhabi corniche buildings in daylight |
-| 10:20–10:25 | stock | semiconductor wafer in a cleanroom |
-| 10:25–10:31 | stock | cargo containers at a port |
-| 10:31–10:38 | number | 1.5 billion dollars / Microsoft's investment in G42, April 2024 |
-| 10:38–10:42 | source | Microsoft: Microsoft invests $1.5 billion in Abu Dhabi's G42 to accelerate AI development and global  |
-| 10:42–10:47 | stock | cybersecurity shield animation |
-| 10:47–10:55 | stock | data center server racks |
-| 10:55–10:59 | number | 15.2 billion dollars / Microsoft's planned UAE investment, 2023 to 2029 |
-| 10:59–11:02 | source | Microsoft (Brad Smith, On the Issues blog): Microsoft's $15.2 billion USD investment in the UAE |
-| 11:02–11:06 | stock | GPU graphics card close-up |
-| 11:06–11:12 | number | 21,500 / Nvidia A100 chip equivalents, earlier licences |
-| 11:12–11:18 | number | 60,400 / more chip equivalents, licences approved September 2025 |
-| 11:18–11:24 | stock | servers glowing in a dark data hall, close up |
-| 11:24–11:31 | number | 35,000 / Nvidia GB300 equivalents approved for G42 |
-| 11:31–11:40 | generated | vast glowing AI campus of server halls at night, aerial slow dolly |
-| 11:40–11:46 | stock | wide hall of network cabinets with blinking lights |
-| 11:46–11:51 | stock | Washington DC skyline at dusk |
-| 11:51–11:55 | stock | Washington DC skyline at dusk |
-| 11:55–12:00 | source | OpenAI: Introducing Stargate UAE |
-| 12:00–12:05 | source | OpenAI: Introducing Stargate UAE |
-| 12:05–12:13 | stock | people using smartphones on a city street |
-| 12:13–12:17 | number | 30 billion dollars / Stargate UAE first phase, per Reuters |
-| 12:17–12:25 | timeline | what_they_did_next |
-| 12:25–12:29 | stock | trays of processors in cleanroom packaging |
-| 12:29–12:35 | stock | documents being signed at a desk |
-| 12:35–12:41 | stock | industrial energy plant at dusk |
-| 12:41–12:48 | stock | construction site with cranes building a large facility |
-| 12:48–12:53 | stock | professional working at a laptop by an office window with city view |
-| 12:53–12:59 | stock | enterprise software team collaborating in an office |
-| 12:59–13:04 | stock | interlocking gears animation |
-| 13:04–13:08 | stock | interlocking gears animation |
-| 13:08–13:13 | stock | person reading a document at a desk |
-| 13:13–13:19 | stock | professionals collaborating around a table with laptops |
-| 13:19–13:24 | stock | professionals collaborating around a table with laptops |
-| 13:24–13:29 | title | Two layers |
-| 13:29–13:35 | title | Two layers |
-| 13:35–13:41 | title | Clear roles |
-| 13:41–13:48 | title | Clear roles |
-| 13:48–13:53 | title | Chips with conditions |
-| 13:53–14:03 | stock | digital data flow, glowing streams |
+| 0:00–0:06 | face |  |
+| 0:06–0:13 | list | By the end, you'll know / Who sets the rules / Who holds the money / Who builds / Where America fits |
+| 0:13–0:23 | face |  |
+| 0:23–0:31 | title | The series: AI in the Gulf |
+| 0:31–0:37 | list | The series so far / Sovereign AI / Data centres / The rules / Today: the UAE's who's who |
+| 0:37–0:43 | stock | low glide down desert highway into a shimmering mirage |
+| 0:43–0:46 | title | Part 1 of 6: Two layers of government |
+| 0:46–0:53 | timeline | building_the_system |
+| 0:53–1:02 | photo | Omar Sultan Al Olama / Omar Sultan Al Olama, UAE Minister of State for AI |
+| 1:02–1:07 | title | First federal AI minister: US Commerce Department |
+| 1:07–1:13 | gulfmap | October 2017: a national AI strategy for 2031 / UAE |
+| 1:13–1:18 | title | The goal: one of the world's AI leaders by 2031 |
+| 1:18–1:25 | list | National AI Strategy 2031: 8 objectives, including / AI across government services / Training talent |
+| 1:25–1:32 | stock | thick open law book on a walnut lectern, lattice sunlight across pages |
+| 1:32–1:39 | title | OECD.AI register: "not evaluated" |
+| 1:39–1:43 | title | Track the strategy through its projects |
+| 1:43–1:49 | stock | Dubai skyline aerial |
+| 1:49–1:54 | title | Minister of State for AI, Digital Economy and Remote Work Applications |
+| 1:54–2:00 | stock | online shopping laptop hands |
+| 2:00–2:03 | title | Layer two: the emirate of Abu Dhabi |
+| 2:03–2:11 | photo | File:Abu dhabi skylines 2014.jpg / |
+| 2:11–2:16 | stock | government officials entering a modern office building |
+| 2:16–2:27 | title | Founding members included: Al Mubarak · Al Zaabi · Al Bannai · Peng Xiao |
+| 2:27–2:37 | number | 11 people / On the AIATC, per Abu Dhabi's Media Office |
+| 2:37–2:40 | photo | Khaldoon Al Mubarak / Khaldoon Al Mubarak, Secretary General of AIATC |
+| 2:40–2:46 | stock | digital data flow, glowing streams |
+| 2:46–2:51 | stock | digital city hologram animation |
+| 2:51–2:56 | title | Abu Dhabi Government Digital Strategy 2025 to 2027 |
+| 2:56–3:02 | title | An AI-native government: a working example later |
+| 3:02–3:07 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
+| 3:07–3:13 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
+| 3:13–3:18 | stock | circuit board macro |
+| 3:18–3:22 | stock | circuit board macro |
+| 3:22–3:26 | title | Part 2 of 6: G42, a family of companies |
+| 3:26–3:39 | photo | File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (01).jpg / Etihad Airways, Abu Dhabi's airline |
+| 3:39–3:46 | source | G42: About G42 |
+| 3:46–3:52 | map | g42_family |
+| 3:52–3:59 | list | G42's American investors / Silver Lake / Microsoft / Ray Dalio's family office |
+| 3:59–4:05 | photo | File:Building92microsoft.jpg / Microsoft headquarters, Redmond, Washington |
+| 4:05–4:08 | photo | Brad Smith / Brad Smith, Vice Chair and President of Microsoft |
+| 4:08–4:15 | title | Neocloud: a cloud built to rent out AI computing |
+| 4:15–4:21 | source | G42: G42 launches Core42 to deliver national-scale enterprise cloud and AI capabilities |
+| 4:21–4:29 | title | G42 Cloud · Inception · Injazat |
+| 4:29–4:35 | stock | secure data vault digital animation |
+| 4:35–4:45 | number | 550 million dollars / Core42 trade finance from HSBC, 2026 |
+| 4:45–4:51 | title | Trade finance: borrowing, not selling shares |
+| 4:51–4:57 | list | Core42 in Europe / Headquarters: Dublin / Computing: Italy and France |
+| 4:57–5:03 | title | August 2024: G42 spins Inception back out |
+| 5:03–5:09 | stock | open laptop with a colourful programming interface |
+| 5:09–5:15 | title | Inception42: a G42 subsidiary |
+| 5:15–5:19 | source | The National: Abu Dhabi's G42 raises $100m from stake sale in Presight AI |
+| 5:19–5:25 | number | 496 million dollars / Presight listing proceeds, March 2023 |
+| 5:25–5:29 | number | 136 times / Presight IPO oversubscription, per the company |
+| 5:29–5:34 | title | Oversubscribed: more demand than shares |
+| 5:34–5:41 | source | The National: Abu Dhabi's G42 raises $100m from stake sale in Presight AI |
+| 5:41–5:44 | number | about 68.5 per cent / G42's remaining stake in Presight, September 2025 |
+| 5:44–5:54 | number | 4.9 billion dirhams / Presight buys 51 per cent of AIQ |
+| 5:54–6:01 | title | With the UAE Central Bank: sovereign AI payment platforms |
+| 6:01–6:09 | number | 30 per cent / Presight revenue from abroad, Q1 2026 |
+| 6:09–6:15 | stock | cloud computing server room |
+| 6:15–6:22 | title | Khazna shareholders: G42 · Silver Lake · MGX |
+| 6:22–6:29 | title | Mubadala and G42: Khazna · M42 · Space42 |
+| 6:29–6:37 | number | 10 / Core42 operational sites worldwide, per the company |
+| 6:37–6:42 | stock | New York City skyline at dusk |
+| 6:42–6:47 | stock | low drone pass over desert solar trackers, power line, data-centre horizon |
+| 6:47–6:55 | number | up to $1 billion / consumption commitments behind the Vietnam framework |
+| 6:55–7:05 | title | Condor Galaxy India: terms agreed, May 2026 |
+| 7:05–7:14 | title | October 2026: memorandums of understanding in Greece |
+| 7:14–7:21 | title | MoU: a statement of intent, not a contract |
+| 7:21–7:29 | title | Vietnam: commitments · India: terms · Greece: MoU |
+| 7:29–7:34 | stock | digital globe with network connections |
+| 7:34–7:38 | stock | digital globe with network connections |
+| 7:38–7:43 | title | Digital Embassies: January 2026 |
+| 7:43–7:48 | stock | futuristic data network animation, blue nodes |
+| 7:48–7:51 | title | Part 3 of 6: The money and the brains |
+| 7:51–7:56 | title | The money, then the research |
+| 7:56–8:07 | list | MGX, announced 11 March 2024 / Technology investment company / Founding partners: Mubadala and G42 |
+| 8:07–8:13 | stock | semiconductor chips on a production line |
+| 8:13–8:16 | photo | Khaldoon Al Mubarak / Khaldoon Al Mubarak, Vice-Chair of MGX |
+| 8:16–8:19 | title | How big is Mubadala? |
+| 8:19–8:27 | number | 1.2 trillion dirhams / Mubadala assets under management, 2024 |
+| 8:27–8:35 | list | MGX investments, per Mubadala / OpenAI / Anthropic / Databricks |
+| 8:35–8:41 | stock | signed contract on walnut desk, gold foil seal, black pen |
+| 8:41–8:47 | stock | business team meeting office |
+| 8:47–8:53 | number | 30 billion dollars / AIP equity target |
+| 8:53–9:03 | number | about 40 billion dollars / Aligned Data Centers enterprise value |
+| 9:03–9:08 | number | more than 6.4 gigawatts / Aligned: 51 campuses, operational and planned |
+| 9:08–9:16 | title | Abu Dhabi's capital in the AI supply chain abroad |
+| 9:16–9:23 | number | 122 billion dollars / OpenAI funding round co-led by MGX |
+| 9:23–9:30 | number | 65 billion dollars / Anthropic funding round, May 2026 |
+| 9:30–9:36 | stock | cold aisle between server racks, cyan and magenta LED strips, haze |
+| 9:36–9:43 | gulfmap | A planned AI campus near Paris / Abu Dhabi → France |
+| 9:43–9:48 | stock | programmable circuit board on a lab bench |
+| 9:48–9:51 | stock | programmable circuit board on a lab bench |
+| 9:51–9:54 | title | Altera: Intel keeps 49 per cent |
+| 9:54–10:04 | title | Data centres · chips · AI models |
+| 10:04–10:11 | title | ADQ: another Abu Dhabi state investor |
+| 10:11–10:21 | title | ADQ and Energy Capital Partners: 50-50 |
+| 10:21–10:27 | number | more than 25 billion dollars / ADQ-ECP plan, across 25 gigawatts |
+| 10:27–10:33 | stock | switch room energy meters spinning, copper busbars, cyan server-hall door |
+| 10:33–10:43 | list | ATRC: Advanced Technology Research Council / Set up in 2020 / 10 research centres by February 2024 |
+| 10:43–10:48 | number | 851 / researchers at ATRC, February 2024 |
+| 10:48–10:53 | stock | endless archive hall, cyan pulses run toward gold |
+| 10:53–10:59 | stock | endless archive hall, cyan pulses run toward gold |
+| 10:59–11:02 | stock | close-up of code on a monitor, one line marked gold |
+| 11:02–11:11 | title | AI71: clients host Falcon and keep control of their data |
+| 11:11–11:17 | list | It started with / Medicine / Education / Law |
+| 11:17–11:24 | title | MBZUAI: set up 2019, Masdar City |
+| 11:24–11:27 | title | January 2021: the first cohort |
+| 11:27–11:31 | photo | Khaldoon Al Mubarak / Khaldoon Al Mubarak, Chair of the MBZUAI board |
+| 11:31–11:38 | stock | typing code on a keyboard, close up |
+| 11:38–11:44 | stock | typing code on a keyboard, close up |
+| 11:44–11:55 | number | 32 billion / parameters, K2 Think (MBZUAI and G42) |
+| 11:55–12:00 | title | First undergraduates: August 2025 |
+| 12:00–12:07 | number | 653 students / MBZUAI, February 2026 |
+| 12:07–12:15 | title | Institute of Foundation Models: Abu Dhabi · Silicon Valley · Paris |
+| 12:15–12:21 | stock | young engineers at a job interview in an office |
+| 12:21–12:27 | photo | File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (02).jpg / |
+| 12:27–12:32 | photo | File:Etihad Airways, A6-BMC, Boeing 787-10 Dreamliner (46906832904).jpg / |
+| 12:32–12:39 | photo | File:A6-BLV - Boeing 787-9 Dreamliner - Etihad Airways (Abu Dhabi Grand Prix Livery) - 39676 - VGHS.jpg / |
+| 12:39–12:48 | photo | File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (01).jpg / |
+| 12:48–12:55 | map | who_runs_it |
+| 12:55–13:02 | photo | Peng Xiao / Peng Xiao, Group CEO of G42 |
+| 13:02–13:05 | title | Part 4 of 6: Dubai's lane |
+| 13:05–13:08 | photo | File:Emirates A380 A6-EDM.jpg / Emirates, Dubai's airline |
+| 13:08–13:15 | stock | Drone over a Gulf corniche at blue hour |
+| 13:15–13:21 | stock | trainees at laptops from behind, glowing agent graph above desks |
+| 13:21–13:24 | number | more than 20 startups / A target it set |
+| 13:24–13:32 | gulfmap | A yearly AI plan tied to the D33 agenda / Dubai |
+| 13:32–13:39 | number | 100 billion dirhams a year / Digital economy target |
+| 13:39–13:47 | stock | office employees working |
+| 13:47–13:52 | title | A named AI counterpart in every entity |
+| 13:52–13:58 | title | An illustration: selling to a Dubai entity |
+| 13:58–14:05 | stock | engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk |
+| 14:05–14:08 | title | Phase one reaches schools: an AI Week |
+| 14:08–14:17 | list | Also in Dubai's plan / Incubators for AI and Web3 / A commercial licence for AI / Fast-tracked land for data centres |
+| 14:17–14:24 | title | Two emirates, two roles |
+| 14:24–14:30 | list | Abu Dhabi's institutions hold / Computing power / Capital / Research |
+| 14:30–14:36 | source | Microsoft (Brad Smith, On the Issues blog): Microsoft's $15.2 billion USD investment in the UAE |
+| 14:36–14:41 | number | 59.4 per cent / UAE population using generative AI, per Microsoft |
+| 14:41–14:46 | number | 58.6 per cent / Singapore, second, per the same report |
+| 14:46–14:49 | title | Part 5 of 6: The US partnership |
+| 14:49–14:53 | stock | cased gold chips at control gate, cyan lanes open, orange lane shuttered |
+| 14:53–14:59 | stock | cargo containers at a port |
+| 14:59–15:06 | number | 1.5 billion dollars / Microsoft's investment in G42, April 2024 |
+| 15:06–15:10 | source | Microsoft: Microsoft invests $1.5 billion in Abu Dhabi's G42 to accelerate AI development and global  |
+| 15:10–15:15 | title | Intergovernmental Assurance Agreement: US and UAE |
+| 15:15–15:22 | list | What the agreement covers / Cybersecurity / Export controls / Responsible AI / Customer checks |
+| 15:22–15:26 | number | 15.2 billion dollars / Microsoft's planned UAE investment, 2023 to 2029 |
+| 15:26–15:29 | source | Microsoft (Brad Smith, On the Issues blog): Microsoft's $15.2 billion USD investment in the UAE |
+| 15:29–15:38 | number | just over 7.3 billion dollars / Microsoft UAE investment to end-2025 |
+| 15:38–15:42 | number | more than 7.9 billion dollars / Microsoft UAE investment, 2026 to 2029 |
+| 15:42–15:47 | source | G42: Microsoft and G42 Accelerate UAE's Digital Future with Major Data Centre Expansion |
+| 15:47–15:51 | stock | macro of AI accelerator die, memory stacks, gold capacitors |
+| 15:51–15:57 | number | 21,500 / NVIDIA A100 chip equivalents, earlier licences |
+| 15:57–16:03 | number | 60,400 / more chip equivalents, licences approved September 2025 |
+| 16:03–16:08 | stock | CPU, GPU, TPU and phone NPU chips on lab bench |
+| 16:08–16:15 | number | 35,000 / NVIDIA GB300 equivalents approved for G42 |
+| 16:15–16:23 | stock | aerial desert AI data-centre campus at golden hour, pylons, solar |
+| 16:23–16:29 | stock | macro of liquid-cooled server blade, glass coolant tubes, amber and cyan |
+| 16:29–16:39 | title | UAE commitment: back US data centres, per White House |
+| 16:39–16:48 | source | OpenAI: Introducing Stargate UAE |
+| 16:48–16:57 | title | The first "OpenAI for Countries" partnership |
+| 16:57–17:00 | number | 30 billion dollars / Stargate UAE first phase, per Reuters |
+| 17:00–17:09 | stock | construction cranes site |
+| 17:09–17:17 | timeline | what_they_did_next |
+| 17:17–17:23 | number | 270 days / Initial approval to receive advanced chips (G42) |
+| 17:23–17:28 | title | Abu Dhabi and OpenAI: four agreements, 2 November 2026 |
+| 17:28–17:34 | title | ADNOC: first energy company to deploy OpenAI's frontier technology |
+| 17:34–17:42 | stock | giant amber training pod beside cyan request-lit inference cabinets |
+| 17:42–17:46 | title | Machine-Readable Government |
+| 17:46–17:51 | stock | shipping containers of food being inspected at a port |
+| 17:51–17:56 | stock | shipping containers of food being inspected at a port |
+| 17:56–18:02 | generated | official documents turning into glowing structured data blocks, dark blue |
+| 18:02–18:13 | title | Mubadala · Inception42 · OpenAI |
+| 18:13–18:17 | stock | hands typing laptop |
+| 18:17–18:23 | stock | employees working computers |
+| 18:23–18:32 | list | Before the technology, look at / Who decides / Who pays / Who runs it |
+| 18:32–18:36 | stock | tabbed contract under lamp, vendor laptop, Gulf boardroom night |
+| 18:36–18:45 | stock | team meeting laptops |
+| 18:45–18:49 | title | Part 6 of 6: The bottom line |
+| 18:49–18:59 | title | Two layers |
+| 18:59–19:02 | title | Mubadala and MGX |
+| 19:02–19:12 | list | Who builds? / G42: builds and operates / ATRC, TII, MBZUAI: research / Dubai: adoption |
+| 19:12–19:21 | title | Chips with conditions |
+| 19:21–19:29 | face |  |
 
 </details>
 
@@ -161,7 +221,6 @@ Face on screen **0%** · 142 shots · 7 source · 16 number · 6 title · 92 sto
 
 Generated clips to make (16:9, 5–8 s, no real person, logo or readable text; tech/AI house look):
 
-1. three glowing nodes merging into one bright central hub, slow push-in
-2. vast glowing AI campus of server halls at night, aerial slow dolly
+1. official documents turning into glowing structured data blocks, dark blue
 
 Then commit reviewed/<week>/visuals.yaml with each prompt as a key and the clip's link as its value. Until a clip is listed, the shot uses stock footage for the same words.
