@@ -5624,5 +5624,50 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-31-brk-oracle-openai-jalapeno-chips-en#1",
+    "week": "2026-12-31-brk-oracle-openai-jalapeno-chips-en",
+    "lang": "en",
+    "file": "2026-12-31-brk-oracle-openai-jalapeno-chips-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-31-brk-oracle-openai-jalapeno-chips-en/2026-12-31-brk-oracle-openai-jalapeno-chips-en-short-01.mp4",
+    "title": "Oracle to Buy OpenAI's AI Chips",
+    "due": "2026-12-31T10:55:49Z",
+    "question": "Nvidia or custom chips: which would your company choose?",
+    "answer": "Our pick: Nvidia, because Jalapeño's performance at scale is still unclear.",
+    "variant": "A",
+    "cover": "2026-12-31-brk-oracle-openai-jalapeno-chips-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-31-brk-oracle-openai-jalapeno-chips-en/2026-12-31-brk-oracle-openai-jalapeno-chips-en-short-01-cover.png",
+    "cover_jpg": "2026-12-31-brk-oracle-openai-jalapeno-chips-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-31-brk-oracle-openai-jalapeno-chips-en/2026-12-31-brk-oracle-openai-jalapeno-chips-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Nvidia or custom chips: which would your company choose? Answer in the comments.\n\nOracle to Buy OpenAI's AI Chips\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #Oracle #OpenAI #Jalapeño",
+      "instagram": "Nvidia or custom chips: which would your company choose? Answer in the comments.\n\nOracle to Buy OpenAI's AI Chips\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Oracle #OpenAI #Jalapeño #UAE #SaudiArabia",
+      "facebook": "Nvidia or custom chips: which would your company choose? Answer in the comments.\n\nOracle to Buy OpenAI's AI Chips\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Oracle #OpenAI #Jalapeño #UAE #SaudiArabia #GCC",
+      "tiktok": "Nvidia or custom chips: which would your company choose? Answer in the comments.\n\nOracle to Buy OpenAI's AI Chips\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Oracle #OpenAI #Jalapeño #AI #CyberSecurity",
+      "linkedin": "Oracle is borrowing up to $16 billion to buy OpenAI's custom Jalapeño chips, The Information reports.\n\nBroadcom, which designed the chip with OpenAI, is providing the vendor financing at a 5.5% interest rate. The Information's reporter estimates a successful custom chip could cut OpenAI's compute costs by 50%. OpenAI says Jalapeño runs at least as well as Nvidia's previous-generation Blackwell on some internal benchmarks, but performance at scale is still unclear.\n\nFor technology teams in the Gulf, it raises a practical question: Nvidia or custom chips, which would your company choose?\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued",
+        "note": "waits: Instagram leads with ar: waits for that version until Thu 22:55 UTC"
+      },
+      "facebook": {
+        "status": "queued",
+        "note": "waits: Facebook leads with ar: waits for that version until Thu 22:55 UTC"
+      },
+      "tiktok": {
+        "status": "queued",
+        "note": "waits: tiktok slot Thu 13:00 UTC"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
   }
 ]
