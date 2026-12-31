@@ -11,6 +11,12 @@ TikTok's led with #christmaseve and #christmashaul), and a tag that is not about
    too few posts to say anything.
 2. `fits`: a small model keeps only the tags that are true of this Short. The raw list for a story on one Indian bank
    held #vodafone, #australia and the names of other banks.
+   `reach`: one tag may be off the story's topic (founder 2026-12-31: "it's okay if we use one or two hashtags off topic
+   just to get the reach initially"), taken from what Gulf posts on that platform carry this week, and only a light,
+   neutral one. That day's top Gulf trends were a deadly missile attack on Riyadh: the model reads what the posts say,
+   and war, deaths, religion, politics, named people and places are out. Not on YouTube, whose help page says unrelated
+   hashtags "may result in the removal of your video" (support.google.com/youtube/answer/6390658), and not on LinkedIn,
+   which bars irrelevant posts and shows no such trends (settings: social.trending_tags.off_topic).
 3. `swap`: at most `max_new` of them replace the caption's weakest tags. The platform's limit, the Short's first own
    tag and one place tag stay. A tag already there that is itself in use is not thrown out.
 
@@ -27,7 +33,9 @@ from typing import Any, Callable
 from pipeline import firecrawl
 
 log = logging.getLogger(__name__)
-DEFAULTS = {"enabled": True, "days": 7, "max_new": 2, "min_accounts": 2, "model": "claude-haiku-5-5"}
+DEFAULTS = {"enabled": True, "days": 7, "max_new": 2, "min_accounts": 2, "model": "claude-haiku-5-5",
+            "off_topic": ["tiktok", "instagram", "facebook"]}
+GULF = {"en": "Dubai UAE Saudi", "ar": "دبي الإمارات السعودية"}     # what the off-topic tags are looked up by
 TAG = re.compile(r"#([^\W_]\w{1,40})")
 _ARABIC = re.compile(r"[؀-ۿ]")
 # Reach-bait and format tags: they say nothing about a clip, on any platform.
@@ -44,6 +52,7 @@ class Tag:
     name: str          # as most posts write it, without '#'
     accounts: int
     views: int
+    said: str = ""     # the start of its most viewed post: what the tag is about this week
 
 
 def key(tag: str) -> str:
@@ -61,6 +70,7 @@ def tally(posts: list[tuple[str, int, str]]) -> list[Tag]:
     who: dict[str, set[str]] = {}
     views: dict[str, int] = {}
     forms: dict[str, dict[str, int]] = {}
+    top: dict[str, tuple[int, str]] = {}
     for account, n, text in posts:
         seen: dict[str, str] = {}
         for t in TAG.findall(text or ""):
@@ -68,10 +78,11 @@ def tally(posts: list[tuple[str, int, str]]) -> list[Tag]:
         for k, t in seen.items():
             who.setdefault(k, set()).add(str(account))
             views[k] = views.get(k, 0) + int(n or 0)
+            top[k] = max(top.get(k, (-1, "")), (int(n or 0), " ".join((text or "").split())[:140]))
             forms.setdefault(k, {})[t] = forms.setdefault(k, {}).get(t, 0) + 1
     # among the ways it is written, one with capitals (#DarkWeb reads better than #darkweb), then the commonest
     best = {k: max(f, key=lambda t: (t != t.lower(), f[t])) for k, f in forms.items()}
-    return sorted((Tag(best[k], len(who[k]), views[k]) for k in who), key=lambda t: (-t.accounts, -t.views, t.name))
+    return sorted((Tag(best[k], len(who[k]), views[k], top[k][1]) for k in who), key=lambda t: (-t.accounts, -t.views, t.name))
 
 
 # ── What each platform shows ─────────────────────────────────────────────────
@@ -225,6 +236,54 @@ def fits(e: dict[str, Any], tags: list[Tag], model: str, client: Any = None) -> 
     return [by[k] for k in dict.fromkeys(got) if k in by]
 
 
+REACH = """You protect the good name of a business news show in the Gulf. It may put ONE hashtag that is not about its video on a
+post, to be seen by more people. From the list (each with the start of a post that uses it this week), return the ones that are
+safe for that, the widest first, at most 3. An empty list is the right answer whenever you are unsure.
+SAFE: light, neutral or cheerful things many people follow now: a season or public holiday that is not over on the date
+given (New Year, summer), weekend, travel, food, shopping, sport and big fixtures, exhibitions, technology, business, careers.
+NEVER: war, attacks, security, weather warnings, accidents, crime, deaths or illness; religion; politics, governments or
+rulers; any named person, company, brand, team, show, song or news outlet; any country or city on its own; money offers, luck
+or giveaways; anything mocking, sexual or about one nationality; tags that only beg for views (fyp, viral, explore).
+If any post in the list shows a tragedy or conflict, be stricter still about tags that could be read as part of it.
+Copy tags exactly as listed."""
+
+
+def reach(platform: str, e: dict[str, Any], o: dict[str, Any], cache: dict, client: Any = None,
+          sources: dict | None = None, today: str = "") -> list[str]:
+    """Off-topic tags that are safe on this platform today, the widest first ([] when unsure, or not allowed there)."""
+    if platform not in (o.get("off_topic") or []) or (client is None and not os.environ.get("ANTHROPIC_API_KEY")):
+        return []
+    lang = e.get("lang") or "en"
+    fn = (sources or SOURCES)[platform]
+    k = ("reach", getattr(fn, "__name__", platform), lang)
+    if k in cache:
+        return cache[k]
+    cache[k] = []
+    try:
+        noise = {key(n) for n in NOISE}
+        seen = [t for t in tally(fn(GULF[lang], int(o["days"]), lang))
+                if t.accounts >= int(o["min_accounts"]) and key(t.name) not in noise | PLACES
+                and bool(_ARABIC.search(t.name)) == (lang == "ar")][:25]
+        if seen:
+            from pydantic import BaseModel, Field
+
+            class Safe(BaseModel):
+                hashtags: list[str] = Field(default_factory=list, description="the safe tags, exactly as listed")
+            if client is None:
+                from pipeline import budget
+                client = budget.anthropic_client(max_retries=1, timeout=40)
+            day = today or datetime.now(timezone(timedelta(hours=4))).strftime("%A %d %B %Y")
+            body = f"TODAY: {day}\n\n" + "\n".join(f"#{t.name}  |  {t.said}" for t in seen)
+            got = client.messages.parse(model=str(o["model"]), max_tokens=200, system=REACH, output_format=Safe,
+                                        messages=[{"role": "user", "content": body}]).parsed_output
+            by = {key(t.name): t.name for t in seen}
+            log.info("Off-topic tags on %s (%s): seen %s; safe %s", platform, lang, [t.name for t in seen], got.hashtags if got else [])
+            cache[k] = [by[key(t)] for t in (got.hashtags if got else []) if key(t) in by][:3]
+    except Exception as exc:  # noqa: BLE001 — no off-topic tag today
+        log.warning("Trending tags: no off-topic tag for %s (%s)", platform, str(exc)[:200])
+    return cache[k]
+
+
 # ── The caption ──────────────────────────────────────────────────────────────
 def split(caption: str) -> tuple[str, list[str]]:
     """The caption without its closing line of hashtags, and those hashtags."""
@@ -277,6 +336,23 @@ def swap(current: list[str], picked: list[str], used: list[Tag], limit: int, max
     return fixed + tags, added, dropped
 
 
+def widen(tags: list[str], wide: list[str], limit: int, added: list[str]) -> tuple[list[str], list[str], list[str]]:
+    """(tags, added, dropped) with one off-topic tag at the end. It takes the last place, never the Short's first tag,
+    a place, or a tag just added."""
+    have = {root(t) for t in tags}
+    new = next((f"#{w}" for w in wide if root(w) not in have), None)
+    if not new:
+        return tags, [], []
+    tags, dropped = list(tags), []
+    if len([t for t in tags if key(t) != "shorts"]) >= limit:
+        loose = [t for t in tags[1:] if key(t) not in PLACES and t not in added] or [t for t in tags[1:] if t in added]
+        if not loose:
+            return tags, [], []
+        tags.remove(loose[-1])
+        dropped = [loose[-1]]
+    return tags + [new], [new], dropped
+
+
 def _standing(cfg: dict[str, Any], lang: str) -> set[str]:
     s, pub = cfg.get("social", {}), cfg.get("publish", {})
     lists = [s.get(f"hashtags_{lang}"), s.get(f"linkedin_hashtags_{lang}"), pub.get("hashtags_en" if lang == "en" else "hashtags"),
@@ -303,9 +379,13 @@ def refresh(e: dict[str, Any], platform: str, cfg: dict[str, Any], cache: dict |
     limit = int({**HASHTAG_LIMITS, **(s.get("hashtag_limits") or {})}.get(platform) or 3)
     used, where = measure(platform, q, lang, o, cache, sources)
     picked = fits(e, used, str(o["model"]), client) if used else []
-    tags, added, dropped = swap(current, picked, used, limit, int(o["max_new"]), _standing(cfg, lang))
+    wide = reach(platform, e, o, cache, client, sources) if int(o["max_new"]) > 0 else []
+    tags, added, dropped = swap(current, picked, used, limit, int(o["max_new"]) - (1 if wide else 0), _standing(cfg, lang))
+    tags, far, out = widen(tags, wide, limit, added)
+    dropped += out
+    added = [t for t in added if t in tags]
     if tags != current:
         e["captions"][platform] = f"{head}\n\n{' '.join(tags)}" if head else " ".join(tags)
     by = {key(t.name): t for t in used}
-    return {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "from": where, "search": q, "tags": tags, "added": added,
-            "dropped": dropped, **({"use": {n: [by[key(n)].accounts, by[key(n)].views] for n in added}} if added else {})}
+    return {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "from": where, "search": q, "tags": tags, "added": added + far,
+            "dropped": dropped, **({"off_topic": far} if far else {}), **({"use": {n: [by[key(n)].accounts, by[key(n)].views] for n in added}} if added else {})}

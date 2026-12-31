@@ -883,6 +883,7 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
     max_new: 2                # at most this many new ones per post; the platform's cap above still holds
     days: 7                   # what counts as "now"
     min_accounts: 2           # a tag only one account uses is not a trend
+    off_topic: [tiktok, instagram, facebook]   # where one of them may be a light, neutral tag off the story's topic, for reach (founder 2026-12-31). YouTube removes videos for unrelated hashtags; LinkedIn bars irrelevant content
     model: claude-haiku-5-5   # keeps only the tags that are true of the Short (about $0.0002 a post)
   days: [0, 1, 2, 3, 4, 5]    # Monday to Saturday after the episode, one clip a day across both editions (Instagram review 2026-12-13; was Mon/Wed/Fri, each edition on the same days)
   min_gap_hours: 20           # at most one clip per 20 h across the whole queue, breaking Shorts included (social.spacing_ok)

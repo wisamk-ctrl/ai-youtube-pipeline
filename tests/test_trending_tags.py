@@ -19,13 +19,15 @@ def _entry(tags="#Anthropic #SpaceX #Distillation #UAE #SaudiArabia", lang="en",
 
 class Client:
     def __init__(self, *tags):
-        self.tags, self.asked = list(tags), []
+        self.tags, self.asked, self.safe = list(tags), [], []
         self.messages = self
 
     def parse(self, **kw):
         self.asked.append(kw)
         if "Search" in kw["output_format"].__name__:
             return SimpleNamespace(parsed_output=SimpleNamespace(words="Anthropic SpaceX"))
+        if kw["output_format"].__name__ == "Safe":
+            return SimpleNamespace(parsed_output=SimpleNamespace(hashtags=self.safe))
         return SimpleNamespace(parsed_output=SimpleNamespace(hashtags=self.tags))
 
 
@@ -151,3 +153,36 @@ def test_the_search_words_come_from_the_model_or_the_headline():
     class Down:
         messages = SimpleNamespace(parse=lambda **k: (_ for _ in ()).throw(RuntimeError("x")))
     assert trending.search_words(_entry(), "m", Down()) == "Anthropic Cuts SpaceX Off Claude"
+
+
+def _gulf(q, d, l):
+    return _posts("#NewYear2027 #Riyadh fireworks", "#NewYear2027 #Riyadh") if "Dubai" in q else _posts(*["#Grok #SpaceX"] * 5)
+
+
+def test_one_off_topic_tag_beside_one_on_topic():
+    c, e = Client("Grok"), _entry()
+    c.safe = ["#NewYear2027", "#Riyadh", "#Invented"]
+    r = trending.refresh(e, "instagram", CFG, {}, c, {"instagram": _gulf, "youtube": lambda q, d, l: []})
+    tags = trending.split(e["captions"]["instagram"])[1]
+    assert r["added"] == ["#Grok", "#NewYear2027"] and r["off_topic"] == ["#NewYear2027"]
+    assert len(tags) == 5 and tags[0] == "#Anthropic" and "#UAE" in tags and "#Riyadh" not in tags
+
+
+def test_the_model_reads_what_the_posts_say_and_the_date():
+    c = Client()
+    trending.reach("instagram", _entry(), {**trending.DEFAULTS}, {}, c, {"instagram": _gulf}, today="Thursday 31 December 2026")
+    said = c.asked[-1]["messages"][0]["content"]
+    assert "31 December 2026" in said and "fireworks" in said and "Riyadh  |" not in said
+
+
+def test_never_off_topic_on_youtube_or_linkedin():
+    c = Client("Grok")
+    c.safe = ["#NewYear2027"]
+    src = {p: _gulf for p in ("youtube", "linkedin")}
+    for p in src:
+        assert "off_topic" not in trending.refresh(_entry(p=p), p, CFG, {}, c, src)
+
+
+def test_the_off_topic_tag_never_takes_the_subject_or_a_place():
+    assert trending.widen(["#Meta", "#UAE"], ["Food"], 2, []) == (["#Meta", "#UAE"], [], [])
+    assert trending.widen(["#Meta", "#MetaAI", "#Llama"], ["Food"], 3, []) == (["#Meta", "#MetaAI", "#Food"], ["#Food"], ["#Llama"])

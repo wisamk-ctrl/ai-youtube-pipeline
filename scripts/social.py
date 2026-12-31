@@ -150,7 +150,7 @@ def tags(only: str | None) -> int:
             before = " ".join(trending.split(e["captions"].get(p) or "")[1])
             seen = trending.refresh(e, p, cfg, looked)
             if seen:
-                print(f"  {p:9} {before}\n         → {' '.join(seen['tags'])}   ({seen['from']}, “{seen['search']}”; {seen.get('use', 'nothing added')})")
+                print(f"  {p:9} {before}\n         → {' '.join(seen['tags'])}   ({seen['from']}, “{seen['search']}”; {seen.get('use', 'nothing on topic added')}{'; off topic: ' + ' '.join(seen['off_topic']) if seen.get('off_topic') else ''})")
     return 0
 
 
