@@ -1,0 +1,31 @@
+{
+  "slug": "rack-network-cables",
+  "key": "network cables plugged into a server rack",
+  "says": "Everything runs over this: network cables, plugged into the rack.",
+  "topics": [
+    "network connections in a data centre",
+    "cloud and internet infrastructure",
+    "how servers are connected",
+    "outages and connectivity",
+    "data moving between systems"
+  ],
+  "avoid": "A named network, cloud or switch maker shown as if this were its hardware (it is invented); a line about fibre or light in a cable (these are copper patch cords); a line about GPUs, servers or drives (the hero is the cabling); a line about a person, an engineer or a repair (nobody is seen); a line about a cable being cut, pulled or plugged in (all stay seated); a count of ports or a speed.",
+  "also": [
+    "server rack with network cables, shallow focus",
+    "server rack with network cables in a cloud data centre"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 149,
+  "sec_per_frame_1080_note": "Measured 2026-12-31, frame 150, --threads 4, renders taking turns on the shared 4-core machine: 149.2 s. Every start adds about 30 s while the cables are laid.",
+  "version": 1,
+  "colours": [
+    "charcoal powder coat and grey jackets",
+    "muted grey-blue",
+    "faded teal",
+    "clear plastic, satin port metal",
+    "#B98A10 (the one amber cable and its boot)"
+  ]
+}
