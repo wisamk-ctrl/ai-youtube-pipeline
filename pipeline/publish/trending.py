@@ -51,6 +51,11 @@ def key(tag: str) -> str:
     return re.sub(r"[_\s]", "", str(tag).lstrip("#")).lower()
 
 
+def root(tag: str) -> str:
+    """`key`, with the Arabic article left off each word: #الذكاء_الاصطناعي and #ذكاء_اصطناعي say the same thing."""
+    return "".join(re.sub(r"^ال(?=\w{3})", "", w) for w in str(tag).lstrip("#").lower().split("_"))
+
+
 def tally(posts: list[tuple[str, int, str]]) -> list[Tag]:
     """(account, views, text) of each post → its tags, the most widely used first."""
     who: dict[str, set[str]] = {}
@@ -64,8 +69,8 @@ def tally(posts: list[tuple[str, int, str]]) -> list[Tag]:
             who.setdefault(k, set()).add(str(account))
             views[k] = views.get(k, 0) + int(n or 0)
             forms.setdefault(k, {})[t] = forms.setdefault(k, {}).get(t, 0) + 1
-    # among the ways it is written, the commonest; on a tie the one with capitals reads better
-    best = {k: max(f, key=lambda t: (f[t], sum(c.isupper() for c in t[1:]))) for k, f in forms.items()}
+    # among the ways it is written, one with capitals (#DarkWeb reads better than #darkweb), then the commonest
+    best = {k: max(f, key=lambda t: (t != t.lower(), f[t])) for k, f in forms.items()}
     return sorted((Tag(best[k], len(who[k]), views[k]) for k in who), key=lambda t: (-t.accounts, -t.views, t.name))
 
 
@@ -127,6 +132,34 @@ def query_for(e: dict[str, Any]) -> str:
     """What to look the story up by: its headline without punctuation or vowel marks (platform searches match words)."""
     t = re.sub(r"[ً-ْٰـ]", "", str(e.get("title") or ""))
     return " ".join(re.sub(r"[^\w\s$%.-]", " ", re.sub(r"['’]s\b", "", t)).split())[:90]
+
+
+def search_words(e: dict[str, Any], model: str, client: Any = None) -> str:
+    """Two to four words to search the story by. A headline is a sentence and finds little, above all in Arabic
+    (31 December: «كوديكس: جرّب تطبيقك دون ماك» found nothing, «كوديكس» does). `query_for` when the model cannot say."""
+    if client is None and not os.environ.get("ANTHROPIC_API_KEY"):
+        return query_for(e)
+    from pydantic import BaseModel, Field
+
+    class Search(BaseModel):
+        words: str = Field(description="the search, 2 to 4 words, no hashtags or quotation marks")
+    try:
+        if client is None:
+            from pipeline import budget
+            client = budget.anthropic_client(max_retries=1, timeout=40)
+        lang = "Arabic, the way people type it" if e.get("lang") == "ar" else "English"
+        said = "\n".join(str(x) for x in (e.get("title"), e.get("question"), e.get("answer"),
+                                          str((e.get("captions") or {}).get("linkedin") or "")[:600]) if x)
+        got = client.messages.parse(
+            model=model, max_tokens=100, output_format=Search,
+            system=f"Give the words someone would type into TikTok or YouTube to find videos on this news story, in {lang}: "
+                   "the main company, product or subject, plus one or two words that narrow it. No sentence.",
+            messages=[{"role": "user", "content": said}]).parsed_output
+        words = " ".join(re.sub(r"[#\"«»“”]", " ", got.words if got else "").split())
+        return words if 1 <= len(words.split()) <= 6 else query_for(e)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Trending tags: no search words (%s); using the headline", str(exc)[:200])
+        return query_for(e)
 
 
 def measure(platform: str, query: str, lang: str, o: dict[str, Any], cache: dict | None = None,
@@ -205,8 +238,8 @@ def split(caption: str) -> tuple[str, list[str]]:
 def swap(current: list[str], picked: list[str], used: list[Tag], limit: int, max_new: int,
          standing: set[str] | None = None) -> tuple[list[str], list[str], list[str]]:
     """(tags, added, dropped): up to `max_new` of `picked` in place of the weakest of `current`. Kept whatever happens:
-    #Shorts, the first tag (the Short's own subject) and one place tag. `standing`: the keys of the fixed lists in the
-    settings, which every Short carries; they give way before the Short's own tags."""
+    #Shorts, the first tag (the Short's own subject), one place tag, and any of the Short's own tags that is in use.
+    `standing`: the keys of the fixed lists in the settings, which every Short carries; they give way first."""
     fixed = [t for t in current if key(t) == "shorts"]
     tags, seen = [], set()
     for t in current:                                     # #Cybersecurity and #CyberSecurity are one tag
@@ -214,9 +247,14 @@ def swap(current: list[str], picked: list[str], used: list[Tag], limit: int, max
             seen.add(key(t))
             tags.append(t)
     rank = {key(t.name): (t.accounts, t.views) for t in used}
-    new = [f"#{p}" for p in picked if key(p) not in seen]
+    roots = [root(t) for t in tags]
+    for i, t in enumerate(tags):                          # a second spelling of a tag already there is worth nothing
+        if roots[i] in roots[:i]:
+            rank[key(t)] = (0, 0)
+    new = [f"#{p}" for p in dict.fromkeys(picked) if root(p) not in roots]
     place, standing = next((t for t in tags if key(t) in PLACES), None), standing or set()
     safe = {key(t) for t in ([tags[0]] if tags else []) + ([place] if place else [])}
+    safe |= {key(t) for t in tags if key(t) not in standing and rank.get(key(t), (0, 0))[0] >= 2}
     added, dropped = [], []
     for n in new:
         if len(added) >= max_new:
@@ -256,9 +294,11 @@ def refresh(e: dict[str, Any], platform: str, cfg: dict[str, Any], cache: dict |
     if not o["enabled"] or platform not in SOURCES or not caps.get(platform):
         return None
     head, current = split(caps[platform])
-    q, lang = query_for(e), e.get("lang") or "en"
-    if not current or not q:
+    if not current or not str(e.get("title") or "").strip():
         return None
+    cache, lang = cache if cache is not None else {}, e.get("lang") or "en"
+    q = cache.setdefault(("words", e.get("id")), None) or search_words(e, str(o["model"]), client)
+    cache[("words", e.get("id"))] = q
     from pipeline.publish.social import HASHTAG_LIMITS
     limit = int({**HASHTAG_LIMITS, **(s.get("hashtag_limits") or {})}.get(platform) or 3)
     used, where = measure(platform, q, lang, o, cache, sources)
@@ -267,5 +307,5 @@ def refresh(e: dict[str, Any], platform: str, cfg: dict[str, Any], cache: dict |
     if tags != current:
         e["captions"][platform] = f"{head}\n\n{' '.join(tags)}" if head else " ".join(tags)
     by = {key(t.name): t for t in used}
-    return {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "from": where, "tags": tags, "added": added,
+    return {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "from": where, "search": q, "tags": tags, "added": added,
             "dropped": dropped, **({"use": {n: [by[key(n)].accounts, by[key(n)].views] for n in added}} if added else {})}

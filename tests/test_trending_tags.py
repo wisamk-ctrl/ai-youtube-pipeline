@@ -24,6 +24,8 @@ class Client:
 
     def parse(self, **kw):
         self.asked.append(kw)
+        if "Search" in kw["output_format"].__name__:
+            return SimpleNamespace(parsed_output=SimpleNamespace(words="Anthropic SpaceX"))
         return SimpleNamespace(parsed_output=SimpleNamespace(hashtags=self.tags))
 
 
@@ -77,7 +79,7 @@ def test_an_unrelated_standing_tag_goes_before_the_shorts_own():
 
 
 def test_a_tag_as_widely_used_is_not_thrown_out_and_shorts_stays():
-    used = [Tag("Meta", 9, 1), Tag("MetaAI", 9, 1), Tag("Llama", 5, 1)]
+    used = [Tag("Llama", 25, 1), Tag("Meta", 9, 1), Tag("MetaAI", 3, 1)]    # the Short's own tag in use: kept, however big the new one
     tags, added, _ = trending.swap(["#Shorts", "#Meta", "#MetaAI"], ["Llama"], used, 2, 2)
     assert tags == ["#Shorts", "#Meta", "#MetaAI"] and added == []
 
@@ -133,3 +135,19 @@ def test_a_merge_keeps_the_text_that_went_out():
     ours, theirs = _entry(), _entry()
     ours["captions"]["instagram"], ours["posts"]["instagram"] = "sent", {"status": "posted", "attempts": 1, "hashtags": {"added": []}}
     assert social.merge_posts([theirs], [ours])[0]["captions"]["instagram"] == "sent"
+
+
+def test_a_second_arabic_spelling_is_never_added_and_gives_way_first():
+    used = [Tag("ذكاء_اصطناعي", 9, 9), Tag("كوديكس", 2, 9)]
+    tags, added, dropped = trending.swap(["#الذكاء_الاصطناعي", "#ذكاء_اصطناعي", "#الإمارات"], ["كوديكس"], used, 3, 2,
+                                         {"الذكاءالاصطناعي", "ذكاءاصطناعي", "الإمارات"})
+    assert added == ["#كوديكس"] and dropped == ["#ذكاء_اصطناعي"]
+    assert trending.swap(["#الذكاء_الاصطناعي", "#الخليج"], ["ذكاء_اصطناعي"], used, 3, 2)[1] == []
+
+
+def test_the_search_words_come_from_the_model_or_the_headline():
+    assert trending.search_words(_entry(), "m", Client()) == "Anthropic SpaceX"
+
+    class Down:
+        messages = SimpleNamespace(parse=lambda **k: (_ for _ in ()).throw(RuntimeError("x")))
+    assert trending.search_words(_entry(), "m", Down()) == "Anthropic Cuts SpaceX Off Claude"

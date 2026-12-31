@@ -145,12 +145,12 @@ def tags(only: str | None) -> int:
         waiting = [p for p, r in e["posts"].items() if r.get("status") == "queued" and not r.get("hashtags")]
         if (only and e["id"] != only) or not waiting or not (e.get("captions") or {}):
             continue
-        print(f"\n{e['id']}: {e['title']}  [looked up: {trending.query_for(e)}]")
+        print(f"\n{e['id']}: {e['title']}")
         for p in waiting:
             before = " ".join(trending.split(e["captions"].get(p) or "")[1])
             seen = trending.refresh(e, p, cfg, looked)
             if seen:
-                print(f"  {p:9} {before}\n         → {' '.join(seen['tags'])}   ({seen['from']}; {seen.get('use', 'nothing added')})")
+                print(f"  {p:9} {before}\n         → {' '.join(seen['tags'])}   ({seen['from']}, “{seen['search']}”; {seen.get('use', 'nothing added')})")
     return 0
 
 
