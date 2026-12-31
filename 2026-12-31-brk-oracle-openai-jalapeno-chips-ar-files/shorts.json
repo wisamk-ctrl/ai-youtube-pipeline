@@ -12,6 +12,8 @@
     "cover": "short_01_cover.png",
     "cover_style": "footage",
     "cover_topic": "money",
-    "cover_face": false
+    "cover_face": false,
+    "tiktok": "tiktok_01.mp4",
+    "tiktok_variant": "D"
   }
 ]

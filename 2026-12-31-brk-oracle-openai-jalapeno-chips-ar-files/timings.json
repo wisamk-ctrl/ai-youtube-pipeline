@@ -2,45 +2,49 @@
   "stages": [
     {
       "stage": "talking head (voice + face chunks)",
-      "seconds": 4.36
+      "seconds": 2.92
     },
     {
       "stage": "captions (Whisper + script alignment)",
-      "seconds": 0.06
+      "seconds": 0.04
     },
     {
       "stage": "visuals (stock, photos, cards)",
-      "seconds": 50.83
+      "seconds": 26.02
     },
     {
       "stage": "edited cut",
-      "seconds": 2.01
+      "seconds": 1.26
     },
     {
       "stage": "audio master (music, sting, loudness)",
-      "seconds": 9.79
+      "seconds": 5.36
     },
     {
       "stage": "final pass (labels, captions, sting, end card)",
-      "seconds": 25.42
+      "seconds": 1.35
     },
     {
       "stage": "visual check (a frame of every shot, looked at)",
-      "seconds": 5.03
+      "seconds": 4.47
     },
     {
       "stage": "shorts",
-      "seconds": 127.64
+      "seconds": 78.82
+    },
+    {
+      "stage": "shorts: the TikTok cut",
+      "seconds": 41.06
     }
   ],
   "details": [
     {
       "stage": "visuals: stock search + parallel download",
-      "seconds": 1.72
+      "seconds": 1.63
     },
     {
       "stage": "visuals: photos",
-      "seconds": 0.01
+      "seconds": 0.0
     },
     {
       "stage": "visuals: cards, waited for after the last shot",
@@ -48,20 +52,20 @@
     },
     {
       "stage": "visuals: cards (browser frames + encode)",
-      "seconds": 76.81
+      "seconds": 0.0
     },
     {
       "stage": "final pass: piece keys",
-      "seconds": 0.09
+      "seconds": 0.07
     },
     {
-      "stage": "final pass: changed pieces (encode)",
-      "seconds": 23.37
+      "stage": "final pass: kept pieces (copy)",
+      "seconds": 0.12
     },
     {
       "stage": "final pass: join pieces and sound",
-      "seconds": 1.91
+      "seconds": 1.1
     }
   ],
-  "total_s": 225.14
+  "total_s": 161.32
 }
