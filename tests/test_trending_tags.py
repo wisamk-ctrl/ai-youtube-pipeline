@@ -170,7 +170,8 @@ def test_one_off_topic_tag_beside_one_on_topic():
 
 def test_the_model_reads_what_the_posts_say_and_the_date():
     c = Client()
-    trending.reach("instagram", _entry(), {**trending.DEFAULTS}, {}, c, {"instagram": _gulf}, today="Thursday 31 December 2026")
+    trending.reach("instagram", _entry(), {**trending.DEFAULTS}, {}, c,
+                   {"instagram": _gulf, "youtube": lambda q, d, l: []}, today="Thursday 31 December 2026")
     said = c.asked[-1]["messages"][0]["content"]
     assert "31 December 2026" in said and "fireworks" in said and "Riyadh  |" not in said
 
