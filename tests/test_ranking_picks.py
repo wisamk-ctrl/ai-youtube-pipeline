@@ -69,9 +69,19 @@ def test_the_ranking_shows_the_founders_pick(pick, tmp_path, monkeypatch):
 
 def test_the_g42_deadline_is_a_candidate_for_3_january():
     cfg = load_settings()
-    [mine] = picks.add_picks([], WEEK, cfg)
+    mine = next(s for s in picks.add_picks([], WEEK, cfg) if "G42" in s["title"])
     assert "6 April 2027" in mine["title"] and mine["verified"] and "gulf" in mine["regions"]
     assert mine["items"][0]["source"] == "US Bureau of Industry and Security"
     assert "shall automatically expire on April 6, 2027" in mine["items"][0]["summary"]
     assert load_publishers().tier(NewsItem.from_dict(mine["items"][0])) == "A"
     assert not mine["advice_bait"] and not mine["routine_release"]
+
+
+def test_the_difc_rules_are_a_candidate_of_their_own_with_text_to_write_from():
+    cfg = load_settings()
+    both = picks.add_picks([], WEEK, cfg)
+    assert len(both) == len({s["id"] for s in both}) == 2
+    mine = next(s for s in both if "DIFC" in s["title"])
+    assert mine["verified"] and "gulf" in mine["regions"] and not mine["advice_bait"] and not mine["routine_release"]
+    text = " ".join(i["summary"] for i in mine["items"])
+    assert "Regulation 11" in text and "1 January 2028" in text and "22 December 2026" in text and "cookie" not in text.lower()
