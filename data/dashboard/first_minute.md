@@ -5,10 +5,10 @@ Data from YouTube's retention curves for our own episodes, not instructions. Use
 | Episode | Edition | Views | Length | 0:15 | 0:30 | 1:00 | First story starts | Watching then |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من | Arabic | 62 | 13:42 | 92% | 70% | 47% | 0:39 | 59% |
-| AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج | Arabic | 74 | 23:42 | 99% | 74% | 51% | 4:13 | 44% |
+| AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج | Arabic | 77 | 23:42 | 99% | 74% | 51% | 4:13 | 44% |
 | AI Data Centers Explained: The Gulf's Gigawatt Build-Out | English | 71 | 18:39 | 102% | 65% | 43% | 3:20 | 44% |
-| لماذا أجّلت أنثروبيك نموذجها القادم؟ | Arabic | 121 | 16:48 | 86% | 69% | 49% | 0:27 | 70% |
-| Why Anthropic Is Delaying Its Next AI Model | English | 258 | 17:06 | 89% | 64% | 46% | 0:36 | 60% |
+| لماذا أجّلت أنثروبيك نموذجها القادم؟ | Arabic | 123 | 16:48 | 86% | 69% | 49% | 0:27 | 70% |
+| Why Anthropic Is Delaying Its Next AI Model | English | 260 | 17:06 | 89% | 64% | 46% | 0:36 | 60% |
 | Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟ | Arabic | 142 | 23:05 | 95% | 63% | 49% | 4:15 | 35% |
 | What Is Sovereign AI? Why the Gulf Wants Its Own | English | 34 | 21:46 | 84% | 36% | 30% | 4:00 | 22% |
 | الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساء | Arabic | 171 | 13:22 | 85% | 67% | 51% | 0:38 | 58% |
