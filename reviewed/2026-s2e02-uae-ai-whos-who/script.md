@@ -174,7 +174,7 @@
 
 [Visual: number 10 | مواقع عاملة لـ Core42 حول العالم، حسب الشركة]
 وبرّا الإمارات؟ جي فورتي تو بتبني هناك كمان. [Pause] كور فورتي تو، ذراع الكلاود فيها، بتقول إنه عندها عشر مواقع شغّالة حوالين العالم.
-[Visual: stock New York City skyline at dusk]
+[Visual: stock New York City Manhattan skyline at night]
 وبحزيران 2026، [Pause] أعلنت إنها رح توسّع موقعها بنيويورك لستين ميغاواط. [Pause]
 [Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
 والميغاواط والغيغاواط بيقيسوا الطاقة الكهربائية. والداتا سنترات تبعت الذكاء الاصطناعي صار حجمها ينقاس بالكهربا اللي بتصرفها.

@@ -2632,6 +2632,13 @@ does not see an article's date.
   first frame: `lips_later_ar: 0.08`, `lips_later_en: 0.04` (settings.yaml, `video.voicefirst`), in the clip's own time;
   0 turns it off. The founder's own filmed clips are left alone. Shorts are assembled by the same code, so they get it too.
   Free: no clip is bought again. A one-off made by hand in HeyGen needs the same hold (ffmpeg `tpad=start=2` / `start=1`).
+- **A stock clip's tags can name the wrong city, and a flag can come late.** S2E2 Arabic showed a South Asian city from
+  above on its New York line (`pixabay_343478`); the picture check passed it once and flagged it on the next render. When a
+  line names a real city, look at the frame before the 4K. A pin alone does not replace a clip already in the shot cache
+  (the cache goes by the search words): change the search words in `script.md` and pin the new words in `stock_pins.json`.
+- **Two editions that publish at the same minute race for `data/`.** S2E2 English was uploaded but its line in
+  `releases.json` was lost to a merge conflict in `stock_used.dates.json`. Dispatch the second 4K some minutes later, and
+  after a publish check that the new id is in `releases.json`.
 
 ## 2026-12-31: the presenter opening had never worked
 - **What was wrong:** the TikTok test's opening B (the presenter speaks first) always fell back to C. `opener_face` ran
