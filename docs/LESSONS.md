@@ -2638,3 +2638,10 @@ does not see an article's date.
 - **Fixed:** the call, and the sound is named by its own content. `presenter_ok: yes` in `reviewed/<week>/shorts.yaml` is
   now needed before any opening clip is bought: presenter clips come last, after the narration is approved.
 - **Lesson:** a test variant that falls back in silence is not being tested. Check the first post of each variant by eye.
+
+## 2026-12-31: a clean motion test can still move wrongly
+- **What happened:** the first motion test of `rack-network-cables` passed every number (no jumps, no flicker, a closed loop), yet the cables swung
+  almost 10 mm, more than their own thickness, 5 to 9 times in 10 seconds. It looked as if a hand was shaking the rack, not as if fans were blowing.
+- **Fix:** about 2 to 3 mm, 2 to 4 times a loop, nothing at the plug or where the cable joins the bundle, so the bend keeps its shape.
+- **Lesson:** the check scripts only find flicker and jumps. For anything that hangs or sways, also cut out one spot every 12th frame, lay the
+  crops side by side and ask what would have to push it. Compare the travel with the thickness of the thing before the full test, not after.

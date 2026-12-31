@@ -1,0 +1,31 @@
+{
+  "slug": "control-room-gauges",
+  "key": "industrial control room console with gauges and screens",
+  "says": "Large industrial systems are watched from a room like this.",
+  "topics": [
+    "AI in energy, power grids and heavy industry",
+    "critical infrastructure and its rules",
+    "industrial AI models and industrial data",
+    "electricity demand and load on the grid",
+    "monitoring a system that runs around the clock"
+  ],
+  "avoid": "A line about a person, an operator or an engineer at work (nobody is seen), above all a line that says somebody is watching or steps in; a line about an alarm, a blackout or an accident (the load rises and falls as it should); a line that a switch is being turned (none moves); a named utility, plant or maker shown as if this were its room; a figure read from the gauges (they carry no numbers).",
+  "also": [
+    "industrial control room with engineers",
+    "power grid control room with operators at screens"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 148,
+  "sec_per_frame_1080_note": "Measured 2026-12-31, frame 140, --threads 4, renders taking turns on the shared 4-core machine: 147.5 s.",
+  "version": 2,
+  "colours": [
+    "grey-green hammer and crackle enamel, bare steel where it is rubbed",
+    "aged ivory gauge faces, black needles",
+    "dark brown bakelite switches",
+    "cool blue-green mimic board and near-black screens",
+    "amber gold (the one lit indicator lamp only)"
+  ]
+}
