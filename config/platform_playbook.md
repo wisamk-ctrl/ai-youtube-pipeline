@@ -25,9 +25,11 @@ Role: awareness and pulling viewers to YouTube. TikTok's per-view pay is not ope
 
 | Rule | Source | Enforced in |
 |---|---|---|
+| TikTok gets its own cut of each news Short: footage fills the screen, one opening line over the first sentence, 2-4 words at a time, "Answer in the comments" on the closing question, no title or end card. Variant D (E: the presenter speaks the first sentence, only after the founder approves that narration) | reach review and founder 2026-12-31; two-week test to 14 Jan, read at 72 h: watch time first (4-9 s before, aim 10+), then views | `post.shorts.tiktok_cut`, `post/tiktok_cut.py`, `presenter_ok` in `reviewed/<week>/shorts.yaml` |
+| Arabic first, the English version a day later (it waits at most 12 h for its Arabic twin) | founder 2026-12-31: median 341 views Arabic (8 posts) against 151 English (47) | `per_platform.tiktok.lead_lang` |
 | No "Full episode on YouTube" line in the caption; the link stays in the bio | review 2026-12-14 (launch posts with it: 0-2 views) | `social.per_platform.tiktok.more` |
 | Tags: the Short's company tag, then #AI #CyberSecurity #UAE #Dubai (Arabic: the Arabic set), 5 at most | review 2026-12-14 | `per_platform.tiktok.hashtags_*` |
-| 17:00-23:00 Dubai only, 3 h apart (two a day at most), newest English first; the Arabic version a day after its English one. The 20 h gap of the other platforms does not apply | founder 2026-12-25 (17:00: review 2026-12-14, both ~1K-view breakouts went out around then) | `per_platform.tiktok.hour_utc`, `until_hour_utc`, `min_gap_hours`, `own_spacing` |
+| 17:00-23:00 Dubai only, 3 h apart (two a day at most), Arabic first (above). The 20 h gap of the other platforms does not apply | founder 2026-12-25 (17:00: review 2026-12-14, both ~1K-view breakouts went out around then) | `per_platform.tiktok.hour_utc`, `until_hour_utc`, `min_gap_hours`, `own_spacing` |
 | Every topic goes to TikTok again from 25 Dec (security and money only, 16-24 Dec) | founder 2026-12-25: the rule skipped 5 stories in a row and nothing was posted after 19 Dec | `per_platform.tiktok.topics_until`, `social.topic_words` |
 | Every post is logged and read 72 h after posting | review 2026-12-14 | `data/tiktok_tests.csv`, `scripts/tiktok_tracker.py` |
 

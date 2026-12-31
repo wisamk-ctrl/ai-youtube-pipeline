@@ -26,6 +26,8 @@ class Shot:
     start: float
     end: float
     notes: list[str] = field(default_factory=list)
+    media: str = ""       # a photo shot's original picture, for the upright TikTok cut (post/tiktok_cut.py)
+    credit: dict[str, Any] | None = None
 
     @property
     def seconds(self) -> float:

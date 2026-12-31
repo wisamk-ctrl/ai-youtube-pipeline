@@ -1859,6 +1859,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         if meta.get("credit") and meta["credit"] not in credits:
                             credits.append(meta["credit"])
                         s.notes.append("reused from the last render")
+                        s.media, s.credit = str(meta.get("media") or ""), meta.get("credit")
                         clips[n] = hit
                         reused += 1
                         continue
@@ -1985,6 +1986,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         label = renderer.still(name_html(who, role, w, h, theme), work / f"shot_{n:03d}_name.png",
                                                transparent=True) if who else None
                         clips[n] = photo_clip(got[0], secs, dest, w, h, fps, label=label)
+                        s.media, s.credit = str(got[0]), got[1]
                         if got[1] not in credits:
                             credits.append(got[1])
                         s.notes.append(f"photo: {got[1]['title']} ({got[1]['license']})")
@@ -2101,7 +2103,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                 row = stock_used[before_stock] if len(stock_used) > before_stock else {}
                 credit = credits[before_credits] if len(credits) > before_credits else None
                 (store / f"{shot_key}.json").write_text(json.dumps({"id": row.get("id"), "url": row.get("url"),
-                                                                    "credit": credit, "frames": made_frames,
+                                                                    "credit": credit, "frames": made_frames, "media": s.media,
                                                                     "rules": STOCK_RULES},
                                                                    ensure_ascii=False),
                                                         encoding="utf-8")

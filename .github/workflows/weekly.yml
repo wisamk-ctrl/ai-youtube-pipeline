@@ -934,6 +934,12 @@ jobs:
         run: |
           bash scripts/preview.sh text "$WEEK" "output/$WEEK"
           QC=$(python scripts/short_check.py "output/$WEEK/shorts/short_01.mp4" || true)
+          # TikTok's own cut gets the same check; a fault there holds the Short too (founder 2026-12-31).
+          TK="output/$WEEK/shorts/tiktok_01.mp4"
+          if [ -f "$TK" ]; then
+            TQ=$(python scripts/short_check.py "$TK" || true)
+            case "$TQ" in "✅"*) QC="$QC"$'\n\n'"TikTok cut: $TQ" ;; *) QC="TikTok cut: $TQ"$'\n\n'"$QC" ;; esac
+          fi
           # The picture is looked at too: anything but a clean visual check goes first, so the Short is held for
           # the founder (breaking_auto posts only when the report starts with the passed line).
           VC=$(python scripts/visual_check.py line "output/$WEEK" || true)

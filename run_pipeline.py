@@ -564,6 +564,10 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
         with TIMER.stage("shorts"):
             result["shorts"] = shorts_mod.build(clean_cut, script, cap_srt, shorts, cfg, out, sting=sting_span,
                                                 breaking=brk)
+        if brk and base != video:     # TikTok's own full-screen cut (founder 2026-12-31), from the same shots
+            from pipeline.post import tiktok_cut
+            with TIMER.stage("shorts: the TikTok cut"):
+                tiktok_cut.add(result["shorts"], clean_cut, cap_srt, shots, clips, cfg, out)
     except Exception as e:  # noqa: BLE001
         log.warning("Shorts failed: %s", e)
     import shutil  # intermediates are as large as the video itself; keep the artifact lean

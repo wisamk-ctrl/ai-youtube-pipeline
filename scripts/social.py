@@ -72,6 +72,10 @@ def plan(week: str, replan: bool = False) -> None:
         dst.write_bytes(src.read_bytes())
         files.append(str(dst))
         entry = next((e for e in new if e["id"] == f"{week}#{n}"), None)
+        if entry and entry.get("tiktok_file"):          # TikTok's own cut
+            own = out / "shorts" / entry["tiktok_file"]
+            own.write_bytes((out / "shorts" / sh["tiktok"]).read_bytes())
+            files.append(str(own))
         if entry and entry.get("cover"):                # the cover YouTube shows for the Short
             art = out / "shorts" / entry["cover"]
             art.write_bytes((out / "shorts" / sh["cover"]).read_bytes())
