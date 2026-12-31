@@ -866,7 +866,15 @@ jobs:
         if: success() && inputs.test_run && inputs.phase == 'assemble'
         env:
           PREVIEW_PUSH: "0"
-        run: bash scripts/preview.sh video "${{ inputs.week }}" "output/${{ inputs.week }}"
+        run: |
+          d="output/${{ inputs.week }}/shorts"; cat "$d/shorts.json"; python scripts/short_check.py "$d/tiktok_01.mp4"
+          git config --global --add safe.directory '*'; git config --global user.name lab; git config --global user.email bot@users.noreply.github.com
+          for n in 1 2 3 4 5 6; do rm -rf /tmp/pv; (
+          git clone -q --depth 1 --filter=blob:none --no-checkout -b previews "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" /tmp/pv
+          cd /tmp/pv && export GIT_INDEX_FILE=/tmp/pv/.git/index && git read-tree HEAD && b=$(git hash-object -w "$GITHUB_WORKSPACE/$d/tiktok_01.mp4")
+          git update-index --add --cacheinfo "100644,$b,lab/shorts/${{ inputs.week }}-short-01-tiktok.mp4"
+          git commit -q -m "lab: TikTok cut trial" && git push -q origin HEAD:previews
+          ) && break; sleep $((RANDOM % 20 + 5)); done
       - name: Chain — translated → render the English week
         if: success() && inputs.chain && !inputs.test_run && inputs.phase == 'translate'
         env:
