@@ -461,12 +461,15 @@ def opener_face(video: Path, start: float, secs: float, work: Path, cfg: dict[st
         log.info("Opening variant B: no HEYGEN_API_KEY, the Short opens as C")
         return None
     try:
-        from pipeline.post.subtitles import _ffmpeg
+        import hashlib
         from pipeline.video import faces, store
         from pipeline.video.common import download
-        wav = work / f"opener_{video.stem}_{int(start * 1000)}.wav"
-        subprocess.run([_ffmpeg(), "-y", "-v", "error", "-ss", f"{start:.3f}", "-t", f"{secs:.3f}", "-i", str(video),
+        wav = work / "opener.wav"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.3f}", "-t", f"{secs:.3f}", "-i", str(video),
                         "-vn", "-ac", "1", "-ar", "48000", str(wav)], check=True, timeout=120)
+        # Named by its sound: every edit is edited.mp4, so by the video's name each story's sound had the same link and
+        # HeyGen, which knows a clip by its links, would have answered with an earlier story's face (2026-12-31).
+        wav = wav.rename(work / f"opener_{hashlib.sha256(wav.read_bytes()).hexdigest()[:16]}.wav")
         url = store.upload([wav], "shorts-faces")[wav.name]
         h = cfg["video"]["heygen"]
         repo = os.environ.get("GITHUB_REPOSITORY", "wisamk-ctrl/ai-youtube-pipeline")
@@ -679,7 +682,8 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
             if clean and sub:
                 orig, sub = sub, captions_after(sub, clean, dest_dir / f"short_{k:02d}_clean.srt")
                 orig.unlink(missing_ok=True)
-            face_open = opener_face(video, sp.start, clean + 1.0, dest_dir, cfg) if v_k == "B" else None
+            from pipeline.post.tiktok_cut import presenter_ok   # a presenter clip only after the narration is approved
+            face_open = opener_face(video, sp.start, clean + 1.0, dest_dir, cfg) if v_k == "B" and presenter_ok(out_dir.name) else None
             if v_k == "B" and not face_open:
                 v_k = "C"
             n_in = (5 if extra else 3) + (1 if bed_wav else 0) + (1 if outro_s else 0) + (1 if with_face else 0)

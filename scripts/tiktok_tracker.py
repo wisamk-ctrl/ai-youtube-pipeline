@@ -41,7 +41,7 @@ def sync(queue: list[dict], rows: list[dict], start: str, social_cfg: dict) -> l
             continue
         out.append({**{c: "" for c in COLUMNS}, "posted_at": at, "id": e["id"], "lang": e.get("lang", ""),
                     "video_id": str(tt.get("url") or "").rstrip("/").split("/")[-1].split("?")[0],
-                    "variant": e.get("variant", "A"), "topic": topic_of(e, social_cfg), "title": e.get("title", "")})
+                    "variant": e.get("tiktok_variant") or e.get("variant", "A"), "topic": topic_of(e, social_cfg), "title": e.get("title", "")})
     return sorted(out, key=lambda r: r["posted_at"])
 
 

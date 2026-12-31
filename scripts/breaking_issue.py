@@ -92,6 +92,9 @@ def main(kind: str, week: str, extra: str = "") -> None:
         from pipeline.config import load_settings
         from pipeline.publish.social import channels_line
         where = channels_line(load_settings())
+        if (ROOT / "output" / week / "shorts" / "tiktok_01.mp4").is_file():   # TikTok's own cut (founder 2026-12-31)
+            from scripts.preview_media import url as media_url
+            extra = f"TikTok gets its own full-screen cut: ▶️ {media_url(f'{week}-files/tiktok_01.mp4', repo)}\n\n{extra}"
         body = (f"**Ready to check: `{week}`**\n\n▶️ {url}\n\nTo publish to {where}, reply here with:\n\n"
                 f"```\npost {week}\n```\n\nNo reply, no post." + (f"\n\n{extra}" if extra else ""))
         if week.endswith("-ar"):   # founder rule 2026-11-30: a voice is heard before it goes out

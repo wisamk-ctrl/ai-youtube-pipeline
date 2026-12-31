@@ -2621,3 +2621,11 @@ does not see an article's date.
   picture and sound in the finished video sit within one frame of HeyGen's clip, from its first to its last second.
 - **To render an old episode again without buying anything:** pronunciation fixes made since change its lines, which would
   voice them again. Commit the voice.yaml of the approved render to `reviewed/<week>/`: it is used exactly as it is.
+
+## 2026-12-31: the presenter opening had never worked
+- **What was wrong:** the TikTok test's opening B (the presenter speaks first) always fell back to C. `opener_face` ran
+  ffmpeg wrongly, and the log line about it read like a missing clip. Behind it sat a second fault: every story's sound was
+  uploaded as `opener_edited_0.wav`, so HeyGen could have answered with an earlier story's face.
+- **Fixed:** the call, and the sound is named by its own content. `presenter_ok: yes` in `reviewed/<week>/shorts.yaml` is
+  now needed before any opening clip is bought: presenter clips come last, after the narration is approved.
+- **Lesson:** a test variant that falls back in silence is not being tested. Check the first post of each variant by eye.

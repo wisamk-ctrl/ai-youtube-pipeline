@@ -303,6 +303,9 @@ def plan_week(out_dir: Path, cfg: dict[str, Any], queue: list[dict[str, Any]], a
         cover = f"{week}-short-{n:02d}-cover{art.suffix}" if art.is_file() else ""
         new.append({
             "id": f"{week}#{n}", "week": week, "lang": lang, "file": name, "url": asset_url(name),
+            # TikTok's own cut (post/tiktok_cut.py, founder 2026-12-31); every other platform keeps `file`
+            **({"tiktok_file": f"{week}-short-{n:02d}-tiktok.mp4", "tiktok_url": asset_url(f"{week}-short-{n:02d}-tiktok.mp4"),
+                "tiktok_variant": sh.get("tiktok_variant", "D")} if (out_dir / "shorts" / str(sh.get("tiktok") or "-")).is_file() else {}),
             "title": sh.get("title", ""), "due": due.strftime("%Y-%m-%dT%H:%M:%SZ"),
             **({"question": sh["question"]} if sh.get("question") else {}),
             **({"answer": sh["answer"]} if sh.get("answer") else {}),
@@ -1547,7 +1550,7 @@ def buffer_tiktok_poster(cfg: dict[str, Any], buf: "Buffer"):
     def post(e: dict[str, Any], local: Path) -> dict[str, Any]:
         nonlocal native
         try:
-            return buf.post("tiktok", e["captions"].get("tiktok") or e.get("title", ""), video_url=e["url"],
+            return buf.post("tiktok", e["captions"].get("tiktok") or e.get("title", ""), video_url=e.get("tiktok_url") or e["url"],
                             dedupe_days=int(cfg.get("social", {}).get("dedupe_days", 7)),
                             **({"made_after": again} if (again := repost_after(e, "tiktok")) else {}),
                             # founder 2026-12-17: the footage cover on TikTok too, not the opening frame
