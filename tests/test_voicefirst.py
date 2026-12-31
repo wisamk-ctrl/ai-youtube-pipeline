@@ -3,6 +3,7 @@
 import json
 import shutil
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -344,3 +345,28 @@ def test_a_dead_audio_link_takes_the_same_line_from_the_last_render(tmp_path, mo
     longer[1]["duration"] = 4.0
     with pytest.raises(requests.HTTPError):
         voicefirst.assemble(longer, cfg, out)
+
+
+def test_a_face_clip_made_from_another_recording_stops_the_render(tmp_path, monkeypatch):
+    """2026-12-31: a clip kept from an older take of the line put the lips ahead of the voice; the assembly now listens."""
+    import subprocess
+
+    def sound(name, seed):
+        f = tmp_path / name
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anoisesrc=d=2:c=pink:seed={seed}:r=48000", str(f)], check=True)
+        return f
+    one, two = sound("one.wav", 1), sound("two.wav", 2)
+    clip = tmp_path / "clip.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=gray:s=320x180:r=25:d=2", "-i", str(one),
+                    "-shortest", "-c:v", "libx264", "-c:a", "aac", str(clip)], check=True)
+    assert voicefirst.lips_match(clip, one) > 0.9 and voicefirst.lips_match(clip, two) < 0.3
+    silent = tmp_path / "silent.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(clip), "-an", "-c:v", "copy", str(silent)], check=True)
+    assert voicefirst.lips_match(silent, one) is None
+    import shutil
+    monkeypatch.setattr(voicefirst, "download", lambda url, dest: Path(shutil.copy(url, dest)))
+    cfg = {"visuals": {"width": 320, "height": 180, "fps": 30}, "video": {"voicefirst": {"gap_seconds": 0.2}}}
+    line = {"id": "01-face", "role": "face", "video": str(clip), "duration": 2.0}
+    with pytest.raises(RuntimeError, match="another recording"):
+        voicefirst.assemble([{**line, "audio": str(two)}], cfg, tmp_path / "bad")
+    assert voicefirst.assemble([{**line, "audio": str(one)}], cfg, tmp_path / "good").exists()

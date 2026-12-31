@@ -609,6 +609,31 @@ def _retake(e: dict[str, Any], takes: dict[str, tuple[float, float]], out_dir: P
     return True
 
 
+LIPS_SAME = 0.6     # measured 2026-12-31 on 41 clips: 1.00 with the clip's own recording, under 0.2 with another take
+
+
+def lips_match(clip: Path, voice: Path, slack: float = 0.12) -> float | None:
+    """How well a face clip's own sound is the recording laid under it: about 1.0 for the recording it was made from,
+    near 0 for another take of the same words. None when either has no sound to compare. HeyGen's clip carries the
+    audio it was given from its first sample, so only `slack` seconds of shift are tried."""
+    import numpy as np
+    sr = 8000
+
+    def sound(p: Path) -> Any:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-vn", "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+                             capture_output=True).stdout
+        return np.frombuffer(raw[:len(raw) // 4 * 4], "<f4").astype(float)
+    a, b = sound(clip), sound(voice)
+    n = min(len(a), len(b))
+    if n < sr // 2 or not a[:n].any() or not b[:n].any():
+        return None
+    a, b = a[:n], b[:n]
+    size = 1 << (2 * n - 1).bit_length()
+    x = np.fft.irfft(np.fft.rfft(a, size) * np.conj(np.fft.rfft(b, size)), size)
+    k = int(slack * sr)
+    return float(max(x[:k + 1].max(), x[-k:].max()) / np.sqrt((a @ a) * (b @ b)))
+
+
 def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, spoken: str | None = None) -> Path:
     """narration.wav + talking_head.mp4 (+ face_spans.json, talking_head.source.txt) from the chunks."""
     v, vf = cfg.get("visuals", {}), _cfg(cfg)
@@ -663,7 +688,13 @@ def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, 
             log.warning("Chunk %s is %.1fs, voice.yaml says %.1fs", e["id"], d, e["duration"])
         if e["role"] == "face":
             start = 0.0 if n == 0 else round(t, 3)       # the opening face also covers the lead-in, held still
-            faces.append((e["id"], download(e["video"], work / f"{e['id']}.face.mp4"), start, round(t + d, 3)))
+            clip = download(e["video"], work / f"{e['id']}.face.mp4")
+            same = None if retaken or e.get("clean") else lips_match(clip, src)
+            if same is not None and same < LIPS_SAME:
+                raise RuntimeError(f"Face clip {e['id']} was made from another recording of its line (match {same:.2f}): the "
+                                   "lips would not follow the voice. Give the line the recording the clip was made from, or "
+                                   "ask the founder for a new clip.")
+            faces.append((e["id"], clip, start, round(t + d, 3)))
             tops.append(min(1.0, max(0.0, float(e.get("top", vf.get("face_top", 0.5))))))
         wavs.append(wav)
         if n < len(entries) - 1:

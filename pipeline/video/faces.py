@@ -201,6 +201,33 @@ def _own_clip(e: Any, st: dict[str, Any], image: str, engine: str | None) -> boo
     return bool(held) and not held.get("shared")
 
 
+def own_take(e: dict[str, Any], held: dict[str, Any], shared: dict[str, Any]) -> bool:
+    """A kept clip plays with the recording its lips were made from. The store is keyed by the line's text (founder
+    2026-12-09, never pay twice), so a line voiced again with the same words kept its clip under a NEW recording and
+    the lips ran up to 0.18 s ahead (S2E6 Arabic 0:27, found 2026-12-31 after viewers' notes). The recording is taken
+    from the shared store (same clip file, with its word timings), else from the clip's own entry when it is on a
+    release (a HeyGen link expires). Unknown: nothing is changed and voicefirst.assemble listens. True = changed."""
+    name = str(held.get("video") or "").rsplit("/", 1)[-1]
+    take = next((s for s in shared.values() if isinstance(s, dict) and name and s.get("audio")
+                 and str(s.get("video") or "").rsplit("/", 1)[-1] == name), None)
+    if held.get("audio") and held["audio"] == e.get("audio"):
+        return False
+    if not take:
+        if "/releases/download/" not in str(held.get("audio") or ""):
+            return False
+        take = {"audio": held["audio"], "duration": held.get("seconds")}
+    if take["audio"] == e.get("audio"):
+        return False
+    e["audio"] = take["audio"]
+    if take.get("duration") is not None:
+        e["duration"] = take["duration"]
+    if take.get("words"):
+        e["words"] = take["words"]
+    else:
+        e.pop("words", None)       # the other recording's timings would not fit
+    return True
+
+
 def adopt_shared_file(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], raw_base: str,
                       store_fn=None, shared_fn=None) -> list[str]:
     """adopt_shared on a voice.yaml (phase voicelisten: the listen file then plays the take the render will use)."""
@@ -359,6 +386,10 @@ def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], ra
         if fk in st:      # bought before (this run or an earlier one): never again
             if e.get("video") != st[fk]["video"]:
                 e.update(video=st[fk]["video"], video_at=st[fk].get("at") or stamp)
+                changed = True
+            if own_take(e, st[fk], sh):
+                log.warning("Face line %s plays the recording its kept clip was made from, not the newer one: the lips "
+                            "follow that recording", c["id"])
                 changed = True
             continue
         if e.get("video") and str(e.get("video_at") or "9") >= oldest:

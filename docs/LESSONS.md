@@ -2609,3 +2609,15 @@ does not see an article's date.
 - **Fix:** `pipeline/publish/trending.py`, rules in `config/platform_playbook.md`. A general trends chart is not used: TikTok's
   public one shows three US tags whatever country is asked for (#christmaseve, #clinteastwood).
 - **Never pick a trend from its name alone:** the model that clears an off-topic tag is shown what the posts say.
+
+## 2026-12-31: lips ahead of the voice in S2E6 Arabic (viewers: "the voice is not synced to the lips")
+- **What was wrong:** the welcome line (0:27 to 0:37) was voiced again on 23 Dec with the same words. Clips are kept by the
+  line's text (never pay twice), so the clip made from the earlier recording stayed under the new one: the lips ran up to
+  0.18 s ahead. The clip dated from before the store noted which recording a clip follows, so nothing showed it.
+- **Fixed:** `faces.own_take` puts the clip's own recording back under it (free), and `voicefirst.lips_match` listens to
+  every face clip in the assembly: a clip made from another recording stops the render. Measured on 41 clips: 1.00 for the
+  clip's own recording, 0.07 for the other take.
+- **Measured and fine:** on every other presenter clip checked (W51, W52, S2E2, S2E4, S2E5, W50 English, S2E6 English)
+  picture and sound in the finished video sit within one frame of HeyGen's clip, from its first to its last second.
+- **To render an old episode again without buying anything:** pronunciation fixes made since change its lines, which would
+  voice them again. Commit the voice.yaml of the approved render to `reviewed/<week>/`: it is used exactly as it is.

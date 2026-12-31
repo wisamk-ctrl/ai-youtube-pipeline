@@ -207,3 +207,41 @@ def test_make_face_sends_the_motion_and_asks_for_a_new_clip():
         faces.make_face("i", "a", "k", http=http, sleep=lambda s: None, **kw)
     assert "motion_prompt" not in sent[0]["json"] and sent[1]["json"]["motion_prompt"] == "Hands stay together."
     assert sent[0]["headers"]["Idempotency-Key"] != sent[1]["headers"]["Idempotency-Key"]
+
+
+def test_a_line_voiced_again_keeps_its_clip_and_the_recording_the_lips_follow(tmp_path):
+    """S2E6 Arabic, 2026-12-31: same words, new recording, old clip: the lips ran ahead of the voice."""
+    rel = "https://github.com/o/r/releases/download/"
+    p = voice_file(tmp_path)
+    data = yaml.safe_load(p.read_text())
+    data["01-face"].update(text_sha="s1", words=[{"word": "new"}])
+    p.write_text(yaml.safe_dump(data), encoding="utf-8")
+    e = data["01-face"]
+    held = {"video": rel + "voice-w/face-abc.mp4", "text_sha": "s1"}
+    old = {"video": rel + "voice-older/face-abc.mp4", "audio": rel + "voice-shared/v.mp3", "duration": 10.3,
+           "words": [{"word": "old"}]}
+    # the clip's recording is unknown in its own entry: the shared store knows the same clip file
+    assert faces.own_take(e, held, {"k": old}) and e["audio"] == old["audio"] and e["duration"] == 10.3
+    assert e["words"] == [{"word": "old"}]
+    assert not faces.own_take(e, held, {"k": old})                      # settled: nothing changes on the next run
+    # its own entry names a kept recording: that one, without the other take's word timings
+    e = {"audio": "https://a/new.wav", "duration": 9.0, "words": [1]}
+    assert faces.own_take(e, {**held, "audio": rel + "voice-w/one.wav", "seconds": 10.0}, {})
+    assert e == {"audio": rel + "voice-w/one.wav", "duration": 10.0}
+    # a link that expires, or no record at all: left as it is (the assembly listens to the clip)
+    e = {"audio": "https://a/new.wav"}
+    assert not faces.own_take(e, {**held, "audio": "https://resource2.heygen.ai/x.wav"}, {}) and not faces.own_take(e, held, {})
+    assert e == {"audio": "https://a/new.wav"}
+
+
+def test_face_week_puts_the_clips_own_recording_back_under_it(tmp_path):
+    rel = "https://github.com/o/r/releases/download/voice-w/"
+    p = voice_file(tmp_path)
+    data = yaml.safe_load(p.read_text())
+    img = "https://raw/assets/p.png"
+    st = {faces.face_key(data[i], img, None): {"video": rel + f"face-{i}.mp4", "audio": rel + f"{i}.wav", "seconds": 7.0}
+          for i in ("01-face", "03-face")}
+    made = faces.face_week(p, CHUNKS, CFG, "https://raw", key="k", store_fn=lambda f, t: st, upload_fn=lambda *a: None)
+    got = yaml.safe_load(p.read_text())
+    assert made == [] and got["01-face"]["audio"] == rel + "01-face.wav" and got["01-face"]["video"] == rel + "face-01-face.mp4"
+    assert got["02-voice"]["audio"] == "https://a/2.wav"
