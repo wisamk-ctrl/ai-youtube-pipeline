@@ -221,3 +221,10 @@ def test_instagram_also_draws_on_tiktoks_gulf_trends():
     c.safe = ["#DubaiNYE"]
     src = {"instagram": none, "youtube": none, "tiktok": lambda q, d, l: _posts("#DubaiNYE", "#DubaiNYE", views=200000)}
     assert trending.reach("instagram", _entry(), {**trending.DEFAULTS}, {}, c, src) == ["DubaiNYE"]
+
+
+def test_a_tag_of_digits_alone_is_never_collected():
+    """#2027 took an off-topic place on TikTok and was not even a link (2026-12-31)."""
+    got = trending.TAG.findall("#2027 #٢٠٢٧ #2027_01 #GPT5 #5G #2027goals #أوراكل #عام_2027")
+    assert got == ["GPT5", "5G", "2027goals", "أوراكل", "عام_2027"]
+    assert [t.name for t in trending.tally([("a", 90000, "#2027 #NewYearsEve"), ("b", 90000, "#2027 #NewYearsEve")])] == ["NewYearsEve"]
