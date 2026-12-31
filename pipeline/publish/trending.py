@@ -164,7 +164,7 @@ def search_words(e: dict[str, Any], model: str, client: Any = None) -> str:
         said = "\n".join(str(x) for x in (e.get("title"), e.get("question"), e.get("answer"),
                                           str((e.get("captions") or {}).get("linkedin") or "")[:600]) if x)
         got = client.messages.parse(
-            model=model, max_tokens=500, output_format=Search,
+            model=model, max_tokens=8000, output_format=Search,
             system=f"Give the words someone would type into TikTok or YouTube to find videos on this news story, in {lang}: "
                    "the main company, product or subject, plus one or two words that narrow it. No sentence.",
             messages=[{"role": "user", "content": said}]).parsed_output
@@ -228,7 +228,7 @@ def fits(e: dict[str, Any], tags: list[Tag], model: str, client: Any = None) -> 
         text = "\n".join(str(e.get(k) or "") for k in ("title", "question", "answer")) + "\n" + str(
             (e.get("captions") or {}).get("linkedin") or "")[:1200]
         body = f"VIDEO\n{text}\n\nHASHTAGS IN USE\n" + "\n".join(f"#{t.name}" for t in tags[:30])
-        r = client.messages.parse(model=model, max_tokens=1000, system=SYSTEM,
+        r = client.messages.parse(model=model, max_tokens=8000, system=SYSTEM,
                                   messages=[{"role": "user", "content": body}], output_format=Pick)
         got = [key(t) for t in (r.parsed_output.hashtags if r.parsed_output else [])]
     except Exception as exc:  # noqa: BLE001 — the Short goes out with the tags it has
@@ -283,7 +283,7 @@ def reach(platform: str, e: dict[str, Any], o: dict[str, Any], cache: dict, clie
                 client = budget.anthropic_client(max_retries=1, timeout=40)
             day = today or datetime.now(timezone(timedelta(hours=4))).strftime("%A %d %B %Y")
             body = f"TODAY: {day}\n\n" + "\n".join(f"#{t.name}  |  {t.said}" for t in seen)
-            got = client.messages.parse(model=str(o["model"]), max_tokens=1000, system=REACH, output_format=Safe,
+            got = client.messages.parse(model=str(o["model"]), max_tokens=8000, system=REACH, output_format=Safe,
                                         messages=[{"role": "user", "content": body}]).parsed_output
             by = {key(t.name): t.name for t in seen}
             log.info("Off-topic tags on %s (%s): seen %s; safe %s", platform, lang, [t.name for t in seen], got.hashtags if got else [])
