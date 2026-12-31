@@ -235,7 +235,9 @@ def fits(e: dict[str, Any], tags: list[Tag], model: str, client: Any = None) -> 
         log.warning("Trending tags: fit check failed (%s)", str(exc)[:200])
         return []
     by = {key(t.name): t.name for t in tags}
-    return [by[k] for k in dict.fromkeys(got) if k in by]
+    # written as the headline writes it: #Claude, though most posts type #claude
+    head = {key(w): w for w in re.findall(r"\w+", str(e.get("title") or ""))}
+    return [head.get(k, by[k]) if by[k] == by[k].lower() else by[k] for k in dict.fromkeys(got) if k in by]
 
 
 REACH = """You protect the good name of a business news show in the Gulf. It may put ONE hashtag that is not about its video on a
@@ -345,16 +347,22 @@ def swap(current: list[str], picked: list[str], used: list[Tag], limit: int, max
     return fixed + tags, added, dropped
 
 
-def widen(tags: list[str], wide: list[str], limit: int, added: list[str]) -> tuple[list[str], list[str], list[str]]:
-    """(tags, added, dropped) with one off-topic tag at the end. It takes the last place, never the Short's first tag,
-    a place, or a tag just added."""
+def widen(tags: list[str], wide: list[str], limit: int, added: list[str],
+          standing: set[str] | None = None, used: list[Tag] | None = None) -> tuple[list[str], list[str], list[str]]:
+    """(tags, added, dropped) with one off-topic tag at the end. What makes room: a standing tag, else one of the Short's
+    own that nobody uses on the story (`used` given), else the tag just added, else the last of the Short's own (31 December: #SpaceX went out of a SpaceX story to keep a new #Claude).
+    Never the first tag or a place."""
     have = {root(t) for t in tags}
     new = next((f"#{w}" for w in wide if root(w) not in have), None)
     if not new:
         return tags, [], []
     tags, dropped = list(tags), []
     if len([t for t in tags if key(t) != "shorts"]) >= limit:
-        loose = [t for t in tags[1:] if key(t) not in PLACES and t not in added] or [t for t in tags[1:] if t in added]
+        free = [t for t in tags[1:] if key(t) not in PLACES]
+        old = [t for t in free if t not in added]
+        alive = {key(t.name) for t in used or [] if t.accounts >= 2}
+        loose = ([t for t in old if key(t) in (standing or set())] or [t for t in old if used and key(t) not in alive]
+                 or [t for t in free if t in added] or free)
         if not loose:
             return tags, [], []
         tags.remove(loose[-1])
@@ -390,8 +398,8 @@ def refresh(e: dict[str, Any], platform: str, cfg: dict[str, Any], cache: dict |
     picked = fits(e, used, str(o["model"]), client) if used else []
     wide = reach(platform, e, o, cache, client, sources) if int(o["max_new"]) > 0 else []
     tags, added, dropped = swap(current, picked, used, limit, int(o["max_new"]) - (1 if wide else 0), _standing(cfg, lang))
-    tags, far, out = widen(tags, wide, limit, added)
-    dropped += out
+    tags, far, out = widen(tags, wide, limit, added, _standing(cfg, lang), used)
+    dropped += [t for t in out if t not in added]
     added = [t for t in added if t in tags]
     if tags != current:
         e["captions"][platform] = f"{head}\n\n{' '.join(tags)}" if head else " ".join(tags)
