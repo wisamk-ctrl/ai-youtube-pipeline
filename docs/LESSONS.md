@@ -2625,6 +2625,11 @@ does not see an article's date.
 - The corrected S2E6 Arabic upload is `JSLGn5Ls1qA`; it replaced `VsPL5dNKw_M` before release.
 - One-off videos made by hand through the HeyGen connector (the New Year greeting, v6) use **Avatar 6 Turbo** unless
   `engine: {"type": "heygen-avatar-6"}` is sent; the episodes use the Pro engine. Name the engine in every such order.
+- **HeyGen's own lips may run 1-2 frames early** (measured with SyncNet, not yet acted on): 7 of 7 readings on 5 HeyGen
+  clips peaked 40-80 ms early (Arabic New Year 80, English 40, three episode clips 60-80); three filmed people gave 0,
+  20 ms late and 60 ms early, so the tool's own error is about as large. The match itself is strong (score 8-10, filmed
+  people 4-7). The "within one frame" checks above compare our render with HeyGen's clip, so they cannot see this.
+  Holding the first frame for 1-2 frames corrects it for free; change episodes only after the founder has seen it.
 
 ## 2026-12-31: the presenter opening had never worked
 - **What was wrong:** the TikTok test's opening B (the presenter speaks first) always fell back to C. `opener_face` ran
