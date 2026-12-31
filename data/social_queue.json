@@ -3503,7 +3503,7 @@
           "media_id": "18122616821005138",
           "url": "https://www.instagram.com/reel/DhdyHiHMgi3/"
         },
-        "note": "waits: instagram posts between 5:00 and 19:00 UTC"
+        "note": "waits: instagram posted 2026-12-30-brk-meta-ai-chief-apology-en#1 at Thu 05:27 UTC; 10 h apart"
       },
       "facebook": {
         "status": "queued",
@@ -3512,7 +3512,7 @@
           "video_id": "2323490178597845",
           "url": "https://www.facebook.com/reel/2323490178597845"
         },
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: facebook posted 2026-12-30-brk-meta-ai-chief-apology-en#1 at Thu 05:27 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "queued",
@@ -5199,11 +5199,11 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: instagram posts between 5:00 and 19:00 UTC"
+        "note": "waits: the ar version went out on Instagram Wed 08:30 UTC; 24 h apart"
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: the ar version went out on Facebook Wed 11:26 UTC; 24 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -5258,11 +5258,11 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: instagram posts between 5:00 and 19:00 UTC"
+        "note": "waits: instagram posted 2026-12-30-brk-meta-ai-chief-apology-en#1 at Thu 05:27 UTC; 10 h apart"
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: facebook posted 2026-12-30-brk-meta-ai-chief-apology-en#1 at Thu 05:27 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -5322,7 +5322,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: facebook posted 2026-12-30-brk-meta-ai-chief-apology-en#1 at Thu 05:27 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "queued",
@@ -5495,12 +5495,24 @@
         "first_comment": "Ugy3a41TPjiVrLnFLEl4AaABAg"
       },
       "instagram": {
-        "status": "queued",
-        "note": "waits: instagram posts between 5:00 and 19:00 UTC"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-31T05:27:17Z",
+        "media_id": "18202886908392168",
+        "url": "https://www.instagram.com/reel/DhmeY9duruW/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18658716355019563"
       },
       "facebook": {
-        "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-31T05:27:17Z",
+        "video_id": "1910066090322676",
+        "url": "https://www.facebook.com/reel/1910066090322676",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
         "status": "posted",
@@ -5549,11 +5561,11 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: instagram posts between 5:00 and 19:00 UTC"
+        "note": "waits: Instagram leads with ar: waits for that version until Thu 08:56 UTC"
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: Facebook leads with ar: waits for that version until Thu 08:56 UTC"
       },
       "tiktok": {
         "status": "queued",
