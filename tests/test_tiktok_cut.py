@@ -67,7 +67,7 @@ def test_each_kind_of_shot_is_shown_without_cutting_words(tmp_path):
     got = t.plan(shots, clips, 13.0, lambda p: "Nobody")
     assert [e["how"] for e in got] == ["photo", "fill", "card", "fill", "card", "whole"]
     assert got[2]["figure"] == "50%" and got[2]["under"] == clips[1]
-    assert got[3]["src"] == clips[1] and got[3]["name"] == "Nobody"      # never a still name card
+    assert got[3]["src"] == clips[1] and not got[3]["name"]      # never a still name card, never a company's name on footage that is not theirs
     assert got[0]["a"] == 0.0 and got[-1]["b"] == 13.0
     assert all(x["b"] == y["a"] for x, y in zip(got, got[1:]))          # no gaps
 

@@ -197,9 +197,9 @@ LONG, CARD_LONG = 4.6, 3.6       # seconds: a longer shot is cut in two, a longe
 def plan(shots: list, clips: dict[int, Path], total: float, name_of=lambda payload: "") -> list[dict[str, Any]]:
     """One entry a shot, joined end to end over 0..total: {a, b, how, src, text}. how: fill (footage), photo (from
     the original), card (words over the nearest footage), whole (shown complete over its own blur), edit (cropped
-    from the edit itself, where a shot has no clip of its own). `name_of` gives the name to label a photo shot that got
-    no photo: the usual Short shows a name card there, and three of them in a row opened the first trial on 20 s of
-    still purple, so here it is the story's own footage with the name on a small label."""
+    from the edit itself, where a shot has no clip of its own). A photo shot that got no photo is a name card in the
+    usual Short; three in a row opened the first trial on 20 s of still purple, so here it is the story's own footage,
+    unlabelled (the captions say the name). `name_of` gives the name for a card when the story has no footage at all."""
     out: list[dict[str, Any]] = []
     for n, s in enumerate(shots):
         a, b = max(0.0, s.start), min(total, s.end)
@@ -260,7 +260,7 @@ def _pace(plan_: list[dict[str, Any]]) -> list[dict[str, Any]]:
             if part["how"] == "card" and n == 0:
                 part["under"] = lend(k) or part["src"]
             elif part["how"] in ("card", "lend"):
-                part.update(how="fill", src=lend(k), lent=True)
+                part.update(how="fill", src=lend(k), name="")     # no label: it would say this office is theirs
             elif n:
                 part.update(zoom=1.25, skip=round(cut, 3))
             out.append(part)
