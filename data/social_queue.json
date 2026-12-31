@@ -5198,8 +5198,8 @@
         "status": "queued"
       },
       "instagram": {
-        "status": "queued",
-        "note": "waits: instagram posted 2026-12-31-brk-oracle-openai-jalapeno-chips-ar#1 at Thu 16:27 UTC; 10 h apart"
+        "status": "skipped",
+        "note": "Instagram test until 2027-01-14: en only for Gulf stories"
       },
       "facebook": {
         "status": "queued",
@@ -5257,8 +5257,8 @@
         "first_comment": "UgzXwX22H1gv72_tUIV4AaABAg"
       },
       "instagram": {
-        "status": "queued",
-        "note": "waits: instagram posted 2026-12-31-brk-oracle-openai-jalapeno-chips-ar#1 at Thu 16:27 UTC; 10 h apart"
+        "status": "skipped",
+        "note": "Instagram test until 2027-01-14: en only for Gulf stories"
       },
       "facebook": {
         "status": "queued",
@@ -5693,8 +5693,8 @@
         "status": "queued"
       },
       "instagram": {
-        "status": "queued",
-        "note": "waits: the ar version went out on Instagram Thu 16:27 UTC; 24 h apart"
+        "status": "skipped",
+        "note": "Instagram test until 2027-01-14: en only for Gulf stories"
       },
       "facebook": {
         "status": "queued",
