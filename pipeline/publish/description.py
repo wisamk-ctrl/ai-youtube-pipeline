@@ -346,7 +346,7 @@ def localizations(plan: dict[str, Any], sources: list[dict[str, Any]], cfg: dict
     """The title and description in the episode's other language: {"en": …} for an Arabic episode from the plan's
     English fields, {"ar": …} for an English episode from its Arabic ones (founder 2026-11-20); {} when absent."""
     if lang == "en":
-        return _arabic_localization(plan, sources)
+        return _arabic_localization(plan, sources, cfg)
     hook = clean(plan.get("cold_open_hook_en", ""))
     heads = [clean(s.get("headline_en", "")) for s in plan.get("segments", []) if s.get("headline_en")]
     title = clean(plan.get("episode_title_en", ""))
@@ -358,34 +358,71 @@ def localizations(plan: dict[str, Any], sources: list[dict[str, Any]], cfg: dict
     lines = [hook, ""] if hook else []
     if heads:
         lines += ["In this episode:", *[f"• {h}" for h in heads], ""]
-    if sources:
-        lines += ["Sources:", *_source_lines(sources), ""]
-    lines += [DISCLOSURE_EN]
-    return {"en": {"title": mark_arabic(title), "description": clean("\n".join(lines))[:DESC_LIMIT]}}
+    src = ["Sources:", *_source_lines(sources), ""] if sources else []
+    return {"en": {"title": mark_arabic(title),
+                   "description": clean(_fit(lines, src, [DISCLOSURE_EN, *_other_hashtags(plan, cfg, "en")]))}}
+
+
+def _other_hashtags(plan: dict[str, Any], cfg: dict[str, Any], lang: str) -> list[str]:
+    """The hashtag line of the translated description (2026-12-31: W52 Arabic had none for viewers in English): the
+    other edition's own hashtags (`hashtags_<lang>`, put in the plan by scripts/apply_reviewed.py), else the
+    channel's three."""
+    p = cfg.get("publish", {})
+    own = [t for t in plan.get(f"hashtags_{lang}") or [] if lang == "ar" or not _ARABIC.search(str(t))]
+    channel = p.get("hashtags_en" if lang == "en" else "hashtags") or []
+    tags = hashtag_set(own, lang) or hashtag_set(channel, lang, int(p.get("hashtag_limit", 3)))
+    return ["", " ".join(tags)] if tags else []
+
+
+# Company and product names the channel's default tags may carry only when the episode is about them.
+_NAMES = {"ChatGPT": ("شات جي بي تي", "تشات جي بي تي"), "OpenAI": ("أوبن إيه آي", "أوبن أي آي"), "Claude": ("كلود",),
+          "Gemini": ("جيميناي", "جيمناي", "جيميني"), "NVIDIA": ("إنفيديا", "انفيديا", "نفيديا")}
+
+
+def video_tags(plan: dict[str, Any], cfg: dict[str, Any], lang: str) -> list[str]:
+    """The video's search tags: the week's own, its hashtags as words, then the channel's. YouTube takes only tags that
+    are on topic (config/platform_playbook.md), so a name in the channel's list is left out when the episode does not
+    say it (2026-12-31: ChatGPT and Gemini on an episode about chips, and nothing on chips)."""
+    said = json.dumps({k: v for k, v in plan.items() if k != "tags"}, ensure_ascii=False).lower()
+    own = [str(t).strip() for t in plan.get("tags") or []]
+    words = [str(t).lstrip("#").replace("_", " ").strip() for t in plan.get("hashtags") or []]
+    channel = [t for t in cfg.get("publish", {}).get("tags_en" if lang == "en" else "tags", []) or []
+               if t not in _NAMES or any(n.lower() in said for n in (t, *_NAMES[t]))]
+    out: dict[str, str] = {}
+    for t in [*own, *words, *channel]:
+        if t:
+            out.setdefault(t.lower(), t)
+    return list(out.values())[:30]
 
 
 ARABIC_MARK = "(Arabic)"
 
 
+def _shorten(title: str, room: int) -> str:
+    """A title inside `room` characters: back to its last comma, colon or dash when that keeps half of it, else to a
+    whole word. Never inside a word (W52: "…and Trump says he will sig")."""
+    if len(title) <= room:
+        return title
+    cut = title[:room + 1].rsplit(" ", 1)[0][:room]      # a whole word; one word longer than the room is cut
+    clause = re.split(r"[,:;]\s|\s[-–—]\s", cut)
+    kept = cut[:len(cut) - len(clause[-1])].rstrip(" ,:;-–—") if len(clause) > 1 else ""
+    return kept if len(kept) >= len(title) / 2 else cut.rstrip(" ,:;-–—")
+
+
 def mark_arabic(title: str) -> str:
     """An Arabic episode's English title, ending in (Arabic) (founder 2026-12-18: YouTube shows this title to
     every viewer whose YouTube is in English, beside the English edition's own, and the two read alike). A title
-    that already says it is left as it is. A long one is cut so the mark fits: back to its last comma, colon or
+    that already says it is not marked twice. A long one is cut so the mark fits: back to its last comma, colon or
     dash when that keeps half of it (the GITEX wrap-up ended "…and the Fight Over the (Arabic)"), else to a whole
     word."""
     title = clean(title)
     if ARABIC_MARK.lower() in title.lower():
-        return title[:TITLE_LIMIT]
-    room = TITLE_LIMIT - len(ARABIC_MARK) - 1
-    if len(title) > room:
-        cut = title[:room + 1].rsplit(" ", 1)[0][:room]      # a whole word; one word longer than the room is cut
-        clause = re.split(r"[,:;]\s|\s[-–—]\s", cut)
-        kept = cut[:len(cut) - len(clause[-1])].rstrip(" ,:;-–—") if len(clause) > 1 else ""
-        title = kept if len(kept) >= len(title) / 2 else cut.rstrip(" ,:;-–—")
+        return _shorten(title, TITLE_LIMIT)
+    title = _shorten(title, TITLE_LIMIT - len(ARABIC_MARK) - 1)
     return f"{title} {ARABIC_MARK}"
 
 
-def _arabic_localization(plan: dict[str, Any], sources: list[dict[str, Any]]) -> dict[str, Any]:
+def _arabic_localization(plan: dict[str, Any], sources: list[dict[str, Any]], cfg: dict[str, Any]) -> dict[str, Any]:
     """{"ar": {"title", "description"}} for an English episode from the plan's own Arabic fields (an -en week keeps
     the Arabic plan's fields, pipeline/scripting/translate.py); {} without an Arabic title."""
     title = clean(plan.get("episode_title_ar", ""))
@@ -395,7 +432,6 @@ def _arabic_localization(plan: dict[str, Any], sources: list[dict[str, Any]]) ->
     lines = [hook, ""] if hook else []
     if heads:
         lines += ["في هذه الحلقة:", *[f"• {h}" for h in heads], ""]
-    if sources:
-        lines += ["المصادر:", *_source_lines(sources), ""]
-    lines += [DISCLOSURE_AR]
-    return {"ar": {"title": title[:TITLE_LIMIT], "description": clean("\n".join(lines))[:DESC_LIMIT]}}
+    src = ["المصادر:", *_source_lines(sources), ""] if sources else []
+    return {"ar": {"title": _shorten(title, TITLE_LIMIT),
+                   "description": clean(_fit(lines, src, [DISCLOSURE_AR, *_other_hashtags(plan, cfg, "ar")]))}}

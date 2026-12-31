@@ -85,8 +85,7 @@ def video_body(plan: dict[str, Any], description: str, cfg: dict[str, Any], publ
         "snippet": {
             "title": desc.clean(title or plan["episode_title_ar"])[: desc.TITLE_LIMIT],
             "description": description,
-            "tags": list(dict.fromkeys([*(plan.get("tags") or []),
-                                        *cfg["publish"].get("tags_en" if lang == "en" else "tags", [])]))[:30],
+            "tags": desc.video_tags(plan, cfg, lang),
             "categoryId": CATEGORY_SCIENCE_TECH,
             "defaultLanguage": lang,
             "defaultAudioLanguage": lang,

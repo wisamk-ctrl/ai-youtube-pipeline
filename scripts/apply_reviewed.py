@@ -68,6 +68,13 @@ def apply_meta(week: str, out_dir: Path | None = None) -> str:
     over = yaml.safe_load(meta.read_text(encoding="utf-8")) or {}
     # a number too (hashtag_limit, founder 2026-12-13), not a nested block
     data.update({k: v for k, v in over.items() if isinstance(v, (str, list, int)) and not isinstance(v, bool)})
+    # The other edition's hashtags, for this video's description in the other language (publish/description.py).
+    other, lang = (week[:-3], "ar") if week.endswith("-en") else (f"{week}-en", "en")
+    sibling = Path("reviewed") / other / "meta.yaml"
+    if sibling.exists() and not over.get(f"hashtags_{lang}"):
+        theirs = yaml.safe_load(sibling.read_text(encoding="utf-8")) or {}
+        if theirs.get("hashtags"):
+            data[f"hashtags_{lang}"] = theirs["hashtags"][:int(theirs.get("hashtag_limit") or 3)]
     plan.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     return "using reviewed " + ", ".join(sorted(over))
 
