@@ -137,6 +137,24 @@ def test_no_presenter_clip_is_bought_before_the_narration_is_approved(tmp_path, 
     assert t.presenter_ok(d.name) is True
 
 
+def test_a_clip_already_bought_is_used_and_not_bought_again(tmp_path, monkeypatch):
+    monkeypatch.setattr(shorts, "REVIEWED", tmp_path / "reviewed")
+    monkeypatch.setattr(shorts, "opener_face", lambda *a, **k: pytest.fail("bought again"))
+    d, out = tmp_path / "reviewed" / "w-ar", tmp_path / "w-ar"
+    d.mkdir(parents=True)
+    (out / "shorts").mkdir(parents=True)
+    (d / "presenter.mp4").write_bytes(b"v")
+    (d / "shorts.yaml").write_text("presenter_ok: yes\npresenter_clip: presenter.mp4\npresenter_seconds: 2.2\n", encoding="utf-8")
+    srt = tmp_path / "s.srt"
+    srt.write_text(SRT, encoding="utf-8")
+    got = []
+    monkeypatch.setattr(t, "make", lambda *a: got.append(a[-2:]))
+    made = [{"title": "x", "file": "short_01.mp4"}]
+    t.add(made, tmp_path / "e.mp4", srt, [Shot("visual", "stock", "k", 0, 5)], {},
+          {"post": {"shorts": {"tiktok_cut": {"enabled": True}}}}, out)
+    assert got == [(d / "presenter.mp4", 2.2)] and made[0]["tiktok_variant"] == "E"
+
+
 def test_the_presenter_opening_sends_each_story_its_own_sound(tmp_path, monkeypatch):
     """The opener called ffmpeg wrongly, so it always failed; and every story's sound had one name (2026-12-31)."""
     from pipeline.video import common, faces, store
