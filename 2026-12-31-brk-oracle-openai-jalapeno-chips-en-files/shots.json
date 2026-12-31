@@ -1,0 +1,99 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Oracle headquarters",
+  "start": 0.0,
+  "end": 5.1,
+  "seconds": 5.1,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "17c5394e2a65f81e3a68ab5f.mp4",
+  "line": "Oracle is borrowing up to $16 billion for OpenAI's chips"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Broadcom headquarters",
+  "start": 5.1,
+  "end": 10.12,
+  "seconds": 5.02,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "8228ef209093c4ab557642c9.mp4",
+  "line": "The Information reports Broadcom is the lender at 5.5% interest"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Nvidia headquarters",
+  "start": 10.12,
+  "end": 15.83,
+  "seconds": 5.71,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "d6be7c098fa0839c05cb02d0.mp4",
+  "line": "Gulf viewers, here's the target: Nvidia's gross margins, usually more than 70%"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro of AI accelerator die, memory stacks, gold capacitors",
+  "start": 15.83,
+  "end": 20.1,
+  "seconds": 4.27,
+  "notes": [
+   "our own library clip «macro of AI accelerator die, memory stacks, gold capacitors»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "OpenAI designed Jalapeño with Broadcom, mainly to run AI models"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "50% | possible cut in OpenAI's compute costs",
+  "start": 20.1,
+  "end": 25.52,
+  "seconds": 5.42,
+  "notes": [],
+  "asset": "c107b3f321c948392597abdc.mp4",
+  "line": "The Information's reporter estimates success could cut OpenAI's compute costs 50%"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "CPU, GPU, TPU and phone NPU chips on lab bench",
+  "start": 25.52,
+  "end": 32.72,
+  "seconds": 7.2,
+  "notes": [
+   "absorbed a 2.5s visual shot",
+   "our own library clip «CPU, GPU, TPU and phone NPU chips on lab bench»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "OpenAI says it matches Nvidia's Blackwell on some internal tests Performance at scale is still unclear"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 32.72,
+  "end": 36.14,
+  "seconds": 3.42,
+  "notes": [
+   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Nvidia or custom chips: which would your company choose?"
+ }
+]

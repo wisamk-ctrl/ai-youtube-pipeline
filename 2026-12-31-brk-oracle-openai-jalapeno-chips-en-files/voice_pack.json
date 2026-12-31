@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-31-brk-oracle-openai-jalapeno-chips-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Oracle is borrowing up to $16 billion for OpenAI's chips. The Information reports Broadcom is the lender, at 5.5% interest. Gulf viewers, here's the target: Nvidia's gross margins, usually more than 70%. OpenAI designed Jalapeño with Broadcom, mainly to run AI models. The Information's reporter estimates success could cut OpenAI's compute costs 50%. OpenAI says it matches Nvidia's Blackwell on some internal tests. Performance at scale is still unclear. Nvidia or custom chips: which would your company choose?"
+    }
+  ]
+}

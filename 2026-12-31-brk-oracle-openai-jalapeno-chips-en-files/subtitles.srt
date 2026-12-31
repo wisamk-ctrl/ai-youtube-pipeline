@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:05,050
+Oracle is borrowing up to $16 billion for OpenAI's chips
+
+2
+00:00:05,100 --> 00:00:07,230
+The Information reports Broadcom is the lender
+
+3
+00:00:07,280 --> 00:00:10,070
+at 5.5% interest
+
+4
+00:00:10,120 --> 00:00:12,710
+Gulf viewers, here's the target: Nvidia's gross
+
+5
+00:00:12,760 --> 00:00:15,780
+margins, usually more than 70%
+
+6
+00:00:15,830 --> 00:00:18,250
+OpenAI designed Jalapeño with Broadcom, mainly
+
+7
+00:00:18,300 --> 00:00:20,050
+to run AI models
+
+8
+00:00:20,100 --> 00:00:22,230
+The Information's reporter estimates success
+
+9
+00:00:22,280 --> 00:00:25,470
+could cut OpenAI's compute costs 50%
+
+10
+00:00:25,520 --> 00:00:28,290
+OpenAI says it matches Nvidia's Blackwell on
+
+11
+00:00:28,340 --> 00:00:30,150
+some internal tests
+
+12
+00:00:30,200 --> 00:00:32,670
+Performance at scale is still unclear
+
+13
+00:00:32,720 --> 00:00:35,610
+Nvidia or custom chips: which would your company choose?

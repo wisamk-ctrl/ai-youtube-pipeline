@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Oracle to Buy OpenAI's AI Chips",
+    "start": 0.0,
+    "end": 36.08,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "Oracle borrows up to $16 billion for OpenAI chips",
+    "hook_variant": "A",
+    "question": "Nvidia or custom chips: which would your company choose?",
+    "answer": "Our pick: Nvidia, because Jalapeño's performance at scale is still unclear.",
+    "hashtags": [
+      "#Oracle",
+      "#OpenAI",
+      "#Jalapeño"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "money",
+    "cover_face": false
+  }
+]
