@@ -878,6 +878,12 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
   # Per-platform caps (2026-12-07 research): Instagram and TikTok take at most 5 (more are ignored), YouTube shows 3,
   # LinkedIn and Facebook 1-3 is the advice. The week's own tags (reviewed/<week>/meta.yaml `hashtags`) fill first.
   hashtag_limits: {youtube: 3, instagram: 5, tiktok: 5, facebook: 3, linkedin: 3}
+  trending_tags:              # founder 2026-12-31: one or two hashtags in use now on the story, checked just before each post (publish/trending.py)
+    enabled: true
+    max_new: 2                # at most this many new ones per post; the platform's cap above still holds
+    days: 7                   # what counts as "now"
+    min_accounts: 2           # a tag only one account uses is not a trend
+    model: claude-haiku-5-5   # keeps only the tags that are true of the Short (about $0.0002 a post)
   days: [0, 1, 2, 3, 4, 5]    # Monday to Saturday after the episode, one clip a day across both editions (Instagram review 2026-12-13; was Mon/Wed/Fri, each edition on the same days)
   min_gap_hours: 20           # at most one clip per 20 h across the whole queue, breaking Shorts included (social.spacing_ok)
   twin_gap_hours: 24          # the other language's version of the same story at least 24 h after the first

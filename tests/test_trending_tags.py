@@ -1,0 +1,135 @@
+"""One or two hashtags in use now on every Short (founder 2026-12-31): publish/trending.py and its place in post_due."""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from types import SimpleNamespace
+
+from pipeline.publish import social, trending
+from pipeline.publish.trending import Tag
+
+CFG = {"publish": {}, "social": {"hashtags_en": ["#UAE", "#SaudiArabia", "#GCC", "#AI"], "hashtags_ar": ["#الذكاء_الاصطناعي", "#تقنية", "#الإمارات"],
+       "linkedin_hashtags_en": ["#AI", "#EnterpriseAI", "#GCC"], "per_platform": {"tiktok": {"hashtags_en": ["#AI", "#CyberSecurity", "#UAE"]}},
+       "hashtag_limits": {"youtube": 3, "instagram": 5, "tiktok": 5, "facebook": 3, "linkedin": 3}}}
+
+
+def _entry(tags="#Anthropic #SpaceX #Distillation #UAE #SaudiArabia", lang="en", p="instagram"):
+    return {"id": "x#1", "lang": lang, "title": "Anthropic Cuts SpaceX Off Claude", "captions": {p: f"Line one\n\n{tags}"},
+            "posts": {p: {"status": "queued"}}}
+
+
+class Client:
+    def __init__(self, *tags):
+        self.tags, self.asked = list(tags), []
+        self.messages = self
+
+    def parse(self, **kw):
+        self.asked.append(kw)
+        return SimpleNamespace(parsed_output=SimpleNamespace(hashtags=self.tags))
+
+
+def _posts(*texts, views=100):
+    return [(f"a{i}", views, t) for i, t in enumerate(texts)]
+
+
+def test_tags_are_counted_by_account_and_spellings_are_one():
+    t = trending.tally([("a", 10, "#CyberSecurity #cybersecurity"), ("b", 5, "#Cyber_Security"), ("a", 1, "#Cybersecurity #sbi")])
+    assert (t[0].accounts, t[0].views) == (2, 16) and trending.key(t[0].name) == "cybersecurity"
+    assert [x.accounts for x in t] == [2, 1]
+
+
+def test_noise_single_accounts_and_the_other_language_are_left_out():
+    src = {"instagram": lambda q, d, l: _posts("#fyp #Grok #عاجل #كلود #Solo", "#fyp #grok #كلود"), "youtube": lambda q, d, l: []}
+    o = {**trending.DEFAULTS}
+    assert [t.name for t in trending.measure("instagram", "q", "en", o, {}, src)[0]] == ["Grok"]
+    assert [t.name for t in trending.measure("instagram", "q", "ar", o, {}, src)[0]] == ["كلود"]
+
+
+def test_youtube_fills_in_for_a_thin_platform_and_a_failed_read_is_no_error():
+    def down(q, d, l):
+        raise RuntimeError("no")
+    src = {"linkedin": down, "youtube": lambda q, d, l: _posts("#Grok", "#Grok")}
+    got, where = trending.measure("linkedin", "q", "en", {**trending.DEFAULTS}, {}, src)
+    assert [t.name for t in got] == ["Grok"] and where == "linkedin + youtube"
+
+
+def test_only_listed_tags_are_ever_added():
+    tags = [Tag("Grok", 4, 10), Tag("vodafone", 3, 9)]
+    assert trending.fits(_entry(), tags, "m", Client("#Invented", "#grok")) == ["Grok"]
+
+
+def test_without_a_checker_nothing_is_added(monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    assert trending.fits(_entry(), [Tag("Grok", 4, 10)], "m") == []
+
+
+def test_the_weakest_go_and_the_subject_a_place_and_the_cap_stay():
+    used = [Tag("SpaceX", 9, 9), Tag("Grok", 8, 9), Tag("ElonMusk", 5, 9), Tag("xAI", 4, 9)]
+    tags, added, dropped = trending.swap(["#Anthropic", "#SpaceX", "#Distillation", "#UAE", "#SaudiArabia"],
+                                         ["Grok", "ElonMusk", "xAI"], used, 5, 2, {"uae", "saudiarabia"})
+    assert added == ["#Grok", "#ElonMusk"] and dropped == ["#SaudiArabia", "#Distillation"]
+    assert tags == ["#Anthropic", "#SpaceX", "#Grok", "#ElonMusk", "#UAE"]
+
+
+def test_an_unrelated_standing_tag_goes_before_the_shorts_own():
+    tags, added, _ = trending.swap(["#Anthropic", "#SpaceX", "#AI", "#CyberSecurity"], ["Grok"], [Tag("Grok", 3, 1), Tag("AI", 3, 1)], 4, 2,
+                                   {"ai", "cybersecurity"})
+    assert "#CyberSecurity" not in tags and added == ["#Grok"]
+
+
+def test_a_tag_as_widely_used_is_not_thrown_out_and_shorts_stays():
+    used = [Tag("Meta", 9, 1), Tag("MetaAI", 9, 1), Tag("Llama", 5, 1)]
+    tags, added, _ = trending.swap(["#Shorts", "#Meta", "#MetaAI"], ["Llama"], used, 2, 2)
+    assert tags == ["#Shorts", "#Meta", "#MetaAI"] and added == []
+
+
+def test_twins_in_spelling_become_one():
+    assert trending.swap(["#EdTech", "#Cybersecurity", "#AI", "#CyberSecurity"], [], [], 5, 2)[0] == ["#EdTech", "#Cybersecurity", "#AI"]
+
+
+def test_refresh_changes_only_the_hashtag_line():
+    src = {"instagram": lambda q, d, l: _posts(*["#Grok #SpaceX"] * 5), "youtube": lambda q, d, l: []}
+    e = _entry()
+    r = trending.refresh(e, "instagram", CFG, {}, Client("Grok"), src)
+    head, tags = trending.split(e["captions"]["instagram"])
+    assert head == "Line one" and "#Grok" in tags and len(tags) == 5 and r["use"] == {"#Grok": [5, 500]}
+
+
+def test_switched_off_or_nothing_found_leaves_the_caption():
+    e, src = _entry(), {"instagram": lambda q, d, l: [], "youtube": lambda q, d, l: []}
+    was = e["captions"]["instagram"]
+    assert trending.refresh(e, "instagram", CFG, {}, Client(), src)["added"] == [] and e["captions"]["instagram"] == was
+    assert trending.refresh(e, "instagram", {**CFG, "social": {**CFG["social"], "trending_tags": {"enabled": False}}}, {}, Client(), src) is None
+
+
+def test_post_due_asks_once_before_sending_and_a_retry_keeps_the_text():
+    e = {**_entry(), "approved": True, "due": "2026-12-01T00:00:00Z"}
+    asked, sent = [], []
+
+    def tags(x, p):
+        asked.append((p, x["posts"][p].get("status")))
+        x["captions"][p] = "new text"
+        return {"tags": ["#Grok"], "added": ["#Grok"], "dropped": []}
+
+    def poster(x, _):
+        sent.append(x["captions"]["instagram"])
+        raise RuntimeError("refused")
+    now = datetime(2026, 12, 2, tzinfo=timezone.utc)
+    for _ in range(2):
+        social.post_due([e], {"social": {}}, lambda x: None, {"instagram": poster}, now, tags=tags)
+    assert asked == [("instagram", "queued")] and sent == ["new text", "new text"]
+
+
+def test_a_failing_look_never_holds_the_post():
+    e = {**_entry(), "approved": True, "due": "2026-12-01T00:00:00Z"}
+
+    def tags(x, p):
+        raise RuntimeError("down")
+    social.post_due([e], {"social": {}}, lambda x: None, {"instagram": lambda x, _: {"url": "u"}},
+                    datetime(2026, 12, 2, tzinfo=timezone.utc), tags=tags)
+    assert e["posts"]["instagram"]["status"] == "posted"
+
+
+def test_a_merge_keeps_the_text_that_went_out():
+    ours, theirs = _entry(), _entry()
+    ours["captions"]["instagram"], ours["posts"]["instagram"] = "sent", {"status": "posted", "attempts": 1, "hashtags": {"added": []}}
+    assert social.merge_posts([theirs], [ours])[0]["captions"]["instagram"] == "sent"

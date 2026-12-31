@@ -122,8 +122,11 @@ def post(only: str | None) -> int:
     try:
         settled = (social.settle_unconfirmed(queue, social.Buffer(os.environ["BUFFER_API_KEY"]))
                    if os.environ.get("BUFFER_API_KEY") and not only else [])
+        from pipeline.publish import trending
+        looked: dict = {}    # one look per story and platform in a run
         lines = settled + social.post_due(queue, cfg, fetch, social.posters(cfg), only=only,
-                                          persist=lambda: social.save_queue(QUEUE, queue))
+                                          persist=lambda: social.save_queue(QUEUE, queue),
+                                          tags=lambda e, p: trending.refresh(e, p, cfg, looked))
     finally:   # what already went out is saved even if the run breaks: unsaved, it is posted again next hour (H2)
         social.save_queue(QUEUE, queue)
     print("\n".join(lines) or "nothing due")
@@ -131,6 +134,24 @@ def post(only: str | None) -> int:
     if summary and lines:
         Path(summary).write_text("## Social posts\n\n" + "\n".join(f"- {x}" for x in lines) + "\n", encoding="utf-8")
     return 1 if any(x.startswith(("❌", "⚠️")) for x in lines) else 0
+
+
+def tags(only: str | None) -> int:
+    """What the hashtag check would do to every waiting post now, before and after. Changes and posts nothing."""
+    import copy
+    from pipeline.publish import trending
+    cfg, looked = load_settings(), {}
+    for e in copy.deepcopy(social.load_queue(QUEUE)):
+        waiting = [p for p, r in e["posts"].items() if r.get("status") == "queued" and not r.get("hashtags")]
+        if (only and e["id"] != only) or not waiting or not (e.get("captions") or {}):
+            continue
+        print(f"\n{e['id']}: {e['title']}  [looked up: {trending.query_for(e)}]")
+        for p in waiting:
+            before = " ".join(trending.split(e["captions"].get(p) or "")[1])
+            seen = trending.refresh(e, p, cfg, looked)
+            if seen:
+                print(f"  {p:9} {before}\n         → {' '.join(seen['tags'])}   ({seen['from']}; {seen.get('use', 'nothing added')})")
+    return 0
 
 
 def cover(only: str) -> int:
@@ -187,7 +208,7 @@ def status() -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=["plan", "replan", "post", "approve", "status", "merge", "cover"])
+    ap.add_argument("action", choices=["plan", "replan", "post", "approve", "status", "merge", "cover", "tags"])
     ap.add_argument("week", nargs="?")
     ap.add_argument("--id")
     a = ap.parse_args()
@@ -200,6 +221,8 @@ if __name__ == "__main__":
         plan(a.week, a.action == "replan")
     elif a.action == "post":
         sys.exit(post(a.id))
+    elif a.action == "tags":
+        sys.exit(tags(a.id))
     elif a.action == "cover":
         sys.exit(cover(a.id) if a.id else "--id required")
     elif a.action == "approve":

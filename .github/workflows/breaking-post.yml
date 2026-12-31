@@ -49,6 +49,8 @@ jobs:
       LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
       FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
       FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+      FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}   # hashtags in use on the story: TikTok, Instagram, LinkedIn (publish/trending.py)
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # keeps only the hashtags true of the Short
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}   # Instagram and the Facebook Page through Buffer
       COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}   # Instagram and the Facebook Page through Composio
       COMPOSIO_USER_ID: ${{ secrets.COMPOSIO_USER_ID }}
