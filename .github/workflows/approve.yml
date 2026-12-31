@@ -52,7 +52,14 @@ jobs:
         run: |
           week=$(printf '%s' "$TITLE" | sed -nE 's/.*\(([0-9]{4}-W[0-9]{2}[A-Za-z0-9-]*)\)[[:space:]]*$/\1/p')
           [ -n "$week" ] || { echo "No week in the issue title"; exit 1; }
-          cmd=$(printf '%s' "$BODY" | awk 'NR==1{print $1}')
+          # Only the word itself, in capitals or not, with nothing after it on the line. Until 2026-12-31 anything that was
+          # not exactly "approve" fell to publish: a phone's "Approve" started the paid 4K render and the upload.
+          cmd=$(printf '%s' "$BODY" | tr -d '\r' | sed -n 1p | tr '[:upper:]' '[:lower:]' | sed -E 's/^[[:space:]]+//; s/[[:space:].!]+$//')
+          case "$cmd" in
+            approve|publish) ;;
+            *) gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "Nothing was started: I did not understand that reply. Write only \`approve\` (make the English version and the preview) or only \`publish\` (render in 4K and put it out)."
+               exit 0 ;;
+          esac
           en="${week%-en}-en"
           if [ "$cmd" = approve ]; then
             if [ "$week" = "$en" ]; then

@@ -2633,3 +2633,16 @@ does not see an article's date.
 - **Fixed:** the call, and the sound is named by its own content. `presenter_ok: yes` in `reviewed/<week>/shorts.yaml` is
   now needed before any opening clip is bought: presenter clips come last, after the narration is approved.
 - **Lesson:** a test variant that falls back in silence is not being tested. Check the first post of each variant by eye.
+
+## 2026-12-31: a reply, a check and a title that said yes to everything (reviews of 31 December)
+- **"Approve" with a capital published.** GitHub's own test ignores capitals and the step after it did not, so whatever was
+  not exactly "approve" went to `publish`: the paid 4K render, then the upload. Now only the word itself, in any case and
+  alone on its line, starts anything; every other reply gets an answer and starts nothing (`tests/test_approve_reply.py`
+  runs the real step). No case of it is known.
+- **The Shorts check passed a frozen, a black, a soundless, a sideways and an unreadable file.** It added a fault only when
+  it could read a value, and ffmpeg reports a freeze only when it ends. Now each of them holds the Short, and so does one
+  under 15 seconds (`tests/test_short_check.py` makes each file). No broken Short is known to have gone out.
+- **The Arabic episode's page in English** (W52): the title stopped inside a word, the description had no hashtags, and the
+  search tags said ChatGPT and Gemini on an episode about chips. Titles are cut at a comma or a whole word, the other
+  edition's hashtags go in, and a company in the channel's default tags stays only when the episode names it.
+- **Lesson:** a check that cannot read its value must fail, and a command that is not understood must do nothing.
