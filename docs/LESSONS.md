@@ -2621,3 +2621,7 @@ does not see an article's date.
   picture and sound in the finished video sit within one frame of HeyGen's clip, from its first to its last second.
 - **To render an old episode again without buying anything:** pronunciation fixes made since change its lines, which would
   voice them again. Commit the voice.yaml of the approved render to `reviewed/<week>/`: it is used exactly as it is.
+- GITEX wrap (both languages) and four English Shorts were measured afterwards too: in sync within one frame.
+- The corrected S2E6 Arabic upload is `JSLGn5Ls1qA`; it replaced `VsPL5dNKw_M` before release.
+- One-off videos made by hand through the HeyGen connector (the New Year greeting, v6) use **Avatar 6 Turbo** unless
+  `engine: {"type": "heygen-avatar-6"}` is sent; the episodes use the Pro engine. Name the engine in every such order.
