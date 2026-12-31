@@ -1,0 +1,40 @@
+{
+  "slug": "circuit-board-chip",
+  "key": "processor chip on a circuit board, macro",
+  "says": "This is the chip that does the work, soldered to its circuit board.",
+  "topics": [
+    "AI chips and processors",
+    "semiconductors",
+    "computer hardware",
+    "electronics and circuit boards",
+    "chip design and supply",
+    "phones and computers from the inside"
+  ],
+  "avoid": "A named chip, board or device maker shown as if this were its product (the hardware is invented); a line about a graphics card, memory module, wafer or server (none is seen); a line about data or electricity flowing or glowing in the traces (only a lamp passes over them); a line about a person soldering or repairing (nobody is seen); a line about a faulty or damaged chip; a count of transistors, a size or a speed figure.",
+  "also": [
+    "circuit board macro",
+    "circuit board macro, light tracing paths",
+    "circuit board macro, parallel traces",
+    "circuit board macro, gold light",
+    "AI processor chip on a circuit board",
+    "computer chip on a circuit board macro",
+    "microchip on a circuit board macro",
+    "integrated circuit under bright light, macro",
+    "electronic components macro"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 197,
+  "sec_per_frame_1080_note": "Mean of three renders of frame 172 in near-identical versions (162.8, 217.9 and 209.9 s; the last is the final one), --threads 4, on the shared 4-core machine. The same 960x540 frame took 47.2 s and then 35.8 s minutes apart, so the machine's load explains much of the spread.",
+  "version": 1,
+  "colours": [
+    "green-black matt solder mask",
+    "silicon grey",
+    "tinned solder",
+    "brown ceramic",
+    "gold (the row of open pads only)",
+    "blue-black soft background"
+  ]
+}

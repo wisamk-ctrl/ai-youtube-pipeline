@@ -1,0 +1,32 @@
+{
+  "slug": "data-centre-door",
+  "key": "data centre security door with access control",
+  "says": "The way into the server hall is locked, and it opens only for those who are allowed in.",
+  "topics": [
+    "data centre security",
+    "access control and permissions",
+    "who can reach the machines that hold the data",
+    "physical security of AI infrastructure",
+    "sovereign and private data centres"
+  ],
+  "avoid": "A line about a guard, a visitor or an employee walking in (nobody is seen); a line that somebody presents a card or types a code (nothing touches the reader); a line about a break-in, an alarm or a failed lock (the door works as it should); a named data centre or lock maker shown as if this were its door.",
+  "also": [
+    "data centre security door access control",
+    "secure data center entrance with access card"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 171,
+  "sec_per_frame_1080_note": "Measured 2026-12-31, frame 84, --threads 4, 64 samples, on the shared 4-core machine: 171.3 s; nearly the same scene took 141.9 s an hour earlier.",
+  "version": 2,
+  "colours": [
+    "dark grey-green chipped enamel on steel",
+    "bare turned and milled steel, dark cast steel",
+    "near-black card reader",
+    "grey board-marked concrete, mostly in shadow",
+    "cold dark blue-grey server hall",
+    "amber (the reader's one status lamp only)"
+  ]
+}

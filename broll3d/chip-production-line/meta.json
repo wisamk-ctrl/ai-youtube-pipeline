@@ -1,0 +1,31 @@
+{
+  "slug": "chip-production-line",
+  "key": "semiconductor chips moving on an automated production line",
+  "says": "Finished chips move down the line, and a machine picks up each one to check it.",
+  "topics": [
+    "chip manufacturing and supply",
+    "AI chip production and shortages",
+    "chip testing and packaging",
+    "factory automation",
+    "semiconductor investment and new chip plants"
+  ],
+  "avoid": "A named chip maker, chip or factory shown as if this were its own (the hardware is invented); a line about wafers, lithography or a cleanroom (none is seen); a line about chips on a circuit board or in a server (they lie loose in carriers); a line about workers (nobody is there); a line about faulty or rejected chips (every chip goes back in its place); a number of chips or a speed.",
+  "also": [
+    "AI chips on a production line",
+    "semiconductor chips on a production line"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 175,
+  "sec_per_frame_1080_note": "Measured 2026-12-31, frame 181, --threads 4, renders taking turns on the shared 4-core machine: 174.6 s.",
+  "version": 1,
+  "colours": [
+    "brushed nickel (the lids)",
+    "dark anodised aluminium and black oxide steel",
+    "warm lamp light from the left, cool fill",
+    "#EEB04A (the contact pads of the chips only)",
+    "deep blue air hose"
+  ]
+}
