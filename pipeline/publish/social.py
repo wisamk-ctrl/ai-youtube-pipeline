@@ -1184,6 +1184,20 @@ def lead_rule(e: dict[str, Any], p: str, pp: dict[str, Any], queue: list[dict[st
     return ""
 
 
+def gulf_story(e: dict[str, Any], s: dict[str, Any]) -> bool:
+    """The clip's title names the Gulf, a country or city of it, or a well-known body there (social.gulf_words). The
+    title only: nearly every question and hashtag line mentions the Gulf."""
+    words = "|".join(re.escape(str(w)) for w in s.get("gulf_words") or [])
+    return bool(words and re.search(rf"\b(?:{words})\b", str(e.get("title") or ""), re.I))
+
+
+def for_platform(e: dict[str, Any], p: str, s: dict[str, Any]) -> dict[str, Any]:
+    """The clip as `p` posts it: with `full_screen`, the full-screen cut made for TikTok in place of the usual file."""
+    if ((s.get("per_platform") or {}).get(p) or {}).get("full_screen") and e.get("tiktok_url"):
+        return {**e, "url": e["tiktok_url"], "file": e.get("tiktok_file") or e["file"]}
+    return e
+
+
 def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: datetime,
                   s: dict[str, Any]) -> tuple[str, str]:
     """A platform's own rules (social.per_platform.<p>) for one clip: ("skip", why), ("wait", why) or ("", "").
@@ -1201,6 +1215,9 @@ def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: d
         topic = topic_of(e, s)
         if topic not in pp["topics"]:
             return "skip", f"{NAMES.get(p, p)} test until {pp.get('topics_until')}: {topic or 'no'} topic, not {'/'.join(pp['topics'])}"
+    if (pp.get("gulf_only_lang") and e.get("lang", "en") == pp["gulf_only_lang"] and p not in (e.get("keep_on") or [])
+            and f"{now:%Y-%m-%d}" <= str(pp.get("gulf_only_until") or "9999") and not gulf_story(e, s)):
+        return "skip", f"{NAMES.get(p, p)} test until {pp.get('gulf_only_until')}: {pp['gulf_only_lang']} only for Gulf stories"
     if pp.get("hour_utc") is not None:
         due = _ts(e["due"])
         slot = due.replace(hour=int(pp["hour_utc"]), minute=0, second=0, microsecond=0)
@@ -1327,7 +1344,10 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
                 save()
             token = _CREATED.set(_took)
             try:
-                res = posters[p](e, local)
+                mine = for_platform(e, p, s)
+                if mine is not e:
+                    r["cut"] = e.get("tiktok_variant", "D")     # so the test's posts can be told apart
+                res = posters[p](mine, local)
             except Unconfirmed as exc:
                 r.update(status="unconfirmed", ref=exc.ref or r.get("ref", ""), error=str(exc)[:500], at=stamp)
                 if exc.via:
