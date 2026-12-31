@@ -81,8 +81,10 @@
   "url": "https://www.facebook.com/1173610962190759"
  },
  "story:2026-12-30-brk-meta-ai-chief-apology-en#1": {
-  "status": "sending",
+  "status": "posted",
   "attempts": 1,
-  "at": "2026-12-31T05:52:42Z"
+  "at": "2026-12-31T05:52:42Z",
+  "ref": "1090974683401279",
+  "url": "https://www.facebook.com/1090974683401279"
  }
 }
