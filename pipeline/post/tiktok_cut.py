@@ -314,7 +314,7 @@ def shot_filter(i: int, e: dict[str, Any], frames: int) -> str:
 
 
 def make(edited: Path, srt: Path, shots: list, clips: dict[int, Path], hook: str, cfg: dict[str, Any], out_dir: Path,
-         face: Path | None = None) -> Path:
+         face: Path | None = None, face_s: float = 0.0) -> Path:
     """The cut. `face`: the presenter speaking the first sentence, in place of the first shot (test 2)."""
     from pipeline.post import audio
     from pipeline.post.packaging import _show_name
@@ -332,8 +332,9 @@ def make(edited: Path, srt: Path, shots: list, clips: dict[int, Path], hook: str
     if not shots_:
         raise ValueError("no shots")
     if face:
-        shots_ = [{"a": 0.0, "b": hook_t, "how": "fill", "src": face, "kind": "face", "x": 0.5}] + [
-            dict(e, a=max(e["a"], hook_t)) for e in shots_ if e["b"] > hook_t + 0.3]
+        shots_ = [{"a": 0.0, "b": (till := min(face_s or hook_t, hook_t)), "how": "fill", "src": face, "kind": "face", "x": 0.5}] + [
+            dict(e, a=max(e["a"], till)) for e in shots_ if e["b"] > till + 0.3]
+        shots_[1:2] = [dict(shots_[1], a=till)] if len(shots_) > 1 else []
     inputs: list[str] = []
     graph: list[str] = []
     for i, e in enumerate(shots_):
@@ -370,7 +371,9 @@ def make(edited: Path, srt: Path, shots: list, clips: dict[int, Path], hook: str
             if e.get("name"):
                 put(f"name_{i}", name_html(e["name"], e.get("role", "")), max(e["a"], hook_t), min(e["b"], ask or total))
         if hook:
-            put("hook", lines_html(hook, 84 if len(hook) <= 30 else 70 if len(hook) <= 48 else 60, 215, "#fff", dark), 0.0, hook_t)
+            size, low = 84 if len(hook) <= 30 else 70 if len(hook) <= 48 else 60, shots_[0]["b"] if face else 0.0
+            put("hook_face", lines_html(hook, size, 960, "#fff", dark), 0.0, low)     # below his chin, never on his face
+            put("hook", lines_html(hook, size, 215, "#fff", dark), low, hook_t)
         caps = captions(text, hook_t if hook else 0.0, total)
         for k, (a, b, words) in enumerate(caps):
             strong = bool(re.search(r"\d", words)) or k == len(caps) - 1
@@ -411,14 +414,23 @@ def make(edited: Path, srt: Path, shots: list, clips: dict[int, Path], hook: str
     return dest
 
 
-def presenter_ok(week: str) -> bool:
-    """`presenter_ok: yes` in reviewed/<week>/shorts.yaml: the founder has heard and approved this Short's narration.
-    Presenter clips are bought last, only after that (founder 2026-12-26), so nothing else buys one."""
+def presenter(week: str) -> dict[str, Any]:
+    """The presenter's opening, from reviewed/<week>/shorts.yaml. `presenter_ok: yes`: the founder has heard and approved
+    this Short's narration; presenter clips are bought last, only after that (founder 2026-12-26), so nothing else
+    buys one. `presenter_clip`: a clip already bought, kept in that folder. `presenter_seconds`: he is on screen this
+    long, then footage (cut before a wrong gesture: two fingers up on "sixteen billion", 2026-12-31)."""
     import yaml
 
     from pipeline.post.shorts import REVIEWED
     f = REVIEWED / week / "shorts.yaml"
-    return bool((yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("presenter_ok")) if f.exists() else False
+    d = (yaml.safe_load(f.read_text(encoding="utf-8")) or {}) if f.exists() else {}
+    clip = REVIEWED / week / str(d.get("presenter_clip") or "-")
+    return {"ok": d.get("presenter_ok") is True, "clip": clip if clip.is_file() else None,
+            "seconds": float(d.get("presenter_seconds") or 0)}
+
+
+def presenter_ok(week: str) -> bool:
+    return presenter(week)["ok"]
 
 
 def add(made: list[dict[str, Any]], edited: Path, srt: Path | None, shots: list, clips: dict[int, Path],
@@ -431,13 +443,14 @@ def add(made: list[dict[str, Any]], edited: Path, srt: Path | None, shots: list,
     import shutil
     sh = made[0]
     try:
-        face = None
-        if presenter_ok(out_dir.name):
+        who = presenter(out_dir.name)
+        face = who["clip"] if who["ok"] else None
+        if who["ok"] and not face:
             from pipeline.post.shorts import opener_face
             script = out_dir / "script.md"
             face = opener_face(edited, 0.0, hook_end(
                 srt.read_text(encoding="utf-8"), script.read_text(encoding="utf-8") if script.exists() else "") + 0.3, out_dir / "shorts", cfg)
-        make(edited, srt, shots, clips, str(sh.get("hook") or sh.get("title") or ""), cfg, out_dir, face)
+        make(edited, srt, shots, clips, str(sh.get("hook") or sh.get("title") or ""), cfg, out_dir, face, who["seconds"])
         sh.update(tiktok=NAME, tiktok_variant="E" if face else "D")
         (out_dir / "shorts" / "shorts.json").write_text(json.dumps(made, ensure_ascii=False, indent=2), encoding="utf-8")
     except Exception as exc:  # noqa: BLE001

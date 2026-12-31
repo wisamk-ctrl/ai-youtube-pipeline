@@ -474,7 +474,8 @@ def opener_face(video: Path, start: float, secs: float, work: Path, cfg: dict[st
         h = cfg["video"]["heygen"]
         repo = os.environ.get("GITHUB_REPOSITORY", "wisamk-ctrl/ai-youtube-pipeline")
         clip = faces.make_face(f"https://raw.githubusercontent.com/{repo}/main/{h['face_image']}", url, key,
-                               engine=h.get("face_engine") or None, usd=faces.cost(secs, cfg), wait_s=900)
+                               engine=h.get("face_engine") or None, usd=faces.cost(secs, cfg), wait_s=900,
+                               motion="Calm, hands low and together. Never raises or counts on fingers.")
         dest = wav.with_suffix(".mp4")
         download(clip, dest)
         return dest
