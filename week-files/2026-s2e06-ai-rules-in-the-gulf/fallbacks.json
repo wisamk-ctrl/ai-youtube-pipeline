@@ -1,0 +1,29 @@
+[
+  {
+    "shot": 25,
+    "start": 165.6,
+    "end": 170.6,
+    "kind": "motion",
+    "payload": "house animation",
+    "why": "house shot",
+    "result": "house network animation"
+  },
+  {
+    "shot": 125,
+    "start": 786.7,
+    "end": 791.1,
+    "kind": "motion",
+    "payload": "house animation",
+    "why": "house shot",
+    "result": "house network animation"
+  },
+  {
+    "shot": 147,
+    "start": 939.5,
+    "end": 943.1,
+    "kind": "motion",
+    "payload": "house animation",
+    "why": "house shot",
+    "result": "house network animation"
+  }
+]

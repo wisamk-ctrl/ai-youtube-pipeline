@@ -1,0 +1,503 @@
+{
+ "stage": "draft",
+ "week": "2026-s2e06-ai-rules-in-the-gulf",
+ "findings": [
+  {
+   "area": "sound",
+   "severity": "minor",
+   "problem": "The music bed sits only 10 dB under the voice (aim about 24 dB): it competes with the words.",
+   "fix": "Lower post.audio.music_db or check the ducking.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 35 s: 5 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 17.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 18 s: 3 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 90.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 115.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 45 s: 6 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 135.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 25 s: 4 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 187.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 12 s.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 222.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 265.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 18 s: 3 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 315.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 32 s: 4 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 342.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 28 s: 5 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 397.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 447.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 52 s: 8 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 472.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 45 s: 5 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 562.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 642.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 52 s: 8 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 660.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 720.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 85 s: 11 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 737.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 28 s: 3 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 835.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 72 s: 11 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 872.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 70 s: 9 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 955.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 75 s: 11 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 1032.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 82 s: 12 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 1122.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 20 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 1230.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 32 s: 4 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 1265.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 20 s: 3 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 1305.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 50 s: 9 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 1332.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 18 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 1387.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 4, a number card, is on screen 3.0 s for 7 words: about 3.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 24.22,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 12, a title card, is on screen 3.6 s for 8 words: about 4.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 77.03,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 60, a title card, is on screen 3.9 s for 9 words: about 4.5 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 373.76,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 67, a title card, is on screen 3.3 s for 6 words: about 3.5 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 411.44,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 102, a title card, is on screen 3.6 s for 7 words: about 3.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 632.62,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 104, a title card, is on screen 3.3 s for 7 words: about 3.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 641.42,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 146, a number card, is on screen 4.0 s for 11 words: about 5.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 929.51,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 158, a title card, is on screen 3.6 s for 7 words: about 3.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 1023.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 206, a title card, is on screen 3.0 s for 5 words: about 3.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 1351.77,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 207, a list card, is on screen 3.0 s for 14 words: about 6.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 1354.77,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 208, a title card, is on screen 3.0 s for 6 words: about 3.5 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 1357.77,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 98: chart or figure that is not ours. The stock footage shows a monitor with a dashboard of bar and donut charts, a waveform and a line graph, which are invented charts and not one of the show's own cards, and a viewer would notice them.",
+   "fix": "New search, a library clip or a card; or answer it in reviewed/<week>/visual_ok.txt.",
+   "at": 609.34,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "major",
+   "problem": "Filler shot: 0:22–0:32 motion «house animation»: house shot → house backdrop (still purple).",
+   "fix": "Give it a new search, a library clip or a card; or say why it stays in reviewed/<week>/visuals_ok.txt.",
+   "at": null,
+   "kind": "fix now",
+   "gate": true,
+   "where": ""
+  }
+ ],
+ "measures": {
+  "file": {
+   "name": "final_subtitled.mp4",
+   "width": 1280,
+   "height": 720,
+   "duration": 1423.366667,
+   "video": true,
+   "audio": true
+  },
+  "sound": {
+   "loudness": {
+    "lufs": -14.1,
+    "lra": 2.9,
+    "true_peak": -1.4
+   },
+   "dead_air": [],
+   "pauses": {
+    "count": 315,
+    "median_s": 0.42,
+    "longest_s": 0.92
+   },
+   "music_bed_db": -9.9
+  },
+  "picture": {
+   "frames": 569,
+   "every_s": 2.5,
+   "same_background_s": 965.0
+  },
+  "words": {
+   "captions_match": 1.0,
+   "heard_match": 0.018,
+   "pace": [
+    {
+     "title": "منطقة واحدة، وكتب قوانين كثيرة",
+     "start": 0.0,
+     "seconds": 211.0,
+     "words": 419,
+     "wpm": 119.1
+    },
+    {
+     "title": "الإمارات: ثلاثة أنظمة في دولة واحدة",
+     "start": 211.03,
+     "seconds": 162.7,
+     "words": 306,
+     "wpm": 112.8
+    },
+    {
+     "title": "مركز دبي المالي وسوق أبوظبي: حيث تسمّي القوانين الذكاء الاصطناعي",
+     "start": 373.76,
+     "seconds": 267.7,
+     "words": 555,
+     "wpm": 124.4
+    },
+    {
+     "title": "السعودية وباقي الخليج",
+     "start": 641.42,
+     "seconds": 381.6,
+     "words": 710,
+     "wpm": 111.6
+    },
+    {
+     "title": "البنوك أولاً: قوانين القطاعات",
+     "start": 1023.0,
+     "seconds": 139.2,
+     "words": 268,
+     "wpm": 115.6
+    },
+    {
+     "title": "حالتان: بنك ومستشفى",
+     "start": 1162.16,
+     "seconds": 49.3,
+     "words": 101,
+     "wpm": 122.8
+    },
+    {
+     "title": "الخلاصة",
+     "start": 1211.5,
+     "seconds": 196.9,
+     "words": 388,
+     "wpm": 118.3
+    }
+   ]
+  }
+ },
+ "notes": [],
+ "ran": true,
+ "cost_usd": 0.0364
+}

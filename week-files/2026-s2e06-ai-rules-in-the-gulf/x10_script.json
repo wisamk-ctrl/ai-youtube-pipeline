@@ -1,0 +1,290 @@
+{
+ "stage": "script",
+ "week": "2026-s2e06-ai-rules-in-the-gulf",
+ "findings": [
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "Opening: [intro-missing] «cold open» (no «I'm Wissam» line after the hook).",
+   "fix": "no host introduction after the hook: right after the cold-open hook the host says who he is in the words of the earlier episodes: «Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.» (founder 2026-11-29)",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "cold open"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "Opening: [welcome] «أهلاً فيكم» (in section 2 (منطقة واحدة، وكتب قوانين كثيرة)).",
+   "fix": "a greeting or the host's introduction outside the cold open: the host introduces himself once, right after the hook (founder 2026-11-29), never again later in the episode",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "cold open"
+  },
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "The hook does not land: The 13-second cold open states the three-laws tension well, but it ends on a pause and the Stephenson Harwood line, then the welcome, name, credentials and series pitch run until about 90 seconds before the map and promise, so the hook is not followed through.",
+   "fix": "Rewrite the first 30 seconds around one story and why it matters.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "cold open"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "«cold open / منطقة واحدة، وكتب قوانين كثيرة» drags: The 13 s hook is repeated in the first story (Stephenson Harwood, '3 systems'), then comes the welcome, credentials, series recap, links, disclaimer twice and a promise; the real content starts about 2 minutes in.",
+   "fix": "Cut the repeat or the run of figures there.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "cold open / منطقة واحدة، وكتب قوانين كثيرة"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "«مركز دبي المالي وسوق أبوظبي» drags: At 254 s it stacks dates and counts (601, 300+300, 1,300, 28M, 20,000, 21 days), then passport and QFC detail, with no analysis break.",
+   "fix": "Cut the repeat or the run of figures there.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "مركز دبي المالي وسوق أبوظبي"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "«السعودية وباقي الخليج» drags: At 326 s it is the longest section: Saudi detail, deepfakes, data embassies, then a country-by-country tour of Qatar, Oman, Bahrain, Kuwait and breach deadlines, which runs like a list.",
+   "fix": "Cut the repeat or the run of figures there.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "السعودية وباقي الخليج"
+  },
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "After 'تلاتة منهم بالإمارات لحالها' the viewer gets the same claim again, then a welcome, credentials and a series recap, so the tension from the hook leaks away in the first minute and a half.",
+   "fix": "Cut the repeat of the Stephenson Harwood count, and go from the hook to the 'passport' example with the welcome and series line cut to two short sentences.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "cold open / «منطقة واحدة، وكتب قوانين كثيرة»"
+  },
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "At about 21 minutes it is nearly double the 10 to 12 minute Arabic target, and the viewer feels the list of rules long before the end.",
+   "fix": "Cut to about 12 minutes by dropping the secondary detail: deepfake and generative AI guidance, data embassies, Kuwait and Oman details, the DIFC inspection counts and the ADGM fine details.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "whole episode"
+  },
+  {
+   "area": "pacing",
+   "severity": "major",
+   "problem": "The tour of Qatar, Oman, Bahrain and Kuwait is a list of laws, years and decree numbers, the part where a viewer is most likely to leave.",
+   "fix": "Compress each country to one line on what it means for a company, and keep only the breach-deadline comparison as the payoff.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "السعودية وباقي الخليج: 'خلّينا نكمّل الخريطة بباقي الخليج، بجولة وحدة'"
+  },
+  {
+   "area": "pacing",
+   "severity": "major",
+   "problem": "A run of figures (601, 300+300, 1,300, 28 million, 20,000, 21 days) lands in one stretch with no breathing space.",
+   "fix": "Keep one figure, the doubling of checks, and cut the rest or move them to one line.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "مركز دبي المالي وسوق أبوظبي: 'سنة 2024، دي آي إف سي عمل أكتر من تلتمية تفتيش'"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "The 'why it matters' reading is thin: sections run as fact after fact, and no 'شو يعني؟' line or card marks where the news ends and the reading starts, so it feels like a reading of sources.",
+   "fix": "Add a one-line 'شو يعني؟' turn at the end of the UAE, free zones and Saudi sections, using the script's passport idea as the reading.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "whole episode"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "The closing is labelled 'الخلاصة' rather than the 45 to 60 second «خلاصة الأسبوع» with questions to watch, and it follows the case studies without a final question for the viewer.",
+   "fix": "Keep the three takeaways and add one line on what to watch next, such as the UAE regulation and the Saudi amendments, with no new facts.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "الخلاصة: 'تلات شغلات بدنا نتذكّرها'"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "The series line was already said near the start, so the end repeats it and the call to action feels stacked.",
+   "fix": "Keep the sign-off series line, since the playbook requires it, and shorten the opening series recap to one sentence.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "sign-off: 'هاي الحلقة جزء من سلسلة'"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "The view is labelled and kept apart, which is good, but it sits at the end of the banks section and has no [DRAFT VIEW] mark, so the review cannot tell whether it is his own.",
+   "fix": "Add the «[DRAFT VIEW: founder to confirm]» mark unless it is taken from founder_views.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "البنوك أولاً: 'رأي وسام'"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "The disclaimer 'للمعلومات فقط، وليست نصيحة قانونية' appears about four times (the opening on-screen text, an early line, and twice at the end), which feels like padding.",
+   "fix": "Say the disclaimer once spoken near the start and once as on-screen text at the close.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "whole episode"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "The writer pads an evergreen episode with every source detail found, so each week's script is likely to run long and listy.",
+   "fix": "Set a pipeline rule: cap each section at about 150 seconds and cut any detail that does not change what a viewer would do.",
+   "at": null,
+   "kind": "pipeline change",
+   "gate": false,
+   "where": "whole episode"
+  }
+ ],
+ "measures": {
+  "minutes": 21.0,
+  "sections": 8,
+  "wpm": 130.0,
+  "first_30s": "بالإمارات، أداة ذكاء اصطناعي وحدة ممكن يُطبَّق عليها أي واحد من تلات قوانين لحماية البيانات. وأي واحد فيهم؟ بيعتمد على وين شركتك قاعدة: جوّا المنطقة الحرة ولا برّاها. مكتب المحاماة ستيفنسون هاروود{Stephenson Harwood} بيعدّ أربع أنظمة لحماية البيانات بالإمارات والسعودية. تلاتة منهم بالإمارات لحالها. أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي». معكم وسام كيشك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا. هاي الحلقة جزء من",
+  "sections_table": [
+   {
+    "title": "(opening)",
+    "kind": "cold open",
+    "words": 28,
+    "seconds": 13,
+    "start": 0,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "منطقة واحدة، وكتب قوانين كثيرة",
+    "kind": "story",
+    "words": 382,
+    "seconds": 176,
+    "start": 13,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "الإمارات: ثلاثة أنظمة في دولة واحدة",
+    "kind": "story",
+    "words": 302,
+    "seconds": 139,
+    "start": 189,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "مركز دبي المالي وسوق أبوظبي: حيث تسمّي القوانين الذكاء الاصطناعي",
+    "kind": "story",
+    "words": 550,
+    "seconds": 254,
+    "start": 329,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "السعودية وباقي الخليج",
+    "kind": "story",
+    "words": 706,
+    "seconds": 326,
+    "start": 582,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "البنوك أولاً: قوانين القطاعات",
+    "kind": "story",
+    "words": 268,
+    "seconds": 124,
+    "start": 908,
+    "view": true,
+    "means": false
+   },
+   {
+    "title": "حالتان: بنك ومستشفى",
+    "kind": "story",
+    "words": 378,
+    "seconds": 174,
+    "start": 1032,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "الخلاصة",
+    "kind": "sign-off",
+    "words": 110,
+    "seconds": 51,
+    "start": 1206,
+    "view": false,
+    "means": false
+   }
+  ],
+  "hook": {
+   "lands": false,
+   "note": "The 13-second cold open states the three-laws tension well, but it ends on a pause and the Stephenson Harwood line, then the welcome, name, credentials and series pitch run until about 90 seconds before the map and promise, so the hook is not followed through."
+  },
+  "pacing": [
+   {
+    "section": "cold open / منطقة واحدة، وكتب قوانين كثيرة",
+    "verdict": "drags",
+    "why": "The 13 s hook is repeated in the first story (Stephenson Harwood, '3 systems'), then comes the welcome, credentials, series recap, links, disclaimer twice and a promise; the real content starts about 2 minutes in."
+   },
+   {
+    "section": "الإمارات: ثلاثة أنظمة في دولة واحدة",
+    "verdict": "holds",
+    "why": "Clear sequence of PDPL, regulation, regulator and charter; dates and bullet-like duties are the only slow stretch."
+   },
+   {
+    "section": "مركز دبي المالي وسوق أبوظبي",
+    "verdict": "drags",
+    "why": "At 254 s it stacks dates and counts (601, 300+300, 1,300, 28M, 20,000, 21 days), then passport and QFC detail, with no analysis break."
+   },
+   {
+    "section": "السعودية وباقي الخليج",
+    "verdict": "drags",
+    "why": "At 326 s it is the longest section: Saudi detail, deepfakes, data embassies, then a country-by-country tour of Qatar, Oman, Bahrain, Kuwait and breach deadlines, which runs like a list."
+   },
+   {
+    "section": "البنوك أولاً: قوانين القطاعات",
+    "verdict": "holds",
+    "why": "A tight run of central bank memo points, then a short view that arrives at the right moment."
+   },
+   {
+    "section": "حالتان: بنك ومستشفى",
+    "verdict": "holds",
+    "why": "Applying the map to two cases makes it concrete, though it re-explains rules already covered."
+   },
+   {
+    "section": "الخلاصة",
+    "verdict": "holds",
+    "why": "Three clear takeaways and a quick close, though the sign-off repeats the series line already said at the start."
+   }
+  ]
+ },
+ "notes": [],
+ "ran": true,
+ "cost_usd": 0.0741
+}

@@ -1,0 +1,140 @@
+{
+ "models": {
+  "claude-haiku-5-5": {
+   "calls": 1,
+   "input": 10,
+   "output": 1
+  },
+  "claude-sonnet-5-5": {
+   "calls": 3,
+   "input": 39583,
+   "output": 13705
+  },
+  "claude-opus-5-5": {
+   "calls": 6,
+   "input": 62692,
+   "output": 24070,
+   "cache_read": 43495,
+   "cache_write": 8699
+  }
+ },
+ "steps": {
+  "canary": {
+   "calls": 1,
+   "input": 10,
+   "output": 1,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cost_usd": 0.0
+  },
+  "source_map": {
+   "calls": 3,
+   "input": 39583,
+   "output": 13705,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cost_usd": 0.2162
+  },
+  "second_look": {
+   "calls": 6,
+   "input": 62692,
+   "output": 24070,
+   "cache_read": 43495,
+   "cache_write": 8699,
+   "cost_usd": 0.5756
+  }
+ },
+ "calls": [
+  {
+   "step": "canary",
+   "model": "claude-haiku-5-5",
+   "input": 10,
+   "output": 1,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "source_map",
+   "model": "claude-sonnet-5-5",
+   "input": 13372,
+   "output": 3543,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "source_map",
+   "model": "claude-sonnet-5-5",
+   "input": 13653,
+   "output": 7306,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "source_map",
+   "model": "claude-sonnet-5-5",
+   "input": 12558,
+   "output": 2856,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "second_look",
+   "model": "claude-opus-5-5",
+   "input": 1859,
+   "output": 4965,
+   "cache_read": 0,
+   "cache_write": 8699,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "second_look",
+   "model": "claude-opus-5-5",
+   "input": 1763,
+   "output": 3898,
+   "cache_read": 8699,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "second_look",
+   "model": "claude-opus-5-5",
+   "input": 1917,
+   "output": 4081,
+   "cache_read": 8699,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "second_look",
+   "model": "claude-opus-5-5",
+   "input": 1903,
+   "output": 3713,
+   "cache_read": 8699,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "second_look",
+   "model": "claude-opus-5-5",
+   "input": 1960,
+   "output": 4191,
+   "cache_read": 8699,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "second_look",
+   "model": "claude-opus-5-5",
+   "input": 1096,
+   "output": 3222,
+   "cache_read": 8699,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  }
+ ],
+ "cost_usd": 0.79
+}

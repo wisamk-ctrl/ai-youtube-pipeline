@@ -1,0 +1,2790 @@
+[
+ {
+  "n": 1,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 0.0,
+  "end": 7.04,
+  "seconds": 7.04,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "بالإمارات، أداة ذكاء اصطناعي وحدة ممكن يُطبَّق عليها أي واحد من تلات قوانين لحماية البيانات"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai financial district towers at dusk",
+  "start": 7.04,
+  "end": 13.37,
+  "seconds": 6.33,
+  "notes": [
+   "kept from the last render pixabay_31956"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "وأي واحد فيهم؟ بيعتمد على وين شركتك قاعدة: جوّا المنطقة الحرة ولا برّاها"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الإمارات والسعودية: أربعة أنظمة لحماية البيانات",
+  "start": 13.37,
+  "end": 19.22,
+  "seconds": 5.85,
+  "notes": [],
+  "asset": "e0134f69378e9e20328f2a88.mp4",
+  "line": "مكتب المحاماة ستيفنسون هاروود (Stephenson Harwood) بيعدّ أربع أنظمة لحماية البيانات بالإمارات والسعودية"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "3 | أنظمة حماية بيانات في الإمارات وحدها",
+  "start": 19.22,
+  "end": 22.22,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "ad8f633f2162ddc8cc70e27a.mp4",
+  "line": "تلاتة منهم بالإمارات لحالها"
+ },
+ {
+  "n": 5,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 22.22,
+  "end": 32.62,
+  "seconds": 10.4,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي» معكم وسام كيشك صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "سلسلة «الذكاء الاصطناعي في الخليج»",
+  "start": 32.62,
+  "end": 43.71,
+  "seconds": 11.09,
+  "notes": [],
+  "asset": "69ac761572390ed8350eea67.mp4",
+  "line": "هاي الحلقة جزء من سلسلة «الذكاء الاصطناعي بالخليج» حلقات عن مين عم يبني الذكاء الاصطناعي بمنطقتنا وبأي مصاري وشرائح وموديلات وقوانين"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "السلسلة حتى الآن | الذكاء الاصطناعي السيادي | مراكز البيانات | اليوم: القوانين",
+  "start": 43.71,
+  "end": 49.87,
+  "seconds": 6.16,
+  "notes": [
+   "list «السلسلة حتى الآن» (3 items)"
+  ],
+  "asset": "f0837573e86a10fc427ed935.mp4",
+  "line": "حكينا قبل عن الذكاء الاصطناعي السيادي، وعن مراكز البيانات واليوم: القوانين"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "low glide down desert highway into a shimmering mirage",
+  "start": 49.87,
+  "end": 57.03,
+  "seconds": 7.16,
+  "notes": [
+   "our own library clip «low glide down desert highway into a shimmering mirage»"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "روابط الحلقات السابقة تحت بالوصف، وحدة وحدة ومعها رابط حلقاتنا الأسبوعية عن أخبار الذكاء الاصطناعي"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "museum relief model of Arabian Peninsula, Gulf capitals linked by light",
+  "start": 57.03,
+  "end": 63.63,
+  "seconds": 6.6,
+  "notes": [
+   "our own library clip «museum relief model of Arabian Peninsula, Gulf capitals linked by light»"
+  ],
+  "asset": "shot_008_stock.mp4",
+  "line": "بآخر الحلقة، رح يكون عندكم خريطة واضحة لقوانين الذكاء الاصطناعي والبيانات بالخليج"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "للمعلومات فقط، وليست نصيحة قانونية",
+  "start": 63.63,
+  "end": 67.75,
+  "seconds": 4.12,
+  "notes": [],
+  "asset": "4fe26c139217e624a53db453.mp4",
+  "line": "ملاحظة سريعة: هاد الحكي معلومات، مش نصيحة قانونية"
+ },
+ {
+  "n": 11,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "thick open law book on a walnut lectern, lattice sunlight across pages",
+  "start": 67.75,
+  "end": 72.03,
+  "seconds": 4.28,
+  "notes": [
+   "our own library clip «thick open law book on a walnut lectern, lattice sunlight across pages»"
+  ],
+  "asset": "shot_010_stock.mp4",
+  "line": "والقوانين بتتغيّر، والمهم دايماً آخر نسخة منها"
+ },
+ {
+  "n": 12,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الجزء 1 من 7: منطقة واحدة وقوانين كثيرة",
+  "start": 72.03,
+  "end": 75.67,
+  "seconds": 3.64,
+  "notes": [],
+  "asset": "b6740b10e86d7b05e70b91aa.mp4",
+  "line": "الجزء الأول: منطقة وحدة، وقوانين كتير"
+ },
+ {
+  "n": 13,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "personal data files on a computer screen in an office",
+  "start": 75.67,
+  "end": 82.11,
+  "seconds": 6.44,
+  "notes": [
+   "kept from the last render pixabay_136284"
+  ],
+  "asset": "shot_012_stock.mp4",
+  "line": "والنظام هون يعني مجموعة قوانين عن البيانات الشخصية، ومعها جهة رقابية بتطبّقها"
+ },
+ {
+  "n": 14,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai Sheikh Zayed Road skyline",
+  "start": 82.11,
+  "end": 85.91,
+  "seconds": 3.8,
+  "notes": [
+   "kept from the last render pixabay_300130"
+  ],
+  "asset": "shot_013_stock.mp4",
+  "line": "واحد للمينلاند (mainland)، يعني الدولة برّا المناطق الحرة"
+ },
+ {
+  "n": 15,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مركز دبي المالي العالمي (DIFC)",
+  "start": 85.91,
+  "end": 90.27,
+  "seconds": 4.36,
+  "notes": [],
+  "asset": "08790bf1f5435386c3c555ce.mp4",
+  "line": "وواحد لمركز دبي المالي العالمي، أو دي آي إف سي (DIFC)"
+ },
+ {
+  "n": 16,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "سوق أبوظبي العالمي (ADGM)",
+  "start": 90.27,
+  "end": 93.99,
+  "seconds": 3.72,
+  "notes": [],
+  "asset": "d74074be214e72ce7a265b76.mp4",
+  "line": "وواحد لسوق أبوظبي العالمي، أو إيه دي جي إم (ADGM)"
+ },
+ {
+  "n": 17,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "من البر الرئيسي إلى DIFC: نقل عبر الحدود",
+  "start": 93.99,
+  "end": 104.63,
+  "seconds": 10.64,
+  "notes": [],
+  "asset": "0d0f7d4d54748d19ce33fbdc.mp4",
+  "line": "طيب، شو يعني هاد بالعملي؟ إذا نقلت بيانات شخصية من شركة بالمينلاند (mainland) بدبي لشركة جوّا دي آي إف سي، القانون بيعتبرها نقل لبرّا الحدود"
+ },
+ {
+  "n": 18,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai skyline aerial at midday",
+  "start": 104.63,
+  "end": 110.35,
+  "seconds": 5.72,
+  "notes": [
+   "absorbed a 2.3s visual shot",
+   "kept from the last render pixabay_264535"
+  ],
+  "asset": "shot_017_stock.mp4",
+  "line": "بنفس المدينة! وبعد شوي رح نعرف ليش والسعودية هي النظام الرابع"
+ },
+ {
+  "n": 19,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "لكل نظام قانونه وجهته الرقابية",
+  "start": 110.35,
+  "end": 114.15,
+  "seconds": 3.8,
+  "notes": [],
+  "asset": "461cd740f51c4dee8b681467.mp4",
+  "line": "وكل نظام إله قانونه، وإله الجهة الرقابية تبعته"
+ },
+ {
+  "n": 20,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مقاس واحد لا يناسب الجميع",
+  "start": 114.15,
+  "end": 122.35,
+  "seconds": 8.2,
+  "notes": [],
+  "asset": "d28198774cb4bf50f42df09a.mp4",
+  "line": "ومكتب المحاماة إتش إف دبليو (HFW) بيحذّر إنه اللي بيمشي بنفس الطريقة بكل دول الخليج، بيزيد خطر إنه يخالف القانون بوحدة منهم"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "person signing a document with a pen",
+  "start": 122.35,
+  "end": 130.39,
+  "seconds": 8.04,
+  "notes": [
+   "kept from the last render pixabay_215188"
+  ],
+  "asset": "shot_020_stock.mp4",
+  "line": "طيب، وشو الفرق بينهم؟ خلّينا نسأل سؤال بسيط إيمتى بتقدر تستخدم البيانات الشخصية لحدا بدون موافقته؟"
+ },
+ {
+  "n": 22,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "المصلحة المشروعة مسموحة | DIFC | ADGM",
+  "start": 130.39,
+  "end": 140.95,
+  "seconds": 10.56,
+  "notes": [
+   "list «المصلحة المشروعة مسموحة» (2 items)"
+  ],
+  "asset": "966ef689b414ac87bf02b149.mp4",
+  "line": "دي آي إف سي وإيه دي جي إم بيسمحوا بإشي اسمه \"المصلحة المشروعة\" يعني الشركة عندها سبب شغل وجيه، وبتتأكّد إنه ما بيطغى على حقوق الشخص نفسه"
+ },
+ {
+  "n": 23,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "10 استثناءات | البر الرئيسي في الإمارات، دون مصلحة مشروعة",
+  "start": 140.95,
+  "end": 150.87,
+  "seconds": 9.92,
+  "notes": [
+   "absorbed a 2.9s visual shot"
+  ],
+  "asset": "4387ca7666393a105c26054d.mp4",
+  "line": "وحسب ستيفنسون هاروود، المينلاند (mainland) بالإمارات ما فيه هالأساس، فيه بس قائمة من عشر استثناءات والسعودية بتسمح بنسخة ضيّقة منه"
+ },
+ {
+  "n": 24,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "أربعة أنظمة، ثلاثة أجوبة",
+  "start": 150.87,
+  "end": 154.63,
+  "seconds": 3.76,
+  "notes": [],
+  "asset": "48e20ed9df367d0f8afb4977.mp4",
+  "line": "أربع أنظمة، وتلات أجوبة"
+ },
+ {
+  "n": 25,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "قانون ملزم، وقواعد استرشادية",
+  "start": 154.63,
+  "end": 165.63,
+  "seconds": 11.0,
+  "notes": [
+   "card held 11s"
+  ],
+  "asset": "dc75924e08b0940abb1c4038.mp4",
+  "line": "وخلّينا نروح لأهم تقسيمة بموضوع الذكاء الاصطناعي قوانين حماية البيانات ملزمة بس وثائق أخلاقيات الذكاء الاصطناعي اللي رح"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 165.63,
+  "end": 170.55,
+  "seconds": 4.92,
+  "notes": [
+   "after a card: house animation",
+   "house shot; house network animation"
+  ],
+  "asset": "d7dba12e1c6356729ebf562f.mp4",
+  "line": "نشوفها هون أغلبها اختيارية، وكتير بيسمّوها قواعد استرشادية، يعني مش ملزمة"
+ },
+ {
+  "n": 27,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "دي آي إف سي وحده يسمّي الذكاء الاصطناعي",
+  "start": 170.55,
+  "end": 178.27,
+  "seconds": 7.72,
+  "notes": [],
+  "asset": "9b6e745c0ae3d4989d78ca91.mp4",
+  "line": "وحسب نفس المكتب، من هالأربع أنظمة، بس دي آي إف سي عنده قوانين بيانات مكتوبة مخصوص للذكاء الاصطناعي"
+ },
+ {
+  "n": 28,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "neural network animation, glowing nodes",
+  "start": 178.27,
+  "end": 182.39,
+  "seconds": 4.12,
+  "notes": [
+   "kept from the last render pixabay_114158"
+  ],
+  "asset": "shot_027_stock.mp4",
+  "line": "والباقيين بيوصلوا للذكاء الاصطناعي بطريقة غير مباشرة"
+ },
+ {
+  "n": 29,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "الوصول غير المباشر إلى الذكاء الاصطناعي | تقييمات الأثر | قواعد القرارات الآلية",
+  "start": 182.39,
+  "end": 188.75,
+  "seconds": 6.36,
+  "notes": [
+   "list «الوصول غير المباشر إلى الذكاء الاصطناعي» (2 items)"
+  ],
+  "asset": "95dd8b54aebabc5b3c656e61.mp4",
+  "line": "عن طريق تقييمات الأثر للتكنولوجيا الجديدة وقوانين عن القرارات اللي بتاخدها الآلة لحالها"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الكويت: لا قانون واحد لحماية البيانات",
+  "start": 188.75,
+  "end": 200.23,
+  "seconds": 11.48,
+  "notes": [],
+  "asset": "d52e65f63ab8a6b1a21332ff.mp4",
+  "line": "ومش كل دولة عندها قانون عام حسب دليل تشامبرز (Chambers) القانوني لسنة 2026 الكويت ما عندها قانون واحد لحماية البيانات ولا قانون خاص بالذكاء الاصطناعي"
+ },
+ {
+  "n": 31,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "خصوصية البيانات في الكويت | شركات الاتصالات | مزوّدو الإنترنت",
+  "start": 200.23,
+  "end": 206.23,
+  "seconds": 6.0,
+  "notes": [
+   "list «خصوصية البيانات في الكويت» (2 items)"
+  ],
+  "asset": "2ad92e5f52dffe328c8e2f06.mp4",
+  "line": "والتنظيم اللي عندها لخصوصية البيانات بيغطّي شركات الاتصالات ومزوّدين الإنترنت"
+ },
+ {
+  "n": 32,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الجزء 2 من 7: الإمارات: ثلاثة أنظمة",
+  "start": 206.23,
+  "end": 210.39,
+  "seconds": 4.16,
+  "notes": [],
+  "asset": "96802e4ed174c349e174566f.mp4",
+  "line": "الجزء التاني: الإمارات، تلات أنظمة ببلد واحد"
+ },
+ {
+  "n": 33,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Drone over a Gulf corniche at blue hour",
+  "start": 210.39,
+  "end": 216.64,
+  "seconds": 6.25,
+  "notes": [
+   "our own library clip «Drone over a Gulf corniche at blue hour»"
+  ],
+  "asset": "shot_032_stock.mp4",
+  "line": "خلّينا نروح لأنظمة الإمارات التلاتة، ونبلّش بالمينلاند (mainland)، وبقانون لسّا تفاصيله ما طلعت"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "قانون حماية البيانات الشخصية",
+  "start": 216.64,
+  "end": 222.28,
+  "seconds": 5.64,
+  "notes": [],
+  "asset": "0f201c9b468295785abcbe89.mp4",
+  "line": "اسمه القانون الاتحادي لحماية البيانات الشخصية أو بي دي بي إل (PDPL)"
+ },
+ {
+  "n": 35,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "قانون حماية البيانات الإماراتي | صدر: أيلول 2021 | نافذ: كانون الثاني 2022",
+  "start": 222.28,
+  "end": 230.44,
+  "seconds": 8.16,
+  "notes": [
+   "list «قانون حماية البيانات الإماراتي» (2 items)"
+  ],
+  "asset": "22ba562009447cf6d18cd4e5.mp4",
+  "line": "البوابة الرسمية بتقول إنه صدر بأيلول 2021 وصار نافذ بكانون التاني 2022"
+ },
+ {
+  "n": 36,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "اللائحة التنفيذية",
+  "start": 230.44,
+  "end": 233.44,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "f700605a513284a7a5c5ad54.mp4",
+  "line": "بس قانون زي هاد بدّه لائحة تنفيذية"
+ },
+ {
+  "n": 37,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hand tracing lines of text in a thick printed manual",
+  "start": 233.44,
+  "end": 238.12,
+  "seconds": 4.68,
+  "notes": [
+   "kept from the last render pixabay_4878"
+  ],
+  "asset": "shot_036_stock.mp4",
+  "line": "واللائحة هي القواعد المفصّلة عن كيف القانون بيشتغل عالأرض"
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "اللائحة التنفيذية: لم تُنشر بعد",
+  "start": 238.12,
+  "end": 245.72,
+  "seconds": 7.6,
+  "notes": [],
+  "asset": "57484bf66d6676708c3719c0.mp4",
+  "line": "ولحد ستة وعشرين تشرين التاني، سنة 2026، ما كانت منشورة على بوابة التشريعات الرسمية"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "law firm partner reading a legal alert on a tablet",
+  "start": 245.72,
+  "end": 250.8,
+  "seconds": 5.08,
+  "notes": [
+   "kept from the last render pixabay_254922"
+  ],
+  "asset": "shot_038_stock.mp4",
+  "line": "ومكتب المحاماة إيه بي إس بارتنرز (ABS Partners) كمان بيقول إنها \"لسّا ما صدرت\""
+ },
+ {
+  "n": 40,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty Gulf council chamber, mashrabiya sunlight, glowing display wall",
+  "start": 250.8,
+  "end": 255.76,
+  "seconds": 4.96,
+  "notes": [
+   "split: long visual",
+   "our own library clip «empty Gulf council chamber, mashrabiya sunlight, glowing display wall»"
+  ],
+  "asset": "shot_039_stock.mp4",
+  "line": "وقيمة الغرامات إلها قصة لحالها القانون تاركها لقرار من مجلس الوزراء، ولحد"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty Gulf council chamber, mashrabiya sunlight, glowing display wall",
+  "start": 255.76,
+  "end": 260.72,
+  "seconds": 4.96,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_040_stock.mp4",
+  "line": "نفس التاريخ، مصادرنا ما بتبيّن إنه في إشي منشور"
+ },
+ {
+  "n": 42,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الموافقة، إلا إذا وُجد استثناء",
+  "start": 260.72,
+  "end": 268.8,
+  "seconds": 8.08,
+  "notes": [],
+  "asset": "3e22cd0d7430dae74b83cb3b.mp4",
+  "line": "بس القانون نفسه، زي ما هو مكتوب، فيه واجبات من هلّأ أولها موافقة الشخص، إلا إذا في استثناء"
+ },
+ {
+  "n": 43,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "سجلّ للبيانات التي تُعالَج",
+  "start": 268.8,
+  "end": 271.8,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "149db1932a0584cc456eec63.mp4",
+  "line": "وبعدها سجلّ للبيانات اللي بتتعالج"
+ },
+ {
+  "n": 44,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "concrete vault blast door opens onto caged server racks",
+  "start": 271.8,
+  "end": 274.96,
+  "seconds": 3.16,
+  "notes": [
+   "our own library clip «concrete vault blast door opens onto caged server racks»"
+  ],
+  "asset": "shot_043_stock.mp4",
+  "line": "وحماية البيانات، بإجراءات زي التشفير"
+ },
+ {
+  "n": 45,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "IT security team responding at computers",
+  "start": 274.96,
+  "end": 278.68,
+  "seconds": 3.72,
+  "notes": [
+   "kept from the last render pixabay_137251"
+  ],
+  "asset": "shot_044_stock.mp4",
+  "line": "وإذا صار اختراق، الشركة بتبلّغ الجهة الرقابية"
+ },
+ {
+  "n": 46,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مسؤول حماية البيانات (DPO)",
+  "start": 278.68,
+  "end": 285.52,
+  "seconds": 6.84,
+  "notes": [],
+  "asset": "854631198f9c4a270336e50d.mp4",
+  "line": "وبيطلب كمان مسؤول حماية بيانات، يعني الشخص المسؤول عن الالتزام، للمعالجة عالية الخطورة"
+ },
+ {
+  "n": 47,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "person writing a risk assessment on paper",
+  "start": 285.52,
+  "end": 292.04,
+  "seconds": 6.52,
+  "notes": [
+   "kept from the last render pixabay_131992"
+  ],
+  "asset": "shot_046_stock.mp4",
+  "line": "وتقييم أثر، يعني فحص مكتوب للمخاطر، قبل أنواع معيّنة من المعالجة عالية الخطورة"
+ },
+ {
+  "n": 48,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "person reviewing a computer decision on a laptop screen",
+  "start": 292.04,
+  "end": 295.44,
+  "seconds": 3.4,
+  "notes": [
+   "kept from the last render pixabay_42305"
+  ],
+  "asset": "shot_047_stock.mp4",
+  "line": "والناس إلهم حق يعترضوا على القرارات الآلية"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "خارج القانون: بيانات الحكومة",
+  "start": 295.44,
+  "end": 299.2,
+  "seconds": 3.76,
+  "notes": [],
+  "asset": "037f3eb469d21575dcf82e89.mp4",
+  "line": "بس ما بيغطّي كل إشي بيانات الحكومة مش داخلة فيه"
+ },
+ {
+  "n": 50,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hospital corridor with medical staff",
+  "start": 299.2,
+  "end": 304.52,
+  "seconds": 5.32,
+  "notes": [
+   "absorbed a 2.4s visual shot",
+   "split: long visual",
+   "kept from the last render pixabay_144029"
+  ],
+  "asset": "shot_049_stock.mp4",
+  "line": "ومش داخلة كمان بيانات الصحة والبنوك اللي إلها قوانينها، وشركات المناطق الحرة زي اللي بدي"
+ },
+ {
+  "n": 51,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hospital corridor with medical staff",
+  "start": 304.52,
+  "end": 309.84,
+  "seconds": 5.32,
+  "notes": [
+   "split: part 2 of a long visual",
+   "kept from the last render pixabay_144013"
+  ],
+  "asset": "shot_050_stock.mp4",
+  "line": "آي إف سي وإيه دي جي إم طيب، ومين الجهة الرقابية؟"
+ },
+ {
+  "n": 52,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "هيئة الذكاء الاصطناعي والبيانات",
+  "start": 309.84,
+  "end": 317.08,
+  "seconds": 7.24,
+  "notes": [],
+  "asset": "340499be0be4d5e39ffd20f1.mp4",
+  "line": "بحزيران 2026، الإمارات اعتمدت هيئة جديدة اسمها هيئة الذكاء الاصطناعي والبيانات"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "«الجهة الوطنية الوحيدة»",
+  "start": 317.08,
+  "end": 326.16,
+  "seconds": 9.08,
+  "notes": [],
+  "asset": "ae9295fff546144d4694ca12.mp4",
+  "line": "والإعلان سمّاها \"الجهة الوطنية الوحيدة\" للبيانات والذكاء الاصطناعي والحكومة الرقمية، وبتتبع مجلس الوزراء مباشرة"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "تتولّى مهام ثلاث جهات",
+  "start": 326.16,
+  "end": 330.76,
+  "seconds": 4.6,
+  "notes": [],
+  "asset": "5ef3708be75aa44b9e1d7c9e.mp4",
+  "line": "وبتاخد مهام من تلات جهات، منهم مكتب الإمارات للبيانات"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Omar Sultan Al Olama | عمر سلطان العلماء، وزير الدولة للذكاء الاصطناعي",
+  "start": 330.76,
+  "end": 336.64,
+  "seconds": 5.88,
+  "notes": [
+   "photo: File:Omar Sultan Al Olama at the 2023 World Economic Forum (cropped).jpg (CC BY 2.0)"
+  ],
+  "asset": "shot_054_photo.mp4",
+  "line": "وتعيّن لرئاستها معالي عمر سلطان العلماء، وزير الدولة للذكاء الاصطناعي"
+ },
+ {
+  "n": 56,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "من مهامها | اقتراح السياسات والقوانين | وضع معايير للبيانات والذكاء الاصطناعي",
+  "start": 336.64,
+  "end": 342.84,
+  "seconds": 6.2,
+  "notes": [
+   "list «من مهامها» (2 items)"
+  ],
+  "asset": "3d8f9b81bf44838ccfbf8f5e.mp4",
+  "line": "ومن مهامها إنها تقترح سياسات وقوانين، وتحط معايير للبيانات والذكاء الاصطناعي"
+ },
+ {
+  "n": 57,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "ميثاق الإمارات للذكاء الاصطناعي",
+  "start": 342.84,
+  "end": 350.36,
+  "seconds": 7.52,
+  "notes": [],
+  "asset": "5d428a22b7bf2cd64b9b58d4.mp4",
+  "line": "وآخر إشي، وثائق المبادئ ميثاق الإمارات للذكاء الاصطناعي صدر بحزيران 2024"
+ },
+ {
+  "n": 58,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "12 مبدأً، منها | الأمان | التحيّز في الخوارزميات | الخصوصية | الرقابة البشرية",
+  "start": 350.36,
+  "end": 357.52,
+  "seconds": 7.16,
+  "notes": [
+   "list «12 مبدأً، منها» (4 items)"
+  ],
+  "asset": "560555da3e545ff4dce21b3f.mp4",
+  "line": "وفيه اتناعش مبدأ، منهم الأمان، والتحيّز بالخوارزميات والخصوصية، والرقابة البشرية"
+ },
+ {
+  "n": 59,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "8 مبادئ | إرشادات أخلاقيات مكتب الذكاء الاصطناعي، 2022",
+  "start": 357.52,
+  "end": 368.76,
+  "seconds": 11.24,
+  "notes": [],
+  "asset": "5760e942ac04908435fb3580.mp4",
+  "line": "وإرشادات الأخلاقيات تبعت مكتب الذكاء الاصطناعي الإماراتي، من 2022، فيها تمن مبادئ وبتقولها بصراحة: \"الإرشادات غير ملزمة\""
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الجزء 3 من 7: مركز دبي المالي وسوق أبوظبي",
+  "start": 368.76,
+  "end": 372.64,
+  "seconds": 3.88,
+  "notes": [],
+  "asset": "086b5fea10b1fcff10bf7dac.mp4",
+  "line": "الجزء التالت: مركز دبي المالي وسوق أبوظبي"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "gulfmap",
+  "payload": "المناطق الحرة المالية | دبي | أبوظبي",
+  "start": 372.64,
+  "end": 378.92,
+  "seconds": 6.28,
+  "notes": [
+   "Gulf map «المناطق الحرة المالية» (2 places)"
+  ],
+  "asset": "f2500a5b78c5d23c2035e11c.mp4",
+  "line": "طيب، وين القوانين بتسمّي الذكاء الاصطناعي باسمه فعلاً؟ بالمناطق الحرة المالية"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "اللائحة رقم 10 في دي آي إف سي",
+  "start": 378.92,
+  "end": 384.6,
+  "seconds": 5.68,
+  "notes": [],
+  "asset": "c1e20ee182048a44b2571b76.mp4",
+  "line": "اللائحة رقم عشرة تبعت دي آي إف سي صدرت بأيلول 2023"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الأنظمة الذاتية وشبه الذاتية",
+  "start": 384.6,
+  "end": 389.68,
+  "seconds": 5.08,
+  "notes": [],
+  "asset": "327a5c082ccb0efbb80341e0.mp4",
+  "line": "وبتغطّي البيانات الشخصية اللي بتعالجها \"الأنظمة الذاتية وشبه الذاتية\""
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI neural network data animation",
+  "start": 389.68,
+  "end": 392.68,
+  "seconds": 3.0,
+  "notes": [
+   "kept from the last render pixabay_181802"
+  ],
+  "asset": "shot_063_stock.mp4",
+  "line": "يعني بالعربي البسيط: الذكاء الاصطناعي"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "اللائحة رقم 10: تطبيق كامل من كانون الثاني 2026",
+  "start": 392.68,
+  "end": 398.32,
+  "seconds": 5.64,
+  "notes": [],
+  "asset": "08fdbf7833da0059805b9884.mp4",
+  "line": "وحسب ستيفنسون هاروود، صار تطبيقها كامل من كانون التاني 2026"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "ثلاثة أدوار | المزوّد | المشغّل | الجهة المستخدِمة",
+  "start": 398.32,
+  "end": 406.44,
+  "seconds": 8.12,
+  "notes": [
+   "absorbed a 2.3s visual shot",
+   "list «ثلاثة أدوار» (3 items)"
+  ],
+  "asset": "ec1f6cd640cdadfcca7d5713.mp4",
+  "line": "واللائحة بتحدّد تلات أدوار المزوّد هو اللي بيبني النظام أو بيبيعه والمشغّل هو اللي بيشغّله"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الجهة المستخدِمة: توجّهه أو تستفيد منه",
+  "start": 406.44,
+  "end": 409.76,
+  "seconds": 3.32,
+  "notes": [],
+  "asset": "91eb29fa58801cac2fdd5429.mp4",
+  "line": "والجهة المستخدِمة هي اللي بتوجّهه، أو بتستفيد منه"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "إشعار واضح عند أول استخدام",
+  "start": 409.76,
+  "end": 416.41,
+  "seconds": 6.65,
+  "notes": [],
+  "asset": "b8663ba8eb456b45b158b6e5.mp4",
+  "line": "واللائحة بتطلب من الجهة المستخدِمة أو المشغّل إشعار واضح للمستخدم، أول مرة بيستخدم فيها النظام"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "حقوق يشرحها الإشعار | التصحيح | المسح | الاعتراض",
+  "start": 416.41,
+  "end": 423.65,
+  "seconds": 7.24,
+  "notes": [
+   "list «حقوق يشرحها الإشعار» (3 items)"
+  ],
+  "asset": "c8b7860a0ab87f8d8997adc3.mp4",
+  "line": "والإشعار بيشرح كيف نظام الذكاء الاصطناعي بيأثّر على حقوقه: إنه يصحّح، أو يمسح، أو يعترض"
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "endless archive hall, cyan pulses run toward gold",
+  "start": 423.65,
+  "end": 427.41,
+  "seconds": 3.76,
+  "notes": [
+   "our own library clip «endless archive hall, cyan pulses run toward gold»"
+  ],
+  "asset": "shot_069_stock.mp4",
+  "line": "وبتطلب كمان من الشركات سجلّ لعمليات المعالجة"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI model capsules at sealed amber release gate, one held",
+  "start": 427.41,
+  "end": 431.93,
+  "seconds": 4.52,
+  "notes": [
+   "split: long visual",
+   "our own library clip «AI model capsules at sealed amber release gate, one held»"
+  ],
+  "asset": "shot_070_stock.mp4",
+  "line": "بالذكاء الاصطناعي والأنظمة عالية الخطورة ممنوع بيعها تجارياً"
+ },
+ {
+  "n": 72,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI model capsules at sealed amber release gate, one held",
+  "start": 431.93,
+  "end": 436.45,
+  "seconds": 4.52,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_071_stock.mp4",
+  "line": "إلا بعد ما تمرّ بالتدقيق والاعتماد عند الجهة الرقابية"
+ },
+ {
+  "n": 73,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مسؤول الأنظمة الذاتية",
+  "start": 436.45,
+  "end": 443.53,
+  "seconds": 7.08,
+  "notes": [],
+  "asset": "7b81bfad7952ae47a3e7e0bf.mp4",
+  "line": "وإذا المعالجة عالية الخطورة، لازم يكون في كمان \"مسؤول أنظمة ذاتية\"، ودوره قريب من دور مسؤول"
+ },
+ {
+  "n": 74,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "CMM probe checks a row of machined parts; one stopped",
+  "start": 443.53,
+  "end": 449.19,
+  "seconds": 5.66,
+  "notes": [
+   "split: long visual",
+   "our own library clip «CMM probe checks a row of machined parts; one stopped»"
+  ],
+  "asset": "shot_073_stock.mp4",
+  "line": "حماية البيانات والجهة الرقابية عم بتفحص فعلاً"
+ },
+ {
+  "n": 75,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "CMM probe checks a row of machined parts; one stopped",
+  "start": 449.19,
+  "end": 454.85,
+  "seconds": 5.66,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_074_stock.mp4",
+  "line": "ستيفنسون هاروود بيوصف مراجعة صارت تحت اللائحة رقم عشرة، سنة 2025"
+ },
+ {
+  "n": 76,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "601 تقييماً | مراجعة اللائحة 10، 2025",
+  "start": 454.85,
+  "end": 460.17,
+  "seconds": 5.32,
+  "notes": [],
+  "asset": "369e9b753edf7f379940a4d3.mp4",
+  "line": "وبهالمراجعة، الجهة الرقابية بعتت للشركات ستمية وواحد تقييم"
+ },
+ {
+  "n": 77,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "judge gavel on a desk",
+  "start": 460.17,
+  "end": 467.21,
+  "seconds": 7.04,
+  "notes": [
+   "kept from the last render pixabay_1985"
+  ],
+  "asset": "shot_076_stock.mp4",
+  "line": "وهالمراجعة جزء من صورة أكبر نفس المكتب بيتابع فحوصات البيانات الأوسع بدي آي إف سي"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "تقييم حسب الموضوع: موضوع واحد، شركات كثيرة",
+  "start": 467.21,
+  "end": 474.69,
+  "seconds": 7.48,
+  "notes": [],
+  "asset": "fadaa41c90d392eb69826824.mp4",
+  "line": "وفي كمان \"تقييم حسب الموضوع\": يعني مجموعة أسئلة عن موضوع واحد، بتنبعت لشركات كتير مرة وحدة"
+ },
+ {
+  "n": 79,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "أكثر من 300 + 300 | تفتيشات وتقييمات موضوعية في DIFC، 2024",
+  "start": 474.69,
+  "end": 483.89,
+  "seconds": 9.2,
+  "notes": [],
+  "asset": "01508f3b42ecda1e4dd72757.mp4",
+  "line": "سنة 2024، دي آي إف سي عمل أكتر من تلتمية تفتيش ومعهم أكتر من تلتمية تقييم موضوعي"
+ },
+ {
+  "n": 80,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "حوالي 1,300 | تفتيشات وتقييمات في DIFC، 2025",
+  "start": 483.89,
+  "end": 488.93,
+  "seconds": 5.04,
+  "notes": [],
+  "asset": "486fe5f11194bb82fce870ca.mp4",
+  "line": "وسنة 2025، المجموع طلع لحوالي ألف وتلتمية"
+ },
+ {
+  "n": 81,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "تضاعف تقريباً في سنة",
+  "start": 488.93,
+  "end": 492.17,
+  "seconds": 3.24,
+  "notes": [],
+  "asset": "6853fbab961edc1412d0a426.mp4",
+  "line": "يعني بسنة وحدة، الفحص تقريباً تضاعف"
+ },
+ {
+  "n": 82,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "28 مليون دولار أمريكي | سقف الغرامة في ADGM",
+  "start": 492.17,
+  "end": 498.29,
+  "seconds": 6.12,
+  "notes": [],
+  "asset": "c27416a9d605179e1692fec0.mp4",
+  "line": "وجنبه بأبوظبي، إيه دي جي إم سقف الغرامة عنده تمانية وعشرين مليون دولار أمريكي"
+ },
+ {
+  "n": 83,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "20,000 دولار | غرامة ADGM، أيار 2024",
+  "start": 498.29,
+  "end": 505.57,
+  "seconds": 7.28,
+  "notes": [],
+  "asset": "d3c9d1a49355c19779f5f06b.mp4",
+  "line": "ونفس المكتب بيعدّ غرامة وحدة منشورة لحد هلّأ عشرين ألف دولار، بأيار 2024"
+ },
+ {
+  "n": 84,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "ADGM: إجراءان منشوران | غرامة، أيار 2024 | توجيه، حزيران 2023",
+  "start": 505.57,
+  "end": 513.61,
+  "seconds": 8.04,
+  "notes": [
+   "list «ADGM: إجراءان منشوران» (2 items)"
+  ],
+  "asset": "27ecd822740b4e5e3a5c2ffb.mp4",
+  "line": "وغير هالغرامة، ما انتشر إلا إجراء واحد: توجيه يعني أمر رسمي بتصليح إشي، بحزيران 2023، عن"
+ },
+ {
+  "n": 85,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "21 يوماً | ADGM: إشعار قبل الغرامة",
+  "start": 513.61,
+  "end": 523.33,
+  "seconds": 9.72,
+  "notes": [],
+  "asset": "025259a636e1f8bbe1bd13a2.mp4",
+  "line": "حماية البيانات وقبل أي غرامة، إيه دي جي إم مطلوب منه يبعت إشعار مسبق إنه ناوي يغرّم، ويعطي واحد وعشرين يوم عالأقل للرد"
+ },
+ {
+  "n": 86,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "team assessing a new technology in a meeting room",
+  "start": 523.33,
+  "end": 529.69,
+  "seconds": 6.36,
+  "notes": [
+   "kept from the last render pixabay_137258"
+  ],
+  "asset": "shot_085_stock.mp4",
+  "line": "وعن الذكاء الاصطناعي، إرشادات إيه دي جي إم بتسمّيه تكنولوجيا جديدة بدها تقييم أثر"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "ADGM: بنود عقود نموذجية",
+  "start": 529.69,
+  "end": 534.93,
+  "seconds": 5.24,
+  "notes": [],
+  "asset": "0dc3cf0e6cc7811bf51b1b1c.mp4",
+  "line": "وإيه دي جي إم بينشر بنود عقود نموذجية خاصة فيه لنقل البيانات"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data flowing through fibre optic cables between cities",
+  "start": 534.93,
+  "end": 541.37,
+  "seconds": 6.44,
+  "notes": [
+   "kept from the last render pixabay_121741"
+  ],
+  "asset": "shot_087_stock.mp4",
+  "line": "وهلّأ نرجع للمثال اللي بلّشنا فيه، ونشوف القاعدة اللي وراه: نقل البيانات لبرّا الحدود"
+ },
+ {
+  "n": 89,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "بيانات معها جواز سفر",
+  "start": 541.37,
+  "end": 545.01,
+  "seconds": 3.64,
+  "notes": [],
+  "asset": "6e50889cd73ca6f63bbbf8f2.mp4",
+  "line": "تخيّلوا البيانات الشخصية مسافر معه جواز سفر"
+ },
+ {
+  "n": 90,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "قائمة الحماية الكافية",
+  "start": 545.01,
+  "end": 552.77,
+  "seconds": 7.76,
+  "notes": [],
+  "asset": "cca483f8bcbd0e8145662d68.mp4",
+  "line": "في أماكن بتدخلها بدون فيزا وهاي \"قائمة الحماية الكافية\"، يعني أماكن الجهة الرقابية واثقة فيها"
+ },
+ {
+  "n": 91,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "signed contract on walnut desk, gold foil seal, black pen",
+  "start": 552.77,
+  "end": 556.73,
+  "seconds": 3.96,
+  "notes": [
+   "our own library clip «signed contract on walnut desk, gold foil seal, black pen»"
+  ],
+  "asset": "shot_090_stock.mp4",
+  "line": "وأي مكان تاني بدّه فيزا، يعني عقد أو ضمانة"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "حماية كافية متبادلة، كانون الثاني 2026 | مركز قطر للمال | ADGM | DIFC",
+  "start": 556.73,
+  "end": 565.81,
+  "seconds": 9.08,
+  "notes": [
+   "list «حماية كافية متبادلة، كانون الثاني 2026» (3 items)"
+  ],
+  "asset": "1aae25001f930db6e4bad52e.mp4",
+  "line": "بكانون التاني 2026، مركز قطر للمال وإيه دي جي إم ودي آي إف سي حطّوا بعض على قوايم الحماية الكافية تبعتهم"
+ },
+ {
+  "n": 93,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مركز قطر للمال: له قوانين بيانات خاصة به",
+  "start": 565.81,
+  "end": 574.25,
+  "seconds": 8.44,
+  "notes": [],
+  "asset": "5fc157ae66b52f0d968e692a.mp4",
+  "line": "ومركز قطر للمال إله قوانين بيانات خاصة فيه منفصلة عن القانون الوطني بقطر، متل دي آي إف سي وإيه دي جي إم بالإمارات"
+ },
+ {
+  "n": 94,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مركز قطر للمال: كل مركز أضاف الآخرين بعد تقييم",
+  "start": 574.25,
+  "end": 579.73,
+  "seconds": 5.48,
+  "notes": [],
+  "asset": "f8891d85747e03f72a02a498.mp4",
+  "line": "وحسب مركز قطر للمال نفسه، كل مركز ضاف التانيين بعد عملية تقييم"
+ },
+ {
+  "n": 95,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "دانيال باترسون، مفوّض حماية البيانات في مركز قطر للمال",
+  "start": 579.73,
+  "end": 590.49,
+  "seconds": 10.76,
+  "notes": [],
+  "asset": "c6d4c413c46b13b10ce074fb.mp4",
+  "line": "ومفوّض حماية البيانات بالمركز، دانيال باترسون (Daniel Patterson) قال إنها \"بتخفّف عبء الالتزام وكلفته، وبتحافظ على حقوق قوية، وعلى المساءلة وتطبيق القانون\""
+ },
+ {
+  "n": 96,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "من مركز إلى مركز: بدون ضمانات إضافية",
+  "start": 590.49,
+  "end": 597.85,
+  "seconds": 7.36,
+  "notes": [],
+  "asset": "b3e336af742673e76f9aa483.mp4",
+  "line": "بالعملي، شركة بمركز منهم بتقدر تبعت بيانات شخصية لشركة بمركز تاني، بدون ضمانات زيادة زي عقد نقل"
+ },
+ {
+  "n": 97,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "خارج قائمتي DIFC وADGM | البر الرئيسي في الإمارات | السعودية",
+  "start": 597.85,
+  "end": 604.34,
+  "seconds": 6.49,
+  "notes": [
+   "list «خارج قائمتي DIFC وADGM» (2 items)"
+  ],
+  "asset": "a9147c8a407d5b155f8bf49c.mp4",
+  "line": "بس لا قائمة دي آي إف سي ولا قائمة إيه دي جي إم فيها البر الرئيسي بالإمارات، أو السعودية"
+ },
+ {
+  "n": 98,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 604.34,
+  "end": 610.94,
+  "seconds": 6.6,
+  "notes": [
+   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
+  ],
+  "asset": "shot_097_stock.mp4",
+  "line": "فتخيّلوا شركة بدي آي إف سي بتبعت ملف زبون لشركة من نفس المجموعة، بالمينلاند (mainland) بدبي"
+ },
+ {
+  "n": 99,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "نفس الشركة. نفس المدينة. والملف يحتاج فيزا.",
+  "start": 610.94,
+  "end": 616.3,
+  "seconds": 5.36,
+  "notes": [],
+  "asset": "ec703b0c9406742f729d5d54.mp4",
+  "line": "نفس الشركة، ونفس المدينة، والملف لسّا بدّه فيزا غريبة، صح؟"
+ },
+ {
+  "n": 100,
+  "mode": "visual",
+  "kind": "gulfmap",
+  "payload": "شركة شقيقة في الرياض | دبي → الرياض",
+  "start": 616.3,
+  "end": 622.3,
+  "seconds": 6.0,
+  "notes": [
+   "Gulf map «شركة شقيقة في الرياض» (2 places)"
+  ],
+  "asset": "13c0657b63c3c5dde29b88cd.mp4",
+  "line": "ونفس الإشي لو الشركة التانية من المجموعة بالرياض يعني هالقوايم بتعمل ممرّ بين تلات مراكز مالية"
+ },
+ {
+  "n": 101,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "ممرّ، لا الخريطة كلها",
+  "start": 622.3,
+  "end": 627.62,
+  "seconds": 5.32,
+  "notes": [],
+  "asset": "831e2f523a75b77159de06ae.mp4",
+  "line": "بس ما بيوصل للمينلاند (mainland)، ولا لباقي الدول اللي حواليهم"
+ },
+ {
+  "n": 102,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "البر الرئيسي: قواعد النقل مكتوبة في القانون",
+  "start": 627.62,
+  "end": 631.26,
+  "seconds": 3.64,
+  "notes": [],
+  "asset": "6b976c2c360816cfae42d73f.mp4",
+  "line": "والمينلاند (mainland) بالإمارات كتب قواعد الفيزا بالقانون"
+ },
+ {
+  "n": 103,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blank contract template on a desk with a pen",
+  "start": 631.26,
+  "end": 636.42,
+  "seconds": 5.16,
+  "notes": [
+   "kept from the last render pixabay_131990"
+  ],
+  "asset": "shot_102_stock.mp4",
+  "line": "بس لحد هلّأ ما نشر قائمة بدون فيزا، ولا بنود عقود نموذجية"
+ },
+ {
+  "n": 104,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الجزء 4 من 7: السعودية وباقي الخليج",
+  "start": 636.42,
+  "end": 639.74,
+  "seconds": 3.32,
+  "notes": [],
+  "asset": "034a6511538f4639de62f700.mp4",
+  "line": "الجزء الرابع: السعودية وباقي الخليج"
+ },
+ {
+  "n": 105,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "السعودية: التطبيق جارٍ",
+  "start": 639.74,
+  "end": 644.46,
+  "seconds": 4.72,
+  "notes": [],
+  "asset": "b8fa69c21376d03544a28123.mp4",
+  "line": "طيب، والسعودية؟ هناك تطبيق القانون أصلاً ماشي"
+ },
+ {
+  "n": 106,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "نظام حماية البيانات الشخصية السعودي",
+  "start": 644.46,
+  "end": 649.86,
+  "seconds": 5.4,
+  "notes": [],
+  "asset": "04096da8701fa539ea4ca625.mp4",
+  "line": "نظام حماية البيانات الشخصية السعودي صار نافذ بأيلول 2023"
+ },
+ {
+  "n": 107,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business team working on compliance in an office",
+  "start": 649.86,
+  "end": 655.02,
+  "seconds": 5.16,
+  "notes": [
+   "kept from the last render pixabay_92480"
+  ],
+  "asset": "shot_106_stock.mp4",
+  "line": "والشركات، بالعموم، كان قدّامها لأيلول 2024 عشان تلتزم"
+ },
+ {
+  "n": 108,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الجهة الرقابية: سدايا",
+  "start": 655.02,
+  "end": 659.66,
+  "seconds": 4.64,
+  "notes": [],
+  "asset": "0308efd62427c0be79bad51e.mp4",
+  "line": "والجهة الرقابية هي سدايا (SDAIA)، الهيئة السعودية"
+ },
+ {
+  "n": 109,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "النظام يطال شركات خارج المملكة",
+  "start": 659.66,
+  "end": 668.94,
+  "seconds": 9.28,
+  "notes": [],
+  "asset": "aceb5c8be9cce4ae500fe9a8.mp4",
+  "line": "للبيانات والذكاء الاصطناعي والنظام بيوصل كمان لشركات برّا المملكة، إذا بتعالج بيانات ناس عايشين بالمملكة العربية السعودية"
+ },
+ {
+  "n": 110,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "72 ساعة | مهلة التبليغ عن الاختراق، النظام السعودي",
+  "start": 668.94,
+  "end": 673.38,
+  "seconds": 4.44,
+  "notes": [],
+  "asset": "e4a981a52f244125c1059b45.mp4",
+  "line": "والنظام بيطلب يوصل خبر الاختراق لسدايا خلال"
+ },
+ {
+  "n": 111,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "5 ملايين ريال | أعلى غرامة على المخالفة، النظام السعودي",
+  "start": 673.38,
+  "end": 681.98,
+  "seconds": 8.6,
+  "notes": [],
+  "asset": "b89493bdc173663c25c3b45e.mp4",
+  "line": "اتنين وسبعين ساعة والغرامة بتوصل لخمس ملايين ريال عالمخالفة الوحدة وممكن تتضاعف إذا المخالفة تكرّرت"
+ },
+ {
+  "n": 112,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "48 قراراً | إجراءات سدايا ضد المخالفين، 2025",
+  "start": 681.98,
+  "end": 687.22,
+  "seconds": 5.24,
+  "notes": [],
+  "asset": "241f8b2f676f90728c2e38a1.mp4",
+  "line": "والنظام عم بيتطبّق فعلاً الهيئة بتقول إنها طلّعت تمانية وأربعين قرار"
+ },
+ {
+  "n": 113,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "5 أيام | للرد على مخالفة منسوبة",
+  "start": 687.22,
+  "end": 695.02,
+  "seconds": 7.8,
+  "notes": [],
+  "asset": "2e1f7f54c66b7ee8cd311292.mp4",
+  "line": "ضد مخالفين، سنة 2025 والشركة معها خمس أيام ترد على المخالفة اللي انحسبت عليها"
+ },
+ {
+  "n": 114,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "ثلاث طرق للعدّ | DIFC: تفتيشات واستبيانات | ADGM: إجراءات منشورة | سدايا: قرارات",
+  "start": 695.02,
+  "end": 701.02,
+  "seconds": 6.0,
+  "notes": [
+   "list «ثلاث طرق للعدّ» (3 items)"
+  ],
+  "asset": "8d461b0d0e8ee482b26a1f86.mp4",
+  "line": "ولاحظوا إنه كل جهة رقابية بتعدّ شغلها بطريقة غير دي آي إف سي بيعدّ التفتيشات والاستبيانات"
+ },
+ {
+  "n": 115,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "ثلاث جهات رقابية | DIFC: تفتيشات واستبيانات | ADGM: إجراءان منشوران | سدايا: قرارات ضد المخالفين",
+  "start": 701.02,
+  "end": 709.02,
+  "seconds": 8.0,
+  "notes": [
+   "list «ثلاث جهات رقابية» (3 items)"
+  ],
+  "asset": "b57be3e68620212f20413261.mp4",
+  "line": "وإيه دي جي إم نشر إجراءين وسدايا بتعدّ القرارات ضد المخالفين"
+ },
+ {
+  "n": 116,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cased gold chips at control gate, cyan lanes open, orange lane shuttered",
+  "start": 709.02,
+  "end": 715.66,
+  "seconds": 6.64,
+  "notes": [
+   "our own library clip «cased gold chips at control gate, cyan lanes open, orange lane shuttered»"
+  ],
+  "asset": "shot_115_stock.mp4",
+  "line": "ولا واحد من هالأرقام بيعطي الصورة كاملة بس كل واحد فيهم بيبيّن جهة رقابية عم بتفحص"
+ },
+ {
+  "n": 117,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "لماذا تسافر البيانات؟",
+  "start": 715.66,
+  "end": 721.34,
+  "seconds": 5.68,
+  "notes": [],
+  "asset": "da2ab7de87af197b9ad3bb37.mp4",
+  "line": "نرجع لجواز السفر تبعنا السعودية كمان بتسأل: ليش المسافر مسافر؟"
+ },
+ {
+  "n": 118,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "لأهداف محدّدة فقط. وليس ضد الأمن الوطني.",
+  "start": 721.34,
+  "end": 727.54,
+  "seconds": 6.2,
+  "notes": [],
+  "asset": "0e0b60146ff70e504187a829.mp4",
+  "line": "البيانات ما بتطلع إلا لأهداف محدّدة بالقائمة وما بتطلع أبداً إذا ضد الأمن الوطني"
+ },
+ {
+  "n": 119,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineer setting up encrypted network connections",
+  "start": 727.54,
+  "end": 733.58,
+  "seconds": 6.04,
+  "notes": [
+   "kept from the last render pixabay_201735"
+  ],
+  "asset": "shot_118_stock.mp4",
+  "line": "ولأنه لحد هلّأ ما في قائمة حماية كافية منشورة كل نقل حالياً بدّه ضمانة"
+ },
+ {
+  "n": 120,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "bc082f297a",
+  "start": 733.58,
+  "end": 740.26,
+  "seconds": 6.68,
+  "notes": [],
+  "asset": "1a270bf76f5bbaf250d4841a.mp4",
+  "line": "وعن الذكاء الاصطناعي، سدايا نشرت مبادئ أخلاقيات سنة 2023"
+ },
+ {
+  "n": 121,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "أربعة مستويات خطورة",
+  "start": 740.26,
+  "end": 746.18,
+  "seconds": 5.92,
+  "notes": [],
+  "asset": "da88acffeda8212cd564f331.mp4",
+  "line": "وفيها سبع مبادئ وكمان بتقسّم الذكاء الاصطناعي لأربع مستويات خطورة"
+ },
+ {
+  "n": 122,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "خطورة غير مقبولة: ممنوع | التصنيف الاجتماعي | استغلال الأطفال",
+  "start": 746.18,
+  "end": 752.78,
+  "seconds": 6.6,
+  "notes": [
+   "list «خطورة غير مقبولة: ممنوع» (2 items)"
+  ],
+  "asset": "f8532f3d63dee6dc676f5028.mp4",
+  "line": "أعلى مستوى، الخطورة غير المقبولة، فيه تقييم الناس بنقاط حسب سلوكهم، واستغلال الأطفال"
+ },
+ {
+  "n": 123,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الخطورة العالية: تقييمات مطابقة قبل التشغيل وبعده",
+  "start": 752.78,
+  "end": 763.66,
+  "seconds": 10.88,
+  "notes": [],
+  "asset": "d222951118f4d823951f337f.mp4",
+  "line": "وهدول \"غير مسموح فيهم\" وحسب المبادئ، الأنظمة عالية الخطورة المفروض تمرق بتقييمات مطابقة، يعني فحوصات رسمية، قبل التشغيل وبعده"
+ },
+ {
+  "n": 124,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "تشرين الأول 2026: سدايا تستشير حول تعديلات",
+  "start": 763.66,
+  "end": 775.66,
+  "seconds": 12.0,
+  "notes": [],
+  "asset": "9b6648260732780cb9536e20.mp4",
+  "line": "والقوانين ما بتوقف بتشرين الأول 2026، سدايا أخدت آراء الناس على تعديلات، لو مشيت، بتصير اختراقات أكتر لازم ينبلّغ عنها"
+ },
+ {
+  "n": 125,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مسودة التعديلات: النص النهائي لم يصدر بعد",
+  "start": 775.66,
+  "end": 786.66,
+  "seconds": 11.0,
+  "notes": [
+   "card held 11s"
+  ],
+  "asset": "8e9dd231844b835133a1e9bd.mp4",
+  "line": "والاستشارة سكّرت بخمسة تشرين التاني، سنة 2026 ولحد آخر تشرين التاني، ستيفنسون هاروود بيقول إنه الصيغة النهائية لسّا ما طلعت"
+ },
+ {
+  "n": 126,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 786.66,
+  "end": 791.06,
+  "seconds": 4.4,
+  "notes": [
+   "after a card: house animation",
+   "house shot; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "d7dba12e1c6356729ebf562f.mp4",
+  "line": "واقتراح منهم بيشيل إشي المحامين بيسمّوه شرط الضرر"
+ },
+ {
+  "n": 127,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شرط الضرر: التبليغ فقط عن الاختراق المؤذي",
+  "start": 791.06,
+  "end": 799.59,
+  "seconds": 8.53,
+  "notes": [],
+  "asset": "b2a2bc7953df2d182303a073.mp4",
+  "line": "وشرط الضرر يعني إنه الاختراق بيتبلّغ عنه بس إذا ممكن يسبّب ضرر وإذا انشال، بتوصل حوادث أكتر لسدايا"
+ },
+ {
+  "n": 128,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "00e2a01e03",
+  "start": 799.59,
+  "end": 806.35,
+  "seconds": 6.76,
+  "notes": [],
+  "asset": "61ceb3fedbf796de96486191.mp4",
+  "line": "والهيئة نشرت كمان إرشادات عن الذكاء الاصطناعي التوليدي، يعني النوع اللي بيكتب نصوص أو بيعمل صور"
+ },
+ {
+  "n": 129,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "لمن الإرشادات؟ | الشركات | الجمعيات غير الربحية | الأفراد",
+  "start": 806.35,
+  "end": 813.99,
+  "seconds": 7.64,
+  "notes": [
+   "list «لمن الإرشادات؟» (3 items)"
+  ],
+  "asset": "a557a8f96942d7b3ba37cb35.mp4",
+  "line": "وهي موجّهة للشركات والجمعيات غير الربحية والأفراد وفيها خطوات عشان يتجنّبوا مشاكل حقوق النشر"
+ },
+ {
+  "n": 130,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "2f50d77aa2",
+  "start": 813.99,
+  "end": 819.71,
+  "seconds": 5.72,
+  "notes": [],
+  "asset": "f810a9783c0e548488b1a74f.mp4",
+  "line": "وبأيار 2026، الهيئة نفسها طلّعت إرشادات للتزييف العميق"
+ },
+ {
+  "n": 131,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "concentric voice waveform rings flowing into a glass AI core",
+  "start": 819.71,
+  "end": 824.47,
+  "seconds": 4.76,
+  "notes": [
+   "split: long visual",
+   "our own library clip «concentric voice waveform rings flowing into a glass AI core»"
+  ],
+  "asset": "shot_130_stock.mp4",
+  "line": "والتزييف العميق هو محتوى متلاعب فيه بالتعلّم"
+ },
+ {
+  "n": 132,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "concentric voice waveform rings flowing into a glass AI core",
+  "start": 824.47,
+  "end": 829.23,
+  "seconds": 4.76,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_131_stock.mp4",
+  "line": "العميق، وهو نوع من الذكاء الاصطناعي يعني وجه مزيّف، أو صوت منسوخ"
+ },
+ {
+  "n": 133,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "تحذير: أصوات ووجوه مزيّفة",
+  "start": 829.23,
+  "end": 836.47,
+  "seconds": 7.24,
+  "notes": [],
+  "asset": "994d496e28db2c6ed9e08fc7.mp4",
+  "line": "والإرشادات بتحذّر من الاحتيال المالي، ومن أصوات ووجوه مزيّفة بتنستخدم عشان تعدّي فحوصات الأمان"
+ },
+ {
+  "n": 134,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "ما تطلبه الإرشادات | موافقة صريحة | حماية البيانات الشخصية | علامات مائية رقمية | التحقّق من المصدر",
+  "start": 836.47,
+  "end": 846.27,
+  "seconds": 9.8,
+  "notes": [
+   "list «ما تطلبه الإرشادات» (4 items)"
+  ],
+  "asset": "8e938080a7fb1520cd790f30.mp4",
+  "line": "وبتطلب من المطوّرين وصنّاع المحتوى ياخدوا موافقة صريحة، ويحموا البيانات الشخصية، ويستخدموا علامات مائية رقمية، ويتأكّدوا من المصدر"
+ },
+ {
+  "n": 135,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "سفارات البيانات",
+  "start": 846.27,
+  "end": 849.55,
+  "seconds": 3.28,
+  "notes": [],
+  "asset": "3d56d8ef9ab3b8b35614ffc2.mp4",
+  "line": "وبعدين في فكرة بتشبه الدبلوماسية"
+ },
+ {
+  "n": 136,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "نيسان 2025: مسودة نظام مراكز الذكاء الاصطناعي العالمية",
+  "start": 849.55,
+  "end": 859.67,
+  "seconds": 10.12,
+  "notes": [],
+  "asset": "873f8bcb69ac906b8512a7d2.mp4",
+  "line": "سفارات البيانات بنيسان 2025، هيئة الاتصالات والفضاء والتقنية بالسعودية نشرت مسودة نظام اسمه نظام مراكز الذكاء"
+ },
+ {
+  "n": 137,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "world map with network connection lines",
+  "start": 859.67,
+  "end": 868.31,
+  "seconds": 8.64,
+  "notes": [
+   "kept from the last render pixabay_360490"
+  ],
+  "asset": "shot_136_stock.mp4",
+  "line": "الاصطناعي العالمية والمسودة بتقترح داتا سنترز بالسعودية، فيها بيانات أجنبية ماشية تحت قانون دولة أجنبية"
+ },
+ {
+  "n": 138,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "السفارة: في بلد، وبقوانين بلد آخر",
+  "start": 868.31,
+  "end": 873.31,
+  "seconds": 5.0,
+  "notes": [],
+  "asset": "bb27a45ce93c595c18028f08.mp4",
+  "line": "فكّروا بالسفارة: بناية بدولة، ماشية بقوانين دولة تانية"
+ },
+ {
+  "n": 139,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "ثلاثة أنواع من المراكز | خاص | ممتد | افتراضي",
+  "start": 873.31,
+  "end": 879.31,
+  "seconds": 6.0,
+  "notes": [
+   "list «ثلاثة أنواع من المراكز» (3 items)"
+  ],
+  "asset": "18a14229d90c0ab79089610b.mp4",
+  "line": "والمسودة بتسمّي تلات أنواع من المراكز: خاص وممتد، وافتراضي"
+ },
+ {
+  "n": 140,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مسودة فقط: مجلس الوزراء يستطيع إنهاء الترتيب",
+  "start": 879.31,
+  "end": 885.27,
+  "seconds": 5.96,
+  "notes": [],
+  "asset": "ce8365df30a7f908736dc54d.mp4",
+  "line": "وبتعطي مجلس الوزراء، لو انعتمدت، حق ينهي هيك ترتيب، عشان يحمي الأمن الوطني والسيادة"
+ },
+ {
+  "n": 141,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مسودة نظام، نيسان 2025",
+  "start": 885.27,
+  "end": 894.15,
+  "seconds": 8.88,
+  "notes": [],
+  "asset": "45ff9d1a37534bff08459b85.mp4",
+  "line": "وتذكّروا، هاي مسودة الاستشارة عليها ضلّت لأيار 2025، ومصادرنا بتبيّن بس الاقتراح، مش قانون"
+ },
+ {
+  "n": 142,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "باقي الخليج | قطر | عُمان | البحرين | الكويت",
+  "start": 894.15,
+  "end": 900.31,
+  "seconds": 6.16,
+  "notes": [
+   "absorbed a 2.7s visual shot",
+   "list «باقي الخليج» (4 items)"
+  ],
+  "asset": "ea22ab53bf2bd9ee791004ef.mp4",
+  "line": "خلّينا نكمّل الخريطة بباقي الخليج، بجولة وحدة ونبلّش بقطر، لأنها كانت الأولى"
+ },
+ {
+  "n": 143,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "قطر: أول قانون بيانات عام، 2016",
+  "start": 900.31,
+  "end": 909.55,
+  "seconds": 9.24,
+  "notes": [],
+  "asset": "5071a8204dbeaaaf3c196643.mp4",
+  "line": "حسب مكتب المحاماة الدولي دي إل إيه بايبر (DLA Piper) قانون 2016 خلّى قطر أول دولة خليجية عندها قانون عام لحماية البيانات"
+ },
+ {
+  "n": 144,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "72 ساعة | قطر: للتبليغ عن اختراق قد يسبّب ضرراً",
+  "start": 909.55,
+  "end": 915.83,
+  "seconds": 6.28,
+  "notes": [],
+  "asset": "93b59cd2a05fed357c4ace37.mp4",
+  "line": "والاختراقات اللي ممكن تسبّب ضرر، القانون بيطلب التبليغ عنها خلال اتنين وسبعين ساعة"
+ },
+ {
+  "n": 145,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "قطر: البيانات الحساسة تحتاج إلى ترخيص",
+  "start": 915.83,
+  "end": 924.51,
+  "seconds": 8.68,
+  "notes": [],
+  "asset": "711e5ba9157c0f1694f51607.mp4",
+  "line": "ونفس المكتب بيقول كمان إنه البيانات الشخصية الحساسة ما بتتعالج بدون ترخيص من الجهة الوطنية المسؤولة عن الأمن السيبراني"
+ },
+ {
+  "n": 146,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "حتى 5 ملايين ريال | غرامات قانون البيانات القطري، حسب DLA Piper",
+  "start": 924.51,
+  "end": 928.47,
+  "seconds": 3.96,
+  "notes": [],
+  "asset": "4e44cd442c73286c8c653b7a.mp4",
+  "line": "والمكتب بيحط الغرامات لحد خمس ملايين ريال"
+ },
+ {
+  "n": 147,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "عُمان: المرسوم السلطاني 6/2022",
+  "start": 928.47,
+  "end": 939.47,
+  "seconds": 11.0,
+  "notes": [
+   "card held 11s"
+  ],
+  "asset": "a0b503e976dda07688af7617.mp4",
+  "line": "قانون سلطنة عُمان هو المرسوم السلطاني رقم ستة، لسنة 2022 وصار نافذ بشباط 2023"
+ },
+ {
+  "n": 148,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 939.47,
+  "end": 943.11,
+  "seconds": 3.64,
+  "notes": [
+   "after a card: house animation",
+   "house shot; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "d7dba12e1c6356729ebf562f.mp4",
+  "line": "ولائحته التنفيذية إجت بعده، بشباط 2024"
+ },
+ {
+  "n": 149,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "lantern-lit dhows moored before a Gulf skyline at night",
+  "start": 943.11,
+  "end": 950.99,
+  "seconds": 7.88,
+  "notes": [
+   "our own library clip «lantern-lit dhows moored before a Gulf skyline at night»"
+  ],
+  "asset": "shot_148_stock.mp4",
+  "line": "وحسب إتش إف دبليو، الناس بعُمان، بالعموم، مطلوب منهم يعطوا موافقة صريحة قبل ما بياناتهم تطلع برّا البلد"
+ },
+ {
+  "n": 150,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "قانون البيانات في البحرين | القانون رقم 30 لسنة 2018 | نافذ منذ آب 2019",
+  "start": 950.99,
+  "end": 959.71,
+  "seconds": 8.72,
+  "notes": [
+   "list «قانون البيانات في البحرين» (2 items)"
+  ],
+  "asset": "2ec2003ebdd00e27fd58a437.mp4",
+  "line": "وقانون البيانات بالبحرين هو القانون رقم تلاتين، لسنة 2018 وصار نافذ من آب 2019"
+ },
+ {
+  "n": 151,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "البحرين: دول حمايتها كافية، أو موافقة",
+  "start": 959.71,
+  "end": 972.91,
+  "seconds": 13.2,
+  "notes": [],
+  "asset": "dd56c9699289a296edfa1bff.mp4",
+  "line": "وحسب إتش إف دبليو، البيانات بتقدر تروح بدون إذن مسبق للدول اللي البحرين بتعتبر حمايتها كافية ولغيرها، بدها موافقة من الهيئة على كل حالة لحالها، أو عقد بيحقّق الشروط"
+ },
+ {
+  "n": 152,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "الكويت: القوانين الرئيسية | المعاملات الإلكترونية، 2014 | الجرائم الإلكترونية، 2015",
+  "start": 972.91,
+  "end": 985.12,
+  "seconds": 12.21,
+  "notes": [
+   "list «الكويت: القوانين الرئيسية» (2 items)"
+  ],
+  "asset": "68a6a153f9d32b501a8c9dbf.mp4",
+  "line": "وبالكويت، اللي ما فيها قانون بيانات عام، دليل تشامبرز بيأشّر على قانونين رئيسيين المعاملات الإلكترونية، من 2014، والجرائم الإلكترونية، من 2015"
+ },
+ {
+  "n": 153,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الكويت: لا قاعدة عامة لمكان البيانات",
+  "start": 985.12,
+  "end": 992.36,
+  "seconds": 7.24,
+  "notes": [],
+  "asset": "c9705aa5050e91200d0e281d.mp4",
+  "line": "وإلا بكم قطاع، الدليل بيقول إنه القانون الكويتي بالعموم ما بيحكي وين المفروض تنحفظ البيانات"
+ },
+ {
+  "n": 154,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "ساعات التبليغ: من 24 ساعة إلى \"دون تأخير\"",
+  "start": 992.36,
+  "end": 997.36,
+  "seconds": 5.0,
+  "notes": [],
+  "asset": "976e196cbb66c1ca71090967.mp4",
+  "line": "طيب، إذا حطّينا مهل التبليغ عن الاختراق جنب بعض، الفرق كبير"
+ },
+ {
+  "n": 155,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "24 ساعة | الكويت، شركات الاتصالات والإنترنت",
+  "start": 997.36,
+  "end": 1004.36,
+  "seconds": 7.0,
+  "notes": [],
+  "asset": "6d73d29536257ddd098e3b42.mp4",
+  "line": "بالكويت، شركات الاتصالات والإنترنت مطلوب منها تبلّغ عن الاختراق خلال أربعة وعشرين ساعة"
+ },
+ {
+  "n": 156,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "72 ساعة | السعودية وقطر وADGM",
+  "start": 1004.36,
+  "end": 1008.72,
+  "seconds": 4.36,
+  "notes": [],
+  "asset": "b24b91c42bd2fb00e5210a66.mp4",
+  "line": "والسعودية وقطر وإيه دي جي إم بيعطوا اتنين وسبعين ساعة"
+ },
+ {
+  "n": 157,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "التبليغ عن الاختراق: متى؟ | DIFC: «بأسرع وقت ممكن عملياً» | البر الرئيسي: «بدون تأخير»",
+  "start": 1008.72,
+  "end": 1018.0,
+  "seconds": 9.28,
+  "notes": [
+   "list «التبليغ عن الاختراق: متى؟» (2 items)"
+  ],
+  "asset": "3cd849f5249884ae57633594.mp4",
+  "line": "ودي آي إف سي بيقول \"بأسرع وقت ممكن عملياً\" والمينلاند (mainland) بالإمارات بيقول \"بدون تأخير\"، والتفاصيل لسّا جاية"
+ },
+ {
+  "n": 158,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الجزء 5 من 7: البنوك وقوانين القطاعات",
+  "start": 1018.0,
+  "end": 1021.64,
+  "seconds": 3.64,
+  "notes": [],
+  "asset": "76f770c0a18493eaa9bd32d2.mp4",
+  "line": "الجزء الخامس: البنوك وقوانين القطاعات"
+ },
+ {
+  "n": 159,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "bank building facade in a modern city",
+  "start": 1021.64,
+  "end": 1028.52,
+  "seconds": 6.88,
+  "notes": [
+   "kept from the last render pixabay_16423"
+  ],
+  "asset": "shot_158_stock.mp4",
+  "line": "وهلّأ نوصل لأكتر إرشادات مفصّلة لقيناها عن الذكاء الاصطناعي وهي مكتوبة للبنوك"
+ },
+ {
+  "n": 160,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مذكرة إرشادات المصرف المركزي الإماراتي للذكاء الاصطناعي",
+  "start": 1028.52,
+  "end": 1037.08,
+  "seconds": 8.56,
+  "notes": [],
+  "asset": "99dc0e2020e7a2c97a70798e.mp4",
+  "line": "مصرف الإمارات العربية المتحدة المركزي نشر مذكرة إرشادات للذكاء الاصطناعي بشباط 2026، للمؤسسات"
+ },
+ {
+  "n": 161,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مجالس الإدارة والإدارة العليا: مسؤولة عن نتائج الذكاء الاصطناعي",
+  "start": 1037.08,
+  "end": 1044.92,
+  "seconds": 7.84,
+  "notes": [],
+  "asset": "20811d71e426bde9c537d08e.mp4",
+  "line": "المالية المرخّصة والمذكرة بتقول إنه مجالس الإدارة والإدارة العليا مسؤولين عن نتايج الذكاء الاصطناعي"
+ },
+ {
+  "n": 162,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "لا موديلات ذكاء اصطناعي خارج سيطرة البنك",
+  "start": 1044.92,
+  "end": 1051.6,
+  "seconds": 6.68,
+  "notes": [],
+  "asset": "e077a4ccfc0aff1f764932bb.mp4",
+  "line": "والبنوك، بكلام المذكرة، \"المفروض ما تستخدم موديلات ذكاء اصطناعي ما إلها سيطرة عليها\""
+ },
+ {
+  "n": 163,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "قائمة الموديلات: الهدف وتصنيف الخطورة",
+  "start": 1051.6,
+  "end": 1056.92,
+  "seconds": 5.32,
+  "notes": [],
+  "asset": "8d5e6cc6c4720c860598c5fb.mp4",
+  "line": "والمفروض يكون عندهم قائمة بكل موديل، مع الهدف منه وتصنيف خطورته"
+ },
+ {
+  "n": 164,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "فحص التحيّز: مرة في السنة، أو بعد تغيير جوهري",
+  "start": 1056.92,
+  "end": 1065.6,
+  "seconds": 8.68,
+  "notes": [],
+  "asset": "b0830af0d8b4bb1e240358d4.mp4",
+  "line": "والموديلات المفروض تنفحص للتحيّز، يعني فحص إذا النتايج ظالمة، مرة بالسنة، أو كل ما الموديل تغيّر تغيير جوهري"
+ },
+ {
+  "n": 165,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "إفصاحات بالعربية والإنجليزية، ومراجعة بشرية",
+  "start": 1065.6,
+  "end": 1073.88,
+  "seconds": 8.28,
+  "notes": [],
+  "asset": "e100c976ffbbfc4f5156fa9c.mp4",
+  "line": "والمذكرة بتقول إنه الإفصاحات تكون بالعربي والإنجليزي والزبون يقدر يطلب إنه إنسان يراجع قرار الذكاء الاصطناعي"
+ },
+ {
+  "n": 166,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "قادر دائماً على إيقاف الموديل",
+  "start": 1073.88,
+  "end": 1082.16,
+  "seconds": 8.28,
+  "notes": [],
+  "asset": "4f4054080667c2ea9c986855.mp4",
+  "line": "والمذكرة بتقول إنه البنك بيضل مسؤول عن الذكاء الاصطناعي حتى لو جايبه من برّا، والمفروض دايماً يقدر يطفي الموديل"
+ },
+ {
+  "n": 167,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الذكاء الاصطناعي المستقل تماماً: للعمليات قليلة الخطورة فقط",
+  "start": 1082.16,
+  "end": 1088.36,
+  "seconds": 6.2,
+  "notes": [],
+  "asset": "19ef27eb6ef7ffb7f4a1c287.mp4",
+  "line": "والذكاء الاصطناعي اللي بيشتغل لحاله بالكامل مسموح بس بالعمليات قليلة الخطورة"
+ },
+ {
+  "n": 168,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "البيانات الشخصية: قواعد توطين البيانات",
+  "start": 1088.36,
+  "end": 1095.2,
+  "seconds": 6.84,
+  "notes": [],
+  "asset": "8378dbea38d7e5a72b67e938.mp4",
+  "line": "وبتطلب كمان إنه البيانات الشخصية تمشي حسب قواعد توطين البيانات، يعني وين لازم تنحفظ"
+ },
+ {
+  "n": 169,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "تبيع ذكاء اصطناعي لبنك؟ توقّع هذه الأسئلة",
+  "start": 1095.2,
+  "end": 1099.72,
+  "seconds": 4.52,
+  "notes": [],
+  "asset": "0c8c9874778d77782b72dd90.mp4",
+  "line": "فاللي بيبيع ذكاء اصطناعي لبنك هون، على الأغلب رح تواجهه هالأسئلة"
+ },
+ {
+  "n": 170,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "أسئلة متوقّعة | هل يمكن إيقافه؟ | أين فحص التحيّز؟ | ما تصنيف الخطورة؟",
+  "start": 1099.72,
+  "end": 1105.72,
+  "seconds": 6.0,
+  "notes": [
+   "list «أسئلة متوقّعة» (3 items)"
+  ],
+  "asset": "a761703d91cd43f936f4000e.mp4",
+  "line": "البنك بيقدر يطفيه؟ وين فحص التحيّز؟ وشو تصنيف خطورة الموديل؟"
+ },
+ {
+  "n": 171,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "professional working at a laptop by a window",
+  "start": 1105.72,
+  "end": 1109.56,
+  "seconds": 3.84,
+  "notes": [
+   "kept from the last render pixabay_273921"
+  ],
+  "asset": "shot_170_stock.mp4",
+  "line": "هلّأ رح أحكيلكم رأيي الشخصي، وهو مش نصيحة قانونية"
+ },
+ {
+  "n": 172,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+  "start": 1109.56,
+  "end": 1115.04,
+  "seconds": 5.48,
+  "notes": [
+   "our own library clip «engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk»"
+  ],
+  "asset": "shot_171_stock.mp4",
+  "line": "بعت برمجيات للبنوك بهالمنطقة سنين طويلة، ولاحظت نمط واحد"
+ },
+ {
+  "n": 173,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty marble bank hall at night, one terminal glowing",
+  "start": 1115.04,
+  "end": 1118.52,
+  "seconds": 3.48,
+  "notes": [
+   "our own library clip «empty marble bank hall at night, one terminal glowing»"
+  ],
+  "asset": "shot_172_stock.mp4",
+  "line": "القوانين الجديدة بتتجرّب أول إشي عالبنوك"
+ },
+ {
+  "n": 174,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مذكرة المصرف المركزي الإماراتي",
+  "start": 1118.52,
+  "end": 1131.28,
+  "seconds": 12.76,
+  "notes": [
+   "absorbed a 1.6s visual shot",
+   "absorbed a 2.7s visual shot"
+  ],
+  "asset": "6ff90ed292263aff3e9b9806.mp4",
+  "line": "وإذا في حدا بدّه فكرة وين ممكن تروح حوكمة الذكاء الاصطناعي بعدين، أنا بشوف مذكرة المصرف المركزي الإماراتي بداية منيحة قائمة بكل موديل وإنسان بيقدر يكبس زر الوقف"
+ },
+ {
+  "n": 175,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شرح بالعربية والإنجليزية",
+  "start": 1131.28,
+  "end": 1137.44,
+  "seconds": 6.16,
+  "notes": [],
+  "asset": "32b59bbe1b02638cb5e24929.mp4",
+  "line": "وشرح بالعربي والإنجليزي أنا شايف إنها عادات منطقية لأي شركة جدّية"
+ },
+ {
+  "n": 176,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "نص القانون منشور",
+  "start": 1137.44,
+  "end": 1141.56,
+  "seconds": 4.12,
+  "notes": [],
+  "asset": "65d6fb97d86cd2f051264b7f.mp4",
+  "line": "والقانون نفسه منشور أصلاً، فالمطلوب واضح، مش سرّ"
+ },
+ {
+  "n": 177,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "ما تفعله الجهات الرقابية هنا | تنشر | تستشير | تحدّث",
+  "start": 1141.56,
+  "end": 1147.96,
+  "seconds": 6.4,
+  "notes": [
+   "list «ما تفعله الجهات الرقابية هنا» (3 items)"
+  ],
+  "asset": "2ba12ea94b2c0af69a3ed777.mp4",
+  "line": "وبيعجبني الاتجاه الجهات الرقابية عنّا بتنشر، وبتاخد آراء الناس، وبتحدّث"
+ },
+ {
+  "n": 178,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "أين بياناتك؟ وأي ذكاء اصطناعي يلمسها؟",
+  "start": 1147.96,
+  "end": 1155.52,
+  "seconds": 7.56,
+  "notes": [],
+  "asset": "2101743e8e36abed85075dd2.mp4",
+  "line": "والشركات اللي رح تحسّ حالها مرتاحة أكتر، هي اللي أصلاً بتعرف وين بياناتها قاعدة، وأي ذكاء اصطناعي بيلمسها"
+ },
+ {
+  "n": 179,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الجزء 6 من 7: حالتان: بنك ومستشفى",
+  "start": 1155.52,
+  "end": 1160.72,
+  "seconds": 5.2,
+  "notes": [],
+  "asset": "c6d3c3e60d54ff4bbf678851.mp4",
+  "line": "وإنتو، بتعرفوا؟ الجزء السادس: حالتين: بنك ومستشفى"
+ },
+ {
+  "n": 180,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "حالتان افتراضيتان | بنك في دبي | مستشفى في الرياض",
+  "start": 1160.72,
+  "end": 1168.92,
+  "seconds": 8.2,
+  "notes": [
+   "list «حالتان افتراضيتان» (2 items)"
+  ],
+  "asset": "994b1d212fcf097384c3fe7f.mp4",
+  "line": "خلّينا نطبّق الخريطة على حالتين من عندي، مش حقيقيات وبكل وحدة، رح نشوف أي قوانين بتنطبق، مش شو لازم حدا يعمل"
+ },
+ {
+  "n": 181,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الحالة الأولى: شات بوت لبنك في دبي",
+  "start": 1168.92,
+  "end": 1173.77,
+  "seconds": 4.85,
+  "notes": [],
+  "asset": "72b44cda8cb3906eef8b8809.mp4",
+  "line": "أول وحدة: بنك بدبي بيحط شات بوت ذكاء اصطناعي قدّام زباينه"
+ },
+ {
+  "n": 182,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الحالة الأولى: أين مقرّ البنك؟",
+  "start": 1173.77,
+  "end": 1179.61,
+  "seconds": 5.84,
+  "notes": [],
+  "asset": "00f4dec2ae37685ba6442a72.mp4",
+  "line": "وأول سؤال: وين البنك قاعد؟ لأنه هاد اللي بيحدّد أي قوانين بتنطبق"
+ },
+ {
+  "n": 183,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مرخّص من المصرف المركزي الإماراتي",
+  "start": 1179.61,
+  "end": 1187.85,
+  "seconds": 8.24,
+  "notes": [],
+  "asset": "7d72b3e3e965b4d46110be35.mp4",
+  "line": "خلّينا نقول إنه مرخّص من المصرف المركزي الإماراتي ساعتها مذكرة المصرف المركزي للذكاء الاصطناعي بتنطبق"
+ },
+ {
+  "n": 184,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "في القائمة: الهدف وتصنيف الخطورة",
+  "start": 1187.85,
+  "end": 1193.17,
+  "seconds": 5.32,
+  "notes": [],
+  "asset": "c77fe02e20fab8474e260d9f.mp4",
+  "line": "والشات بوت بيدخل بقائمة موديلات البنك، مع الهدف منه وتصنيف خطورته"
+ },
+ {
+  "n": 185,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "ما تقوله المذكرة للزبائن | إفصاحات بالعربية والإنجليزية | مراجعة بشرية لقرار الذكاء الاصطناعي",
+  "start": 1193.17,
+  "end": 1202.09,
+  "seconds": 8.92,
+  "notes": [
+   "list «ما تقوله المذكرة للزبائن» (2 items)"
+  ],
+  "asset": "137eefb96afcfd82a56ef616.mp4",
+  "line": "والمذكرة بتقول إنه المفروض الزباين ياخدوا إفصاحات بالعربي والإنجليزي، ويقدروا يطلبوا إنه إنسان يراجع قرار الذكاء الاصطناعي"
+ },
+ {
+  "n": 186,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "tabbed contract under lamp, vendor laptop, Gulf boardroom night",
+  "start": 1202.09,
+  "end": 1209.57,
+  "seconds": 7.48,
+  "notes": [
+   "our own library clip «tabbed contract under lamp, vendor laptop, Gulf boardroom night»"
+  ],
+  "asset": "shot_185_stock.mp4",
+  "line": "وإذا شركة من برّا هي اللي بتورّد الشات بوت المذكرة بتقول إنه البنك بيضل مسؤول، والمفروض يقدر يطفيه"
+ },
+ {
+  "n": 187,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "أي قانون بيانات؟",
+  "start": 1209.57,
+  "end": 1217.73,
+  "seconds": 8.16,
+  "notes": [],
+  "asset": "dfeedf1498ec2f73a2bdcb00.mp4",
+  "line": "طيب، أي قانون بيانات بيغطّي المحادثة؟ القانون الاتحادي بيستثني بيانات البنوك والائتمان اللي إلها قوانينها"
+ },
+ {
+  "n": 188,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "sealed steel vault cabinet beside a lit glass server cabinet",
+  "start": 1217.73,
+  "end": 1224.41,
+  "seconds": 6.68,
+  "notes": [
+   "our own library clip «sealed steel vault cabinet beside a lit glass server cabinet»"
+  ],
+  "asset": "shot_187_stock.mp4",
+  "line": "فبيانات البنوك بتمشي تحت قوانين القطاع نفسه والمذكرة بتأشّر على قواعد توطين البيانات"
+ },
+ {
+  "n": 189,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "نفس الشات بوت داخل DIFC: اللائحة رقم 10",
+  "start": 1224.41,
+  "end": 1231.53,
+  "seconds": 7.12,
+  "notes": [],
+  "asset": "2cfdd110d37e6403fc91abe5.mp4",
+  "line": "وبعدين خلّينا ننقل نفس الشات بوت لشركة جوّا دي آي إف سي هون بتدخل اللائحة رقم عشرة"
+ },
+ {
+  "n": 190,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "أدوار اللائحة 10 | الشركة: الجهة المستخدِمة | صانع روبوت المحادثة: المزوّد",
+  "start": 1231.53,
+  "end": 1239.53,
+  "seconds": 8.0,
+  "notes": [
+   "list «أدوار اللائحة 10» (2 items)"
+  ],
+  "asset": "8cf29bbb5a5a11a2f6831789.mp4",
+  "line": "الشركة بتوجّه النظام وبتستفيد منه، فهي الجهة المستخدِمة والشركة اللي بنت الشات بوت هي المزوّد"
+ },
+ {
+  "n": 191,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "داخل DIFC | إشعار واضح عند أول استخدام | في سجلّ المعالجة بالذكاء الاصطناعي",
+  "start": 1239.53,
+  "end": 1247.01,
+  "seconds": 7.48,
+  "notes": [
+   "list «داخل DIFC» (2 items)"
+  ],
+  "asset": "4b46f00a706807f77fab9471.mp4",
+  "line": "والزباين بياخدوا إشعار واضح أول مرة بيستخدموه والشات بوت بيدخل بسجلّ المعالجة بالذكاء الاصطناعي"
+ },
+ {
+  "n": 192,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro patch cords, one pulse stopped at an inline filter",
+  "start": 1247.01,
+  "end": 1253.77,
+  "seconds": 6.76,
+  "notes": [
+   "our own library clip «macro patch cords, one pulse stopped at an inline filter»"
+  ],
+  "asset": "shot_191_stock.mp4",
+  "line": "وإذا بيانات الشات بوت بتتعالج بالمينلاند (mainland) بدبي، هاد بينحسب نقل لبرّا الحدود، وبدّه ضمانة"
+ },
+ {
+  "n": 193,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "doctor reviewing patient records on a hospital computer",
+  "start": 1253.77,
+  "end": 1259.09,
+  "seconds": 5.32,
+  "notes": [
+   "kept from the last render pixabay_49814"
+  ],
+  "asset": "shot_192_stock.mp4",
+  "line": "الحالة التانية: مستشفى بالرياض بيستخدم الذكاء الاصطناعي على ملفات المرضى"
+ },
+ {
+  "n": 194,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "النظام السعودي · الجهة الرقابية سدايا",
+  "start": 1259.09,
+  "end": 1265.85,
+  "seconds": 6.76,
+  "notes": [],
+  "asset": "857e720835d54095446d6af4.mp4",
+  "line": "هون بينطبق نظام حماية البيانات الشخصية السعودي والجهة الرقابية سدايا"
+ },
+ {
+  "n": 195,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "البيانات الصحية بيانات حساسة",
+  "start": 1265.85,
+  "end": 1271.89,
+  "seconds": 6.04,
+  "notes": [],
+  "asset": "9af4cefbc9b72bcfe4dbcbdb.mp4",
+  "line": "وحسب دي إل إيه بايبر، النظام بيعتبر البيانات الصحية بيانات شخصية حساسة"
+ },
+ {
+  "n": 196,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "البيانات الحساسة: لا تنطبق المصلحة المشروعة",
+  "start": 1271.89,
+  "end": 1279.97,
+  "seconds": 8.08,
+  "notes": [],
+  "asset": "71e671fb86d05c21275690d0.mp4",
+  "line": "وهاد بيفرق ستيفنسون هاروود بيلاحظ إنه أساس المصلحة المشروعة بالسعودية ما بينفع للبيانات الحساسة"
+ },
+ {
+  "n": 197,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "72 ساعة | مهلة التبليغ عن الاختراق، النظام السعودي",
+  "start": 1279.97,
+  "end": 1284.65,
+  "seconds": 4.68,
+  "notes": [],
+  "asset": "e4a981a52f244125c1059b45.mp4",
+  "line": "والاختراق بيوصل لسدايا خلال اتنين وسبعين ساعة"
+ },
+ {
+  "n": 198,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "حتى سنتين | سجن لإفشاء بيانات حساسة بقصد الإضرار",
+  "start": 1284.65,
+  "end": 1293.89,
+  "seconds": 9.24,
+  "notes": [],
+  "asset": "9b53e11d97dac6eaa63e0e36.mp4",
+  "line": "وإفشاء بيانات حساسة بقصد الأذى ممكن يجيب سجن لحد سنتين أو غرامة لحد تلات ملايين ريال، أو الاتنين مع بعض"
+ },
+ {
+  "n": 199,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud data center server aisle with blue lights",
+  "start": 1293.89,
+  "end": 1300.17,
+  "seconds": 6.28,
+  "notes": [
+   "our own library clip «cold aisle between server racks, cyan and magenta LED strips, haze»"
+  ],
+  "asset": "shot_198_stock.mp4",
+  "line": "طيب، خلّينا نقول إنه مزوّد الذكاء الاصطناعي بيعالج الملفات على سيرفرات برّا المملكة"
+ },
+ {
+  "n": 200,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "لماذا تسافر البيانات؟",
+  "start": 1300.17,
+  "end": 1307.93,
+  "seconds": 7.76,
+  "notes": [],
+  "asset": "da2ab7de87af197b9ad3bb37.mp4",
+  "line": "النقل بدّه هدف من القائمة ولأنه ما في قائمة حماية كافية، بدّه ضمانة زي بنود العقود النموذجية"
+ },
+ {
+  "n": 201,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "تقييمات المطابقة للأنظمة عالية الخطورة",
+  "start": 1307.93,
+  "end": 1318.85,
+  "seconds": 10.92,
+  "notes": [],
+  "asset": "92d1b3b0d843de430048bcf0.mp4",
+  "line": "ومن ناحية الذكاء الاصطناعي، مبادئ الأخلاقيات تبعت سدايا بتطلب تقييمات مطابقة، لما النظام بيكون عالي الخطورة على حقوق الناس الأساسية"
+ },
+ {
+  "n": 202,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "خارج مصادرنا: قوانين القطاع الصحي",
+  "start": 1318.85,
+  "end": 1323.61,
+  "seconds": 4.76,
+  "notes": [],
+  "asset": "037cdf1bec74b70e7b651feb.mp4",
+  "line": "وإذا في قوانين تانية للقطاع الصحي السعودي مصادرنا ما غطّتها"
+ },
+ {
+  "n": 203,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hospital data room with secured servers",
+  "start": 1323.61,
+  "end": 1327.73,
+  "seconds": 4.12,
+  "notes": [
+   "kept from the last render pixabay_143996"
+  ],
+  "asset": "shot_202_stock.mp4",
+  "line": "ولو حطّينا نفس المستشفى بالإمارات، بتطلع قاعدة تانية"
+ },
+ {
+  "n": 204,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "في الإمارات تبقى البيانات الصحية داخل البلد",
+  "start": 1327.73,
+  "end": 1335.69,
+  "seconds": 7.96,
+  "notes": [],
+  "asset": "e12102620ee141d9e5038acc.mp4",
+  "line": "في قانون اتحادي من 2019 بيخلّي البيانات الصحية جوّا البلد، إلا إذا الجهة الصحية سمحت إنها تطلع"
+ },
+ {
+  "n": 205,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الأداة نفسها، كتب قوانين مختلفة",
+  "start": 1335.69,
+  "end": 1346.77,
+  "seconds": 11.08,
+  "notes": [],
+  "asset": "13c2e21fdff8d7c9a522089b.mp4",
+  "line": "حالتين، ونمط واحد نفس أداة الذكاء الاصطناعي بتواجه قوانين مختلفة حسب وين شغّالة وبيانات مين بتلمس وشركتكم، وين موقعها على هاي الخريطة؟"
+ },
+ {
+  "n": 206,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الجزء 7 من 7: الخلاصة",
+  "start": 1346.77,
+  "end": 1349.77,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "6b3b23abd582e57d8456bf43.mp4",
+  "line": "والجزء الأخير: الخلاصة"
+ },
+ {
+  "n": 207,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "ثلاثة أمور نتذكّرها | لا قانون خليجي واحد | اللائحة 10 والبنوك | نقل البيانات هو الأصعب",
+  "start": 1349.77,
+  "end": 1352.77,
+  "seconds": 3.0,
+  "notes": [
+   "list «ثلاثة أمور نتذكّرها» (3 items)"
+  ],
+  "asset": "c8bea70896295ccf0443b638.mp4",
+  "line": "تلات شغلات بدنا نتذكّرها"
+ },
+ {
+  "n": 208,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "لا قانون خليجي واحد للذكاء الاصطناعي",
+  "start": 1352.77,
+  "end": 1355.77,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "4fafe8684fd2fbb69ef66439.mp4",
+  "line": "أولاً: ما في قانون خليجي واحد للذكاء الاصطناعي"
+ },
+ {
+  "n": 209,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "في الإمارات: مكان شركتك يحدّد النظام",
+  "start": 1355.77,
+  "end": 1360.41,
+  "seconds": 4.64,
+  "notes": [],
+  "asset": "cb6296bf74a8289405fe20c5.mp4",
+  "line": "في كذا نظام بيانات، وبالإمارات، مكان شركتك هو اللي بيقرّر أي واحد"
+ },
+ {
+  "n": 210,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "الأكثر تحديداً بشأن الذكاء الاصطناعي | اللائحة 10 في DIFC | مذكرة المصرف المركزي",
+  "start": 1360.41,
+  "end": 1370.54,
+  "seconds": 10.13,
+  "notes": [
+   "list «الأكثر تحديداً بشأن الذكاء الاصطناعي» (2 items)"
+  ],
+  "asset": "18aac50685b9f78cb5ecac7f.mp4",
+  "line": "تانياً: من القوانين اللي حكينا عنها، أكتر إشي محدّد عن الذكاء الاصطناعي هو اللائحة رقم عشرة بدي آي إف سي، ومذكرة المصرف المركزي الإماراتي للبنوك"
+ },
+ {
+  "n": 211,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "وثائق الأخلاقيات: اختيارية في أغلبها",
+  "start": 1370.54,
+  "end": 1373.94,
+  "seconds": 3.4,
+  "notes": [],
+  "asset": "40adf1010b164d962f12e1f6.mp4",
+  "line": "ووثائق الأخلاقيات أغلبها اختيارية"
+ },
+ {
+  "n": 212,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "نقل البيانات هو الجزء الصعب",
+  "start": 1373.94,
+  "end": 1379.86,
+  "seconds": 5.92,
+  "notes": [],
+  "asset": "f4a9ec4c6473ff064a744842.mp4",
+  "line": "تالتاً: نقل البيانات هو الجزء الصعب فكّروا بجواز السفر والفيزا"
+ },
+ {
+  "n": 213,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data packets moving across a network animation",
+  "start": 1379.86,
+  "end": 1383.26,
+  "seconds": 3.4,
+  "notes": [
+   "kept from the last render pixabay_113368"
+  ],
+  "asset": "shot_212_stock.mp4",
+  "line": "والسعودية كمان بتسأل ليش البيانات مسافرة"
+ },
+ {
+  "n": 214,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "للمعلومات فقط، وليست نصيحة قانونية",
+  "start": 1383.26,
+  "end": 1387.35,
+  "seconds": 4.09,
+  "notes": [],
+  "asset": "4fe26c139217e624a53db453.mp4",
+  "line": "ومرة تانية، هاد الحكي معلومات، مش نصيحة قانونية"
+ },
+ {
+  "n": 215,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 1387.35,
+  "end": 1403.4,
+  "seconds": 16.05,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "هاي الحلقة جزء من سلسلة \"الذكاء الاصطناعي بالخليج\" والسلسلة كلها بتلاقوها عالقناة إذا الحلقة فادتكم، اعملولها لايك، واشتركوا بالقناة، واكتبولي بالتعليقات: قوانين أي دولة بدكم إياها بحلقة كاملة؟ يعطيكم العافية"
+ }
+]
