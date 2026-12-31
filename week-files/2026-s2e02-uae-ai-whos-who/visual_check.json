@@ -2,8 +2,18 @@
  "ran": true,
  "why": "",
  "shots": 205,
- "flags": [],
+ "flags": [
+  {
+   "n": 64,
+   "problem": "not_the_subject",
+   "why": "The line names New York, but the frame plainly shows a different city from above, with dense low-rise rooftops, crowded streets and flyovers resembling a South Asian city, which a viewer would notice as the wrong place.",
+   "severity": "major",
+   "confidence": 0.8,
+   "seen": "Aerial view of a dense city with highway interchanges, not a New York skyline at dusk.",
+   "checked_twice": true
+  }
+ ],
  "unchecked": [],
- "reused": 71,
- "doubted": 0
+ "reused": 0,
+ "doubted": 7
 }

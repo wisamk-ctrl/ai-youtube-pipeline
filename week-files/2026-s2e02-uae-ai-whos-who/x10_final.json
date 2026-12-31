@@ -611,6 +611,16 @@
    "kind": "fix now",
    "gate": false,
    "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "major",
+   "problem": "Shot 64: not the subject of the line. The line names New York, but the frame plainly shows a different city from above, with dense low-rise rooftops, crowded streets and flyovers resembling a South Asian city, which a viewer would notice as the wrong place.",
+   "fix": "New search, a library clip or a card; or answer it in reviewed/<week>/visual_ok.txt.",
+   "at": 523.57,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
   }
  ],
  "measures": {
