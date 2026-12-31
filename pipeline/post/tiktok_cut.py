@@ -331,6 +331,7 @@ def make(edited: Path, srt: Path, shots: list, clips: dict[int, Path], hook: str
         def put(name: str, page: str, a: float, b: float) -> None:
             if b > a:
                 layers.append((r.still(page, work / f"{name}.png", transparent=True), a, b))
+        ask = ask_from(text)
         for i, e in enumerate(shots_):
             if e["how"] == "card":
                 put(f"card_{i}", card_html(e["figure"], e["label"]), max(e["a"], hook_t), e["b"])
@@ -338,16 +339,16 @@ def make(edited: Path, srt: Path, shots: list, clips: dict[int, Path], hook: str
             by = f"Photo: {c.get('author')}, {c.get('license')}" if str(c.get("license", "")).upper().startswith("CC BY") else ""
             put(f"mark_{i}", mark_html(show, by), e["a"], e["b"])
             if e.get("name"):
-                put(f"name_{i}", name_html(e["name"], e.get("role", "")), max(e["a"], hook_t), e["b"])
+                put(f"name_{i}", name_html(e["name"], e.get("role", "")), max(e["a"], hook_t), min(e["b"], ask or total))
         if hook:
             put("hook", lines_html(hook, 84 if len(hook) <= 30 else 70 if len(hook) <= 48 else 60, 215, "#fff", dark), 0.0, hook_t)
         caps = captions(text, hook_t if hook else 0.0, total)
         for k, (a, b, words) in enumerate(caps):
             strong = bool(re.search(r"\d", words)) or k == len(caps) - 1
             put(f"cap_{k:02d}", lines_html(words, 78, 1230, gold if strong else "#fff", dark), a, b)
-        ask = ask_from(text)
         if ask is not None:
-            put("ask", lines_html(ui("answer_below"), 58, 1385, "#14102e", gold), ask, total)
+            put("ask", lines_html(ui("answer_below"), 58, 1115,   # above the captions: under them, a second line ran into it
+                                   "#14102e", gold), ask, total)
     first = len(shots_)
     for k, (png, a, b) in enumerate(layers):
         inputs += ["-i", str(png)]
