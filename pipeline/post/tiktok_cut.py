@@ -49,7 +49,7 @@ def cues(srt_text: str) -> list[tuple[float, float, str]]:
     return out
 
 
-LEAN = {"في", "من", "على", "إلى", "عن", "مع", "أن", "أو", "عند", "لدى", "of", "the", "a", "an", "to", "in", "on", "at", "and", "for", "from", "by", "or", "with"}
+LEAN = {"في", "أم", "حتى", "لا", "ما", "لم", "من", "على", "إلى", "عن", "مع", "أن", "أو", "عند", "لدى", "of", "the", "a", "an", "to", "in", "on", "at", "and", "for", "from", "by", "or", "with"}
 TAIL_WORDS = {"إيه", "آي", "بي", "سي", "دي", "تي", "إس", "إكس"}
 
 
