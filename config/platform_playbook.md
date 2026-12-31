@@ -79,6 +79,11 @@ swiped away" figure is a free second read on test 1's openings.
 
 ## Instagram
 
+Test 31 Dec to 14 Jan (`docs/research/2026-12-31-instagram-reach-review.md`, founder "Start Instagram test"): the full-screen
+cut made for TikTok, and English only for stories whose title names the Gulf (`per_platform.instagram.full_screen`,
+`gulf_only_lang`, `gulf_only_until`, `social.gulf_words`; `keep_on: [instagram]` on a clip lets one through). A Reel in the new cut
+carries `cut` in its post record. Read plays at 72 h: Arabic median 113 and English 20 before.
+
 Review 2026-12-15 (`docs/research/2026-12-15-channels-review.md`): median 23 views (EN), average play 4 s, 2 follows
 in 30 days. The same opening fault as TikTok; no Instagram-only change yet.
 

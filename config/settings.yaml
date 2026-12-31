@@ -924,13 +924,19 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
   per_platform:
     youtube:
       max_per_24h: 3          # founder 2026-12-24: YouTube can pause alerts for a day after more; episodes count and are never held, a Short waits
-    instagram: &meta_lead     # founder 2026-12-26: lead with Arabic on Meta, keep English (Arabic Reels drew 99-128 views, English mostly 10-55)
+    facebook: &meta_lead      # founder 2026-12-26: lead with Arabic on Meta, keep English (Arabic Reels drew 99-128 views, English mostly 10-55)
       lead_lang: ar           # the Arabic version goes out here first; the English one twin_gap_hours after it
       lead_wait_hours: 12     # an English breaking Short waits at most this long for its Arabic twin's `post`, then goes alone
       own_spacing: true       # Arabic can go out here while the shared 24 h twin gap still holds it elsewhere
       min_gap_hours: 10       # two Reels a day at most (today's Arabic, yesterday's English); was the shared 20 h
       hours_utc: [5, 19]      # 09:00-23:00 Gulf only (founder 2026-12-30: one had gone out at 02:26); two still fit, 10 h apart
-    facebook: *meta_lead
+    instagram:
+      # Two-week test (reach review and founder 2026-12-31): the full-screen cut TikTok gets, and English only for
+      # stories about the Gulf (Arabic median 113 plays, English 20). Facebook keeps its usual file and both languages.
+      full_screen: true
+      gulf_only_lang: en
+      gulf_only_until: "2027-01-14"
+      <<: *meta_lead
     linkedin:
       hours_utc: [5, 19]      # 09:00-23:00 Gulf only (founder 2026-12-30, "LinkedIn too")
       min_gap_hours: 20       # the shared gap counts from YouTube, so a night post held to 09:00 could land 12 h from the next
@@ -947,6 +953,7 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
       topics: [security, money]   # tests 1-2: only these go to TikTok (others are skipped there, posted elsewhere)
       topics_from: "2026-12-16"   # clips due before the tests (the GITEX TAMM Shorts, approved 14 Dec) are spared
       topics_until: "2026-12-24"  # lifted early (founder 2026-12-25, was 28 Dec): it skipped 5 stories in a row, nothing posted after 19 Dec
+  gulf_words: [gulf, gcc, uae, emirates, emirati, dubai, abu dhabi, sharjah, saudi, riyadh, jeddah, neom, qatar, doha, kuwait, bahrain, oman, g42, mgx, humain, sdaia, tamm]   # a title with one is a Gulf story (per_platform.instagram.gulf_only_lang)
   topic_words:                # social.topic_of: a clip's topic from words in its title or question (`topic` on the clip wins)
     security: [breach, hack, cyber, attack, vulnerab, flaw, exposed, leak, ransomware, malware, stolen, spy,
                security, patch, exploit,   # founder 2026-12-18: 'Would your security team let AI write its patches?' was missed
