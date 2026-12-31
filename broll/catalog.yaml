@@ -4369,3 +4369,96 @@ clips:
   - low warm sun, cool fill, dusk through a dock door
   luma: 54.6
   loop_score: 3.15
+- slug: control-room-gauges
+  key: industrial control room console with gauges and screens
+  says: Large industrial systems are watched from a room like this.
+  topics:
+  - AI in energy, power grids and heavy industry
+  - critical infrastructure and its rules
+  - industrial AI models and industrial data
+  - electricity demand and load on the grid
+  - monitoring a system that runs around the clock
+  also:
+  - industrial control room with engineers
+  - power grid control room with operators at screens
+  avoid: A line about a person, an operator or an engineer at work (nobody is seen), above all a line that says somebody
+    is watching or steps in; a line about an alarm, a blackout or an accident (the load rises and falls as it should); a
+    line that a switch is being turned (none moves); a named utility, plant or maker shown as if this were its room; a figure
+    read from the gauges (they carry no numbers).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/control-room-gauges.mp4
+  colours:
+  - grey-green hammer and crackle enamel, bare steel where it is rubbed
+  - aged ivory gauge faces, black needles
+  - dark brown bakelite switches
+  - cool blue-green mimic board and near-black screens
+  - amber gold (the one lit indicator lamp only)
+  luma: 44.8
+  loop_score: 0.83
+- slug: port-container-crane
+  key: cargo containers being loaded onto a ship
+  says: The goods still move by ship, one container at a time.
+  topics:
+  - trade, exports and imports
+  - tariffs and export controls on goods
+  - supply chains and logistics
+  - ports and shipping companies using AI
+  - Gulf trade and ports
+  also:
+  - container ship loading at a port
+  - crane lowering a shipping container onto a stack
+  - shipping container close-up at a port at dusk
+  avoid: A named port, shipping line, crane maker or country shown as if this were theirs (it is an invented port and no
+    box carries a readable mark); a line about an inspection, a search, food or any stated contents (the box is shut and
+    nobody is there); a line about an accident, a strike, congestion or a stopped port (the crane is working normally);
+    a line about driverless vehicles or a whole terminal seen from the air; a count of containers, a tonnage or a price.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/port-container-crane.mp4
+  colours:
+  - weathered oxide red box; slate blue, grey-green and warm grey boxes below
+  - low warm light from the left, muted teal dusk sky with an amber-peach horizon
+  - dark grey headblock and sheaves, dull galvanised door gear
+  - worn yellow-gold paint (the spreader only)
+  luma: 66.8
+  loop_score: 1.18
+- slug: rack-network-cables
+  key: network cables plugged into a server rack
+  says: 'Everything runs over this: network cables, plugged into the rack.'
+  topics:
+  - network connections in a data centre
+  - cloud and internet infrastructure
+  - how servers are connected
+  - outages and connectivity
+  - data moving between systems
+  also:
+  - server rack with network cables, shallow focus
+  - server rack with network cables in a cloud data centre
+  avoid: A named network, cloud or switch maker shown as if this were its hardware (it is invented); a line about fibre
+    or light in a cable (these are copper patch cords); a line about GPUs, servers or drives (the hero is the cabling);
+    a line about a person, an engineer or a repair (nobody is seen); a line about a cable being cut, pulled or plugged in
+    (all stay seated); a count of ports or a speed.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/rack-network-cables.mp4
+  colours:
+  - charcoal powder coat and grey jackets
+  - muted grey-blue
+  - faded teal
+  - clear plastic, satin port metal
+  - '#B98A10 (the one amber cable and its boot)'
+  luma: 51.1
+  loop_score: 0.59
