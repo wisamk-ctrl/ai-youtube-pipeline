@@ -11,4 +11,4 @@ voice-first assemble
 10-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-10-voice-8fe6e28a.mp3
 11-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-11-voice-3df95f33.mp3
 12-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/2026-s2e02-uae-ai-whos-who-12-face-530c9855.mp3 https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-s2e02-uae-ai-whos-who/face-7768d54f4b018a9db6a4.mp4
-{"duration": 1503.711, "width": 1920, "height": 1080, "faces": 3, "voice": "221a72883e64a46eb488c0e471a84934"}
+{"duration": 1503.711, "width": 3840, "height": 2160, "faces": 3, "voice": "221a72883e64a46eb488c0e471a84934"}
