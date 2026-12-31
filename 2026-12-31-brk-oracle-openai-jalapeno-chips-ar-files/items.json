@@ -1,0 +1,62 @@
+[
+  {
+    "source": "Dealroom",
+    "source_type": "rss",
+    "title": "Broadcom backs Oracle's purchase of OpenAI's Jalapeño chips with up to $16 billion",
+    "summary": "# Broadcom backs Oracle's purchase of OpenAI's Jalapeño chips with up to $16 billion Key takeaways from The Information's video with Nvidia reporter Phoebe Liu on OpenAI's custom AI chips (December 2026): **OpenAI signs its first financing deal for Jalapeño.** Liu reported that OpenAI has signed its first financing agreement for Jalapeño, the custom AI chip it designed with Broadcom and unveiled in the summer of 2026. The chip programme is planned to reach up to 10 gigawatts, and Liu estimated it could cost $180 billion across several generations of chips. **Broadcom provides Oracle with up to $16 billion at 5.5%.** Broadcom is lending Oracle up to $16 billion through vendor financing at a 5.5% interest rate, which Liu called very low compared with other chip deals. Oracle can use the money to buy Jalapeño chips and install them in an Oracle data centre, presumably for OpenAI to lease back to train and run its models. Liu said it is unknown whether Oracle buys directly from Broadcom or through OpenAI. **Custom silicon aims to remove Nvidia's margin.** Liu said Nvidia commands high margins because of the quality of its chips and its dominant share, especially in training AI models. OpenAI's contracts to rent Nvidia compute usually include Nvidia gross margins of more than 70%, plus an additional margin for the cloud provider. She estimated that a successful custom chip could reduce OpenAI's compute costs by 50%. **Inference-focused design shows promising early results.** OpenAI designed Jalapeño primarily for inference, running AI models, although Liu said it could technically also be used for training. Focusing on inference made the chip somewhat easier to design. OpenAI has said Jalapeño runs at least as well as Nvidia's previous-generation Blackwell on some internal benchmarks; Liu was encouraged by early results but said performance at scale is unclear. **OpenAI could turn its chips into a revenue stream.** A person close to the chip effort told Liu that OpenAI is casting a wide net for places to deploy Jalapeño, and Liu expects more financing deals. She thinks OpenAI would ideally like the chips to become a significant revenue generator, similar to Google, which buys chips from design partners and is starting to resell them. Investors are worried about OpenAI's compute costs and cash burn, and about whether its revenue can catch up with Anthropic before it tries to go public in the spring. **Signed deal may give Jalapeño priority over Nvidia chips.**…",
+    "url": "https://app.dealroom.co/news/note/broadcom-backs-oracle-s-purchase-of-openai-s-jalape-o-chips-with-up-to-16-billion",
+    "published": "2026-12-31T07:18:16+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "Broadcom",
+      "NVIDIA",
+      "OpenAI"
+    ],
+    "id": "4627fb179f"
+  },
+  {
+    "source": "ET CIO",
+    "source_type": "rss",
+    "title": "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeno chips, the Information reports",
+    "summary": "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeno chips, the Information reports ET CIO",
+    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPQVVTakZqVnJNeU1pXzBuaUcwQ2ZzMFhxOVN6c3ltQ2R2dzRicTJnZ0FDSlA4V093M01PWUNIbGZ6cFlxcGNkNWJDQk95U29TOWhYV0JDMlFjdVBJSGktMmRvYTJQcFlLU0JxWkowQ21jMGVsalhyVmgyOWtHeUtvTkstekFDV0kzcURZRlF2WENQMWpKVThFcVlONWdtVzZVMXRxbEQwZUhTYXZtVUdCSEpZRmVVNU1LMHkzcEctbndMTHVrOW1FZXF3aXlIT0R0ZTROMkhNem9tcmhGcjM2Y1dVSngyYng5MWtv0gHwAUFVX3lxTE1aeWdiRGxXa0t2Z0xzSDJTb0RBR0x6bG1uSUlrRzN5UEZPZjlTWTBKQVN6XzFnZm1PU0h1YkJrdDQwLTNEeFpXV3U4dU9xcTNXUTE2UHJTUVlyMFVhS1JYd2pZWlJNaHIzY1c5dXRsNTNpdXRhU0FueHYySnowSG96eXNLc3Z3QkdDSGZzbUhWVW9tdXVNSjAwRWhmc2E4TTA3djVtVnBVdXVvU2hLTDZFWF9XZGszalpVVlFpOVhQVExRb2FKYnozTU1LXzhxdU50MXNIRWF6MDR6ZFdoTVhSaDM5cHFMWDJ5RVg2eUw1QQ?oc=5",
+    "published": "2026-12-30T18:17:31+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "c8b25bf871"
+  },
+  {
+    "source": "The Information",
+    "source_type": "rss",
+    "title": "Oracle Borrowing Up To $16 Billion to Buy OpenAI’s Jalapeño Chips",
+    "summary": "Oracle Borrowing Up To $16 Billion to Buy OpenAI’s Jalapeño Chips The Information",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeUdsWUdFS294cnRnYno1UkFrc0xqQTJpbzhNWlRWaUs2bmdiSjhEVDc4QVVNcXFwMGtRVFRPOGEyVFZIRW5mTUVqR0FMWHM0T0c1MFJVcVVzWS1RM1lHaUZpRDRkRzJRa1VfNVBVX2tHMG8yT0lNbmdMeVJPbHJISnFfdmFNVlZoeWQ2WDV6M013b3BhV28wZmVR?oc=5",
+    "published": "2026-12-30T02:39:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "20513066b0"
+  }
+]

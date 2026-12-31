@@ -1,0 +1,112 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Oracle headquarters",
+  "start": 0.0,
+  "end": 6.36,
+  "seconds": 6.36,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "d1b03f638d2e06534ae1259f.mp4",
+  "line": "شركة أوراكل (Oracle) عم تتديّن مبلغ بيوصل لستّعشر مليار دولار، عشان تشتري شرايح أوبن إيه آي (OpenAI)"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Broadcom headquarters",
+  "start": 6.36,
+  "end": 12.8,
+  "seconds": 6.44,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "362356ecbf38266b4c08e01d.mp4",
+  "line": "واللي بيديّنها هي شركة برودكوم (Broadcom) بفايدة خمسة ونُص بالمية، حسب موقع ذي إنفورميشن (The Information)"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Nvidia headquarters",
+  "start": 12.8,
+  "end": 20.68,
+  "seconds": 7.88,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "c585a6311d10de6fae9748e9.mp4",
+  "line": "لكل اللي بيتابعونا من الخليج، هاد هو الهدف هامش الربح الإجمالي عند إنفيديا (NVIDIA)، اللي بالعادة أكتر من سبعين بالمية"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro of AI accelerator die, memory stacks, gold capacitors",
+  "start": 20.68,
+  "end": 28.72,
+  "seconds": 8.04,
+  "notes": [
+   "our own library clip «macro of AI accelerator die, memory stacks, gold capacitors»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "الشريحة اسمها هالابينيو (Jalapeño)، صمّمتها أوبن إيه آي مع برودكوم، وشغلها الأساسي تشغيل موديلات الذكاء الاصطناعي"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "50% | خفض محتمل في تكاليف حوسبة أوبن إيه آي",
+  "start": 28.72,
+  "end": 36.45,
+  "seconds": 7.73,
+  "notes": [],
+  "asset": "e0ccb8fd697a4e7a7805c54b.mp4",
+  "line": "وإذا نجحت الشريحة، ممكن تنزّل تكلفة الحوسبة على أوبن إيه آي خمسين بالمية، حسب تقدير مراسل ذي إنفورميشن"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "CPU, GPU, TPU and phone NPU chips on lab bench",
+  "start": 36.45,
+  "end": 44.0,
+  "seconds": 7.55,
+  "notes": [
+   "our own library clip «CPU, GPU, TPU and phone NPU chips on lab bench»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "أوبن إيه آي بتقول إنه أداء شريحتها بمستوى شريحة بلاكويل (Blackwell) من إنفيديا، ببعض اختباراتها الداخلية"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cold aisle between server racks, cyan and magenta LED strips, haze",
+  "start": 44.0,
+  "end": 48.84,
+  "seconds": 4.84,
+  "notes": [
+   "our own library clip «cold aisle between server racks, cyan and magenta LED strips, haze»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "بس لسّا مش واضح كيف رح يكون أداءها لما تشتغل على نطاق واسع"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 48.84,
+  "end": 55.48,
+  "seconds": 6.64,
+  "notes": [
+   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "طيب، بعد هالخبر، شو بتختار شركتك: شرايح إنفيديا ولا شرايح مصمّمة حسب الطلب؟"
+ }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "title": "أوراكل ستشتري رقائق أوبن إيه آي",
+    "start": 0.0,
+    "end": 55.42,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "أوراكل تقترض حتى 16 مليار دولار لشراء رقائق",
+    "hook_variant": "A",
+    "question": "إنفيديا أم الرقائق المخصصة: أيهما تختار شركتك؟",
+    "answer": "اختيارنا: إنفيديا، لأن أداء هالابينيو عند التشغيل على نطاق واسع لم يتضح بعد.",
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "money",
+    "cover_face": false
+  }
+]
