@@ -52,6 +52,16 @@ def test_the_comment_prompt_comes_with_the_closing_question_only():
     assert t.ask_from(SRT.replace("off?", "off.")) is None
 
 
+def test_english_captions_without_full_stops_take_the_sentences_from_the_script():
+    """The first English render kept "Answer in the comments" on screen from its first second to its last."""
+    srt = SRT.replace("Claude.", "Claude").replace("this.", "this")
+    script = ("[Section: x]\n\n[Visual: stock a]\nGrok was learning from Claude.\n\n[Visual: stock b]\nThe New York Times says "
+              "300 people worked on this.\n\n[Visual: stock c]\nSo what happens the day it's switched off?\n")
+    assert t.ask_from(srt, script) == pytest.approx(6.2) and t.hook_end(srt, script) == pytest.approx(2.4)
+    long = srt.replace("00:00:09,000", "00:00:30,000")
+    assert t.ask_from(long) is None                     # sentence ends unknown: no prompt over the whole Short
+
+
 def _shots(tmp_path):
     img = tmp_path / "p.jpg"
     img.write_bytes(b"x")
@@ -83,6 +93,16 @@ def test_missing_photos_open_on_footage_and_long_shots_are_cut():
     shown = [(e.get("under") or e["src"], e.get("zoom")) for e in got]
     assert all(a != b for a, b in zip(shown, shown[1:]))                 # the picture changes at every cut
     assert all(x["b"] == y["a"] for x, y in zip(got, got[1:])) and got[-1]["b"] == 50.0
+
+
+def test_footage_of_a_place_is_never_lent_to_another_line():
+    """A Gulf corniche opened the story of an Indian bank's leak (2026-12-31)."""
+    shots = [Shot("visual", "photo", "State Bank of India headquarters", 0, 6), Shot("visual", "stock", "marble bank hall", 6, 10),
+             Shot("visual", "stock", "Drone over a Gulf corniche at blue hour", 10, 14)]
+    got = t.plan(shots, {n: Path(f"c{n}.mp4") for n in range(3)}, 14.0)
+    assert {e["src"].name for e in got if e["b"] <= 6} == {"c1.mp4"}
+    got = t.plan([shots[0], shots[2]], {0: Path("c0.mp4"), 1: Path("c2.mp4")}, 14.0, lambda p: "SBI")
+    assert got[0]["how"] == "card" and "c2.mp4" not in str(got[0].get("under"))
 
 
 def test_a_story_with_no_footage_still_names_who_it_is_about():
