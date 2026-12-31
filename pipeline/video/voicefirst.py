@@ -364,7 +364,21 @@ def voice_check(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Pat
     return dest
 
 
-def _picture_in_one(faces: list[tuple], tops: list[float], narration: Path, dest: Path, out_dir: Path,
+LIPS_LATER_MAX = 0.2   # a longer hold would be a fault of its own, not a correction
+
+
+def lips_later(e: dict[str, Any], cfg: dict[str, Any]) -> str:
+    """The filter that plays a generated face clip a frame or two after its sound: HeyGen's lips run ahead of the voice
+    (measured 2026-12-31; the founder chose the corrected side of a side-by-side). The clip's first frame is held, in
+    the clip's own time, so a changed tempo changes the hold with it. "" for the founder's own footage, whose sound is
+    the clip's own (own_voice `open`/`close`)."""
+    if e.get("clean") or e.get("video") == e.get("audio"):
+        return ""
+    late = float(_cfg(cfg).get(f"lips_later_{cfg.get('language', 'ar')}", 0) or 0)
+    return f"tpad=start_mode=clone:start_duration={min(late, LIPS_LATER_MAX):.3f}," if late > 0 else ""
+
+
+def _picture_in_one(faces: list[tuple], tops: list[float], lates: list[str], narration: Path, dest: Path, out_dir: Path,
                     cfg: dict[str, Any], total: float, lead: float, tempo: float) -> None:
     """talking_head.mp4 as it was made until 2026-12-02: one encode that draws the backdrop for the whole length and
     lays every face over it. Kept for when the parts fail."""
@@ -386,11 +400,11 @@ def _picture_in_one(faces: list[tuple], tops: list[float], narration: Path, dest
             extra += ["-loop", "1", "-i", str(bg)]
             x = 0 if cfg.get("language", "ar") == "ar" else w - pw
             graph += (f"[{idx}:v]fps={fps},scale={w}:{h},setsar=1[bg{k}];"
-                      f"[{k - 1}:v]setpts=PTS/{tempo:.3f},scale={pw}:{h},fps={fps},setsar=1[pf{k}];"
+                      f"[{k - 1}:v]{lates[k - 1]}setpts=PTS/{tempo:.3f},scale={pw}:{h},fps={fps},setsar=1[pf{k}];"
                       f"[bg{k}][pf{k}]overlay=x={x}:y=0:shortest=1,")
         else:
             # `top` says where the crop sits (0 = the top edge, 0.5 = the middle).
-            graph += (f"[{k - 1}:v]setpts=PTS/{tempo:.3f},scale={w}:{h}:force_original_aspect_ratio=increase,"
+            graph += (f"[{k - 1}:v]{lates[k - 1]}setpts=PTS/{tempo:.3f},scale={w}:{h}:force_original_aspect_ratio=increase,"
                       f"crop={w}:{h}:(iw-{w})/2:(ih-{h})*{tops[k - 1]:.3f},fps={fps},setsar=1,")
         hold = f"tpad=start_mode=clone:start_duration={lead:.3f}," if lead and k == 1 and a == 0.0 else ""
         graph += (f"{hold}tpad=stop_mode=clone:stop_duration={b - a:.3f},trim=duration={b - a:.3f},"
@@ -421,8 +435,8 @@ def open_clip(cfg: dict[str, Any], work: Path) -> Path | None:
 _X264 = ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-bf", "0", "-pix_fmt", "yuv420p"]
 
 
-def _picture_from_parts(faces: list[tuple], tops: list[float], narration: Path, dest: Path, work: Path, out_dir: Path,
-                        cfg: dict[str, Any], total: float, lead: float, tempo: float) -> None:
+def _picture_from_parts(faces: list[tuple], tops: list[float], lates: list[str], narration: Path, dest: Path, work: Path,
+                        out_dir: Path, cfg: dict[str, Any], total: float, lead: float, tempo: float) -> None:
     """talking_head.mp4 from parts joined without encoding: each face clip encoded for its own span, the backdrop
     encoded once as one second and listed as often as each gap needs (plus the gap's odd frames). The single encode
     drew 4K backdrop frames for the whole episode and passed each through one overlay per face: 290 s on GitHub's
@@ -479,11 +493,11 @@ def _picture_from_parts(faces: list[tuple], tops: list[float], narration: Path, 
             extra = ["-loop", "1", "-i", str(opening_backdrop(out_dir, cfg, pw, w, h))]
             x = 0 if cfg.get("language", "ar") == "ar" else w - pw
             graph = (f"[1:v]fps={fps},scale={w}:{h},setsar=1[bg];"
-                     f"[0:v]setpts=PTS/{tempo:.3f},scale={pw}:{h},fps={fps},setsar=1[pf];"
+                     f"[0:v]{lates[k]}setpts=PTS/{tempo:.3f},scale={pw}:{h},fps={fps},setsar=1[pf];"
                      f"[bg][pf]overlay=x={x}:y=0:shortest=1,{pad}")
         else:
             # `top` says where the crop sits (0 = the top edge, 0.5 = the middle).
-            graph = (f"[0:v]setpts=PTS/{tempo:.3f},scale={w}:{h}:force_original_aspect_ratio=increase,"
+            graph = (f"[0:v]{lates[k]}setpts=PTS/{tempo:.3f},scale={w}:{h}:force_original_aspect_ratio=increase,"
                      f"crop={w}:{h}:(iw-{w})/2:(ih-{h})*{tops[k]:.3f},fps={fps},setsar=1,{pad}")
         seg = parts / f"face_{k:02d}.mp4"
         jobs.append(lambda clip=clip, extra=extra, graph=graph, n=n, seg=seg: _run(
@@ -641,7 +655,7 @@ def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, 
     gap, lead, lead_out, tempo, ends = (placing(cfg)[k] for k in ("gap", "lead", "lead_out", "tempo", "ends"))
     work = out_dir / "assemble"
     work.mkdir(parents=True, exist_ok=True)
-    wavs, faces, tops, srcs, t = [], [], [], [], lead
+    wavs, faces, tops, lates, srcs, t = [], [], [], [], [], lead
     joins: list[dict[str, Any]] = []   # where one voice chunk ends and the next begins (the x10 review listens there)
     known: list | None = []            # every word of the narration with its time, when all chunks know theirs
     takes = _last_takes(entries, out_dir, lead, lead_out) if ends == 1.0 else {}
@@ -696,6 +710,7 @@ def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, 
                                    "ask the founder for a new clip.")
             faces.append((e["id"], clip, start, round(t + d, 3)))
             tops.append(min(1.0, max(0.0, float(e.get("top", vf.get("face_top", 0.5))))))
+            lates.append(lips_later(e, cfg))
         wavs.append(wav)
         if n < len(entries) - 1:
             joins.append({"after": e["id"], "at": round(t + d, 3), "gap": gap})
@@ -713,10 +728,10 @@ def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, 
          "-map", "[a]", "-c:a", "pcm_s16le", str(narration))
     dest = out_dir / "talking_head.mp4"
     try:
-        _picture_from_parts(faces, tops, narration, dest, work, out_dir, cfg, total, lead, tempo)
+        _picture_from_parts(faces, tops, lates, narration, dest, work, out_dir, cfg, total, lead, tempo)
     except Exception as exc:  # noqa: BLE001 — the single encode is slower, never wrong
         log.warning("Talking head from parts failed (%s); one encode of the whole length instead", str(exc)[:300])
-        _picture_in_one(faces, tops, narration, dest, out_dir, cfg, total, lead, tempo)
+        _picture_in_one(faces, tops, lates, narration, dest, out_dir, cfg, total, lead, tempo)
     spans = [{"id": i, "start": a, "end": b} for i, _, a, b in faces]
     (out_dir / "face_spans.json").write_text(json.dumps(spans, indent=2), encoding="utf-8")
     (out_dir / "voice_joins.json").write_text(json.dumps(joins, indent=1), encoding="utf-8")
