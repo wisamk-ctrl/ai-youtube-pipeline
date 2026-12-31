@@ -266,7 +266,8 @@ def reach(platform: str, e: dict[str, Any], o: dict[str, Any], cache: dict, clie
     try:
         noise = {key(n) for n in NOISE}
         posts: list[tuple[str, int, str]] = []
-        for f in dict.fromkeys((fn, (sources or SOURCES)["youtube"])):
+        src = sources or SOURCES     # TikTok's too: the dozen Instagram Reels we can read seldom pass the bar (31 December: none did)
+        for f in dict.fromkeys(src[p] for p in (platform, "tiktok", "youtube") if p in src):
             for q in GULF[lang]:
                 try:
                     posts += f(q, int(o["days"]), lang)

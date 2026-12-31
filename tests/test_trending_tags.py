@@ -213,3 +213,11 @@ def test_two_off_topic_tags_the_most_viewed_first_and_none_with_few_views():
 
 def test_a_second_off_topic_tag_never_leaves_one_subject_alone():
     assert trending.widen(["#Meta", "#Llama", "#UAE"], ["A1", "B1"], 3, [], None, None, 2)[0] == ["#Meta", "#UAE", "#A1"]
+
+
+def test_instagram_also_draws_on_tiktoks_gulf_trends():
+    none = lambda q, d, l: []          # noqa: E731
+    c = Client()
+    c.safe = ["#DubaiNYE"]
+    src = {"instagram": none, "youtube": none, "tiktok": lambda q, d, l: _posts("#DubaiNYE", "#DubaiNYE", views=200000)}
+    assert trending.reach("instagram", _entry(), {**trending.DEFAULTS}, {}, c, src) == ["DubaiNYE"]
