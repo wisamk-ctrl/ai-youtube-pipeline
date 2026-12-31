@@ -207,8 +207,11 @@
     "week": "2026-s2e06-ai-rules-in-the-gulf-en",
     "video_id": "YrxHfTzGRRI",
     "release_at": "2026-12-31T13:00:00Z",
-    "status": "waiting",
-    "last_check": "2026-12-31T12:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "status": "public",
+    "last_check": "2026-12-31T12:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "at": "2026-12-31T13:09:35Z",
+    "note": "released on time, YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "first_comment": "UgynvHbgzLdBq2Q366p4AaABAg"
   },
   {
     "week": "2026-s2e06-ai-rules-in-the-gulf",
@@ -223,7 +226,7 @@
     "video_id": "QEe6UM-n22k",
     "release_at": "2027-01-07T13:00:00Z",
     "status": "waiting",
-    "last_check": "2026-12-31T12:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "last_check": "2026-12-31T13:09Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
   },
   {
     "week": "2026-W52",
@@ -282,13 +285,13 @@
     "video_id": "CTtMl0V-rng",
     "release_at": "2027-01-07T14:00:00Z",
     "status": "waiting",
-    "last_check": "2026-12-31T12:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "last_check": "2026-12-31T13:09Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
   },
   {
     "week": "2026-s2e06-ai-rules-in-the-gulf",
     "video_id": "JSLGn5Ls1qA",
     "release_at": "2026-12-31T14:00:00Z",
     "status": "waiting",
-    "last_check": "2026-12-31T12:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "last_check": "2026-12-31T13:09Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
   }
 ]
