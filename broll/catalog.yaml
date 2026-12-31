@@ -1521,6 +1521,44 @@ clips:
     violet/indigo: dusk haze and shadow toe
   luma: 77.2
   loop_score: 3.72
+- slug: container-ship-aerial-sunset
+  key: container ship at sea from above at sunset, tugs and gulls, port cranes behind
+  says: 'Goods on the move: a loaded container ship heads out from port at sunset with tugs beside it.'
+  topics:
+  - trade
+  - shipping
+  - supply chains
+  - chip and hardware exports
+  - tariffs and export controls
+  - logistics
+  avoid: Lines naming a real ship, port or shipping line; lines about an accident, attack, blockade or delay (the ship sails
+    normally); lines about loading or unloading; lines about a crewless ship.
+  origin: ltx
+  width: 1280
+  height: 720
+  seconds: 12.0
+  loop: false
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-ltx/container-ship-aerial-sunset.mp4
+  luma: 82.7
+- slug: container-ship-harbour-side
+  key: side view of loaded container ship leaving harbour, low sun, quay cranes
+  says: A fully loaded container ship leaves the harbour in low sun, a tug behind it and cranes on the quay.
+  topics:
+  - trade
+  - shipping
+  - supply chains
+  - chip and hardware exports
+  - tariffs and export controls
+  - Gulf economy
+  avoid: Lines naming a real ship, port or shipping line; lines about an accident, attack, blockade or delay (the ship sails
+    normally); a close crop on the hull (faint marks where lettering was painted out).
+  origin: ltx
+  width: 1280
+  height: 720
+  seconds: 12.0
+  loop: false
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-ltx/container-ship-harbour-side.mp4
+  luma: 93.6
 - slug: chip-family-bench
   key: CPU, GPU, TPU and phone NPU chips on lab bench
   says: 'Four kinds of AI-era chips side by side: a desktop CPU under its heat spreader, a GPU module with HBM around the
@@ -2306,6 +2344,24 @@ clips:
   - '#D9B13B gold LED fins and uplight on the hero crown only'
   luma: 61.2
   loop_score: 2.04
+- slug: coastal-highway-dusk
+  key: evening traffic on a coastal highway beside the sea, headlights and street lamps
+  says: 'A city on the move: steady evening traffic on a wide coastal road beside the sea.'
+  topics:
+  - traffic
+  - transport and mobility
+  - smart cities
+  - self-driving cars
+  - daily life and commuting
+  avoid: Lines naming a real road or city, a Gulf city above all (the low buildings do not look like one); lines about an
+    accident, a jam or an empty road; lines saying these cars drive themselves (ordinary cars).
+  origin: ltx
+  width: 1280
+  height: 720
+  seconds: 12.0
+  loop: false
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-ltx/coastal-highway-dusk.mp4
+  luma: 67.7
 - slug: usage-bill-printer
   key: receipt printer beside server rack feeding blank paper onto a floor pile
   says: 'Using AI runs up a bill: every pulse of compute through the rack prints a little more receipt, and the paper keeps
@@ -3017,6 +3073,27 @@ clips:
   - neutral charcoal background
   luma: 67.3
   loop_score: 2.38
+- slug: circuit-board-assembly-line
+  key: electronics assembly line in a factory, machine head placing components
+  says: 'Electronics being made: a machine head moves over long circuit boards on a factory line and sets parts in place.'
+  topics:
+  - electronics manufacturing
+  - hardware supply chain
+  - AI hardware production
+  - factory automation
+  - chip and hardware exports
+  also:
+  - circuit board assembly line
+  - circuit board factory
+  avoid: A named factory, company or product (the line is invented); lines about making the chips themselves, wafers or
+    cleanrooms (this is board assembly); lines about workers or jobs (nobody is there); lines about humanoid robots.
+  origin: ltx
+  width: 1280
+  height: 720
+  seconds: 8.0
+  loop: false
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-ltx/circuit-board-assembly-line.mp4
+  luma: 80.8
 - slug: log-lines-monitor
   key: log rows scrolling on a server-room monitor, one row gold
   says: Every action leaves a line in the log; one of them matters.
@@ -3180,6 +3257,25 @@ clips:
   - '#D8AB58, tarnished (the brass terminal clamp only)'
   luma: 41.4
   loop_score: 1.51
+- slug: desert-power-lines
+  key: electricity pylons and power lines crossing desert dunes, wind turbines behind
+  says: 'Power has to travel to reach the data centres: high-voltage lines cross the dunes with wind turbines on the horizon.'
+  topics:
+  - the power AI data centres need
+  - electricity demand and the grid
+  - power grid and transmission
+  - energy for AI
+  - wind power
+  - Gulf gigawatt build-out
+  avoid: A named utility, project or country shown as if this were its site; lines about a blackout, fault or repair (the
+    lines stand intact); lines about nuclear, gas or solar power (none is seen); a voltage, a power figure or a price.
+  origin: ltx
+  width: 1280
+  height: 720
+  seconds: 10.0
+  loop: false
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-ltx/desert-power-lines.mp4
+  luma: 105.5
 - slug: fibre-light-pulse
   key: light pulse travelling along a fibre optic cable into a network switch
   says: One request travels down the line and reaches the machine.
@@ -3276,6 +3372,43 @@ clips:
   - brushed, tarnished brass (the earthing bar only)
   luma: 63.3
   loop_score: 1.31
+- slug: telecom-mast-city-dusk
+  key: mobile network mast with antennas at dusk, lit roads below
+  says: 'The network that connects a whole city: a mast with antennas and small dishes above busy roads at dusk.'
+  topics:
+  - telecom companies and operators
+  - mobile networks and connectivity
+  - 5G and network coverage
+  - national AI infrastructure
+  - smart cities
+  avoid: A named operator, equipment maker or city (the mast and the city are invented); lines about an outage, a fault
+    or a storm; lines about satellites or undersea cables; a count of masts or users, or a speed figure.
+  origin: ltx
+  width: 1280
+  height: 720
+  seconds: 12.0
+  loop: false
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-ltx/telecom-mast-city-dusk.mp4
+  luma: 80.6
+- slug: satellite-dishes-dusk
+  key: row of satellite dishes and palm trees beside a wet road at dusk
+  says: 'Satellite links on the ground: a row of large dishes points at the evening sky beside a palm-lined road.'
+  topics:
+  - satellite internet
+  - satellite communications
+  - space and AI
+  - connectivity
+  - telecom infrastructure
+  - national AI infrastructure
+  avoid: A named satellite company, ground station or city (the site is invented); lines about a satellite, rocket or launch
+    being seen (only ground dishes are); lines about radio astronomy, spying or the military; lines about mobile masts.
+  origin: ltx
+  width: 1280
+  height: 720
+  seconds: 12.0
+  loop: false
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-ltx/satellite-dishes-dusk.mp4
+  luma: 82.7
 - slug: boardroom-city-view
   key: empty conference room with a city view, long table and chairs
   says: The room is ready; nobody has decided yet.

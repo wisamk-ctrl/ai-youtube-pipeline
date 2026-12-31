@@ -372,14 +372,38 @@ LTX_BESIDE = {"container-yard-aerial": "automated-port", "desert-data-halls-flyi
               "gulf-waterfront-dusk": "uae-skyline-dusk", "dhows-gulf-evening": "qatar-bay-night",
               "warehouse-robot-arms": "agent-robot-cell"}
 
+# The second seven (founder 2026-12-31), cut to the show's 12 s limit for a shot, or shorter where the end went wrong.
+LTX_SECOND = {"container-ship-aerial-sunset": 12, "coastal-highway-dusk": 12, "container-ship-harbour-side": 12,
+              "telecom-mast-city-dusk": 12, "satellite-dishes-dusk": 12, "desert-power-lines": 10,
+              "circuit-board-assembly-line": 8}
+
 
 def test_the_ai_generated_clips_join_the_library_and_leave_the_blender_ones_in_place():
     """Founder 2026-12-30: seven clips made with LTX-2.3 added beside the Blender clip of the same subject. A script that
     names either clip by its key gets that clip, so no script written before then changes its picture."""
     entries = {e["slug"]: e for e in cat.load()}
     lib = list(cat.library(cat.load()).items())
-    assert {s for s, e in entries.items() if e["origin"] == "ltx"} == set(LTX_BESIDE)
+    assert {s for s, e in entries.items() if e["origin"] == "ltx"} == set(LTX_BESIDE) | set(LTX_SECOND)
     for new, old in LTX_BESIDE.items():
         assert "/broll-ltx/" in entries[new]["url"] and "/broll-v3/" in entries[old]["url"]
         for slug in (new, old):
             assert visual_assets.library_pick(entries[slug]["key"], lib)[1] == entries[slug]["url"]
+
+
+def test_the_second_seven_ai_clips_are_offered_and_the_blender_neighbours_keep_their_searches():
+    """Founder 2026-12-31, from eleven shown. Each is taken by its key, and a search the catalogue lists under a Blender
+    clip still takes that sharper 4K clip."""
+    entries = {e["slug"]: e for e in cat.load()}
+    lib = list(cat.library(cat.load()).items())
+    for slug, seconds in LTX_SECOND.items():
+        e = entries[slug]
+        assert e["seconds"] == seconds <= 12 and "/broll-ltx/" in e["url"] and e["avoid"]
+        assert visual_assets.library_pick(e["key"], lib)[1] == e["url"]
+    for old in ("telecom-tower-dusk", "substation-insulators", "graphics-card-board", "automated-port"):
+        for search in [entries[old]["key"], *entries[old].get("also", [])]:
+            assert visual_assets.library_pick(search, lib)[1] == entries[old]["url"], search
+    line, mast = entries["circuit-board-assembly-line"]["url"], entries["telecom-mast-city-dusk"]["url"]
+    assert visual_assets.library_pick("circuit board assembly line in a factory", lib)[1] == line
+    for search, wrong in (("microchip on a circuit board macro", line), ("glowing padlock on circuit board animation", line),
+                          ("city traffic time lapse night", mast), ("city lights at night seen from above", mast)):
+        assert (visual_assets.library_pick(search, lib) or ("", ""))[1] != wrong, search
