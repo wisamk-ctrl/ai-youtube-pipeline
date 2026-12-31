@@ -2,7 +2,7 @@
 
 **45 to fix now**, 0 pipeline changes.
 
-⛔ x10 gate: 1 clear-cut fault(s): Black picture for about 8 s. Fix them and render again, or write the reason they stay in reviewed/2026-s2e02-uae-ai-whos-who-en/x10_ok.txt
+✅ x10 gate: 1 fault(s) overruled in reviewed/2026-s2e02-uae-ai-whos-who-en/x10_ok.txt (Founder, 2026-12-25 ("Start 4K for 7 January", asked with this clip named): the black picture at 13:20 is a false alarm.): Black picture for about 8 s
 
 ### Fix list (ranked)
 1. **fix now** · picture · major · **gate** · 13:20: Black picture for about 8 s. → A shot failed to render: find it in shots.json and render it again.

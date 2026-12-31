@@ -1,0 +1,42 @@
+Three institutions sit at the centre of the UAE's AI plans: a council, a company and an investment firm. This episode maps who sets the rules, who holds the money, who builds, and how the US partnership fits.
+
+This video is part of the series "AI in the Gulf": who is building AI in the Gulf, and with what money, chips, models and rules.
+Watch the whole series, including the episodes already out: https://www.youtube.com/playlist?list=PLBwaRPUWmsyA
+Earlier episodes in this series:
+- Sovereign AI: https://youtu.be/pNq31I-gyOw
+- Gulf data centres: https://youtu.be/ezpnAjj5pUg
+- AI rules in the Gulf: https://youtu.be/YrxHfTzGRRI
+The weekly AI news episodes, on the channel: https://www.youtube.com/@AIThisWeekME
+
+In this episode:
+00:00 Two layers of government
+03:27 G42, a family of companies
+07:54 The money and the brains
+13:07 Dubai's lane
+14:51 The US partnership
+18:50 The bottom line
+
+Sources:
+- About G42: https://www.g42.ai/about
+- G42 launches Core42 to deliver national-scale enterprise cloud and AI capabilities: https://www.g42.ai/resources/news/g42-launches-core42-deliver-national-scale-enterprise-cloud-and-ai-capabilities
+- Microsoft invests $1.5 billion in Abu Dhabi's G42 to accelerate AI development and global expansion: https://news.microsoft.com/source/2024/04/16/microsoft-invests-1-5-billion-in-abu-dhabis-g42-to-accelerate-ai-development-and-global-expansion/
+- Microsoft and G42 Accelerate UAE's Digital Future with Major Data Centre Expansion: https://www.g42.ai/resources/news/microsoft-and-g42-accelerate-uaes-digital-future-major-data-centre-expansion
+- Abu Dhabi's G42 raises $100m from stake sale in Presight AI: https://www.thenationalnews.com/business/markets/2025/09/03/abu-dhabis-g42-to-offer-2-stake-in-presight-ai-to-institutional-investors/
+- Presight Delivers 22.2% Revenue Increase ... in Q1-2026: https://www.g42.ai/resources/news/presight-delivers-222-revenue-increase-and-double-digit-growth-ebitda-and-profit-after-tax-q1-2026
+- G42 and Government of India Formalize Commercial Framework for Condor Galaxy India AI Supercomputer: https://www.g42.ai/resources/news/g42-and-government-india-formalize-commercial-framework-condor-galaxy-india-ai-supercomputer
+- G42 Signs Strategic Agreements to Explore AI Infrastructure and Applications in Greece: https://www.g42.ai/resources/news/g42-signs-strategic-agreement-explore-ai-infrastructure-applications-greece
+- Global Tech Alliance Launches Stargate UAE: https://www.g42.ai/resources/news/global-tech-alliance-launches-stargate-uae
+- Microsoft's $15.2 billion USD investment in the UAE: https://blogs.microsoft.com/on-the-issues/2025/11/03/microsofts-15-2-billion-usd-investment-in-the-uae/
+- Introducing Stargate UAE: https://openai.com/index/introducing-stargate-uae/
+- G42 welcomes a new milestone in the U.S.-UAE AI partnership: https://www.g42.ai/resources/news/g42-welcomes-new-milestone-us-uae-ai-partnership
+
+About the host:
+Wissam Kishek has spent 25 years in enterprise software across the Middle East, Turkey and Africa, at companies including Microsoft, Oracle and TIBCO. He now advises AI and software companies entering the region and builds AI products of his own.
+
+Stock footage: Wikimedia Commons (Foundations World Economic Forum, CC BY 2.0, Wadiia, CC BY-SA 4.0, Bahnfrend, CC BY-SA 4.0, Coolcaesar, CC BY-SA 4.0, Anna Zvereva from Tallinn, Estonia, CC BY-SA 2.0, Md Shaifuzzaman Ayon, CC BY-SA 4.0, Lasse Fuss, CC BY-SA 3.0) · Pixabay (TungArt7, Engin_Akyurt, JoteF, Lgs_Design, MrWashingt0n, olenchic, Coverr-Free-Footage, Vimeo-Free-Videos, tommyvideo, MotionVision, arifkiron, Digital_Expert, blackmarketmusic, Danil_Shostak, doktorkleinmusic, LadislavBur, postcardtrip, Radds, seyhmuskino, aframeinmotion)
+
+Partnerships: aithisweek.partnerships@gmail.com
+
+Note: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.
+
+#G42 #AI #UAE
