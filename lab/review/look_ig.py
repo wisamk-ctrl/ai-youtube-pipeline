@@ -30,7 +30,7 @@ def get(x):
             d=firecrawl.tool('scrapecreators','instagram/post',{'url':f"https://www.instagram.com/reel/{x['id']}/"})
             if d: break
             time.sleep(20)
-        time.sleep(5)
+        time.sleep(1)
     m=((d or {}).get('data') or d or {}); m=m.get('xdt_shortcode_media') or m
     u=m.get('video_url'); urls=[u] if u else []
     o=m.get('owner') or {}; x['fol']=(o.get('edge_followed_by') or {}).get('count') or x.get('fol')
@@ -65,3 +65,14 @@ def safe(x):
 with cf.ThreadPoolExecutor(6) as ex:
     for r in ex.map(safe,P['own']+P['sel']): r.pop('url',None); print('LOOK|'+json.dumps(r,ensure_ascii=False),flush=True)
 from pipeline import usage
+
+import shutil
+o=Path('lab/review/sheet'); shutil.rmtree(o,ignore_errors=True); o.mkdir(parents=True)
+for i,x in enumerate(P['own']+P['sel']):
+    f=D/f"{re.sub(r'[^A-Za-z0-9-]','_',x['id'])}.mp4"
+    if f.exists(): sh('ffmpeg','-v','error','-y','-t','6','-i',str(f),'-vf','fps=1/1.5,scale=150:266:force_original_aspect_ratio=decrease,pad=150:266:(ow-iw)/2:(oh-ih)/2,tile=4x1','-frames:v','1',str(o/f'{i:02d}.jpg'))
+L=sorted(o.glob('*.jpg')); print('SHEETS',len(L),[l.stem for l in L])
+from PIL import Image
+for g in range(0,len(L),12):
+    S=Image.new('RGB',(600*3,266*4)); [S.paste(Image.open(l),(600*(k%3),266*(k//3))) for k,l in enumerate(L[g:g+12])]; S.save(o/f'all{g//12}.jpg',quality=80)
+for l in L: l.unlink()
