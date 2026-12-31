@@ -6,7 +6,7 @@ ours opened on a title card. So TikTok gets its own file and every other platfor
     every shot fills the screen (the 16:9 picture cropped on its busiest part, a photo cropped from the original)
     one opening line over the first sentence, no title band
     then 2-4 words at a time, inside the part of the screen TikTok's own buttons leave free
-    the last sentence asks the question, with "Answer in the comments" under it; no end card, no spoken outro
+    the last sentence asks the question, with "Answer in the comments" above it; no end card, no spoken outro
 
 A number or title card is redrawn upright over the neighbouring footage: cropped, its words would be cut. Anything
 else that carries text is shown whole over a blurred copy of itself. The voice is the edit's own, untouched.
@@ -31,6 +31,8 @@ W, H, FPS = 1080, 1920, 30
 TAIL = 1.1                      # the picture runs on this long after the last word
 HOOK_MIN, HOOK_MAX = 2.0, 4.5   # how long the opening line stays, whatever the first sentence's length
 NAME = "tiktok_01.mp4"
+# limited at four times the rate: at 48 kHz a peak between two samples passed (-0.4 dB true peak, 2026-12-31)
+LIMIT = "aresample=192000,alimiter=limit=0.65:level=0,aresample=48000"
 
 
 # ── Words on screen ──────────────────────────────────────────────────────────
@@ -51,6 +53,29 @@ def cues(srt_text: str) -> list[tuple[float, float, str]]:
 
 LEAN = {"في", "أم", "حتى", "لا", "ما", "لم", "من", "على", "إلى", "عن", "مع", "أن", "أو", "عند", "لدى", "of", "the", "a", "an", "to", "in", "on", "at", "and", "for", "from", "by", "or", "with"}
 TAIL_WORDS = {"إيه", "آي", "بي", "سي", "دي", "تي", "إس", "إكس"}
+
+
+def ends(srt_text: str, script: str = "") -> set[int]:
+    """Which captions end a sentence. The Arabic ones keep their full stops; the English ones show none
+    (post/subtitles.py), so there the script says where each sentence ends, followed word by word."""
+    c = cues(srt_text)
+    out = {k for k, (_, _, t) in enumerate(c) if re.search(r"[.?!؟…]$", t)} | ({len(c) - 1} if c else set())
+    if not script or any(re.search(r"\.$", t) for _, _, t in c):
+        return out
+    from pipeline.script_format import caption_text, spoken_text
+
+    def norm(w: str) -> str:
+        return re.sub(r"[^\w]", "", w).lower()
+    said = [w for w in caption_text(spoken_text(script)).split() if norm(w)]
+    i = 0
+    for k, (_, _, text) in enumerate(c):
+        for w in (x for x in text.split() if norm(x)):
+            hit = next((j for j in range(i, min(i + 6, len(said))) if norm(said[j]) == norm(w)), None)
+            if hit is not None:
+                i = hit + 1
+        if i and re.search(r"[.?!…][\"'”’)]*$", said[i - 1]):
+            out.add(k)
+    return out
 
 
 def groups(text: str, most: int = 3, width: int = 20) -> list[str]:
@@ -96,25 +121,22 @@ def captions(srt_text: str, after: float, until: float) -> list[tuple[float, flo
     return held
 
 
-def hook_end(srt_text: str) -> float:
+def hook_end(srt_text: str, script: str = "") -> float:
     """The opening line stays while the first sentence is spoken."""
-    end = 0.0
-    for _, b, text in cues(srt_text):
-        end = b
-        if re.search(r"[.?!؟…]$", text):
-            break
+    c, stop = cues(srt_text), ends(srt_text, script)
+    end = c[min(stop)][1] if c else 0.0
     return min(HOOK_MAX, max(HOOK_MIN, end))
 
 
-def ask_from(srt_text: str) -> float | None:
-    """When the closing question starts: the first cue of the last sentence, when that sentence is a question."""
-    c = cues(srt_text)
+def ask_from(srt_text: str, script: str = "") -> float | None:
+    """When the closing question starts: the first caption of the last sentence, when that sentence is a question."""
+    c, stop = cues(srt_text), ends(srt_text, script)
     if not c or not re.search(r"[?؟]$", c[-1][2]):
         return None
-    k = len(c) - 1
-    while k > 0 and not re.search(r"[.?!؟…]$", c[k - 1][2]):
-        k -= 1
-    return c[k][0]
+    before = [k for k in stop if k < len(c) - 1]
+    start = c[max(before) + 1][0] if before else c[0][0]
+    # a question longer than this is a sentence end missed: no prompt is better than one over the whole Short
+    return start if c[-1][1] - start <= 12 else None
 
 
 # ── Pages ────────────────────────────────────────────────────────────────────
@@ -191,6 +213,10 @@ def _size(path: Path) -> tuple[int, int]:
         return im.size
 
 
+# Footage that shows a place belongs to its own line. Lent to another it points at the wrong country: a Gulf corniche
+# opened the story of an Indian bank's leak (2026-12-31).
+PLACE = re.compile(r"\b(gulf|dubai|abu dhabi|uae|emirat\w*|saudi|riyadh|qatar|doha|kuwait|bahrain|oman|arab\w*|cit(?:y|ies)|"
+                   r"skyline|corniche|desert|street|map|globe|flags?|mosque|parliament|capitol)\b", re.I)
 LONG, CARD_LONG = 4.6, 3.6       # seconds: a longer shot is cut in two, a longer card gives way to footage
 
 
@@ -222,7 +248,7 @@ def plan(shots: list, clips: dict[int, Path], total: float, name_of=lambda paylo
         elif s.kind == "title":
             e.update(how="card", figure="", label=s.payload.strip())
         elif s.kind in ("stock", "generated", "motion"):
-            e["how"] = "fill"
+            e.update(how="fill", place=bool(PLACE.search(s.payload)))
         out.append(e)
     for k, e in enumerate(out):                      # no gaps: the picture runs to the next shot, the last to the end
         e["a"] = out[k - 1]["b"] if k else 0.0
@@ -236,7 +262,7 @@ def _pace(plan_: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Footage under every card and name, and no shot longer than LONG: footage and photos continue closer in, a card
     gives way to footage. Borrowed footage is the story's own: the clip used least so far, never the one just shown
     nor the one that comes next."""
-    pool = list(dict.fromkeys(e["src"] for e in plan_ if e["how"] == "fill"))
+    pool = list(dict.fromkeys(e["src"] for e in plan_ if e["how"] == "fill" and not e.get("place")))
     used = {c: 0 for c in pool}
     out: list[dict[str, Any]] = []
 
@@ -258,7 +284,9 @@ def _pace(plan_: list[dict[str, Any]]) -> list[dict[str, Any]]:
             parts = [dict(e, b=mid), dict(e, a=mid)]
         for n, part in enumerate(parts):
             if part["how"] == "card" and n == 0:
-                part["under"] = lend(k) or part["src"]
+                part["under"] = lend(k)
+                if part["under"] is None:              # its own clip carries the same words: only its colours show
+                    part.update(under=part["src"], blur=True)
             elif part["how"] in ("card", "lend"):
                 part.update(how="fill", src=lend(k), name="")     # no label: it would say this office is theirs
             elif n:
@@ -281,7 +309,7 @@ def shot_filter(i: int, e: dict[str, Any], frames: int) -> str:
                 f"[g{i}][f{i}]overlay=0:(H-h)*0.42,{end}")
     x = f"min(max(0\\,iw*{e.get('x', 0.5):.3f}-{W}/2)\\,iw-{W})"
     tall = round(H * zoom / 2) * 2
-    dim = ",eq=brightness=-0.06" if e["how"] == "card" else ""
+    dim = (",boxblur=60:3" if e.get("blur") else "") + ",eq=brightness=-0.06" if e["how"] == "card" else ""
     return f"[{i}:v]scale=-2:{tall},crop={W}:{H}:{x}:(ih-{H})*0.45{dim},{end}"
 
 
@@ -298,7 +326,8 @@ def make(edited: Path, srt: Path, shots: list, clips: dict[int, Path], hook: str
     spoken = audio.duration_of(edited)
     last = max((b for _, b, _ in cues(text)), default=spoken)
     total = round(min(spoken, last) + TAIL, 3)
-    hook_t = hook_end(text)
+    said = (out_dir / "script.md").read_text(encoding="utf-8") if (out_dir / "script.md").exists() else ""
+    hook_t = hook_end(text, said)
     shots_ = plan(shots, clips, total, _names(cfg, out_dir))
     if not shots_:
         raise ValueError("no shots")
@@ -331,7 +360,7 @@ def make(edited: Path, srt: Path, shots: list, clips: dict[int, Path], hook: str
         def put(name: str, page: str, a: float, b: float) -> None:
             if b > a:
                 layers.append((r.still(page, work / f"{name}.png", transparent=True), a, b))
-        ask = ask_from(text)
+        ask = ask_from(text, said)
         for i, e in enumerate(shots_):
             if e["how"] == "card":
                 put(f"card_{i}", card_html(e["figure"], e["label"]), max(e["a"], hook_t), e["b"])
@@ -365,9 +394,9 @@ def make(edited: Path, srt: Path, shots: list, clips: dict[int, Path], hook: str
         inputs += ["-stream_loop", "-1", "-i", str(bed)]
         graph.append(f"[{voice + 1}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,{fmt},volume={low:.2f}dB,"
                      f"afade=t=in:d=0.3,afade=t=out:st={total - 1:.3f}:d=1[bd]")
-        graph.append("[sp][bd]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.7:level=0[a]")
+        graph.append(f"[sp][bd]amix=inputs=2:duration=first:normalize=0,{LIMIT}[a]")
     else:
-        graph.append("[sp]alimiter=limit=0.7:level=0[a]")
+        graph.append(f"[sp]{LIMIT}[a]")
     from pipeline.post.shorts import _timed
     if not _timed(*inputs, "-filter_complex", ";".join(graph), "-map", f"[b{len(layers)}]", "-map", "[a]",
                   "-t", f"{total:.3f}", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p",
@@ -405,7 +434,9 @@ def add(made: list[dict[str, Any]], edited: Path, srt: Path | None, shots: list,
         face = None
         if presenter_ok(out_dir.name):
             from pipeline.post.shorts import opener_face
-            face = opener_face(edited, 0.0, hook_end(srt.read_text(encoding="utf-8")) + 0.3, out_dir / "shorts", cfg)
+            script = out_dir / "script.md"
+            face = opener_face(edited, 0.0, hook_end(
+                srt.read_text(encoding="utf-8"), script.read_text(encoding="utf-8") if script.exists() else "") + 0.3, out_dir / "shorts", cfg)
         make(edited, srt, shots, clips, str(sh.get("hook") or sh.get("title") or ""), cfg, out_dir, face)
         sh.update(tiktok=NAME, tiktok_variant="E" if face else "D")
         (out_dir / "shorts" / "shorts.json").write_text(json.dumps(made, ensure_ascii=False, indent=2), encoding="utf-8")
