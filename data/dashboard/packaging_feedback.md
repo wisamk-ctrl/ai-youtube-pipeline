@@ -13,8 +13,8 @@ Drew the most:
 
 Drew the least:
 - Mira Lab: Testing Government Agents in Public (16)
+- Meta AI Chief Says He's Sorry (8)
 - Abu Dhabi's TAMM Gets GovIQ (8)
-- Meta AI Chief Says He's Sorry (6)
 - OpenAI Puts App Previews on iPhone (2)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
@@ -41,4 +41,4 @@ Watched furthest (average share viewed):
 
 ## Where views come from (28 days)
 
-- YouTube search: 438 of 3742 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 439 of 3741 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
