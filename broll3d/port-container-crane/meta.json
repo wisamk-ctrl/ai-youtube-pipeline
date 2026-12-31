@@ -1,0 +1,31 @@
+{
+  "slug": "port-container-crane",
+  "key": "cargo containers being loaded onto a ship",
+  "says": "The goods still move by ship, one container at a time.",
+  "topics": [
+    "trade, exports and imports",
+    "tariffs and export controls on goods",
+    "supply chains and logistics",
+    "ports and shipping companies using AI",
+    "Gulf trade and ports"
+  ],
+  "avoid": "A named port, shipping line, crane maker or country shown as if this were theirs (it is an invented port and no box carries a readable mark); a line about an inspection, a search, food or any stated contents (the box is shut and nobody is there); a line about an accident, a strike, congestion or a stopped port (the crane is working normally); a line about driverless vehicles or a whole terminal seen from the air; a count of containers, a tonnage or a price.",
+  "also": [
+    "container ship loading at a port",
+    "crane lowering a shipping container onto a stack",
+    "shipping container close-up at a port at dusk"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 73,
+  "sec_per_frame_1080_note": "Measured 2026-12-31 on frame 84, --threads 4, renders taking turns on the shared 4-core machine: 62 to 73 s.",
+  "version": 1,
+  "colours": [
+    "weathered oxide red box; slate blue, grey-green and warm grey boxes below",
+    "low warm light from the left, muted teal dusk sky with an amber-peach horizon",
+    "dark grey headblock and sheaves, dull galvanised door gear",
+    "worn yellow-gold paint (the spreader only)"
+  ]
+}

@@ -2625,6 +2625,11 @@ does not see an article's date.
 - The corrected S2E6 Arabic upload is `JSLGn5Ls1qA`; it replaced `VsPL5dNKw_M` before release.
 - One-off videos made by hand through the HeyGen connector (the New Year greeting, v6) use **Avatar 6 Turbo** unless
   `engine: {"type": "heygen-avatar-6"}` is sent; the episodes use the Pro engine. Name the engine in every such order.
+- **HeyGen's own lips may run 1-2 frames early** (measured with SyncNet, not yet acted on): 7 of 7 readings on 5 HeyGen
+  clips peaked 40-80 ms early (Arabic New Year 80, English 40, three episode clips 60-80); three filmed people gave 0,
+  20 ms late and 60 ms early, so the tool's own error is about as large. The match itself is strong (score 8-10, filmed
+  people 4-7). The "within one frame" checks above compare our render with HeyGen's clip, so they cannot see this.
+  Holding the first frame for 1-2 frames corrects it for free; change episodes only after the founder has seen it.
 
 ## 2026-12-31: the presenter opening had never worked
 - **What was wrong:** the TikTok test's opening B (the presenter speaks first) always fell back to C. `opener_face` ran
@@ -2646,3 +2651,10 @@ does not see an article's date.
   search tags said ChatGPT and Gemini on an episode about chips. Titles are cut at a comma or a whole word, the other
   edition's hashtags go in, and a company in the channel's default tags stays only when the episode names it.
 - **Lesson:** a check that cannot read its value must fail, and a command that is not understood must do nothing.
+
+## 2026-12-31: a clean motion test can still move wrongly
+- **What happened:** the first motion test of `rack-network-cables` passed every number (no jumps, no flicker, a closed loop), yet the cables swung
+  almost 10 mm, more than their own thickness, 5 to 9 times in 10 seconds. It looked as if a hand was shaking the rack, not as if fans were blowing.
+- **Fix:** about 2 to 3 mm, 2 to 4 times a loop, nothing at the plug or where the cable joins the bundle, so the bend keeps its shape.
+- **Lesson:** the check scripts only find flicker and jumps. For anything that hangs or sways, also cut out one spot every 12th frame, lay the
+  crops side by side and ask what would have to push it. Compare the travel with the thickness of the thing before the full test, not after.
