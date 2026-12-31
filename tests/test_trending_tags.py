@@ -156,7 +156,7 @@ def test_the_search_words_come_from_the_model_or_the_headline():
 
 
 def _gulf(q, d, l):
-    return _posts("#NewYear2027 #Riyadh fireworks", "#NewYear2027 #Riyadh") if "Dubai" in q else _posts(*["#Grok #SpaceX"] * 5)
+    return _posts("#NewYear2027 #Riyadh fireworks", "#NewYear2027 #Riyadh #Travel", "#Travel #Small", views=90000) if "Dubai" in q else _posts(*["#Grok #SpaceX"] * 5)
 
 
 def test_one_off_topic_tag_beside_one_on_topic():
@@ -196,3 +196,20 @@ def test_a_main_subject_is_not_pushed_out_for_room():
 
 def test_a_tag_is_written_as_the_headline_writes_it():
     assert trending.fits(_entry(), [Tag("claude", 4, 1)], "m", Client("#claude")) == ["Claude"]
+
+
+def test_two_off_topic_tags_the_most_viewed_first_and_none_with_few_views():
+    def gulf(q, d, l):
+        if q not in trending.GULF["en"]:
+            return _posts(*["#Grok #SpaceX #Anthropic"] * 5)
+        return [("a", 40000, "#Travel"), ("b", 40000, "#Travel"), ("a", 90000, "#Food"), ("b", 90000, "#Food"), ("c", 9, "#Tiny"), ("d", 9, "#Tiny")]
+    c = Client("Grok")
+    c.safe = ["#Tiny", "#Travel", "#Food"]
+    e = _entry()
+    r = trending.refresh(e, "instagram", CFG, {}, c, {"instagram": gulf, "youtube": lambda q, d, l: []})
+    assert r["off_topic"] == ["#Food", "#Travel"]
+    assert trending.split(e["captions"]["instagram"])[1] == ["#Anthropic", "#SpaceX", "#UAE", "#Food", "#Travel"]
+
+
+def test_a_second_off_topic_tag_never_leaves_one_subject_alone():
+    assert trending.widen(["#Meta", "#Llama", "#UAE"], ["A1", "B1"], 3, [], None, None, 2)[0] == ["#Meta", "#UAE", "#A1"]

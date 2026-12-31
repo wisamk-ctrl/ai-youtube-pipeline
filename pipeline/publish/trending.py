@@ -11,8 +11,8 @@ TikTok's led with #christmaseve and #christmashaul), and a tag that is not about
    too few posts to say anything.
 2. `fits`: a small model keeps only the tags that are true of this Short. The raw list for a story on one Indian bank
    held #vodafone, #australia and the names of other banks.
-   `reach`: one tag may be off the story's topic (founder 2026-12-31: "it's okay if we use one or two hashtags off topic
-   just to get the reach initially"), taken from what Gulf posts on that platform carry this week, and only a light,
+   `reach`: up to `max_off_topic` more may be off the story's topic (founder 2026-12-31: "we can do even 2 off topic, as long
+   as they're very high rank"), the most viewed first and never under `min_off_topic_views` views in the week, taken from what Gulf posts on that platform carry this week, and only a light,
    neutral one. That day's top Gulf trends were a deadly missile attack on Riyadh: the model reads what the posts say,
    and war, deaths, religion, politics, named people and places are out. Not on YouTube, whose help page says unrelated
    hashtags "may result in the removal of your video" (support.google.com/youtube/answer/6390658), and not on LinkedIn,
@@ -34,7 +34,7 @@ from pipeline import firecrawl
 
 log = logging.getLogger(__name__)
 DEFAULTS = {"enabled": True, "days": 7, "max_new": 2, "min_accounts": 2, "model": "claude-haiku-5-5",
-            "off_topic": ["tiktok", "instagram", "facebook"]}
+            "off_topic": ["tiktok", "instagram", "facebook"], "max_off_topic": 2, "min_off_topic_views": 50000}
 # What the off-topic tags are looked up by: everyday Gulf subjects (a search for "UAE" alone gives a dozen posts and no
 # trend). The platform is asked both; YouTube, which is free and gives fifty at a time, is asked them too.
 GULF = {"en": ("Dubai weekend", "Riyadh events"), "ar": ("فعاليات دبي", "موسم الرياض")}
@@ -240,9 +240,9 @@ def fits(e: dict[str, Any], tags: list[Tag], model: str, client: Any = None) -> 
     return [head.get(k, by[k]) if by[k] == by[k].lower() else by[k] for k in dict.fromkeys(got) if k in by]
 
 
-REACH = """You protect the good name of a business news show in the Gulf. It may put ONE hashtag that is not about its video on a
-post, to be seen by more people. From the list (each with the start of a post that uses it this week), return the ones that are
-safe for that, the widest first, at most 3. An empty list is the right answer whenever you are unsure.
+REACH = """You protect the good name of a business news show in the Gulf. It may put one or two hashtags that are not about its video
+on a post, to be seen by more people. From the list (each with the start of a post that uses it this week), return every one that
+is safe for that. An empty list is the right answer whenever you are unsure.
 SAFE: light, neutral or cheerful things many people follow now: a season or public holiday that is not over on the date
 given (New Year, summer), weekend, travel, food, shopping, sport and big fixtures, exhibitions, technology, business, careers.
 NEVER: war, attacks, security, weather warnings, accidents, crime, deaths or illness; religion; politics, governments or
@@ -254,7 +254,7 @@ Copy tags exactly as listed."""
 
 def reach(platform: str, e: dict[str, Any], o: dict[str, Any], cache: dict, client: Any = None,
           sources: dict | None = None, today: str = "") -> list[str]:
-    """Off-topic tags that are safe on this platform today, the widest first ([] when unsure, or not allowed there)."""
+    """Off-topic tags that are safe on this platform today, the most viewed first ([] when unsure, or not allowed there)."""
     if platform not in (o.get("off_topic") or []) or (client is None and not os.environ.get("ANTHROPIC_API_KEY")):
         return []
     lang = e.get("lang") or "en"
@@ -273,8 +273,9 @@ def reach(platform: str, e: dict[str, Any], o: dict[str, Any], cache: dict, clie
                 except Exception as exc:  # noqa: BLE001 — the others may still answer
                     log.warning("Trending tags: Gulf posts not read (%s)", str(exc)[:160])
         seen = [t for t in tally(posts)
-                if t.accounts >= int(o["min_accounts"]) and key(t.name) not in noise | PLACES
-                and bool(_ARABIC.search(t.name)) == (lang == "ar")][:25]
+                if t.accounts >= int(o["min_accounts"]) and t.views >= int(o["min_off_topic_views"])
+                and key(t.name) not in noise | PLACES and bool(_ARABIC.search(t.name)) == (lang == "ar")]
+        seen = sorted(seen, key=lambda t: -t.views)[:40]          # the highest ranked first
         if seen:
             from pydantic import BaseModel, Field
 
@@ -289,7 +290,8 @@ def reach(platform: str, e: dict[str, Any], o: dict[str, Any], cache: dict, clie
                                         messages=[{"role": "user", "content": body}]).parsed_output
             by = {key(t.name): t.name for t in seen}
             log.info("Off-topic tags on %s (%s): seen %s; safe %s", platform, lang, [t.name for t in seen], got.hashtags if got else [])
-            cache[k] = [by[key(t)] for t in (got.hashtags if got else []) if key(t) in by][:3]
+            safe = {key(t) for t in (got.hashtags if got else [])}
+            cache[k] = [t.name for t in seen if key(t.name) in safe][:5]
     except Exception as exc:  # noqa: BLE001 — no off-topic tag today
         log.warning("Trending tags: no off-topic tag for %s (%s)", platform, str(exc)[:200])
     return cache[k]
@@ -348,26 +350,34 @@ def swap(current: list[str], picked: list[str], used: list[Tag], limit: int, max
 
 
 def widen(tags: list[str], wide: list[str], limit: int, added: list[str],
-          standing: set[str] | None = None, used: list[Tag] | None = None) -> tuple[list[str], list[str], list[str]]:
-    """(tags, added, dropped) with one off-topic tag at the end. What makes room: a standing tag, else one of the Short's
+          standing: set[str] | None = None, used: list[Tag] | None = None,
+          many: int = 1) -> tuple[list[str], list[str], list[str]]:
+    """(tags, added, dropped) with up to `many` off-topic tags at the end. What makes room: a standing tag, else one of the Short's
     own that nobody uses on the story (`used` given), else the tag just added, else the last of the Short's own (31 December: #SpaceX went out of a SpaceX story to keep a new #Claude).
     Never the first tag or a place."""
-    have = {root(t) for t in tags}
-    new = next((f"#{w}" for w in wide if root(w) not in have), None)
-    if not new:
-        return tags, [], []
-    tags, dropped = list(tags), []
-    if len([t for t in tags if key(t) != "shorts"]) >= limit:
-        free = [t for t in tags[1:] if key(t) not in PLACES]
+    have, tags, far, dropped = {root(t) for t in tags}, list(tags), [], []
+    for w in wide:
+        if len(far) >= many:
+            break
+        if root(w) in have:
+            continue
+        have.add(root(w))
+        if len(tags) < limit:
+            tags.append(f"#{w}")
+            far.append(f"#{w}")
+            continue
+        free = [t for t in tags[1:] if key(t) not in PLACES and t not in far]
         old = [t for t in free if t not in added]
         alive = {key(t.name) for t in used or [] if t.accounts >= 2}
         loose = ([t for t in old if key(t) in (standing or set())] or [t for t in old if used and key(t) not in alive]
                  or [t for t in free if t in added] or free)
-        if not loose:
-            return tags, [], []
+        if not loose or (far and loose == free and len(free) < 2):
+            break                                         # a second one never leaves the Short with its first tag alone
         tags.remove(loose[-1])
-        dropped = [loose[-1]]
-    return tags + [new], [new], dropped
+        dropped.append(loose[-1])
+        tags.append(f"#{w}")
+        far.append(f"#{w}")
+    return tags, far, dropped
 
 
 def _standing(cfg: dict[str, Any], lang: str) -> set[str]:
@@ -397,8 +407,8 @@ def refresh(e: dict[str, Any], platform: str, cfg: dict[str, Any], cache: dict |
     used, where = measure(platform, q, lang, o, cache, sources)
     picked = fits(e, used, str(o["model"]), client) if used else []
     wide = reach(platform, e, o, cache, client, sources) if int(o["max_new"]) > 0 else []
-    tags, added, dropped = swap(current, picked, used, limit, int(o["max_new"]) - (1 if wide else 0), _standing(cfg, lang))
-    tags, far, out = widen(tags, wide, limit, added, _standing(cfg, lang), used)
+    tags, added, dropped = swap(current, picked, used, limit, int(o["max_new"]), _standing(cfg, lang))
+    tags, far, out = widen(tags, wide, limit, added, _standing(cfg, lang), used, int(o["max_off_topic"]))
     dropped += [t for t in out if t not in added]
     added = [t for t in added if t in tags]
     if tags != current:
