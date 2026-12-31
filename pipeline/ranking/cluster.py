@@ -117,6 +117,44 @@ def _story_id(items: list[NewsItem], taken: set[str]) -> str:
     return "s" + digest[:n]
 
 
+def _story(g: list[NewsItem], flagged: set[str], covered: list[str] | None, o: dict[str, Any],
+           words: _Vocab | None = None) -> dict[str, Any]:
+    """One group of articles, best lead first → a story as the ranking reads it (no id yet)."""
+    pubs = load_publishers()
+    words = words or _Vocab(g)
+    covered_words = [(t, w) for t, w in ((t, _key_words(t)) for t in (covered or [])) if len(w) >= 2]
+    lead_words = _key_words(g[0].title)
+    tiers = sorted({pubs.tier(i) for i in g})
+    outlets = list(dict.fromkeys((pubs.lookup(i).name if pubs.lookup(i) else i.source) for i in g))
+    # The articles kept for the writer: the one the story is named after, then the best-tier outlets, one
+    # per outlet.
+    seen, best = set(), []
+    for i in [g[0]] + sorted(g[1:], key=lambda i: ("ABRC".find(pubs.tier(i)) % 9, -i.score, i.id)):
+        name = pubs.lookup(i).name if pubs.lookup(i) else i.source
+        if name not in seen:
+            seen.add(name)
+            best.append(i)
+    return {
+        "title": g[0].title, "_items": g,
+        "items": [i.to_dict() for i in best[:o["items_per_story"]]],
+        "outlets": outlets, "outlet_count": len(outlets), "tiers": tiers,
+        "trusted": len({pubs.lookup(i).name if pubs.lookup(i) else i.source for i in g if pubs.tier(i) in ("A", "B")}),
+        "about_ai": 2 * sum(is_ai_relevant(i.title, i.summary) for i in g) >= len(g),
+        "verified": bool({"A", "B"} & set(tiers)),
+        "regions": _regions(g),
+        "flagged": any(i.id in flagged for i in g),
+        "repeat": [t for t, w in covered_words if len(lead_words & w) >= 2][:3],
+        "published": max(i.published for i in g).isoformat(),
+        "lead_score": g[0].score,
+        "advice_bait": bool(_ADVICE.search(g[0].title)),
+        "routine_release": bool(_RELEASE.search(g[0].title)),
+        # The words most of a story's headlines carry: the report uses them to point at likely duplicates.
+        "common_words": sorted({part for w in set().union(*(words.words[i.id] for i in g))
+                                if sum(w in words.words[i.id] for i in g) * 5 >= len(g) * 3
+                                for part in w.split("_")}) if len(g) >= 3 else [],
+    }
+
+
 def cluster(items: list[NewsItem], cfg: dict[str, Any], flagged: set[str] | None = None,
             covered: list[str] | None = None) -> list[dict[str, Any]]:
     """Scored items → at most `ranking.max_stories` stories, best lead first, plus `ranking.wide_seats` for the stories
@@ -142,40 +180,7 @@ def cluster(items: list[NewsItem], cfg: dict[str, Any], flagged: set[str] | None
         else:
             groups.append([it])
 
-    pubs = load_publishers()
-    covered_words = [(t, w) for t, w in ((t, _key_words(t)) for t in (covered or [])) if len(w) >= 2]
-    stories: list[dict[str, Any]] = []
-    for g in groups:
-        lead_words = _key_words(g[0].title)
-        tiers = sorted({pubs.tier(i) for i in g})
-        outlets = list(dict.fromkeys((pubs.lookup(i).name if pubs.lookup(i) else i.source) for i in g))
-        # The articles kept for the writer: the one the story is named after, then the best-tier outlets, one
-        # per outlet.
-        seen, best = set(), []
-        for i in [g[0]] + sorted(g[1:], key=lambda i: ("ABRC".find(pubs.tier(i)) % 9, -i.score, i.id)):
-            name = pubs.lookup(i).name if pubs.lookup(i) else i.source
-            if name not in seen:
-                seen.add(name)
-                best.append(i)
-        stories.append({
-            "title": g[0].title, "_items": g,
-            "items": [i.to_dict() for i in best[:o["items_per_story"]]],
-            "outlets": outlets, "outlet_count": len(outlets), "tiers": tiers,
-            "trusted": len({pubs.lookup(i).name if pubs.lookup(i) else i.source for i in g if pubs.tier(i) in ("A", "B")}),
-            "about_ai": 2 * sum(is_ai_relevant(i.title, i.summary) for i in g) >= len(g),
-            "verified": bool({"A", "B"} & set(tiers)),
-            "regions": _regions(g),
-            "flagged": any(i.id in flagged for i in g),
-            "repeat": [t for t, w in covered_words if len(lead_words & w) >= 2][:3],
-            "published": max(i.published for i in g).isoformat(),
-            "lead_score": g[0].score,
-            "advice_bait": bool(_ADVICE.search(g[0].title)),
-            "routine_release": bool(_RELEASE.search(g[0].title)),
-            # The words most of a story's headlines carry: the report uses them to point at likely duplicates.
-            "common_words": sorted({part for w in set().union(*(words.words[i.id] for i in g))
-                                    if sum(w in words.words[i.id] for i in g) * 5 >= len(g) * 3
-                                    for part in w.split("_")}) if len(g) >= 3 else [],
-        })
+    stories = [_story(g, flagged, covered, o, words) for g in groups]
 
     keep = stories[:o["max_stories"]]
     extra = [st for st in stories[o["max_stories"]:] if st["flagged"]][:int(s.get("flagged_seats", 0))]

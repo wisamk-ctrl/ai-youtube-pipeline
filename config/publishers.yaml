@@ -77,6 +77,7 @@ publishers:
   - {name: The Next Platform, tier: B, domains: [nextplatform.com]}
   - {name: Axios, ar: [أكسيوس], tier: B, domains: [axios.com]}
   - {name: Semafor, tier: B, domains: [semafor.com]}
+  - {name: US Bureau of Industry and Security, aliases: [BIS], tier: A, domains: [bis.gov]}   # the US export-control agency: the rules themselves (2026-12-31)
   - {name: The National, ar: [ذا ناشونال], tier: B, domains: [thenationalnews.com]}
   - {name: Arab News, ar: [عرب نيوز], tier: B, domains: [arabnews.com]}
   - {name: Gulf News, ar: [جلف نيوز], tier: B, domains: [gulfnews.com]}

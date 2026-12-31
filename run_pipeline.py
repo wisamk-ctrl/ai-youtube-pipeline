@@ -79,6 +79,8 @@ def phase_rank(cfg: dict, out: Path) -> None:
     flagged = set(json.loads((out / "flagged.json").read_text(encoding="utf-8"))) if (out / "flagged.json").exists() else set()
     done = cov.recent(cov.STATE, out.name)
     stories = cluster(items, cfg, flagged=flagged, covered=done)
+    from pipeline.ranking.picks import add_picks
+    stories = add_picks(stories, out.name, cfg, covered=done)     # the founder's own candidates, always on the list
     ranking = rank.build(stories, cfg, out.name, covered=done, previous=rank.load(out.name))
     saved = rank.save(ranking)
     (out / "ranking.md").write_text(rank.to_md(ranking, cfg), encoding="utf-8")
