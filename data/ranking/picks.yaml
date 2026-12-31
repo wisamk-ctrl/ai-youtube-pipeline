@@ -37,3 +37,55 @@
         track: chips
         entities: [G42]
         summary: "G42 Has 99 Days to Become a US Company or Reapply for Chips"
+  # Founder 2026-12-31, from the same review. For whoever writes it:
+  # - The news is from 22 December, before the ranking's seven days, so it could not reach this list by itself.
+  # - S2 ep 6 (31 Dec) explained Regulation 10 without this update: say so, and point to that episode. The same facts
+  #   are in the approved note, reviewed/2026-s2e06-ai-rules-in-the-gulf-en/description_note.txt.
+  # - It holds inside DIFC only, not across the UAE. No start date for the other changes was found: do not give one.
+  # - Only Middle East AI News was read in full (31 Dec); of WAM and Khaleej Times only the headlines.
+  - title: "DIFC updates its data rules for AI: certification for systems that infer things about people, by 1 January 2028"
+    items:
+      - source: WAM
+        title: "DIFC announces enactment of updated data protection regulations"
+        url: "https://www.wam.ae/en/article/c3vp0a4-difc-announces-enactment-updated-data-protection"
+        published: "2026-12-22T10:21:10+00:00"
+        region: gulf
+        summary: "DIFC announces enactment of updated data protection regulations"
+      - source: Khaleej Times
+        title: "Dubai's DIFC tightens AI data protection rules, sets 2028 deadline"
+        url: "https://news.google.com/rss/articles/CBMipAFBVV95cUxOYm4wblF0ZHh1U0J0V0JYQjRYWi0xbDFBMmc0Rzk0Y213RUF4VHV0V1U3OFR6SlR0MEtVdGVvdlp0U2swQ1FoWFdSSFVIQTFpV3JJRVppOGg2clJCcF8xbzd1MTcxcF8zR1JfSkFRbEF3SDZxWmx5R0M5SHlVQzhaR0xpQXp2LUVBNURWTjVlOF9YT0owMndtZnpkR3gyQzlhU1c5Z9IBrAFBVV95cUxNek85SjctbXlKd2tuOWtDcXpnWlE5OFhYT3BPTi1uOG5mME9YQndLX2M1azNJQzh3RjJxaEtVaGhzSDdIbWp4SUZKclJhTHg1OTB2UU5mMEZjLXFYQ2FnVFJ1U0IzbGJDQ0trcTNBcGtzUlJ5b211Nk05MnVWNTgyNm9xZ21RTG5QTXRydnBFZmxhanBoRXVnc0dlRmF0NDZxY3NVbTFDSGYyTTBs?oc=5"
+        published: "2026-12-22T07:07:35+00:00"
+        region: gulf
+        summary: "Dubai's DIFC tightens AI data protection rules, sets 2028 deadline"
+      - source: Middle East AI News
+        title: "DIFC enacts AI rules for personal data systems"
+        url: "https://www.middleeastainews.com/p/difc-enacts-ai-rules-for-personal"
+        published: "2026-12-22T11:36:28+00:00"
+        region: gulf
+        summary: >-
+          DIFC Gate, DIFC, Dubai (Image credit: DIFC) #UAE #dataprotection - Dubai International Financial
+          Centre (DIFC) has updated data protection regulations covering AI and other advanced systems that
+          process personal data. The changes makes changes to Regulation 10 and add a new Regulation 11 on
+          accreditation and certification. They define the duties of AI providers, deployers and operators,
+          and introduce rules for inferential processing, supporting DIFC goals to become an AI-Native
+          financial services centre. Organisations must meet the new certification requirements from 1 January
+          2028. No enforcement measures or penalties have been disclosed so far. SO WHAT? - Systems used by
+          DIFC-registered companies that infer or predict things about people, such as credit scoring or risk
+          profiling, will now need audit and certification under the new regulaton. The rules also clarify
+          data protection responsibilities when a system is built by one party, but run by another.
+          Importantly, the financial centre has set 1 January 2028 as the date for companies to become
+          compliant, which gives corporate teams and their suppliers a year to work on process. KEY POINTS:
+          Dubai International Financial Centre (DIFC) has enacted an updated Data Protection Regulations on 22
+          December 2026, following a public consultation on the proposed amendments. The centre souht
+          stakeholder feedback in order to shape the changes made to regulations, which are now available via
+          DIFC’s Legal Database. DIFC made significant changes to Regulation 10 on Personal Data Processed
+          Through Autonomous and Semi-Autonomous Systems (under DIFC Data Protection Law No. 5 of 2020) and
+          added a new Regulation 11 . Together the two regulations set out DIFC’s framework for AI and other
+          advanced systems that process personal data. The rules allocate responsibility between providers,
+          which design, develop, train and test systems, deployers, which put them into use, and operators,
+          which run them. The new rules also cover cases where design or training sits outside the deployer’s
+          or operator’s control. The framework introduces rules for “inferential processing”, when systems
+          that derive, predict or assess information about individuals from personal data. These systems face
+          enhanced governance, audit and certification requirements. Oversight applies across the system
+          lifecycle: design and development, deployment, operation, monitoring and decommissioning. The
+          regulations also clarify the role of the Autonomous Systems Officer,…
