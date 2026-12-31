@@ -1,0 +1,9 @@
+Update, 22 December 2026: DIFC has enacted updated Data Protection Regulations, which this episode does not cover. They change Regulation 10, the AI rule we explain in the section on DIFC and ADGM, and add a new Regulation 11 on accreditation and certification.
+
+They also add rules for AI systems that use personal data to derive, predict or assess information about people. Organisations covered by the new certification requirements for those systems have until 1 January 2028 to comply.
+
+These rules apply within DIFC, not across the UAE. If your company is in DIFC, check the current text before relying on our summary of Regulation 10.
+
+DIFC's announcement: https://www.difc.com/whats-on/news/updated-data-protection-regulations-2026
+
+Informational only, not legal advice.
