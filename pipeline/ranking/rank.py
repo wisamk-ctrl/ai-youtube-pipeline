@@ -286,6 +286,8 @@ def merge_same(stories: list[dict[str, Any]], judgements: dict[str, dict], items
         keep["outlet_count"] = len(keep["outlets"])
         keep["tiers"] = sorted(set(keep["tiers"]) | set(s["tiers"]))
         keep["verified"] = bool(keep.get("verified") or s.get("verified"))
+        if s.get("founder_pick"):
+            keep["founder_pick"] = True
         have = {i.get("source") for i in keep["items"]}
         for i in s["items"]:
             if len(keep["items"]) < items_per_story and i.get("source") not in have:
@@ -411,6 +413,10 @@ def checks(r: dict[str, Any]) -> list[str]:
         out.append(f"**Thin week:** only {len(ep)} stor{'y' if len(ep) == 1 else 'ies'} passed the gates for the "
                    "episode. Promote stories with `/story <number> deep because …` or check the outlet tiers in "
                    "config/publishers.yaml.")
+    for s in r["stories"]:                      # a story the founder asked for never sits unseen among those left out
+        if s.get("founder_pick") and s["slot"] in ("out", "short") and not s.get("override"):
+            out.append(f"{no(s)} {_cell(s['title'], 110)} is **your pick** and has no slot ({_cell(s['slot_reason'], 120)}). "
+                       "To bring it in:" + _fence(f"/story {_ref(r, s)} quick because I asked for it"))
     # Stories left out, or only on the radar, that scored higher than one in the episode (a region seat or your
     # own decision put that one there): one line for all of them.
     if ep:
@@ -462,7 +468,8 @@ def to_md(r: dict[str, Any], cfg: dict[str, Any] | None = None) -> str:
 
     def facts(s: dict[str, Any]) -> str:
         n = s.get("outlet_count", 1)
-        return f"{s['kind']} · {n} outlet{'s' if n != 1 else ''} ({'/'.join(s.get('tiers', [])) or '?'}) · `{s['id']}`"
+        return f"{s['kind']} · {n} outlet{'s' if n != 1 else ''} ({'/'.join(s.get('tiers', [])) or '?'}) · `{s['id']}`" + (
+            " · **your pick**" if s.get("founder_pick") else "")
 
     def entry(s: dict[str, Any]) -> list[str]:
         sc = s["scores"]

@@ -1,0 +1,39 @@
+# The founder's own story candidates, by week. Each is put on that week's Ranking list whatever its score
+# (pipeline/ranking/picks.py); the gates and the founder's slot decision still apply. `summary` is the source's own
+# text, never ours: the writer and the source check read it.
+2026-W53:   # airs Sunday 3 January 2027
+  # Founder 2026-12-31, from the review of Muse's suggestions. For whoever writes it:
+  # - The expiry is quoted from the US rule, read on bis.gov on 31 Dec 2026. Check that BIS has not extended it since.
+  # - "Become a US company or reapply" was seen only in search summaries of the Federal Register and in the FourWeekMBA
+  #   headline: read a full source before saying it. Semafor's article text was not read.
+  # - W52 led with the US chip law: one line on it at most. G42 is a regional company: facts only, no judgement.
+  - title: "G42 and Core42's US approval for advanced AI chips expires on 6 April 2027 unless Washington acts"
+    items:
+      - source: US Bureau of Industry and Security
+        title: "Supplement No. 8 to Part 740: approved end users for advanced computing items in the UAE"
+        url: "https://www.bis.gov/regulations/ear/740"
+        published: "2026-07-14T00:00:00+00:00"
+        region: gulf
+        track: chips
+        entities: [G42]
+        summary: >-
+          Entity: Group 42 Holding Ltd d/b/a/ G42, including G42 Cloud Technology LLC. Core42 Technology Projects LLC
+          d/b/a/ Core42. Authorization: Advanced Computing Items Consistent with § 742.6(a)(6)(iii)(A)-(B). Note 2 to
+          paragraph (b): Absent subsequent notice by BIS, the authorization provided for G42 and Core42 in this
+          supplement shall automatically expire on April 6, 2027.
+      - source: Semafor
+        title: "US-Gulf ties face key test over chips"
+        url: "https://news.google.com/rss/articles/CBMihwFBVV95cUxQVDRic1U0ckphSVBnLTQxVU5WVUpzaWFNU3UyNUI1NlJTSm5nQ0Y0WmM4N2owTTVsZWYzN1I2cUhxMmpTQ2hFa0lfRHpqWnZrVjFjbFdSLUhsN2VkYzhJdTZ4WE9IQ0RKVlZrekFEUUtJSGlIZGZkMkFEYk45NHhYVlV0d2FFSTQ?oc=5"
+        published: "2026-12-28T12:12:00+00:00"
+        region: gulf
+        track: chips
+        entities: [G42]
+        summary: "US-Gulf ties face key test over chips"
+      - source: FourWeekMBA
+        title: "G42 Has 99 Days to Become a US Company or Reapply for Chips"
+        url: "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZnZnY1Z3VWM5cmlIcEc0RHRWVG4wVnlZeWoxbGlKaktSZ3E3ZmVkTHl6TUtnSzVPMHhDWFdkd1ppZlJ0b0E1aURzVTlwU3h4cWpCSFRtRUhzUlpwVTFDZU5XV1BuSVJyejlFSFB4ekJkb2RNY1ZrZWtsOEtBZWp6Y0ZLODZUWWJxbGpBT1hPc3I3UkR6WVdSY0dhX0JHZW1n?oc=5"
+        published: "2026-12-28T13:16:54+00:00"
+        region: gulf
+        track: chips
+        entities: [G42]
+        summary: "G42 Has 99 Days to Become a US Company or Reapply for Chips"

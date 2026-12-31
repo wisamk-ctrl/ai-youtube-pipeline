@@ -2660,3 +2660,9 @@ does not see an article's date.
 - **Fix:** about 2 to 3 mm, 2 to 4 times a loop, nothing at the plug or where the cable joins the bundle, so the bend keeps its shape.
 - **Lesson:** the check scripts only find flicker and jumps. For anything that hangs or sways, also cut out one spot every 12th frame, lay the
   crops side by side and ask what would have to push it. Compare the travel with the thickness of the thing before the full test, not after.
+
+## 2026-12-31: a story the founder asks for had no way onto the Ranking list
+- **What happened:** the founder asked for the G42 chip-approval deadline as a candidate. It was in the news log from two outlets, but the list
+  takes the 20 best scores, `/story` only moves a story already listed, and marking it as big gives no promise (three seats, over 1,300 marked).
+- **Fix:** `data/ranking/picks.yaml` holds the founder's candidates by week. `pipeline/ranking/picks.py` puts them on the list, and the Ranking
+  issue names one that got no slot, with the `/story` line that brings it in. Tests: `tests/test_ranking_picks.py`.
