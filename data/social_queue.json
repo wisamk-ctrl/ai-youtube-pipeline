@@ -5334,7 +5334,10 @@
     },
     "after": "2026-12-28-brk-gemini-encryption-safeguards-en#1",
     "after_minutes": 0,
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
+    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h",
+    "tiktok_file": "2026-12-28-brk-gemini-encryption-safeguards-ar-short-01-tiktok.mp4",
+    "tiktok_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-28-brk-gemini-encryption-safeguards-ar/2026-12-28-brk-gemini-encryption-safeguards-ar-short-01-tiktok.mp4",
+    "tiktok_variant": "D"
   },
   {
     "id": "2026-12-29-brk-indian-bank-cyber-incidents-ar#1",
@@ -5393,7 +5396,10 @@
     },
     "after": "2026-12-29-brk-indian-bank-cyber-incidents-en#1",
     "after_minutes": 0,
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
+    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h",
+    "tiktok_file": "2026-12-29-brk-indian-bank-cyber-incidents-ar-short-01-tiktok.mp4",
+    "tiktok_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-29-brk-indian-bank-cyber-incidents-ar/2026-12-29-brk-indian-bank-cyber-incidents-ar-short-01-tiktok.mp4",
+    "tiktok_variant": "D"
   },
   {
     "id": "2026-12-29-brk-codex-iphone-app-previews-ar#1",
@@ -5671,6 +5677,9 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
+    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h",
+    "tiktok_file": "2026-12-31-brk-oracle-openai-jalapeno-chips-en-short-01-tiktok.mp4",
+    "tiktok_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-31-brk-oracle-openai-jalapeno-chips-en/2026-12-31-brk-oracle-openai-jalapeno-chips-en-short-01-tiktok.mp4",
+    "tiktok_variant": "D"
   }
 ]
