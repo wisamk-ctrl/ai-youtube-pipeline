@@ -64,11 +64,30 @@ def _shots(tmp_path):
 
 def test_each_kind_of_shot_is_shown_without_cutting_words(tmp_path):
     shots, clips = _shots(tmp_path)
-    got = t.plan(shots, clips, 13.0)
-    assert [e["how"] for e in got] == ["photo", "fill", "card", "whole", "card", "whole"]
+    got = t.plan(shots, clips, 13.0, lambda p: "Nobody")
+    assert [e["how"] for e in got] == ["photo", "fill", "card", "fill", "card", "whole"]
     assert got[2]["figure"] == "50%" and got[2]["under"] == clips[1]
+    assert got[3]["src"] == clips[1] and got[3]["name"] == "Nobody"      # never a still name card
     assert got[0]["a"] == 0.0 and got[-1]["b"] == 13.0
     assert all(x["b"] == y["a"] for x, y in zip(got, got[1:]))          # no gaps
+
+
+def test_missing_photos_open_on_footage_and_long_shots_are_cut():
+    """The first trial (Oracle, Arabic): three buildings without a photo opened it on 20 s of still name cards."""
+    kinds = ["photo", "photo", "photo", "stock", "number", "stock", "stock"]
+    shots = [Shot("visual", k, "Oracle headquarters" if k == "photo" else "5% | x", n * 7.0, n * 7.0 + 7) for n, k in enumerate(kinds)]
+    clips = {n: Path(f"c{n}.mp4") for n in range(len(kinds))}
+    got = t.plan(shots, clips, 50.0, lambda p: "Oracle")
+    assert got[0]["how"] == "fill" and got[0]["src"] in (clips[3], clips[5], clips[6])
+    assert max(e["b"] - e["a"] for e in got) <= t.LONG
+    shown = [(e.get("under") or e["src"], e.get("zoom")) for e in got]
+    assert all(a != b for a, b in zip(shown, shown[1:]))                 # the picture changes at every cut
+    assert all(x["b"] == y["a"] for x, y in zip(got, got[1:])) and got[-1]["b"] == 50.0
+
+
+def test_a_story_with_no_footage_still_names_who_it_is_about():
+    got = t.plan([Shot("visual", "photo", "Oracle headquarters", 0, 6)], {0: Path("c.mp4")}, 6.0, lambda p: "Oracle")
+    assert [(e["how"], e["label"]) for e in got] == [("card", "Oracle")]
 
 
 def test_a_wide_picture_of_a_person_is_never_cropped():

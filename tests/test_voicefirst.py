@@ -347,6 +347,7 @@ def test_a_dead_audio_link_takes_the_same_line_from_the_last_render(tmp_path, mo
         voicefirst.assemble(longer, cfg, out)
 
 
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
 def test_a_face_clip_made_from_another_recording_stops_the_render(tmp_path, monkeypatch):
     """2026-12-31: a clip kept from an older take of the line put the lips ahead of the voice; the assembly now listens."""
     import subprocess

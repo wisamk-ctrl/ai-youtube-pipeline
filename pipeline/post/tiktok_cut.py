@@ -174,16 +174,32 @@ def focus(clip: Path, at: float = 1.0) -> float:
     return (best + win / 2) / 160
 
 
+def _names(cfg: dict[str, Any], out_dir: Path):
+    """The name to show for a photo shot without a photo: the person or company, in an Arabic Short as its script
+    spells it."""
+    from pipeline.post.visual_assets import photo_card_text
+    from pipeline.script_format import latin_name_map
+    lang, f, names = str(cfg.get("language", "ar")), out_dir / "script.md", {}
+    if lang != "en" and f.exists():
+        names = {latin: ar for ar, latin in latin_name_map(f.read_text(encoding="utf-8")).items()}
+    return lambda payload: photo_card_text(payload, lang, names)[0]
+
+
 def _size(path: Path) -> tuple[int, int]:
     from PIL import Image
     with Image.open(path) as im:
         return im.size
 
 
-def plan(shots: list, clips: dict[int, Path], total: float) -> list[dict[str, Any]]:
+LONG, CARD_LONG = 4.6, 3.6       # seconds: a longer shot is cut in two, a longer card gives way to footage
+
+
+def plan(shots: list, clips: dict[int, Path], total: float, name_of=lambda payload: "") -> list[dict[str, Any]]:
     """One entry a shot, joined end to end over 0..total: {a, b, how, src, text}. how: fill (footage), photo (from
     the original), card (words over the nearest footage), whole (shown complete over its own blur), edit (cropped
-    from the edit itself, where a shot has no clip of its own)."""
+    from the edit itself, where a shot has no clip of its own). `name_of` gives the name to label a photo shot that got
+    no photo: the usual Short shows a name card there, and three of them in a row opened the first trial on 20 s of
+    still purple, so here it is the story's own footage with the name on a small label."""
     out: list[dict[str, Any]] = []
     for n, s in enumerate(shots):
         a, b = max(0.0, s.start), min(total, s.end)
@@ -198,6 +214,8 @@ def plan(shots: list, clips: dict[int, Path], total: float) -> list[dict[str, An
             from pipeline.post.visual_assets import photo_parts
             _, who, role = photo_parts(s.payload)
             e.update(how="photo", src=media, name=who, role=role, credit=getattr(s, "credit", None))
+        elif s.kind == "photo" and not getattr(s, "credit", None):     # a name card, not a photo
+            e.update(how="lend", name=name_of(s.payload), role="")
         elif s.kind == "number":
             fig, _, label = s.payload.partition("|")
             e.update(how="card", figure=fig.strip(), label=label.strip())
@@ -211,17 +229,49 @@ def plan(shots: list, clips: dict[int, Path], total: float) -> list[dict[str, An
         e["b"] = out[k + 1]["a"] if k + 1 < len(out) else total
         if k + 1 < len(out):
             e["b"] = max(e["b"], e["a"] + 0.05)
-    for k, e in enumerate(out):                      # a card's footage: the nearest shot that has some
-        if e["how"] == "card":
-            near = sorted((abs(j - k), j) for j, x in enumerate(out) if x["how"] == "fill")
-            e["under"] = out[near[0][1]]["src"] if near else e["src"]
+    return _pace(out)
+
+
+def _pace(plan_: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Footage under every card and name, and no shot longer than LONG: footage and photos continue closer in, a card
+    gives way to footage. Borrowed footage is the story's own: the clip used least so far, never the one just shown
+    nor the one that comes next."""
+    pool = list(dict.fromkeys(e["src"] for e in plan_ if e["how"] == "fill"))
+    used = {c: 0 for c in pool}
+    out: list[dict[str, Any]] = []
+
+    def lend(k: int) -> Path | None:
+        near = {out[-1].get("under") or out[-1]["src"]} if out else set()
+        nxt = plan_[k + 1]["src"] if k + 1 < len(plan_) else None
+        pick = min(pool, key=lambda c: ((c in near) * 4 + (c == nxt) * 2 + used[c]), default=None)
+        if pick is not None:
+            used[pick] += 1
+        return pick
+    for k, e in enumerate(plan_):
+        if e["how"] == "lend" and not pool:                      # nothing moves in this story: the name on its card
+            e = dict(e, how="card", figure="", label=e.get("name") or "", name="")
+        long = e["b"] - e["a"]
+        cut = min(CARD_LONG, long / 2 + 0.6) if e["how"] == "card" else long / 2
+        parts = [e]
+        if long > LONG and e["how"] != "whole" and (e["how"] != "card" or pool):
+            mid = round(e["a"] + cut, 3)
+            parts = [dict(e, b=mid), dict(e, a=mid)]
+        for n, part in enumerate(parts):
+            if part["how"] == "card" and n == 0:
+                part["under"] = lend(k) or part["src"]
+            elif part["how"] in ("card", "lend"):
+                part.update(how="fill", src=lend(k), lent=True)
+            elif n:
+                part.update(zoom=1.25, skip=round(cut, 3))
+            out.append(part)
     return out
 
 
 def shot_filter(i: int, e: dict[str, Any], frames: int) -> str:
     """The ffmpeg chain that turns input `i` into this shot, W x H, exactly `frames` long."""
     end = f"fps={FPS},setsar=1,tpad=stop_mode=clone:stop_duration=3,trim=end_frame={frames},setpts=PTS-STARTPTS,format=yuv420p[v{i}]"
-    push = f"zoompan=z='1+0.09*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih*0.38-(ih/zoom*0.38)':d=1:s={W}x{H}:fps={FPS}"
+    zoom = float(e.get("zoom", 1.0))
+    push = f"zoompan=z='{zoom}+0.09*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih*0.38-(ih/zoom*0.38)':d=1:s={W}x{H}:fps={FPS}"
     if e["how"] == "photo" and not e.get("wide"):
         return (f"[{i}:v]scale={2 * W}:{2 * H}:force_original_aspect_ratio=increase,"
                 f"crop={2 * W}:{2 * H}:(iw-ow)/2:(ih-oh)*0.25,{push},{end}")
@@ -230,8 +280,9 @@ def shot_filter(i: int, e: dict[str, Any], frames: int) -> str:
                 f"crop={W // 4}:{H // 4},boxblur=8:2,eq=brightness=-0.2,scale={W}:{H}[g{i}];[q{i}]scale={W}:-2[f{i}];"
                 f"[g{i}][f{i}]overlay=0:(H-h)*0.42,{end}")
     x = f"min(max(0\\,iw*{e.get('x', 0.5):.3f}-{W}/2)\\,iw-{W})"
+    tall = round(H * zoom / 2) * 2
     dim = ",eq=brightness=-0.06" if e["how"] == "card" else ""
-    return f"[{i}:v]scale=-2:{H},crop={W}:{H}:{x}:0{dim},{end}"
+    return f"[{i}:v]scale=-2:{tall},crop={W}:{H}:{x}:(ih-{H})*0.45{dim},{end}"
 
 
 def make(edited: Path, srt: Path, shots: list, clips: dict[int, Path], hook: str, cfg: dict[str, Any], out_dir: Path,
@@ -248,7 +299,7 @@ def make(edited: Path, srt: Path, shots: list, clips: dict[int, Path], hook: str
     last = max((b for _, b, _ in cues(text)), default=spoken)
     total = round(min(spoken, last) + TAIL, 3)
     hook_t = hook_end(text)
-    shots_ = plan(shots, clips, total)
+    shots_ = plan(shots, clips, total, _names(cfg, out_dir))
     if not shots_:
         raise ValueError("no shots")
     if face:
@@ -269,7 +320,8 @@ def make(edited: Path, srt: Path, shots: list, clips: dict[int, Path], hook: str
         else:
             if "x" not in e:
                 e["x"] = focus(Path(src)) if e["how"] in ("fill", "card") else 0.5
-            inputs += ["-t", f"{frames / FPS + 0.5:.3f}", "-i", str(src)]
+            inputs += ["-stream_loop", "-1", *(["-ss", f"{e['skip']:.3f}"] if e.get("skip") else []),
+                       "-t", f"{frames / FPS + 0.5:.3f}", "-i", str(src)]
         graph.append(shot_filter(i, e, frames))
     graph.append("".join(f"[v{i}]" for i in range(len(shots_))) + f"concat=n={len(shots_)}:v=1:a=0[b0]")
     layers: list[tuple[Path, float, float]] = []
