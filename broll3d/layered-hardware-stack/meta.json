@@ -1,0 +1,31 @@
+{
+  "slug": "layered-hardware-stack",
+  "key": "layered technology stack of chips and circuit boards",
+  "says": "Every AI system is a stack of layers: power and cooling, chips, memory, and a frame that holds them together.",
+  "topics": [
+    "the AI stack, layer by layer",
+    "AI hardware and infrastructure",
+    "processors, memory, power and cooling",
+    "how computer systems are put together",
+    "hardware and system integration"
+  ],
+  "avoid": "A named product or maker shown as if this were its hardware (it is invented); a line about software, models or apps being visible (only hardware is seen); a line that calls this a data centre, a server or a rack; a line about a person building or repairing (nobody is seen); a line about a finished or sealed product (the stack never closes fully); a count of layers in a real AI system, a size or a speed figure.",
+  "also": [
+    "technology stack layers",
+    "layers of hardware in an AI system"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 158,
+  "sec_per_frame_1080_note": "One full frame (30) with the final settings, --threads 4, on the shared 4-core machine, 2027-01-01. A near-identical version took 169 s.",
+  "version": 1,
+  "colours": [
+    "machined aluminium and worn dark steel",
+    "aged copper (tubes and bars)",
+    "deep green and slate circuit boards",
+    "gold (one row of blade contacts only)",
+    "blue-black soft workshop"
+  ]
+}
