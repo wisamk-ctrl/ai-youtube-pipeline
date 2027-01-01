@@ -620,5 +620,109 @@
       }
     ],
     "stable": true
+  },
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 10,
+      "pacing": 9,
+      "flow": 10,
+      "arabic": 10,
+      "value": 9
+    },
+    "minimum": 9,
+    "verdict": "Clean, warm Ammani script with a strong hook; give the radar a breath, number its items, and anchor the SpaceX story in the region before we record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story",
+        "quote": "واليوم كمان: سرقة شيفرة من جيميناي، واختبار ما حدا خبّر المستخدمين عنه."
+      },
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts",
+        "quote": "أمريكا سمحت لشركتين بالإمارات يستلموا شرائح متقدّمة، بس لتاريخ محدّد."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "وبواشنطن، قانون الشرائح اللي حكينا عنه الأسبوع الماضي."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Two numbers in one breath with no pause",
+        "quote": "والتاريخ اللي رح نضل نراقبه: ستة أبريل 2027."
+      },
+      {
+        "axis": "flow",
+        "severity": "major",
+        "rule": "Radar items not named and numbered (أول خبر، تاني خبر)",
+        "quote": "بالرياض، هيئة الاتصالات والفضاء والتقنية{CST} قاست سرعة"
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "Same transition phrase used more than twice",
+        "quote": "طيب، شو يعني لواحد بيشتغل بشركة عادية؟"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Segment with no sentence about the region",
+        "quote": "وإذا شركتك شغلها ماشي على موديل واحد، من شركة واحدة"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "أي شركة بتعمل برامج ممكن يصير معها نفس الإشي"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "موظف فاتح حسابه الشخصي على كمبيوتر الشغل"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "وبواشنطن، قانون الشرائح اللي",
+        "problem": "Seventy words of law, veto, tracking and China's threat run together with no breath, so the listener loses the thread at the rare-minerals line.",
+        "fix": "Insert [Pause] after «وهيك القانون بيمشي بدون توقيعه.» and another [Pause] before «والصين هدّدت ترد.», and number the items: «أول خبر، من الرياض: …» and «تاني خبر، من واشنطن: قانون الشرائح اللي حكينا عنه الأسبوع الماضي.»"
+      },
+      {
+        "where": "وإذا شركتك شغلها ماشي على",
+        "problem": "The SpaceX–Anthropic story never says what it means for anyone here, so it sounds like Silicon Valley gossip to a Gulf or Jordanian viewer.",
+        "fix": "Replace with: «وإذا بنك أو شركة اتصالات بالخليج أو بالأردن بانية خدمة الزباين على موديل واحد، من شركة واحدة، ممكن يصير معها نفس الإشي.»"
+      },
+      {
+        "where": "أمريكا سمحت لشركتين بالإمارات يستلموا",
+        "problem": "The listener hears the G42 approval and deadline a second time and feels the story is stalling right after the intro.",
+        "fix": "Replace the first story's opening line with: «الخبر الأول: مين بيقرّر إذا موافقة جي فورتي تو بتتجدّد، وكيف ممكن تخلص بدون أي قرار.»"
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 10,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      },
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 9,
+        "flow": 10,
+        "arabic": 10,
+        "value": 9
+      }
+    ],
+    "stable": true
   }
 ]

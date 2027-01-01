@@ -1,0 +1,103 @@
+{
+ "version": 3,
+ "main": "final_subtitled.mp4",
+ "master": null,
+ "settings": {
+  "w": 1920,
+  "h": 1080,
+  "rate": "30/1",
+  "preset": "veryfast",
+  "crf": 16,
+  "font": "Noto Naskh Arabic",
+  "font_size": 54,
+  "master": null
+ },
+ "reused": 0,
+ "encoded": 14,
+ "pieces": [
+  {
+   "kind": "programme",
+   "key": "5c8cbe56a320fe119a64bfcc1911ab40158122917df30502adfa4469fcd5450c",
+   "start": 0,
+   "frames": 981
+  },
+  {
+   "kind": "sting",
+   "key": "4b6a2a4bba3c5ac144aa6355b47e88ae05662565353c8b1b00ad0425f92b32f5",
+   "start": 981,
+   "frames": 150
+  },
+  {
+   "kind": "programme",
+   "key": "54d44591f89ef57c62195329d5498b34ddbb53c8f852747bd70eb5edee2c61dc",
+   "start": 1131,
+   "frames": 2572
+  },
+  {
+   "kind": "programme",
+   "key": "9a136b04cef90b430852ee7baf0d434bcf3a7e8aa1703ccba2d1a0a999e00d8c",
+   "start": 3703,
+   "frames": 2678
+  },
+  {
+   "kind": "programme",
+   "key": "326b1911d8e03a34b22706afd22abd1383e8c9c1d274052f3c2cff560f031f57",
+   "start": 6381,
+   "frames": 2411
+  },
+  {
+   "kind": "programme",
+   "key": "062661d8f7295e5beb989c37a8376ec585362c1529f81083732ff3aafc906975",
+   "start": 8792,
+   "frames": 1809
+  },
+  {
+   "kind": "programme",
+   "key": "4f5ebbe384ec4663a2c7c72963c516c3c36460bcda75bb520c7e1c17ea1dbdeb",
+   "start": 10601,
+   "frames": 1488
+  },
+  {
+   "kind": "programme",
+   "key": "cb400f3051deefd4e0e55230d9ee63aba1810911d08f26e46333acad82ab536e",
+   "start": 12089,
+   "frames": 1928
+  },
+  {
+   "kind": "programme",
+   "key": "1cbc87cffcdce337aa57c5187b0616d2674db941ff32c33864af3139c7899a4e",
+   "start": 14017,
+   "frames": 1593
+  },
+  {
+   "kind": "programme",
+   "key": "1d0f18b483e10911f002e91bbd1720d56b6612a57e5af405c686c78644f107c1",
+   "start": 15610,
+   "frames": 1238
+  },
+  {
+   "kind": "programme",
+   "key": "c42ed2ade8f18eae381ad54527628487ead7c9b32fca9a813dbca6e46e7cec54",
+   "start": 16848,
+   "frames": 1711
+  },
+  {
+   "kind": "programme",
+   "key": "22758aed2433ce9c5cc64aa1fcb4c8a7c4f43723acc5ea62270d6564e170b325",
+   "start": 18559,
+   "frames": 1534
+  },
+  {
+   "kind": "programme",
+   "key": "e216c3742f71b4cba447127069a53ca386f340edb7afc8f79540c651f42f7acc",
+   "start": 20093,
+   "frames": 297
+  },
+  {
+   "kind": "tail",
+   "key": "0de2923ef3951597511a8ac2920b90c5d57030b61c8abd64fbb25bcacd17c50f",
+   "start": 20390,
+   "frames": 450
+  }
+ ]
+}

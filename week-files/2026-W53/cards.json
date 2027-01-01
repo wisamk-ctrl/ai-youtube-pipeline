@@ -1,0 +1,128 @@
+[
+  {
+    "kind": "onscreen",
+    "text": "6 أبريل 2027",
+    "at": 10.72,
+    "seconds": 6.0,
+    "png": "card_01_onscreen.png"
+  },
+  {
+    "kind": "disclosure",
+    "text": "توأم رقمي لوسام — بموافقة وسام",
+    "at": 22.51,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "topic",
+    "text": "موافقة الشرائح",
+    "at": 33.42,
+    "seconds": 84.60000000000001,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "قواعد مركز دبي المالي",
+    "at": 118.82,
+    "seconds": 88.47999999999999,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "topic",
+    "text": "سرقة شيفرة جيميناي",
+    "at": 208.1,
+    "seconds": 79.57000000000001,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "الذكاء الاصطناعي أولاً بالسعودية",
+    "at": 288.47,
+    "seconds": 59.48000000000003,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "question",
+    "text": "ممكن يسألوك: ليش حلّك أحسن من الحلول التانية، اللي ما فيها ذكاء اصطناعي؟",
+    "at": 328.15,
+    "seconds": 7.0,
+    "png": "question_08.png"
+  },
+  {
+    "kind": "topic",
+    "text": "الأمن السيبراني بالإمارات",
+    "at": 348.75,
+    "seconds": 48.80999999999996,
+    "png": "topic_05.png"
+  },
+  {
+    "kind": "topic",
+    "text": "سبيس إكس وكلود",
+    "at": 398.36,
+    "seconds": 63.48000000000003,
+    "png": "topic_06.png"
+  },
+  {
+    "kind": "topic",
+    "text": "اختبار أنثروبيك",
+    "at": 462.64,
+    "seconds": 52.290000000000035,
+    "png": "topic_07.png"
+  },
+  {
+    "kind": "topic",
+    "text": "رأي وسام",
+    "at": 515.73,
+    "seconds": 40.469999999999985,
+    "png": "topic_08.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "رأي وسام",
+    "at": 518.49,
+    "seconds": 6.0,
+    "png": "card_03_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "الرادار",
+    "at": 557.0,
+    "seconds": 56.24999999999996,
+    "png": "topic_09.png"
+  },
+  {
+    "kind": "topic",
+    "text": "خلاصة الأسبوع",
+    "at": 614.05,
+    "seconds": 50.300000000000026,
+    "png": "topic_10.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "مين بيتحكّم فيها؟",
+    "at": 621.02,
+    "seconds": 6.0,
+    "png": "card_05_onscreen.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "شو الإثبات؟",
+    "at": 631.62,
+    "seconds": 6.0,
+    "png": "card_06_onscreen.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "مين شايف بياناتك؟",
+    "at": 643.66,
+    "seconds": 6.0,
+    "png": "card_07_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "الختام",
+    "at": 665.15,
+    "seconds": 9.116000000000053,
+    "png": "topic_11.png"
+  }
+]

@@ -7,20 +7,20 @@
   },
   "claude-opus-5-5": {
    "calls": 2,
-   "input": 66504,
-   "output": 10458,
-   "cache_read": 66496,
-   "cache_write": 0
+   "input": 67708,
+   "output": 14944,
+   "cache_read": 33850,
+   "cache_write": 33850
   },
   "claude-sonnet-5-5": {
    "calls": 2,
-   "input": 34051,
-   "output": 8318
+   "input": 34272,
+   "output": 6950
   },
   "claude-opus-5-6": {
    "calls": 2,
-   "input": 27002,
-   "output": 8465,
+   "input": 27169,
+   "output": 8394,
    "cache_read": 11696,
    "cache_write": 11696
   }
@@ -36,27 +36,27 @@
   },
   "critic": {
    "calls": 2,
-   "input": 66504,
-   "output": 10458,
-   "cache_read": 66496,
-   "cache_write": 0,
-   "cost_usd": 0.2225
+   "input": 67708,
+   "output": 14944,
+   "cache_read": 33850,
+   "cache_write": 33850,
+   "cost_usd": 0.5486
   },
   "source_map": {
    "calls": 2,
-   "input": 34051,
-   "output": 8318,
+   "input": 34272,
+   "output": 6950,
    "cache_read": 0,
    "cache_write": 0,
-   "cost_usd": 0.1513
+   "cost_usd": 0.138
   },
   "second_look": {
    "calls": 2,
-   "input": 27002,
-   "output": 8465,
+   "input": 27169,
+   "output": 8394,
    "cache_read": 11696,
    "cache_write": 11696,
-   "cost_usd": 0.2446
+   "cost_usd": 0.2438
   }
  },
  "calls": [
@@ -73,8 +73,8 @@
    "step": "critic",
    "model": "claude-opus-5-5",
    "input": 4,
-   "output": 4709,
-   "cache_read": 33248,
+   "output": 6701,
+   "cache_read": 33850,
    "cache_write": 0,
    "cache_write_1h": 0
   },
@@ -82,16 +82,16 @@
    "step": "critic",
    "model": "claude-opus-5-5",
    "input": 4,
-   "output": 5749,
-   "cache_read": 33248,
-   "cache_write": 0,
-   "cache_write_1h": 0
+   "output": 8243,
+   "cache_read": 0,
+   "cache_write": 33850,
+   "cache_write_1h": 24561
   },
   {
    "step": "source_map",
    "model": "claude-sonnet-5-5",
-   "input": 18282,
-   "output": 6773,
+   "input": 18326,
+   "output": 3566,
    "cache_read": 0,
    "cache_write": 0,
    "cache_write_1h": 0
@@ -99,8 +99,8 @@
   {
    "step": "source_map",
    "model": "claude-sonnet-5-5",
-   "input": 15769,
-   "output": 1545,
+   "input": 15946,
+   "output": 3384,
    "cache_read": 0,
    "cache_write": 0,
    "cache_write_1h": 0
@@ -108,8 +108,8 @@
   {
    "step": "second_look",
    "model": "claude-opus-5-6",
-   "input": 1925,
-   "output": 4776,
+   "input": 1918,
+   "output": 4239,
    "cache_read": 0,
    "cache_write": 11696,
    "cache_write_1h": 0
@@ -117,12 +117,12 @@
   {
    "step": "second_look",
    "model": "claude-opus-5-6",
-   "input": 1685,
-   "output": 3689,
+   "input": 1859,
+   "output": 4155,
    "cache_read": 11696,
    "cache_write": 0,
    "cache_write_1h": 0
   }
  ],
- "cost_usd": 0.62
+ "cost_usd": 0.93
 }

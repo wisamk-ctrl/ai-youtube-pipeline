@@ -5,4 +5,4 @@
 ## figures (1)
 _two figures in one breath: put a [Pause] between them or split the sentence_
 
-- «والتاريخ اللي رح نضل نراقبه: ستة أبريل 2027، لمّا بتنتهي موافقة شرائح جي فورتي تو، إلا إذا…»
+- «والتاريخ اللي رح نضل نراقبه: ستة أبريل 2027.»

@@ -1,0 +1,1352 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro of AI accelerator die, memory stacks, gold capacitors",
+  "start": 0.0,
+  "end": 5.36,
+  "seconds": 5.36,
+  "notes": [
+   "split: long visual",
+   "our own library clip «macro of AI accelerator die, memory stacks, gold capacitors»"
+  ],
+  "asset": "shot_000_stock.mp4",
+  "line": "شركة جي فورتي تو (G42) بالإمارات معها موافقة أمريكية تستلم شرائح ذكاء اصطناعي متقدّمة"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro of AI accelerator die, memory stacks, gold capacitors",
+  "start": 5.36,
+  "end": 10.72,
+  "seconds": 5.36,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "بتنتهي لحالها بستة أبريل، إلا إذا واشنطن جدّدتها"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cold aisle between server racks, cyan and magenta LED strips, haze",
+  "start": 10.72,
+  "end": 16.37,
+  "seconds": 5.65,
+  "notes": [
+   "split: long visual",
+   "our own library clip «cold aisle between server racks, cyan and magenta LED strips, haze»"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "الأدوات اللي شغلك معتمد عليها، مين بيتحكّم فيها، ومين شايف بياناتك؟"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cold aisle between server racks, cyan and magenta LED strips, haze",
+  "start": 16.37,
+  "end": 22.01,
+  "seconds": 5.64,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "واليوم كمان: سرقة شيفرة من جيميناي (Gemini) واختبار ما حدا خبّر المستخدمين عنه"
+ },
+ {
+  "n": 5,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 22.01,
+  "end": 32.57,
+  "seconds": 10.56,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي» معكم وسام كِشِّك صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الخبر 1 من 7: السماح الأمريكي لشركة G42",
+  "start": 32.57,
+  "end": 40.34,
+  "seconds": 7.77,
+  "notes": [],
+  "asset": "f53ca65ab490e9d15ddb857f.mp4",
+  "line": "الخبر الأول: أمريكا سمحت لشركتين بالإمارات يستلموا شرائح متقدّمة، بس لتاريخ محدّد"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "trays of finished processors, smoke-grey anti-static bag, gold contacts",
+  "start": 40.34,
+  "end": 49.14,
+  "seconds": 8.8,
+  "notes": [
+   "our own library clip «trays of finished processors, smoke-grey anti-static bag, gold contacts»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "أمريكا عندها قواعد لبيع شرائحها المتقدّمة لبرّا واللي بيحطّ هاي القواعد مكتب حكومي هناك، اسمه مكتب الصناعة والأمن (BIS)"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d504ebe2a5",
+  "start": 49.14,
+  "end": 56.18,
+  "seconds": 7.04,
+  "notes": [],
+  "asset": "76aea905d7dbcc66c6e5ce22.mp4",
+  "line": "وعلى قائمته شركتين من الإمارات مسموح يستلموها جي فورتي تو، ومعها كور فورتي تو (Core42)، شركة"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الموافقة تنتهي وحدها ما لم يصدر إعلان جديد",
+  "start": 56.18,
+  "end": 66.78,
+  "seconds": 10.6,
+  "notes": [],
+  "asset": "62bc037144a15b6322851034.mp4",
+  "line": "الكلاود تبعتها وبالقاعدة ملاحظة صغيرة: إذا المكتب ما أعلن إشي جديد، موافقته للشركتين بتخلص لحالها يعني بيكفي واشنطن تسكت، عشان تنتهي"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شو يعني؟",
+  "start": 66.78,
+  "end": 69.78,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "1e1dd6d41eb03f4f197a5f9e.mp4",
+  "line": "طيب، شو يعني هاد إلنا؟"
+ },
+ {
+  "n": 11,
+  "mode": "visual",
+  "kind": "illustration",
+  "payload": "a brass access pass standing on a limestone pedestal beside a sand timer whose last grains are falling",
+  "start": 69.78,
+  "end": 76.38,
+  "seconds": 6.6,
+  "notes": [
+   "illustration (Recraft), from the cache"
+  ],
+  "asset": "shot_010_illustration.mp4",
+  "line": "فكّر فيها زي إقامة إلها تاريخ إذا ما تجدّدت، بتخلص والتجديد هون بإيد واشنطن"
+ },
+ {
+  "n": 12,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "القاعدة لا تذكر الشرائح التي وصلت",
+  "start": 76.38,
+  "end": 86.3,
+  "seconds": 9.92,
+  "notes": [],
+  "asset": "efe23fbed2e332fd32aaa3d6.mp4",
+  "line": "بس القاعدة ما بتحكي شو بيصير بالشرائح اللي وصلت أصلاً، وما بتسكّر باقي طرق الترخيص يعني ما حدا بيقدر يقول من هلّأ إنه في خدمة رح توقف"
+ },
+ {
+  "n": 13,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU server rack front, steel pull handle, green status lights",
+  "start": 86.3,
+  "end": 92.26,
+  "seconds": 5.96,
+  "notes": [
+   "our own library clip «GPU server rack front, steel pull handle, green status lights»"
+  ],
+  "asset": "shot_012_stock.mp4",
+  "line": "اللي بيهمّه هاد التاريخ أكتر إشي، هو اللي بيشتغل على كلاود من هالشركتين، أو ناوي يشتغل عليه"
+ },
+ {
+  "n": 14,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "gold caret typing in a laptop prompt field, dark keyboard",
+  "start": 92.26,
+  "end": 98.38,
+  "seconds": 6.12,
+  "notes": [
+   "our own library clip «gold caret typing in a laptop prompt field, dark keyboard»"
+  ],
+  "asset": "shot_013_stock.mp4",
+  "line": "أما إذا إنت بس بتستخدم أدوات الذكاء الاصطناعي بشغلك، فما في إشي بيتغيّر عليك اليوم"
+ },
+ {
+  "n": 15,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "tabbed contract under lamp, vendor laptop, Gulf boardroom night",
+  "start": 98.38,
+  "end": 106.46,
+  "seconds": 8.08,
+  "notes": [
+   "our own library clip «tabbed contract under lamp, vendor laptop, Gulf boardroom night»"
+  ],
+  "asset": "shot_014_stock.mp4",
+  "line": "والسؤال المهم لشركة الكلاود اللي بتتعاملوا معها: إذا الشرائح الجديدة تأخّرت، شو بيصير بخدمتنا؟ وشو مكتوب بالعقد؟"
+ },
+ {
+  "n": 16,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "رأي وسام",
+  "start": 106.46,
+  "end": 110.66,
+  "seconds": 4.2,
+  "notes": [],
+  "asset": "5372b069e739c6b23834ee90.mp4",
+  "line": "برأيي، تاريخ زي ستة أبريل مفيد أكتر ما هو مخيف"
+ },
+ {
+  "n": 17,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "guarded brass power switch on the back of a server",
+  "start": 110.66,
+  "end": 118.42,
+  "seconds": 7.76,
+  "notes": [
+   "our own library clip «guarded brass power switch on the back of a server»"
+  ],
+  "asset": "shot_016_stock.mp4",
+  "line": "لأنه بيخلّي الشركات تسأل هلّأ السؤال اللي عادةً بينسأل بعد المشكلة: إذا وقفت الخدمة، شو بنعمل بكرا الصبح؟"
+ },
+ {
+  "n": 18,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الخبر 2 من 7: قواعد الذكاء الاصطناعي في مركز دبي المالي",
+  "start": 118.42,
+  "end": 123.58,
+  "seconds": 5.16,
+  "notes": [],
+  "asset": "3550f23ec3d7565da4e511ab.mp4",
+  "line": "الخبر التاني: قواعد جديدة للذكاء الاصطناعي بمركز دبي المالي العالمي (DIFC)"
+ },
+ {
+  "n": 19,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "official stamp and seal on a certificate, approval",
+  "start": 123.58,
+  "end": 131.3,
+  "seconds": 7.72,
+  "notes": [
+   "our own library clip «official stamp and seal on a certificate, approval»"
+  ],
+  "asset": "shot_018_stock.mp4",
+  "line": "إذا شركة بالمركز عندها نظام بيستنتج إشي عن الناس من بياناتهم، هاد النظام رح يحتاج تدقيق وشهادة"
+ },
+ {
+  "n": 20,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "9d417d3e26",
+  "start": 131.3,
+  "end": 140.26,
+  "seconds": 8.96,
+  "notes": [],
+  "asset": "7d78ba24491b90e81f36f10e.mp4",
+  "line": "التحديث صدر باتنين وعشرين ديسمبر، على قواعد حماية البيانات بالمركز وحلقتنا يوم الخميس ما ذكرته، فهاد الخبر تكملة إلها"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1 يناير 2028 | موعد الالتزام بمتطلّبات الشهادة",
+  "start": 140.26,
+  "end": 144.38,
+  "seconds": 4.12,
+  "notes": [],
+  "asset": "4bc493fbd530c89a00f19596.mp4",
+  "line": "والشركات معها وقت لأول يناير 2028"
+ },
+ {
+  "n": 22,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شو يعني نظام بيستنتج؟",
+  "start": 144.38,
+  "end": 147.38,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "790869fb601bd17f1ba8512d.mp4",
+  "line": "طيب، شو يعني نظام «بيستنتج»؟"
+ },
+ {
+  "n": 23,
+  "mode": "visual",
+  "kind": "illustration",
+  "payload": "a row of plain envelopes sliding along a brass rail into a sealed walnut box, with a single new blank card emerging from the far end",
+  "start": 147.38,
+  "end": 152.16,
+  "seconds": 4.78,
+  "notes": [
+   "split: long visual",
+   "illustration (Recraft), from the cache"
+  ],
+  "asset": "shot_022_illustration.mp4",
+  "line": "يعني إنت قدّمت على قرض، وعبّيت معلوماتك"
+ },
+ {
+  "n": 24,
+  "mode": "visual",
+  "kind": "illustration",
+  "payload": "a row of plain envelopes sliding along a brass rail into a sealed walnut box, with a single new blank card emerging from the far end",
+  "start": 152.16,
+  "end": 157.02,
+  "seconds": 4.86,
+  "notes": [
+   "split: part 2 of a long visual",
+   "illustration (Recraft), from the cache"
+  ],
+  "asset": "shot_023_illustration.mp4",
+  "line": "ما كتبت بولا محل إنك زبون فيه مخاطرة النظام هو اللي طلّع هالحكي عنك لحاله"
+ },
+ {
+  "n": 25,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "risk assessment checklist on a clipboard, audit",
+  "start": 157.02,
+  "end": 163.18,
+  "seconds": 6.16,
+  "notes": [
+   "our own library clip «risk assessment checklist on a clipboard, audit»"
+  ],
+  "asset": "shot_024_stock.mp4",
+  "line": "وهالحكي ممكن يأثّر على القرار عشان هيك القواعد الجديدة شدّدت على هاد النوع"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "مين مسؤول؟ | اللي بيبني النظام | اللي بيستخدمه | اللي بيشغّله",
+  "start": 163.18,
+  "end": 170.5,
+  "seconds": 7.32,
+  "notes": [
+   "list «مين مسؤول؟» (3 items)"
+  ],
+  "asset": "b5dcb7f954e2780d5a47492f.mp4",
+  "line": "وكمان القواعد بتوضّح مين مسؤول عن شو: اللي بنى النظام، والشركة اللي قرّرت تستخدمه، واللي بيشغّله"
+ },
+ {
+  "n": 27,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "contract clause highlighted with a marker pen",
+  "start": 170.5,
+  "end": 175.18,
+  "seconds": 4.68,
+  "notes": [
+   "our own library clip «contract clause highlighted with a marker pen»"
+  ],
+  "asset": "shot_026_stock.mp4",
+  "line": "يعني إذا اشتريت نظام جاهز، ما بيكفي تقول: اسألوا اللي باعني إياه"
+ },
+ {
+  "n": 28,
+  "mode": "visual",
+  "kind": "gulfmap",
+  "payload": "وين بيوصل الأثر | دبي | الرياض",
+  "start": 175.18,
+  "end": 184.7,
+  "seconds": 9.52,
+  "notes": [
+   "Gulf map «وين بيوصل الأثر» (2 places)"
+  ],
+  "asset": "36e4d712c2499d13fc99d5a1.mp4",
+  "line": "والأثر ممكن يوصل لبرّا دبي إذا شركتك بعمّان أو بالرياض وبتبيع نظام لزبون بالمركز، ممكن يسألك كيف نظامك بيشتغل"
+ },
+ {
+  "n": 29,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "داخل المركز فقط، وليس كل الإمارات",
+  "start": 184.7,
+  "end": 193.9,
+  "seconds": 9.2,
+  "notes": [],
+  "asset": "b127755e31ae45c69d2a0093.mp4",
+  "line": "بس هاي قواعد المركز لحاله، مش قانون لكل الإمارات ولحد هلّأ ما انعلن عن عقوبات، بحسب موقع ميدل إيست إيه آي نيوز (Middle East AI News)"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "رأي وسام",
+  "start": 193.9,
+  "end": 199.86,
+  "seconds": 5.96,
+  "notes": [],
+  "asset": "5372b069e739c6b23834ee90.mp4",
+  "line": "برأيي، إذا برنامج قرّر إشي بيأثّر على حياتك زي قرض، من حقّك تعرف ليش"
+ },
+ {
+  "n": 31,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty marble bank hall at night, one terminal glowing",
+  "start": 199.86,
+  "end": 207.7,
+  "seconds": 7.84,
+  "notes": [
+   "our own library clip «empty marble bank hall at night, one terminal glowing»"
+  ],
+  "asset": "shot_030_stock.mp4",
+  "line": "«النظام هيك قال» مش جواب البرنامج ما بيتحاسب اللي بيتحاسب هو اللي اختار يستعمله"
+ },
+ {
+  "n": 32,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الخبر 3 من 7: سرقة شيفرة من Gemini",
+  "start": 207.7,
+  "end": 211.51,
+  "seconds": 3.81,
+  "notes": [],
+  "asset": "e79ae74f2a689aa4f6fd02f0.mp4",
+  "line": "الخبر التالت: سرقة شيفرة موديلين من جيميناي"
+ },
+ {
+  "n": 33,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "1fa4ce1753",
+  "start": 211.51,
+  "end": 218.87,
+  "seconds": 7.36,
+  "notes": [],
+  "asset": "a92832d018e85ea0808743fe.mp4",
+  "line": "غوغل (Google) أكّدت إنه في مهاجم أخد نسخة من شيفرة موديلين من موديلاتها، والاتنين الناس بتستخدمهم اليوم"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "code scrolling on a dark monitor in a server room",
+  "start": 218.87,
+  "end": 224.03,
+  "seconds": 5.16,
+  "notes": [
+   "our own library clip «log rows scrolling on a server-room monitor, one row gold»"
+  ],
+  "asset": "shot_033_stock.mp4",
+  "line": "صار هاد بأربعة وعشرين وخمسة وعشرين ديسمبر يعني بعطلة عيد الميلاد"
+ },
+ {
+  "n": 35,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "worn steel padlock, brass key in it, spare key swaying, cage gate",
+  "start": 224.03,
+  "end": 229.32,
+  "seconds": 5.29,
+  "notes": [
+   "split: long visual",
+   "our own library clip «worn steel padlock, brass key in it, spare key swaying, cage gate»"
+  ],
+  "asset": "shot_034_stock.mp4",
+  "line": "المهاجم ما دخل من الباب الرئيسي دخل على بيئة اختبار، يعني مكان منفصل بيجرّبوا فيه الموديلات"
+ },
+ {
+  "n": 36,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "worn steel padlock, brass key in it, spare key swaying, cage gate",
+  "start": 229.32,
+  "end": 234.61,
+  "seconds": 5.29,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_035_stock.mp4",
+  "line": "واستغلّ ثغرة إلها علاقة بحساب موظف"
+ },
+ {
+  "n": 37,
+  "mode": "visual",
+  "kind": "illustration",
+  "payload": "a limestone building with a small test wing whose brass door stands ajar, while the main sealed vault beside it stays shut and untouched",
+  "start": 234.61,
+  "end": 240.5,
+  "seconds": 5.89,
+  "notes": [
+   "split: long visual",
+   "illustration (Recraft), from the cache"
+  ],
+  "asset": "shot_036_illustration.mp4",
+  "line": "غوغل بتقول إنها سكّرت عليه الوصول، وما في دليل إنه وصل لبيانات الزباين أو المستخدمين، أو إنه"
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "illustration",
+  "payload": "a limestone building with a small test wing whose brass door stands ajar, while the main sealed vault beside it stays shut and untouched",
+  "start": 240.5,
+  "end": 246.39,
+  "seconds": 5.89,
+  "notes": [
+   "split: part 2 of a long visual",
+   "illustration (Recraft), from the cache"
+  ],
+  "asset": "shot_037_illustration.mp4",
+  "line": "غيّر إشي بالموديلات وهاد كلام غوغل نفسها، والتحقيق لسّا ماشي"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شو يعني؟",
+  "start": 246.39,
+  "end": 249.47,
+  "seconds": 3.08,
+  "notes": [],
+  "asset": "1e1dd6d41eb03f4f197a5f9e.mp4",
+  "line": "طيب، ليش خبر زي هاد بيهمّ شركة عندنا؟"
+ },
+ {
+  "n": 40,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineer's checks on servers in a data center, open server and tools",
+  "start": 249.47,
+  "end": 257.11,
+  "seconds": 7.64,
+  "notes": [
+   "our own library clip «engineer's checks on servers in a data center, open server and tools»"
+  ],
+  "asset": "shot_039_stock.mp4",
+  "line": "لأنه أي شركة بتعمل برامج ممكن يصير معها نفس الإشي: بتحمي النظام الأساسي منيح، وبتنسى النسخة اللي بتجرّب عليها"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "نسخة التجربة هي الباب المنسي",
+  "start": 257.11,
+  "end": 262.27,
+  "seconds": 5.16,
+  "notes": [],
+  "asset": "77ee8636621d3b3ad23acb7d.mp4",
+  "line": "زي واحد حطّ أحسن قفل على باب البيت، وترك باب المطبخ مفتوح"
+ },
+ {
+  "n": 42,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cybersecurity shield, steel shield deflecting steel balls",
+  "start": 262.27,
+  "end": 267.35,
+  "seconds": 5.08,
+  "notes": [
+   "our own library clip «cybersecurity shield, steel shield deflecting steel balls»"
+  ],
+  "asset": "shot_041_stock.mp4",
+  "line": "وإذا شركتك بتستخدم جيميناي، غوغل بتقول إنه خدماتها شغّالة عادي"
+ },
+ {
+  "n": 43,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مين بيقدر يدخل على بيئة الاختبار؟",
+  "start": 267.35,
+  "end": 274.31,
+  "seconds": 6.96,
+  "notes": [],
+  "asset": "6273cdcbf2e80948715194d1.mp4",
+  "line": "بس في سؤال مهم لأي شركة: مين بيقدر يدخل على بيئة الاختبار عنّا؟ وهل لسّا بيحتاج يدخل؟"
+ },
+ {
+  "n": 44,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "رأي وسام",
+  "start": 274.31,
+  "end": 280.47,
+  "seconds": 6.16,
+  "notes": [],
+  "asset": "5372b069e739c6b23834ee90.mp4",
+  "line": "برأيي، الدرس هون مش إنه غوغل انسرقت الدرس إنه السرقة صارت من باب جانبي"
+ },
+ {
+  "n": 45,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "worn steel lock on a mesh cage door, soft server hall behind it",
+  "start": 280.47,
+  "end": 288.07,
+  "seconds": 7.6,
+  "notes": [
+   "our own library clip «worn steel lock on a mesh cage door, soft server hall behind it»"
+  ],
+  "asset": "shot_044_stock.mp4",
+  "line": "كلنا بنهتم بالباب الكبير لأنه الكل شايفه، وبننسى الباب الصغير لأنه كل واحد مفكّر إنه غيره منتبه له"
+ },
+ {
+  "n": 46,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الخبر 4 من 7: السعودية و«الذكاء الاصطناعي أولاً»",
+  "start": 288.07,
+  "end": 293.95,
+  "seconds": 5.88,
+  "notes": [],
+  "asset": "0af1441c7c97499e99d2ae56.mp4",
+  "line": "الخبر الرابع: السعودية بدها الجهات الحكومية تفكّر بالذكاء الاصطناعي أول إشي"
+ },
+ {
+  "n": 47,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "dc33dc6fdb",
+  "start": 293.95,
+  "end": 302.39,
+  "seconds": 8.44,
+  "notes": [],
+  "asset": "499c792880754828a268940e.mp4",
+  "line": "الهيئة السعودية للبيانات والذكاء الاصطناعي (SDAIA) أصدرت سياسة اسمها «الذكاء الاصطناعي أولاً» مع هيئة الحكومة الرقمية"
+ },
+ {
+  "n": 48,
+  "mode": "visual",
+  "kind": "illustration",
+  "payload": "a miniature limestone civic building with a row of doors along its front, one brass door standing open with a soft glow while the others stay closed",
+  "start": 302.39,
+  "end": 309.59,
+  "seconds": 7.2,
+  "notes": [
+   "illustration (Recraft), from the cache"
+  ],
+  "asset": "shot_047_illustration.mp4",
+  "line": "الفكرة بسيطة لمّا جهة حكومية بدها تعمل خدمة جديدة، أول سؤال بتسأله: هل الذكاء الاصطناعي بيحلّها؟"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "ثلاثة شروط | مناسب | قابل للتنفيذ | فائدته تُقاس",
+  "start": 309.59,
+  "end": 322.15,
+  "seconds": 12.56,
+  "notes": [
+   "list «ثلاثة شروط» (3 items)"
+  ],
+  "asset": "360bcd897766a63bee8344c2.mp4",
+  "line": "بس بتلات شروط: يكون مناسب، وممكن يتنفّذ، وإله فايدة بنقدر نقيسها يعني مش «استخدموه بكل مكان» ولسّا ما انعلن عن أهداف أو مواعيد أو ميزانيات"
+ },
+ {
+  "n": 50,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شو يعني؟",
+  "start": 322.15,
+  "end": 325.71,
+  "seconds": 3.56,
+  "notes": [],
+  "asset": "1e1dd6d41eb03f4f197a5f9e.mp4",
+  "line": "طيب، شو بيتغيّر على اللي بيبيع للحكومة السعودية؟"
+ },
+ {
+  "n": 51,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "room where startup founders pitch to a panel",
+  "start": 325.71,
+  "end": 333.23,
+  "seconds": 7.52,
+  "notes": [
+   "our own library clip «room where startup founders pitch to a panel»"
+  ],
+  "asset": "shot_050_stock.mp4",
+  "line": "العرض الحلو لحاله ما بيكفي ممكن يسألوك: ليش حلّك أحسن من الحلول التانية اللي ما فيها ذكاء اصطناعي؟"
+ },
+ {
+  "n": 52,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "concrete vault blast door opens onto caged server racks",
+  "start": 333.23,
+  "end": 340.47,
+  "seconds": 7.24,
+  "notes": [
+   "our own library clip «concrete vault blast door opens onto caged server racks»"
+  ],
+  "asset": "shot_051_stock.mp4",
+  "line": "وممكن يسألوك كمان وين البيانات ومين بيتحكّم فيها، لأنه سيادة البيانات من المبادئ الخمسة بالسياسة"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "archived patient files on shelves in a records room",
+  "start": 340.47,
+  "end": 348.35,
+  "seconds": 7.88,
+  "notes": [
+   "our own library clip «archived patient files on shelves in a records room»"
+  ],
+  "asset": "shot_052_stock.mp4",
+  "line": "وللناس العاديين، الهدف المعلن هو خدمة أحسن والسؤال اللي بدنا نتابعه: كيف رح يحموا بيانات الناس؟"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الخبر 5 من 7: الإمارات ترفع درجة الجاهزية السيبرانية",
+  "start": 348.35,
+  "end": 353.43,
+  "seconds": 5.08,
+  "notes": [],
+  "asset": "e76ad198e423f229c50cb0b7.mp4",
+  "line": "الخبر الخامس: الإمارات بتطلب من القطاعات الحسّاسة ترفع جاهزيتها"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "329267b111",
+  "start": 353.43,
+  "end": 366.63,
+  "seconds": 13.2,
+  "notes": [],
+  "asset": "f0c96fc7d17967e9ccd968ea.mp4",
+  "line": "مجلس الأمن السيبراني طلب من قطاعات الطاقة والمال والصحة والنقل ترفع درجة التأهّب وطلب من الكل، حكومة وشركات، يبلّغوا عن أي هجوم أو محاولة بدون تأخير"
+ },
+ {
+  "n": 56,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "250,000 | محاولة في اليوم كحد أعلى، وليست اختراقات",
+  "start": 366.63,
+  "end": 377.83,
+  "seconds": 11.2,
+  "notes": [],
+  "asset": "e07b2e61c41b61584b249031.mp4",
+  "line": "وبأيام سباق الفورمولا بأبوظبي، وصلت المحاولات لميتين وخمسين ألف باليوم، بحسب ذا ناشونال (The National) هدول محاولات، يعني حدا عم يدقّ عالباب، مش حدا دخل"
+ },
+ {
+  "n": 57,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شو يعني؟",
+  "start": 377.83,
+  "end": 380.99,
+  "seconds": 3.16,
+  "notes": [],
+  "asset": "1e1dd6d41eb03f4f197a5f9e.mp4",
+  "line": "طيب، شو يعني لواحد بيشتغل بشركة عادية؟"
+ },
+ {
+  "n": 58,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "confidential document folders in a filing cabinet drawer",
+  "start": 380.99,
+  "end": 386.89,
+  "seconds": 5.9,
+  "notes": [
+   "split: long visual",
+   "our own library clip «confidential document folders in a filing cabinet drawer»"
+  ],
+  "asset": "shot_057_stock.mp4",
+  "line": "إنه الخطر مش بس من برّا أداة الذكاء الاصطناعي اللي الشركة جابتها عشان"
+ },
+ {
+  "n": 59,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "confidential document folders in a filing cabinet drawer",
+  "start": 386.89,
+  "end": 392.79,
+  "seconds": 5.9,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_058_stock.mp4",
+  "line": "توفّر وقت، ممكن تفتح ملفات ما المفروض تشوفها زي الرواتب مثلاً، أو عقود الزباين"
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "أي ملفات بتقدر أدواتنا تفتحها؟",
+  "start": 392.79,
+  "end": 397.96,
+  "seconds": 5.17,
+  "notes": [],
+  "asset": "ad3be121b8d3927303c6377c.mp4",
+  "line": "فالسؤال: أي ملفات بتقدر أدواتنا تفتحها اليوم، ومين وافق؟"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الخبر 6 من 7: خلاف Anthropic وسبيس إكس على Claude",
+  "start": 397.96,
+  "end": 404.74,
+  "seconds": 6.78,
+  "notes": [],
+  "asset": "6ff4281cb2af68a47be4c4a1.mp4",
+  "line": "الخبر السادس: خلاف بين أنثروبيك (Anthropic) الشركة اللي بتعمل مساعد المحادثة كلود (Claude) وشركة سبيس إكس (SpaceX)"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "b3b8da1f65",
+  "start": 404.74,
+  "end": 413.56,
+  "seconds": 8.82,
+  "notes": [],
+  "asset": "7df0b521b3f217bbbcd277f9.mp4",
+  "line": "نيويورك تايمز (The New York Times) بتقول إنه مهندسين بسبيس إكس استخدموا كلود بالسر، عشان يدرّبوا غروك (Grok)، المساعد المنافس اللي بتعمله شركتهم"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "illustration",
+  "payload": "a brass gate on a track sliding shut across a narrow channel between two limestone buildings, a line of small sealed boxes waiting before it",
+  "start": 413.56,
+  "end": 420.89,
+  "seconds": 7.33,
+  "notes": [
+   "illustration (Recraft), from the cache"
+  ],
+  "asset": "shot_062_illustration.mp4",
+  "line": "وبحسب التقرير، أنثروبيك لمّا عرفت، قطعت عنهم الوصول والتقرير مبني على ناس ما انذكرت أساميهم"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Elon Musk | إيلون ماسك، صاحب سبيس إكس",
+  "start": 420.89,
+  "end": 431.56,
+  "seconds": 10.67,
+  "notes": [
+   "photo: File:Elon Musk (54816836217) (cropped 2) (b).jpg (CC BY-SA 4.0)"
+  ],
+  "asset": "shot_063_photo.mp4",
+  "line": "إيلون ماسك (Elon Musk)، صاحب سبيس إكس، عنده رواية تانية بيقول إنه هو اللي وقّف استخدام كلود، بسبب خلاف على البيانات، وإنه الخلاف انحلّ بكم يوم"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شو يعني؟",
+  "start": 431.56,
+  "end": 434.56,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "1e1dd6d41eb03f4f197a5f9e.mp4",
+  "line": "طيب، شو بيهمّنا مين وقّف مين؟"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty conference room with a city view, long table and chairs",
+  "start": 434.56,
+  "end": 442.48,
+  "seconds": 7.92,
+  "notes": [
+   "split: long visual",
+   "our own library clip «empty conference room with a city view, long table and chairs»"
+  ],
+  "asset": "shot_065_stock.mp4",
+  "line": "بيهمّنا لأنه بالروايتين، في ناس وقفت عنهم الأداة اللي بيشتغلوا عليها وإذا شركتك شغلها ماشي على موديل واحد، من شركة"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty conference room with a city view, long table and chairs",
+  "start": 442.48,
+  "end": 450.8,
+  "seconds": 8.32,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_066_stock.mp4",
+  "line": "واحدة، ممكن يصير معها نفس الإشي زي ما يكون شغلك ماشي على إيميل واحد، ويتسكّر عنك فجأة فشو البديل؟"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "رأي وسام",
+  "start": 450.8,
+  "end": 453.8,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "5372b069e739c6b23834ee90.mp4",
+  "line": "برأيي، مش مهم مين معه حق بهالخلاف"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 453.8,
+  "end": 462.24,
+  "seconds": 8.44,
+  "notes": [
+   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
+  ],
+  "asset": "shot_068_stock.mp4",
+  "line": "المهم إنه شركتين اختلفوا، واللي انقطعت عنه الأداة هو الموظف اللي بيشتغل عليها وهاد ممكن يصير بأي شركة"
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الخبر 7 من 7: Anthropic توقف اختباراً على أجهزة المستخدمين",
+  "start": 462.24,
+  "end": 467.5,
+  "seconds": 5.26,
+  "notes": [],
+  "asset": "dd74cac028533604622ef454.mp4",
+  "line": "الخبر السابع، ولسّا مع كلود: اختبار ما حدا خبّر المستخدمين عنه"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "sending a customer file from an office laptop",
+  "start": 467.5,
+  "end": 473.75,
+  "seconds": 6.25,
+  "notes": [
+   "split: long visual",
+   "our own library clip «sending a customer file from an office laptop»"
+  ],
+  "asset": "shot_070_stock.mp4",
+  "line": "أنثروبيك كانت عم تجرّب إشي جوّا برنامج كلود على الكمبيوتر، عشان تكشف المحتالين"
+ },
+ {
+  "n": 72,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "sending a customer file from an office laptop",
+  "start": 473.75,
+  "end": 480.0,
+  "seconds": 6.25,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_071_stock.mp4",
+  "line": "وكان بيجمع معلومات عن أجهزة بعض الناس باحثين مستقلّين اكتشفوه، والشركة وقّفته"
+ },
+ {
+  "n": 73,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "أقل من 10% | من الحسابات المجانية والفردية المدفوعة، حسب Anthropic",
+  "start": 480.0,
+  "end": 488.56,
+  "seconds": 8.56,
+  "notes": [],
+  "asset": "401fe6c7d41da17c84440cc8.mp4",
+  "line": "الشركة بتقول إنه اشتغل على أقل من عشرة بالمية من الحسابات الفردية، المجانية والمدفوعة ومش على حسابات الشركات"
+ },
+ {
+  "n": 74,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hard drive pulled half out of a storage server full of drives",
+  "start": 488.56,
+  "end": 497.28,
+  "seconds": 8.72,
+  "notes": [
+   "our own library clip «hard drive pulled half out of a storage server full of drives»"
+  ],
+  "asset": "shot_073_stock.mp4",
+  "line": "وبتقول إنه ما قرأ المحادثات ولا الملفات، وإنها عم تمحي اللي انجمع بس اعترفت إنه كان أوسع من اللي الاختبار بيحتاجه"
+ },
+ {
+  "n": 75,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d04a35ac33",
+  "start": 497.28,
+  "end": 502.76,
+  "seconds": 5.48,
+  "notes": [],
+  "asset": "71231a98086249558222e552.mp4",
+  "line": "وموقع أكسيوس (Axios) فتّش جوّا البرنامج، وما لقى طريقة المستخدم يرفض فيها"
+ },
+ {
+  "n": 76,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شو يعني؟",
+  "start": 502.76,
+  "end": 505.76,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "1e1dd6d41eb03f4f197a5f9e.mp4",
+  "line": "طيب، شو دخل شركاتنا؟"
+ },
+ {
+  "n": 77,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "open laptop on a desk in a dim office, screen glow",
+  "start": 505.76,
+  "end": 510.19,
+  "seconds": 4.43,
+  "notes": [
+   "split: long visual",
+   "our own library clip «empty lecture hall with open laptops on curved wooden desks»"
+  ],
+  "asset": "shot_076_stock.mp4",
+  "line": "موظف فاتح حسابه الشخصي على كمبيوتر الشغل، كان ممكن يكون جوّا هاد الاختبار، والشركة ما عندها خبر"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "open laptop on a desk in a dim office, screen glow",
+  "start": 510.19,
+  "end": 515.33,
+  "seconds": 5.14,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_077_stock.mp4",
+  "line": "يعني الحساب اللي الموظف بيشتغل عليه بيفرق"
+ },
+ {
+  "n": 79,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 515.33,
+  "end": 525.73,
+  "seconds": 10.4,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "الكلام الجاي رأيي الشخصي، مش خبر برأيي، الشركة اللي بتعمل الأداة هي اللي المفروض تحكيلك شو بتجمع عنك مش باحث من برّا يكتشفها"
+ },
+ {
+  "n": 80,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "sealed steel vault cabinet beside a lit glass server cabinet",
+  "start": 525.73,
+  "end": 532.37,
+  "seconds": 6.64,
+  "notes": [
+   "split: long visual",
+   "our own library clip «sealed steel vault cabinet beside a lit glass server cabinet»"
+  ],
+  "asset": "shot_079_stock.mp4",
+  "line": "وأنا فاهم الطرف التاني إذا شرحوا كل التفاصيل، المحتال بيتعلّم كيف يهرب منها"
+ },
+ {
+  "n": 81,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "sealed steel vault cabinet beside a lit glass server cabinet",
+  "start": 532.37,
+  "end": 538.83,
+  "seconds": 6.46,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_080_stock.mp4",
+  "line": "هاد صحيح بس في فرق بين إنك تخبّي كيف بتفحص، وإنك تخبّي إنك بتفحص أصلاً"
+ },
+ {
+  "n": 82,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 538.83,
+  "end": 547.99,
+  "seconds": 9.16,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "أنثروبيك وقّفت الاختبار واعترفت إنه كان أوسع من اللازم، وهاد بينحسبلها بس الثقة بتنبني قبل المشكلة، مش بعدها"
+ },
+ {
+  "n": 83,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+  "start": 547.99,
+  "end": 556.6,
+  "seconds": 8.61,
+  "notes": [
+   "our own library clip «engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk»"
+  ],
+  "asset": "shot_082_stock.mp4",
+  "line": "وعشان هيك، أي شركة عنّا رايحة توقّع مع مزوّد من حقّها تسأل: شو بيجمع برنامجكم، ومين بيخبّرنا إذا هالإشي تغيّر؟"
+ },
+ {
+  "n": 84,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "الرادار",
+  "start": 556.6,
+  "end": 560.56,
+  "seconds": 3.96,
+  "notes": [],
+  "asset": "312e0955d03962e907c68180.mp4",
+  "line": "وهلّأ الرادار: خبر من الرياض، وخبر من واشنطن"
+ },
+ {
+  "n": 85,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "text appearing line by line on a dark screen, blinking cursor",
+  "start": 560.56,
+  "end": 568.0,
+  "seconds": 7.44,
+  "notes": [
+   "our own library clip «text appearing line by line on a dark screen, blinking cursor»"
+  ],
+  "asset": "shot_084_stock.mp4",
+  "line": "بالرياض، هيئة الاتصالات والفضاء والتقنية (CST) قاست سرعة أكتر خدمات الذكاء الاصطناعي استخداماً بالمملكة"
+ },
+ {
+  "n": 86,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "b18a86f5ca",
+  "start": 568.0,
+  "end": 575.04,
+  "seconds": 7.04,
+  "notes": [],
+  "asset": "2f497773d745e118a59ac37a.mp4",
+  "line": "وهيوماين تشات (HUMAIN Chat)، مساعد المحادثة السعودي، كان الأسرع بالجواب: نص ثانية تقريباً، بالمتوسّط"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro across phone glass, chat text, black gold pen",
+  "start": 575.04,
+  "end": 578.76,
+  "seconds": 3.72,
+  "notes": [
+   "our own library clip «macro across phone glass, chat text, black gold pen»"
+  ],
+  "asset": "shot_086_stock.mp4",
+  "line": "بس التقرير بيقيس السرعة، مش إذا الجواب صحيح"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Donald Trump | دونالد ترامب، الرئيس الأمريكي",
+  "start": 578.76,
+  "end": 590.0,
+  "seconds": 11.24,
+  "notes": [
+   "photo: File:Official Presidential Portrait of President Donald J. Trump (2025).jpg (Public domain)"
+  ],
+  "asset": "shot_087_photo.mp4",
+  "line": "وبواشنطن، قانون الشرائح اللي حكينا عنه الأسبوع الماضي الرئيس الأمريكي دونالد ترامب (Donald Trump) ما رضي يوقّعه، بس كمان ما منعه وهيك القانون بيمشي بدون توقيعه"
+ },
+ {
+  "n": 89,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "46701037f5",
+  "start": 590.0,
+  "end": 595.56,
+  "seconds": 5.56,
+  "notes": [],
+  "asset": "f7fbbdf5ee2bbb90397860ee.mp4",
+  "line": "القانون بيشدّد على تصدير الشرائح، وبيطلب متابعة الشريحة، وين وصلت"
+ },
+ {
+  "n": 90,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cased gold chips at control gate, cyan lanes open, orange lane shuttered",
+  "start": 595.56,
+  "end": 600.0,
+  "seconds": 4.44,
+  "notes": [
+   "our own library clip «cased gold chips at control gate, cyan lanes open, orange lane shuttered»"
+  ],
+  "asset": "shot_089_stock.mp4",
+  "line": "يعني حتى بعد ما الشريحة تنباع، أمريكا بدها تعرف وين راحت"
+ },
+ {
+  "n": 91,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "2da1177aea",
+  "start": 600.0,
+  "end": 606.88,
+  "seconds": 6.88,
+  "notes": [],
+  "asset": "f7d06dfca874cd68afc9f872.mp4",
+  "line": "والصين هدّدت ترد وبحسب رويترز (Reuters)، عم تفكّر تشدّد قيود تصدير المعادن النادرة"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "electronics assembly line in a factory, machine head placing components",
+  "start": 606.88,
+  "end": 613.65,
+  "seconds": 6.77,
+  "notes": [
+   "our own library clip «electronics assembly line in a factory, machine head placing components»"
+  ],
+  "asset": "shot_091_stock.mp4",
+  "line": "هاي معادن المصانع بتحتاجها عشان تعمل الشرائح والأجهزة بس لسّا ما أعلنت قرار رسمي"
+ },
+ {
+  "n": 93,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 613.65,
+  "end": 620.77,
+  "seconds": 7.12,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "بنرجع لسؤالنا بالبداية: الأدوات اللي شغلك معتمد عليها، مين بيتحكّم فيها، ومين شايف بياناتك؟"
+ },
+ {
+  "n": 94,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "drone fly-in over desert data halls, rooftop fans and rising vapour",
+  "start": 620.77,
+  "end": 626.32,
+  "seconds": 5.55,
+  "notes": [
+   "split: long visual",
+   "our own library clip «drone fly-in over desert data halls, rooftop fans and rising vapour»"
+  ],
+  "asset": "shot_093_stock.mp4",
+  "line": "أول نقطة: القرار مش دايماً بإيدك"
+ },
+ {
+  "n": 95,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "drone fly-in over desert data halls, rooftop fans and rising vapour",
+  "start": 626.32,
+  "end": 631.62,
+  "seconds": 5.3,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_094_stock.mp4",
+  "line": "مرّة بيكون بإيد حكومة، ومرّة بإيد الشركة اللي بتبيعك الخدمة واللي عنده بديل، بينام مرتاح أكتر"
+ },
+ {
+  "n": 96,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty Gulf council chamber, mashrabiya sunlight, glowing display wall",
+  "start": 631.62,
+  "end": 637.64,
+  "seconds": 6.02,
+  "notes": [
+   "split: long visual",
+   "our own library clip «empty Gulf council chamber, mashrabiya sunlight, glowing display wall»"
+  ],
+  "asset": "shot_095_stock.mp4",
+  "line": "تاني نقطة: الكلام الحلو عن الذكاء الاصطناعي ما عاد يكفي"
+ },
+ {
+  "n": 97,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty Gulf council chamber, mashrabiya sunlight, glowing display wall",
+  "start": 637.64,
+  "end": 643.66,
+  "seconds": 6.02,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_096_stock.mp4",
+  "line": "مركز دبي المالي بدّه شهادة للأنظمة اللي بتستنتج عن الناس والحكومة السعودية بدها فايدة بتنقاس"
+ },
+ {
+  "n": 98,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data centre security door with access control",
+  "start": 643.66,
+  "end": 649.09,
+  "seconds": 5.43,
+  "notes": [
+   "split: long visual",
+   "our own library clip «data centre security door with access control»"
+  ],
+  "asset": "shot_097_stock.mp4",
+  "line": "وتالت نقطة: بياناتك ممكن يشوفها حدا ما خطر عبالك"
+ },
+ {
+  "n": 99,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data centre security door with access control",
+  "start": 649.09,
+  "end": 654.51,
+  "seconds": 5.42,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_098_stock.mp4",
+  "line": "بيئة اختبار منسية، أو أداة بتفتح ملفات زيادة أو برنامج بيجمع وما بيخبّرك"
+ },
+ {
+  "n": 100,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 654.51,
+  "end": 674.67,
+  "seconds": 20.16,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "والتاريخ اللي رح نضل نراقبه: ستة أبريل 2027 بهداك اليوم بتخلص الموافقة الأمريكية لجي فورتي تو، إلا إذا تجدّدت إذا فادتكم الحلقة، اعملوا لايك، اشتركوا بالقناة واكتبولنا رأيكم: إذا وقفت خدمة الذكاء الاصطناعي عندكم بكرا، في عندكم بديل؟ يعطيكم العافية"
+ }
+]
