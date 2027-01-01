@@ -1,0 +1,24 @@
+title: ChatGPT App Sent Code to OpenAI
+end_text: More on this in Sunday's episode
+question: Would your team allow or block desktop AI coding apps?
+answer: 'Our pick: allow, because OpenAI fixed the bug, removed the uploaded data
+  and promised an audit.'
+hashtags:
+- '#OpenAI'
+- '#ChatGPTDesktop'
+- '#DataPrivacy'
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: 'ChatGPT''s desktop app sent users'' code to OpenAI, even with its privacy
+  controls switched on.
+
+
+  Security startup Mooth found that the bug activated when users asked the app to
+  work on a Git-powered code repository, uploading as much as 1 MiB of data after
+  every prompt. OpenAI''s Thibault Sottiaux said the faulty code rolled out in a June
+  update. The company has fixed the bug, removed the uploaded data and says it will
+  run an audit.
+
+
+  For Gulf organisations using desktop AI coding tools, the story raises a practical
+  question: how do you verify that a privacy setting does what it says?'
+drafted: automatically

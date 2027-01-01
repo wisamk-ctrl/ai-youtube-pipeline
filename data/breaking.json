@@ -1172,9 +1172,10 @@
    "twin": "2027-01-01-brk-iran-threatens-gulf-ai-ar"
   },
   "chatgpt desktop bug sent users  code to openai servers": {
-   "at": "2027-01-01T02:48+00:00",
+   "at": "2027-01-01T04:48+00:00",
    "title": "ChatGPT Desktop bug sent users’ code to OpenAI servers",
-   "skipped": true
+   "week": "2027-01-01-brk-chatgpt-desktop-code-bug-en",
+   "twin_skipped": true
   }
  }
 }

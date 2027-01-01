@@ -1,0 +1,9 @@
+Drafted automatically 2027-01-01 04:48 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) ChatGPT's desktop app sent users' code to OpenAI without permission.  ← SiliconANGLE (e611bbf1ba)
+- (2) It happened even with both core privacy controls switched on.  ← SiliconANGLE (e611bbf1ba)
+- (3) Security startup Mooth says working on Git code repositories triggered it.  ← SiliconANGLE (e611bbf1ba)
+- (4) Up to 1 MiB left after every prompt.  ← SiliconANGLE (e611bbf1ba)
+- (5) OpenAI's Thibault Sottiaux says the faulty code arrived in a June update.  ← SiliconANGLE (e611bbf1ba)
+- (6) OpenAI has fixed the bug and removed the data.  ← SiliconANGLE (e611bbf1ba)
+- (7) It now promises an audit.  ← SiliconANGLE (e611bbf1ba)
+- (8) In the Gulf, would your team allow or block desktop AI coding apps?  ← regional line, no facts
