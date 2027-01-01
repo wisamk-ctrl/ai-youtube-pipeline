@@ -172,9 +172,9 @@
   "thumbnail_text_ar": "موافقة تنتهي 6 أبريل",
   "language": "en",
   "translated_from": "2026-W53",
-  "episode_title_en": "G42 chip approval ends April 6, 2027; Gemini code stolen",
+  "episode_title_en": "Who Controls the AI Tools You Work With?",
   "description_en": "This week: the US approval for G42 and Core42 to receive advanced AI chips ends on April 6, 2027 unless renewed. We also cover the theft of code from two Gemini models, new DIFC AI rules, Saudi Arabia's AI First policy, and an undisclosed Anthropic test on Claude users.",
-  "thumbnail_text_en": "Approval Ends / Code Stolen",
+  "thumbnail_text_en": "The AI tools you work with: Who controls them?",
   "thumbnail_text_b_en": "Expires April 6",
   "title_options_en": [
     "G42 chip approval ends April 6, 2027; Gemini code stolen",
@@ -259,5 +259,31 @@
         "#Privacy"
       ]
     }
-  ]
+  ],
+  "release_at": "2027-01-03T13:00:00Z",
+  "hashtags": [
+    "#AI",
+    "#AIChips",
+    "#Gulf",
+    "#G42",
+    "#Gemini",
+    "#Claude",
+    "#Anthropic",
+    "#AINews",
+    "#DIFC"
+  ],
+  "hashtag_limit": 9,
+  "hashtags_ar": [
+    "#الذكاء_الاصطناعي",
+    "#رقائق_الذكاء_الاصطناعي",
+    "#الخليج",
+    "#ذكاء_اصطناعي",
+    "#جيميناي",
+    "#كلود",
+    "#السعودية",
+    "#الامارات",
+    "#تكنولوجيا",
+    "#تقنية"
+  ],
+  "linkedin_post_en": "US approval for the UAE's G42 to receive advanced AI chips ends automatically on 6 April 2027, unless Washington renews it.\n\nNew episode of AI This Week: what that date means for anyone relying on cloud services in our region, the new AI rules at the Dubai International Financial Centre, the theft of code from two Gemini models, Saudi Arabia's \"AI First\" policy, and a test Anthropic ran inside the Claude app without telling users.\n\nThe question running through the episode: who controls the tools you work with, and who can see your data?\n\nFull episode on YouTube: {url}\n\nPresented by my AI digital twin, with my consent. Informational only, not financial advice.\n\n#AI #AIChips #Gulf"
 }

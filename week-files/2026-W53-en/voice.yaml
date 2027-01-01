@@ -1,0 +1,78 @@
+# Voiced automatically through the HeyGen API (pipeline/video/tts.py).
+01-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-01-voice-76a3f8c0.wav
+  duration: 23.041
+  text_sha: 76a3f8c0de9f483c
+  voice_sig: heygen:629e19b7e047
+02-face:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-6a332a1c01b7ca6f8f1e.wav
+  duration: 11.928
+  text_sha: 189a4f6e41e62a1f
+  voice_sig: heygen:629e19b7e047
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W52-en/face-0cae4327e4f86b7b3ff7.mp4
+  video_at: '2026-12-26T05:25:21Z'
+03-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-03-voice-dd42d470.wav
+  duration: 167.061
+  text_sha: dd42d470d95722d7
+  voice_sig: heygen:629e19b7e047
+04-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-04-voice-e03c5564.wav
+  duration: 160.405
+  text_sha: e03c5564d9a1cabb
+  voice_sig: heygen:629e19b7e047
+05-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-05-voice-062a4f85.wav
+  duration: 161.562
+  text_sha: 062a4f8552893d9c
+  voice_sig: heygen:629e19b7e047
+06-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-06-voice-b0160696.wav
+  duration: 96.36
+  text_sha: b0160696d8254dd3
+  voice_sig: heygen:629e19b7e047
+07-face:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-07-face-ba8b6ee7.wav
+  duration: 10.273
+  text_sha: ba8b6ee77ff1a328
+  voice_sig: heygen:629e19b7e047
+08-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-08-voice-a734803b.wav
+  duration: 19.777
+  text_sha: a734803b9ce8f613
+  voice_sig: heygen:629e19b7e047
+09-face:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-09-face-ec591fb5.wav
+  duration: 10.83
+  text_sha: ec591fb50c41bfc4
+  voice_sig: heygen:629e19b7e047
+10-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-10-voice-2a64ed14.wav
+  duration: 78.53
+  text_sha: 2a64ed14b0f20dd2
+  voice_sig: heygen:629e19b7e047
+11-face:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-11-face-06ed5135.wav
+  duration: 7.636
+  text_sha: 06ed513561c328f5
+  voice_sig: heygen:629e19b7e047
+12-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-12-voice-6dfa6466.wav
+  duration: 43.143
+  text_sha: 6dfa646638ef3db2
+  voice_sig: heygen:629e19b7e047
+13-face:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-13-face-e284eabe.wav
+  duration: 10.406
+  text_sha: e284eabe5e1de448
+  voice_sig: heygen:629e19b7e047
+14-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-14-voice-09f60d52.wav
+  duration: 9.587
+  text_sha: 09f60d526f55fedd
+  voice_sig: heygen:629e19b7e047
+15-face:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-15-face-f4c119cb.wav
+  duration: 3.457
+  text_sha: f4c119cb0d1fd673
+  voice_sig: heygen:629e19b7e047

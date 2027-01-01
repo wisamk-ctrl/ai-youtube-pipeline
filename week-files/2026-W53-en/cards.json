@@ -1,0 +1,121 @@
+[
+  {
+    "kind": "onscreen",
+    "text": "April 6, 2027",
+    "at": 10.88,
+    "seconds": 6.0,
+    "png": "card_01_onscreen.png"
+  },
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 21.14,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "topic",
+    "text": "US Approval for G42",
+    "at": 32.72,
+    "seconds": 88.98,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The DIFC Rules",
+    "at": 122.5,
+    "seconds": 99.22000000000001,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The Gemini Code Theft",
+    "at": 222.52,
+    "seconds": 84.71999999999998,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "AI First in Saudi Arabia",
+    "at": 308.04,
+    "seconds": 64.30000000000003,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Cybersecurity in the UAE",
+    "at": 373.14,
+    "seconds": 55.33999999999999,
+    "png": "topic_05.png"
+  },
+  {
+    "kind": "topic",
+    "text": "SpaceX and Claude",
+    "at": 429.28,
+    "seconds": 65.96,
+    "png": "topic_06.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Anthropic's Test",
+    "at": 496.04,
+    "seconds": 54.23999999999997,
+    "png": "topic_07.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Wissam's Take",
+    "at": 551.08,
+    "seconds": 44.88000000000007,
+    "png": "topic_08.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Wissam's take",
+    "at": 554.48,
+    "seconds": 6.0,
+    "png": "card_03_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The Radar",
+    "at": 596.76,
+    "seconds": 60.23999999999997,
+    "png": "topic_09.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The Week in Short",
+    "at": 657.8,
+    "seconds": 54.06000000000002,
+    "png": "topic_10.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Who controls them?",
+    "at": 664.42,
+    "seconds": 6.0,
+    "png": "card_05_onscreen.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Where's the proof?",
+    "at": 678.0,
+    "seconds": 6.0,
+    "png": "card_06_onscreen.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Who can see your data?",
+    "at": 690.22,
+    "seconds": 6.0,
+    "png": "card_07_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Closing",
+    "at": 712.66,
+    "seconds": 10.839999999999986,
+    "png": "topic_11.png"
+  }
+]

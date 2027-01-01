@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/run_pipeline.py", line 1282, in _entry
+    main()
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/run_pipeline.py", line 1227, in main
+    phase_assemble(cfg, out)
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/run_pipeline.py", line 871, in phase_assemble
+    phase_post(cfg, out, None)
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/run_pipeline.py", line 553, in phase_post
+    _visual_check(cfg, out, result["final"], shots, clips, result["srt"], sting_span)
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/run_pipeline.py", line 602, in _visual_check
+    budget.reraise_billing(e)   # 2026-12-09: no credit is not "the check did not run": the run fails, loudly
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/budget.py", line 78, in reraise_billing
+    raise exc
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/run_pipeline.py", line 599, in _visual_check
+    visual_check.check(out, Path(final), shots, clips, visuals.read_srt(srt), cfg, client,
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/post/visual_check.py", line 469, in check
+    return check_records(out, video, recs, cfg, client, lang, sting)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/post/visual_check.py", line 506, in check_records
+    doubts, unchecked = find(fresh, frames, client, finder, lang, batch=int(vcfg.get("batch", 16)), workers=workers) \
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/post/visual_check.py", line 325, in find
+    for d, u in _each(one, groups[:1], 1) + _each(one, groups[1:], workers):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/post/visual_check.py", line 279, in _each
+    return [fn(t) for t in things]
+            ^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/post/visual_check.py", line 304, in one
+    reraise_billing(exc)
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/budget.py", line 78, in reraise_billing
+    raise exc
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/post/visual_check.py", line 299, in one
+    resp = client.messages.parse(model=model, max_tokens=16000, system=_system(system),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/budget.py", line 382, in parse
+    return self._go("parse", kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/budget.py", line 368, in _go
+    check_anthropic(estimate(kwargs))
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/budget.py", line 275, in check_anthropic
+    raise BudgetStop(f"Claude budget: this {job()} run has spent ${spent:.2f} and the next call needs about "
+pipeline.budget.BudgetStop: Claude budget: this render run has spent $0.00 and the next call needs about $0.10; today's Claude spend would reach $15.04, over the $15.00 daily limit. The call was not made. To go ahead, run it again with claude_ok=0.20 (ANTHROPIC_APPROVED_USD).

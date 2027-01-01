@@ -7,19 +7,19 @@ The tools your work depends on: who controls them, and who can see your data?
 [Pause]
 Also today: code stolen from Gemini, and a test nobody told users about.
 [Face]
-Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
-[Section: The Chip Approval]
+[Section: US Approval for G42]
 [Visual: title Story 1 of 7: G42's US approval]
 [Pause 2s]
 Our first story: the US has allowed two companies in the UAE to receive advanced chips, but only until a set date.
 [Visual: stock trays of finished processors, smoke-grey anti-static bag, gold contacts]
-The US has rules for selling its advanced chips abroad. The office that sets those rules is a government body called the Bureau of Industry and Security, or BIS.
+The US has rules for selling its advanced chips abroad. They're set by a government office called the Bureau of Industry and Security, or BIS.
 [Visual: source d504ebe2a5]
-And its list has two UAE companies that are allowed to receive them: G42, and with it Core42, its cloud company.
+Two UAE companies are on the office's approved list: G42, and its cloud company, Core42.
 [Pause]
 [Visual: title The approval ends on its own unless a new notice is issued]
-There's a small note in the rule. If the bureau doesn't announce anything new, its approval for the two companies simply runs out. In other words, all Washington has to do is stay silent, and it's over.
+There's a small note in the rule. If the bureau doesn't announce anything new, its approval for the two companies simply runs out. In other words, if Washington says nothing, it ends.
 [Pause]
 [Visual: title What does it mean?]
 So, what does this mean for us?
@@ -27,7 +27,9 @@ So, what does this mean for us?
 [Visual: illustration a brass access pass standing on a limestone pedestal beside a sand timer whose last grains are falling]
 Think of it like a residence permit with an expiry date. If it isn't renewed, it ends. And here, the renewal is in Washington's hands.
 [Visual: title The rule doesn't mention chips already delivered]
-But the rule doesn't say what happens to chips that have already arrived, and it doesn't close off the other ways to get a license. So nobody can say today that any service is going to stop.
+But the rule doesn't say what happens to chips that have already arrived, and it doesn't close off the other ways to get a license.
+[Visual: stock data center corridor in blue light]
+So nobody can say today that any service is going to stop.
 [Pause]
 [Visual: stock GPU server rack front, steel pull handle, green status lights]
 The people this date matters to most are those running on cloud from these two companies, or planning to.
@@ -46,9 +48,9 @@ Because it gets companies to ask now what usually gets asked after the problem: 
 [Pause 2s]
 Our second story: new AI rules at the Dubai International Financial Centre, the DIFC.
 [Visual: stock official stamp and seal on a certificate, approval]
-If a company in the centre has a system that infers things about people from their data, meaning it works them out by itself, that system will need an audit and a certificate.
+If a company in the center has a system that infers things about people from their data, meaning it works them out by itself, that system will need an audit and a certificate.
 [Visual: source 9d417d3e26]
-The update came out on December 22, and it changes the centre's data protection rules. Our Thursday episode didn't mention it, so this story is a follow-up.
+The update came out on December 22, and it changes the center's data protection rules. Our Thursday episode didn't mention it, so this story is a follow-up.
 [Visual: number January 1, 2028 | Deadline to meet the certification requirements]
 And companies have until January 1, 2028.
 [Pause]
@@ -66,9 +68,9 @@ The rules also make clear who's responsible for what: whoever built the system, 
 So if you bought a ready-made system, it's not enough to say: go ask the people who sold it to me.
 [Pause]
 [Visual: gulfmap Where the impact reaches | Dubai | Riyadh]
-And the impact can reach beyond Dubai. If your company is in Amman or Riyadh and it sells a system to a customer in the centre, they may ask you how your system works.
-[Visual: title Inside the centre only, not the whole UAE]
-But these are the centre's own rules, not a law for the whole UAE. And so far, no penalties have been announced, according to the website Middle East AI News.
+And the impact can reach beyond Dubai. If your company is in Amman or Riyadh and it sells a system to a customer in the center, they may ask you how your system works.
+[Visual: title Inside the center only, not the whole UAE]
+But these are the center's own rules, not a law for the whole UAE. And so far, no penalties have been announced, according to the website Middle East AI News.
 [Pause]
 [Visual: title Wissam's take]
 In my opinion, if software decides something that affects your life, like a loan, you have a right to know why.
@@ -78,9 +80,9 @@ In my opinion, if software decides something that affects your life, like a loan
 [Section: The Gemini Code Theft]
 [Visual: title Story 3 of 7: Code stolen from Gemini]
 [Pause 2s]
-Our third story: the code of two Gemini models has been stolen.
+Our third story: code from two Gemini models has been stolen.
 [Visual: source 1fa4ce1753]
-Google confirmed that an attacker took a copy of the code of two of its models, and people are using both of them today.
+Google confirmed that an attacker copied code from two of its models. Both are in public use today.
 [Visual: stock code scrolling on a dark monitor in a server room]
 [On-Screen Text: Gemini 4 Hydrogen and Gemini 4 Carbon | December 24 and 25]
 This happened on December 24 and 25, so over the Christmas holiday.
@@ -97,7 +99,7 @@ So, why does a story like this matter to a company in our region?
 [Pause]
 [Visual: stock engineer's checks on servers in a data center, open server and tools]
 Because the same thing could happen to any company that makes software: it protects the main system well, and forgets the copy it uses for testing.
-[Visual: title The test copy is the forgotten door]
+[Visual: title Who protects the test copy?]
 It's like someone who puts the best lock on the front door, and leaves the kitchen door open.
 [Visual: stock cybersecurity shield, steel shield deflecting steel balls]
 And if your company uses Gemini, Google says its services are running normally.
@@ -105,7 +107,7 @@ And if your company uses Gemini, Google says its services are running normally.
 But there's an important question for any company: who can get into our test environment? And do they still need to?
 [Pause]
 [Visual: title Wissam's take]
-In my opinion, the lesson here isn't that Google got robbed. The lesson is that the theft came through a side door.
+In my opinion, the lesson here isn't that Google was robbed. The lesson is that the theft came through a side door.
 [Visual: stock worn steel lock on a mesh cage door, soft server hall behind it]
 We all look after the big door, because everyone can see it. And we forget the small one, because everyone thinks somebody else is watching it.
 
@@ -121,13 +123,14 @@ The idea is simple. When a government body wants to create a new service, the fi
 [Visual: list Three conditions | Suitable | Doable | Measurable benefit]
 But there are three conditions: it has to be suitable, it has to be doable, and it has to have a benefit we can measure.
 [Pause]
+[Visual: stock stack of policy documents and compliance reports on an office desk]
 So it's not "use it everywhere". And no targets, deadlines or budgets have been announced yet.
 [Pause]
 [Visual: title What does it mean?]
 So, what changes for someone who sells to the Saudi government?
 [Pause]
 [Visual: stock room where startup founders pitch to a panel]
-A nice presentation isn't enough on its own. They may ask you: why is your solution better than the other ones, the ones with no AI in them?
+A good pitch isn't enough on its own. They may ask you: why is your solution better than the other ones, the ones with no AI in them?
 [Pause]
 [Visual: stock concrete vault blast door opens onto caged server racks]
 They may also ask where the data is and who controls it, because data sovereignty, meaning keeping control over your own data, is one of the policy's five principles.
@@ -142,13 +145,13 @@ Our fifth story: the UAE is asking its sensitive sectors to raise their readines
 The Cybersecurity Council asked the energy, finance, health and transport sectors to raise their alert level. And it asked everyone, government and companies, to report any attack or attempted attack without delay.
 [Pause]
 [Visual: number 250,000 | attempts a day at the peak, not breaches]
-During the Formula 1 race days in Abu Dhabi, attempts reached 250,000 a day, according to The National. Those are attempts. That's someone knocking on the door, not someone who got in.
+During the Formula 1 race days in Abu Dhabi, attempts reached up to 250,000 a day, according to The National. Those are attempts. That's someone knocking on the door, not someone who got in.
 [Pause]
 [Visual: title What does it mean?]
 So, what does this mean for someone working at an ordinary company?
 [Pause]
 [Visual: stock confidential document folders in a filing cabinet drawer]
-It means the danger isn't only from outside. The AI tool the company brought in to save time might open files it isn't supposed to see. Salaries, for example, or customer contracts.
+It means being ready isn't only about attacks from outside. It's also about what's inside the company. The AI tool the company brought in to save time might open files it isn't supposed to see. Salaries, for example, or customer contracts.
 [Visual: title Which files can our tools open?]
 So the question is: which files can our tools open today, and who approved it?
 
@@ -193,7 +196,7 @@ And the news site Axios looked inside the app, and found no way for the user to 
 [Visual: title What does it mean?]
 So, what does this have to do with our companies?
 [Pause]
-[Visual: stock open laptop on a desk in a dim office, screen glow]
+[Visual: illustration an open laptop with a blank softly glowing screen on a tidy office desk, a personal brass house key ring lying on its keyboard, rows of empty office desks behind]
 An employee with their personal account open on a work computer could have been part of this test, without the company knowing. So it makes a difference which account the employee is working on.
 [Pause 2s]
 
@@ -220,21 +223,23 @@ And now the radar: one story from Riyadh, and one from Washington.
 [Visual: stock text appearing line by line on a dark screen, blinking cursor]
 In Riyadh, the Communications, Space and Technology Commission, CST, measured the speed of the most used AI services in the kingdom.
 [Visual: source b18a86f5ca]
-And HUMAIN Chat, the Saudi chat assistant, was the fastest to answer: about half a second, on average.
+According to its report, HUMAIN Chat, the Saudi chat assistant, was the fastest to answer: about half a second, on average.
 [Visual: stock macro across phone glass, chat text, black gold pen]
 [On-Screen Text: 533 milliseconds | Source: CST report via SPA]
 But the report measures speed, not whether the answer is correct.
 [Pause]
 [Visual: photo Donald Trump | Donald Trump, US President]
 And in Washington, there's the chip law we talked about last week. US President Donald Trump wouldn't sign it, but he didn't block it either. So the law goes ahead without his signature.
+[Pause]
 [Visual: source 46701037f5]
 The law tightens the rules on exporting chips, and it requires tracking where each chip ends up.
 [Visual: stock cased gold chips at control gate, cyan lanes open, orange lane shuttered]
 So even after a chip is sold, the US wants to know where it went.
+[Pause]
 [Visual: source 2da1177aea]
 China has threatened to respond. And according to Reuters, it's considering tighter limits on exports of rare earths.
 [Visual: stock electronics assembly line in a factory, machine head placing components]
-Those are metals that factories need to make chips and devices. But it hasn't announced an official decision yet.
+Those are metals that factories need to make chips and devices. But China hasn't announced an official decision yet.
 [Pause 2s]
 
 [Section: The Week in Short]
@@ -248,11 +253,11 @@ First point: the decision isn't always yours. Sometimes it's in the hands of a g
 [Pause]
 [Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 [On-Screen Text: Where's the proof?]
-Second point: nice talk about AI isn't enough anymore. The DIFC wants a certificate for systems that infer things about people. And the Saudi government wants a benefit that can be measured.
+Second point: big promises about AI aren't enough anymore. The DIFC wants a certificate for systems that infer things about people. And the Saudi government wants a benefit that can be measured.
 [Pause]
-[Visual: stock data centre security door with access control]
+[Visual: stock data center security door with access control]
 [On-Screen Text: Who can see your data?]
-And the third point: your data might be seen by someone you never thought of. Through a forgotten test environment, or a tool that opens more files than it should, or software that collects and doesn't tell you.
+And the third point: your data might be seen by someone you never thought of. Through a test environment someone broke into, or a tool that opens more files than it should, or software that collects and doesn't tell you.
 [Face]
 And the date we'll keep watching: April 6, 2027. That's the day the US approval for G42 ends, unless it's renewed.
 [Pause 2s]

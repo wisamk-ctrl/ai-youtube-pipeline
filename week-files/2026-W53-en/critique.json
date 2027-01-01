@@ -143,5 +143,120 @@
     ],
     "stable": true,
     "language": "en"
+  },
+  {
+    "scores": {
+      "hook": 9,
+      "clarity": 9,
+      "pacing": 9,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    },
+    "minimum": 9,
+    "verdict": "Solid, well-sourced and clear episode. Before recording, fix the overloaded cold open that the first story then repeats, add a Gulf angle to the SpaceX story and an everyday-user line to the Anthropic test story, and put a [Pause] into the four long runs of speech.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story, number or question",
+        "quote": "Also today: code stolen from Gemini, and a test nobody told users about."
+      },
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook exceeds 45 words (opening check: 62 words)",
+        "quote": "G42, a company in the UAE, has US approval to receive advanced AI chips."
+      },
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts instead of carrying on",
+        "quote": "the US has allowed two companies in the UAE to receive advanced chips, but only until a set date."
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Story never says what it means for an ordinary person",
+        "quote": "So it makes a difference which account the employee is working on."
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "If a company in the center has a system that infers things about people"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "But the rule doesn't say what happens to chips that have already arrived"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "If your company is in Amman or Riyadh and it sells a system"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Think of it like a residence permit with an expiry date."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "And the impact can reach beyond Dubai."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Because the same thing could happen to any company that makes software"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "And I understand the other side."
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Story with no regional-lens beat for the Gulf and region",
+        "quote": "And that can happen at any company."
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "G42, a company in the UAE",
+        "problem": "The cold open runs 62 words across three stories, then the first story repeats the G42 fact the listener just heard, so the opening feels padded.",
+        "fix": "Cut the cold open to one story: 'G42, one of the UAE's biggest AI companies, can import advanced US chips — but that approval runs out on its own on April 6, unless Washington renews it. [Pause] So who really controls the tools your work depends on?' Then, after the introduction, open Story 1 with new information instead of a recap: 'Our first story starts with a government office most people have never heard of: the Bureau of Industry and Security, or BIS, which sets the rules for selling US chips abroad.'"
+      },
+      {
+        "where": "In my opinion, it doesn't matter",
+        "problem": "The SpaceX–Anthropic story never says what it means for the Gulf or the wider region, so it plays as US gossip to a regional audience.",
+        "fix": "Before 'Wissam's take', add: 'For the region, this matters because many Gulf companies and government bodies build their services on one American model, reached through one contract. If that access gets cut over a dispute far away, the service here stops too, and there's no local supplier to switch to overnight.' Then change the view's last line to: 'And that can happen at any company in our region.'"
+      },
+      {
+        "where": "which account the employee is working",
+        "problem": "Story 7 talks only about companies, so the ordinary listener with a personal Claude account never hears what it means for them.",
+        "fix": "After the company line, add: 'And if you use Claude on your own computer with a personal account, you may have been in this test without knowing. Anthropic says it didn't read your chats or files, and it's deleting what it collected, but you were never asked.' Then add a [Pause]."
+      }
+    ],
+    "samples": [
+      {
+        "hook": 9,
+        "clarity": 9,
+        "pacing": 9,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      }
+    ],
+    "stable": true,
+    "language": "en"
   }
 ]
