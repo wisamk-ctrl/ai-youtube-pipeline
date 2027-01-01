@@ -153,6 +153,7 @@ def _standalone(monkeypatch, tmp_path, action, week=GULF, comment="c9"):
         def post_carousel(self, urls, text): sent.append(("post", urls, text)); return "m1"
         def comment(self, mid, text): sent.append(("comment", mid, text)); return comment
 
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
     import preview_media as pm
     monkeypatch.setattr(pm, "release_id", lambda *a: "1")
     monkeypatch.setattr(pm, "_gh", lambda *a, **k: None)
