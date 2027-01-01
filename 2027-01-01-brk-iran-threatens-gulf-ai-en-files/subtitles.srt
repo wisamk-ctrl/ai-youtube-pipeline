@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:03,970
+Iran threatens Google and Microsoft sites in the Gulf
+
+2
+00:00:04,020 --> 00:00:06,530
+It warns renewed US military action could trigger
+
+3
+00:00:06,580 --> 00:00:08,490
+retaliatory strikes
+
+4
+00:00:08,540 --> 00:00:12,110
+Al Jazeera says Emirati AI company G42 is also
+
+5
+00:00:12,160 --> 00:00:13,650
+a potential target
+
+6
+00:00:13,700 --> 00:00:17,010
+An IRGC spokesman warned Iran would turn US AI
+
+7
+00:00:17,060 --> 00:00:20,870
+assets "into ashes." In March 2026, Iranian
+
+8
+00:00:20,920 --> 00:00:24,230
+drones struck AWS data centres in the UAE
+
+9
+00:00:24,280 --> 00:00:27,370
+By mid-September, AWS reported it still couldn't
+
+10
+00:00:27,420 --> 00:00:28,490
+restore some data there
+
+11
+00:00:28,540 --> 00:00:31,730
+Cloud or on-premises: where would your company
+
+12
+00:00:31,780 --> 00:00:32,950
+keep its critical data?

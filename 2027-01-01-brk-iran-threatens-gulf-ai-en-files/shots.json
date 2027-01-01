@@ -1,0 +1,100 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Google headquarters",
+  "start": 0.0,
+  "end": 4.02,
+  "seconds": 4.02,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "12a3eb60baa83ca77d93855b.mp4",
+  "line": "Iran threatens Google and Microsoft sites in the Gulf"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "drone fly-in over desert data halls, rooftop fans and rising vapour",
+  "start": 4.02,
+  "end": 8.54,
+  "seconds": 4.52,
+  "notes": [
+   "our own library clip «drone fly-in over desert data halls, rooftop fans and rising vapour»"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "It warns renewed US military action could trigger retaliatory strikes"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "G42 headquarters",
+  "start": 8.54,
+  "end": 13.7,
+  "seconds": 5.16,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "8ba4a011addad1256079529e.mp4",
+  "line": "Al Jazeera says Emirati AI company G42 is also a potential target"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Hossein Mohebbi | Hossein Mohebbi, IRGC spokesman",
+  "start": 13.7,
+  "end": 17.06,
+  "seconds": 3.36,
+  "notes": [
+   "Hossein Mohebbi: no hand-checked photo pinned; name card instead"
+  ],
+  "asset": "8ccaf9f0341ba7f771337af2.mp4",
+  "line": "An IRGC spokesman warned Iran would turn US AI"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center building exterior at night",
+  "start": 17.06,
+  "end": 24.28,
+  "seconds": 7.22,
+  "notes": [
+   "our own library clip «data center building exterior at night»"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "assets \"into ashes.\" In March 2026, Iranian drones struck AWS data centres in the UAE"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hard drive pulled half out of a storage server full of drives",
+  "start": 24.28,
+  "end": 28.54,
+  "seconds": 4.26,
+  "notes": [
+   "our own library clip «hard drive pulled half out of a storage server full of drives»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "By mid-September, AWS reported it still couldn't restore some data there"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "sealed steel vault cabinet beside a lit glass server cabinet",
+  "start": 28.54,
+  "end": 33.47,
+  "seconds": 4.93,
+  "notes": [
+   "our own library clip «sealed steel vault cabinet beside a lit glass server cabinet»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Cloud or on-premises: where would your company keep its critical data?"
+ }
+]

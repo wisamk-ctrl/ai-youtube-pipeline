@@ -1,0 +1,24 @@
+[
+  {
+    "title": "Iran Threatens Gulf AI Sites",
+    "start": 0.0,
+    "end": 33.42,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "Iran threatens Google, Microsoft sites in the Gulf",
+    "hook_variant": "A",
+    "question": "Cloud or on-premises: where would your company keep its critical data?",
+    "answer": "Our pick: on-premises, because AWS still couldn't restore some UAE data months after the March strikes.",
+    "hashtags": [
+      "#G42",
+      "#AWS",
+      "#DataCentres"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "money",
+    "cover_face": false,
+    "tiktok": "tiktok_01.mp4",
+    "tiktok_variant": "D"
+  }
+]
