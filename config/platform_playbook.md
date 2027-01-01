@@ -40,6 +40,7 @@ Role: awareness and pulling viewers to YouTube. TikTok's per-view pay is not ope
 | 1. Opening | 16-28 Dec (extended from 23 Dec: 3 reads by then) | A current (2) · B presenter speaking from 0:00 (3) · C one bold line over moving footage (3) | average watch time | the variant's median beats A's by 50% (about 8 s vs 4 s) |
 | 2. Ending | after test 1; not run in Dec (test 1 extended to 28 Dec) | winning opening + caption question · + question spoken at 0:02 and at the end | comments + shares per 100 views | 1 comment per 100 views |
 | 3. Topic and language | 25 Dec-4 Jan (from 29 Dec; founder 2026-12-25) | same story EN and AR 3 h apart (3 pairs) + 2 non-security controls | views at 72 h, viewers by country | median within 20% of the security EN baseline |
+| 4. Surprising fact first | from 15 Jan, after the full-screen cut's test is read (founder 2027-01-01, `docs/research/2027-01-01-tiktok-creator-academy.md`) | the story's most surprising confirmed fact or quote as the opening line, on screen and spoken ("Humans are stupid", not "Meta AI Chief Says He's Sorry") · the opening as now | average watch time at 72 h, then views | the median beats the full-screen cut's own by 30% |
 
 The samples are small (2-3 posts a variant): a result is directional. Variant B costs about $0.30 a Short (HeyGen face
 clip, founder's go-ahead 2026-12-15) and falls back to C when no clip can be made. Test 2 changes the script (a spoken
