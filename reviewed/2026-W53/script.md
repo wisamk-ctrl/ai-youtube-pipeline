@@ -193,7 +193,7 @@
 [Visual: title شو يعني؟]
 طيب، شو دخل شركاتنا؟
 [Pause]
-[Visual: stock open laptop on a desk in a dim office, screen glow]
+[Visual: illustration an open laptop with a blank softly glowing screen on a tidy office desk, a personal brass house key ring lying on its keyboard, rows of empty office desks behind]
 موظف فاتح حسابه الشخصي على كمبيوتر الشغل، كان ممكن يكون جوّا هاد الاختبار، والشركة ما عندها خبر. يعني الحساب اللي الموظف بيشتغل عليه بيفرق.
 [Pause 2s]
 
