@@ -5915,5 +5915,53 @@
       }
     },
     "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
+  },
+  {
+    "id": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1",
+    "week": "2027-01-01-brk-chatgpt-desktop-code-bug-en",
+    "lang": "en",
+    "file": "2027-01-01-brk-chatgpt-desktop-code-bug-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2027-01-01-brk-chatgpt-desktop-code-bug-en/2027-01-01-brk-chatgpt-desktop-code-bug-en-short-01.mp4",
+    "tiktok_file": "2027-01-01-brk-chatgpt-desktop-code-bug-en-short-01-tiktok.mp4",
+    "tiktok_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2027-01-01-brk-chatgpt-desktop-code-bug-en/2027-01-01-brk-chatgpt-desktop-code-bug-en-short-01-tiktok.mp4",
+    "tiktok_variant": "D",
+    "title": "ChatGPT App Sent Code to OpenAI",
+    "due": "2027-01-01T04:56:33Z",
+    "question": "Would your team allow or block desktop AI coding apps?",
+    "answer": "Our pick: allow, because OpenAI fixed the bug, removed the uploaded data and promised an audit.",
+    "variant": "A",
+    "cover": "2027-01-01-brk-chatgpt-desktop-code-bug-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2027-01-01-brk-chatgpt-desktop-code-bug-en/2027-01-01-brk-chatgpt-desktop-code-bug-en-short-01-cover.png",
+    "cover_jpg": "2027-01-01-brk-chatgpt-desktop-code-bug-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2027-01-01-brk-chatgpt-desktop-code-bug-en/2027-01-01-brk-chatgpt-desktop-code-bug-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #OpenAI #ChatGPTDesktop #DataPrivacy",
+      "instagram": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #ChatGPTDesktop #DataPrivacy #UAE #SaudiArabia",
+      "facebook": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #ChatGPTDesktop #DataPrivacy #UAE #SaudiArabia #GCC",
+      "tiktok": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #ChatGPTDesktop #DataPrivacy #AI #CyberSecurity",
+      "linkedin": "ChatGPT's desktop app sent users' code to OpenAI, even with its privacy controls switched on.\n\nSecurity startup Mooth found that the bug activated when users asked the app to work on a Git-powered code repository, uploading as much as 1 MiB of data after every prompt. OpenAI's Thibault Sottiaux said the faulty code rolled out in a June update. The company has fixed the bug, removed the uploaded data and says it will run an audit.\n\nFor Gulf organisations using desktop AI coding tools, the story raises a practical question: how do you verify that a privacy setting does what it says?\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "skipped",
+        "note": "Instagram test until 2027-01-14: en only for Gulf stories"
+      },
+      "facebook": {
+        "status": "queued",
+        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+      },
+      "tiktok": {
+        "status": "queued",
+        "note": "waits: tiktok slot Fri 13:00 UTC"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
   }
 ]
