@@ -5867,5 +5867,53 @@
     "after": "2026-12-31-brk-oracle-openai-jalapeno-chips-en#1",
     "after_minutes": 0,
     "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
+  },
+  {
+    "id": "2027-01-01-brk-iran-threatens-gulf-ai-en#1",
+    "week": "2027-01-01-brk-iran-threatens-gulf-ai-en",
+    "lang": "en",
+    "file": "2027-01-01-brk-iran-threatens-gulf-ai-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2027-01-01-brk-iran-threatens-gulf-ai-en/2027-01-01-brk-iran-threatens-gulf-ai-en-short-01.mp4",
+    "tiktok_file": "2027-01-01-brk-iran-threatens-gulf-ai-en-short-01-tiktok.mp4",
+    "tiktok_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2027-01-01-brk-iran-threatens-gulf-ai-en/2027-01-01-brk-iran-threatens-gulf-ai-en-short-01-tiktok.mp4",
+    "tiktok_variant": "D",
+    "title": "Iran Threatens Gulf AI Sites",
+    "due": "2027-01-01T01:06:42Z",
+    "question": "Cloud or on-premises: where would your company keep its critical data?",
+    "answer": "Our pick: on-premises, because AWS still couldn't restore some UAE data months after the March strikes.",
+    "variant": "A",
+    "cover": "2027-01-01-brk-iran-threatens-gulf-ai-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2027-01-01-brk-iran-threatens-gulf-ai-en/2027-01-01-brk-iran-threatens-gulf-ai-en-short-01-cover.png",
+    "cover_jpg": "2027-01-01-brk-iran-threatens-gulf-ai-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2027-01-01-brk-iran-threatens-gulf-ai-en/2027-01-01-brk-iran-threatens-gulf-ai-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Cloud or on-premises: where would your company keep its critical data? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #G42 #AWS #DataCentres",
+      "instagram": "Cloud or on-premises: where would your company keep its critical data? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#G42 #AWS #DataCentres #UAE #SaudiArabia",
+      "facebook": "Cloud or on-premises: where would your company keep its critical data? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#G42 #AWS #DataCentres #UAE #SaudiArabia #GCC",
+      "tiktok": "Cloud or on-premises: where would your company keep its critical data? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#G42 #AWS #DataCentres #AI #CyberSecurity",
+      "linkedin": "Iran has threatened US-linked AI and cloud sites across the Gulf.\n\nThe IRGC has identified facilities linked to Google, Microsoft, Oracle, Meta, Apple and Emirati AI company G42 as potential targets if the US renews military action, according to Al Jazeera. Iranian drones struck AWS data centres in the UAE in March 2026. By mid-September, AWS reported it was still unable to restore access to certain resources and data in its UAE and Bahrain cloud regions.\n\nFor Gulf organisations, the physical location of critical data is now part of the business continuity conversation.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued",
+        "note": "waits: instagram posts between 5:00 and 19:00 UTC"
+      },
+      "facebook": {
+        "status": "queued",
+        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+      },
+      "tiktok": {
+        "status": "queued",
+        "note": "waits: tiktok slot Fri 13:00 UTC"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
   }
 ]
