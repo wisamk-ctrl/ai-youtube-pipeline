@@ -4564,3 +4564,102 @@ clips:
   - amber (the reader's one status lamp only)
   luma: 46.1
   loop_score: 0.82
+- slug: data-center-corridor
+  key: data center corridor in blue light
+  says: 'This is where the models run: rows of machines in a blue-lit hall, day and night.'
+  topics:
+  - data centers and cloud infrastructure
+  - where AI models run
+  - cloud and hosting providers
+  - data center investment and capacity
+  - where data is stored
+  also:
+  - data center corridor
+  - data center corridor, blue light
+  - cloud data center corridor
+  - cloud data center corridor with blue lights
+  avoid: A named data center, cloud or rack maker shown as if this were its hall; a line about a person, an engineer or
+    an intruder (nobody is seen); a line about a power cut or an outage (the lights work by motion sensor); a line about
+    GPUs or a count of servers (the racks are out of focus).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/data-center-corridor.mp4
+  colours:
+  - cool blue light from ceiling fittings out of frame
+  - charcoal powder coat worn to bare steel, under a soft warm lamp
+  - near-black handle, bare key cylinder
+  - amber (the door's one small lamp only)
+  luma: 30.4
+  loop_score: 1.11
+- slug: network-lines-globe
+  key: rotating digital globe with network lines
+  says: 'The world as one network: places joined by lines, with the Gulf in the middle of it.'
+  topics:
+  - global networks and connectivity
+  - AI spreading around the world
+  - international data flows
+  - the Gulf and the Middle East in world technology
+  - global companies and markets
+  also:
+  - digital globe with network connections
+  - digital globe with network lines, rotating
+  avoid: A line about a named cable, route, company or country's network (the wires are invented, the pins only stand at
+    real hub cities); a line about borders, territory or conflict (only physical coastlines are shown); a line about the
+    Americas, Australia or the poles (never in the picture); a line about a hologram, screen or live data (it is a metal
+    object); a count of links or a speed figure; a line about a full turn of the Earth (it swings through part of a turn
+    and back).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/network-lines-globe.mp4
+  colours:
+  - dark cast bronze with grey-green patina
+  - blued steel
+  - dull nickel wires
+  - gold (one wire and its two pins)
+  - blue-black dusk window
+  luma: 50.7
+  loop_score: 0.97
+- slug: text-on-dark-screen
+  key: text appearing line by line on a dark screen, blinking cursor
+  says: The machine writes its answer one word at a time.
+  topics:
+  - AI models writing an answer
+  - chatbots and AI assistants
+  - language models and how they produce text
+  - AI-written text and drafts
+  - prompts and responses
+  - computer screens at night
+  also:
+  - text appearing word by word on a dark screen
+  - text appearing line by line on a computer screen
+  - text cursor blinking on a dark screen
+  - text cursor blinking on a computer screen
+  - AI text generation on a computer screen
+  - text typing on a computer screen
+  avoid: A named chatbot, company or product shown as if this were its screen; a line quoting what the text says (the marks
+    are unreadable); a line about source code, errors, alerts, logs or databases (this is prose and a short list); a line
+    about a person typing (nobody and no keyboard is seen); a claim about the speed of a named model.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/text-on-dark-screen.mp4
+  colours:
+  - blue-black screen
+  - muted warm white
+  - dim grey
+  - gold (the cursor only)
+  - worn black plastic
+  - dusk blue and lamp amber reflections
+  luma: 21.0
+  loop_score: 0.7
