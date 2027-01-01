@@ -270,7 +270,7 @@ That same month, CNBC reported the planned pace: 50 megawatts built by the fourt
 [Visual: stock technician checking cables in a server room]
 That's exactly the kind of schedule worth checking against what is actually switched on.
 [Visual: list What is running? | Riyadh and Dammam: not confirmed | HUMAIN's AI cloud: 1.1 MW (September 2026)]
-None of the sources we checked confirms the two sites went live. [Pause] What HUMAIN does say is running is its AI cloud: 1.1 megawatts, in September 2026. [Pause] AMD chips are live too, with no size given. [Pause] And its chief executive says the first large campus will open in the first quarter of 2027.
+None of the sources we checked confirms the two sites went live. [Pause] What HUMAIN does say is running is its AI cloud: 1.1 megawatts, in September 2026. [Pause] AMD chips are live too, with no size given. [Pause] And its chief executive is aiming to open the first large campus in the first quarter of 2027.
 [Visual: source f4acd892cd]
 DCD, a data-centre trade publication, reported at the time that chip delivery depended on US government approval.
 
@@ -519,7 +519,7 @@ In Saudi Arabia, the sources describe one national company, HUMAIN, building the
 [Pause]
 
 [Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
-The UAE's 5 gigawatt AI campus is anchored by Stargate UAE, a 1 gigawatt cluster. [Pause]
+The UAE's 5 gigawatt AI campus includes Stargate UAE, announced as a 1 gigawatt cluster. [Pause] Its first 200 megawatts were built by December 2026, and are being tested before they go live. [Pause]
 [Visual: number up to 35,000 each | GB300 chips authorised for G42 and HUMAIN, November 2025]
 On chips, the approval ceiling was the same for both. The November 2025 approvals you heard earlier covered up to 35,000 GB300 chips each, for G42 as well as HUMAIN. [Pause]
 [Visual: title Category A-five]
@@ -561,5 +561,5 @@ The hiring gap and US export approvals are the things to watch.
 [Pause 2s]
 
 [Face]
-This episode is part of our series, AI in the Gulf. You'll find the whole series on the channel.
+This episode is part of our series, AI in the Gulf. You'll find the series on the channel.
 If this helped, give the video a like, subscribe, and tell me in the comments which number you'd track: chips approved, megawatts live, or paying customers.

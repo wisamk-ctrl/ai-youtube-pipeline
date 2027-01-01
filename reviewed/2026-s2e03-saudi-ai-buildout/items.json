@@ -644,5 +644,22 @@
   "region": "gulf",
   "entities": [],
   "id": "126975b106"
+ },
+ {
+  "source": "The National",
+  "source_type": "rss",
+  "title": "UAE-US AI Campus completes two buildings for first 200 megawatts",
+  "summary": "[checked 2027-01-01] Khazna completed construction of the two buildings delivering the first 200 megawatts of the 5 GW UAE-US AI Campus; commissioning is starting. G42 said the capacity originally envisaged for Stargate UAE remains part of phase one, that the commercial model has evolved, and that the campus is designed to serve multiple hyperscale customers.",
+  "url": "https://www.thenationalnews.com/future/technology/2026/12/08/uaeus-ai-campus-completes-two-buildings-for-first-200-megawatts/",
+  "published": "2026-12-08T00:00:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "c18f3d8891"
  }
 ]
