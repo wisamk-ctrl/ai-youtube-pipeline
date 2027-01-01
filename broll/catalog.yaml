@@ -4462,3 +4462,105 @@ clips:
   - '#B98A10 (the one amber cable and its boot)'
   luma: 51.1
   loop_score: 0.59
+- slug: chip-production-line
+  key: semiconductor chips moving on an automated production line
+  says: Finished chips move down the line, and a machine picks up each one to check it.
+  topics:
+  - chip manufacturing and supply
+  - AI chip production and shortages
+  - chip testing and packaging
+  - factory automation
+  - semiconductor investment and new chip plants
+  also:
+  - AI chips on a production line
+  - semiconductor chips on a production line
+  avoid: A named chip maker, chip or factory shown as if this were its own (the hardware is invented); a line about wafers,
+    lithography or a cleanroom (none is seen); a line about chips on a circuit board or in a server (they lie loose in carriers);
+    a line about workers (nobody is there); a line about faulty or rejected chips (every chip goes back in its place); a
+    number of chips or a speed.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/chip-production-line.mp4
+  colours:
+  - brushed nickel (the lids)
+  - dark anodised aluminium and black oxide steel
+  - warm lamp light from the left, cool fill
+  - '#EEB04A (the contact pads of the chips only)'
+  - deep blue air hose
+  luma: 67.8
+  loop_score: 3.22
+- slug: circuit-board-chip
+  key: processor chip on a circuit board, macro
+  says: This is the chip that does the work, soldered to its circuit board.
+  topics:
+  - AI chips and processors
+  - semiconductors
+  - computer hardware
+  - electronics and circuit boards
+  - chip design and supply
+  - phones and computers from the inside
+  also:
+  - circuit board macro
+  - circuit board macro, light tracing paths
+  - circuit board macro, parallel traces
+  - circuit board macro, gold light
+  - AI processor chip on a circuit board
+  - computer chip on a circuit board macro
+  - microchip on a circuit board macro
+  - integrated circuit under bright light, macro
+  - electronic components macro
+  avoid: A named chip, board or device maker shown as if this were its product (the hardware is invented); a line about
+    a graphics card, memory module, wafer or server (none is seen); a line about data or electricity flowing or glowing
+    in the traces (only a lamp passes over them); a line about a person soldering or repairing (nobody is seen); a line
+    about a faulty or damaged chip; a count of transistors, a size or a speed figure.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/circuit-board-chip.mp4
+  colours:
+  - green-black matt solder mask
+  - silicon grey
+  - tinned solder
+  - brown ceramic
+  - gold (the row of open pads only)
+  - blue-black soft background
+  luma: 44.2
+  loop_score: 0.6
+- slug: data-centre-door
+  key: data centre security door with access control
+  says: The way into the server hall is locked, and it opens only for those who are allowed in.
+  topics:
+  - data centre security
+  - access control and permissions
+  - who can reach the machines that hold the data
+  - physical security of AI infrastructure
+  - sovereign and private data centres
+  also:
+  - data centre security door access control
+  - secure data center entrance with access card
+  avoid: A line about a guard, a visitor or an employee walking in (nobody is seen); a line that somebody presents a card
+    or types a code (nothing touches the reader); a line about a break-in, an alarm or a failed lock (the door works as
+    it should); a named data centre or lock maker shown as if this were its door.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/data-centre-door.mp4
+  colours:
+  - dark grey-green chipped enamel on steel
+  - bare turned and milled steel, dark cast steel
+  - near-black card reader
+  - grey board-marked concrete, mostly in shadow
+  - cold dark blue-grey server hall
+  - amber (the reader's one status lamp only)
+  luma: 46.1
+  loop_score: 0.82
