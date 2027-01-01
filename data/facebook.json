@@ -90,5 +90,10 @@
  "story:2026-12-31-brk-oracle-openai-jalapeno-chips-ar#1": {
   "status": "skipped",
   "note": "61 s: a Story takes 3 to 60 s"
+ },
+ "story:2026-12-30-brk-anthropic-spacex-claude-en#1": {
+  "status": "sending",
+  "attempts": 1,
+  "at": "2027-01-01T05:52:37Z"
  }
 }
