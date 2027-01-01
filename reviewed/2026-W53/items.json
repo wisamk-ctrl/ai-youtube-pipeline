@@ -1,18 +1,45 @@
 [
- {
-  "source": "Business Recorder",
-  "source_type": "rss",
-  "title": "China weighs broader rare earth export curbs in showdown over US chip bill, sources say",
-  "summary": "China weighs broader rare earth export curbs in showdown over US chip bill, sources say Business Recorder",
-  "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5IRTYtSzNzeFl1OW9ZMHNzbEpkUTNMaDh3R1FGMTJTZmpYeFc1eGZrMXJsR0IyTUF1aTg4ckhFVWdESHdwbVRaMnBHQkpKTXVx0gFWQVVfeXFMTno4X0ZPbjJMTWVmaDB1TFlQRGVuVnRVTGRmclZNNlRkbzRNelh2a0lBWlZvVEN0QUw1NVRCTnlIZ01oZWktT3h0TkhUNkl6RE5PbHRtZFE?oc=5",
-  "published": "2026-12-23T15:45:26+00:00",
-  "author": "",
-  "engagement": 0,
-  "source_weight": 1.0,
-  "score": 0.0,
-  "score_breakdown": {},
-  "track": "",
-  "region": "pakistan",
-  "entities": []
- }
+  {
+    "source": "Business Recorder",
+    "source_type": "rss",
+    "title": "China weighs broader rare earth export curbs in showdown over US chip bill, sources say",
+    "summary": "China weighs broader rare earth export curbs in showdown over US chip bill, sources say Business Recorder",
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5IRTYtSzNzeFl1OW9ZMHNzbEpkUTNMaDh3R1FGMTJTZmpYeFc1eGZrMXJsR0IyTUF1aTg4ckhFVWdESHdwbVRaMnBHQkpKTXVx0gFWQVVfeXFMTno4X0ZPbjJMTWVmaDB1TFlQRGVuVnRVTGRmclZNNlRkbzRNelh2a0lBWlZvVEN0QUw1NVRCTnlIZ01oZWktT3h0TkhUNkl6RE5PbHRtZFE?oc=5",
+    "published": "2026-12-23T15:45:26+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "pakistan",
+    "entities": []
+  },
+  {
+    "source": "Dawn",
+    "source_type": "rss",
+    "title": "Trump will not sign China AI chip bill but will let it become law",
+    "summary": "Trump will not sign China AI chip bill but will let it become law Dawn",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdmpBN0Jld2NNdkxiNmpBdG11NEYwdVdSYXlRZkQ4anNvbGVtLTBDUExGblhBNnlWOWZwMS1PazBFMVNIUHoxMngxZE1DcGwtMmt0NVI5eDlSQ2Z1V3VuWWFsNFpoSkVYTmo5NzdGNTN2ZlhZUXpCaUlHYVVQd1I0VVBrMnZ2bm1ETm1ua19ObTZDZG5VUGhDWEpka3hzWDVr?oc=5",
+    "published": "2026-12-28T05:51:27+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 6.817,
+    "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 1.8,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.669,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 14.574,
+      "repeat": -10.226
+    },
+    "track": "",
+    "region": "pakistan",
+    "entities": [],
+    "id": "46701037f5"
+  }
 ]
