@@ -1,0 +1,311 @@
+{
+ "stage": "script",
+ "week": "2026-W53",
+ "findings": [
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "The view is still marked [DRAFT VIEW: founder to confirm].",
+   "fix": "The founder confirms or rewrites it before voicing.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "view"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "«موافقة الشرائح» drags: It ends with two vendor questions, then the thesis line, then a pause: three closers in a row.",
+   "fix": "Cut the repeat or the run of figures there.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "موافقة الشرائح"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "«السعودية تقيس السرعة» drags: It is the longest story at 112 s and holds two separate events, the CST report and the «الذكاء الاصطناعي أولاً» policy, joined only by «وقبلها بيوم».",
+   "fix": "Cut the repeat or the run of figures there.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "السعودية تقيس السرعة"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "«الأمن السيبراني بالإمارات» rushed: At 43 s it gives one figure, then two loose tips, with no clear reading of the news.",
+   "fix": "Give it room: a [Pause] or one more sentence of why it matters.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "الأمن السيبراني بالإمارات"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "«خلاصة الأسبوع» drags: The return to the hook question, the «اللي بإيدك إنت» line and three watch-questions read aloud repeat the same conclusion.",
+   "fix": "Cut the repeat or the run of figures there.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "خلاصة الأسبوع"
+  },
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "The hook promises the Gemini code theft, but it lands after about 5:46 and three back-to-back policy stories with the same template, so a viewer who waits for it feels the middle sag.",
+   "fix": "Move «سرقة شيفرة جيميناي» to second place, after «موافقة الشرائح», so the Dubai and Riyadh policy stories follow as a pair.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "whole episode, «وسرقة شيفرة من جيميناي» (hook) vs «الخبر الرابع»"
+  },
+  {
+   "area": "pacing",
+   "severity": "major",
+   "problem": "Five stories close on a vendor question in the same shape, so by story 4 the viewer predicts the ending and the last line loses its force.",
+   "fix": "Keep the vendor question only where it is sharpest (stories 1 and 3), and close the others on a team question, a watch-point or a plain statement.",
+   "at": null,
+   "kind": "pipeline change",
+   "gate": false,
+   "where": "whole episode, stories 1, 2, 3, 4 and 7 (\"السؤال للمورّد\", \"وللمورّد\", \"في سؤالين للمورّد\", \"شو بتسمح العقود؟\")"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "The viewer is given a second, separate event halfway through with only «وقبلها بيوم» to mark it, so the story feels like two half-stories.",
+   "fix": "Add one bridge line before the policy, such as «وبنفس الأسبوع، قرار تاني من الرياض»; don't add facts.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "«السعودية تقيس السرعة», «وقبلها بيوم، الجهة السعودية المسؤولة»"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "The quick stories run facts straight into a tip or question, so the order of what happened, why it matters and the regional lens goes missing after a 43 to 48 second story.",
+   "fix": "In each quick story, add one short line of why it matters and one line of regional lens between the facts and the closing question; say so in one line if there is no honest regional lens.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "«الأمن السيبراني بالإمارات» and «اختبار أنثروبيك» (quick stories)"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "The view is on a 48-second quick story, not the week's biggest or most debated one, so it can feel detached from the episode's main idea.",
+   "fix": "Open with one line tying it to the episode's idea («مين بتأمنه على بياناتك») before «برأيي»; keep it labelled as opinion.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "«رأي وسام», «برأيي، اللي بيبني الأداة هو المسؤول»"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "The credentials line stands between the hook question and the first story, adding warm-up every week.",
+   "fix": "Drop the credentials from the opening and keep only «معكم وسام كِشِّك» before «الخبر الأول».",
+   "at": null,
+   "kind": "pipeline change",
+   "gate": false,
+   "where": "«الافتتاحية», «صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية»"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "After the three points and the return to the hook question, the three watch-questions read aloud in a row add a fourth ending before the sign-off.",
+   "fix": "Cut the spoken watch-list to one sentence and leave the rest on the on-screen list.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "«خلاصة الأسبوع», «واللي رح نراقبه: هل واشنطن رح تتحرّك...»"
+  }
+ ],
+ "measures": {
+  "minutes": 12.1,
+  "sections": 12,
+  "wpm": 130.0,
+  "first_30s": "الموافقة الأمريكية على وصول شرائح متقدّمة لشركة جي فورتي تو{G42} بالإمارات إلها تاريخ نهاية. بستة أبريل الجاي بتنتهي لحالها، إذا واشنطن ما حكت غير هيك. طيب، مين بيتحكّم فعلاً بقوة الحوسبة اللي شركتك معتمدة عليها؟ واليوم كمان: قواعد جديدة بدبي، وسرقة شيفرة من جيميناي{Gemini}. أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي». معكم وسام كِشِّك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا. الخبر الأول: موافقة",
+  "sections_table": [
+   {
+    "title": "الافتتاحية",
+    "kind": "cold open",
+    "words": 62,
+    "seconds": 29,
+    "start": 0,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "موافقة الشرائح",
+    "kind": "story",
+    "words": 226,
+    "seconds": 104,
+    "start": 29,
+    "view": false,
+    "means": true
+   },
+   {
+    "title": "قواعد مركز دبي المالي",
+    "kind": "story",
+    "words": 218,
+    "seconds": 101,
+    "start": 133,
+    "view": false,
+    "means": true
+   },
+   {
+    "title": "السعودية تقيس السرعة",
+    "kind": "story",
+    "words": 243,
+    "seconds": 112,
+    "start": 234,
+    "view": false,
+    "means": true
+   },
+   {
+    "title": "سرقة شيفرة جيميناي",
+    "kind": "story",
+    "words": 212,
+    "seconds": 98,
+    "start": 346,
+    "view": false,
+    "means": true
+   },
+   {
+    "title": "الأمن السيبراني بالإمارات",
+    "kind": "story",
+    "words": 93,
+    "seconds": 43,
+    "start": 444,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "اختبار أنثروبيك",
+    "kind": "story",
+    "words": 105,
+    "seconds": 48,
+    "start": 486,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "رأي وسام",
+    "kind": "view",
+    "words": 98,
+    "seconds": 45,
+    "start": 535,
+    "view": true,
+    "means": false
+   },
+   {
+    "title": "سبيس إكس وكلود",
+    "kind": "story",
+    "words": 98,
+    "seconds": 45,
+    "start": 580,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "الرادار",
+    "kind": "radar",
+    "words": 96,
+    "seconds": 44,
+    "start": 625,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "خلاصة الأسبوع",
+    "kind": "bottom line",
+    "words": 104,
+    "seconds": 48,
+    "start": 670,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "الختام",
+    "kind": "sign-off",
+    "words": 20,
+    "seconds": 9,
+    "start": 718,
+    "view": false,
+    "means": false
+   }
+  ],
+  "hook": {
+   "lands": true,
+   "note": "The G42 end date and the «مين بيتحكّم فعلاً بقوة الحوسبة» question land inside about 15 seconds, but the welcome and the «خمسة وعشرين سنة» credentials line sit between the hook and «الخبر الأول»."
+  },
+  "pacing": [
+   {
+    "section": "الافتتاحية",
+    "verdict": "holds",
+    "why": "The date and the question come fast; only the credentials line is warm-up."
+   },
+   {
+    "section": "موافقة الشرائح",
+    "verdict": "drags",
+    "why": "It ends with two vendor questions, then the thesis line, then a pause: three closers in a row."
+   },
+   {
+    "section": "قواعد مركز دبي المالي",
+    "verdict": "holds",
+    "why": "The example and the deadline keep it moving."
+   },
+   {
+    "section": "السعودية تقيس السرعة",
+    "verdict": "drags",
+    "why": "It is the longest story at 112 s and holds two separate events, the CST report and the «الذكاء الاصطناعي أولاً» policy, joined only by «وقبلها بيوم»."
+   },
+   {
+    "section": "سرقة شيفرة جيميناي",
+    "verdict": "holds",
+    "why": "It is concrete and has real tension, but it arrives at about 5:46, far later than the hook promised."
+   },
+   {
+    "section": "الأمن السيبراني بالإمارات",
+    "verdict": "rushed",
+    "why": "At 43 s it gives one figure, then two loose tips, with no clear reading of the news."
+   },
+   {
+    "section": "اختبار أنثروبيك",
+    "verdict": "holds",
+    "why": "The facts are tight, and the view follows at once."
+   },
+   {
+    "section": "رأي وسام",
+    "verdict": "holds",
+    "why": "It is clearly labelled and balanced with a fair counterpoint."
+   },
+   {
+    "section": "سبيس إكس وكلود",
+    "verdict": "holds",
+    "why": "It is clear, with the two accounts set side by side."
+   },
+   {
+    "section": "الرادار",
+    "verdict": "holds",
+    "why": "Each line is short and ends on a pause."
+   },
+   {
+    "section": "خلاصة الأسبوع",
+    "verdict": "drags",
+    "why": "The return to the hook question, the «اللي بإيدك إنت» line and three watch-questions read aloud repeat the same conclusion."
+   },
+   {
+    "section": "الختام",
+    "verdict": "holds",
+    "why": "It is short, with one clear question to viewers."
+   }
+  ]
+ },
+ "notes": [],
+ "ran": true,
+ "cost_usd": 0.0909
+}

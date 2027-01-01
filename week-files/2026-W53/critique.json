@@ -1,0 +1,160 @@
+[
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 10,
+      "pacing": 7,
+      "flow": 10,
+      "arabic": 9,
+      "value": 9
+    },
+    "minimum": 7,
+    "verdict": "Structure, signposting and regional angle are strong and the Ammani holds; before recording, add pauses through the long stretches, split the two latency figures, and explain Core42.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story",
+        "quote": "واليوم كمان: قواعد جديدة بدبي، وسرقة شيفرة من جيميناي"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Unfamiliar company name with no few-word explanation",
+        "quote": "جي فورتي تو، ومعها كور فورتي تو{Core42}"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 spoken words",
+        "quote": "الرئيس الأمريكي دونالد ترامب ما رح يوقّع مشروع قانون شرائح"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "القاعدة الأمريكية بتسمّي شركتين كمستخدمين معتمدين للشرائح المتقدّمة"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "خد مثال تقييم الائتمان. إنت عطيت الشركة معلوماتك"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "هيوماين تشات{HUMAIN Chat}، مساعد المحادثة السعودي، سجّل أقصر متوسّط"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Two important numbers in one breath, no pause",
+        "quote": "خمسمية وتلاتة وتلاتين ملّي ثانية... واحد وعشرين ملّي ثانية"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "غوغل{Google} أكّدت إنه مهاجم دخل على بيئة اختبار منفصلة"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "مجلس الأمن السيبراني بالإمارات طلب من الجهات الحكومية والخاصة"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "أنثروبيك{Anthropic} وقّفت اختبار لمنع الاحتيال، كان بيجمع معلومات"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "مهندسين بسبيس إكس{SpaceX} استخدموا كلود بالسر عشان يدرّبوا غروك"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "برأيي، اللي بيبني الأداة هو المسؤول يحكي للناس"
+      },
+      {
+        "axis": "pacing",
+        "severity": "minor",
+        "rule": "Three consecutive sentences under 6 words",
+        "quote": "إذا واشنطن سكتت، بينتهي. وعشان يكمّل، بدّه خطوة منها. بس خلّينا نكون دقيقين."
+      },
+      {
+        "axis": "arabic",
+        "severity": "major",
+        "rule": "Formal MSA newsreader phrasing",
+        "quote": "أفصحت عن الهجوم بملف رسمي للجهات التنظيمية"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Calque «بشكل» where a plain word fits",
+        "quote": "ماسك ما نفى بشكل صريح موضوع التدريب"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "اسأل فريقك: أي ملفات بتقدر أدواتنا تفتحها اليوم"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "يعني نوع الحساب صار سؤال عن حماية بيانات الشركة"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "وهاد بيخصّ أي شركة بالمنطقة بتبني موديل خاص فيها"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "سجّل أقصر متوسّط لزمن استجابة",
+        "problem": "Two millisecond figures arrive back to back with no breath, so the listener mixes up 533 and 21 and which measure each belongs to.",
+        "fix": "Insert a pause before the second figure's sentence: «...بالمملكة: خمسمية وتلاتة وتلاتين ملّي ثانية. الرقم من تقرير هيئة الاتصالات والفضاء والتقنية عن أكتر الخدمات استخداماً هناك، ونشرته وكالة الأنباء السعودية. [Pause] ونفس التقرير قاس إشي تاني: التأخير بالوصول للخدمة عن طريق الـAPI. وهون ديب سيك الصيني سجّل أقل متوسّط، واحد وعشرين ملّي ثانية.»"
+      },
+      {
+        "where": "خد مثال تقييم الائتمان",
+        "problem": "About a hundred words of Dubai analysis run with no pause, so the credit example, vendor liability and the one-year deadline blur into one stream.",
+        "fix": "Add pauses at the idea breaks: «...وهاد هو النوع اللي القواعد الجديدة بتشدّد عليه. [Pause] وفي نقطة تانية مهمة: إذا اشتريت النظام من مورّد، هاد لحاله ما بيحسم مين المسؤول عنه.» and «...وتجهّز حالها للتدقيق. [Pause] والأثر ممكن يوصل لبرّا دبي...»"
+      },
+      {
+        "where": "جي فورتي تو، ومعها كور",
+        "problem": "A general viewer hears «كور فورتي تو» with no idea what it is or how it relates to G42, in the episode's lead story.",
+        "fix": "Replace «جي فورتي تو، ومعها كور فورتي تو{Core42}.» with «جي فورتي تو، ومعها كور فورتي تو{Core42}، شركة الكلاود التابعة إلها.»"
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 8,
+        "flow": 10,
+        "arabic": 9,
+        "value": 10
+      },
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 7,
+        "flow": 10,
+        "arabic": 10,
+        "value": 9
+      }
+    ],
+    "stable": true
+  }
+]

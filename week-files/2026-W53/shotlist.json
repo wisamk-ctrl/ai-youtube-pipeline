@@ -1,0 +1,26 @@
+{
+  "face_share": 0.072,
+  "shots": 102,
+  "kinds": {
+    "source": 10,
+    "number": 2,
+    "title": 11,
+    "stock": 55,
+    "photo": 2,
+    "generated": 0,
+    "motion": 3,
+    "timeline": 0,
+    "map": 0,
+    "list": 3,
+    "gulfmap": 1,
+    "illustration": 10
+  },
+  "corner": 0,
+  "warnings": [
+    "13s title card at 125s (max 11s still)",
+    "12s photo shot at 628s (max 9s; the clip will loop or hold)",
+    "13s face stretch at 693s (max 12s)",
+    "12s list chart at 706s (max 10s)",
+    "35 digital shots in a row before a real one (aim for no more than 2)"
+  ]
+}
