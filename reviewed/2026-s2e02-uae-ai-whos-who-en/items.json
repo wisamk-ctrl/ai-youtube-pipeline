@@ -942,5 +942,22 @@
     "published": "2026-01-05",
     "summary": "Falcon-H1 Arabic in 3B, 7B and 34B sizes, up to 256K-token context; TII says it ranks first on the Open Arabic LLM Leaderboard.",
     "source_type": "primary"
+  },
+  {
+    "source": "The National",
+    "source_type": "rss",
+    "title": "UAE-US AI campus completes two buildings for first 200 megawatts",
+    "summary": "On 8 December 2026 Khazna Data Centres, a G42 company, said construction is complete on the two buildings delivering the first 200MW at the UAE-US AI Campus and that the project is entering its commissioning phase. G42 said the capacity originally envisaged for Stargate UAE remains part of phase one of the campus, that \"what has evolved is the commercial model for that capacity\", and that the campus \"is designed to serve multiple hyperscale customers and support a range of AI workloads over time\". Stargate UAE was announced in May 2025 with OpenAI, Oracle, Nvidia, Cisco and SoftBank. No date was given for the capacity going live. Checked again on 1 January 2027: no official announcement that the 200MW is live was found.",
+    "url": "https://www.thenationalnews.com/future/technology/2026/12/08/uaeus-ai-campus-completes-two-buildings-for-first-200-megawatts/",
+    "published": "2026-12-08T00:00:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "42a45bfa29"
   }
 ]

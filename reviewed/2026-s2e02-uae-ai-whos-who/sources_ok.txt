@@ -14,5 +14,5 @@ General knowledge and plain definitions, no news claim: (15) the UAE has a feder
 (230) Bloomberg in The Business Times, 20 Nov 2025: the equivalent of 35,000 Nvidia GB300 processors.
 Three lines rest on the episode's research file (explainers/series-2-ai-in-the-gulf/02-uae-ai-whos-who/research.md), whose item summaries in items.json do not carry the wording:
 (218) research fact 38, citing Microsoft: the assurance agreement covers cybersecurity, export controls, KYC and responsible AI.
-(242) our own search, recorded in the research file: no official page found confirms that Stargate UAE's first 200MW is live.
+(242) our own search, recorded in the research file: no official page found confirms that Stargate UAE's first 200MW is live. Searched again on 1 January 2027: still none; The National, 8 December 2026 (items.json): buildings finished, commissioning started.
 (253) research fact 72, citing the Abu Dhabi Media Office, 2 Nov 2026: the first pilot is already in production.
