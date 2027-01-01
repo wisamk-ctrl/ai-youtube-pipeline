@@ -1,0 +1,22 @@
+[
+  {
+    "title": "G42's Chip Approval Can Expire",
+    "start": 0.0,
+    "end": 32.85,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "G42's US chip approval could lapse April 6",
+    "hook_variant": "A",
+    "question": "Does your AI project have a backup compute supplier, yes or no?",
+    "answer": "Our pick: yes, because G42's US chip approval expires automatically unless BIS gives notice.",
+    "hashtags": [
+      "#G42",
+      "#Core42",
+      "#UAE"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "scene",
+    "tiktok": "tiktok_01.mp4",
+    "tiktok_variant": "D"
+  }
+]

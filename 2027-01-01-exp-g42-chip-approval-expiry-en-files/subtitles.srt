@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:05,530
+G42's US chip approval could lapse on April 6, 2027
+
+2
+00:00:05,580 --> 00:00:08,330
+Expiry is automatic, unless the US export bureau
+
+3
+00:00:08,380 --> 00:00:10,170
+BIS gives notice
+
+4
+00:00:10,220 --> 00:00:14,910
+The approval covers two UAE names: G42 and Core42
+
+5
+00:00:14,960 --> 00:00:17,530
+It lists them as approved end users for advanced
+
+6
+00:00:17,580 --> 00:00:18,990
+computing items
+
+7
+00:00:19,040 --> 00:00:22,650
+FourWeekMBA's headline says G42 must become
+
+8
+00:00:22,700 --> 00:00:24,720
+a US company or reapply
+
+9
+00:00:24,770 --> 00:00:28,170
+Semafor calls chips a key test for US-Gulf ties
+
+10
+00:00:28,220 --> 00:00:31,190
+Does your AI project have a backup compute
+
+11
+00:00:31,240 --> 00:00:32,570
+supplier, yes or no?

@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "G42 headquarters",
+  "start": 0.0,
+  "end": 5.58,
+  "seconds": 5.58,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "8ba4a011addad1256079529e.mp4",
+  "line": "G42's US chip approval could lapse on April 6, 2027"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Automatic, unless BIS gives notice",
+  "start": 5.58,
+  "end": 10.22,
+  "seconds": 4.64,
+  "notes": [],
+  "asset": "cda1dbe7c8ce678dc7ee5bdc.mp4",
+  "line": "Expiry is automatic, unless the US export bureau BIS gives notice"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Gulf waterfront towers under pink clouds, palms and boats",
+  "start": 10.22,
+  "end": 14.96,
+  "seconds": 4.74,
+  "notes": [
+   "our own library clip «Gulf waterfront towers under pink clouds, palms and boats»"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "The approval covers two UAE names: G42 and Core42"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU server rack front, steel pull handle, green status lights",
+  "start": 14.96,
+  "end": 19.04,
+  "seconds": 4.08,
+  "notes": [
+   "our own library clip «GPU server rack front, steel pull handle, green status lights»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "It lists them as approved end users for advanced computing items"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "signed contract on walnut desk, gold foil seal, black pen",
+  "start": 19.04,
+  "end": 24.77,
+  "seconds": 5.73,
+  "notes": [
+   "our own library clip «signed contract on walnut desk, gold foil seal, black pen»"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "FourWeekMBA's headline says G42 must become a US company or reapply"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "museum relief model of Arabian Peninsula, Gulf capitals linked by light",
+  "start": 24.77,
+  "end": 28.22,
+  "seconds": 3.45,
+  "notes": [
+   "our own library clip «museum relief model of Arabian Peninsula, Gulf capitals linked by light»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Semafor calls chips a key test for US-Gulf ties"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cased gold chips at control gate, cyan lanes open, orange lane shuttered",
+  "start": 28.22,
+  "end": 32.9,
+  "seconds": 4.68,
+  "notes": [
+   "our own library clip «cased gold chips at control gate, cyan lanes open, orange lane shuttered»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Does your AI project have a backup compute supplier, yes or no?"
+ }
+]
