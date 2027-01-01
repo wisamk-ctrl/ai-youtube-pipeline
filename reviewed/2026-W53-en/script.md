@@ -145,7 +145,7 @@ Our fifth story: the UAE is asking its sensitive sectors to raise their readines
 The Cybersecurity Council asked the energy, finance, health and transport sectors to raise their alert level. And it asked everyone, government and companies, to report any attack or attempted attack without delay.
 [Pause]
 [Visual: number 250,000 | attempts a day at the peak, not breaches]
-During the Formula 1 race days in Abu Dhabi, attempts reached 250,000 a day, according to The National. Those are attempts. That's someone knocking on the door, not someone who got in.
+During the Formula 1 race days in Abu Dhabi, attempts reached up to 250,000 a day, according to The National. Those are attempts. That's someone knocking on the door, not someone who got in.
 [Pause]
 [Visual: title What does it mean?]
 So, what does this mean for someone working at an ordinary company?
