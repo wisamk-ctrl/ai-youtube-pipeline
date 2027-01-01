@@ -2679,3 +2679,18 @@ does not see an article's date.
   40 tile steps. Nothing flickers: the row of carriers moves up to 4 mm a frame and a dark machine is behind the moving head.
 - **Lesson:** where the subject moves, crop four to six neighbouring frames at the worst tiles and look; judge the number only on parts that stand still.
   Small repeated parts can also seem to run backward when their spacing is close to one frame's travel: look at them at full speed.
+
+## 2027-01-01: every motion number passed while the cursor lay on the text
+- **What happened:** the first motion test of `text-on-dark-screen` had no flicker, no violet and a clean loop. By eye, the cursor lay on the finished
+  line for two or three frames at each scroll, and the left edge cut the first letters for about a second.
+- **Cause:** the cursor jumped to its new row before the page had scrolled up, and the frame followed the cursor too closely.
+- **Lesson:** the numbers measure change between frames, not whether the picture is right. Where something happens in a clip (a scroll, a jump, a cut by
+  the frame edge), look at nine frames in a row at every one of them before calling it passed.
+
+## 2027-01-01: two things only the repo's own checks caught before a 6-hour render
+- **What happened:** `data-center-corridor` had the same key as a retired HeyGen clip, so the catalogue would have refused it when the masters were
+  recorded. `network-lines-globe` carried a 4.9 MB shape file; a scene folder may hold 2 MB a file.
+- **Fix:** the key is now "data center corridor in blue light" and the old wording sits under `also`. `trim_geo.py` drops the land the camera never sees
+  (1.45 MB, same picture).
+- **Lesson:** retired clips still hold their keys. Before opening the pull request, add the new clips to a copy of the catalogue and run
+  `scripts/broll_catalog.py`: it must end without a PROBLEM line.

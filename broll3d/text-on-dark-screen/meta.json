@@ -1,0 +1,30 @@
+{
+  "slug": "text-on-dark-screen",
+  "key": "text appearing line by line on a dark screen, blinking cursor",
+  "says": "The machine writes its answer one word at a time.",
+  "topics": [
+    "AI models writing an answer",
+    "chatbots and AI assistants",
+    "language models and how they produce text",
+    "AI-written text and drafts",
+    "prompts and responses",
+    "computer screens at night"
+  ],
+  "avoid": "A named chatbot, company or product shown as if this were its screen; a line quoting what the text says (the marks are unreadable); a line about source code, errors, alerts, logs or databases (this is prose and a short list); a line about a person typing (nobody and no keyboard is seen); a claim about the speed of a named model.",
+  "also": [
+    "text appearing word by word on a dark screen",
+    "text appearing line by line on a computer screen",
+    "text cursor blinking on a dark screen",
+    "text cursor blinking on a computer screen",
+    "AI text generation on a computer screen",
+    "text typing on a computer screen"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 169,
+  "sec_per_frame_1080_note": "One render of frame 237, --threads 4, under the shared render lock on the 4-core machine (169.2 s).",
+  "version": 1,
+  "colours": ["blue-black screen", "muted warm white", "dim grey", "gold (the cursor only)", "worn black plastic", "dusk blue and lamp amber reflections"]
+}
