@@ -3503,7 +3503,7 @@
           "media_id": "18122616821005138",
           "url": "https://www.instagram.com/reel/DhdyHiHMgi3/"
         },
-        "note": "waits: instagram posts between 5:00 and 19:00 UTC"
+        "note": "waits: instagram posted 2026-12-30-brk-anthropic-spacex-claude-en#1 at Fri 05:28 UTC; 10 h apart"
       },
       "facebook": {
         "status": "queued",
@@ -3512,7 +3512,7 @@
           "video_id": "2323490178597845",
           "url": "https://www.facebook.com/reel/2323490178597845"
         },
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: facebook posted 2026-12-30-brk-anthropic-spacex-claude-en#1 at Fri 05:28 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "queued",
@@ -4288,7 +4288,7 @@
     },
     "after": "2026-12-12-brk-oracle-ai-spending-openai-en#1",
     "after_minutes": 0,
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-12-brk-copilot-data-deadline-ar#1",
@@ -4336,7 +4336,7 @@
     },
     "after": "2026-12-12-brk-copilot-data-deadline-en#1",
     "after_minutes": 0,
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-13-brk-ai-safety-insiders-lawmakers-ar#1",
@@ -4384,7 +4384,7 @@
     },
     "after": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",
     "after_minutes": 0,
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-16-brk-google-gemini-titanium-en#1",
@@ -5032,7 +5032,7 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-28-brk-gemini-encryption-safeguards-en#1",
@@ -5093,7 +5093,7 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-28-brk-megaspeed-nvidia-charges-en#1",
@@ -5203,7 +5203,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: facebook posted 2026-12-30-brk-anthropic-spacex-claude-en#1 at Fri 05:28 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -5217,7 +5217,7 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-29-brk-codex-iphone-app-previews-en#1",
@@ -5262,7 +5262,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: facebook posted 2026-12-30-brk-anthropic-spacex-claude-en#1 at Fri 05:28 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -5322,7 +5322,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: facebook posted 2026-12-30-brk-anthropic-spacex-claude-en#1 at Fri 05:28 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "queued",
@@ -5334,7 +5334,7 @@
     },
     "after": "2026-12-28-brk-gemini-encryption-safeguards-en#1",
     "after_minutes": 0,
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h",
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h",
     "tiktok_file": "2026-12-28-brk-gemini-encryption-safeguards-ar-short-01-tiktok.mp4",
     "tiktok_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-28-brk-gemini-encryption-safeguards-ar/2026-12-28-brk-gemini-encryption-safeguards-ar-short-01-tiktok.mp4",
     "tiktok_variant": "D"
@@ -5396,7 +5396,7 @@
     },
     "after": "2026-12-29-brk-indian-bank-cyber-incidents-en#1",
     "after_minutes": 0,
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h",
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h",
     "tiktok_file": "2026-12-29-brk-indian-bank-cyber-incidents-ar-short-01-tiktok.mp4",
     "tiktok_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-29-brk-indian-bank-cyber-incidents-ar/2026-12-29-brk-indian-bank-cyber-incidents-ar-short-01-tiktok.mp4",
     "tiktok_variant": "D"
@@ -5462,7 +5462,7 @@
     },
     "after": "2026-12-29-brk-codex-iphone-app-previews-en#1",
     "after_minutes": 0,
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-30-brk-meta-ai-chief-apology-en#1",
@@ -5556,8 +5556,8 @@
     "approved": true,
     "captions": {
       "youtube": "Would your company rely on one AI supplier: yes or no? Answer in the comments.\n\nAnthropic Cuts SpaceX Off Claude\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #Anthropic #SpaceX #Grok",
-      "instagram": "Would your company rely on one AI supplier: yes or no? Answer in the comments.\n\nAnthropic Cuts SpaceX Off Claude\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Gage Skidmore, CC BY-SA 4.0, via Wikimedia Commons\n\n#Anthropic #SpaceX #Grok #UAE #SaudiArabia",
-      "facebook": "Would your company rely on one AI supplier: yes or no? Answer in the comments.\n\nAnthropic Cuts SpaceX Off Claude\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Anthropic #SpaceX #Grok",
+      "instagram": "Would your company rely on one AI supplier: yes or no? Answer in the comments.\n\nAnthropic Cuts SpaceX Off Claude\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Gage Skidmore, CC BY-SA 4.0, via Wikimedia Commons\n\n#Anthropic #SpaceX #UAE #NewYear2027 #Welcome2027",
+      "facebook": "Would your company rely on one AI supplier: yes or no? Answer in the comments.\n\nAnthropic Cuts SpaceX Off Claude\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Anthropic #SpaceX #Grok #Claude #NewYear2027 #Welcome2027",
       "tiktok": "Would your company rely on one AI supplier: yes or no? Answer in the comments.\n\nAnthropic Cuts SpaceX Off Claude\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Gage Skidmore, CC BY-SA 4.0, via Wikimedia Commons\n\n#Anthropic #SpaceX #Grok #2027 #NewYearsEve",
       "linkedin": "Anthropic has reportedly cut SpaceX engineers off from Claude.\n\nThe New York Times reports that SpaceX spent more than a year using Anthropic's models to improve its own Grok chatbot, a practice known as distillation. Anthropic prohibits customers from training competing systems on its models without permission. SpaceX reportedly shut down projects involving hundreds of workers, and Anthropic has yet to comment publicly.\n\nFor Gulf businesses building on outside AI models, the story raises a practical question: how much of your work depends on one supplier's terms?\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #Anthropic #GCC"
     },
@@ -5588,12 +5588,78 @@
         "first_comment": "UgzlW58mMxeemtiIDD94AaABAg"
       },
       "instagram": {
-        "status": "queued",
-        "note": "waits: instagram posts between 5:00 and 19:00 UTC"
+        "status": "posted",
+        "hashtags": {
+          "at": "2027-01-01T05:29:59Z",
+          "from": "instagram + youtube",
+          "search": "Anthropic SpaceX Claude",
+          "tags": [
+            "#Anthropic",
+            "#SpaceX",
+            "#UAE",
+            "#NewYear2027",
+            "#Welcome2027"
+          ],
+          "added": [
+            "#NewYear2027",
+            "#Welcome2027"
+          ],
+          "dropped": [
+            "#SaudiArabia",
+            "#Grok"
+          ],
+          "off_topic": [
+            "#NewYear2027",
+            "#Welcome2027"
+          ]
+        },
+        "attempts": 1,
+        "at": "2027-01-01T05:28:51Z",
+        "cut": "D",
+        "media_id": "17889957339629640",
+        "url": "https://www.instagram.com/reel/DhpDfgKzrLq/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "17984526381174221"
       },
       "facebook": {
-        "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "status": "posted",
+        "hashtags": {
+          "at": "2027-01-01T05:30:50Z",
+          "from": "facebook + youtube",
+          "search": "Anthropic SpaceX Claude",
+          "tags": [
+            "#Anthropic",
+            "#SpaceX",
+            "#Grok",
+            "#Claude",
+            "#NewYear2027",
+            "#Welcome2027"
+          ],
+          "added": [
+            "#Claude",
+            "#NewYear2027",
+            "#Welcome2027"
+          ],
+          "dropped": [],
+          "off_topic": [
+            "#NewYear2027",
+            "#Welcome2027"
+          ],
+          "use": {
+            "#Claude": [
+              2,
+              15168
+            ]
+          }
+        },
+        "attempts": 1,
+        "at": "2027-01-01T05:28:51Z",
+        "video_id": "2416175525795524",
+        "url": "https://www.facebook.com/reel/2416175525795524",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
         "status": "posted",
@@ -5698,7 +5764,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: the ar version went out on Facebook Thu 16:27 UTC; 24 h apart"
       },
       "tiktok": {
         "status": "queued",
@@ -5708,7 +5774,7 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h",
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h",
     "tiktok_file": "2026-12-31-brk-oracle-openai-jalapeno-chips-en-short-01-tiktok.mp4",
     "tiktok_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-31-brk-oracle-openai-jalapeno-chips-en/2026-12-31-brk-oracle-openai-jalapeno-chips-en-short-01-tiktok.mp4",
     "tiktok_variant": "D"
@@ -5866,7 +5932,7 @@
     },
     "after": "2026-12-31-brk-oracle-openai-jalapeno-chips-en#1",
     "after_minutes": 0,
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h"
   },
   {
     "id": "2027-01-01-brk-iran-threatens-gulf-ai-en#1",
@@ -5900,11 +5966,11 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: instagram posts between 5:00 and 19:00 UTC"
+        "note": "waits: Instagram leads with ar: waits for that version until Fri 13:06 UTC"
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: Facebook leads with ar: waits for that version until Fri 13:06 UTC"
       },
       "tiktok": {
         "status": "queued",
@@ -5914,7 +5980,7 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h"
   },
   {
     "id": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1",
@@ -5940,11 +6006,12 @@
       "instagram": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #ChatGPTDesktop #DataPrivacy #UAE #SaudiArabia",
       "facebook": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #ChatGPTDesktop #DataPrivacy #UAE #SaudiArabia #GCC",
       "tiktok": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #ChatGPTDesktop #DataPrivacy #AI #CyberSecurity",
-      "linkedin": "ChatGPT's desktop app sent users' code to OpenAI, even with its privacy controls switched on.\n\nSecurity startup Mooth found that the bug activated when users asked the app to work on a Git-powered code repository, uploading as much as 1 MiB of data after every prompt. OpenAI's Thibault Sottiaux said the faulty code rolled out in a June update. The company has fixed the bug, removed the uploaded data and says it will run an audit.\n\nFor Gulf organisations using desktop AI coding tools, the story raises a practical question: how do you verify that a privacy setting does what it says?\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+      "linkedin": "ChatGPT's desktop app sent users' code to OpenAI, even with its privacy controls switched on.\n\nSecurity startup Mooth found that the bug activated when users asked the app to work on a Git-powered code repository, uploading as much as 1 MiB of data after every prompt. OpenAI's Thibault Sottiaux said the faulty code rolled out in a June update. The company has fixed the bug, removed the uploaded data and says it will run an audit.\n\nFor Gulf organisations using desktop AI coding tools, the story raises a practical question: how do you verify that a privacy setting does what it says?\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #ChatGPT #GCC"
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "queued",
+        "note": "waits: YouTube already has 3 uploads within 24 h, episodes included"
       },
       "instagram": {
         "status": "skipped",
@@ -5952,16 +6019,42 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: Facebook leads with ar: waits for that version until Fri 16:56 UTC"
       },
       "tiktok": {
         "status": "queued",
         "note": "waits: tiktok slot Fri 13:00 UTC"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "hashtags": {
+          "at": "2027-01-01T05:29:06Z",
+          "from": "linkedin + youtube",
+          "search": "ChatGPT desktop app code bug",
+          "tags": [
+            "#AI",
+            "#ChatGPT",
+            "#GCC"
+          ],
+          "added": [
+            "#ChatGPT"
+          ],
+          "dropped": [
+            "#EnterpriseAI"
+          ],
+          "use": {
+            "#ChatGPT": [
+              20,
+              4240
+            ]
+          }
+        },
+        "attempts": 1,
+        "at": "2027-01-01T05:28:51Z",
+        "post": "urn:li:ugcPost:7544635851117596672",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544635851117596672",
+        "cover": "set"
       }
-    },
-    "held": "2026-12-30-brk-anthropic-spacex-claude-en#1 went out Thu 09:27 UTC; one clip per 20 h"
+    }
   }
 ]
