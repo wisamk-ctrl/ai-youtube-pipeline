@@ -310,3 +310,46 @@ def test_a_line_on_heygens_own_link_is_copied_to_the_release(tmp_path):
     tts.keep_lines(out, tmp_path / "w", "W", "voice-W", lambda fs, tag: sent.append((fs[0].name, tag)) or {fs[0].name: "https://rel/1"}, fetch)
     assert sent == [("W-01-face-aaaaaaaa.wav", "voice-W")] and out["01-face"]["audio"] == "https://rel/1"
     assert out["02-voice"]["audio"].endswith("b.wav") and "amazonaws" in out["03-voice"]["audio"]
+
+
+def test_a_sentence_whose_heygen_link_has_expired_is_voiced_again_alone(tmp_path):
+    """S2 ep 2, 2027-01-01: a line changed beside sentences voiced over a week before. Only the sentence with the dead
+    link is bought again, and every sentence of the line then has its copy on the release."""
+    import requests
+    import yaml
+    cfg = {"video": {"heygen": {"voice_id": "V"}}}
+    dest, said, sent = tmp_path / "W" / "voice.yaml", [], []
+    own = "https://heygen-resources-prod.s3.amazonaws.com/"
+
+    def speak(text, *a, **k):
+        said.append(text)
+        return f"{own}{len(said)}.wav", 1.0
+
+    def fetch(url, d):
+        if url in dead:
+            r = requests.Response()
+            r.status_code = 403
+            raise requests.HTTPError("403", response=r)
+        d.parent.mkdir(parents=True, exist_ok=True)
+        d.write_bytes(b"x")
+        return d
+
+    def publish(files, tag):
+        sent.extend(f.name for f in files)
+        return {f.name: f"https://rel/{f.name}" for f in files}
+    kw = dict(key="k", speak_fn=speak, fetch_fn=fetch, publish_fn=publish, join_fn=lambda fs, f: f.write_bytes(b"j") or 2.0)
+    dead, kept = set(), {}
+    chunks = [{"id": "01-voice", "text": "The campus is large. It opened in May. It serves many."}]
+    tts.voice_week(chunks, cfg, dest, store_fn=lambda f, t: {}, **kw)
+    kept = yaml.safe_load((dest.parent / "heygen_sentences.yaml").read_text(encoding="utf-8"))
+    n = len(said)
+    assert n > 1 and all(e["url"].startswith("https://rel/s-") for e in kept.values())
+    # a store from before the copies: every entry on HeyGen's own link, one of them dead
+    for i, e in enumerate(kept.values()):
+        e["url"] = f"{own}old{i}.wav"
+    dead = {f"{own}old0.wav"}
+    dest.unlink()
+    said.clear()
+    tts.voice_week(chunks, cfg, dest, store_fn=lambda f, t: kept, **kw)
+    assert len(said) == 1
+    assert all(e["url"].startswith("https://rel/s-") for e in kept.values())

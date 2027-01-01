@@ -2710,3 +2710,7 @@ does not see an article's date.
 - **Fix:** `use_light_tree = False` with `sample_clamp_direct = 400`. With the clamp at 8 the metal went flat. It was also faster: 132 s a 1080p frame, not 173 s.
 - **Lesson:** in a scene with many small changing lamps, switch the light tree off from the start. Before calling a flagged frame noise, render it and its
   neighbours again at final quality: these steps stayed, while two glints that blinked in the same clip's 16-sample preview were steady.
+- **2027-01-01, S2 ep 2: a changed line beside old sentences stopped on HeyGen's dead link.** A single-sentence line had
+  its copy on the release, but sentences joined into a longer line stayed on HeyGen's link, which lasts a week. Now each
+  joined sentence is copied to the release (`tts.keep_sentences`), and one whose link is already dead is voiced again
+  alone (`tts.voice_week`, test in `tests/test_tts.py`).

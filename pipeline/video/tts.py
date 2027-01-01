@@ -438,6 +438,24 @@ def keep_lines(out: dict[str, dict[str, Any]], work: Path, week: str, tag: str, 
             log.warning("Line %s not copied to the release: %s", cid, str(exc)[:200])
 
 
+def keep_sentences(st: dict[str, Any], keys: list[str], files: list[Path], tag: str, publish_fn) -> bool:
+    """A sentence still on HeyGen's own link gets a copy on the week's release, as keep_lines does for a whole line, so
+    a later one-line edit beside it finds it (2027-01-01). A failed copy keeps the link. True = an entry changed."""
+    from pipeline import local
+    todo = {k: f for k, f in zip(keys, files)
+            if re.match(r"https://[^/]*(heygen\.ai|heygen-resources)", str(st[k].get("url") or ""))}
+    if local.on() or not todo:
+        return False
+    try:
+        urls = publish_fn(list(todo.values()), tag)
+        for k, f in todo.items():
+            st[k]["url"] = urls[f.name]
+        return True
+    except Exception as exc:  # noqa: BLE001 — the sentences are voiced and stored; only their copies failed
+        log.warning("Sentences not copied to the release: %s", str(exc)[:200])
+        return False
+
+
 def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, key: str | None = None,
                speak_fn: Callable[..., tuple[str, float]] = speak, style: dict[str, Any] | None = None,
                names: dict[str, str] | None = None, publish_fn: Callable[[list[Path], str], dict[str, str]] | None = None,
@@ -508,8 +526,24 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
                                 "voice_sig": vsig}
             else:
                 work.mkdir(parents=True, exist_ok=True)
-                files = [fetch_fn(e["url"], work / f"s-{k}{Path(str(e['url']).split('?')[0]).suffix or '.wav'}")
-                         for e, (_, k) in zip(ents, p["sentences"])]
+                files = []
+                for s, k in p["sentences"]:
+                    def dest_of(url, k=k):
+                        return work / f"s-{k}{Path(str(url).split('?')[0]).suffix or '.wav'}"
+                    try:
+                        f1 = fetch_fn(st[k]["url"], dest_of(st[k]["url"]))
+                    except requests.HTTPError as exc:
+                        # HeyGen's own link dies after a week (S2 ep 2, 2027-01-01): that one sentence is voiced again
+                        if exc.response is None or exc.response.status_code not in (403, 404, 410) or not key:
+                            raise
+                        log.warning("Sentence %s: its HeyGen link has expired, voicing that sentence again", k)
+                        url, secs = speak_fn(s, voice, "en" if en else "ar", key, model, **extra)
+                        st[k] = {"url": url, "duration": round(float(secs), 3), "text": s}
+                        dirty, new = True, new + 1
+                        f1 = fetch_fn(url, dest_of(url))
+                    files.append(f1)
+                dirty = keep_sentences(st, [k for _, k in p["sentences"]], files, tag, publish_fn) or dirty
+                ents = [st[k] for _, k in p["sentences"]]
                 f = work / f"{week}-{c['id']}-{sha[:8]}.wav"
                 secs = join_fn(files, f) or (sum(float(e["duration"]) for e in ents) + GAP * (len(ents) - 1))
                 joined[c["id"]] = (f, {"duration": round(secs, 3), "text_sha": sha, "voice_sig": vsig})
