@@ -1,0 +1,32 @@
+{
+  "slug": "data-center-corridor",
+  "key": "data center corridor in blue light",
+  "says": "This is where the models run: rows of machines in a blue-lit hall, day and night.",
+  "topics": [
+    "data centers and cloud infrastructure",
+    "where AI models run",
+    "cloud and hosting providers",
+    "data center investment and capacity",
+    "where data is stored"
+  ],
+  "avoid": "A named data center, cloud or rack maker shown as if this were its hall; a line about a person, an engineer or an intruder (nobody is seen); a line about a power cut or an outage (the lights work by motion sensor); a line about GPUs or a count of servers (the racks are out of focus).",
+  "also": [
+    "data center corridor",
+    "data center corridor, blue light",
+    "cloud data center corridor",
+    "cloud data center corridor with blue lights"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 190,
+  "sec_per_frame_1080_note": "Measured 2026-12-31, frame 150, --threads 4, 64 samples, on the shared 4-core machine: 190.3 s; nearly the same scene took 154.0 s an hour earlier.",
+  "version": 1,
+  "colours": [
+    "cool blue light from ceiling fittings out of frame",
+    "charcoal powder coat worn to bare steel, under a soft warm lamp",
+    "near-black handle, bare key cylinder",
+    "amber (the door's one small lamp only)"
+  ]
+}

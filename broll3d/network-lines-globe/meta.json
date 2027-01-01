@@ -1,0 +1,31 @@
+{
+  "slug": "network-lines-globe",
+  "key": "rotating digital globe with network lines",
+  "says": "The world as one network: places joined by lines, with the Gulf in the middle of it.",
+  "topics": [
+    "global networks and connectivity",
+    "AI spreading around the world",
+    "international data flows",
+    "the Gulf and the Middle East in world technology",
+    "global companies and markets"
+  ],
+  "avoid": "A line about a named cable, route, company or country's network (the wires are invented, the pins only stand at real hub cities); a line about borders, territory or conflict (only physical coastlines are shown); a line about the Americas, Australia or the poles (never in the picture); a line about a hologram, screen or live data (it is a metal object); a count of links or a speed figure; a line about a full turn of the Earth (it swings through part of a turn and back).",
+  "also": [
+    "digital globe with network connections",
+    "digital globe with network lines, rotating"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 170,
+  "sec_per_frame_1080_note": "One render of the final version, frame 60, --threads 4, on the shared 4-core machine: 169.6 s. The version before it, with more noise detail and a finer threshold, took 203.7 s.",
+  "version": 1,
+  "colours": [
+    "dark cast bronze with grey-green patina",
+    "blued steel",
+    "dull nickel wires",
+    "gold (one wire and its two pins)",
+    "blue-black dusk window"
+  ]
+}
