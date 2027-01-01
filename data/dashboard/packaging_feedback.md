@@ -12,8 +12,8 @@ Drew the most:
 - Anthropic Blocks AI Research (94)
 
 Drew the least:
-- Singapore Charges Megaspeed (19)
-- أبوظبي: تطبيق «تم» يضيف GovIQ (18)
+- أبوظبي: تطبيق «تم» يضيف GovIQ (17)
+- Singapore Charges Megaspeed (16)
 - Meta AI Chief Says He's Sorry (11)
 - Abu Dhabi's TAMM Gets GovIQ (8)
 - OpenAI Puts App Previews on iPhone (5)
