@@ -21,6 +21,31 @@ pause="${PUSH_RETRY_SLEEP:-5}"
 here="$(cd "$(dirname "$0")" && pwd)"
 py="$(command -v python3 || command -v python)"
 [ -n "$py" ] && git config merge.jsonq.driver "\"$py\" \"$here/json_merge.py\" %O %A %B"
+# A run started on another branch puts only the commits it made itself on main, from a clean copy of main
+# (2026-12 rule "nothing unreviewed reaches main"; found 2027-01-01: a voicelisten on a fix branch rebased the whole
+# branch onto main to save its spend ledger, and only a conflict stopped it). Its own checkout is left as it is.
+base="$(git rev-parse -q --verify refs/push_main/done || echo "${GITHUB_SHA:-}")"
+tip="$(git rev-parse HEAD)"
+if [ -n "${GITHUB_REF_NAME:-}" ] && [ "$GITHUB_REF_NAME" != main ]; then
+  if [ -z "$base" ] || ! git merge-base --is-ancestor "$base" HEAD; then
+    echo "push_main: on branch $GITHUB_REF_NAME, and where this run started is not known; main left as it is" >&2
+    exit 1
+  fi
+  for i in 1 2 3; do
+    copy="$(mktemp -d)"
+    if git fetch -q origin +main:refs/push_main/target && git worktree add -q --detach "$copy/m" refs/push_main/target; then
+      if git -C "$copy/m" cherry-pick "$base..$tip" >/dev/null && git -C "$copy/m" push -q origin HEAD:main; then
+        git worktree remove --force "$copy/m"
+        git update-ref refs/push_main/done "$tip"
+        exit 0
+      fi
+      git worktree remove --force "$copy/m"
+    fi
+    [ "$i" -lt 3 ] && sleep $((i * pause))
+  done
+  echo "push_main: main was not updated after 3 tries" >&2
+  exit 1
+fi
 for i in 1 2 3; do
   if git pull -q --rebase "${auto[@]}" origin main; then
     git push -q origin HEAD:main && exit 0
