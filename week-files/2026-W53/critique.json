@@ -332,5 +332,109 @@
       }
     ],
     "stable": true
+  },
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 10,
+      "pacing": 9,
+      "flow": 10,
+      "arabic": 10,
+      "value": 9
+    },
+    "minimum": 9,
+    "verdict": "Tight, well-signposted and properly Ammani; put breaths into the Saudi story and the view, give the view a regional line, and tell people what the chip law means before recording.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story",
+        "quote": "واليوم كمان: سرقة شيفرة من جيميناي{Gemini}، واختبار ما حدا خبّر المستخدمين عنه."
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Story never says what it means for an ordinary person",
+        "quote": "والصين هدّدت ترد، بس لسّا ما حكت كيف."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 spoken words",
+        "quote": "الخبر الرابع: السعودية بدها الجهات الحكومية تفكّر بالذكاء الاصطناعي أول إشي."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 spoken words",
+        "quote": "الكلام الجاي رأيي الشخصي، مش خبر."
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Person on first mention without §3 braced Latin form",
+        "quote": "الرئيس الأمريكي دونالد ترامب بيقول إنه ما رح يوقّعه"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Segment with no sentence on what it means for the region",
+        "quote": "بس الثقة بتنبني قبل المشكلة، مش بعدها."
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "لأنه كتير شركات بتعمل برامج عندها نفس الإشي"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "وكتير شركات عنّا شغلها ماشي على موديل واحد، من شركة واحدة."
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "موظف فاتح حسابه الشخصي على كمبيوتر الشغل، كان ممكن يكون جوّا هاد الاختبار"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "والصين هدّدت ترد، بس لسّا",
+        "problem": "The radar chip-law item ends on a bare threat, so a non-specialist hears the facts but not what changes for anyone here.",
+        "fix": "Replace «والصين هدّدت ترد، بس لسّا ما حكت كيف.» with «والصين هدّدت ترد، بس لسّا ما حكت كيف. [Pause] يعني الشرائح اللي بتوصل لمنطقتنا ممكن يصير إلها متابعة، عشان يعرفوا وين انتهت.»"
+      },
+      {
+        "where": "الكلام الجاي رأيي الشخصي، مش",
+        "problem": "The view runs about 66 words with no breath and never lands on anyone in the region, so it sounds like a lecture about a US company.",
+        "fix": "After «هاد صحيح.» insert «[Pause]», and after «مش بعدها.» add «[Pause] وهاد سؤال ممكن يهمّ أي بنك أو جهة حكومية بالخليج، موظفينها بيستخدموا كلود على أجهزة الشغل.»"
+      },
+      {
+        "where": "الخبر الرابع: السعودية بدها الجهات",
+        "problem": "The Saudi story reads about 67 words in one run before any pause, so the three conditions blur into the policy name.",
+        "fix": "Insert «[Pause]» right after «مع هيئة الحكومة الرقمية.» so the line becomes «…أصدرت سياسة اسمها «الذكاء الاصطناعي أولاً»، مع هيئة الحكومة الرقمية. [Pause] الفكرة بسيطة…»."
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 9,
+        "flow": 10,
+        "arabic": 10,
+        "value": 9
+      },
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 9,
+        "flow": 10,
+        "arabic": 10,
+        "value": 9
+      }
+    ],
+    "stable": true
   }
 ]
