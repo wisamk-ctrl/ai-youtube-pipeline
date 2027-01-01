@@ -43,7 +43,9 @@ Shape, in this order:
    many episodes the series has (founder 2026-12-21).
 3. 4 to 5 chapters, each opened with [Section: <short English title>] and a one-line spoken signpost. Follow the
    approved outline's chapters.
-4. Explain every term the moment it appears, in plain words. Use the outline's everyday analogy for the hardest idea
+4. Explain the meaning in simple terms, always (founder 2027-01-01, every video): each chapter says in everyday words what its
+   point means for an ordinary person, so someone outside tech hears it once and can retell it. Explain every term the
+   moment it appears, in plain words. Use the outline's everyday analogy for the hardest idea
    (never a restaurant or kitchen analogy: the channel has used it too often). Give every unfamiliar company or
    organisation a few words of explanation the first time ("Groq, a US chipmaker").
 5. One «Wissam's view» passage of 45 to 60 seconds in the chapter where it fits best, opened with

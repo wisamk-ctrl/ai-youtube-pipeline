@@ -181,3 +181,8 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
 - **Small words carry the meaning.** Prefer the plain verb the viewer cannot mishear: «بتتعطّل معه», not «بتوقع معه»
   (heard as "sign"); «اللي بيوقّع عقود الشراء», not «فِرَق المشتريات». Check agreement on adjectives after a plural
   («الموديلات السيادية», not «السيادي»).
+
+- **Explain the meaning in simple terms, in every story** (founder 2027-01-01, on every video we produce). Three clip scripts
+  said what happened and stopped. After the facts, each story says in everyday words what it means for an ordinary person: who
+  is touched and what changes for them, with a small exact comparison when it helps. A term most people do not use gets its
+  plain meaning in the same sentence. Someone outside tech should hear it once and be able to retell it.

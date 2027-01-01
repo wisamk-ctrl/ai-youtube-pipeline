@@ -10,6 +10,11 @@ Weekly Arabic AI-news YouTube show, «أسبوع الذكاء الاصطناعي
   idiom, and no story may start in formal Arabic and drift into Ammani. If a line needs a second read to be understood,
   rewrite it. A word the voice keeps saying wrong is replaced by another word, not marked again. Rules and examples:
   `config/style_guide.md` section 1.
+- **Explain the meaning in simple terms, always** (founder 2027-01-01, every video we produce: Shorts, weekly episodes,
+  explainers, phone clips, both languages). After what happened, say in everyday words what it means for an ordinary person.
+  The test: someone outside tech hears it once and can retell it. A term most people do not use gets its plain meaning in
+  the same line. Short of room, cut a name or a figure, never the meaning; and the meaning never adds a fact. One text:
+  `breaking.MEANING`; also `config/style_guide.md` section 1, both critic rubrics and `config/lessons_editorial.md`.
 - **Look:** premium explainer, not a talking head. Face at the open, each story's start and
   the sign-off (`visuals.face_mode: openers`, 2026-11-21; short, because of the avatar's lip sync); no corner circle;
   tech/AI/computer animation is the house look (Pixabay animations, generated tech motion,
