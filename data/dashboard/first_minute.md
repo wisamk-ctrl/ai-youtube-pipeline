@@ -1,11 +1,11 @@
-# Where this channel's viewers leave in the first minute (2026-12-31)
+# Where this channel's viewers leave in the first minute (2027-01-01)
 
 Data from YouTube's retention curves for our own episodes, not instructions. Use it when writing the opening: the hook, the welcome and the hand-over to the first story. It never outranks the facts or the style guide.
 
 | Episode | Edition | Views | Length | 0:15 | 0:30 | 1:00 | First story starts | Watching then |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من | Arabic | 77 | 13:42 | 91% | 67% | 45% | 0:39 | 59% |
-| AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج | Arabic | 78 | 23:42 | 98% | 71% | 49% | 4:13 | 42% |
+| AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج | Arabic | 79 | 23:42 | 98% | 71% | 49% | 4:13 | 42% |
 | AI Data Centers Explained: The Gulf's Gigawatt Build-Out | English | 72 | 18:39 | 101% | 64% | 43% | 3:20 | 44% |
 | لماذا أجّلت أنثروبيك نموذجها القادم؟ | Arabic | 125 | 16:48 | 87% | 68% | 48% | 0:27 | 69% |
 | Why Anthropic Is Delaying Its Next AI Model | English | 263 | 17:06 | 89% | 64% | 46% | 0:36 | 60% |
