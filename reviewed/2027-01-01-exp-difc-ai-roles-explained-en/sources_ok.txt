@@ -1,0 +1,10 @@
+Drafted automatically 2027-01-01 07:56 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) In Dubai's DIFC, AI that assesses people will need certification.  ← Middle East AI News (795b8653a5)
+- (2) Think credit scoring or risk profiling.  ← Middle East AI News (795b8653a5)
+- (3) The rules call this inferential processing.  ← Middle East AI News (795b8653a5)
+- (4) Organisations must meet the certification requirements from 1 January 2028.  ← Middle East AI News (795b8653a5)
+- (5) The rules split responsibility between three roles.  ← Middle East AI News (795b8653a5)
+- (6) Providers design and train the system.  ← Middle East AI News (795b8653a5)
+- (7) Deployers put it into use. Operators run it.  ← Middle East AI News (795b8653a5)
+- (8) The rules also cover systems built by one party but run by another.  ← Middle East AI News (795b8653a5)
+- (9) Provider, deployer or operator: which role does your company hold?  ← regional line, no facts

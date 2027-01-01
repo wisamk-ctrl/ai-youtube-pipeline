@@ -1,0 +1,9 @@
+Drafted automatically 2027-01-01 07:56 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Your own AI tool could be reading off-limits files.  ← The National (329267b111)
+- (2) The National lists that among cyber threats facing UAE businesses in 2027.  ← The National (329267b111)
+- (3) Security used to mean keeping attackers out.  ← The National (329267b111)
+- (4) Now it also means restricting what your AI can reach.  ← The National (329267b111)
+- (5) The pressure outside is real, too.  ← The National (329267b111)
+- (6) Authorities reported up to 250,000 hacking attempts during Abu Dhabi's 2026 Grand Prix.  ← The National (329267b111)
+- (7) So plan for both: who gets in, and what your AI can open.  ← The National (329267b111)
+- (8) Does your team know which files its AI assistant can read?  ← regional line, no facts

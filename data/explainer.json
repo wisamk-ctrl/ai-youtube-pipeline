@@ -49,6 +49,21 @@
    "at": "2026-12-25T14:49+00:00",
    "title": "Who watches the AI agents? OpenAI halts an experimental agent, and METR questions oversight of Anthropic’s internal agents",
    "week": "2026-12-25-exp-openai-insider-agent-controls-en"
+  },
+  "2026-W53:sfa74": {
+   "at": "2027-01-01T07:56+00:00",
+   "title": "DIFC updates its data rules for AI: certification for systems that infer things about people, by 1 January 2028",
+   "week": "2027-01-01-exp-difc-ai-roles-explained-en"
+  },
+  "2026-W53:sb15a": {
+   "at": "2027-01-01T07:56+00:00",
+   "title": "From deepfakes to rogue AI agents: Businesses in UAE face new era of cyber threats in 2027",
+   "week": "2027-01-01-exp-ai-tools-file-access-en"
+  },
+  "2026-W53:s062d": {
+   "at": "2027-01-01T07:56+00:00",
+   "title": "G42 and Core42's US approval for advanced AI chips expires on 6 April 2027 unless Washington acts",
+   "week": "2027-01-01-exp-g42-chip-approval-expiry-en"
   }
  }
 }

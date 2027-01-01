@@ -1,0 +1,59 @@
+[
+  {
+    "source": "US Bureau of Industry and Security",
+    "source_type": "rss",
+    "title": "Supplement No. 8 to Part 740: approved end users for advanced computing items in the UAE",
+    "summary": "Entity: Group 42 Holding Ltd d/b/a/ G42, including G42 Cloud Technology LLC. Core42 Technology Projects LLC d/b/a/ Core42. Authorization: Advanced Computing Items Consistent with § 742.6(a)(6)(iii)(A)-(B). Note 2 to paragraph (b): Absent subsequent notice by BIS, the authorization provided for G42 and Core42 in this supplement shall automatically expire on April 6, 2027.",
+    "url": "https://www.bis.gov/regulations/ear/740",
+    "published": "2026-07-14T00:00:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "gulf",
+    "entities": [
+      "G42"
+    ],
+    "id": "d504ebe2a5"
+  },
+  {
+    "source": "Semafor",
+    "source_type": "rss",
+    "title": "US-Gulf ties face key test over chips",
+    "summary": "US-Gulf ties face key test over chips",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQVDRic1U0ckphSVBnLTQxVU5WVUpzaWFNU3UyNUI1NlJTSm5nQ0Y0WmM4N2owTTVsZWYzN1I2cUhxMmpTQ2hFa0lfRHpqWnZrVjFjbFdSLUhsN2VkYzhJdTZ4WE9IQ0RKVlZrekFEUUtJSGlIZGZkMkFEYk45NHhYVlV0d2FFSTQ?oc=5",
+    "published": "2026-12-28T12:12:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "gulf",
+    "entities": [
+      "G42"
+    ],
+    "id": "80c47cc9f6"
+  },
+  {
+    "source": "FourWeekMBA",
+    "source_type": "rss",
+    "title": "G42 Has 99 Days to Become a US Company or Reapply for Chips",
+    "summary": "G42 Has 99 Days to Become a US Company or Reapply for Chips",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZnZnY1Z3VWM5cmlIcEc0RHRWVG4wVnlZeWoxbGlKaktSZ3E3ZmVkTHl6TUtnSzVPMHhDWFdkd1ppZlJ0b0E1aURzVTlwU3h4cWpCSFRtRUhzUlpwVTFDZU5XV1BuSVJyejlFSFB4ekJkb2RNY1ZrZWtsOEtBZWp6Y0ZLODZUWWJxbGpBT1hPc3I3UkR6WVdSY0dhX0JHZW1n?oc=5",
+    "published": "2026-12-28T13:16:54+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "gulf",
+    "entities": [
+      "G42"
+    ],
+    "id": "1d338765a5"
+  }
+]

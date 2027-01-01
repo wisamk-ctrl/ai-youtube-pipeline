@@ -1,0 +1,8 @@
+Drafted automatically 2027-01-01 07:56 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) G42's US chip approval could lapse on April 6, 2027.  ← US Bureau of Industry and Security (d504ebe2a5)
+- (2) Expiry is automatic, unless the US export bureau BIS gives notice.  ← US Bureau of Industry and Security (d504ebe2a5)
+- (3) The approval covers two UAE names: G42 and Core42.  ← US Bureau of Industry and Security (d504ebe2a5)
+- (4) It lists them as approved end users for advanced computing items.  ← US Bureau of Industry and Security (d504ebe2a5)
+- (5) FourWeekMBA's headline says G42 must become a US company or reapply.  ← FourWeekMBA (1d338765a5)
+- (6) Semafor calls chips a key test for US-Gulf ties.  ← Semafor (80c47cc9f6)
+- (7) Does your AI project have a backup compute supplier, yes or no?  ← regional line, no facts
