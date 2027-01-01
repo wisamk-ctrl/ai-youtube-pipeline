@@ -1170,6 +1170,11 @@
    "title": "Why Iran is threatening US AI infrastructure across the Middle East",
    "week": "2027-01-01-brk-iran-threatens-gulf-ai-en",
    "twin": "2027-01-01-brk-iran-threatens-gulf-ai-ar"
+  },
+  "chatgpt desktop bug sent users  code to openai servers": {
+   "at": "2027-01-01T02:48+00:00",
+   "title": "ChatGPT Desktop bug sent users’ code to OpenAI servers",
+   "skipped": true
   }
  }
 }
