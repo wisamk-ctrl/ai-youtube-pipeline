@@ -41,7 +41,7 @@ def _no_council_calls(monkeypatch, request):
     monkeypatch.setattr(council, "run", lambda *a, **k: None)
 
 
-@pytest.fixture(autouse=True)
+@_pytest.fixture(autouse=True)
 def _tests_run_as_if_on_main(monkeypatch):
     """scripts/push_main.sh reads the branch a run started on; a pull request's own test run is on one."""
     monkeypatch.delenv("GITHUB_REF_NAME", raising=False)
