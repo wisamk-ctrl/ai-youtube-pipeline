@@ -6,11 +6,23 @@
    "output": 1
   },
   "claude-opus-5-5": {
-   "calls": 1,
-   "input": 33252,
-   "output": 7812,
-   "cache_read": 33248,
+   "calls": 2,
+   "input": 66504,
+   "output": 10458,
+   "cache_read": 66496,
    "cache_write": 0
+  },
+  "claude-sonnet-5-5": {
+   "calls": 2,
+   "input": 34051,
+   "output": 8318
+  },
+  "claude-opus-5-6": {
+   "calls": 2,
+   "input": 27002,
+   "output": 8465,
+   "cache_read": 11696,
+   "cache_write": 11696
   }
  },
  "steps": {
@@ -22,13 +34,29 @@
    "cache_write": 0,
    "cost_usd": 0.0
   },
-  "script (unlabelled)": {
-   "calls": 1,
-   "input": 33252,
-   "output": 7812,
-   "cache_read": 33248,
+  "critic": {
+   "calls": 2,
+   "input": 66504,
+   "output": 10458,
+   "cache_read": 66496,
    "cache_write": 0,
-   "cost_usd": 0.1629
+   "cost_usd": 0.2225
+  },
+  "source_map": {
+   "calls": 2,
+   "input": 34051,
+   "output": 8318,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cost_usd": 0.1513
+  },
+  "second_look": {
+   "calls": 2,
+   "input": 27002,
+   "output": 8465,
+   "cache_read": 11696,
+   "cache_write": 11696,
+   "cost_usd": 0.2446
   }
  },
  "calls": [
@@ -42,14 +70,59 @@
    "cache_write_1h": 0
   },
   {
-   "step": "script (unlabelled)",
+   "step": "critic",
    "model": "claude-opus-5-5",
    "input": 4,
-   "output": 7812,
+   "output": 4709,
    "cache_read": 33248,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "critic",
+   "model": "claude-opus-5-5",
+   "input": 4,
+   "output": 5749,
+   "cache_read": 33248,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "source_map",
+   "model": "claude-sonnet-5-5",
+   "input": 18282,
+   "output": 6773,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "source_map",
+   "model": "claude-sonnet-5-5",
+   "input": 15769,
+   "output": 1545,
+   "cache_read": 0,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "second_look",
+   "model": "claude-opus-5-6",
+   "input": 1925,
+   "output": 4776,
+   "cache_read": 0,
+   "cache_write": 11696,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "second_look",
+   "model": "claude-opus-5-6",
+   "input": 1685,
+   "output": 3689,
+   "cache_read": 11696,
    "cache_write": 0,
    "cache_write_1h": 0
   }
  ],
- "cost_usd": 0.16
+ "cost_usd": 0.62
 }

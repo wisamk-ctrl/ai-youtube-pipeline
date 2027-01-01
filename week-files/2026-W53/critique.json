@@ -522,5 +522,103 @@
       }
     ],
     "stable": true
+  },
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 10,
+      "pacing": 9,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    },
+    "minimum": 9,
+    "verdict": "Clean, warm and well-structured Ammani script with real regional framing; trim the second story from the hook, stop repeating the expiry fact, and take the twin dates off the voice before recording.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story",
+        "quote": "واليوم كمان: سرقة شيفرة من جيميناي، واختبار ما حدا خبّر المستخدمين عنه"
+      },
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts",
+        "quote": "إذا المكتب ما أعلن إشي جديد، الموافقة بتخلص لحالها"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Two important numbers inside one breath, no pause",
+        "quote": "صار هاد بأربعة وعشرين وخمسة وعشرين ديسمبر"
+      },
+      {
+        "axis": "pacing",
+        "severity": "minor",
+        "rule": "Three consecutive sentences under 6 words",
+        "quote": "إذا ما تجدّدت، بتخلص. والتجديد هون بإيد واشنطن"
+      },
+      {
+        "axis": "pacing",
+        "severity": "minor",
+        "rule": "Three consecutive sentences under 6 words",
+        "quote": "«النظام هيك قال» مش جواب. البرنامج ما بيتحاسب"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "طيب، ليش خبر زي هاد بيهمّ شركة عندنا؟"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "وكتير شركات عنّا شغلها ماشي على موديل واحد"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "طيب، شو دخل شركاتنا؟"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "بعطلة عيد الميلاد",
+        "problem": "Two dates land in one breath, so the listener juggles numbers instead of hearing that the attack came over the holiday.",
+        "fix": "Replace «صار هاد بأربعة وعشرين وخمسة وعشرين ديسمبر، يعني بعطلة عيد الميلاد.» with «صار هاد بعطلة عيد الميلاد، على يومين ورا بعض.» and keep both dates on the on-screen text only."
+      },
+      {
+        "where": "الموافقة بتخلص لحالها",
+        "problem": "The listener hears the same expiry fact from the hook again and feels the story is not moving on.",
+        "fix": "Replace «وبالقاعدة ملاحظة صغيرة: إذا المكتب ما أعلن إشي جديد، الموافقة بتخلص لحالها. يعني بيكفي واشنطن تسكت، عشان تنتهي.» with «والجديد بالقاعدة إنه التجديد ما بيصير تلقائي: بدّه إعلان جديد من المكتب.»"
+      },
+      {
+        "where": "واليوم كمان: سرقة شيفرة",
+        "problem": "The cold open jumps to two more stories before the viewer has settled on the lead one.",
+        "fix": "Replace «واليوم كمان: سرقة شيفرة من جيميناي{Gemini}، واختبار ما حدا خبّر المستخدمين عنه.» with «وبالحلقة كمان، قصّتين عن بياناتك ومين شايفها.» so the hook keeps one named story."
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 10,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      },
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 9,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      }
+    ],
+    "stable": true
   }
 ]
