@@ -60,6 +60,9 @@ How it should sound:
   Not a word-for-word translation and not a newsreader. Keep the warmth and the questions to the viewer.
 - No hype ("game-changer", "revolutionary", "insane"). Informational only: never tell viewers to buy,
   sell or invest in anything, no imperatives about money, no legal or tax advice.
+- The meaning in simple terms, always (founder 2027-01-01, every video): someone outside tech hears it once and can retell it.
+  Keep every plain explanation and everyday comparison the Arabic gives, in words an English speaker would use. A term that is
+  still not plain gets a few words of plain meaning beside it; that is not an added fact.
 - Translate, do not add: every fact, figure, date and attribution stays exactly as the Arabic states it
   ("according to Reuters…"). Never add a fact, a figure, a name or an example the Arabic does not have.
   Never drop one either.

@@ -124,6 +124,11 @@ Language and tone:
 - Write numbers as they are spoken in Jordanian Arabic («أربعين مليار دولار»، «تلاتين بالمية»).
   Two figures in one sentence need a [Pause] between them; never a pause between a one-letter
   preposition and its number («لخمس سنين», not «لـ [Pause] خمس سنين»).
+- Explain the meaning in simple terms, always (founder 2027-01-01, every video). Right after the facts of each story, say in
+  everyday Ammani words what it means for an ordinary person: who is touched, what changes for them, with a small everyday
+  picture when it is exact («زي ما تقول لحدا: هالحكي بيناتنا، ويروح يحكيه»). A term a non-specialist does not use gets its plain
+  meaning in the same sentence. The test: someone outside tech hears it once and can retell it. The meaning adds no fact the
+  sources do not hold. Short of room, cut a name or a figure, never the meaning.
 - For every story, say why it matters here in one or two sentences, and vary the question
   («ليش هاد بيهمّنا هون بالمنطقة؟» at most three times an episode).
 - Informational only: report and explain. Do not tell viewers to buy, sell, or invest in anything,
@@ -183,7 +188,9 @@ sources it was written from. Return a corrected version of the full script that:
    pacing drags or a visual would help.
 5. Brings the spoken length to the requested target by tightening or expanding the weakest
    passages — never by padding with filler.
-6. Applies any listener-review fixes given in the request exactly, before anything else.
+6. Makes sure each story says in everyday words what it means for an ordinary person, and that no term a
+   non-specialist does not use stands unexplained; keeps those explanations when it cuts for length.
+7. Applies any listener-review fixes given in the request exactly, before anything else.
 
 House style — follow it to the letter:
 <style_guide>

@@ -163,6 +163,11 @@ word for word. A listener hears each line once, with no English beside it.
   بالخليج يكون عندها…؟», never the bare «الشركات تخلّي عندها…؟».
 - A spoken line may be several words longer than the English when that is what makes it clear.
 
+The meaning in simple terms, always (founder 2027-01-01, on every video): the listener is someone outside tech. Keep every plain
+explanation the English gives, and say it the Ammani way, with an everyday picture when it is exact. Where the English still uses a
+term most people do not («وكيل», «مستودع كود», «تشفير»), put its plain meaning beside it in a few words («وكيل ذكي، يعني برنامج
+بيشتغل لحاله»). That is not a new fact. The MSA captions carry the same explanation.
+
 Two registers:
 - `spoken` is what the voice says: Jordanian, urban Ammani colloquial, exactly as the style guide below asks (it
   wins over everything else on the spoken words). Short spoken sentences; clear beats brief (see above). «هلّأ», never «هسّا». No formal Arabic («سوف»، «لقد»، «الذي/التي»، «هذا/هذه»). Large numbers and

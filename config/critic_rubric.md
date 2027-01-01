@@ -44,6 +44,8 @@ Each one names a rule below; count it under that rule only if the quoted script 
 - MAJOR: a comparison with no stated reference point («أسرع بثلاثين في المئة» with no "than what").
 - MAJOR: a sentence carrying three or more figures (numbers, dates, percentages).
 - MAJOR: three or more unglossed Latin names or terms in one sentence («IAM… PrivateLink… CloudTrail»).
+- MAJOR: a story that reports its facts and never says in everyday words what they mean for an ordinary person (founder
+  2027-01-01, every video; quote the story's last factual sentence). A "why it matters" line for companies alone does not count.
 - MINOR: a sentence over 25 spoken words.
 - MAJOR: a product, company or technical name a non-specialist would not know, not in the approved list (§5), with no
   few-word explanation in the same or the next sentence (first viewers 2026-11-15: «Rubin» and «Daytona» lost them).

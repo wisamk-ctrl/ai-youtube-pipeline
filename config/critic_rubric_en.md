@@ -30,6 +30,8 @@ means **the English itself**.
 - MAJOR: a product, company or technical name a non-specialist would not know (Rubin, Daytona, NVLink, Dynamo,
   "inference", "foundation model") with no few-word explanation in the same or the next sentence. First viewers,
   2026-11-15: even a technical viewer got lost at unexplained names. Household names (OpenAI, Google, NVIDIA) need none.
+- MAJOR: a story that reports its facts and never says in everyday words what they mean for an ordinary person (founder
+  2027-01-01, every video; quote the story's last factual sentence). A "why it matters" line for companies alone does not count.
 - MINOR: a sentence over 25 words.
 - MINOR: written-English constructions that do not work aloud (long parentheticals, "the former/the latter", abbreviations like "e.g.").
 
