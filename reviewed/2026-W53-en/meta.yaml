@@ -5,3 +5,16 @@ episode_title_en: "Who Controls the AI Tools You Work With?"
 thumbnail_text_en: "The AI tools you work with: Who controls them?"
 hashtags: ["#AI", "#AIChips", "#Gulf", "#G42", "#Gemini", "#Claude", "#Anthropic", "#AINews", "#DIFC"]
 hashtag_limit: 9
+# Approved by the founder 2027-01-01; goes out with the release (scripts/release.py).
+linkedin_post_en: |-
+  US approval for the UAE's G42 to receive advanced AI chips ends automatically on 6 April 2027, unless Washington renews it.
+
+  New episode of AI This Week: what that date means for anyone relying on cloud services in our region, the new AI rules at the Dubai International Financial Centre, the theft of code from two Gemini models, Saudi Arabia's "AI First" policy, and a test Anthropic ran inside the Claude app without telling users.
+
+  The question running through the episode: who controls the tools you work with, and who can see your data?
+
+  Full episode on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.
+
+  #AI #AIChips #Gulf
