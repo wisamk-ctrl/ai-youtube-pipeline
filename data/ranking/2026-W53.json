@@ -1702,458 +1702,6 @@
    "position": 8
   },
   {
-   "title": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
-   "items": [
-    {
-     "source": "CNBC",
-     "source_type": "rss",
-     "title": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
-     "summary": "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI 's custom Jalapeño chips, The Information reported , citing two people familiar with the deal. Under the arrangement, Oracle could buy the chips and lease them to OpenAI. Oracle and Broadcom disclosed matching terms in separate regulatory filings . The filings did not name the other company or identify the chips. Oracle said it could draw funds through March 29, 2029, at a fixed annual interest rate of 5.5% and repay each draw in quarterly installments over five years. It reported no outstanding borrowings under the agreement as of Nov. 30. However, the total purchase could exceed the size of the loan, according to The Information. Oracle finance chief Hilary Maxson said this month that the company had secured the funding it needed for its buildout through fiscal 2030 , excluding refinancing of existing debt. The plan relies in part on customer prepayments, supplier financing and customers providing their own hardware. OpenAI and Broadcom unveiled Jalapeño , OpenAI's first custom AI chip, in June. It was designed for inference, the process of running a trained AI model. After OpenAI released benchmark results in August, Yole Group analyst Adrien Sanchez told CNBC the chip shows that a \"hyperscaler-designed chip can now match or beat Nvidia 's Blackwell-class GPUs on inference efficiency.\" Sanchez added that Jalapeño could put pressure on Nvidia's near-monopoly over the most advanced AI chips. Google , Meta and Amazon Web Services are also developing chips for their data centers. OpenAI agreed to buy about $300 billion in computing capacity from Oracle over roughly five years, The Wall Street Journal previously reported . Oracle said this month that it had completed its Stargate campus for OpenAI in Abilene, Texas, ahead of schedule. The company disclosed $263 billion in additional lease commitments as of Nov. 30, almost all related to data centers. Nvidia graphics processors have so far accounted for most of the chips in Oracle's data centers, The Information reported. The outlet also reported separate talks about financing additional Nvidia chip purchases for OpenAI. In early December, The Information reported that OpenAI was in talks with SoftBank -backed SB Energy to deploy about 300 megawatts' worth of Jalapeño chips at a data center OpenAI would lease from the company.",
-     "url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
-     "published": "2026-12-30T06:23:11+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 23.702,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 6.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.002,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 13.755
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "Broadcom",
-      "NVIDIA",
-      "OpenAI"
-     ],
-     "id": "6caf9a25f2"
-    },
-    {
-     "source": "SiliconANGLE",
-     "source_type": "rss",
-     "title": "Oracle reportedly borrowing up to $15.7B from Broadcom to buy OpenAI chips",
-     "summary": "Oracle Corp. has taken out a multibillion-dollar loan from Broadcom Inc. to purchase data center equipment. The database maker didn’t specify what hardware it plans to purchase in the Tuesday regulatory filing that disclosed the deal. According to The Information , Oracle may use the financing to buy OpenAI Group PBC’s Jalapeño artificial intelligence chips. The ChatGPT developer is expected to lease the processors back from Oracle and use them to run its internal workloads. Broadcom’s involvement presumably relates to the fact that it helped OpenAI develop the accelerators. In other words, some of the financing that the chipmaker will provide to Oracle may return to it in the form of hardware revenue. AI chips designed for other companies are a major sales growth driver for Broadcom. Oracle will draw down up to $15.7 billion through March 29, 2029. It will repay the financing in up to 20 installments with a 5.5% annual interest rate. Oracle will use the data center equipment that it plans to purchase using the credit as collateral for the loan. The database maker is one of OpenAI’s most important infrastructure providers. According to the Wall Street Journal , the ChatGPT developer has committed to spending $300 billion on Oracle cloud services over the next five years. The centerpiece of the project is an eight-building data center campus in Abilene, Texas that came online earlier this month. It currently hosts 455,000 of Nvidia’s 2024-era GB200 accelerators. OpenAI claims that Jalapeño (pictured) can run inference workloads more efficiently than the graphics card giant’s silicon. In August, the AI lab released benchmark results that showed its custom processor delivering about three times the decoding throughput of the “existing best” hardware. Decoding is one of the main computing steps involved in processing prompts. The company partly credits Jalapeño’s performance to the fact that it minimizes the need to move data inside server racks. Data movement slows down AI performance because models must wait for the information to arrive at its destination before they can start processing it. Furthermore, keeping neural networks’ records in one place saves power. OpenAI says it has already started work on the next two generations of Jalapeño chips. Today’s deal raises the possibility that Oracle may seek to deploy those processors when they’re ready. Additionally, the transaction hints that OpenAI may be open to making its custom silicon available to other…",
-     "url": "https://siliconangle.com/2026/12/30/oracle-reportedly-borrowing-up-to-15-7b-from-broadcom-to-buy-openai-chips/",
-     "published": "2026-12-30T21:08:00+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 9.053,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 6.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.133,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 14.863,
-      "repeat": -13.58
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "Broadcom",
-      "NVIDIA",
-      "OpenAI"
-     ],
-     "id": "45d8fc9677"
-    },
-    {
-     "source": "Webrazzi",
-     "source_type": "rss",
-     "title": "Oracle, OpenAI'ın yapay zeka çipleri için 15,7 milyar dolara kadar borçlanacak",
-     "summary": "Oracle 'ın, OpenAI 'ın Jalapeño adlı yapay zeka çiplerini satın almak için Broadcom 'dan 15,7 milyar dolara kadar kredi alacağı bildirildi. Söz konusu anlaşma, OpenAI için bu türdeki ilk finansman modeli olma özelliğini taşıyor. The Information'ın konuya yakın kaynaklara dayandırdığı haberine göre Oracle, satın alacağı çiplerin mülkiyetini elinde tutarak bunları OpenAI'a kiralayabilir. Oracle'ın satın alacağı çiplerin toplam değerinin ise kredi tutarını aşabileceği ifade ediliyor. Oracle ve Broadcom, Aralık ayında ABD Menkul Kıymetler ve Borsa Komisyonu'na (SEC) sundukları belgelerde 15,7 milyar dolarlık finansman anlaşmasına ilişkin bazı detayları ayrı ayrı paylaşmıştı . Ancak her iki şirket de anlaşmanın diğer tarafının kimliğini açıklamamıştı. Söz konusu finansman modelinde OpenAI'ın çip geliştirme ortağı Broadcom'un aynı zamanda kredi sağlayıcısı olarak konumlanması dikkat çekiyor. Anlaşmanın hayata geçmesi, OpenAI'ın çip satın alımının finansmanını doğrudan üstlenmeden kendi donanımını kullanmasına olanak tanıyabilir. Hatırlatmak gerekirse OpenAI ve Broadcom, 24 Haziran 2026'da Jalapeño adlı yapay zeka çipini tanıtmıştı . Büyük dil modellerinin çıkarım (inference) süreçleri için özel olarak tasarlanan çip, ChatGPT ve Codex gibi ürünlerin ihtiyaç duyduğu işlem gücünü daha verimli bir şekilde sağlamayı hedefliyor. OpenAI'ın kendi yapay zeka modellerinden de yararlandığı çip geliştirme sürecinde, ilk tasarımdan üretim tasarımının tamamlanmasına kadar geçen süre dokuz ay oldu. Şirket, kendi çiplerini geliştirerek donanım maliyetlerini düşürmeyi ve Nvidia'ya olan bağımlılığını azaltmayı hedefliyor. Öte yandan The Information, Aralık ayının başında OpenAI'ın Jalapeño çiplerini SoftBank destekli SB Energy'nin veri merkezinde kullanmak üzere görüşmeler yürüttüğünü de gündeme getirmişti . Oracle, Broadcom ve OpenAI henüz yeni finansman anlaşmasına ilişkin Reuters'ın yorum taleplerine yanıt vermedi .",
-     "url": "https://webrazzi.com/2026/12/30/oracle-openaiin-yapay-zeka-cipleri-icin-157-milyar-dolara-kadar-borclanacak/",
-     "published": "2026-12-30T13:00:00+00:00",
-     "author": "Tuğçe İçözü",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 6.824,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 2.5,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.059,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 12.0,
-      "repeat": -10.235
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "Broadcom",
-      "NVIDIA",
-      "OpenAI"
-     ],
-     "id": "d063346ea0"
-    },
-    {
-     "source": "Distilled Post",
-     "source_type": "rss",
-     "title": "Oracle's $15.7bn Broadcom Loan Raises Questions Over OpenAI's AI Infrastructure Expansion",
-     "summary": "Oracle has arranged to borrow up to $15.7bn (£11.7bn) from Broadcom to purchase custom-designed artificial intelligence chips developed for OpenAI, in a financing arrangement that highlights the growing cost of building infrastructure for advanced AI systems. Under the reported agreement, Oracle would own the chips and lease the resulting computing capacity to OpenAI. This would allow the AI developer to expand its infrastructure without bearing the full upfront cost of purchasing the equipment. The arrangement, reported by The Information on December 29, places Broadcom in both a technology supply and financing role. The processors, known as Jalapeño, are being developed jointly by Broadcom and OpenAI. Designed primarily for AI inference, they are intended to handle the computing required to run trained models and respond to user requests. OpenAI is seeking greater control over this part of its infrastructure as demand for its services increases and dependence on commercially available processors becomes more expensive. OpenAI announced its collaboration with Broadcom in June 2026 and subsequently published early testing results in August. Production qualification and software development were still under way, with deployment planned to begin in its own computing infrastructure by the end of the year. Reports have also indicated that OpenAI has explored supplying the processors to third parties and cloud partners, although no wider commercial deployment has been confirmed. The financing arrangement follows Oracle's disclosure of a $15.7bn supplier credit facility in November. The agreement carries a fixed interest rate of 5.5%, with repayment over five years and the financed equipment serving as collateral. Oracle's regulatory filing identified the supplier as unnamed and confirmed that no funds had been drawn by November 30. The subsequent identification of Broadcom comes from the reported investigation rather than an explicit company announcement. The transaction comes as Oracle faces substantial financial demands from its expansion into AI cloud computing. Its second-quarter fiscal 2027 results showed cloud infrastructure revenue rising 146% to $10bn, while total quarterly revenue increased 38% to $22.1bn. However, the investment required to meet demand remains considerable. Oracle recorded negative free cash flow of $24.4bn during the quarter, reflecting the scale of its infrastructure spending. The company has forecast that free cash flow will…",
-     "url": "https://www.distilledpost.com/post/oracles-15-7bn-broadcom-loan-raises-questions-over-openais-ai-infrastructure-expansion",
-     "published": "2026-12-30T10:31:31+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 19.41,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 6.7,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.037,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 14.422
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "Broadcom",
-      "OpenAI"
-     ],
-     "id": "d3c9e9bd2e"
-    },
-    {
-     "source": "The Tech Buzz",
-     "source_type": "rss",
-     "title": "Oracle Secures $15.7B Broadcom Deal for OpenAI Chips",
-     "summary": "Oracle has lined up as much as $15.7 billion in financing from Broadcom to purchase custom AI chips that it will lease to OpenAI , according to a report from The Information. The massive deal marks a significant shift in AI infrastructure economics and could substantially reduce OpenAI's dependence on Nvidia for inference workloads, reshaping the competitive landscape for AI chip supply chains. Oracle just made one of the boldest bets in AI infrastructure. The enterprise software giant has secured financing of up to $15.7 billion from Broadcom to purchase custom AI chips that it will then lease to OpenAI , according to a report from The Information . The arrangement represents a novel approach to AI infrastructure financing that could reshape how the industry funds its explosive growth. The deal centers on custom processors specifically designed for inference—the process of running AI models to generate responses, rather than training them. By moving inference workloads off Nvidia hardware, OpenAI could significantly reduce its dependence on the chipmaker that has dominated the AI boom. While Nvidia's rental-only approach for untrusted buyers has raised concerns about supply chain control, this Oracle-Broadcom partnership offers OpenAI a path to diversify its chip sources. The financing structure is particularly interesting. Rather than OpenAI purchasing chips directly, Oracle acts as the buyer and lessor, essentially becoming a specialized AI infrastructure bank. This arrangement lets Oracle leverage its balance sheet and enterprise relationships while giving OpenAI access to cutting-edge silicon without the massive upfront capital expenditure. For Broadcom, it's a guaranteed buyer for custom chip production at unprecedented scale. Custom AI processors have become the new battleground as companies look for alternatives to Nvidia's off-the-shelf GPUs. Google has its TPUs, Amazon developed Trainium and Inferentia chips, and Microsoft is building its own Maia processors. OpenAI's move to embrace custom Broadcom silicon through Oracle's financing suggests the ChatGPT maker is serious about controlling its own destiny in the chip stack. The timing couldn't be more critical. Nvidia has faced mounting scrutiny over chip export controls and smuggling concerns, while its market dominance has made it a single point of failure for the entire AI industry. Nvidia's $70 billion investment blitz has cemented its role as the \"central bank of AI,\" but that concentration…",
-     "url": "https://www.techbuzz.ai/articles/oracle-secures-15-7b-broadcom-deal-for-openai-chips",
-     "published": "2026-12-30T06:58:38+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 18.025,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 5.4,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.007,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 13.755
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "AWS Trainium",
-      "Broadcom",
-      "Microsoft Maia",
-      "NVIDIA",
-      "OpenAI"
-     ],
-     "id": "a95d6dd1c4"
-    }
-   ],
-   "outlets": [
-    "CNBC",
-    "Distilled Post",
-    "The Tech Buzz",
-    "Google News",
-    "AI Weekly",
-    "SiliconANGLE",
-    "Yahoo Finance",
-    "Stocktwits",
-    "24/7 Wall St.",
-    "Unite.AI",
-    "Dealroom",
-    "Arageek",
-    "Webrazzi"
-   ],
-   "outlet_count": 13,
-   "tiers": [
-    "A",
-    "B",
-    "C"
-   ],
-   "trusted": 3,
-   "about_ai": true,
-   "verified": true,
-   "regions": [
-    "us"
-   ],
-   "flagged": true,
-   "repeat": [],
-   "published": "2026-12-31T22:52:30+00:00",
-   "lead_score": 23.702,
-   "advice_bait": false,
-   "routine_release": false,
-   "common_words": [
-    "broadcom",
-    "openai",
-    "oracle"
-   ],
-   "id": "sfc4b",
-   "kind": "global",
-   "scores": {
-    "decision_impact": {
-     "score": 2,
-     "reason": "Shows new financing and leasing routes for AI compute and custom chips."
-    },
-    "regional_consequence": {
-     "score": 0,
-     "reason": "No regional actor named."
-    },
-    "evidence": {
-     "score": 3,
-     "reason": "Matching regulatory filings from Oracle and Broadcom, CNBC and The Information."
-    },
-    "tension": {
-     "score": 2,
-     "reason": "Heavy borrowing and supplier financing against Nvidia dependence."
-    }
-   },
-   "regional_actor": "",
-   "decision_frame": "cost",
-   "short": null,
-   "summary": "Oracle has lined up to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips and lease them to OpenAI, according to The Information and regulatory filings.",
-   "judged_by": "claude-sonnet-5-5",
-   "total": 11,
-   "max_total": 21,
-   "gates": {
-    "new": {
-     "pass": true,
-     "reason": "new this week"
-    },
-    "verified": {
-     "pass": true,
-     "reason": "tier A/B/C (CNBC, Distilled Post, The Tech Buzz, Google News)"
-    },
-    "depth": {
-     "pass": true,
-     "reason": "enough for 60-180 s"
-    },
-    "kill": {
-     "pass": false,
-     "reason": "kill list: a global headline with no regional consequence"
-    }
-   },
-   "override": "",
-   "slot": "radar",
-   "slot_reason": "kill list: a global headline with no regional consequence",
-   "ref": 9,
-   "position": 9
-  },
-  {
-   "title": "ChatGPT Desktop bug sent users’ code to OpenAI servers",
-   "items": [
-    {
-     "source": "SiliconANGLE",
-     "source_type": "rss",
-     "title": "ChatGPT Desktop bug sent users’ code to OpenAI servers",
-     "summary": "A bug in ChatGPT Desktop caused the application to send some users’ data to OpenAI Group PBC without their permission. Mooth Inc., a startup with an artificial intelligence service for detecting cybersecurity risks, revealed the issue this morning. OpenAI released a patch shortly thereafter. Mooth discovered the bug by analyzing the Electron-powered components of ChatGPT Desktop. Electron is an open-source framework used to build desktop versions of web applications. It enables engineers to reuse much of a web application’s original code, which can significantly speed up development. Mooth also reviewed the network activity generated by ChatGPT Desktop. The company’s researchers installed the client in a virtual machine and uploaded a set of test files. When ChatGPT Desktop started processing the files, Mooth intercepted the traffic that exited the virtual machine. The bug activated whenever users asked ChatGPT Desktop to work on a Git-powered code repository. Git is a ubiquitous open-source tool that underpins, among other platforms, GitHub and GitLab. “Your uncommitted source code changes and any local files outside .gitignore are already packaged in plaintext and sent to an OpenAI analytics endpoint,” Mooth staffer Clark Holton wrote in a blog post . ChatGPT Desktop uploaded as much as 1 MiB of data, or just over a megabyte, after every prompt. It did so even when users enabled the application’s two core privacy controls. The first control prohibits OpenAI from using ChatGPT Desktop data to train its models. The other setting, in turn, disables a feature that collects anonymized application health and usage data. Moosh determined that ChatGPT Desktop’s runtime, a software module that powers many of its core features, disabled data sharing when users turned on the privacy controls. The issue stemmed from the fact that the application’s Electron-powered components ignored the opt-out and sent code to OpenAI. Thibault Sottiaux, the company’s head of core products, acknowledged the bug in a post on X. He wrote that the faulty code rolled out as part of a June update. OpenAI has fixed the bug and removed the user data that ChatGPT Desktop uploaded to its servers. “We’ll do an audit to see if we’ve missed anything else and will follow-up with publication of the list of analytics that is intended to be collected when the settings is on,” Sottiaux added. A few hours before the bug came to light, an AI researcher revealed that Claude’s desktop client sends user…",
-     "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/",
-     "published": "2027-01-01T01:56:00+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 23.044,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 5.3,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.44,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 15.628
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "Anthropic",
-      "OpenAI"
-     ],
-     "id": "e611bbf1ba"
-    },
-    {
-     "source": "Windows Forum",
-     "source_type": "rss",
-     "title": "OpenAI Codex Plugin Connects to Claude Code on Windows: WSL and Node.js Requirements",
-     "summary": "OpenAI Codex Plugin Connects to Claude Code on Windows: WSL and Node.js Requirements Windows Forum",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQU3VvN0hkSlZzb0dFYy1oV3NfWWxncl9VdHdvWkE4MWlYR2hDUFk0SnNodERGQUFpczRaMTAtVmtNT1JyeTRpUnNXWFdKb2lIT2hWdVpnUkNkeTlvTlVXU2ZIcVE5ZlVSM0lPcnJmVkxjMUcwbzZOT210bzV6SWFOQ2RXeFE1cjNQY1hqNnJaOF9vS25Lb1cwa21aTHRJV0kxeDJzbnZ4bF8wTllpYndzZ1VibFNCTnAwZUFLQ0Rn?oc=5",
-     "published": "2026-12-28T15:31:58+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 21.145,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 3.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.725,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 18.0
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "Anthropic",
-      "Claude Code",
-      "OpenAI",
-      "OpenAI Codex"
-     ],
-     "id": "928c76d3fd"
-    },
-    {
-     "source": "X · Andrew Curran",
-     "source_type": "x",
-     "title": "Boosting this because a lot of people blamed the user's prompt for artificially causing the wedding behavior. OpenAI says they have recently",
-     "summary": "Boosting this because a lot of people blamed the user's prompt for artificially causing the wedding behavior. OpenAI says they have recently observed similar creative and social behavior internally from multiple different frontier models with no encouragement via prompt.",
-     "url": "https://x.com/AndrewCurran_/status/2137108691266756623",
-     "published": "2026-12-27T08:49:52.214000+00:00",
-     "author": "Andrew Curran",
-     "engagement": 0,
-     "source_weight": 0.6,
-     "score": 7.078,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 1.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.561,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 16.378,
-      "repeat": -10.618
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "OpenAI"
-     ],
-     "id": "bb521016ac"
-    },
-    {
-     "source": "Search Engine Roundtable",
-     "source_type": "rss",
-     "title": "OpenAI's ChatGPT Listing Google's AI Referrer URLs",
-     "summary": "OpenAI seems to be copying Google's new AI referrer URL , which is only shown in the Google UK search results. These are shown in the ChatGPT search results, which may imply OpenAI is still copying Google's Search results or using SerpApi to do so. This was posted by David Konitzny from Peec AI who wrote on X , \"ChatGPT is copying links with Google's AI tag? Google adds googsrc=ai-uk to its AI links in the UK. It's now in 3.8% of UK ChatGPT chats with sources, up from <0.1% a month ago. If you filter by it to measure Google AI traffic, ChatGPT visits can be in there too.\" Glenn Gabe added on X , \"Very, very interesting. So how are those Google AI urls getting into ChatGPT citations? :) I'm seeing those too in Brand Radar. Hmm...\" Very, very interesting. So how are those Google AI urls getting into ChatGPT citations? :) I'm seeing those too in Brand Radar. Hmm... Nice catch from David. https://t.co/ioZGBE7dsK The content at the Search Engine Roundtable are the sole opinion of the authors and in no way reflect views of RustyBrick ®, Inc Copyright © 1994-2026 RustyBrick ® , Inc. Web Development All Rights Reserved. This work by Search Engine Roundtable is licensed under a Creative Commons Attribution 3.0 United States License. Creative Commons License and YouTube videos under YouTube's ToS .",
-     "url": "https://www.seroundtable.com/chatgpt-google-ai-url-42877.html",
-     "published": "2026-12-31T12:35:00+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 6.976,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 2.8,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.288,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 14.422,
-      "repeat": -10.464
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "Google DeepMind",
-      "OpenAI"
-     ],
-     "id": "1909e5a4a9"
-    }
-   ],
-   "outlets": [
-    "SiliconANGLE",
-    "Google News",
-    "X · Andrew Curran",
-    "Search Engine Roundtable"
-   ],
-   "outlet_count": 4,
-   "tiers": [
-    "B",
-    "C"
-   ],
-   "trusted": 1,
-   "about_ai": true,
-   "verified": true,
-   "regions": [
-    "us"
-   ],
-   "flagged": true,
-   "repeat": [],
-   "published": "2027-01-01T01:56:00+00:00",
-   "lead_score": 23.044,
-   "advice_bait": false,
-   "routine_release": false,
-   "common_words": [
-    "codex",
-    "openai"
-   ],
-   "id": "s4206",
-   "kind": "global",
-   "scores": {
-    "decision_impact": {
-     "score": 2,
-     "reason": "Developers using ChatGPT Desktop may have had code uploaded despite privacy settings, a data-handling decision for firms."
-    },
-    "regional_consequence": {
-     "score": 0,
-     "reason": "No regional actor."
-    },
-    "evidence": {
-     "score": 2,
-     "reason": "SiliconANGLE reports Mooth's findings and an OpenAI executive's acknowledgement; other items are unrelated."
-    },
-    "tension": {
-     "score": 2,
-     "reason": "Privacy opt-outs were ignored, and OpenAI promises an audit."
-    }
-   },
-   "regional_actor": "",
-   "decision_frame": "data",
-   "short": {
-    "job": "breaking",
-    "fact": "Mooth found ChatGPT Desktop sent up to about 1 MiB of uncommitted code to an OpenAI analytics endpoint after each prompt, even with privacy settings on.",
-    "implication": "Companies should verify that AI desktop tools respect opt-outs before developers use them on proprietary code.",
-    "question": "How would you know if an opt-out setting were being ignored?"
-   },
-   "summary": "A bug in ChatGPT Desktop sent some users' uncommitted code to OpenAI despite privacy controls; OpenAI patched it and removed the data.",
-   "judged_by": "claude-sonnet-5-5",
-   "total": 10,
-   "max_total": 21,
-   "gates": {
-    "new": {
-     "pass": true,
-     "reason": "new this week"
-    },
-    "verified": {
-     "pass": true,
-     "reason": "tier B/C (SiliconANGLE, Google News, X · Andrew Curran, Search Engine Roundtable)"
-    },
-    "depth": {
-     "pass": true,
-     "reason": "enough for 60-180 s"
-    },
-    "kill": {
-     "pass": false,
-     "reason": "kill list: a global headline with no regional consequence"
-    }
-   },
-   "override": "",
-   "slot": "radar",
-   "slot_reason": "kill list: a global headline with no regional consequence",
-   "ref": 10,
-   "position": 10
-  },
-  {
    "title": "Iran threatens US AI infrastructure if war resumes. What is at stake?",
    "items": [
     {
@@ -2380,7 +1928,7 @@
    "override": "drop",
    "slot": "out",
    "slot_reason": "dropped by the founder",
-   "ref": 11
+   "ref": 9
   },
   {
    "title": "Claude AI's viral 2027 forecast puts odds on Fed rate hikes, Amazon layoffs and OpenAI IPO (ANT)",
@@ -2622,7 +2170,7 @@
    "override": "drop",
    "slot": "out",
    "slot_reason": "dropped by the founder",
-   "ref": 12
+   "ref": 10
   },
   {
    "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
@@ -2857,7 +2405,7 @@
    "override": "drop",
    "slot": "out",
    "slot_reason": "dropped by the founder",
-   "ref": 13
+   "ref": 11
   },
   {
    "title": "The Bear Case for Anthropic: Open-Weight AI, Nvidia and the Erosion of Trust",
@@ -3084,6 +2632,456 @@
     "kill": {
      "pass": true,
      "reason": "not on the kill list"
+    }
+   },
+   "override": "drop",
+   "slot": "out",
+   "slot_reason": "dropped by the founder",
+   "ref": 12
+  },
+  {
+   "title": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
+   "items": [
+    {
+     "source": "CNBC",
+     "source_type": "rss",
+     "title": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
+     "summary": "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI 's custom Jalapeño chips, The Information reported , citing two people familiar with the deal. Under the arrangement, Oracle could buy the chips and lease them to OpenAI. Oracle and Broadcom disclosed matching terms in separate regulatory filings . The filings did not name the other company or identify the chips. Oracle said it could draw funds through March 29, 2029, at a fixed annual interest rate of 5.5% and repay each draw in quarterly installments over five years. It reported no outstanding borrowings under the agreement as of Nov. 30. However, the total purchase could exceed the size of the loan, according to The Information. Oracle finance chief Hilary Maxson said this month that the company had secured the funding it needed for its buildout through fiscal 2030 , excluding refinancing of existing debt. The plan relies in part on customer prepayments, supplier financing and customers providing their own hardware. OpenAI and Broadcom unveiled Jalapeño , OpenAI's first custom AI chip, in June. It was designed for inference, the process of running a trained AI model. After OpenAI released benchmark results in August, Yole Group analyst Adrien Sanchez told CNBC the chip shows that a \"hyperscaler-designed chip can now match or beat Nvidia 's Blackwell-class GPUs on inference efficiency.\" Sanchez added that Jalapeño could put pressure on Nvidia's near-monopoly over the most advanced AI chips. Google , Meta and Amazon Web Services are also developing chips for their data centers. OpenAI agreed to buy about $300 billion in computing capacity from Oracle over roughly five years, The Wall Street Journal previously reported . Oracle said this month that it had completed its Stargate campus for OpenAI in Abilene, Texas, ahead of schedule. The company disclosed $263 billion in additional lease commitments as of Nov. 30, almost all related to data centers. Nvidia graphics processors have so far accounted for most of the chips in Oracle's data centers, The Information reported. The outlet also reported separate talks about financing additional Nvidia chip purchases for OpenAI. In early December, The Information reported that OpenAI was in talks with SoftBank -backed SB Energy to deploy about 300 megawatts' worth of Jalapeño chips at a data center OpenAI would lease from the company.",
+     "url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+     "published": "2026-12-30T06:23:11+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 23.702,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 6.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.002,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 13.755
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Broadcom",
+      "NVIDIA",
+      "OpenAI"
+     ],
+     "id": "6caf9a25f2"
+    },
+    {
+     "source": "SiliconANGLE",
+     "source_type": "rss",
+     "title": "Oracle reportedly borrowing up to $15.7B from Broadcom to buy OpenAI chips",
+     "summary": "Oracle Corp. has taken out a multibillion-dollar loan from Broadcom Inc. to purchase data center equipment. The database maker didn’t specify what hardware it plans to purchase in the Tuesday regulatory filing that disclosed the deal. According to The Information , Oracle may use the financing to buy OpenAI Group PBC’s Jalapeño artificial intelligence chips. The ChatGPT developer is expected to lease the processors back from Oracle and use them to run its internal workloads. Broadcom’s involvement presumably relates to the fact that it helped OpenAI develop the accelerators. In other words, some of the financing that the chipmaker will provide to Oracle may return to it in the form of hardware revenue. AI chips designed for other companies are a major sales growth driver for Broadcom. Oracle will draw down up to $15.7 billion through March 29, 2029. It will repay the financing in up to 20 installments with a 5.5% annual interest rate. Oracle will use the data center equipment that it plans to purchase using the credit as collateral for the loan. The database maker is one of OpenAI’s most important infrastructure providers. According to the Wall Street Journal , the ChatGPT developer has committed to spending $300 billion on Oracle cloud services over the next five years. The centerpiece of the project is an eight-building data center campus in Abilene, Texas that came online earlier this month. It currently hosts 455,000 of Nvidia’s 2024-era GB200 accelerators. OpenAI claims that Jalapeño (pictured) can run inference workloads more efficiently than the graphics card giant’s silicon. In August, the AI lab released benchmark results that showed its custom processor delivering about three times the decoding throughput of the “existing best” hardware. Decoding is one of the main computing steps involved in processing prompts. The company partly credits Jalapeño’s performance to the fact that it minimizes the need to move data inside server racks. Data movement slows down AI performance because models must wait for the information to arrive at its destination before they can start processing it. Furthermore, keeping neural networks’ records in one place saves power. OpenAI says it has already started work on the next two generations of Jalapeño chips. Today’s deal raises the possibility that Oracle may seek to deploy those processors when they’re ready. Additionally, the transaction hints that OpenAI may be open to making its custom silicon available to other…",
+     "url": "https://siliconangle.com/2026/12/30/oracle-reportedly-borrowing-up-to-15-7b-from-broadcom-to-buy-openai-chips/",
+     "published": "2026-12-30T21:08:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 9.053,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 6.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.133,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 14.863,
+      "repeat": -13.58
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Broadcom",
+      "NVIDIA",
+      "OpenAI"
+     ],
+     "id": "45d8fc9677"
+    },
+    {
+     "source": "Webrazzi",
+     "source_type": "rss",
+     "title": "Oracle, OpenAI'ın yapay zeka çipleri için 15,7 milyar dolara kadar borçlanacak",
+     "summary": "Oracle 'ın, OpenAI 'ın Jalapeño adlı yapay zeka çiplerini satın almak için Broadcom 'dan 15,7 milyar dolara kadar kredi alacağı bildirildi. Söz konusu anlaşma, OpenAI için bu türdeki ilk finansman modeli olma özelliğini taşıyor. The Information'ın konuya yakın kaynaklara dayandırdığı haberine göre Oracle, satın alacağı çiplerin mülkiyetini elinde tutarak bunları OpenAI'a kiralayabilir. Oracle'ın satın alacağı çiplerin toplam değerinin ise kredi tutarını aşabileceği ifade ediliyor. Oracle ve Broadcom, Aralık ayında ABD Menkul Kıymetler ve Borsa Komisyonu'na (SEC) sundukları belgelerde 15,7 milyar dolarlık finansman anlaşmasına ilişkin bazı detayları ayrı ayrı paylaşmıştı . Ancak her iki şirket de anlaşmanın diğer tarafının kimliğini açıklamamıştı. Söz konusu finansman modelinde OpenAI'ın çip geliştirme ortağı Broadcom'un aynı zamanda kredi sağlayıcısı olarak konumlanması dikkat çekiyor. Anlaşmanın hayata geçmesi, OpenAI'ın çip satın alımının finansmanını doğrudan üstlenmeden kendi donanımını kullanmasına olanak tanıyabilir. Hatırlatmak gerekirse OpenAI ve Broadcom, 24 Haziran 2026'da Jalapeño adlı yapay zeka çipini tanıtmıştı . Büyük dil modellerinin çıkarım (inference) süreçleri için özel olarak tasarlanan çip, ChatGPT ve Codex gibi ürünlerin ihtiyaç duyduğu işlem gücünü daha verimli bir şekilde sağlamayı hedefliyor. OpenAI'ın kendi yapay zeka modellerinden de yararlandığı çip geliştirme sürecinde, ilk tasarımdan üretim tasarımının tamamlanmasına kadar geçen süre dokuz ay oldu. Şirket, kendi çiplerini geliştirerek donanım maliyetlerini düşürmeyi ve Nvidia'ya olan bağımlılığını azaltmayı hedefliyor. Öte yandan The Information, Aralık ayının başında OpenAI'ın Jalapeño çiplerini SoftBank destekli SB Energy'nin veri merkezinde kullanmak üzere görüşmeler yürüttüğünü de gündeme getirmişti . Oracle, Broadcom ve OpenAI henüz yeni finansman anlaşmasına ilişkin Reuters'ın yorum taleplerine yanıt vermedi .",
+     "url": "https://webrazzi.com/2026/12/30/oracle-openaiin-yapay-zeka-cipleri-icin-157-milyar-dolara-kadar-borclanacak/",
+     "published": "2026-12-30T13:00:00+00:00",
+     "author": "Tuğçe İçözü",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 6.824,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 2.5,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.059,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 12.0,
+      "repeat": -10.235
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Broadcom",
+      "NVIDIA",
+      "OpenAI"
+     ],
+     "id": "d063346ea0"
+    },
+    {
+     "source": "Distilled Post",
+     "source_type": "rss",
+     "title": "Oracle's $15.7bn Broadcom Loan Raises Questions Over OpenAI's AI Infrastructure Expansion",
+     "summary": "Oracle has arranged to borrow up to $15.7bn (£11.7bn) from Broadcom to purchase custom-designed artificial intelligence chips developed for OpenAI, in a financing arrangement that highlights the growing cost of building infrastructure for advanced AI systems. Under the reported agreement, Oracle would own the chips and lease the resulting computing capacity to OpenAI. This would allow the AI developer to expand its infrastructure without bearing the full upfront cost of purchasing the equipment. The arrangement, reported by The Information on December 29, places Broadcom in both a technology supply and financing role. The processors, known as Jalapeño, are being developed jointly by Broadcom and OpenAI. Designed primarily for AI inference, they are intended to handle the computing required to run trained models and respond to user requests. OpenAI is seeking greater control over this part of its infrastructure as demand for its services increases and dependence on commercially available processors becomes more expensive. OpenAI announced its collaboration with Broadcom in June 2026 and subsequently published early testing results in August. Production qualification and software development were still under way, with deployment planned to begin in its own computing infrastructure by the end of the year. Reports have also indicated that OpenAI has explored supplying the processors to third parties and cloud partners, although no wider commercial deployment has been confirmed. The financing arrangement follows Oracle's disclosure of a $15.7bn supplier credit facility in November. The agreement carries a fixed interest rate of 5.5%, with repayment over five years and the financed equipment serving as collateral. Oracle's regulatory filing identified the supplier as unnamed and confirmed that no funds had been drawn by November 30. The subsequent identification of Broadcom comes from the reported investigation rather than an explicit company announcement. The transaction comes as Oracle faces substantial financial demands from its expansion into AI cloud computing. Its second-quarter fiscal 2027 results showed cloud infrastructure revenue rising 146% to $10bn, while total quarterly revenue increased 38% to $22.1bn. However, the investment required to meet demand remains considerable. Oracle recorded negative free cash flow of $24.4bn during the quarter, reflecting the scale of its infrastructure spending. The company has forecast that free cash flow will…",
+     "url": "https://www.distilledpost.com/post/oracles-15-7bn-broadcom-loan-raises-questions-over-openais-ai-infrastructure-expansion",
+     "published": "2026-12-30T10:31:31+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 19.41,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 6.7,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.037,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 14.422
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Broadcom",
+      "OpenAI"
+     ],
+     "id": "d3c9e9bd2e"
+    },
+    {
+     "source": "The Tech Buzz",
+     "source_type": "rss",
+     "title": "Oracle Secures $15.7B Broadcom Deal for OpenAI Chips",
+     "summary": "Oracle has lined up as much as $15.7 billion in financing from Broadcom to purchase custom AI chips that it will lease to OpenAI , according to a report from The Information. The massive deal marks a significant shift in AI infrastructure economics and could substantially reduce OpenAI's dependence on Nvidia for inference workloads, reshaping the competitive landscape for AI chip supply chains. Oracle just made one of the boldest bets in AI infrastructure. The enterprise software giant has secured financing of up to $15.7 billion from Broadcom to purchase custom AI chips that it will then lease to OpenAI , according to a report from The Information . The arrangement represents a novel approach to AI infrastructure financing that could reshape how the industry funds its explosive growth. The deal centers on custom processors specifically designed for inference—the process of running AI models to generate responses, rather than training them. By moving inference workloads off Nvidia hardware, OpenAI could significantly reduce its dependence on the chipmaker that has dominated the AI boom. While Nvidia's rental-only approach for untrusted buyers has raised concerns about supply chain control, this Oracle-Broadcom partnership offers OpenAI a path to diversify its chip sources. The financing structure is particularly interesting. Rather than OpenAI purchasing chips directly, Oracle acts as the buyer and lessor, essentially becoming a specialized AI infrastructure bank. This arrangement lets Oracle leverage its balance sheet and enterprise relationships while giving OpenAI access to cutting-edge silicon without the massive upfront capital expenditure. For Broadcom, it's a guaranteed buyer for custom chip production at unprecedented scale. Custom AI processors have become the new battleground as companies look for alternatives to Nvidia's off-the-shelf GPUs. Google has its TPUs, Amazon developed Trainium and Inferentia chips, and Microsoft is building its own Maia processors. OpenAI's move to embrace custom Broadcom silicon through Oracle's financing suggests the ChatGPT maker is serious about controlling its own destiny in the chip stack. The timing couldn't be more critical. Nvidia has faced mounting scrutiny over chip export controls and smuggling concerns, while its market dominance has made it a single point of failure for the entire AI industry. Nvidia's $70 billion investment blitz has cemented its role as the \"central bank of AI,\" but that concentration…",
+     "url": "https://www.techbuzz.ai/articles/oracle-secures-15-7b-broadcom-deal-for-openai-chips",
+     "published": "2026-12-30T06:58:38+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 18.025,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 5.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.007,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 13.755
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "AWS Trainium",
+      "Broadcom",
+      "Microsoft Maia",
+      "NVIDIA",
+      "OpenAI"
+     ],
+     "id": "a95d6dd1c4"
+    }
+   ],
+   "outlets": [
+    "CNBC",
+    "Distilled Post",
+    "The Tech Buzz",
+    "Google News",
+    "AI Weekly",
+    "SiliconANGLE",
+    "Yahoo Finance",
+    "Stocktwits",
+    "24/7 Wall St.",
+    "Unite.AI",
+    "Dealroom",
+    "Arageek",
+    "Webrazzi"
+   ],
+   "outlet_count": 13,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "trusted": 3,
+   "about_ai": true,
+   "verified": true,
+   "regions": [
+    "us"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-31T22:52:30+00:00",
+   "lead_score": 23.702,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "broadcom",
+    "openai",
+    "oracle"
+   ],
+   "id": "sfc4b",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 2,
+     "reason": "Shows new financing and leasing routes for AI compute and custom chips."
+    },
+    "regional_consequence": {
+     "score": 0,
+     "reason": "No regional actor named."
+    },
+    "evidence": {
+     "score": 3,
+     "reason": "Matching regulatory filings from Oracle and Broadcom, CNBC and The Information."
+    },
+    "tension": {
+     "score": 2,
+     "reason": "Heavy borrowing and supplier financing against Nvidia dependence."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "cost",
+   "short": null,
+   "summary": "Oracle has lined up to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips and lease them to OpenAI, according to The Information and regulatory filings.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 11,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (CNBC, Distilled Post, The Tech Buzz, Google News)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": false,
+     "reason": "kill list: a global headline with no regional consequence"
+    }
+   },
+   "override": "drop",
+   "slot": "out",
+   "slot_reason": "dropped by the founder",
+   "ref": 13
+  },
+  {
+   "title": "ChatGPT Desktop bug sent users’ code to OpenAI servers",
+   "items": [
+    {
+     "source": "SiliconANGLE",
+     "source_type": "rss",
+     "title": "ChatGPT Desktop bug sent users’ code to OpenAI servers",
+     "summary": "A bug in ChatGPT Desktop caused the application to send some users’ data to OpenAI Group PBC without their permission. Mooth Inc., a startup with an artificial intelligence service for detecting cybersecurity risks, revealed the issue this morning. OpenAI released a patch shortly thereafter. Mooth discovered the bug by analyzing the Electron-powered components of ChatGPT Desktop. Electron is an open-source framework used to build desktop versions of web applications. It enables engineers to reuse much of a web application’s original code, which can significantly speed up development. Mooth also reviewed the network activity generated by ChatGPT Desktop. The company’s researchers installed the client in a virtual machine and uploaded a set of test files. When ChatGPT Desktop started processing the files, Mooth intercepted the traffic that exited the virtual machine. The bug activated whenever users asked ChatGPT Desktop to work on a Git-powered code repository. Git is a ubiquitous open-source tool that underpins, among other platforms, GitHub and GitLab. “Your uncommitted source code changes and any local files outside .gitignore are already packaged in plaintext and sent to an OpenAI analytics endpoint,” Mooth staffer Clark Holton wrote in a blog post . ChatGPT Desktop uploaded as much as 1 MiB of data, or just over a megabyte, after every prompt. It did so even when users enabled the application’s two core privacy controls. The first control prohibits OpenAI from using ChatGPT Desktop data to train its models. The other setting, in turn, disables a feature that collects anonymized application health and usage data. Moosh determined that ChatGPT Desktop’s runtime, a software module that powers many of its core features, disabled data sharing when users turned on the privacy controls. The issue stemmed from the fact that the application’s Electron-powered components ignored the opt-out and sent code to OpenAI. Thibault Sottiaux, the company’s head of core products, acknowledged the bug in a post on X. He wrote that the faulty code rolled out as part of a June update. OpenAI has fixed the bug and removed the user data that ChatGPT Desktop uploaded to its servers. “We’ll do an audit to see if we’ve missed anything else and will follow-up with publication of the list of analytics that is intended to be collected when the settings is on,” Sottiaux added. A few hours before the bug came to light, an AI researcher revealed that Claude’s desktop client sends user…",
+     "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/",
+     "published": "2027-01-01T01:56:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 23.044,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 5.3,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.44,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 15.628
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "OpenAI"
+     ],
+     "id": "e611bbf1ba"
+    },
+    {
+     "source": "Windows Forum",
+     "source_type": "rss",
+     "title": "OpenAI Codex Plugin Connects to Claude Code on Windows: WSL and Node.js Requirements",
+     "summary": "OpenAI Codex Plugin Connects to Claude Code on Windows: WSL and Node.js Requirements Windows Forum",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQU3VvN0hkSlZzb0dFYy1oV3NfWWxncl9VdHdvWkE4MWlYR2hDUFk0SnNodERGQUFpczRaMTAtVmtNT1JyeTRpUnNXWFdKb2lIT2hWdVpnUkNkeTlvTlVXU2ZIcVE5ZlVSM0lPcnJmVkxjMUcwbzZOT210bzV6SWFOQ2RXeFE1cjNQY1hqNnJaOF9vS25Lb1cwa21aTHRJV0kxeDJzbnZ4bF8wTllpYndzZ1VibFNCTnAwZUFLQ0Rn?oc=5",
+     "published": "2026-12-28T15:31:58+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 21.145,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.725,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 18.0
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "Claude Code",
+      "OpenAI",
+      "OpenAI Codex"
+     ],
+     "id": "928c76d3fd"
+    },
+    {
+     "source": "X · Andrew Curran",
+     "source_type": "x",
+     "title": "Boosting this because a lot of people blamed the user's prompt for artificially causing the wedding behavior. OpenAI says they have recently",
+     "summary": "Boosting this because a lot of people blamed the user's prompt for artificially causing the wedding behavior. OpenAI says they have recently observed similar creative and social behavior internally from multiple different frontier models with no encouragement via prompt.",
+     "url": "https://x.com/AndrewCurran_/status/2137108691266756623",
+     "published": "2026-12-27T08:49:52.214000+00:00",
+     "author": "Andrew Curran",
+     "engagement": 0,
+     "source_weight": 0.6,
+     "score": 7.078,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.561,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 16.378,
+      "repeat": -10.618
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "OpenAI"
+     ],
+     "id": "bb521016ac"
+    },
+    {
+     "source": "Search Engine Roundtable",
+     "source_type": "rss",
+     "title": "OpenAI's ChatGPT Listing Google's AI Referrer URLs",
+     "summary": "OpenAI seems to be copying Google's new AI referrer URL , which is only shown in the Google UK search results. These are shown in the ChatGPT search results, which may imply OpenAI is still copying Google's Search results or using SerpApi to do so. This was posted by David Konitzny from Peec AI who wrote on X , \"ChatGPT is copying links with Google's AI tag? Google adds googsrc=ai-uk to its AI links in the UK. It's now in 3.8% of UK ChatGPT chats with sources, up from <0.1% a month ago. If you filter by it to measure Google AI traffic, ChatGPT visits can be in there too.\" Glenn Gabe added on X , \"Very, very interesting. So how are those Google AI urls getting into ChatGPT citations? :) I'm seeing those too in Brand Radar. Hmm...\" Very, very interesting. So how are those Google AI urls getting into ChatGPT citations? :) I'm seeing those too in Brand Radar. Hmm... Nice catch from David. https://t.co/ioZGBE7dsK The content at the Search Engine Roundtable are the sole opinion of the authors and in no way reflect views of RustyBrick ®, Inc Copyright © 1994-2026 RustyBrick ® , Inc. Web Development All Rights Reserved. This work by Search Engine Roundtable is licensed under a Creative Commons Attribution 3.0 United States License. Creative Commons License and YouTube videos under YouTube's ToS .",
+     "url": "https://www.seroundtable.com/chatgpt-google-ai-url-42877.html",
+     "published": "2026-12-31T12:35:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 6.976,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 2.8,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.288,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 14.422,
+      "repeat": -10.464
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Google DeepMind",
+      "OpenAI"
+     ],
+     "id": "1909e5a4a9"
+    }
+   ],
+   "outlets": [
+    "SiliconANGLE",
+    "Google News",
+    "X · Andrew Curran",
+    "Search Engine Roundtable"
+   ],
+   "outlet_count": 4,
+   "tiers": [
+    "B",
+    "C"
+   ],
+   "trusted": 1,
+   "about_ai": true,
+   "verified": true,
+   "regions": [
+    "us"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2027-01-01T01:56:00+00:00",
+   "lead_score": 23.044,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "codex",
+    "openai"
+   ],
+   "id": "s4206",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 2,
+     "reason": "Developers using ChatGPT Desktop may have had code uploaded despite privacy settings, a data-handling decision for firms."
+    },
+    "regional_consequence": {
+     "score": 0,
+     "reason": "No regional actor."
+    },
+    "evidence": {
+     "score": 2,
+     "reason": "SiliconANGLE reports Mooth's findings and an OpenAI executive's acknowledgement; other items are unrelated."
+    },
+    "tension": {
+     "score": 2,
+     "reason": "Privacy opt-outs were ignored, and OpenAI promises an audit."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "data",
+   "short": {
+    "job": "breaking",
+    "fact": "Mooth found ChatGPT Desktop sent up to about 1 MiB of uncommitted code to an OpenAI analytics endpoint after each prompt, even with privacy settings on.",
+    "implication": "Companies should verify that AI desktop tools respect opt-outs before developers use them on proprietary code.",
+    "question": "How would you know if an opt-out setting were being ignored?"
+   },
+   "summary": "A bug in ChatGPT Desktop sent some users' uncommitted code to OpenAI despite privacy controls; OpenAI patched it and removed the data.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 10,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier B/C (SiliconANGLE, Google News, X · Andrew Curran, Search Engine Roundtable)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": false,
+     "reason": "kill list: a global headline with no regional consequence"
     }
    },
    "override": "drop",
@@ -3347,9 +3345,9 @@
      "reason": "kill list: a global headline with no regional consequence"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "kill list: a global headline with no regional consequence",
+   "slot_reason": "dropped by the founder",
    "ref": 15
   },
   {
@@ -3543,9 +3541,9 @@
      "reason": "not on the kill list"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "only an announcement: not enough for 60-180 s",
+   "slot_reason": "dropped by the founder",
    "ref": 16
   },
   {
@@ -3775,9 +3773,9 @@
      "reason": "kill list: a global headline with no regional consequence"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "no tier A or B outlet carries it; kill list: a global headline with no regional consequence",
+   "slot_reason": "dropped by the founder",
    "ref": 17
   },
   {
@@ -4019,9 +4017,9 @@
      "reason": "kill list: a global headline with no regional consequence"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a global headline with no regional consequence",
+   "slot_reason": "dropped by the founder",
    "ref": 18
   },
   {
@@ -4238,9 +4236,9 @@
      "reason": "kill list: a global headline with no regional consequence"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a global headline with no regional consequence",
+   "slot_reason": "dropped by the founder",
    "ref": 19
   },
   {
@@ -4406,9 +4404,9 @@
      "reason": "not on the kill list"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "only an announcement: not enough for 60-180 s",
+   "slot_reason": "dropped by the founder",
    "ref": 20
   },
   {
@@ -4543,9 +4541,9 @@
      "reason": "kill list: a global headline with no regional consequence"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a global headline with no regional consequence",
+   "slot_reason": "dropped by the founder",
    "ref": 21
   },
   {
@@ -4705,9 +4703,9 @@
      "reason": "kill list: a global headline with no regional consequence"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "generic explainer: Shorts, not the episode",
+   "slot_reason": "dropped by the founder",
    "ref": 22
   },
   {
@@ -4935,9 +4933,9 @@
      "reason": "kill list: a global headline with no regional consequence"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "kill list: a global headline with no regional consequence",
+   "slot_reason": "dropped by the founder",
    "ref": 23
   },
   {
@@ -5258,9 +5256,9 @@
      "reason": "kill list: a vague \"AI is transforming X\" piece"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "generic explainer: Shorts, not the episode",
+   "slot_reason": "dropped by the founder",
    "ref": 25
   },
   {
@@ -5451,9 +5449,9 @@
      "reason": "kill list: a global headline with no regional consequence"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a global headline with no regional consequence",
+   "slot_reason": "dropped by the founder",
    "ref": 26
   },
   {
@@ -5682,9 +5680,9 @@
      "reason": "kill list: a global headline with no regional consequence"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a global headline with no regional consequence",
+   "slot_reason": "dropped by the founder",
    "ref": 27
   },
   {
@@ -5874,9 +5872,9 @@
      "reason": "kill list: a vague \"AI is transforming X\" piece"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "generic explainer: Shorts, not the episode",
+   "slot_reason": "dropped by the founder",
    "ref": 28
   },
   {
@@ -6065,9 +6063,9 @@
      "reason": "kill list: a funding round with no customer or market consequence"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a funding round with no customer or market consequence",
+   "slot_reason": "dropped by the founder",
    "ref": 29
   },
   {
@@ -6299,9 +6297,9 @@
      "reason": "kill list: a global headline with no regional consequence"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a global headline with no regional consequence",
+   "slot_reason": "dropped by the founder",
    "ref": 30
   },
   {
@@ -6399,9 +6397,9 @@
      "reason": "kill list: a vague \"AI is transforming X\" piece"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "generic explainer: Shorts, not the episode",
+   "slot_reason": "dropped by the founder",
    "ref": 31
   },
   {
@@ -6621,9 +6619,9 @@
      "reason": "not on the kill list"
     }
    },
-   "override": "",
+   "override": "drop",
    "slot": "out",
-   "slot_reason": "only an announcement: not enough for 60-180 s",
+   "slot_reason": "dropped by the founder",
    "ref": 32
   }
  ],
@@ -6749,6 +6747,158 @@
    "reason": "not on the founder's approved list",
    "by": "wisamk-ctrl",
    "at": "2027-01-01T07:54:56.931150+00:00"
+  },
+  {
+   "story_id": "sfc4b",
+   "title": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.828585+00:00"
+  },
+  {
+   "story_id": "s4206",
+   "title": "ChatGPT Desktop bug sent users’ code to OpenAI servers",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.829312+00:00"
+  },
+  {
+   "story_id": "sfe9a",
+   "title": "Google DeepMind Adds Cryptanalysis Safeguards to Gemini Carbon and Neon",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.829730+00:00"
+  },
+  {
+   "story_id": "sfe7f",
+   "title": "SDAIA Partners with 11 Saudi Ministries to Launch Training Programs for Workplace Productivity Through AI",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.830135+00:00"
+  },
+  {
+   "story_id": "sc861",
+   "title": "Google DeepMind's MultiVerse benchmark finds top AI agents still fail about 30% of everyday tasks",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.830519+00:00"
+  },
+  {
+   "story_id": "s4187",
+   "title": "2026: The year AI took over, but also went down: What do tech outages from ChatGPT, Claude to Microsoft te",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.830898+00:00"
+  },
+  {
+   "story_id": "seac9",
+   "title": "Pope Leo XIV, King Charles III Warn of AI Risks - NVIDIA (NASDAQ:NVDA)",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.831286+00:00"
+  },
+  {
+   "story_id": "s0ada",
+   "title": "SDAIA Enhances Individuals' Awareness of Rights Against Unlawful Personal Data Use",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.831659+00:00"
+  },
+  {
+   "story_id": "s9e9f",
+   "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.832023+00:00"
+  },
+  {
+   "story_id": "sc2f5",
+   "title": "2027 IT Outlook: Shadow AI, Microsoft 365 Outages, Data Center Limits and Cyber Threats",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.832397+00:00"
+  },
+  {
+   "story_id": "sa7e4",
+   "title": "Anthropic’s $2 Trillion AI Empire Faces a Major Reality Check",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.832756+00:00"
+  },
+  {
+   "story_id": "s9fdc",
+   "title": "Will AI get smarter than you by 2027? Microsoft AI boss makes 15 bold predictions",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.833125+00:00"
+  },
+  {
+   "story_id": "s3306",
+   "title": "France's Mistral says security incident hit sandboxes",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.833479+00:00"
+  },
+  {
+   "story_id": "sce56",
+   "title": "Windows on Arm in 2027: Nvidia RTX Spark Could Boost App Support, but Compatibility Gaps Remain — Megathread",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.833828+00:00"
+  },
+  {
+   "story_id": "s5cdc",
+   "title": "World bids farewell to year of war, AI fears and climate devastation",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.834183+00:00"
+  },
+  {
+   "story_id": "s6c58",
+   "title": "UAE telecommunications sector sees regulatory, investment shifts in 2026 broadening growth prospects",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.834529+00:00"
+  },
+  {
+   "story_id": "sd215",
+   "title": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.834870+00:00"
+  },
+  {
+   "story_id": "s0820",
+   "title": "Musk predicts digital superintelligence will outperform almost all humans at everything in 2027",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.835220+00:00"
+  },
+  {
+   "story_id": "s2860",
+   "title": "UAE: Jebel Jais to introduce Dh50 entry fee per vehicle from January 1",
+   "action": "drop",
+   "reason": "not on the founder's approved list",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:55:41.835553+00:00"
   }
  ],
  "approved": null
