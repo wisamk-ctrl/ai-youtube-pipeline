@@ -1,0 +1,15 @@
+Arabic twin of 2027-01-01-brk-iran-threatens-gulf-ai-en, translated automatically 2027-01-01 00:59 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) إيران بتهدد مواقع لشركة غوغل{Google} وشركة مايكروسوفت{Microsoft} هون بالخليج.
+  EN: Iran threatens Google and Microsoft sites in the Gulf.  ← The Business Standard (c684068b0b)
+- (2) وبتحذّر إنه إذا أمريكا رجعت للعمل العسكري، ممكن يجي الرد بضربات انتقامية.
+  EN: It warns renewed US military action could trigger retaliatory strikes.  ← The Business Standard (c684068b0b)
+- (3) وحسب قناة الجزيرة، شركة الذكاء الاصطناعي الإماراتية جي فورتي تو{G42} كمان هدف محتمل.
+  EN: Al Jazeera says Emirati AI company G42 is also a potential target.  ← The Business Standard (c684068b0b)
+- (4) والناطق باسم الحرس الثوري الإيراني حذّر إنه إيران رح تحوّل مواقع الذكاء الاصطناعي الأمريكية «لرماد».
+  EN: An IRGC spokesman warned Iran would turn US AI assets "into ashes."  ← The Business Standard (c684068b0b)
+- (5) وبشهر آذار 2026، مسيّرات إيرانية ضربت مراكز بيانات بالإمارات تابعة لشركة أمازون ويب سيرفيسز{AWS}.
+  EN: In March 2026, Iranian drones struck AWS data centres in the UAE.  ← The Business Standard (c684068b0b)
+- (6) ولنُص أيلول، أمازون ويب سيرفيسز نفسها قالت إنها لسّا مش قادرة ترجّع جزء من البيانات هناك.
+  EN: By mid-September, AWS reported it still couldn't restore some data there.  ← The Business Standard (c684068b0b)
+- (7) طيب، بعد هالخبر، وين بتحفظ شركتك بياناتها الحساسة: عالكلاود، ولا على سيرفرات جوّا الشركة؟
+  EN: Cloud or on-premises: where would your company keep its critical data?  ← regional line, no facts

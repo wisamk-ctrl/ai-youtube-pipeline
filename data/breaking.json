@@ -1158,6 +1158,18 @@
    "title": "Broadcom backs Oracle's purchase of OpenAI's Jalapeño chips with up to $16 billion",
    "week": "2026-12-31-brk-oracle-openai-jalapeno-chips-en",
    "twin": "2026-12-31-brk-oracle-openai-jalapeno-chips-ar"
+  },
+  "sharepoint outages due to possible cyber attack trigger enhanced monitoring acro": {
+   "at": "2027-01-01T00:59+00:00",
+   "title": "SharePoint outages due to possible cyber attack trigger enhanced monitoring across Montana",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "why iran is threatening us ai infrastructure across the middle east": {
+   "at": "2027-01-01T00:59+00:00",
+   "title": "Why Iran is threatening US AI infrastructure across the Middle East",
+   "week": "2027-01-01-brk-iran-threatens-gulf-ai-en",
+   "twin": "2027-01-01-brk-iran-threatens-gulf-ai-ar"
   }
  }
 }

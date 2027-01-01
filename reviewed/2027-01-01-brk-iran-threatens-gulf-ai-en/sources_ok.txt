@@ -1,0 +1,8 @@
+Drafted automatically 2027-01-01 00:59 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Iran threatens Google and Microsoft sites in the Gulf.  ← The Business Standard (c684068b0b)
+- (2) It warns renewed US military action could trigger retaliatory strikes.  ← The Business Standard (c684068b0b)
+- (3) Al Jazeera says Emirati AI company G42 is also a potential target.  ← The Business Standard (c684068b0b)
+- (4) An IRGC spokesman warned Iran would turn US AI assets "into ashes."  ← The Business Standard (c684068b0b)
+- (5) In March 2026, Iranian drones struck AWS data centres in the UAE.  ← The Business Standard (c684068b0b)
+- (6) By mid-September, AWS reported it still couldn't restore some data there.  ← The Business Standard (c684068b0b)
+- (7) Cloud or on-premises: where would your company keep its critical data?  ← regional line, no facts
