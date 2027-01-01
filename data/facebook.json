@@ -99,8 +99,10 @@
   "url": "https://www.facebook.com/1173706298773955"
  },
  "story:2027-01-01-brk-iran-threatens-gulf-ai-en#1": {
-  "status": "sending",
+  "status": "posted",
   "attempts": 1,
-  "at": "2027-01-01T16:52:16Z"
+  "at": "2027-01-01T16:52:16Z",
+  "ref": "1703038634704809",
+  "url": "https://www.facebook.com/1703038634704809"
  }
 }
