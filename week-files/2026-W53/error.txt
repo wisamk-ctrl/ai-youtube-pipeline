@@ -1,0 +1,62 @@
+Traceback (most recent call last):
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/run_pipeline.py", line 1281, in _entry
+    main()
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/run_pipeline.py", line 1201, in main
+    phase_score(cfg, out)
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/run_pipeline.py", line 272, in phase_score
+    result = ScriptEngine(cfg).score(plan, script, items, rounds, week=out.name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/scripting/script_engine.py", line 364, in score
+    c, rec = self.critique(script)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/scripting/script_engine.py", line 335, in critique
+    c, samples, stable = critic_mod.consensus(script, self.style_guide, self.rubric, ccfg,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/scripting/critic.py", line 182, in consensus
+    samples = _samples(script, kw, max(1, n), model, client)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/scripting/critic.py", line 170, in _samples
+    raise r
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/batching.py", line 236, in staggered
+    res[cid] = f.result()
+               ^^^^^^^^^^
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/batching.py", line 222, in go
+    return s.get_final_message()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/ai-youtube-pipeline/ai-youtube-pipeline/pipeline/budget.py", line 297, in get_final_message
+    msg = self._s.get_final_message(*a, **k)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/anthropic/lib/streaming/_messages.py", line 100, in get_final_message
+    self.until_done()
+  File "/opt/venv/lib/python3.12/site-packages/anthropic/lib/streaming/_messages.py", line 127, in until_done
+    consume_sync_iterator(self)
+  File "/opt/venv/lib/python3.12/site-packages/anthropic/_utils/_streams.py", line 6, in consume_sync_iterator
+    for _ in iterator:
+             ^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/anthropic/lib/streaming/_messages.py", line 74, in __iter__
+    for item in self._iterator:
+                ^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/anthropic/lib/streaming/_messages.py", line 144, in __stream__
+    self.__final_message_snapshot = accumulate_event(
+                                    ^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/anthropic/lib/streaming/_messages.py", line 536, in accumulate_event
+    content_block.parsed_output = parse_text(content_block.text, output_format)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/anthropic/lib/_parse/_response.py", line 19, in parse_text
+    return adapted_type.validate_json(text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/pydantic/type_adapter.py", line 466, in validate_json
+    return self.validator.validate_json(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for Critique
+worst_three
+  List should have at most 3 items after validation, not 4 [type=too_long, input_value=[{'where': 'واليوم ...ree sentences with «'}], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/too_long
