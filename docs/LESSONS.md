@@ -2701,3 +2701,12 @@ does not see an article's date.
   Reuters had reported on 23 December that it was weighing rare-earth curbs (from sources, no official decision).
 - **Fix:** the lines rewritten as who does what; the rule with these examples is in `config/style_guide.md` §pronunciation and wording.
 - **Lesson:** "it has not said yet" is a claim too. Search for it on the day, as for any figure, and say what is reported and what is official.
+
+## 2027-01-01: a small step in the glow that more samples did not remove
+- **What happened:** the first motion test of `ai-model-lattice` (55 small lamps that change brightness on a turning sphere) took a small step at frames 190, 278
+  and 300, about 1.5 times the change between their neighbours. It looked like preview noise, but it was the same at 64 and at 256 samples.
+- **Cause:** Cycles' light tree puts lamps in groups. As their levels and places change it groups them differently from one frame to the next, and the soft glow
+  shifts with it.
+- **Fix:** `use_light_tree = False` with `sample_clamp_direct = 400`. With the clamp at 8 the metal went flat. It was also faster: 132 s a 1080p frame, not 173 s.
+- **Lesson:** in a scene with many small changing lamps, switch the light tree off from the start. Before calling a flagged frame noise, render it and its
+  neighbours again at final quality: these steps stayed, while two glints that blinked in the same clip's 16-sample preview were steady.

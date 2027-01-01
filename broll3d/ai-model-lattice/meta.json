@@ -1,0 +1,34 @@
+{
+  "slug": "ai-model-lattice",
+  "key": "AI model as a sphere of connected nodes",
+  "says": "Think of an AI model as layers of connected points, with a signal passing through them.",
+  "topics": [
+    "how AI models work",
+    "neural networks",
+    "layers and connections in a model",
+    "training and running AI models",
+    "new AI model releases"
+  ],
+  "avoid": "A named model or company shown as if this were its product; a line that calls this a real computer, chip or server (it is a hand-built object with lamps); a line about a brain or a person thinking; a line about a fault, a power cut or something switching off; a count of parameters, layers or nodes.",
+  "also": [
+    "glowing sphere of connections, AI model",
+    "neural network animation, glowing nodes",
+    "neural network animation",
+    "artificial intelligence model, neural animation",
+    "abstract network of glowing nodes, animation"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 132,
+  "sec_per_frame_1080_note": "Full frame with the final settings (light tree off), 64 samples, --threads 4, 2027-01-01. It was 173 s with the light tree on.",
+  "version": 1,
+  "colours": [
+    "blackened steel",
+    "dark aged copper",
+    "warm filament white to amber",
+    "gold (one joint only)",
+    "blue-black soft background"
+  ]
+}
