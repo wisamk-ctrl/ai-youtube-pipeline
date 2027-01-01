@@ -156,5 +156,181 @@
       }
     ],
     "stable": true
+  },
+  {
+    "scores": {
+      "hook": 9,
+      "clarity": 9,
+      "pacing": 8,
+      "flow": 10,
+      "arabic": 10,
+      "value": 7
+    },
+    "minimum": 7,
+    "verdict": "Clear and warm, but strip the imperatives, add pauses in the long runs, and give the SpaceX and cyber stories a plain-people meaning before we record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook before the greeting exceeds 45 spoken words",
+        "quote": "شركة جي فورتي تو{G42} بالإمارات معها موافقة أمريكية"
+      },
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts",
+        "quote": "الموافقة بتنتهي لحالها بستة أبريل 2027"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Story never says what it means for an ordinary person",
+        "quote": "وشروط أنثروبيك بتمنعها"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Story never says what it means for an ordinary person",
+        "quote": "هاي محاولات، مش اختراقات ناجحة"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "فكّر فيها زي إقامة إلها تاريخ"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "يعني إنت قدّمت على قرض، وعبّيت معلوماتك"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "غوغل{Google} أكّدت إنه في مهاجم أخد نسخة"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "مجلس الأمن السيبراني طلب من قطاعات الطاقة"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "نيويورك تايمز{The New York Times} بتقول إنه مهندسين"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "إذا عندك برنامج كلود على الكمبيوتر"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "الكلام الجاي رأيي الشخصي، مش خبر"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Harakat in the spoken text",
+        "quote": "على قائمة الموافَق عليهم"
+      },
+      {
+        "axis": "arabic",
+        "severity": "minor",
+        "rule": "Person on first mention without title",
+        "quote": "خلاف بين أنثروبيك{Anthropic} وإيلون ماسك{Elon Musk}"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "اسأل مين بيقدر يوقّفه عنك، ومين شايف بياناتك"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "أول خطوة سهلة: اعمل قائمة بالأنظمة"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "جرّبها على شغلك إنت، وبالعربي، قبل ما تقرّر"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "اسأل فريقك: أي ملفات بتقدر أدواتنا تفتحها"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "ممكن حدا تاني يوقّفها. فخلّي عندك بديل"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "إنت كمان بتأمّنها على بياناتك. فاسأل شو بتجمع"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Segment with no regional implication sentence",
+        "quote": "والصين هدّدت ترد، بس لسّا ما حكت كيف"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Segment with no regional implication sentence",
+        "quote": "بس الثقة بتنبني قبل المشكلة، مش بعدها"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "أول خطوة سهلة: اعمل قائمة",
+        "problem": "The host tells companies what to do, turning news into advice the channel never gives, and the pattern repeats in four more segments including the summary.",
+        "fix": "Replace «وإذا شركتك بالمركز، أول خطوة سهلة: اعمل قائمة بالأنظمة اللي بتطلّع نتيجة عن ناس.» with «وإذا شركتك بالمركز، في سؤال بيستاهل ينسأل: شو الأنظمة عنّا اللي بتطلّع نتيجة عن ناس؟» and apply the same question framing to «جرّبها على شغلك», «اسأل فريقك», «فخلّي عندك بديل» and «فاسأل شو بتجمع» (e.g. «السؤال هون: في عندك بديل؟»)."
+      },
+      {
+        "where": "وشروط أنثروبيك بتمنعها",
+        "problem": "The SpaceX story ends on a company-only lesson, so a non-tech viewer never hears what it changes for someone like them.",
+        "fix": "After «وشروط أنثروبيك بتمنعها.» add «[Pause] ولواحد عادي: يعني الأداة اللي بتستعملها كل يوم ممكن توقف فجأة، مش لأنها خربت، لأنه صار خلاف بين شركتين.» then keep the companies line."
+      },
+      {
+        "where": "بس بنفس القاعدة في ملاحظة",
+        "problem": "The first story repeats the hook's 6 April expiry instead of moving on, so the viewer hears the same fact twice in thirty seconds.",
+        "fix": "Replace «بس بنفس القاعدة في ملاحظة صغيرة: إذا المكتب ما أعلن إشي جديد، الموافقة بتنتهي لحالها بستة أبريل 2027.» with «والتاريخ اللي حكينا عنه مكتوب بنفس القاعدة: إذا المكتب ما أعلن إشي جديد، ما في تجديد تلقائي.»"
+      }
+    ],
+    "samples": [
+      {
+        "hook": 9,
+        "clarity": 9,
+        "pacing": 8,
+        "flow": 10,
+        "arabic": 10,
+        "value": 8
+      },
+      {
+        "hook": 10,
+        "clarity": 9,
+        "pacing": 8,
+        "flow": 10,
+        "arabic": 10,
+        "value": 7
+      }
+    ],
+    "stable": true
   }
 ]
