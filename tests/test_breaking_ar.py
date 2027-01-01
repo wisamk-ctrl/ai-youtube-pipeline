@@ -339,3 +339,55 @@ def test_the_question_carries_no_yes_or_no_tag():
         assert any("yes or no" in p for p in breaking_ar.mechanical(ar_draft(lines=lines), good_draft(_ids()))), where
     assert any("yes or no" in p for p in
                breaking_ar.mechanical(ar_draft(question="هل تثق شركتك بمزوّد واحد: نعم أو لا؟"), good_draft(_ids())))
+
+
+# ── Length (founder 2027-01-01) ────────────────────────────────────────────────
+SHORT = {"scripting": {}, "breaking": {"arabic_twin": {"enabled": True, "max_words": 40}}}
+KEPT = [1, 2, 4, 7, 9]
+
+
+def _kept_draft():
+    full = ar_draft()
+    return full.model_copy(update={"lines": [full.lines[n - 1] for n in KEPT]})
+
+
+def test_the_twin_leaves_out_lines_and_everything_beside_it_follows(tmp_path, monkeypatch):
+    _lib(tmp_path, monkeypatch)
+    client = FakeClient([good_draft(_ids()), breaking.Verdict(unsupported=[]), breaking_ar.Keep(keep=KEPT),
+                         _kept_draft(), breaking_ar.Fidelity(unfaithful=[])])
+    week = breaking.run(SHORT, state(), client, NOW, tmp_path / "done.json", tmp_path)
+    assert not client.outputs
+    en, ar = (tmp_path / "reviewed" / w for w in (week, breaking_ar.twin_week(week)))
+    shots = lambda f: [m for m in (f / "script.md").read_text(encoding="utf-8").splitlines() if m.startswith("[Visual")]
+    assert len(shots(en)) == 9 and len(shots(ar)) == 5
+    assert breaking_ar.caption_lines(ar) == [CAPTIONS[n - 1] for n in KEPT]
+    assert breaking_ar.caption_fault((ar / "script.md").read_text(encoding="utf-8"), ar) is None
+    cited = (ar / "sources_ok.txt").read_text(encoding="utf-8")
+    texts = [ln.text for ln in good_draft(_ids()).lines]
+    assert all((f"EN: {t}" in cited) == (n in KEPT) for n, t in enumerate(texts, 1))
+
+
+@pytest.mark.parametrize("keep", [[1, 2, 9], [2, 3, 4, 9], [1, 2, 3, 4], [0, 1, 2, 9], [1, 2, 3, 12]])
+def test_a_choice_that_loses_the_opening_the_question_or_too_much_keeps_every_line(keep):
+    d = good_draft(_ids())
+    assert breaking_ar.shorten(d, 40, "m", FakeClient([breaking_ar.Keep(keep=keep)])) is d
+
+
+def test_a_short_draft_or_no_limit_asks_no_model_and_a_crash_keeps_every_line():
+    d = good_draft(_ids())
+    assert breaking_ar.shorten(d, 500, "m", FakeClient([])) is d and breaking_ar.shorten(d, 0, "m", FakeClient([])) is d
+    assert breaking_ar.shorten(d, 40, "m", FakeClient([])) is d
+
+
+def test_a_long_twin_gets_one_more_try_and_is_never_lost():
+    d, cfg = good_draft(_ids()), {"breaking": {"arabic_twin": {"enabled": True, "max_words": 20}}}
+    ok = breaking_ar.Fidelity(unfaithful=[])
+    client = FakeClient([ar_draft(), ok, ar_draft(), ok])
+    assert breaking_ar.make(d, cfg, client) is not None and not client.outputs
+
+
+def test_the_latin_in_braces_is_not_counted_and_the_limit_is_on():
+    one = ar_draft(lines=[breaking_ar.ArLine(spoken="شركة أوراكل{Oracle Corp} عم تتديّن", caption="س")])
+    assert breaking_ar.spoken_words(one) == 4
+    s = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
+    assert s["breaking"]["arabic_twin"]["max_words"] == 65
