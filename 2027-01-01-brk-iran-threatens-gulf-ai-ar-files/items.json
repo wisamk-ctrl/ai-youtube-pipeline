@@ -1,0 +1,60 @@
+[
+  {
+    "source": "The Business Standard",
+    "source_type": "rss",
+    "title": "Why Iran is threatening US AI infrastructure across the Middle East",
+    "summary": "Iran has warned that renewed US military action against the country could trigger retaliatory strikes against American-linked artificial intelligence (AI) and cloud computing infrastructure across the Middle East, putting billions of dollars in regional technology investments at risk. The Islamic Revolutionary Guard Corps (IRGC) has identified major technology companies and infrastructure projects in Israel and the Gulf as potential targets, including facilities linked to Google, Microsoft, Oracle, Meta, Apple and Emirati AI company G42, says Al Jazeera. IRGC spokesman General Hossein Mohebbi warned that Iran would turn US AI assets in the region \"into ashes.\" The threats come as the United States seeks to strengthen its position in artificial intelligence, while Gulf countries are investing heavily in data centres and computing infrastructure in partnership with major American technology companies. What infrastructure is Iran threatening? Iranian news agencies and Telegram channels have published target lists identifying cloud computing infrastructure belonging to major US technology companies in Israel and the Gulf. The potential targets include facilities associated with Google, Microsoft, Oracle, Meta and Apple, as well as G42, an Emirati AI company. The threats also put major regional AI projects under scrutiny. One of the largest is Stargate UAE, a planned one-gigawatt computing cluster in Abu Dhabi being developed by G42 in collaboration with OpenAI and Nvidia. Saudi Arabia is also developing its Humain project, which includes a proposed six-gigawatt AI cluster called Humain al-Saad in Riyadh, backed by the Public Investment Fund and Saudi Aramco. Amazon Web Services (AWS) is expected to supply up to 50 megawatts of capacity. Microsoft has committed $15 billion in investments in the UAE by 2029, alongside more than $10 billion in investments across Kuwait, Qatar, Saudi Arabia and the UAE through 2030. Have Iranian forces previously attacked data centres? Yes. Iranian drones struck two AWS data centres in the UAE in March 2026, while a third nearby facility in Bahrain was damaged. The IRGC claimed responsibility for the attacks, saying the facilities supported enemy military and intelligence activities. The effects extended beyond the initial damage. By mid-September, AWS reported that it was still unable to restore access to certain resources and data in its UAE and Bahrain cloud regions. The incidents highlighted the vulnerability of data centres…",
+    "url": "https://www.tbsnews.net/explainer/why-iran-threatening-us-ai-infrastructure-across-middle-east-1644136",
+    "published": "2026-12-31T08:11:11+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.3,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "gulf",
+    "entities": [
+      "G42",
+      "Humain",
+      "NVIDIA",
+      "OpenAI"
+    ],
+    "id": "c684068b0b"
+  },
+  {
+    "source": "24/7 Wall St.",
+    "source_type": "rss",
+    "title": "Prediction: This Tiny AI Infrastructure Stock Could Be a Big Winner in 2027",
+    "summary": "Prediction: This Tiny AI Infrastructure Stock Could Be a Big Winner in 2027 24/7 Wall St.",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONUlDRWpjMWNiSENEZFhFT0pTYmJhazM2SWNJblFERHNuTGpXVlRuWDE5QUpzNDBaRkVrcmxGd1VfV3hkVWJiMlRyZy16V1U3VVNiaUVEUTZQcDZhakhOeUdESVBvZ2djdmhfZDlMc01nRmVmTl91NHA4V3BnNGNBbDlWdExiRUlGQ0k5S2hfbXU0TXU5MmRvM1ByZ0pleE9va25NaE9LYW1NSkZSSVNv?oc=5",
+    "published": "2026-12-31T17:33:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "Marvell"
+    ],
+    "id": "0216b784a3"
+  },
+  {
+    "source": "Zawya",
+    "source_type": "rss",
+    "title": "Investors eye space as extension of AI infrastructure bets",
+    "summary": "Investors eye space as extension of AI infrastructure bets Zawya",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQckYzYkljUDdMbVhiTGp4RDl0VDFXTnpfUUlRb2FlVEM2dlV5MnlnMWt1Q0VWMzQ3LWRyT2FXb0dUbllQLVk1LVgzZmdsMUFzNmNxbm5RXzZZTko0RDNfRFU5SHFJNWxxZ1ZHRXJwNzFfb0Q5T2VwNTdmRHlGQW1rdTJ3MUtkTXdfQzYyUk50SzlUREdWU0Z2NkVUZVZfSkEzUFRHTFdMZnlFNnJJeUNFQzZvOUxmQ2JLNFB3WThTRTZ3M3BL?oc=5",
+    "published": "2026-12-31T05:35:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "41c8ebf574"
+  }
+]

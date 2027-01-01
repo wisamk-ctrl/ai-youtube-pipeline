@@ -1,0 +1,100 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Google headquarters",
+  "start": 0.0,
+  "end": 4.6,
+  "seconds": 4.6,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "aca817c268da87c5e207c5de.mp4",
+  "line": "إيران بتهدد مواقع لشركة غوغل (Google) وشركة مايكروسوفت (Microsoft) هون بالخليج"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "drone fly-in over desert data halls, rooftop fans and rising vapour",
+  "start": 4.6,
+  "end": 10.64,
+  "seconds": 6.04,
+  "notes": [
+   "our own library clip «drone fly-in over desert data halls, rooftop fans and rising vapour»"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "وبتحذّر إنه إذا أمريكا رجعت للعمل العسكري ممكن يجي الرد بضربات انتقامية"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "G42 headquarters",
+  "start": 10.64,
+  "end": 17.0,
+  "seconds": 6.36,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "591d1ce9882b81ee9767997b.mp4",
+  "line": "وحسب قناة الجزيرة، شركة الذكاء الاصطناعي الإماراتية جي فورتي تو (G42) كمان هدف محتمل"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Hossein Mohebbi | حسين محبي, متحدث باسم الحرس الثوري الإيراني",
+  "start": 17.0,
+  "end": 24.88,
+  "seconds": 7.88,
+  "notes": [
+   "Hossein Mohebbi: no hand-checked photo pinned; name card instead"
+  ],
+  "asset": "10fb1cdc8e80019c2a8fc36d.mp4",
+  "line": "والناطق باسم الحرس الثوري الإيراني حذّر إنه إيران رح تحوّل مواقع الذكاء الاصطناعي الأمريكية «لرماد»"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center building exterior at night",
+  "start": 24.88,
+  "end": 33.32,
+  "seconds": 8.44,
+  "notes": [
+   "our own library clip «data center building exterior at night»"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "وبشهر آذار 2026، مسيّرات إيرانية ضربت مراكز بيانات بالإمارات تابعة لشركة أمازون ويب سيرفيسز (AWS)"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hard drive pulled half out of a storage server full of drives",
+  "start": 33.32,
+  "end": 40.08,
+  "seconds": 6.76,
+  "notes": [
+   "our own library clip «hard drive pulled half out of a storage server full of drives»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "ولنُص أيلول، أمازون ويب سيرفيسز نفسها قالت إنها لسّا مش قادرة ترجّع جزء من البيانات هناك"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "sealed steel vault cabinet beside a lit glass server cabinet",
+  "start": 40.08,
+  "end": 46.97,
+  "seconds": 6.89,
+  "notes": [
+   "our own library clip «sealed steel vault cabinet beside a lit glass server cabinet»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "طيب، بعد هالخبر، وين بتحفظ شركتك بياناتها الحساسة عالكلاود، ولا على سيرفرات جوّا الشركة؟"
+ }
+]

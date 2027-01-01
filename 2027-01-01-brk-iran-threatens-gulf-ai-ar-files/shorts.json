@@ -1,0 +1,19 @@
+[
+  {
+    "title": "إيران تهدد مواقع ذكاء اصطناعي",
+    "start": 0.0,
+    "end": 46.92,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "إيران تهدد مواقع غوغل ومايكروسوفت في الخليج",
+    "hook_variant": "A",
+    "question": "السحابة أم خوادم داخل الشركة: أين تحفظ شركتك بياناتها الحساسة؟",
+    "answer": "اختيارنا: خوادم داخل الشركة، لأن أمازون ويب سيرفيسز ظلت عاجزة عن استعادة بعض البيانات في الإمارات بعد أشهر من ضربات آذار.",
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "money",
+    "cover_face": false,
+    "tiktok": "tiktok_01.mp4",
+    "tiktok_variant": "D"
+  }
+]
