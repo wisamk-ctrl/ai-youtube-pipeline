@@ -1,11 +1,11 @@
 {
   "face_share": 0.015,
-  "shots": 108,
+  "shots": 109,
   "kinds": {
     "source": 10,
     "number": 3,
     "title": 25,
-    "stock": 50,
+    "stock": 51,
     "photo": 2,
     "generated": 0,
     "motion": 4,
@@ -17,7 +17,7 @@
   },
   "corner": 0,
   "warnings": [
-    "14s source card at 378s (max 11s still)",
+    "13s source card at 378s (max 11s still)",
     "10s photo shot at 452s (max 9s; the clip will loop or hold)",
     "14s motion shot at 551s (max 9s; the clip will loop or hold)",
     "10s motion shot at 578s (max 9s; the clip will loop or hold)",

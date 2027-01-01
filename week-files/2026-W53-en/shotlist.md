@@ -1,9 +1,9 @@
 ## Shot list
 
-Face on screen **2%** · 108 shots · 10 source · 3 number · 25 title · 50 stock · 2 photo · 0 generated · 4 motion · 0 timeline · 0 map · 2 list · 1 gulfmap · 10 illustration · 0 corner
+Face on screen **2%** · 109 shots · 10 source · 3 number · 25 title · 51 stock · 2 photo · 0 generated · 4 motion · 0 timeline · 0 map · 2 list · 1 gulfmap · 10 illustration · 0 corner
 
 ⚠️ Against the visual standard:
-- 14s source card at 378s (max 11s still)
+- 13s source card at 378s (max 11s still)
 - 10s photo shot at 452s (max 9s; the clip will loop or hold)
 - 14s motion shot at 551s (max 9s; the clip will loop or hold)
 - 10s motion shot at 578s (max 9s; the clip will loop or hold)
@@ -68,11 +68,12 @@ Face on screen **2%** · 108 shots · 10 source · 3 number · 25 title · 50 st
 | 4:39–4:44 | stock | cybersecurity shield, steel shield deflecting steel balls |
 | 4:44–4:52 | title | Who can get into the test environment? |
 | 4:52–4:58 | title | Wissam's take |
-| 4:58–5:07 | stock | worn steel lock on a mesh cage door, soft server hall behind it |
+| 4:58–5:03 | stock | worn steel lock on a mesh cage door, soft server hall behind it |
+| 5:03–5:07 | stock | worn steel lock on a mesh cage door, soft server hall behind it |
 | 5:07–5:12 | title | Story 4 of 7: Saudi Arabia and "AI First" |
 | 5:12–5:20 | source | Arab News: Saudi Arabia issues ‘AI First’ policy to boost productivity, improve services |
-| 5:20–5:28 | illustration | a miniature limestone civic building with a row of doors along its front, one brass door standing open with a soft glow while the others stay closed |
-| 5:28–5:35 | list | Three conditions / Suitable / Doable / Measurable benefit |
+| 5:20–5:27 | illustration | a miniature limestone civic building with a row of doors along its front, one brass door standing open with a soft glow while the others stay closed |
+| 5:27–5:35 | list | Three conditions / Suitable / Doable / Measurable benefit |
 | 5:35–5:43 | stock | stack of policy documents and compliance reports on an office desk |
 | 5:43–5:46 | title | What does it mean? |
 | 5:46–5:54 | stock | room where startup founders pitch to a panel |
@@ -91,12 +92,12 @@ Face on screen **2%** · 108 shots · 10 source · 3 number · 25 title · 50 st
 | 7:22–7:31 | illustration | a brass gate on a track sliding shut across a narrow channel between two limestone buildings, a line of small sealed boxes waiting before it |
 | 7:31–7:42 | photo | Elon Musk / Elon Musk, owner of SpaceX |
 | 7:42–7:45 | title | What does it mean? |
-| 7:45–7:53 | stock | empty conference room with a city view, long table and chairs |
-| 7:53–8:02 | stock | empty conference room with a city view, long table and chairs |
+| 7:45–7:54 | stock | empty conference room with a city view, long table and chairs |
+| 7:54–8:02 | stock | empty conference room with a city view, long table and chairs |
 | 8:02–8:06 | title | Wissam's take |
 | 8:06–8:15 | stock | blue-hour Gulf office, blue task tiles leave screen, gold arrives |
-| 8:15–8:21 | title | Story 7 of 7: Anthropic stops a test on users' computers |
-| 8:21–8:27 | stock | sending a customer file from an office laptop |
+| 8:15–8:20 | title | Story 7 of 7: Anthropic stops a test on users' computers |
+| 8:20–8:27 | stock | sending a customer file from an office laptop |
 | 8:27–8:33 | stock | sending a customer file from an office laptop |
 | 8:33–8:41 | number | Less than 10% / of free and paid individual accounts, according to Anthropic |
 | 8:41–8:46 | stock | hard drive pulled half out of a storage server full of drives |
@@ -116,15 +117,15 @@ Face on screen **2%** · 108 shots · 10 source · 3 number · 25 title · 50 st
 | 10:16–10:20 | stock | macro across phone glass, chat text, black gold pen |
 | 10:20–10:32 | photo | Donald Trump / Donald Trump, US President |
 | 10:32–10:37 | source | Dawn: Trump will not sign China AI chip bill but will let it become law |
-| 10:37–10:41 | stock | cased gold chips at control gate, cyan lanes open, orange lane shuttered |
-| 10:41–10:49 | source | Business Recorder: China weighs broader rare earth export curbs in showdown over US chip bill, sources say |
+| 10:37–10:42 | stock | cased gold chips at control gate, cyan lanes open, orange lane shuttered |
+| 10:42–10:49 | source | Business Recorder: China weighs broader rare earth export curbs in showdown over US chip bill, sources say |
 | 10:49–10:57 | stock | electronics assembly line in a factory, machine head placing components |
 | 10:57–11:04 | motion | house animation |
 | 11:04–11:11 | stock | drone fly-in over desert data halls, rooftop fans and rising vapour |
-| 11:11–11:18 | stock | drone fly-in over desert data halls, rooftop fans and rising vapour |
-| 11:18–11:24 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
-| 11:24–11:30 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
-| 11:30–11:36 | stock | data center security door with access control |
+| 11:11–11:17 | stock | drone fly-in over desert data halls, rooftop fans and rising vapour |
+| 11:17–11:23 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
+| 11:23–11:29 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
+| 11:29–11:36 | stock | data center security door with access control |
 | 11:36–11:42 | stock | data center security door with access control |
 | 11:42–12:03 | motion | house animation |
 

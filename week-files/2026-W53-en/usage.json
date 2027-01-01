@@ -4,6 +4,13 @@
    "calls": 1,
    "input": 10,
    "output": 1
+  },
+  "claude-sonnet-5-5": {
+   "calls": 7,
+   "input": 36996,
+   "output": 4759,
+   "cache_read": 6192,
+   "cache_write": 3878
   }
  },
  "steps": {
@@ -14,6 +21,22 @@
    "cache_read": 0,
    "cache_write": 0,
    "cost_usd": 0.0
+  },
+  "visual_find": {
+   "calls": 5,
+   "input": 33629,
+   "output": 4579,
+   "cache_read": 6192,
+   "cache_write": 1548,
+   "cost_usd": 0.1021
+  },
+  "visual_verify": {
+   "calls": 2,
+   "input": 3367,
+   "output": 180,
+   "cache_read": 0,
+   "cache_write": 2330,
+   "cost_usd": 0.0097
   }
  },
  "calls": [
@@ -25,7 +48,70 @@
    "cache_read": 0,
    "cache_write": 0,
    "cache_write_1h": 0
+  },
+  {
+   "step": "visual_find",
+   "model": "claude-sonnet-5-5",
+   "input": 6123,
+   "output": 1058,
+   "cache_read": 0,
+   "cache_write": 1548,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "visual_find",
+   "model": "claude-sonnet-5-5",
+   "input": 1191,
+   "output": 299,
+   "cache_read": 1548,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "visual_find",
+   "model": "claude-sonnet-5-5",
+   "input": 6208,
+   "output": 995,
+   "cache_read": 1548,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "visual_find",
+   "model": "claude-sonnet-5-5",
+   "input": 6151,
+   "output": 1096,
+   "cache_read": 1548,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "visual_find",
+   "model": "claude-sonnet-5-5",
+   "input": 6216,
+   "output": 1131,
+   "cache_read": 1548,
+   "cache_write": 0,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "visual_verify",
+   "model": "claude-sonnet-5-5",
+   "input": 559,
+   "output": 80,
+   "cache_read": 0,
+   "cache_write": 1165,
+   "cache_write_1h": 0
+  },
+  {
+   "step": "visual_verify",
+   "model": "claude-sonnet-5-5",
+   "input": 478,
+   "output": 100,
+   "cache_read": 0,
+   "cache_write": 1165,
+   "cache_write_1h": 0
   }
  ],
- "cost_usd": 0.0
+ "cost_usd": 0.11
 }

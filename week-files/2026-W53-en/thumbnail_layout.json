@@ -1,0 +1,18 @@
+{
+ "thumbnail.png": [
+  {
+   "kind": "overlap",
+   "text": "AI This Week",
+   "other": "The AI tools you work with: Who controls"
+  }
+ ],
+ "thumbnail.jpg": [
+  {
+   "kind": "overlap",
+   "text": "AI This Week",
+   "other": "The AI tools you work with: Who controls"
+  }
+ ],
+ "thumbnail_b.png": [],
+ "thumbnail_b.jpg": []
+}
