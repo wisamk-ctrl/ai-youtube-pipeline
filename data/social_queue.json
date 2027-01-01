@@ -5770,7 +5770,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: the ar version went out on Facebook Thu 16:27 UTC; 24 h apart"
+        "note": "waits: facebook posted 2027-01-01-brk-iran-threatens-gulf-ai-en#1 at Fri 16:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -6184,11 +6184,11 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: Facebook leads with ar: waits for that version until Fri 16:56 UTC"
+        "note": "waits: facebook posted 2027-01-01-brk-iran-threatens-gulf-ai-en#1 at Fri 16:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: TikTok leads with ar: waits for that version until Fri 16:56 UTC"
+        "note": "waits: tiktok posted 2026-12-31-brk-oracle-openai-jalapeno-chips-en#1 at Fri 16:26 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "posted",
