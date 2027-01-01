@@ -3521,7 +3521,7 @@
           "buffer_id": "6b2e996f73b72b98a4be0302",
           "url": "https://tiktok.com/@aithisweek/video/7723279104719506696"
         },
-        "note": "waits: tiktok posts between 13:00 and 19:00 UTC"
+        "note": "waits: tiktok posted 2027-01-01-brk-iran-threatens-gulf-ai-en#1 at Fri 13:26 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "posted",
@@ -5329,7 +5329,7 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok posts between 13:00 and 19:00 UTC"
+        "note": "waits: tiktok posted 2027-01-01-brk-iran-threatens-gulf-ai-en#1 at Fri 13:26 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "queued"
@@ -5392,7 +5392,7 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok posts between 13:00 and 19:00 UTC"
+        "note": "waits: tiktok posted 2027-01-01-brk-iran-threatens-gulf-ai-en#1 at Fri 13:26 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "queued"
@@ -5774,7 +5774,7 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok posts between 13:00 and 19:00 UTC"
+        "note": "waits: the ar version went out on TikTok Thu 13:27 UTC; 24 h apart"
       },
       "linkedin": {
         "status": "queued"
@@ -5965,7 +5965,7 @@
       "youtube": "Cloud or on-premises: where would your company keep its critical data? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #G42 #AWS #DataCentres",
       "instagram": "Cloud or on-premises: where would your company keep its critical data? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#G42 #AWS #DataCentres #UAE #SaudiArabia",
       "facebook": "Cloud or on-premises: where would your company keep its critical data? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#G42 #AWS #DataCentres #UAE #SaudiArabia #GCC",
-      "tiktok": "Cloud or on-premises: where would your company keep its critical data? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#G42 #AWS #DataCentres #AI #CyberSecurity",
+      "tiktok": "Cloud or on-premises: where would your company keep its critical data? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#G42 #AWS #DataCenters #NewYearsEve #NewYear2027",
       "linkedin": "Iran has threatened US-linked AI and cloud sites across the Gulf.\n\nThe IRGC has identified facilities linked to Google, Microsoft, Oracle, Meta, Apple and Emirati AI company G42 as potential targets if the US renews military action, according to Al Jazeera. Iranian drones struck AWS data centres in the UAE in March 2026. By mid-September, AWS reported it was still unable to restore access to certain resources and data in its UAE and Bahrain cloud regions.\n\nFor Gulf organisations, the physical location of critical data is now part of the business continuity conversation.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
     },
     "posts": {
@@ -5974,15 +5974,51 @@
       },
       "instagram": {
         "status": "queued",
-        "note": "waits: Instagram leads with ar: waits for that version until Fri 13:06 UTC"
+        "note": "waits: instagram posted 2026-12-30-brk-anthropic-spacex-claude-en#1 at Fri 05:28 UTC; 10 h apart"
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: Facebook leads with ar: waits for that version until Fri 13:06 UTC"
+        "note": "waits: facebook posted 2026-12-30-brk-anthropic-spacex-claude-en#1 at Fri 05:28 UTC; 10 h apart"
       },
       "tiktok": {
-        "status": "queued",
-        "note": "waits: tiktok slot Fri 13:00 UTC"
+        "status": "posted",
+        "hashtags": {
+          "at": "2027-01-01T13:26:46Z",
+          "from": "tiktok",
+          "search": "Iran AWS data centre strikes",
+          "tags": [
+            "#G42",
+            "#AWS",
+            "#DataCenters",
+            "#NewYearsEve",
+            "#NewYear2027"
+          ],
+          "added": [
+            "#DataCenters",
+            "#NewYearsEve",
+            "#NewYear2027"
+          ],
+          "dropped": [
+            "#CyberSecurity",
+            "#AI",
+            "#DataCentres"
+          ],
+          "off_topic": [
+            "#NewYearsEve",
+            "#NewYear2027"
+          ],
+          "use": {
+            "#DataCenters": [
+              4,
+              2176
+            ]
+          }
+        },
+        "attempts": 1,
+        "at": "2027-01-01T13:26:08Z",
+        "via": "buffer",
+        "buffer_id": "6b37a998392b2fb2d3b3a9e2",
+        "url": "https://tiktok.com/@aithisweek/video/7725830132216220936"
       },
       "linkedin": {
         "status": "queued"
@@ -6054,7 +6090,7 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok slot Fri 13:00 UTC"
+        "note": "waits: TikTok leads with ar: waits for that version until Fri 16:56 UTC"
       },
       "linkedin": {
         "status": "posted",
