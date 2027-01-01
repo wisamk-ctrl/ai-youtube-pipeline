@@ -6019,8 +6019,30 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued",
-        "note": "waits: YouTube already has 3 uploads within 24 h, episodes included"
+        "status": "posted",
+        "hashtags": {
+          "at": "2027-01-01T09:28:08Z",
+          "from": "youtube",
+          "search": "ChatGPT desktop app code bug",
+          "tags": [
+            "#Shorts",
+            "#OpenAI",
+            "#ChatGPTDesktop",
+            "#DataPrivacy"
+          ],
+          "added": [],
+          "dropped": []
+        },
+        "attempts": 1,
+        "at": "2027-01-01T09:28:02Z",
+        "cut": "D",
+        "url": "https://youtube.com/shorts/Sau35BUOM70",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "UgwCg7AkIFPDy5te6Bp4AaABAg"
       },
       "instagram": {
         "status": "skipped",
