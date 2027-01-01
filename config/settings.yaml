@@ -923,6 +923,11 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
   # named changes; the clip file is the same everywhere. social.platform_rule applies them.
   per_platform:
     youtube:
+      # Test from 1 Jan 2027 (reach review, founder "Start YouTube test"): judged on engaged views as a share of starts
+      # (23% before), read around 15 Jan.
+      full_screen: true       # the full-screen cut made for TikTok: 4 in 5 left at the title card
+      title_from_hook: true   # the title is the Short's opening line, a fact people repeat, instead of the plain headline
+      max_age_days: 3         # a news Short whose story is older is not uploaded: it took a place from today's
       max_per_24h: 3          # founder 2026-12-24: YouTube can pause alerts for a day after more; episodes count and are never held, a Short waits
     facebook: &meta_lead      # founder 2026-12-26: lead with Arabic on Meta, keep English (Arabic Reels drew 99-128 views, English mostly 10-55)
       lead_lang: ar           # the Arabic version goes out here first; the English one twin_gap_hours after it
