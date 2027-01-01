@@ -151,6 +151,16 @@ OFF_HEADLINE = re.compile(r"\b(iran\w*|israel\w*|war|wars|wartime|missiles?|bomb
                           r"airstrikes?|will it|is it|should you|can it)\b|\?\s*$", re.IGNORECASE)
 
 
+def outlet(item: NewsItem, lang: str = "en") -> str:
+    """The outlet's name as a card shows it: a feed's Arabic name is written in English in the English edition
+    (W53-en, 2027-01-01: "وكالة الأنباء السعودية" on an English card), from config/publishers.yaml."""
+    if lang == "ar" or not re.search(r"[\u0600-\u06ff]", item.source or ""):
+        return item.source
+    from pipeline.ingestion.publishers import load_publishers
+    p = load_publishers().lookup(item)
+    return max((p.name, *p.aliases), key=len) if p else item.source
+
+
 def card_headline(item: NewsItem, translated: str = "", lang: str = "en") -> str:
     """The headline a source card shows: the item's own (or its checked Arabic translation in the Arabic edition),
     unless it breaks the rule above."""
@@ -159,7 +169,7 @@ def card_headline(item: NewsItem, translated: str = "", lang: str = "en") -> str
     if lang == "ar":
         return f"تقرير من {item.source}"
     when = item.published.strftime("%B %Y") if item.published else ""
-    return ", ".join(x for x in (f"Report by {item.source}", when) if x)
+    return ", ".join(x for x in (f"Report by {outlet(item, lang)}", when) if x)
 
 
 def headlines_ar(out_dir: Path) -> dict[str, str]:
@@ -194,11 +204,11 @@ box-shadow:{h * 0.02:.0f}px {h * 0.02:.0f}px 0 {t.card_shadow}}}
 .hl{{font:700 {h * 0.062:.0f}px/1.14 {t.display};letter-spacing:-.02em;margin:.5em 0 .5em;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal}}
 .meta{{font:500 {h * 0.022:.0f}px {t.mono};letter-spacing:.08em;color:{t.card_meta}}}
 .credit{{position:absolute;top:{h * 0.115:.0f}px;right:{w * 0.045:.0f}px;font:500 {h * 0.022:.0f}px {t.mono};letter-spacing:.1em;text-transform:uppercase;{credit}}}"""
-    pub = html.escape(item.source) + (" · ترجمة" if translated and not OFF_HEADLINE.search(item.title or "") else "")
+    pub = html.escape(outlet(item, lang)) + (" · ترجمة" if translated and not OFF_HEADLINE.search(item.title or "") else "")
     body = f"""<div class="clip"><div class="pub" dir="auto">{pub}</div>
 <div class="hl" dir="{text_dir(card_headline(item, translated, lang))}">{html.escape(card_headline(item, translated, lang))}</div>
 <div class="meta" dir="ltr">{html.escape(" · ".join(x for x in (domain, date) if x))}</div></div>
-<div class="credit" dir="{ui("dir")}">{ui("source")}: {html.escape(item.source)}</div>"""
+<div class="credit" dir="{ui("dir")}">{ui("source")}: {html.escape(outlet(item, lang))}</div>"""
     return _page(body, w, h, css + edge, theme=t)
 
 
