@@ -178,7 +178,6 @@
 [Pause 2s]
 
 [Section: رأي وسام]
-[DRAFT VIEW: founder to confirm]
 [Visual: title رأي وسام]
 [Face]
 الكلام الجاي رأيي الشخصي، مش خبر.
