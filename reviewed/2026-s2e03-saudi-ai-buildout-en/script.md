@@ -54,8 +54,8 @@ In July 2020, the National Strategy for Data and AI was approved.
 It was unveiled that October, at the first Global AI Summit in Riyadh.
 [Visual: title National enabler 2021 · Specialist 2025 · Industry leader 2030]
 SDAIA's page sets out three phases: national enabler by 2021, specialist by 2025, and industry leader by 2030. [Pause]
-[Visual: title 2026: between specialist and industry leader]
-By that timetable, 2026 sits between the second phase and the last one.
+[Visual: title Now: between specialist and industry leader]
+By that timetable, we are now between the second phase and the last one.
 
 [Pause]
 
@@ -223,7 +223,7 @@ The next concrete step came in October 2026.
 [Visual: number around 27,000 GPUs | HUMAIN and NVIDIA, October 2026]
 HUMAIN announced plans with NVIDIA for around 27,000 GPUs. [Pause] The sources don't say whether these are part of the 35,000 approved. [Pause]
 [Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
-The plan uses up to 84 megawatts, starting in the last quarter of 2026. [Pause]
+The plan uses up to 84 megawatts, and was due to start in the last quarter of 2026. [Pause]
 [Visual: title Large-scale deployment: planned from mid-2027]
 Large-scale deployment is planned from mid-2027.
 
@@ -269,8 +269,8 @@ Both were expected to open in the second quarter of 2026.
 That same month, CNBC reported the planned pace: 50 megawatts built by the fourth quarter of 2025, then 50 more each quarter into 2026.
 [Visual: stock technician checking cables in a server room]
 That's exactly the kind of schedule worth checking against what is actually switched on.
-[Visual: title Not confirmed live]
-None of the sources we checked confirms the two sites went live.
+[Visual: list What is running? | Riyadh and Dammam: not confirmed | HUMAIN's AI cloud: 1.1 MW (September 2026)]
+None of the sources we checked confirms the two sites went live. [Pause] What HUMAIN does say is running is its AI cloud: 1.1 megawatts, in September 2026. [Pause] AMD chips are live too, with no size given. [Pause] And its chief executive says the first large campus will open in the first quarter of 2027.
 [Visual: source f4acd892cd]
 DCD, a data-centre trade publication, reported at the time that chip delivery depended on US government approval.
 
@@ -548,8 +548,8 @@ Two: the targets are large. Its owners cite 3 gigawatts by 2030; [Pause] the ear
 But announced chips run far ahead of approved ones.
 [Visual: list The opening question | Announced: about 600,000 chips | Approved: up to 35,000]
 Back to the opening question: how much is actually plugged in? [Pause] Announced: about 600,000 chips. Approved: up to 35,000. [Pause]
-[Visual: title Running? Not confirmed by the sources we checked]
-And running? None of the sources we checked confirms that the two sites have gone live.
+[Visual: number 1.1 megawatts | HUMAIN's AI cloud in operation, September 2026, by its own figures]
+And running? HUMAIN's AI cloud: 1.1 megawatts in September 2026, by its own figures. [Pause] As for the two big sites, none of the sources we checked confirms they have gone live.
 
 [Pause]
 
