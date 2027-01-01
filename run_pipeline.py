@@ -741,8 +741,9 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
     src = hashlib.sha256((out / "script.md").read_bytes()).hexdigest() if (out / "script.md").exists() else ""
     stamp = out / "voice_pack.src"   # the script the pack was cut from: a changed script gets a new pack
     _face_words_from_style(cfg, out)  # the pack is cut with this week's face length
-    if not (out / "voice_pack.json").exists() or (stamp.exists() and stamp.read_text().strip() != src) \
-            or (not stamp.exists() and (out / "voice.yaml").exists()):
+    # No stamp: the pack came from a script or score run, so the script may have been edited since (W53, 2027-01-01:
+    # two lines reworded after the score run were voiced in their old words).
+    if not (out / "voice_pack.json").exists() or not stamp.exists() or stamp.read_text().strip() != src:
         phase_voicepack(cfg, out)
         stamp.write_text(hashlib.sha256((out / "script.md").read_bytes()).hexdigest() + "\n")
     _sources_gate(out, "assemble")
