@@ -31,7 +31,7 @@ Watched furthest (average share viewed):
 - Why Anthropic Is Delaying Its Next AI Model: 263 views, 23% viewed on average, +1 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 143 views, 25% viewed on average, +1 subscribers
 - لماذا أجّلت أنثروبيك نموذجها القادم؟: 125 views, 15% viewed on average, +0 subscribers
-- AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 79 views, 38% viewed on average, +0 subscribers
+- AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 80 views, 38% viewed on average, +0 subscribers
 - قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق: 77 views, 24% viewed on average, +1 subscribers
 - AI Data Centers Explained: The Gulf's Gigawatt Build-Out: 72 views, 24% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 35 views, 12% viewed on average, +0 subscribers
@@ -39,4 +39,4 @@ Watched furthest (average share viewed):
 
 ## Where views come from (28 days)
 
-- YouTube search: 427 of 3576 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 427 of 3569 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
