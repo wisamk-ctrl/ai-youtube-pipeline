@@ -1,0 +1,410 @@
+{
+ "en": [
+  {
+   "term": "Washington",
+   "searched": true,
+   "answered": true,
+   "interest": 20,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "washington dc",
+    "washington dc new year fireworks",
+    "washington",
+    "washington wizards",
+    "washington dc open 2026"
+   ]
+  },
+  {
+   "term": "DIFC",
+   "searched": true,
+   "answered": true,
+   "interest": 20,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "difc dubai",
+    "difc",
+    "difc courts",
+    "difc 2.0",
+    "difc court hearing"
+   ]
+  },
+  {
+   "term": "January",
+   "searched": true,
+   "answered": true,
+   "interest": 20,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "january",
+    "january february",
+    "january 12 vidudala",
+    "january 1 mass",
+    "january song"
+   ]
+  },
+  {
+   "term": "Saudi Arabia",
+   "searched": true,
+   "answered": true,
+   "interest": 20,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "saudi arabia",
+    "saudi arabia news",
+    "saudi arabia new year celebration",
+    "saudi arabia song",
+    "saudi arabia national anthem"
+   ]
+  },
+  {
+   "term": "Google",
+   "searched": true,
+   "answered": true,
+   "interest": 20,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "google",
+    "google fitbit air",
+    "google pixel 10 pro",
+    "google pixel 11 pro",
+    "google pixel 11"
+   ]
+  },
+  {
+   "term": "UAE",
+   "searched": true,
+   "answered": true,
+   "interest": 20,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "uae new year 2027",
+    "uae national anthem",
+    "uae",
+    "uae fireworks 2027",
+    "uae live"
+   ]
+  },
+  {
+   "term": "Anthropic",
+   "searched": true,
+   "answered": true,
+   "interest": 20,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "anthropic",
+    "anthropic ipo",
+    "anthropic claude",
+    "anthropic ai",
+    "anthropic ipo live"
+   ]
+  },
+  {
+   "term": "Claude Desktop",
+   "searched": true,
+   "answered": true,
+   "interest": 20,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "claude desktop",
+    "claude desktop tutorial",
+    "claude desktop free",
+    "claude desktop linux",
+    "claude desktop extension"
+   ]
+  },
+  {
+   "term": "SpaceX",
+   "searched": true,
+   "answered": true,
+   "interest": 20,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "spacex",
+    "spacex live",
+    "spacex launch",
+    "spacex starship",
+    "spacex moon crash"
+   ]
+  },
+  {
+   "term": "Claude",
+   "searched": true,
+   "answered": true,
+   "interest": 20,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "claude",
+    "claude ai tutorial",
+    "claude ai",
+    "claude code",
+    "claude duet"
+   ]
+  },
+  {
+   "term": "Grok",
+   "searched": true,
+   "answered": true,
+   "interest": 20,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "grok bot",
+    "grok",
+    "grok 5 review",
+    "grok 5 vs opus 5.6",
+    "grok bot tutorial"
+   ]
+  },
+  {
+   "term": "AI news",
+   "searched": true,
+   "answered": true,
+   "interest": 20,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "ai news",
+    "ai news today",
+    "ai news malayalam",
+    "ai news latest",
+    "ai news channel"
+   ]
+  },
+  {
+   "term": "artificial intelligence",
+   "searched": true,
+   "answered": true,
+   "interest": 20,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "artificial intelligence",
+    "artificial intelligence movie",
+    "artificial intelligence course",
+    "artificial intelligence full course",
+    "artificial intelligence stephen hyer"
+   ]
+  },
+  {
+   "term": "NYT",
+   "searched": true,
+   "answered": true,
+   "interest": 19,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "nyt",
+    "nyt lumenda all song karaoke medley",
+    "nyt cooking",
+    "nyt lumenda",
+    "nyt lumenda song"
+   ]
+  },
+  {
+   "term": "G42",
+   "searched": true,
+   "answered": true,
+   "interest": 18,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "g42",
+    "g42 abu dhabi",
+    "g42 ceo peng xiao",
+    "g42 ai",
+    "g42 turbo"
+   ]
+  },
+  {
+   "term": "Gemini",
+   "searched": true,
+   "answered": true,
+   "interest": 17,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "gemini",
+    "gemini songs",
+    "gemini tamil full movie",
+    "gemini tarot",
+    "gemini karaoke"
+   ]
+  },
+  {
+   "term": "Bottom",
+   "searched": true,
+   "answered": true,
+   "interest": 16,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "bottom",
+    "bottom se loan lene ka tarika",
+    "bottom money transfer",
+    "bottom account banane ka tarika",
+    "bottom app"
+   ]
+  },
+  {
+   "term": "April",
+   "searched": true,
+   "answered": true,
+   "interest": 14,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "april boy karaoke",
+    "april",
+    "april boy medley karaoke",
+    "april boy medley",
+    "april han"
+   ]
+  },
+  {
+   "term": "AI",
+   "searched": true,
+   "answered": true,
+   "interest": 10,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "ai drama",
+    "ai",
+    "ai song",
+    "ai stories",
+    "ai movies"
+   ]
+  },
+  {
+   "term": "Musk",
+   "searched": true,
+   "answered": true,
+   "interest": 2,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "musk"
+   ]
+  },
+  {
+   "term": "AI news this week",
+   "searched": true,
+   "answered": true,
+   "interest": 2,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "ai news this week"
+   ]
+  },
+  {
+   "term": "Core42 US",
+   "searched": false,
+   "answered": false,
+   "interest": 0,
+   "regions": [],
+   "suggestions": []
+  }
+ ],
+ "ar": [
+  {
+   "term": "الذكاء الاصطناعي",
+   "searched": true,
+   "answered": true,
+   "interest": 20,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "الذكاء الاصطناعي",
+    "الذكاء الاصطناعي اغاني",
+    "الذكاء الاصطناعي للاطفال",
+    "الذكاء الاصطناعي في التعليم",
+    "الذكاء الاصطناعي في الامارات"
+   ]
+  },
+  {
+   "term": "ذكاء اصطناعي",
+   "searched": true,
+   "answered": true,
+   "interest": 20,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "ذكاء اصطناعي",
+    "ذكاء اصطناعي اطفال",
+    "ذكاء اصطناعي اغاني",
+    "ذكاء اصطناعي فواكه",
+    "ذكاء اصطناعي بدون قيود"
+   ]
+  },
+  {
+   "term": "أخبار الذكاء الاصطناعي",
+   "searched": true,
+   "answered": true,
+   "interest": 2,
+   "regions": [
+    "AE",
+    "SA"
+   ],
+   "suggestions": [
+    "أخبار الذكاء الاصطناعي"
+   ]
+  }
+ ]
+}

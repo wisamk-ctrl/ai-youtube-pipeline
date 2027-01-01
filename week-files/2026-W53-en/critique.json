@@ -1,0 +1,147 @@
+[
+  {
+    "scores": {
+      "hook": 9,
+      "clarity": 9,
+      "pacing": 8,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    },
+    "minimum": 8,
+    "verdict": "Solid, well-sourced episode, but it needs pauses in four dense blocks, a trimmed single-story hook and an ordinary-user line in the Gemini and Anthropic stories before we record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook exceeds 45 words (opening check: 62 words)",
+        "quote": "G42, a company in the UAE, has US approval"
+      },
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story",
+        "quote": "Also today: code stolen from Gemini, and a test"
+      },
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts",
+        "quote": "the US has allowed two companies in the UAE to receive advanced chips"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Story never says what it means for ordinary people",
+        "quote": "And if your company uses Gemini, Google says its services are running normally."
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Story never says what it means for ordinary people",
+        "quote": "So it makes a difference which account the employee is working on."
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "meaning it works them out by itself, that system will need an audit"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "because data sovereignty, meaning keeping control over your own data, is one"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "Google says it has shut off the attacker's access, and that there's"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "If your company is in Amman or Riyadh and it sells a system"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "The US has rules for selling its advanced chips abroad."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "But the rule doesn't say what happens to chips that have already arrived"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "The update came out on December 22, and it changes"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "It's like someone who puts the best lock on the front door"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "And in Washington, there's the chip law we talked about last week."
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "Transition reads as translated",
+        "quote": "And now the radar: one story from Riyadh"
+      },
+      {
+        "axis": "arabic",
+        "severity": "major",
+        "rule": "Word-for-word translation, odd from a native speaker",
+        "quote": "And its list has two UAE companies that are allowed to receive them"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Story with no regional-lens beat",
+        "quote": "And if your company's work runs on one model, from one company"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "And in Washington, there's the chip law",
+        "problem": "About 100 words of export law, tracking, China and rare earths arrive with no breath, so listeners lose the thread.",
+        "fix": "Insert [Pause] after 'So the law goes ahead without his signature.' and another after 'the US wants to know where it went.' Then keep the China beat as its own short block: 'China has threatened to respond. According to Reuters, it's considering tighter limits on exports of rare earths, the metals factories need to make chips. It hasn't made an official decision yet.'"
+      },
+      {
+        "where": "G42, a company in the UAE",
+        "problem": "The cold open runs 62 words and teases three stories, so the single hook gets diluted. The first story then repeats the same fact back to the listener.",
+        "fix": "Cold open: 'G42, one of the UAE's biggest AI companies, can receive advanced US chips. But that approval ends on April 6, unless Washington renews it. [Pause] Who really controls the tools your work depends on?' Drop the 'Also today' line. Open story 1 with: 'Our first story starts with a quiet line in a US rule.' Then move straight to BIS."
+      },
+      {
+        "where": "Google says its services are running",
+        "problem": "The Gemini story ends on companies and never tells an ordinary Gemini user whether their own chats or data are at risk.",
+        "fix": "Add before the question line: 'And if you use Gemini yourself, on your phone or at home: Google says no user data was reached. So for now, nothing changes in how you use it.'"
+      }
+    ],
+    "samples": [
+      {
+        "hook": 9,
+        "clarity": 9,
+        "pacing": 8,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      }
+    ],
+    "stable": true,
+    "language": "en"
+  }
+]

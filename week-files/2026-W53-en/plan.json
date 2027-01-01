@@ -1,0 +1,263 @@
+{
+  "episode_title_ar": "موافقة رقائق G42 تنتهي في أبريل 2027، وسرقة شيفرة من Gemini",
+  "cold_open_hook_en": "One date sits in a US government rulebook: 6 April 2027. That day, the authorization that lets G42 and Core42 in the UAE receive advanced American AI chips expires automatically, unless Washington gives notice otherwise. So the question for managers in the region this week is less which model is smartest, and more who controls your access and who you can trust with your data. Also coming: new AI rules in Dubai's DIFC, and Google's confirmation that an attacker copied code from two Gemini models.",
+  "segments": [
+    {
+      "track": "chips",
+      "item_ids": [
+        "d504ebe2a5",
+        "80c47cc9f6",
+        "1d338765a5"
+      ],
+      "headline_en": "G42 and Core42's US approval for advanced AI chips expires on 6 April 2027 unless Washington acts",
+      "angle": "FACT: The US Bureau of Industry and Security (BIS) lists G42, including G42 Cloud, and Core42 as approved end users for advanced computing items in the UAE. The same text says the authorization automatically expires on 6 April 2027, absent subsequent notice by BIS. Attribute this to the rule itself. Semafor's headline this week calls chips a key test of US-Gulf ties. We have only headlines from Semafor and FourWeekMBA, so do not present FourWeekMBA's 'become a US company or reapply' as established fact. TITLE CARD «شو يعني؟»: the news ends here and our reading starts. Access to compute is a dated permission, not a permanent asset. Expiry is the default, and renewal needs action. The text we have does not say what happens to chips already delivered, or that other licensing routes close, so say that plainly and do not predict a cutoff. End-user line: nothing in this rule changes the tools you use at work today; the open question is future capacity.",
+      "enterprise_impact": "Companies and government bodies that plan AI workloads on UAE-hosted capacity have a regulatory date to put in their 2027 plans. It belongs in supplier risk reviews and contract talks, alongside price and performance.",
+      "broll_ideas": [
+        "Calendar graphic running to 6 April 2027, with the BIS expiry sentence highlighted",
+        "Simple flow: US rule, approved end user, UAE data centre, business customer",
+        "Title card «شو يعني؟» over data centre footage"
+      ],
+      "approx_seconds": 130,
+      "story_id": "s062d",
+      "watch_next": "Watch for a BIS notice before 6 April 2027. Ask your cloud provider: does our planned capacity depend on this authorization, and what does the contract say if new chip deliveries are delayed?"
+    },
+    {
+      "track": "other",
+      "item_ids": [
+        "9d417d3e26",
+        "027112e481",
+        "795b8653a5"
+      ],
+      "headline_en": "DIFC updates its data rules for AI: certification for systems that infer things about people, by 1 January 2028",
+      "angle": "FACT: Dubai International Financial Centre enacted updated data protection regulations on 22 December 2026, according to WAM and Middle East AI News. They amend Regulation 10 on autonomous and semi-autonomous systems and add Regulation 11 on accreditation and certification. They split duties between providers who build a system, deployers who put it into use and operators who run it. 'Inferential processing', where a system derives, predicts or assesses something about a person from personal data, faces tighter governance, audit and certification requirements. Organisations must meet the new certification requirements from 1 January 2028. Middle East AI News says no enforcement measures or penalties have been disclosed so far. TITLE CARD «شو يعني؟»: the news ends here and our reading starts. Explain inference with credit scoring: the customer never typed the score, the system deduced it. Buying a system from a vendor does not by itself settle who is responsible. End-user line: if you use a tool at work that scores or profiles customers, expect more questions about how it reached its result.",
+      "enterprise_impact": "DIFC-registered firms using AI for credit scoring or risk profiling have about a year to inventory systems, assign provider, deployer and operator roles, and prepare for audit. Their technology suppliers will be drawn into the same work. The rules are DIFC's, not a UAE-wide law.",
+      "broll_ideas": [
+        "DIFC Gate exterior footage",
+        "Three-box graphic: provider, deployer, operator, with one duty question under each",
+        "Animation of personal data turning into an inferred credit score, then an audit stamp dated 1 January 2028"
+      ],
+      "approx_seconds": 115,
+      "story_id": "sfa74",
+      "watch_next": "Ask your team: which of our systems infer something about a person, and who is provider, deployer and operator for each? Ask the vendor: what audit evidence can you give us before 2028? Watch for details on certification and enforcement."
+    },
+    {
+      "track": "models",
+      "item_ids": [
+        "b18a86f5ca",
+        "69a29133e1",
+        "dc33dc6fdb",
+        "72737b847b",
+        "df03081f45"
+      ],
+      "headline_en": "Saudi Arabia measures AI response speed and tells public bodies to consider AI first",
+      "angle": "FACT: Two Saudi moves by different bodies. First, the regulator CST published its 2026 report on AI response times in the Kingdom. HUMAIN Chat had the shortest average model response time at 533 milliseconds, and DeepSeek had the lowest average API access latency at 21 milliseconds, according to SPA. Second, SDAIA, with the Digital Government Authority, issued an 'AI-First' policy on 27 December. It asks public entities to consider AI first where it is suitable, feasible and delivers measurable value. It does not require AI everywhere, and Middle East AI News says no targets, deadlines or budgets have been made public. TITLE CARD «شو يعني؟»: the news ends here and our reading starts. The two speed figures measure different things, so never rank 533 against 21: one is the model's response to a request, the other is the delay in reaching the service. Neither measures answer quality. Together, the two moves push buyers to demand measured evidence over demos. End-user line: a fast answer feels better, but it still needs checking.",
+      "enterprise_impact": "Vendors selling to Saudi public entities should expect to prove value against non-AI alternatives and to address data sovereignty, one of the policy's five principles. Buyers gain a regulator's local speed data as one input, to be tested alongside accuracy, security and cost.",
+      "broll_ideas": [
+        "Split graphic with two separate stopwatches: model response time 533 ms, API access latency 21 ms, labelled 'different measures'",
+        "Checklist card: suitable, feasible, measurable value",
+        "Riyadh skyline and government service counter footage"
+      ],
+      "approx_seconds": 115,
+      "story_id": "s0964",
+      "watch_next": "Ask vendors: what are your response time and accuracy on our own Arabic tasks, measured from inside the Kingdom? Watch whether SDAIA or the Digital Government Authority publishes targets or an enforcement mechanism."
+    },
+    {
+      "track": "other",
+      "item_ids": [
+        "d504ebe2a5",
+        "795b8653a5",
+        "72737b847b",
+        "b18a86f5ca",
+        "e293bb6a4c",
+        "4b2aa1a984"
+      ],
+      "headline_en": "Bottom line: trust and access matter more than the next model",
+      "angle": "Closing synthesis, with no new facts or figures. Three conclusions. One: access to AI compute is a permission that can lapse, so it needs managing like any critical supply. Two: Gulf regulators are asking for evidence, through certification in DIFC and through measured value and measured speed in Saudi Arabia. Three: an AI vendor's security and data practices are part of the product you buy. Return to the weekly thesis: for managers in this region, who you can trust and what you can reliably access matter more this week than what the newest model can do.",
+      "enterprise_impact": "Gives leaders a short agenda for their next AI meeting: continuity of access, proof of compliance and value, and vendor security and data practices.",
+      "broll_ideas": [
+        "Three-line summary card: access, evidence, trust",
+        "Quick recap montage of the episode's main graphics"
+      ],
+      "approx_seconds": 50,
+      "story_id": "s0964",
+      "watch_next": "Three questions to carry forward: will Washington act on the G42 authorization before it expires? How will DIFC certification and the Saudi policy work in practice? What will your AI vendors disclose about security and data collection?"
+    },
+    {
+      "track": "models",
+      "item_ids": [
+        "e293bb6a4c",
+        "61c821f685",
+        "1fa4ce1753",
+        "cd4c9a8114",
+        "104e66a465"
+      ],
+      "headline_en": "Google confirms an attacker copied code from two Gemini models",
+      "angle": "FACT: Google says an attacker broke into a standalone cloud testing environment on 24 and 25 December and obtained copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. The route was a vulnerability involving an employee credential. Alphabet disclosed it in a regulatory filing, Gulf News reports. Google says it has blocked the access, found no evidence of unauthorised access to customer, user or training data or of model tampering, and is working with law enforcement. Say 'code', as the sources do; do not say 'weights'. Separately, Google announced safeguards to stop Gemini being used to weaken widely used encryption, and accepts that some harmless requests may be refused. Do not link the two events as cause and effect. TITLE CARD «شو يعني؟»: the news ends here and our reading starts. The weak point was a credential and a test environment, which many companies also have. The no-customer-data finding is Google's own statement while the investigation continues. End-user line: Google reports no user data accessed and normal operations, but your own work login deserves the same care.",
+      "enterprise_impact": "Gulf and wider MENA organisations using Gemini have no reported customer data exposure to act on, but they do have a reason to ask about vendor test environments and to review their own. Security teams using Gemini for cryptography work should check whether legitimate requests are now refused.",
+      "broll_ideas": [
+        "Attack path graphic: employee credential, test environment, copied code, with customer data shown as a separate box marked 'no evidence of access, says Google'",
+        "Timeline: 24-25 December intrusion, 29 December filing",
+        "Title card «شو يعني؟» over a login screen"
+      ],
+      "approx_seconds": 110,
+      "story_id": "s75ec",
+      "watch_next": "Ask the vendor: how are test environments separated from customer systems, and how soon would you notify us? Ask your team: which employee credentials open our own test environments? Watch for investigation findings."
+    },
+    {
+      "track": "other",
+      "item_ids": [
+        "329267b111",
+        "e238750bf1",
+        "f0fd00cde6"
+      ],
+      "headline_en": "UAE businesses head into 2027 facing deepfakes and AI tools with too much access",
+      "angle": "The UAE Cyber Security Council on 25 December urged public and private organisations to report attacks, attempts and suspicious activity without delay, and told critical sectors to raise alert levels, The National reports. Authorities reported up to 250,000 hacking attempts on critical infrastructure during the Abu Dhabi Grand Prix; these are attempts, not breaches. The newer challenge is limiting what a company's own AI tools can reach. If time allows, add that Gulf News says employers will be able to renew work permits by chatting with the AI assistant Mira from March 2027. The internship item in this cluster is unrelated and should not be scripted.",
+      "enterprise_impact": "As AI assistants enter daily work and government services, access permissions become a security control. Companies need a clear reporting route and a second channel to verify unusual requests by message or video.",
+      "broll_ideas": [
+        "Video call mock-up with a 'verify by another channel' prompt",
+        "Permission panel showing which files an AI assistant can open"
+      ],
+      "approx_seconds": 40,
+      "story_id": "sb15a",
+      "watch_next": "Ask your team: which files and systems can our AI tools open today, and who approved that?"
+    },
+    {
+      "track": "models",
+      "item_ids": [
+        "4b2aa1a984",
+        "52602bfb12",
+        "40f93eed04",
+        "bc7bca2d29",
+        "d04a35ac33"
+      ],
+      "headline_en": "Anthropic ends undisclosed fraud-prevention test on Claude Desktop after privacy backlash",
+      "angle": "Anthropic switched off Umber Finch, a fraud-prevention test that collected information from some Claude Desktop accounts. The company says it ran on fewer than 10% of Free, Pro, Max and Ultra accounts between 15 and 27 December, not on Team or Enterprise accounts, did not read chats or documents, and that the collected data is being deleted. It also admitted the code was broader than the test required. Axios found no way for users to opt out. Call it a fraud-prevention test and attribute the scope to Anthropic. Optional closing line: CEO Dario Amodei now says security is the company's top priority for the new year.",
+      "enterprise_impact": "The business-account exclusion matters, but staff who use personal Claude accounts on work computers could have fallen within the test's scope. That makes account type a data governance question for companies here.",
+      "broll_ideas": [
+        "Two-column graphic: account types in the test and account types excluded, per Anthropic",
+        "Timeline bar from 15 to 27 December ending in 'disabled'"
+      ],
+      "approx_seconds": 40,
+      "story_id": "s4395",
+      "watch_next": "Ask your team: who uses personal AI accounts on work devices? Ask the vendor: what does the desktop app collect, and can we switch it off?"
+    },
+    {
+      "track": "models",
+      "item_ids": [
+        "66225b61c8",
+        "b3b8da1f65",
+        "38596d06ab",
+        "ff4388e73a",
+        "9237b13880"
+      ],
+      "headline_en": "NYT: SpaceX covertly used Claude to help train Grok; Musk disputes who cut access",
+      "angle": "Lead with the dispute, not Grok 4.8 testing, since SiliconANGLE now reports a Grok 5 beta. The New York Times, citing unnamed people, reports that SpaceX engineers covertly used Anthropic's models to help train Grok, and that Anthropic cut off access. Musk says he was the one who cut it off, in a dispute over data. Webrazzi reports that he did not explicitly deny the training claim, and that he says Tesla signed a long-term deal with Anthropic last week. Explain distillation in one line: using one model's answers to train another. Keep both versions attributed.",
+      "enterprise_impact": "Many AI providers' terms prohibit using outputs to train a competing model. Regional companies building their own models should check those terms, and plan for the possibility that access to a supplier can stop.",
+      "broll_ideas": [
+        "Distillation graphic: answers from model A feeding the training of model B",
+        "Side-by-side cards: 'NYT report' and 'Musk's account'"
+      ],
+      "approx_seconds": 40,
+      "story_id": "s5cac",
+      "watch_next": "Ask your team: do our AI contracts allow us to train on model outputs, and what is our fallback if access is suspended?"
+    }
+  ],
+  "quick_fire_item_ids": [
+    "1257edf984",
+    "6c66039605",
+    "77c6c93c74",
+    "46701037f5",
+    "ec94e7312a"
+  ],
+  "thumbnail_text_ar": "موافقة تنتهي 6 أبريل",
+  "language": "en",
+  "translated_from": "2026-W53",
+  "episode_title_en": "G42 chip approval ends April 6, 2027; Gemini code stolen",
+  "description_en": "This week: the US approval for G42 and Core42 to receive advanced AI chips ends on April 6, 2027 unless renewed. We also cover the theft of code from two Gemini models, new DIFC AI rules, Saudi Arabia's AI First policy, and an undisclosed Anthropic test on Claude users.",
+  "thumbnail_text_en": "Approval Ends / Code Stolen",
+  "thumbnail_text_b_en": "Expires April 6",
+  "title_options_en": [
+    "G42 chip approval ends April 6, 2027; Gemini code stolen",
+    "UAE's G42 chips: US approval lapses April 6 unless renewed",
+    "Gemini code stolen via test environment; DIFC AI audit rules"
+  ],
+  "short_hooks": [
+    {
+      "section": "The Chip Approval",
+      "hook": "US chip approval for G42 ends April 6",
+      "question": "Backup cloud provider or single provider: what does your company use?",
+      "answer": "Our pick: a backup provider, because the approval can expire if Washington stays silent.",
+      "hashtags": [
+        "#G42",
+        "#Core42",
+        "#UAE"
+      ]
+    },
+    {
+      "section": "The DIFC Rules",
+      "hook": "DIFC AI systems face audit by 2028",
+      "question": "",
+      "answer": "",
+      "hashtags": [
+        "#DIFC",
+        "#Dubai",
+        "#AIRegulation"
+      ]
+    },
+    {
+      "section": "The Gemini Code Theft",
+      "hook": "Attacker copied code of two Gemini models",
+      "question": "Test environment: locked down or open to many staff at your company?",
+      "answer": "Our pick: locked down, because the attacker got in through a test environment.",
+      "hashtags": [
+        "#Gemini",
+        "#Google",
+        "#Cybersecurity"
+      ]
+    },
+    {
+      "section": "AI First in Saudi Arabia",
+      "hook": "Saudi Arabia tells agencies: AI comes first",
+      "question": "",
+      "answer": "",
+      "hashtags": [
+        "#SaudiArabia",
+        "#SDAIA",
+        "#AIFirst"
+      ]
+    },
+    {
+      "section": "Cybersecurity in the UAE",
+      "hook": "UAE saw 250,000 cyber attempts a day",
+      "question": "Can your AI tools open salary files: yes, no, or unsure?",
+      "answer": "Our pick: unsure until checked, because tools may open files they shouldn't, like salaries.",
+      "hashtags": [
+        "#UAE",
+        "#Cybersecurity",
+        "#AbuDhabi"
+      ]
+    },
+    {
+      "section": "SpaceX and Claude",
+      "hook": "Anthropic cut off SpaceX over Claude, report says",
+      "question": "One AI model or several at your company: which do you use?",
+      "answer": "Our pick: several, because whoever loses the tool is the employee who works with it.",
+      "hashtags": [
+        "#Anthropic",
+        "#SpaceX",
+        "#Claude"
+      ]
+    },
+    {
+      "section": "Anthropic's Test",
+      "hook": "Anthropic's unannounced test collected device information",
+      "question": "Personal or company accounts for AI at work: which does your team use?",
+      "answer": "Our pick: company accounts, because Anthropic says the test did not run on company accounts.",
+      "hashtags": [
+        "#Anthropic",
+        "#Claude",
+        "#Privacy"
+      ]
+    }
+  ]
+}
