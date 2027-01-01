@@ -2694,3 +2694,10 @@ does not see an article's date.
   (1.45 MB, same picture).
 - **Lesson:** retired clips still hold their keys. Before opening the pull request, add the new clips to a copy of the catalogue and run
   `scripts/broll_catalog.py`: it must end without a PROBLEM line.
+
+## 2027-01-01: lines that scored 10 for Arabic still did not make sense to the founder's ear
+- **What happened:** the W53 Arabic listen came back with five lines to rewrite («موافقة الشرائح الأمريكية», «بيستاهل ينسأل», «منساها», «بشو حلّك
+  أحسن من حل عادي», «كيف رح تنحمى»), four to say right, and one fact behind the news: the script said China had not said how it would answer, while
+  Reuters had reported on 23 December that it was weighing rare-earth curbs (from sources, no official decision).
+- **Fix:** the lines rewritten as who does what; the rule with these examples is in `config/style_guide.md` §pronunciation and wording.
+- **Lesson:** "it has not said yet" is a claim too. Search for it on the day, as for any figure, and say what is reported and what is official.
