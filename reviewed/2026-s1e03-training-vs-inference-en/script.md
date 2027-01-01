@@ -462,5 +462,5 @@ Budget for usage, not just for the licence.
 [Pause 2s]
 
 [Face]
-This episode is part of our series, AI Explained. You'll find the whole series on the channel.
+This episode is part of our series, AI Explained. You'll find the series on the channel.
 If this helped, please like the video. Then subscribe, and tell me in the comments how AI is planned where you work.

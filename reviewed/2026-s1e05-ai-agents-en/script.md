@@ -613,5 +613,5 @@ Three: prompt injection has no proven fool-proof fix. So limit an agent's keys, 
 [Pause 2s]
 
 [Face]
-This episode is part of our series, AI Explained. You'll find the whole series on the channel.
+This episode is part of our series, AI Explained. You'll find the series on the channel.
 If this helped, please like the video, then subscribe and comment.

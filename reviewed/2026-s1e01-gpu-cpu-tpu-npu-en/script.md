@@ -539,6 +539,6 @@ Its own filing also lists real risks: a few big customers, outside factories and
 [Pause 2s]
 
 [Visual: title AI Explained: the series]
-This episode is part of our series, AI Explained. You'll find the whole series on the channel.
+This episode is part of our series, AI Explained. You'll find the series on the channel.
 [Face]
 If this helped, please like the video. Then subscribe, and tell me in the comments which chip your budget is paying for.

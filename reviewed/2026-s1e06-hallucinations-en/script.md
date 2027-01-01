@@ -557,6 +557,6 @@ Keep a human in charge where decisions matter, as UAE and Saudi guidance describ
 [Pause 2s]
 
 [Visual: stock abstract network of glowing nodes, animation]
-This episode is part of our series, AI Explained. You'll find the whole series on the channel.
+This episode is part of our series, AI Explained. You'll find the series on the channel.
 [Face]
 If this helped, please like the video, then subscribe and tell me in the comments how your organisation checks its AI.
