@@ -1,0 +1,97 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "confidential document folders in a filing cabinet drawer",
+  "start": 0.0,
+  "end": 3.84,
+  "seconds": 3.84,
+  "notes": [
+   "our own library clip «confidential document folders in a filing cabinet drawer»"
+  ],
+  "asset": "shot_000_stock.mp4",
+  "line": "Your own AI tool could be reading off-limits files"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Gulf waterfront towers under pink clouds, palms and boats",
+  "start": 3.84,
+  "end": 12.1,
+  "seconds": 8.26,
+  "notes": [
+   "absorbed a 2.7s visual shot",
+   "our own library clip «Gulf waterfront towers under pink clouds, palms and boats»"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "The National lists that among cyber threats facing UAE businesses in 2027 Security used to mean keeping attackers out"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Limit what your AI can reach",
+  "start": 12.1,
+  "end": 15.4,
+  "seconds": 3.3,
+  "notes": [],
+  "asset": "b8c68beb8a37623fd69b4fd0.mp4",
+  "line": "Now it also means restricting what your AI can reach"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cybersecurity shield, steel shield deflecting steel balls",
+  "start": 15.4,
+  "end": 18.66,
+  "seconds": 3.26,
+  "notes": [
+   "our own library clip «cybersecurity shield, steel shield deflecting steel balls»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "The pressure outside is real, too"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "250,000 | hacking attempts reported, at most",
+  "start": 18.66,
+  "end": 24.0,
+  "seconds": 5.34,
+  "notes": [],
+  "asset": "a58b45d56b2d407ecba1c253.mp4",
+  "line": "Authorities reported up to 250,000 hacking attempts during Abu Dhabi's 2026 Grand Prix"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "risk assessment checklist on a clipboard, audit",
+  "start": 24.0,
+  "end": 27.5,
+  "seconds": 3.5,
+  "notes": [
+   "our own library clip «risk assessment checklist on a clipboard, audit»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "So plan for both: who gets in, and what your AI can open"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 27.5,
+  "end": 31.57,
+  "seconds": 4.07,
+  "notes": [
+   "our own library clip «blue-hour Gulf office, blue task tiles leave screen, gold arrives»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Does your team know which files its AI assistant can read?"
+ }
+]

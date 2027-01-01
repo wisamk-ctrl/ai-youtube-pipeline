@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:03,790
+Your own AI tool could be reading off-limits files
+
+2
+00:00:03,840 --> 00:00:06,090
+The National lists that among cyber threats
+
+3
+00:00:06,140 --> 00:00:09,370
+facing UAE businesses in 2027
+
+4
+00:00:09,420 --> 00:00:12,050
+Security used to mean keeping attackers out
+
+5
+00:00:12,100 --> 00:00:15,350
+Now it also means restricting what your AI can reach
+
+6
+00:00:15,400 --> 00:00:18,610
+The pressure outside is real, too
+
+7
+00:00:18,660 --> 00:00:20,950
+Authorities reported up to 250,000 hacking
+
+8
+00:00:21,000 --> 00:00:23,950
+attempts during Abu Dhabi's 2026 Grand Prix
+
+9
+00:00:24,000 --> 00:00:26,770
+So plan for both: who gets in, and what your
+
+10
+00:00:26,820 --> 00:00:27,450
+AI can open
+
+11
+00:00:27,500 --> 00:00:31,150
+Does your team know which files its AI assistant can read?

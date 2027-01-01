@@ -1,0 +1,82 @@
+[
+  {
+    "source": "The National",
+    "source_type": "rss",
+    "title": "From deepfakes to rogue AI agents: Businesses in UAE face new era of cyber threats in 2027",
+    "summary": "A routine message from your colleague may be the next cyber threat to your company. A video call may not be what it seems. And an artificial intelligence tool brought in to save time could be reading files it was never meant to open. Businesses in the UAE are heading into 2027 facing threats that are harder to spot, while disruption can reach well beyond their own networks. The risks stretch from employee inboxes to the cloud services behind banking apps and the systems that run industrial equipment. On December 25, the UAE Cyber Security Council urged government and private sector organisations to report cyber attacks , attempted attacks and suspicious activity without delay. It also told critical sectors, including energy, finance, health and transport, to raise their alert levels and activate incident response plans. Regional tension , expanding digital infrastructure and the rapid adoption of AI are changing how businesses are exposed to cyber risks. For many, the challenge is no longer only keeping attackers out, but also restricting what their own AI tools can reach. At the height of the Iran conflict, the UAE faced up to 800,000 attempted cyber attacks a day, the council said, with electricity, water and other essential services among the targets. The pressure was evident again this month, when authorities reported up to 250,000 hacking attempt s focused on critical infrastructure during the Formula One Abu Dhabi Grand Prix. Some threats have also resulted in successful breaches. In September, Mohamed Al Kuwaiti, head of cyber security for the UAE government and chairman of the council, said a hacker had breached the systems of a private sector organisation supporting a government sector, accessed its data and demanded more than $5 million to prevent its release. The breach was traced to a software vulnerability that had not been patched. Cyber security company CloudSEK also recorded 2,588 indicators of cyber threat activity in the Emirates between April 2025 and August 2026. Those are warning signs identified by researchers rather than confirmed attacks. They involved maritime and industrial companies, as well as government and financial services. CloudSEK's Middle East Cyber Threat Landscape 2025-2026 report identified three main forces shaping the region: ransomware , politically driven hacktivism and state-linked espionage. The company also recorded activity by the hacktivist group Handala aimed at UAE infrastructure in April. The group has…",
+    "url": "https://www.thenationalnews.com/future/technology/2026/12/31/from-deepfakes-to-rogue-ai-agents-businesses-in-uae-face-new-era-of-cyber-threats-in-2027/",
+    "published": "2026-12-31T03:37:54+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 24.674,
+    "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 6.1,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 1.196,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 13.378
+    },
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "329267b111"
+  },
+  {
+    "source": "Gulf News",
+    "source_type": "rss",
+    "title": "UAE employers can renew work permits by chatting with AI assistant Mira from March 2027",
+    "summary": "",
+    "url": "https://gulfnews.com/uae/uae-employers-can-renew-work-permits-by-chatting-with-ai-assistant-mira-from-march-2027-1.500800332",
+    "published": "2026-12-30T07:56:12+00:00",
+    "author": "Abdulla Rasheed",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 14.525,
+    "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 0.0,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 1.015,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 9.51
+    },
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "e238750bf1"
+  },
+  {
+    "source": "Global South Opportunities",
+    "source_type": "rss",
+    "title": "Fully Funded MBZUAI Global Research Internship 2027 in UAE | Undergraduate and Master's Students from All Nationalities Eligible",
+    "summary": "Fully Funded MBZUAI Global Research Internship 2027 in UAE | Undergraduate and Master's Students from All Nationalities Eligible Global South Opportunities",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5DUGRqZGFoUjUyQmt6QmEyNmVGbXFxTlZzSFhyZW5UWWNKejJMZTFObFJ5RndUdDJRWXRZZ2d6UkdlS2hRVG1rVHRoUGM5aG10NTdMSk9lRi1ETHVMa3ltMEZDdmNTZkFlTjl3?oc=5",
+    "published": "2026-12-31T23:21:33+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.17,
+    "score": 19.379,
+    "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 0.0,
+      "regional": 8.0,
+      "engagement": 0.0,
+      "recency": 1.41,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 11.721
+    },
+    "track": "models",
+    "region": "gulf",
+    "entities": [
+      "MBZUAI"
+    ],
+    "id": "f0fd00cde6"
+  }
+]
