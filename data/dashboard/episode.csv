@@ -1,8 +1,8 @@
 week,step,status,date,link
-2026-W53,Script ready for review,next,,
-2026-W53,Script approved,waiting,,
-2026-W53,Episode and Shorts rendered,waiting,,
-2026-W53,Publish approved,waiting,,
-2026-W53,Scheduled on YouTube,waiting,,
-2026-W53,Public,waiting,,
+2026-W53,Script ready for review,done,2027-01-01,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/615
+2026-W53,Script approved,next,,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/615
+2026-W53,Episode and Shorts rendered,waiting,,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/615
+2026-W53,Publish approved,waiting,,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/615
+2026-W53,Scheduled on YouTube,waiting,,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/615
+2026-W53,Public,waiting,,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/615
 2026-W53,Shorts posted (0),waiting,,
