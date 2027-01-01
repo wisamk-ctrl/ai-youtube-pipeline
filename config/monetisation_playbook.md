@@ -73,9 +73,10 @@ CLAUDE.md (facts traced to a source, no invented figures, no investment advice, 
 - Sign-off: one short line asking viewers to like the video if it helped, then subscribe and comment
   (founder 2026-11-29: "like", not "Hype", which this line said until then).
   An evergreen series episode says one more line just before it (founder 2026-12-17): that the episode is part of
-  its series, by name, and that the whole series is on the channel. English: "This episode is part of our series,
-  AI in the Gulf. You'll find the whole series on the channel." Arabic: «هاي الحلقة جزء من سلسلة "الذكاء الاصطناعي
-  بالخليج". والسلسلة كلها بتلاقوها عالقناة.» It also names the series right after the
+  its series, by name, and that the series is on the channel. English: "This episode is part of our series,
+  AI in the Gulf. You'll find the series on the channel." Arabic: «هاي الحلقة جزء من سلسلة "الذكاء الاصطناعي
+  بالخليج". والسلسلة بتلاقوها عالقناة.» Only the last episode of a series to come out (S2 ep 7, S3 ep 5, S1 ep 7)
+  says "the whole series" / «وكل السلسلة», because only then is it true (founder 2027-01-01). It also names the series right after the
   welcome (founder 2026-12-21, config/lessons_editorial.md, "Evergreen series").
 - The description carries the digital-twin disclosure and "informational only, not financial advice".
 

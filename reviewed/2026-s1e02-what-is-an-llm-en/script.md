@@ -494,5 +494,5 @@ Three: parameters are a specification, not a score. Smaller, well-trained models
 [Pause 2s]
 
 [Face]
-This episode is part of our series, AI Explained. You'll find the whole series on the channel.
+This episode is part of our series, AI Explained. You'll find the series on the channel.
 If this helped, please like the video, then subscribe and tell me in the comments what you want explained next.
