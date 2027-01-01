@@ -13,7 +13,7 @@
  "hook": [
   "s062d",
   "sfa74",
-  "s75ec"
+  "s0964"
  ],
  "stories": [
   {
@@ -157,8 +157,8 @@
    "override": "",
    "slot": "deep",
    "slot_reason": "by rank",
-   "position": 1,
-   "ref": 1
+   "ref": 1,
+   "position": 1
   },
   {
    "title": "DIFC updates its data rules for AI: certification for systems that infer things about people, by 1 January 2028",
@@ -299,8 +299,248 @@
    "override": "",
    "slot": "deep",
    "slot_reason": "by rank",
-   "position": 2,
-   "ref": 2
+   "ref": 2,
+   "position": 2
+  },
+  {
+   "title": "CST Issues AI Services and Models Response Time Performance in Saudi Arabia 2026 Report",
+   "items": [
+    {
+     "source": "وكالة الأنباء السعودية",
+     "source_type": "rss",
+     "title": "CST Issues AI Services and Models Response Time Performance in Saudi Arabia 2026 Report",
+     "summary": "Monday 19 Rajab 1448 - December 28, 2026 CST Issues AI Services and Models Response Time Performance in Saudi Arabia 2026 Report Riyadh, December 28, 2026, SPA -- The Communications, Space and Technology Commission (CST) has issued its AI Services and Models Response Time Performance in Saudi Arabia 2026 report as part of its Meqyas initiative. The report measures AI model response time for user requests and API access latency for AI services. It aims to foster competition among service providers to enhance user experience, enable users to select the most suitable service provider, improve access to AI services over the Kingdom's telecommunications networks, and help users understand how AI models process their requests and the role of response time in this process. CST explained that the report examines the performance of the most widely used AI services and models in Saudi Arabia in 2026. HUMAIN Chat recorded the shortest average AI model response time at 533 ms, while DeepSeek recorded the lowest average API access latency at 21 ms. The report comes as part of CST's efforts to enhance the readiness of the Kingdom's digital infrastructure for the adoption of innovative technologies, ensure the best possible user experience across digital services, and promote transparency and competitiveness in the AI sector. Riyadh, December 28, 2026, SPA -- The Communications, Space and Technology Commission (CST) has issued its AI Services and Models Response Time Performance in Saudi Arabia 2026 report as part of its Meqyas initiative. The report measures AI model response time for user requests and API access latency for AI services. It aims to foster competition among service providers to enhance user experience, enable users to select the most suitable service provider, improve access to AI services over the Kingdom's telecommunications networks, and help users understand how AI models process their requests and the role of response time in this process. CST explained that the report examines the performance of the most widely used AI services and models in Saudi Arabia in 2026. HUMAIN Chat recorded the shortest average AI model response time at 533 ms, while DeepSeek recorded the lowest average API access latency at 21 ms. The report comes as part of CST's efforts to enhance the readiness of the Kingdom's digital infrastructure for the adoption of innovative technologies, ensure the best possible user experience across digital services, and promote transparency…",
+     "url": "https://www.spa.gov.sa/en/N2766469",
+     "published": "2026-12-28T09:52:26+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.69,
+     "score": 14.67,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 2.6,
+      "regional": 6.0,
+      "engagement": 0.0,
+      "recency": 0.691,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 12.966,
+      "repeat": -22.005
+     },
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "DeepSeek",
+      "Humain"
+     ],
+     "id": "b18a86f5ca"
+    },
+    {
+     "source": "ASHARQ AL-AWSAT English",
+     "source_type": "rss",
+     "title": "Saudi Arabia: HUMAIN Chat Records Shortest Average AI Model Response Time",
+     "summary": "Saudi Arabia: HUMAIN Chat Records Shortest Average AI Model Response Time ASHARQ AL-AWSAT English",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSUhkREkzVzNSOEQ0OTVmMU05NmUzSXJsZzlZemJKSDZUWGFsMDR1Yi1EcGVHS0d3QWw4bVNEalNKZkZqWFhlSVBTRThPUkFIa2VYemU0QTFBdTFYbGJiRERhUTdXVHFEbGhnYi1lWENnVDVkTUI4U2FNRnJWaVhYR1dnZlZuUzBuRTdoVTlGQmFDcUsyV1JBdzdNdzBSSTNoZUJEZ2wwcTQ2R3JCZGt6TDlhdkhIUjA?oc=5",
+     "published": "2026-12-28T11:08:15+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.521,
+     "score": 11.476,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 0.0,
+      "regional": 8.0,
+      "engagement": 0.0,
+      "recency": 0.699,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 13.177,
+      "repeat": -17.213
+     },
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "Humain"
+     ],
+     "id": "69a29133e1"
+    },
+    {
+     "source": "Arab News",
+     "source_type": "rss",
+     "title": "Saudi Arabia issues ‘AI First’ policy to boost productivity, improve services",
+     "summary": "Saudi Arabia issues ‘AI First’ policy to boost productivity, improve services Arab News",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNDY1RlhDd01TN3lxY0JQOXNtcmplZWtrU0Jjb3VIMlVfdWo0MjFZREcxS01HbWpIcEQ3VHlFYWhhLWtnemFuVW16SkpQd3lmMDc1SzlsRWp3djdVTVV6ZXRJRkg5S1ZPc0lyYTllY0ZOOU5XYjFqWUZuXzNnVWVGVXM0ZFhsa3Q0M3lvZ3NuTFJPSVJPOHZGeGoxUU9oUXZabFJ0TEJoOUluYnJjSnB6dE5qYklTRUIteEc3dQ?oc=5",
+     "published": "2026-12-28T12:57:29+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 8.946,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 4.0,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.709,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 13.177,
+      "repeat": -13.419
+     },
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "SDAIA"
+     ],
+     "id": "dc33dc6fdb"
+    },
+    {
+     "source": "Middle East AI News",
+     "source_type": "rss",
+     "title": "Saudi Arabia issues ‘AI-First’ policy for Saudi public bodies",
+     "summary": "#SaudiArabia #AIPolicy - Saudi Data and Artificial Intelligence Authority (SDAIA) has issued an “AI-First” policy, developed with the Digital Government Authority (DGA), to speed up AI adoption across Saudi public entities. The new policy asks government organisations to consider AI first when developing services, processes and initiatives, provided it is suitable, feasible and delivers measurable value. The goals are higher productivity, better spending efficiency and improved service quality. SO WHAT? - It’s important to note that the policy doesn’t tell government bodies to use AI everywhere. However, it makes AI the first option to test, and government entities must be prove use cases against alternatives. The AI first policy also prioritises tangible results over pilots and demonstrations. No targets, deadlines or budgets figures have yet been released to the public, nor how the directive might be encouraged or enforced by DGA or SDAIA. KEY POINTS: Saudi Data and Artificial Intelligence Authority (SDAIA) issued an ‘AI-First’ policy on 27 December 2026, together with the Digital Government Authority (DGA) . The new polocy aims to promote AI adoption across public entities and improve operational efficiency and the beneficiary experience. The AI first policy sets an institutional approach that prioritises AI in business operations, services and processes, wherever suitability and feasibility have been demonstrated. However, it stress that AI isn’t meant for every area of work. Public entities are encouraged to use AI in three areas: business planning and workforce management, service design and process development, and procurement and contracting planning to cut costs and maximise the value of spending. Decisions on adoption should rest on suitability and feasibility compared with alternatives, measurable added value, and compliance with regulatory, technical and security requirements. Five principles underpin the policy: Human Empowerment, Value Before Technology, Gradual Adoption, Responsible Use and Data Sovereignty. They aim to preserve the human role, protect data and manage risk. Three pillars guide adoption: strategic and regulatory directions aligned with entities’ priorities, institutional enablers such as skills, data and infrastructure, and practical outcomes showing the impact on productivity, quality and efficiency. The policy calls for a move beyond experimental or superficial AI use. That means assessing readiness, verifying feasibility,…",
+     "url": "https://www.middleeastainews.com/p/saudi-arabia-issues-ai-first-policy",
+     "published": "2026-12-27T15:58:19+00:00",
+     "author": "Carrington Malin",
+     "engagement": 0,
+     "source_weight": 1.3,
+     "score": 9.616,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 6.1,
+      "regional": 6.0,
+      "engagement": 0.0,
+      "recency": 0.596,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 12.966,
+      "repeat": -14.423
+     },
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "SDAIA",
+      "Together AI"
+     ],
+     "id": "72737b847b"
+    },
+    {
+     "source": "jawlah.co",
+     "source_type": "rss",
+     "title": "HUMAIN leads AI services in response speed in Saudi Arabia",
+     "summary": "HUMAIN leads AI services in response speed in Saudi Arabia jawlah.co",
+     "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE5oQm5sb29ZS2JuTFdJalVBVVNYc1JvclZzSlJUaUdUSEhZUnpQRkh0Z3YwZFptbG5OOTJDbkNCbw?oc=5",
+     "published": "2026-12-28T16:50:37+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.521,
+     "score": 8.833,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 0.0,
+      "regional": 8.0,
+      "engagement": 0.0,
+      "recency": 0.733,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 12.744,
+      "repeat": -13.249
+     },
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "Humain"
+     ],
+     "id": "df03081f45"
+    }
+   ],
+   "outlets": [
+    "SPA",
+    "Asharq Al-Awsat",
+    "Middle East AI News",
+    "Arab News",
+    "Google News"
+   ],
+   "outlet_count": 5,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "trusted": 3,
+   "about_ai": true,
+   "verified": true,
+   "regions": [
+    "gulf"
+   ],
+   "flagged": true,
+   "repeat": [
+    "Saudi Arabia’s HUMAIN aims to open first AI campus in 2027",
+    "HUMAIN Cloud Could Give Users Access to Quantum Hardware in Saudi Arabia",
+    "SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia"
+   ],
+   "published": "2026-12-28T16:50:37+00:00",
+   "lead_score": 14.67,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "arabia",
+    "saudi"
+   ],
+   "id": "s0964",
+   "kind": "regional",
+   "scores": {
+    "decision_impact": {
+     "score": 2,
+     "reason": "The AI-First policy and CST rankings affect how vendors pitch Saudi public bodies and which AI service to choose."
+    },
+    "regional_consequence": {
+     "score": 3,
+     "reason": "SDAIA and DGA issued the AI-First policy; CST's report ranks HUMAIN Chat and DeepSeek in Saudi Arabia."
+    },
+    "evidence": {
+     "score": 3,
+     "reason": "Primary SPA release plus Arab News, Asharq Al-Awsat and Middle East AI News."
+    },
+    "tension": {
+     "score": 2,
+     "reason": "AI-first with no published targets, deadlines, budgets or enforcement."
+    }
+   },
+   "regional_actor": "SDAIA",
+   "decision_frame": "regulation",
+   "short": {
+    "job": "breaking",
+    "fact": "SDAIA and the Digital Government Authority issued an AI-First policy on Dec 27 asking public bodies to consider AI first where suitable, feasible and measurably valuable, with no targets, deadlines or budgets published.",
+    "implication": "Vendors selling to Saudi public bodies should expect use cases to be tested against alternatives and judged on outcomes, not pilots.",
+    "question": "Without budgets or enforcement, will AI-First change procurement?"
+   },
+   "summary": "Saudi Arabia issued an AI-First policy for public bodies, and CST's report found HUMAIN Chat had the shortest average response time at 533 ms.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 17,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new development on a story we covered: Saudi Arabia’s HUMAIN aims to open first AI campus in 2027; HUMAIN Cloud Could Give Users Access to Quantum Hardware in Saudi Arabia; SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (SPA, Asharq Al-Awsat, Middle East AI News, Arab News)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
+   "override": "deep",
+   "slot": "deep",
+   "slot_reason": "founder decision",
+   "ref": 3,
+   "position": 3
   },
   {
    "title": "Google admits cyber intrusion to obtain code from two Gemini AI models",
@@ -561,478 +801,8 @@
    "override": "",
    "slot": "deep",
    "slot_reason": "by rank",
-   "position": 3,
-   "ref": 3
-  },
-  {
-   "title": "Iran threatens US AI infrastructure if war resumes. What is at stake?",
-   "items": [
-    {
-     "source": "Al Jazeera",
-     "source_type": "rss",
-     "title": "Iran threatens US AI infrastructure if war resumes. What is at stake?",
-     "summary": "Iran’s Islamic Revolutionary Guard Corps (IRGC) has warned US officials that renewed military action in the new year could trigger retaliation against the country’s artificial intelligence (AI) infrastructure. In an address directed at the US public on Friday, the IRGC’s spokesman, Hossein Mohebbi, warned that air strikes on the country could have disastrous consequences for the US’s AI investments in the region. Although Mohebbi did not specify which assets Tehran had its sights set on, he guaranteed that it would turn them “into ashes”. Iran’s latest cyber threat arrives as Washington has declared its interest in establishing itself as a leader in the field, with US President Donald Trump announcing the “Super Intelligence” task force, the American president’s preferred term for AI, in October that would guarantee US dominance and protect US innovation. In March, Iran’s Tasnim news agency said the IRGC had published a list of Iran’s “new targets,” which included cloud infrastructure in the region belonging to Google, Microsoft, and Oracle in Israel, as well as similar centres in the Gulf states. Later that same month, Iran listed additional US firms in a Telegram statement, including Google, Meta, and Apple, as well as the Emirati AI company G42, a primary regional partner for US AI hardware, cloud, and model deployments. The United Arab Emirates (UAE) has strengthened its relationship with the US through key technological projects that offer US-based AI companies the necessary space, or “campuses”, to build out data centres. The move has placed AI among the UAE’s core national strategies, with heavy investment in US technology firms. One of the flagship projects is a collaboration with G42, an artificial intelligence and cloud holding company. G42 will oversee the construction of Stargate UAE, a planned one-gigawatt computer cluster in Abu Dhabi, with the likes of OpenAI and Nvidia. Saudi Arabia has also followed a similar model to the UAE. The country is building its own AI model, Humain, which launched in May 2025 and was backed by the Public Investment Fund and Saudi Aramco, the state-owned oil company. Saudi Arabia has proposed a six-gigawatt Humain al-Saad “campus” in Riyadh. Microsoft has committed heavily to the region as well, announcing in November 2025 that its total UAE investment would reach $15bn by the end of 2029, according to the Reuters news agency. This September, it announced via a blog post that it would invest more than $10bn in…",
-     "url": "https://www.aljazeera.com/news/2026/12/25/iran-threatens-us-ai-infrastructure-if-war-resumes-what-is-at-stake",
-     "published": "2026-12-25T22:19:48+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.69,
-     "score": 31.76,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 3.2,
-      "regional": 4.0,
-      "engagement": 0.0,
-      "recency": 0.421,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 11.721
-     },
-     "track": "models",
-     "region": "gulf",
-     "entities": [
-      "G42",
-      "Humain",
-      "NVIDIA",
-      "OpenAI"
-     ],
-     "id": "55c36fb3ea"
-    },
-    {
-     "source": "Gulf News",
-     "source_type": "rss",
-     "title": "Iran threatens to hit US AI infrastructure in Middle East",
-     "summary": "Iran threatens to attack US AI sites in Middle East if war resumes",
-     "url": "https://gulfnews.com/world/mena/iran-threatens-to-hit-us-ai-infrastructure-in-middle-east-1.500796436",
-     "published": "2026-12-26T11:52:02+00:00",
-     "author": "IANS",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 17.648,
-     "score_breakdown": {
-      "watchlist": 0.0,
-      "enterprise": 0.0,
-      "regional": 4.0,
-      "engagement": 0.0,
-      "recency": 0.471,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 13.177
-     },
-     "track": "",
-     "region": "gulf",
-     "entities": [],
-     "id": "362e6a3020"
-    },
-    {
-     "source": "www.thenationalnews.com",
-     "source_type": "rss",
-     "title": "Trump's secret letter to Iran: Tehran rejects offer for direct talks to avert renewed war",
-     "summary": "US President Donald Trump's administration sent Iran a secret message earlier this month proposing direct negotiations to avert a renewed escalation of the war, but Tehran rejected the approach. A letter signed by US Vice President JD Vance and Treasury Secretary Scott Bessent said Mr Trump had authorised them to represent the \"unified position of the United States government\", Axios reported. The letter, dated December 5, also offered to present Washington's proposals directly to Tehran’s negotiators, without intermediaries, Axios added, quoting a copy of the message it obtained and a source briefed on its contents. \"The United States will no longer communicate through mediators. There needs to be direct contact within days if the two sides hope to avoid escalation and move beyond the current status quo of neither peace nor war,\" the letter said. The message was delivered to Iran around December 10 through an intermediary, although the precise channel remains unclear. Iran's semi-official Fars news agency, which is affiliated with the Islamic Revolutionary Guard Corps, said that Washington had sent a letter through three intermediaries. It reported that the message included a number for direct contact with US officials via a messaging app, but that Iran ignored it. The initiative followed two meetings at the White House on December 3 involving Mr Vance and Mr Bessent, Axios said. One brought together senior Gulf officials to discuss communication channels with Tehran and possible negotiations, it reported, while the other involved Indian-born businessman Gaurav Srivastava, who provided information about Iran's oil trade and served as an unofficial channel to Iranian officials. Gulf officials had reportedly expressed reservations about his involvement. The proposed talks came as the conflict remained deadlocked after months of fighting. Washington has maintained a naval blockade of Iranian ports, sharply restricting the country's ability to export oil and depriving Tehran of a crucial source of revenue. Iran's economic crisis has deepened under the pressure of the blockade, sanctions and wartime disruption, with inflation and the collapse of oil exports compounding the strain on government finances. In a post on X on Sunday night, Mr Bessent sought to highlight the scale of Iran's economic deterioration, pointing to the collapse of its currency to record lows of around three million to the US dollar. \"Congratulations to the IRGC: the Iranian rial was the…",
-     "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/trumps-secret-letter-to-iran-tehran-rejects-offer-for-direct-talks-to-avert-renewed-war/",
-     "published": "2026-12-28T05:16:19+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 13.266,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 0.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.665,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 11.101
-     },
-     "track": "chips",
-     "region": "inference",
-     "entities": [
-      "Together AI"
-     ],
-     "id": "db87a6e515"
-    },
-    {
-     "source": "Dawn",
-     "source_type": "rss",
-     "title": "WATCH: IRGC spokesman says Iran will target US intelligence infrastructure if war resumes",
-     "summary": "WATCH: IRGC spokesman says Iran will target US intelligence infrastructure if war resumes Dawn",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSmM5NmVlZ1M1YWh2YVNDTVZLTlpSX0JSOEw1REI1d2hUNEt5UTdld3ZmV0FLbmxZX0pKdlVFWi1qWXdiR216UTU2RkZqeTV4NzJka191Q1F4cFNWVWJuR254dmVZUW85d1hIbU44Ri1XUFRfMVR6ZTNLQlpyZ2dzdVRWV1NLaHNxQ1pEWmxQZXFMY1p0c0UteHJJT1FCQ0NKeENHNkNjS1p3a3Z3NW5FeXQ3ckgzdjRTaTBfTTFhZw?oc=5",
-     "published": "2026-12-26T07:50:36+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 12.966,
-     "score_breakdown": {
-      "watchlist": 0.0,
-      "enterprise": 0.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.456,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 12.51
-     },
-     "track": "",
-     "region": "pakistan",
-     "entities": [],
-     "id": "56805322ae"
-    },
-    {
-     "source": "Anadolu Ajansı",
-     "source_type": "rss",
-     "title": "Iran threatens to target US AI facilities in region if attacked again",
-     "summary": "Iran threatens to target US AI facilities in region if attacked again Anadolu Ajansı",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ2FRQU9KUENVdFhMQUNTTHdEZzJMVWU2X2VBY1JCbkhFZlItUmtZZXh6UVlwMEp4TXZHbmZUdDg5Rk5RV1BvU0RsVUFmT2Fkdi1jMDliYzNKWWNHcW9LZGZQYTg0LUY0bVQ5WUdQQUZRNnRfTUlzUXZpMnBBczNzbjEtTDhmLVBMWnMyRUlXeVZ0YXJqT0VGazJzQVFFbXREbVNvODU2ZDdTdTE3SmRlUTNB?oc=5",
-     "published": "2026-12-25T22:24:57+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 11.522,
-     "score_breakdown": {
-      "watchlist": 0.0,
-      "enterprise": 0.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.421,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 11.101
-     },
-     "track": "",
-     "region": "turkey",
-     "entities": [],
-     "id": "e2ba36e9f8"
-    }
-   ],
-   "outlets": [
-    "Al Jazeera",
-    "The Business Standard",
-    "Around Prague",
-    "Gulf News",
-    "Google News",
-    "CASRAI",
-    "The National",
-    "Dawn",
-    "Anadolu Agency"
-   ],
-   "outlet_count": 9,
-   "tiers": [
-    "A",
-    "B",
-    "C"
-   ],
-   "trusted": 5,
-   "about_ai": true,
-   "verified": true,
-   "regions": [
-    "gulf"
-   ],
-   "flagged": true,
-   "repeat": [],
-   "published": "2026-12-31T08:11:11+00:00",
-   "lead_score": 31.76,
-   "advice_bait": false,
-   "routine_release": false,
-   "common_words": [
-    "iran",
-    "threaten"
-   ],
-   "id": "s87f6",
-   "kind": "regional",
-   "scores": {
-    "decision_impact": {
-     "score": 2,
-     "reason": "Gulf managers hosting or relying on US AI infrastructure must weigh physical and cyber risk."
-    },
-    "regional_consequence": {
-     "score": 3,
-     "reason": "Sources name G42, Stargate UAE, Humain and Microsoft's UAE investment as exposed targets."
-    },
-    "evidence": {
-     "score": 2,
-     "reason": "Al Jazeera, Gulf News, Anadolu and Dawn report the IRGC statement, but it is a threat, not an action."
-    },
-    "tension": {
-     "score": 3,
-     "reason": "US AI buildout in the Gulf sits against open threats from Iran if the war resumes."
-    }
-   },
-   "regional_actor": "G42",
-   "decision_frame": "risk",
-   "short": {
-    "job": "breaking",
-    "fact": "The IRGC spokesman warned that if war resumes, US AI investments in the region could be turned to ashes, without naming specific assets.",
-    "implication": "Gulf managers depending on US-linked data centres and cloud regions should review resilience and continuity plans.",
-    "question": "If AI campuses become strategic targets, how much of your workload sits in one site or one vendor?"
-   },
-   "summary": "Iran's IRGC warned that renewed US strikes could trigger attacks on US AI infrastructure in the region, and Tehran has previously listed G42 and Gulf cloud centres as targets.",
-   "judged_by": "claude-sonnet-5-5",
-   "total": 17,
-   "max_total": 21,
-   "gates": {
-    "new": {
-     "pass": true,
-     "reason": "new this week"
-    },
-    "verified": {
-     "pass": true,
-     "reason": "tier A/B/C (Al Jazeera, The Business Standard, Around Prague, Gulf News)"
-    },
-    "depth": {
-     "pass": true,
-     "reason": "enough for 60-180 s"
-    },
-    "kill": {
-     "pass": true,
-     "reason": "not on the kill list"
-    }
-   },
-   "override": "",
-   "slot": "quick",
-   "slot_reason": "by rank",
-   "position": 4,
-   "ref": 4
-  },
-  {
-   "title": "CST Issues AI Services and Models Response Time Performance in Saudi Arabia 2026 Report",
-   "items": [
-    {
-     "source": "وكالة الأنباء السعودية",
-     "source_type": "rss",
-     "title": "CST Issues AI Services and Models Response Time Performance in Saudi Arabia 2026 Report",
-     "summary": "Monday 19 Rajab 1448 - December 28, 2026 CST Issues AI Services and Models Response Time Performance in Saudi Arabia 2026 Report Riyadh, December 28, 2026, SPA -- The Communications, Space and Technology Commission (CST) has issued its AI Services and Models Response Time Performance in Saudi Arabia 2026 report as part of its Meqyas initiative. The report measures AI model response time for user requests and API access latency for AI services. It aims to foster competition among service providers to enhance user experience, enable users to select the most suitable service provider, improve access to AI services over the Kingdom's telecommunications networks, and help users understand how AI models process their requests and the role of response time in this process. CST explained that the report examines the performance of the most widely used AI services and models in Saudi Arabia in 2026. HUMAIN Chat recorded the shortest average AI model response time at 533 ms, while DeepSeek recorded the lowest average API access latency at 21 ms. The report comes as part of CST's efforts to enhance the readiness of the Kingdom's digital infrastructure for the adoption of innovative technologies, ensure the best possible user experience across digital services, and promote transparency and competitiveness in the AI sector. Riyadh, December 28, 2026, SPA -- The Communications, Space and Technology Commission (CST) has issued its AI Services and Models Response Time Performance in Saudi Arabia 2026 report as part of its Meqyas initiative. The report measures AI model response time for user requests and API access latency for AI services. It aims to foster competition among service providers to enhance user experience, enable users to select the most suitable service provider, improve access to AI services over the Kingdom's telecommunications networks, and help users understand how AI models process their requests and the role of response time in this process. CST explained that the report examines the performance of the most widely used AI services and models in Saudi Arabia in 2026. HUMAIN Chat recorded the shortest average AI model response time at 533 ms, while DeepSeek recorded the lowest average API access latency at 21 ms. The report comes as part of CST's efforts to enhance the readiness of the Kingdom's digital infrastructure for the adoption of innovative technologies, ensure the best possible user experience across digital services, and promote transparency…",
-     "url": "https://www.spa.gov.sa/en/N2766469",
-     "published": "2026-12-28T09:52:26+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.69,
-     "score": 14.67,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 2.6,
-      "regional": 6.0,
-      "engagement": 0.0,
-      "recency": 0.691,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 12.966,
-      "repeat": -22.005
-     },
-     "track": "models",
-     "region": "gulf",
-     "entities": [
-      "DeepSeek",
-      "Humain"
-     ],
-     "id": "b18a86f5ca"
-    },
-    {
-     "source": "ASHARQ AL-AWSAT English",
-     "source_type": "rss",
-     "title": "Saudi Arabia: HUMAIN Chat Records Shortest Average AI Model Response Time",
-     "summary": "Saudi Arabia: HUMAIN Chat Records Shortest Average AI Model Response Time ASHARQ AL-AWSAT English",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSUhkREkzVzNSOEQ0OTVmMU05NmUzSXJsZzlZemJKSDZUWGFsMDR1Yi1EcGVHS0d3QWw4bVNEalNKZkZqWFhlSVBTRThPUkFIa2VYemU0QTFBdTFYbGJiRERhUTdXVHFEbGhnYi1lWENnVDVkTUI4U2FNRnJWaVhYR1dnZlZuUzBuRTdoVTlGQmFDcUsyV1JBdzdNdzBSSTNoZUJEZ2wwcTQ2R3JCZGt6TDlhdkhIUjA?oc=5",
-     "published": "2026-12-28T11:08:15+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.521,
-     "score": 11.476,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 0.0,
-      "regional": 8.0,
-      "engagement": 0.0,
-      "recency": 0.699,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 13.177,
-      "repeat": -17.213
-     },
-     "track": "models",
-     "region": "gulf",
-     "entities": [
-      "Humain"
-     ],
-     "id": "69a29133e1"
-    },
-    {
-     "source": "Arab News",
-     "source_type": "rss",
-     "title": "Saudi Arabia issues ‘AI First’ policy to boost productivity, improve services",
-     "summary": "Saudi Arabia issues ‘AI First’ policy to boost productivity, improve services Arab News",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNDY1RlhDd01TN3lxY0JQOXNtcmplZWtrU0Jjb3VIMlVfdWo0MjFZREcxS01HbWpIcEQ3VHlFYWhhLWtnemFuVW16SkpQd3lmMDc1SzlsRWp3djdVTVV6ZXRJRkg5S1ZPc0lyYTllY0ZOOU5XYjFqWUZuXzNnVWVGVXM0ZFhsa3Q0M3lvZ3NuTFJPSVJPOHZGeGoxUU9oUXZabFJ0TEJoOUluYnJjSnB6dE5qYklTRUIteEc3dQ?oc=5",
-     "published": "2026-12-28T12:57:29+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 8.946,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 4.0,
-      "regional": 4.0,
-      "engagement": 0.0,
-      "recency": 0.709,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 13.177,
-      "repeat": -13.419
-     },
-     "track": "models",
-     "region": "gulf",
-     "entities": [
-      "SDAIA"
-     ],
-     "id": "dc33dc6fdb"
-    },
-    {
-     "source": "Middle East AI News",
-     "source_type": "rss",
-     "title": "Saudi Arabia issues ‘AI-First’ policy for Saudi public bodies",
-     "summary": "#SaudiArabia #AIPolicy - Saudi Data and Artificial Intelligence Authority (SDAIA) has issued an “AI-First” policy, developed with the Digital Government Authority (DGA), to speed up AI adoption across Saudi public entities. The new policy asks government organisations to consider AI first when developing services, processes and initiatives, provided it is suitable, feasible and delivers measurable value. The goals are higher productivity, better spending efficiency and improved service quality. SO WHAT? - It’s important to note that the policy doesn’t tell government bodies to use AI everywhere. However, it makes AI the first option to test, and government entities must be prove use cases against alternatives. The AI first policy also prioritises tangible results over pilots and demonstrations. No targets, deadlines or budgets figures have yet been released to the public, nor how the directive might be encouraged or enforced by DGA or SDAIA. KEY POINTS: Saudi Data and Artificial Intelligence Authority (SDAIA) issued an ‘AI-First’ policy on 27 December 2026, together with the Digital Government Authority (DGA) . The new polocy aims to promote AI adoption across public entities and improve operational efficiency and the beneficiary experience. The AI first policy sets an institutional approach that prioritises AI in business operations, services and processes, wherever suitability and feasibility have been demonstrated. However, it stress that AI isn’t meant for every area of work. Public entities are encouraged to use AI in three areas: business planning and workforce management, service design and process development, and procurement and contracting planning to cut costs and maximise the value of spending. Decisions on adoption should rest on suitability and feasibility compared with alternatives, measurable added value, and compliance with regulatory, technical and security requirements. Five principles underpin the policy: Human Empowerment, Value Before Technology, Gradual Adoption, Responsible Use and Data Sovereignty. They aim to preserve the human role, protect data and manage risk. Three pillars guide adoption: strategic and regulatory directions aligned with entities’ priorities, institutional enablers such as skills, data and infrastructure, and practical outcomes showing the impact on productivity, quality and efficiency. The policy calls for a move beyond experimental or superficial AI use. That means assessing readiness, verifying feasibility,…",
-     "url": "https://www.middleeastainews.com/p/saudi-arabia-issues-ai-first-policy",
-     "published": "2026-12-27T15:58:19+00:00",
-     "author": "Carrington Malin",
-     "engagement": 0,
-     "source_weight": 1.3,
-     "score": 9.616,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 6.1,
-      "regional": 6.0,
-      "engagement": 0.0,
-      "recency": 0.596,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 12.966,
-      "repeat": -14.423
-     },
-     "track": "models",
-     "region": "gulf",
-     "entities": [
-      "SDAIA",
-      "Together AI"
-     ],
-     "id": "72737b847b"
-    },
-    {
-     "source": "jawlah.co",
-     "source_type": "rss",
-     "title": "HUMAIN leads AI services in response speed in Saudi Arabia",
-     "summary": "HUMAIN leads AI services in response speed in Saudi Arabia jawlah.co",
-     "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE5oQm5sb29ZS2JuTFdJalVBVVNYc1JvclZzSlJUaUdUSEhZUnpQRkh0Z3YwZFptbG5OOTJDbkNCbw?oc=5",
-     "published": "2026-12-28T16:50:37+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.521,
-     "score": 8.833,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 0.0,
-      "regional": 8.0,
-      "engagement": 0.0,
-      "recency": 0.733,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 12.744,
-      "repeat": -13.249
-     },
-     "track": "models",
-     "region": "gulf",
-     "entities": [
-      "Humain"
-     ],
-     "id": "df03081f45"
-    }
-   ],
-   "outlets": [
-    "SPA",
-    "Asharq Al-Awsat",
-    "Middle East AI News",
-    "Arab News",
-    "Google News"
-   ],
-   "outlet_count": 5,
-   "tiers": [
-    "A",
-    "B",
-    "C"
-   ],
-   "trusted": 3,
-   "about_ai": true,
-   "verified": true,
-   "regions": [
-    "gulf"
-   ],
-   "flagged": true,
-   "repeat": [
-    "Saudi Arabia’s HUMAIN aims to open first AI campus in 2027",
-    "HUMAIN Cloud Could Give Users Access to Quantum Hardware in Saudi Arabia",
-    "SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia"
-   ],
-   "published": "2026-12-28T16:50:37+00:00",
-   "lead_score": 14.67,
-   "advice_bait": false,
-   "routine_release": false,
-   "common_words": [
-    "arabia",
-    "saudi"
-   ],
-   "id": "s0964",
-   "kind": "regional",
-   "scores": {
-    "decision_impact": {
-     "score": 2,
-     "reason": "The AI-First policy and CST rankings affect how vendors pitch Saudi public bodies and which AI service to choose."
-    },
-    "regional_consequence": {
-     "score": 3,
-     "reason": "SDAIA and DGA issued the AI-First policy; CST's report ranks HUMAIN Chat and DeepSeek in Saudi Arabia."
-    },
-    "evidence": {
-     "score": 3,
-     "reason": "Primary SPA release plus Arab News, Asharq Al-Awsat and Middle East AI News."
-    },
-    "tension": {
-     "score": 2,
-     "reason": "AI-first with no published targets, deadlines, budgets or enforcement."
-    }
-   },
-   "regional_actor": "SDAIA",
-   "decision_frame": "regulation",
-   "short": {
-    "job": "breaking",
-    "fact": "SDAIA and the Digital Government Authority issued an AI-First policy on Dec 27 asking public bodies to consider AI first where suitable, feasible and measurably valuable, with no targets, deadlines or budgets published.",
-    "implication": "Vendors selling to Saudi public bodies should expect use cases to be tested against alternatives and judged on outcomes, not pilots.",
-    "question": "Without budgets or enforcement, will AI-First change procurement?"
-   },
-   "summary": "Saudi Arabia issued an AI-First policy for public bodies, and CST's report found HUMAIN Chat had the shortest average response time at 533 ms.",
-   "judged_by": "claude-sonnet-5-5",
-   "total": 17,
-   "max_total": 21,
-   "gates": {
-    "new": {
-     "pass": true,
-     "reason": "new development on a story we covered: Saudi Arabia’s HUMAIN aims to open first AI campus in 2027; HUMAIN Cloud Could Give Users Access to Quantum Hardware in Saudi Arabia; SVC Releases New Report on AI Venture Capital Investment in Saudi Arabia"
-    },
-    "verified": {
-     "pass": true,
-     "reason": "tier A/B/C (SPA, Asharq Al-Awsat, Middle East AI News, Arab News)"
-    },
-    "depth": {
-     "pass": true,
-     "reason": "enough for 60-180 s"
-    },
-    "kill": {
-     "pass": true,
-     "reason": "not on the kill list"
-    }
-   },
-   "override": "",
-   "slot": "quick",
-   "slot_reason": "by rank",
-   "position": 5,
-   "ref": 5
+   "ref": 4,
+   "position": 4
   },
   {
    "title": "From deepfakes to rogue AI agents: Businesses in UAE face new era of cyber threats in 2027",
@@ -1197,238 +967,8 @@
    "override": "",
    "slot": "quick",
    "slot_reason": "by rank",
-   "position": 6,
-   "ref": 6
-  },
-  {
-   "title": "Intel Stock Falls as China AI Chip Law Threatens a $22 Billion Opportunity: What Is Next for INTC Shares?",
-   "items": [
-    {
-     "source": "International Business Times Australia",
-     "source_type": "rss",
-     "title": "Intel Stock Falls as China AI Chip Law Threatens a $22 Billion Opportunity: What Is Next for INTC Shares?",
-     "summary": "Intel Stock Falls as China AI Chip Law Threatens a $22 Billion Opportunity: What Is Next for INTC Shares? International Business Times Australia",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9OaWdWTDBrcVctbFR5SWxvMWZiMWVwNlJTejNrX1pWNDRhNTlFUERGQlo1eXNLaThEc244RWczLUpFN0RXOXRiR3Jyc3p1SjN6TnA3dGtvRXpIdHdlMmJudnMzWDJwUmowN29TSFVmNDhpMzlyam1Md3luZGs?oc=5",
-     "published": "2026-12-29T14:48:26+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 19.522,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 1.8,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.88,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 17.265
-     },
-     "track": "chips",
-     "region": "makers",
-     "entities": [
-      "Intel"
-     ],
-     "id": "1257edf984"
-    },
-    {
-     "source": "Zawya",
-     "source_type": "rss",
-     "title": "Stocks get Christmas boost from US-China trade truce, dollar firm",
-     "summary": "Stocks get Christmas boost from US-China trade truce, dollar firm Zawya",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRGNDSkNBNUEzZklNOVdHREhPQzZqUEh2MG96OXZtQVpTM2lzYUR4TVFwTWQ5djB5RXZZbUxTNFRKX0ZWSFBLaHRVQmRXMHdrYlVKR0RFalVxY3lLdjRRSm13QlZmdTI0c09rUnhqYXlFWWlVaG1ZcmJNS0MwWllkNW5RZVBlUzQ1dXlsZkRWWTRRNWdRalJfb2FVVFRuajVQTmV0QzRPZUhuMUswY0ROdWZhTQ?oc=5",
-     "published": "2026-12-25T09:40:00+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 13.123,
-     "score_breakdown": {
-      "watchlist": 0.0,
-      "enterprise": 0.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.379,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 12.744
-     },
-     "track": "",
-     "region": "gulf",
-     "entities": [],
-     "id": "6c66039605"
-    },
-    {
-     "source": "Saudi Gazette",
-     "source_type": "rss",
-     "title": "China threatens reprisals as Trump says he will sign chip controls law",
-     "summary": "WASHINGTON — US President Donald Trump said on Thursday he would sign legislation tightening ​restrictions on China's access to advanced American AI chips, prompting Beijing to warn of countermeasures and raising the prospect of renewed trade tensions between ‌the world's two biggest economies.The legislation strengthens US export controls on advanced chips and chipmaking equipment amid heightened scrutiny of AI chip leader Nvidia's dealings with China.It means chip exports face tighter licensing conditions, requirements to keep track of their locations and more controls on chipmaking equipment.The new law \"seriously deviates from the important consensus reached by the two countries' leaders\", according to Chinese foreign ministry spokesman Guo Jiakun.Earlier this week the US and China agreed to extend their trade war truce until July, with US sources stressing this was achieved as a result of the four meetings Trump and China's President Xi Jinping held this year.The US trade representative and treasury secretary said jointly that the deal \"avoids unnecessary disruption to the economy, while we intensify our efforts to restore critical industries\".However, the threat of countermeasures was acknowledged by Trump on Wednesday when he told the Wall Street Journal the new laws would \"likely cause a large-scale trade war, and worse\".Beijing has yet to detail what measures it might take. It has introduced restrictions on rare earth exports over the last two years, although they were suspended as part of the truce.China controls 90% of the world's refining capacity for raw materials crucial to technology manufacturing, including computer chips.The US government has been working to reduce that dependence and the six-month extension gave it more time to boost domestic production and find alternative sources.In a hint that he may try to limit the damage caused by the new chip controls, Trump emphasised that \"a lot of the details are up to the president\", before adding that \"we want to guard our elite chips, but other chips, we want to sell\".The details of how any US laws are applied are likely to draw close scrutiny from Congress given that the issue was at the heart of the combative testimony Commerce Secretary Howard Lutnick gave last week.He rejected accusations that he hadn't been strong enough in enforcing the rules but acknowledged that chip \"smuggling happens\".Since 2022, the US has banned the most advanced chips from being sent to China over fears they…",
-     "url": "https://saudigazette.com.sa/article/667223/world/china-threatens-reprisals-as-trump-says-he-will-sign-chip-controls-law",
-     "published": "2026-12-25T13:55:20+00:00",
-     "author": "Agencies",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 7.37,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 2.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.392,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 13.932,
-      "repeat": -11.054
-     },
-     "track": "chips",
-     "region": "makers",
-     "entities": [
-      "NVIDIA"
-     ],
-     "id": "77c6c93c74"
-    },
-    {
-     "source": "Dawn",
-     "source_type": "rss",
-     "title": "Trump will not sign China AI chip bill but will let it become law",
-     "summary": "Trump will not sign China AI chip bill but will let it become law Dawn",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdmpBN0Jld2NNdkxiNmpBdG11NEYwdVdSYXlRZkQ4anNvbGVtLTBDUExGblhBNnlWOWZwMS1PazBFMVNIUHoxMngxZE1DcGwtMmt0NVI5eDlSQ2Z1V3VuWWFsNFpoSkVYTmo5NzdGNTN2ZlhZUXpCaUlHYVVQd1I0VVBrMnZ2bm1ETm1ua19ObTZDZG5VUGhDWEpka3hzWDVr?oc=5",
-     "published": "2026-12-28T05:51:27+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 6.817,
-     "score_breakdown": {
-      "watchlist": 0.0,
-      "enterprise": 1.8,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.669,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 14.574,
-      "repeat": -10.226
-     },
-     "track": "",
-     "region": "pakistan",
-     "entities": [],
-     "id": "46701037f5"
-    },
-    {
-     "source": "Anadolu Ajansı",
-     "source_type": "rss",
-     "title": "China unveils landmark draft law on artificial intelligence",
-     "summary": "China unveils landmark draft law on artificial intelligence Anadolu Ajansı",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOV1lYdFlzNE9iRE5HN0Y1cXoyWkxFZUZJZzRCN3dBYWgzUWE0Mkszb2p4ZHZnOHhOcVU5cXF5UzVvYTZDZWRfcU5WbTdxN0VzMVNzdTB6Z3ZPSlYtQ0JIUVpPMlJHa0JNa19UVmczWnUyTWJBLXFQaVlfbkMybE05Zk03VjRFY0N0ZlBKb2JqSXZRMjl4dTdKU0JrZTA?oc=5",
-     "published": "2026-12-28T09:52:53+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 6.578,
-     "score_breakdown": {
-      "watchlist": 0.0,
-      "enterprise": 2.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.691,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 13.755,
-      "repeat": -9.868
-     },
-     "track": "",
-     "region": "turkey",
-     "entities": [],
-     "id": "ec94e7312a"
-    }
-   ],
-   "outlets": [
-    "Google News",
-    "Zawya",
-    "Saudi Gazette",
-    "Dawn",
-    "Anadolu Agency",
-    "X · Chubby",
-    "The New York Times",
-    "The National",
-    "Daily Sabah",
-    "Al Jazeera",
-    "Asharq Al-Awsat"
-   ],
-   "outlet_count": 11,
-   "tiers": [
-    "A",
-    "B",
-    "C"
-   ],
-   "trusted": 4,
-   "about_ai": true,
-   "verified": true,
-   "regions": [
-    "makers"
-   ],
-   "flagged": true,
-   "repeat": [],
-   "published": "2027-01-01T00:04:21+00:00",
-   "lead_score": 19.522,
-   "advice_bait": false,
-   "routine_release": false,
-   "common_words": [
-    "china"
-   ],
-   "id": "sedf8",
-   "merged": [
-    "U.S. Chip Crackdown Could Buy Time in the A.I. Race With China",
-    "Trump set to sign bill seeking AI chip curbs on China: What we know"
-   ],
-   "kind": "global",
-   "scores": {
-    "decision_impact": {
-     "score": 2,
-     "reason": "New US export control law and Chinese retaliation threats bear on chip supply and compliance."
-    },
-    "regional_consequence": {
-     "score": 1,
-     "reason": "Sources do not name a Gulf or African actor; effect on the region is indirect."
-    },
-    "evidence": {
-     "score": 3,
-     "reason": "Reuters-based reports, Zawya and Anadolu, plus China's draft AI law."
-    },
-    "tension": {
-     "score": 3,
-     "reason": "Trump calls the law dangerous yet lets it pass; Beijing threatens countermeasures."
-    }
-   },
-   "regional_actor": "",
-   "decision_frame": "regulation",
-   "short": null,
-   "summary": "Trump said he will let the chip export control bill become law without his signature, China threatened countermeasures, and China submitted a draft AI law for first review.",
-   "judged_by": "claude-sonnet-5-5",
-   "total": 14,
-   "max_total": 21,
-   "gates": {
-    "new": {
-     "pass": true,
-     "reason": "new this week"
-    },
-    "verified": {
-     "pass": true,
-     "reason": "tier A/B/C (Google News, Zawya, Saudi Gazette, Dawn)"
-    },
-    "depth": {
-     "pass": true,
-     "reason": "enough for 60-180 s"
-    },
-    "kill": {
-     "pass": true,
-     "reason": "not on the kill list"
-    }
-   },
-   "override": "",
-   "slot": "radar",
-   "slot_reason": "by rank",
-   "position": 7,
-   "ref": 7
+   "ref": 5,
+   "position": 5
   },
   {
    "title": "Anthropic turns off cybersecurity test after AI scanned users’ desktops",
@@ -1672,825 +1212,11 @@
      "reason": "not on the kill list"
     }
    },
-   "override": "",
-   "slot": "radar",
-   "slot_reason": "by rank",
-   "position": 8,
-   "ref": 8
-  },
-  {
-   "title": "Companies from Qatar, Turkey and Egypt to build $26bn Damascus Gateway project",
-   "items": [
-    {
-     "source": "The National",
-     "source_type": "rss",
-     "title": "Companies from Qatar, Turkey and Egypt to build $26bn Damascus Gateway project",
-     "summary": "A consortium of companies from Qatar, Egypt and Turkey will build Syria’s $26 billion Damascus Gateway project, as the country focuses on rebuilding homes, creating jobs and supporting the economy after years of civil war. Qatar’s Assets Group, Egypt’s Hassan Allam Holding and Turkey’s FTG Development will develop the project over 10 years, the Syrian Arab News Agency reported on Friday, quoting a statement from the Damascus governorate. Residential units are scheduled to be delivered between the end of the third year and the end of the fifth year, while commercial properties are to be ready by the end of the eighth year. UAE developer Arada to build $7bn 'UAE-style' mixed-use project in Syria “The consortium’s financial resources, technical expertise and operational capabilities would support the implementation of one of the largest urban development projects in Syria’s history,” Sana reported. \"The estimated $26 billion investment would cover debris removal, tunnel filling, infrastructure development, residential and commercial construction, and public facilities.\" Syria was devastated by a nearly 14-year civil war, with buildings and other infrastructure sustaining heavy damage. Thousands of people were displaced. The World Bank in 2025 estimated that Syria's reconstruction would cost about $216 billion , making it one of the most expensive rebuilding plans in history. But the fall of former leader Bashar Al Assad's regime in 2024 has led to the country being reintegrated into the global economy, with reconstruction work set to support growth. Apart from rebuilding homes, the Damascus Gateway project would also provide modern infrastructure, schools, hospitals, parks, mosques and public service facilities, “creating the conditions necessary for the return of families who were displaced due to the conflict\", Sana said. The project is expected to support economic activity in the construction, manufacturing and service sectors, generating substantial demand for local contractors, workers and suppliers. More than 100,000 workers would be required at the project site during the first year. By the second year, the workforce could reach 300,000, including 150,000 on-site workers and another 150,000 supporting manufacturing, supply chains and related industries. The latest announcement comes as developers from the Middle East rush to Syria to launch new projects amid growing opportunities. Abu Dhabi-based Eagle Hills is working on two major projects in Syria…",
-     "url": "https://www.thenationalnews.com/business/property/2026/12/26/companies-from-qatar-turkey-and-egypt-to-build-26bn-damascus-gateway-project/",
-     "published": "2026-12-26T10:06:58+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.69,
-     "score": 21.271,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 2.5,
-      "regional": 4.0,
-      "engagement": 0.0,
-      "recency": 0.464,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 6.966
-     },
-     "track": "models",
-     "region": "gulf",
-     "entities": [
-      "SDAIA"
-     ],
-     "id": "e8a11cab3c"
-    }
-   ],
-   "outlets": [
-    "The National"
-   ],
-   "outlet_count": 1,
-   "tiers": [
-    "B"
-   ],
-   "trusted": 1,
-   "about_ai": false,
-   "verified": true,
-   "regions": [
-    "africa",
-    "gulf"
-   ],
-   "flagged": false,
-   "repeat": [],
-   "published": "2026-12-26T10:06:58+00:00",
-   "lead_score": 21.271,
-   "advice_bait": false,
-   "routine_release": false,
-   "common_words": [],
-   "id": "s9c7b",
-   "kind": "regional",
-   "scores": {
-    "decision_impact": {
-     "score": 1,
-     "reason": "A partnership model among Gulf, Egyptian and Turkish firms, but not an AI decision."
-    },
-    "regional_consequence": {
-     "score": 1,
-     "reason": "Qatari, Egyptian and Turkish firms named, but the story is not about AI. (capped at 1: no named regional actor found in the sources)"
-    },
-    "evidence": {
-     "score": 1,
-     "reason": "One outlet quoting SANA."
-    },
-    "tension": {
-     "score": 1,
-     "reason": "Scale of the $26bn project against Syria's wider reconstruction needs."
-    }
-   },
-   "regional_actor": "",
-   "decision_frame": "none",
-   "short": null,
-   "summary": "A consortium from Qatar, Egypt and Turkey will build Syria's $26 billion Damascus Gateway project over 10 years; the sources give no AI angle.",
-   "judged_by": "claude-sonnet-5-5",
-   "total": 7,
-   "max_total": 21,
-   "gates": {
-    "new": {
-     "pass": true,
-     "reason": "new this week"
-    },
-    "verified": {
-     "pass": true,
-     "reason": "tier B (The National)"
-    },
-    "depth": {
-     "pass": false,
-     "reason": "only an announcement: not enough for 60-180 s"
-    },
-    "kill": {
-     "pass": true,
-     "reason": "not on the kill list"
-    }
-   },
-   "seat": "africa",
-   "override": "",
-   "slot": "radar",
-   "slot_reason": "africa seat",
-   "position": 9,
-   "ref": 9
-  },
-  {
-   "title": "Claude AI's viral 2027 forecast puts odds on Fed rate hikes, Amazon layoffs and OpenAI IPO (ANT)",
-   "items": [
-    {
-     "source": "Seeking Alpha",
-     "source_type": "rss",
-     "title": "Claude AI's viral 2027 forecast puts odds on Fed rate hikes, Amazon layoffs and OpenAI IPO (ANT)",
-     "summary": "Claude AI's viral 2027 forecast puts odds on Fed rate hikes, Amazon layoffs and OpenAI IPO (ANT) Seeking Alpha",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdE9DOFA4U2FuWnFtY1lSdGw1YThhMEpCaWV3cktfZUMtNEdKOVdFOHg1RXlOaTAtRkhEMVRhb2t6N0Zscl8xQnR3UVV0bUlmZnZFY2p3Z2RsbWNVTW12dmpWS3dsdXJNTzh0cm16OHNsSXd2cHdGZEhhTE1zWk42Ukx5YzhmT05kWkliQVJ5WUU3RVcxclpZelVyVl9MSlNOWlRBa0lad2k3WDhRQW95X3BzQ2ZsYjBDT2Ztd1p0N29CNlI4?oc=5",
-     "published": "2026-12-28T08:02:19+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 21.674,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 6.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.681,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 16.932
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "Anthropic",
-      "OpenAI"
-     ],
-     "id": "4ec2647800"
-    },
-    {
-     "source": "Financial Times",
-     "source_type": "rss",
-     "title": "OpenAI’s rocky road to IPO",
-     "summary": "Complete digital access to quality FT journalism on any device. [Keep reading for $1](https://www.ft.com/buy/offer/41218b9e-c8ae-c934-43ad-71b13fcb4465?ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a#ref=opportunity-page) ![](https://images.ft.com/v3/image/raw/https%3A%2F%2Fbarrier-page-components.s3.eu-west-1.amazonaws.com%2Fassets%2Ficons%2Fprimary_product_icon_ftedit.svg?format=svg&source=next-barrier-page) Access to eight surprising articles a day, hand-picked by FT editors. For seamless reading, access content via the FT Edit page on FT.com and receive the FT Edit newsletter. [Select](https://www.ft.com/buy/offer/4016b222-da56-43be-ba31-4440b7281201?ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a#ref=opportunity-page) ![](https://images.ft.com/v3/image/raw/https%3A%2F%2Fbarrier-page-components.s3.eu-west-1.amazonaws.com%2Fassets%2Ficons%2Fprimary_product_icon_standard.svg?format=svg&source=next-barrier-page) Essential digital access to quality FT journalism on any device. Pay a year upfront and save. [Select](https://www.ft.com/buy/offer/c8ad55e6-ba74-fea0-f9da-a4546ae2ee23?ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a#ref=opportunity-page) ![](https://images.ft.com/v3/image/raw/https%3A%2F%2Fbarrier-page-components.s3.eu-west-1.amazonaws.com%2Fassets%2Ficons%2Fprimary_product_icon_premium.svg?format=svg&source=next-barrier-page) Complete digital access to quality FT journalism with expert analysis from industry leaders. Pay a year upfront and save. [Select](https://www.ft.com/buy/offer/713f1e28-0bc5-8261-f1e6-eebab6f7600e?ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a#ref=opportunity-page) Check whether you already have free access via your [university](https://university-subscription-finder.ft.com/?segmentId=a0e9a794-4c6d-bb35-e4dc-8bd409e0f54f&ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a) or [organisation.](https://subs.enterprise.ft.com/en-gb/licence-finder/?segmentId=9fb23d7d-afe4-12f3-3eaa-ff7a41e9d073&ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a) [Terms & Conditions](https://help.ft.com/legal-privacy/terms-and-conditions/) apply ## Explore our full range of subscriptions. Discover all the plans currently available in your country [Digital](https://subs.ft.com/spa3_digital_v2?ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a) [Print](https://subs.ft.com/spa3_uk3m?ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a) [Print +…",
-     "url": "https://www.ft.com/content/2041badc-7d50-419d-aa76-fa40c01d530a?syn-25a6b1a6=1",
-     "published": "2026-12-28T05:01:44+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 18.477,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 7.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.664,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 7.755
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "OpenAI"
-     ],
-     "id": "9d77408424"
-    },
-    {
-     "source": "The Economic Times",
-     "source_type": "rss",
-     "title": "From Qualcomm to Amazon, thousands of US workers may lose jobs in January 2027 amid AI-driven layoffs",
-     "summary": "From Qualcomm to Amazon, thousands of US workers may lose jobs in January 2027 amid AI-driven layoffs The Economic Times",
-     "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQTGpIY3ZBMTY5QnpuR3daNkdNdzZQQjZqME1BcFJ0eTh4dDRXVzVHd1ZIWVlXLXB6bUNWR1VSYm1EN3lvYWZLRHVCUGlmZnprWHdlTTlKUVlTYllLT2hBeTBHS0l0UnE0Q1RZdm02V3NERUhKVWRVMDRCdFk0UlV2RU05TXoxdXlxdnhaWWZEcTlFZ2haQURYa0tScWxiOVV2ckFEdXJhTDgtQ05MOXNHOENRZVM1UW1nMlhVcnlOQ2dxdGRnU2s3aDlTU1FIY0NfaVA3cGV6ZDdaeG1vSjdiaTdUdXlkUkhWcmdIS1JvSnFJV1UyTVdsYVJTVkRFb2gxY3F3eC1KaDR2RUYtVW9JeXRB0gGXAkFVX3lxTE9vZ3I1bndkLXlfSkdkQl9sMy1OVDh6VDU0OGd6WVVMUENDV1hEWklYN2JGcDVRcXZBNFdsNWU2OWQ4MDQtNzQzMXhfbU5XeFBvUWVpTzZSWGZYVFJObDdxbHBEelhIOVpLMnpzVWlkMHpsSWhPVXc0Mnh4bWtJQWdwVkZBV3JoUVExYWVUcGFtNkJBZy1LVW5pY2xfb2JpVEFxTnVBU1JvNU5kYWZuMWFxa2JsS2JFY2kwSXdqeC0yMVdyUUZSUmJURnpqT3B6bXlfQ1Q4clR2akhNWWg1UnZLd2xMSWt3dC1kVzZxelZCQUdLN3FNTDNrNDZCMGpFV0lsbzFpU1VuTzc0MUVNUjhRU3ZpNGdvbw?oc=5",
-     "published": "2026-12-30T16:01:38+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 17.338,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 1.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.086,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 13.571
-     },
-     "track": "chips",
-     "region": "makers",
-     "entities": [
-      "Qualcomm"
-     ],
-     "id": "686e0c25f2"
-    },
-    {
-     "source": "TechCrunch",
-     "source_type": "rss",
-     "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
-     "summary": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027 TechCrunch",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPOE9SdlU0amFSNnA3ZDhRLV9vb2R0cFFBeTh3TWpsbUd2S2lYVktYQWZZQmN6Q3lSZEx6ZkJTYkZnVHJZVXhVMWZGZjJkVktpem5WNVlrdFE0MzdYVFBqSVpQakVlc1ZGaWwwMjBLQ18tNDFmQjJGUzlQLXFmUHdVSkRIQUdTck5vMWNjejRRSl9DZDRCVnF3bW1KWmpwaE5B?oc=5",
-     "published": "2026-12-28T20:33:01+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 16.214,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 1.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.756,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 12.744
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "OpenAI"
-     ],
-     "id": "87bb2298d8"
-    },
-    {
-     "source": "The National",
-     "source_type": "rss",
-     "title": "'Almost all' US Fed officials see more interest rate increases needed, minutes show",
-     "summary": "US Federal Reserve officials at their last meeting expressed near unanimity about the need to continue raising interest rates to bring down inflation, while some also argued more aggressive action may be necessary. The US central bank unanimously approved raising rates by 25 basis points at its December 8-9 meeting to bring the federal funds rate to a target range of 4 to 4.25 per cent . Most central banks in the Gulf similarly raised interest rates by a quarter percentage point because of their currency pegs to the dollar. Kuwait, whose dinar is tied to a basket of currencies, raised rates by 50 basis points. US Fed on alert for AI risks to financial system, Kevin Warsh says Updated economic projections from the December meeting also showed Fed officials were split about whether to raise rates a further two or three times in 2027 to ease inflation . “With regard to the outlook for monetary policy beyond the current meeting, almost all participants judged that further increases in the target range for the federal funds rate would likely be appropriate under their baseline outlooks,” the meeting's minutes, released on Wednesday, read. The Fed releases its minutes three weeks after every policy meeting. The latest notes showed some officials needed to accelerate the pace of rate increases to tackle inflation, which rose to a three-year high of 3.8 per cent in November. Inflation has been above the Fed's 2 per cent target for more than five years. “A couple of participants judged that increases in the target range larger than 25 basis points could become appropriate if inflation failed to show convincing progress towards 2 per cent,” the minutes said. The Fed's phrase “a couple of participants” typically refers to two of the 19 policymakers on the Fed's rate-setting committee. Of those 19 members, 12 vote on rate decisions, including the seven governors in Washington and the president of the New York Fed. The updated minutes reflected growing concern about the inflation outlook, driven by the enormous AI buildout , while officials also noted the pass-through effects of tariffs and the Iran war's energy shock. “A couple of participants remarked that if longer-term inflation expectations were to move higher, it may be too late for monetary policy to re-establish price stability without large economic costs,” the minutes said. Still, most officials assessed that medium- and long-term inflation remained consistent with the Fed's long-term 2 per cent goal. Fed…",
-     "url": "https://www.thenationalnews.com/business/economy/2026/12/30/fed-minutes-rate-hikes/",
-     "published": "2026-12-31T02:27:03+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 12.384,
-     "score_breakdown": {
-      "watchlist": 0.0,
-      "enterprise": 3.2,
-      "regional": 2.0,
-      "engagement": 0.0,
-      "recency": 1.184,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 6.0
-     },
-     "track": "",
-     "region": "gulf",
-     "entities": [],
-     "id": "35121611af"
-    }
-   ],
-   "outlets": [
-    "Google News",
-    "People Matters Global",
-    "Latin Times",
-    "Financial Times",
-    "PYMNTS.com",
-    "The Economic Times",
-    "https://www.thekeyword.co/",
-    "TechCrunch",
-    "Dealroom",
-    "X · Stephanie Palazzolo",
-    "The Defiant",
-    "shattered.io",
-    "The National",
-    "Yahoo Finance",
-    "Business Recorder",
-    "NewsBreak: Local News & Alerts",
-    "Business Standard",
-    "The Motley Fool",
-    "AI Weekly",
-    "MLQ.ai",
-    "Fortune",
-    "AiThority",
-    "Cincinnati Enquirer",
-    "Detroit Free Press",
-    "Seeking Alpha",
-    "The Next Web"
-   ],
-   "outlet_count": 26,
-   "tiers": [
-    "A",
-    "B",
-    "C"
-   ],
-   "trusted": 5,
-   "about_ai": true,
-   "verified": true,
-   "regions": [
-    "us"
-   ],
-   "flagged": true,
-   "repeat": [],
-   "published": "2026-12-31T11:11:01+00:00",
-   "lead_score": 21.674,
-   "advice_bait": false,
-   "routine_release": false,
-   "common_words": [
-    "openai"
-   ],
-   "id": "s3fab",
-   "kind": "global",
-   "scores": {
-    "decision_impact": {
-     "score": 2,
-     "reason": "Rate expectations affect the cost of financing AI projects in Gulf markets with dollar pegs."
-    },
-    "regional_consequence": {
-     "score": 2,
-     "reason": "The National says most Gulf central banks followed the Fed because of their pegs, and Kuwait raised by 50 basis points."
-    },
-    "evidence": {
-     "score": 2,
-     "reason": "Fed minutes reported by The National and FT, mixed with forecast pieces and layoff items."
-    },
-    "tension": {
-     "score": 2,
-     "reason": "Officials cite inflation from the AI buildout, with disagreement on pace of hikes."
-    }
-   },
-   "regional_actor": "Kuwait",
-   "decision_frame": "cost",
-   "short": null,
-   "summary": "Fed minutes show near-unanimous support for further rate rises, partly citing inflation from the AI buildout, and Gulf central banks generally follow because of their dollar pegs.",
-   "judged_by": "claude-sonnet-5-5",
-   "total": 14,
-   "max_total": 21,
-   "gates": {
-    "new": {
-     "pass": true,
-     "reason": "new this week"
-    },
-    "verified": {
-     "pass": true,
-     "reason": "tier A/B/C (Google News, People Matters Global, Latin Times, Financial Times)"
-    },
-    "depth": {
-     "pass": true,
-     "reason": "enough for 60-180 s"
-    },
-    "kill": {
-     "pass": true,
-     "reason": "not on the kill list"
-    }
-   },
-   "override": "",
-   "slot": "out",
-   "slot_reason": "ranked below this week's slots",
-   "ref": 10
-  },
-  {
-   "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
-   "items": [
-    {
-     "source": "The New York Times",
-     "source_type": "rss",
-     "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
-     "summary": "# Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety In the first major hearing before the new Democratic-led House, lawmakers are set to grill tech executives in February as anxiety mounts over their technology. The chief executives of the top artificial intelligence companies have been summoned to Capitol Hill to testify in one of the first hearings before the new Democratic-led Congress, the House said Tuesday, as anxiety mounts over the safety and security of the technology. Dario Amodei of Anthropic, Sundar Pichai of Google, Mark Zuckerberg of Meta, Sam Altman of OpenAI and Elon Musk of SpaceX have agreed to appear before the House Energy and Commerce Committee on Feb. 9. The lawmakers on the committee are expected to grill the executives on safety, the companies’ growing dominance and whether they will support new regulations that put guardrails on the development of the technology. The committee’s members have already introduced several bills aimed at bolstering the safety of A.I. models, securing technology supply chains and restraining the most powerful systems from launching cyberattacks. “The American people want Congress to establish rules of the road for A.I., and we are ready to deliver strong, enforceable guardrails,” Representative Frank Pallone, Democrat of New Jersey, who is the incoming chair of the committee, said in a statement. “I’m hopeful these companies will be a productive part of that process.” The hearing is a first step in what is expected to be increased congressional scrutiny over A.I. amid growing concerns about the technology’s ability to go rogue and enable hackers. Voters in the midterms overwhelmingly chose candidates — many of them Democrats — who said they supported more regulation of the technology. In recent years, lawmakers have held hearings with the leaders of the biggest tech companies on social media harms and their dominance and market power. But the hearing in February will for the first time bring together the heads of the most powerful A.I. companies, lined up and forced to answer tough questions about their businesses. Cecilia Kang reports on technology and regulatory policy for The Times from Washington. She has written about technology for over two decades.",
-     "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
-     "published": "2026-12-29T15:00:03+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 18.45,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 3.9,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.881,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 11.101
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "Anthropic",
-      "OpenAI",
-      "Together AI"
-     ],
-     "id": "6f68cda16a"
-    },
-    {
-     "source": "The Guardian",
-     "source_type": "rss",
-     "title": "Musk, Zuckerberg, Altman, Amodei to face US congressional hearing on AI",
-     "summary": "Musk, Zuckerberg, Altman, Amodei to face US congressional hearing on AI The Guardian",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONVQyeERYUWs4d1pqWExia01fb0V0VGsxV2Z5a2VHeHBwYzRGcGpPNDlFd0t4T3pZUmU4bGpKN3RrMXlVczlITnRKVXJ4OXg3VExBN3hOa3l6Nl9LUVQ1VmNIZ0ZubFJsU3RjSkpOTGVfQ2hhQkx0S2RfdTZoclZYVkYzaTZCd1BpZzF6elE4ZENnV3pZQUlHRU9lZHg4Q2R4LWFDXw?oc=5",
-     "published": "2026-12-29T18:11:00+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 12.324,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 0.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.905,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 9.51
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "xAI"
-     ],
-     "id": "1f6337d4fc"
-    },
-    {
-     "source": "The Verge",
-     "source_type": "rss",
-     "title": "AI execs will testify in front of Congress on February 9th.",
-     "summary": "AI execs will testify in front of Congress on February 9th. The Verge",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPOFU2ZUkxcTVRV1BSNjkzVG5QVlhzd2hLbTRMR2RyUzJveVV4YjVpX0JfOTVFR1ZGUld4bHBoSmFFT0QwTTRKbnNYeGgyTnlwb0tSMW1vNkx2emptSUJYbTF4c0g2T2o0bmxOUENrYUxsNGZZWk5NbnpNQThDRDFGNDRRT29UaVVDSTNuTFFuTTVQUkJoOE44OWRlRW02SEsxYnJEVXdVem14MTZnS0FQYnB3QnQ1Z0dGb0E?oc=5",
-     "published": "2026-12-29T16:58:21+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 10.578,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 0.0,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.896,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 8.422
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "xAI"
-     ],
-     "id": "7c50b8a85e"
-    },
-    {
-     "source": "Asharq Al-Awsat English",
-     "source_type": "rss",
-     "title": "Musk, Altman Among AI Bosses to Face US Congress as Democrats Seek Regulation",
-     "summary": "",
-     "url": "https://english.aawsat.com/node/5358402",
-     "published": "2026-12-30T08:48:46+00:00",
-     "author": "author",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 5.52,
-     "score_breakdown": {
-      "watchlist": 0.0,
-      "enterprise": 2.4,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.022,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 10.378,
-      "repeat": -8.28
-     },
-     "track": "",
-     "region": "gulf",
-     "entities": [],
-     "id": "374832a549"
-    },
-    {
-     "source": "Webrazzi",
-     "source_type": "rss",
-     "title": "Altman, Musk ve Zuckerberg dahil beş teknoloji CEO'su yapay zeka güvenliği için ABD Kongresi'nde ifade verecek",
-     "summary": "ABD Temsilciler Meclisi Enerji ve Ticaret Komitesi'nin yeni başkanı Frank Pallone , yapay zeka sektörünün önde gelen isimlerinin 9 Şubat 2027'de Kongre'de ifade vereceğini duyurdu . Söz konusu oturum, Demokratların Ocak ayında Kongre'de çoğunluğu devralmasının ardından gerçekleştirilecek ilk oturumlardan biri olacak. Komitenin paylaştığı katılımcı listesinde OpenAI CEO'su Sam Altman, Anthropic CEO'su Dario Amodei, Google ve Alphabet CEO'su Sundar Pichai, Meta CEO'su Mark Zuckerberg ve SpaceX CEO'su Elon Musk yer alıyor. Politico'nun komite sözcüsünden edindiği bilgilere göre beş yönetici de oturuma gönüllü olarak katılmayı kabul etti. Oturumda yapay zeka modellerinin güvenliği, şirketlerin artan pazar hakimiyeti ve t eknolojinin geliştirilmesine yönelik yeni yasal düzenlemelerin gündeme gelmesi bekleniyor. Pallone, Amerikan halkının Kongre'den yapay zekaya ilişkin kurallar belirlemesini beklediğini ve güçlü, uygulanabilir düzenlemeler oluşturmaya hazır olduklarını ifade etti. Kongre'nin bu alanda düzenleyici bir çerçeve oluşturma sorumluluğu taşıdığını belirten Pallone, yapay zeka şirketlerinin de bu sürece yapıcı katkılar sunmasını umduğunu dile getirdi. Pallone, 16 Aralık'ta yaptığı açıklamada yapay zekaya yönelik bağlayıcı yasal düzenlemelerin yeni Kongre'nin öncelikleri arasında yer alacağını belirtmiş ve büyük teknoloji şirketlerinin kendi kendilerini denetlediği dönemin sona erdiğini ifade etmişti. Öte yandan Ekim ayında Demokrat milletvekilleri, önde gelen yapay zeka şirketlerinden modellerin hedeflenen davranışların dışına çıkması ve güvenlik ihlalleri gibi olayları tespit edildikten sonraki 48 saat içinde Kongre'ye bildirmelerini talep etmişti. Kritik altyapıları ilgilendiren olaylar için ise bu süre 24 saat olarak belirlenmişti. Donald Trump yönetimi şimdiye kadar sektörün gönüllü güvenlik önlemlerine ve kendi kendini denetlemesine ağırlık verirken, Demokratlar bağlayıcı federal düzenlemeler getirmeyi hedefliyor. Bununla birlikte Sam Altman ve Dario Amodei de daha kapsamlı federal denetim çağrısında bulunan teknoloji yöneticileri arasında yer alıyor.",
-     "url": "https://webrazzi.com/2026/12/30/altman-musk-ve-zuckerberg-dahil-bes-teknoloji-ceosu-yapay-zeka-guvenligi-icin-abd-kongresinde-ifade-verecek/",
-     "published": "2026-12-30T08:30:00+00:00",
-     "author": "Tuğçe İçözü",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 5.314,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 0.8,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.02,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 9.966,
-      "repeat": -7.972
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "Anthropic",
-      "OpenAI"
-     ],
-     "id": "9b230d434e"
-    }
-   ],
-   "outlets": [
-    "The New York Times",
-    "Google News",
-    "The Guardian",
-    "The Verge",
-    "Asharq Al-Awsat",
-    "Webrazzi",
-    "Gulf News"
-   ],
-   "outlet_count": 7,
-   "tiers": [
-    "A",
-    "B",
-    "C"
-   ],
-   "trusted": 6,
-   "about_ai": true,
-   "verified": true,
-   "regions": [
-    "us"
-   ],
-   "flagged": true,
-   "repeat": [],
-   "published": "2026-12-30T08:48:46+00:00",
-   "lead_score": 18.45,
-   "advice_bait": false,
-   "routine_release": false,
-   "common_words": [
-    "altman",
-    "congres",
-    "musk",
-    "zuckerberg"
-   ],
-   "id": "s821e",
-   "kind": "global",
-   "scores": {
-    "decision_impact": {
-     "score": 2,
-     "reason": "Signals possible US AI safety rules for the labs."
-    },
-    "regional_consequence": {
-     "score": 1,
-     "reason": "Asharq Al-Awsat covers it, but no regional actor or decision is named."
-    },
-    "evidence": {
-     "score": 3,
-     "reason": "NYT, The Guardian, The Verge and the House committee announcement."
-    },
-    "tension": {
-     "score": 3,
-     "reason": "Democrats want enforceable guardrails while the administration has favoured voluntary measures."
-    }
-   },
-   "regional_actor": "",
-   "decision_frame": "regulation",
-   "short": {
-    "job": "breaking",
-    "fact": "Amodei, Pichai, Zuckerberg, Altman and Musk have agreed to appear before the House Energy and Commerce Committee on Feb. 9.",
-    "implication": "Managers relying on US AI vendors should watch for binding US rules on safety and supply chains that would reach their suppliers.",
-    "question": "Would your AI strategy survive a US rule forcing labs to delay or restrict releases?"
-   },
-   "summary": "The chiefs of Anthropic, Google, Meta, OpenAI and SpaceX have agreed to testify before the House Energy and Commerce Committee on Feb. 9 on AI safety and regulation.",
-   "judged_by": "claude-sonnet-5-5",
-   "total": 14,
-   "max_total": 21,
-   "gates": {
-    "new": {
-     "pass": true,
-     "reason": "new this week"
-    },
-    "verified": {
-     "pass": true,
-     "reason": "tier A/B/C (The New York Times, Google News, The Guardian, The Verge)"
-    },
-    "depth": {
-     "pass": true,
-     "reason": "enough for 60-180 s"
-    },
-    "kill": {
-     "pass": true,
-     "reason": "not on the kill list"
-    }
-   },
-   "override": "",
-   "slot": "out",
-   "slot_reason": "ranked below this week's slots",
-   "ref": 11
-  },
-  {
-   "title": "The Bear Case for Anthropic: Open-Weight AI, Nvidia and the Erosion of Trust",
-   "items": [
-    {
-     "source": "Moomoo",
-     "source_type": "rss",
-     "title": "The Bear Case for Anthropic: Open-Weight AI, Nvidia and the Erosion of Trust",
-     "summary": "We can't give you access to this page right now. Access can be limited by regulatory requirements, or by security checks that protect our website from automated or unusual activity. Some of our services are not available in all jurisdictions. Some limits are temporary, so trying again later may help. If you think this is a mistake, or you need help with an existing account, please contact customer support.",
-     "url": "https://www.moomoo.com/community/feed/the-bear-case-for-anthropic-open-weight-ai-nvidia-and-117874538119178",
-     "published": "2026-12-30T09:25:13+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 16.545,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 4.1,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 1.027,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 12.966
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "Anthropic",
-      "NVIDIA"
-     ],
-     "id": "4e410a2318"
-    },
-    {
-     "source": "The Guardian",
-     "source_type": "rss",
-     "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling",
-     "summary": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling The Guardian",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQ0lJMUZ2OFZWcEhxV09tNXpUamhmUl9MU21pT2dFa2R3cURqY0Q1U256bFRPV0V4cEdsOTBXTVpRd25HSXVuQ19telY1NnNaaUwxZjV5dkRjTlpGZXpYUWZ0a0tjYWg3VjQySC1sNHpvV1VOV1pnemJneXBFenFvSFdZQlU3TUxGZ0EyMnBxWm5DWGxKX3A4MzRCRDN4OTQ3WTZsSjF1ZFBzMEllQ2c?oc=5",
-     "published": "2026-12-28T06:00:00+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 7.406,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 3.4,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.669,
-      "noise": -0.0,
-      "publisher_tier": 1.3,
-      "coverage": 12.0,
-      "repeat": -11.11
-     },
-     "track": "chips",
-     "region": "makers",
-     "entities": [
-      "NVIDIA"
-     ],
-     "id": "7351a4d968"
-    },
-    {
-     "source": "Saudi Gazette",
-     "source_type": "rss",
-     "title": "Singapore charges Megaspeed in case linked to Nvidia chip smuggling scandal",
-     "summary": "SINGAPORE— Prosecutors in Singapore have brought criminal charges against Megaspeed, the tech firm at the center of Nvidia's unfolding scandal.Authorities in Singapore said Megaspeed International conspired to illegally transfer nearly $162 million worth of servers with Nvidia chips, outlining their case against the company whose executive had an affair with Nvidia’s Jensen Huang.Megaspeed was a little-known firm based in Singapore until October, when the affair between Alice Huang, an alleged Chinese spy, and the ​Nvidia CEO was revealed.The Singapore-based cloud-computing company is also being investigated in the US for alleged smuggling of advanced artificial-intelligence chips in violation of US export controls.Singapore prosecutors allege that ⁠between January and ​May 2024, Megaspeed conspired with a company called Aperia International to transfer computer servers that had been obtained through criminal conduct, according to court documents seen by Reuters.On Monday, Megaspeed was handed two charges related to the movement of Nvidia chips under an anti-corruption law, making it the first country in the world to bring charges against the company.Singapore has been investigating Megaspeed and ​several other companies since February 2025 over suspected false declarations involving the purchase of computer servers, officials said last week.Monday's charges relate to laws regarding the movement of criminal proceeds from Singapore's jurisdiction.Aperia, a technology company headquartered in Singapore, is accused by the US government of diverting chips to China.The alleged conspiracy involves the illegal transfer of 576 servers containing Nvidia chips worth around $162m (£126m) to another Singapore-registered firm called Superphi, which had been charged in November, Singapore police said in a statement on Monday.Singapore prosecutors agreed in court on Monday to an eight-week adjournment of court hearings after Megaspeed's lawyers said they had a \"short period of time\" to understand the charges they face.The public prosecutors told the court that they had informed Megaspeed on 23 December of their intention to serve charges against them.Speaking to reporters outside the court, Megaspeed's lawyer Sreenivasan Narayanan said that no charges were attached to a summons that was served on them.A convicted company can face a fine of up to 1m Singapore dollars (£602,000; $770,000) or twice the value of the criminal proceeds if that figure is higher.Once the…",
-     "url": "https://saudigazette.com.sa/article/667266/world/singapore-charges-megaspeed-in-case-linked-to-nvidia-chip-smuggling-scandal",
-     "published": "2026-12-28T07:23:53+00:00",
-     "author": "Agencies",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 7.235,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 3.4,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.677,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 12.51,
-      "repeat": -10.852
-     },
-     "track": "chips",
-     "region": "makers",
-     "entities": [
-      "NVIDIA"
-     ],
-     "id": "ffcf518e20"
-    },
-    {
-     "source": "Dawn",
-     "source_type": "rss",
-     "title": "Singapore prosecutors charge Megaspeed in case linked to Nvidia chips",
-     "summary": "Singapore prosecutors charge Megaspeed in case linked to Nvidia chips Dawn",
-     "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE12ZkhmcWVjZzZGa04tbHhKVHAyVXptaXhJVHRQZmJjdzZxcm95T1RMS1QwVldQZ0FZeUVRUXA3d0phYktWbTFzaA?oc=5",
-     "published": "2026-12-28T06:33:23+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 1.0,
-     "score": 6.917,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 3.4,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.672,
-      "noise": -0.0,
-      "publisher_tier": 1.0,
-      "coverage": 11.721,
-      "repeat": -10.376
-     },
-     "track": "chips",
-     "region": "makers",
-     "entities": [
-      "NVIDIA"
-     ],
-     "id": "76c254a42b"
-    },
-    {
-     "source": "Pasquale Pillitteri",
-     "source_type": "rss",
-     "title": "NVIDIA unveils PRQ for llama.cpp with 1 to 3.5 bit weights for a new Nemotron",
-     "summary": "NVIDIA unveils PRQ for llama.cpp with 1 to 3.5 bit weights for a new Nemotron Pasquale Pillitteri",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPa0VUMFp4VTdHdG5qZXVjOFUwSkdPTDRMdkYyNzNyQW9id0lvSDhFWWstYnNSMGFib25PZXhqRWdtNWdScUgzYk5zQldUQ1NUbEEzUzBFWTliQlI2WU9Vc3VCdWloanBrMkJLNnUxdHdVYzNmZkFJbmFzV1ZPeXprVVFfMmxvMktXTXZDNFBCWTVWOFRyaGM5RUpVQQ?oc=5",
-     "published": "2026-12-26T08:38:44+00:00",
-     "author": "",
-     "engagement": 0,
-     "source_weight": 0.9,
-     "score": 16.344,
-     "score_breakdown": {
-      "watchlist": 1.5,
-      "enterprise": 5.6,
-      "regional": 0.0,
-      "engagement": 0.0,
-      "recency": 0.459,
-      "noise": -0.0,
-      "publisher_tier": 0.6,
-      "coverage": 12.262
-     },
-     "track": "models",
-     "region": "us",
-     "entities": [
-      "Meta AI",
-      "NVIDIA"
-     ],
-     "id": "b5a0f66503"
-    }
-   ],
-   "outlets": [
-    "Moomoo",
-    "Google News",
-    "Dealroom",
-    "Universe Space Tech",
-    "The Guardian",
-    "Saudi Gazette",
-    "Trefis",
-    "The Motley Fool",
-    "Dawn"
-   ],
-   "outlet_count": 9,
-   "tiers": [
-    "A",
-    "B",
-    "C"
-   ],
-   "trusted": 3,
-   "about_ai": true,
-   "verified": true,
-   "regions": [
-    "us"
-   ],
-   "flagged": true,
-   "repeat": [],
-   "published": "2026-12-30T09:25:13+00:00",
-   "lead_score": 16.545,
-   "advice_bait": false,
-   "routine_release": false,
-   "common_words": [
-    "anthropic",
-    "nvidia"
-   ],
-   "id": "s69e7",
-   "kind": "global",
-   "scores": {
-    "decision_impact": {
-     "score": 2,
-     "reason": "Chip diversion enforcement raises compliance and supplier-risk questions."
-    },
-    "regional_consequence": {
-     "score": 1,
-     "reason": "No regional actor named; link to Gulf chip access is only indirect."
-    },
-    "evidence": {
-     "score": 3,
-     "reason": "Court documents reported by Reuters, The Guardian and Dawn."
-    },
-    "tension": {
-     "score": 2,
-     "reason": "Chip smuggling scandal around Nvidia and open questions on the parties' roles."
-    }
-   },
-   "regional_actor": "",
-   "decision_frame": "regulation",
-   "short": null,
-   "summary": "Singapore prosecutors charged Megaspeed with conspiring to transfer servers containing Nvidia chips worth about $162 million, the first charges against the firm in any country.",
-   "judged_by": "claude-sonnet-5-5",
-   "total": 13,
-   "max_total": 21,
-   "gates": {
-    "new": {
-     "pass": true,
-     "reason": "new this week"
-    },
-    "verified": {
-     "pass": true,
-     "reason": "tier A/B/C (Moomoo, Google News, Dealroom, Universe Space Tech)"
-    },
-    "depth": {
-     "pass": true,
-     "reason": "enough for 60-180 s"
-    },
-    "kill": {
-     "pass": true,
-     "reason": "not on the kill list"
-    }
-   },
-   "override": "",
-   "slot": "out",
-   "slot_reason": "ranked below this week's slots",
-   "ref": 12
+   "override": "quick",
+   "slot": "quick",
+   "slot_reason": "founder decision",
+   "ref": 6,
+   "position": 6
   },
   {
    "title": "Elon Musk Confirms Grok 4.8 Testing at Tesla and SpaceX as AI Agent Push Gathers Steam",
@@ -2739,10 +1465,1181 @@
      "reason": "kill list: a global headline with no regional consequence"
     }
    },
+   "override": "quick",
+   "slot": "quick",
+   "slot_reason": "founder decision",
+   "ref": 7,
+   "position": 7
+  },
+  {
+   "title": "Intel Stock Falls as China AI Chip Law Threatens a $22 Billion Opportunity: What Is Next for INTC Shares?",
+   "items": [
+    {
+     "source": "International Business Times Australia",
+     "source_type": "rss",
+     "title": "Intel Stock Falls as China AI Chip Law Threatens a $22 Billion Opportunity: What Is Next for INTC Shares?",
+     "summary": "Intel Stock Falls as China AI Chip Law Threatens a $22 Billion Opportunity: What Is Next for INTC Shares? International Business Times Australia",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9OaWdWTDBrcVctbFR5SWxvMWZiMWVwNlJTejNrX1pWNDRhNTlFUERGQlo1eXNLaThEc244RWczLUpFN0RXOXRiR3Jyc3p1SjN6TnA3dGtvRXpIdHdlMmJudnMzWDJwUmowN29TSFVmNDhpMzlyam1Md3luZGs?oc=5",
+     "published": "2026-12-29T14:48:26+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 19.522,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.8,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.88,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 17.265
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "Intel"
+     ],
+     "id": "1257edf984"
+    },
+    {
+     "source": "Zawya",
+     "source_type": "rss",
+     "title": "Stocks get Christmas boost from US-China trade truce, dollar firm",
+     "summary": "Stocks get Christmas boost from US-China trade truce, dollar firm Zawya",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRGNDSkNBNUEzZklNOVdHREhPQzZqUEh2MG96OXZtQVpTM2lzYUR4TVFwTWQ5djB5RXZZbUxTNFRKX0ZWSFBLaHRVQmRXMHdrYlVKR0RFalVxY3lLdjRRSm13QlZmdTI0c09rUnhqYXlFWWlVaG1ZcmJNS0MwWllkNW5RZVBlUzQ1dXlsZkRWWTRRNWdRalJfb2FVVFRuajVQTmV0QzRPZUhuMUswY0ROdWZhTQ?oc=5",
+     "published": "2026-12-25T09:40:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 13.123,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 0.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.379,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 12.744
+     },
+     "track": "",
+     "region": "gulf",
+     "entities": [],
+     "id": "6c66039605"
+    },
+    {
+     "source": "Saudi Gazette",
+     "source_type": "rss",
+     "title": "China threatens reprisals as Trump says he will sign chip controls law",
+     "summary": "WASHINGTON — US President Donald Trump said on Thursday he would sign legislation tightening ​restrictions on China's access to advanced American AI chips, prompting Beijing to warn of countermeasures and raising the prospect of renewed trade tensions between ‌the world's two biggest economies.The legislation strengthens US export controls on advanced chips and chipmaking equipment amid heightened scrutiny of AI chip leader Nvidia's dealings with China.It means chip exports face tighter licensing conditions, requirements to keep track of their locations and more controls on chipmaking equipment.The new law \"seriously deviates from the important consensus reached by the two countries' leaders\", according to Chinese foreign ministry spokesman Guo Jiakun.Earlier this week the US and China agreed to extend their trade war truce until July, with US sources stressing this was achieved as a result of the four meetings Trump and China's President Xi Jinping held this year.The US trade representative and treasury secretary said jointly that the deal \"avoids unnecessary disruption to the economy, while we intensify our efforts to restore critical industries\".However, the threat of countermeasures was acknowledged by Trump on Wednesday when he told the Wall Street Journal the new laws would \"likely cause a large-scale trade war, and worse\".Beijing has yet to detail what measures it might take. It has introduced restrictions on rare earth exports over the last two years, although they were suspended as part of the truce.China controls 90% of the world's refining capacity for raw materials crucial to technology manufacturing, including computer chips.The US government has been working to reduce that dependence and the six-month extension gave it more time to boost domestic production and find alternative sources.In a hint that he may try to limit the damage caused by the new chip controls, Trump emphasised that \"a lot of the details are up to the president\", before adding that \"we want to guard our elite chips, but other chips, we want to sell\".The details of how any US laws are applied are likely to draw close scrutiny from Congress given that the issue was at the heart of the combative testimony Commerce Secretary Howard Lutnick gave last week.He rejected accusations that he hadn't been strong enough in enforcing the rules but acknowledged that chip \"smuggling happens\".Since 2022, the US has banned the most advanced chips from being sent to China over fears they…",
+     "url": "https://saudigazette.com.sa/article/667223/world/china-threatens-reprisals-as-trump-says-he-will-sign-chip-controls-law",
+     "published": "2026-12-25T13:55:20+00:00",
+     "author": "Agencies",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 7.37,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 2.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.392,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 13.932,
+      "repeat": -11.054
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "77c6c93c74"
+    },
+    {
+     "source": "Dawn",
+     "source_type": "rss",
+     "title": "Trump will not sign China AI chip bill but will let it become law",
+     "summary": "Trump will not sign China AI chip bill but will let it become law Dawn",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdmpBN0Jld2NNdkxiNmpBdG11NEYwdVdSYXlRZkQ4anNvbGVtLTBDUExGblhBNnlWOWZwMS1PazBFMVNIUHoxMngxZE1DcGwtMmt0NVI5eDlSQ2Z1V3VuWWFsNFpoSkVYTmo5NzdGNTN2ZlhZUXpCaUlHYVVQd1I0VVBrMnZ2bm1ETm1ua19ObTZDZG5VUGhDWEpka3hzWDVr?oc=5",
+     "published": "2026-12-28T05:51:27+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 6.817,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 1.8,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.669,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 14.574,
+      "repeat": -10.226
+     },
+     "track": "",
+     "region": "pakistan",
+     "entities": [],
+     "id": "46701037f5"
+    },
+    {
+     "source": "Anadolu Ajansı",
+     "source_type": "rss",
+     "title": "China unveils landmark draft law on artificial intelligence",
+     "summary": "China unveils landmark draft law on artificial intelligence Anadolu Ajansı",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOV1lYdFlzNE9iRE5HN0Y1cXoyWkxFZUZJZzRCN3dBYWgzUWE0Mkszb2p4ZHZnOHhOcVU5cXF5UzVvYTZDZWRfcU5WbTdxN0VzMVNzdTB6Z3ZPSlYtQ0JIUVpPMlJHa0JNa19UVmczWnUyTWJBLXFQaVlfbkMybE05Zk03VjRFY0N0ZlBKb2JqSXZRMjl4dTdKU0JrZTA?oc=5",
+     "published": "2026-12-28T09:52:53+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 6.578,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 2.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.691,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 13.755,
+      "repeat": -9.868
+     },
+     "track": "",
+     "region": "turkey",
+     "entities": [],
+     "id": "ec94e7312a"
+    }
+   ],
+   "outlets": [
+    "Google News",
+    "Zawya",
+    "Saudi Gazette",
+    "Dawn",
+    "Anadolu Agency",
+    "X · Chubby",
+    "The New York Times",
+    "The National",
+    "Daily Sabah",
+    "Al Jazeera",
+    "Asharq Al-Awsat"
+   ],
+   "outlet_count": 11,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "trusted": 4,
+   "about_ai": true,
+   "verified": true,
+   "regions": [
+    "makers"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2027-01-01T00:04:21+00:00",
+   "lead_score": 19.522,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "china"
+   ],
+   "id": "sedf8",
+   "merged": [
+    "U.S. Chip Crackdown Could Buy Time in the A.I. Race With China",
+    "Trump set to sign bill seeking AI chip curbs on China: What we know"
+   ],
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 2,
+     "reason": "New US export control law and Chinese retaliation threats bear on chip supply and compliance."
+    },
+    "regional_consequence": {
+     "score": 1,
+     "reason": "Sources do not name a Gulf or African actor; effect on the region is indirect."
+    },
+    "evidence": {
+     "score": 3,
+     "reason": "Reuters-based reports, Zawya and Anadolu, plus China's draft AI law."
+    },
+    "tension": {
+     "score": 3,
+     "reason": "Trump calls the law dangerous yet lets it pass; Beijing threatens countermeasures."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "regulation",
+   "short": null,
+   "summary": "Trump said he will let the chip export control bill become law without his signature, China threatened countermeasures, and China submitted a draft AI law for first review.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 14,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (Google News, Zawya, Saudi Gazette, Dawn)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
+   "override": "",
+   "slot": "radar",
+   "slot_reason": "by rank",
+   "ref": 8,
+   "position": 8
+  },
+  {
+   "title": "Claude AI's viral 2027 forecast puts odds on Fed rate hikes, Amazon layoffs and OpenAI IPO (ANT)",
+   "items": [
+    {
+     "source": "Seeking Alpha",
+     "source_type": "rss",
+     "title": "Claude AI's viral 2027 forecast puts odds on Fed rate hikes, Amazon layoffs and OpenAI IPO (ANT)",
+     "summary": "Claude AI's viral 2027 forecast puts odds on Fed rate hikes, Amazon layoffs and OpenAI IPO (ANT) Seeking Alpha",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdE9DOFA4U2FuWnFtY1lSdGw1YThhMEpCaWV3cktfZUMtNEdKOVdFOHg1RXlOaTAtRkhEMVRhb2t6N0Zscl8xQnR3UVV0bUlmZnZFY2p3Z2RsbWNVTW12dmpWS3dsdXJNTzh0cm16OHNsSXd2cHdGZEhhTE1zWk42Ukx5YzhmT05kWkliQVJ5WUU3RVcxclpZelVyVl9MSlNOWlRBa0lad2k3WDhRQW95X3BzQ2ZsYjBDT2Ztd1p0N29CNlI4?oc=5",
+     "published": "2026-12-28T08:02:19+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 21.674,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 6.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.681,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 16.932
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "OpenAI"
+     ],
+     "id": "4ec2647800"
+    },
+    {
+     "source": "Financial Times",
+     "source_type": "rss",
+     "title": "OpenAI’s rocky road to IPO",
+     "summary": "Complete digital access to quality FT journalism on any device. [Keep reading for $1](https://www.ft.com/buy/offer/41218b9e-c8ae-c934-43ad-71b13fcb4465?ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a#ref=opportunity-page) ![](https://images.ft.com/v3/image/raw/https%3A%2F%2Fbarrier-page-components.s3.eu-west-1.amazonaws.com%2Fassets%2Ficons%2Fprimary_product_icon_ftedit.svg?format=svg&source=next-barrier-page) Access to eight surprising articles a day, hand-picked by FT editors. For seamless reading, access content via the FT Edit page on FT.com and receive the FT Edit newsletter. [Select](https://www.ft.com/buy/offer/4016b222-da56-43be-ba31-4440b7281201?ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a#ref=opportunity-page) ![](https://images.ft.com/v3/image/raw/https%3A%2F%2Fbarrier-page-components.s3.eu-west-1.amazonaws.com%2Fassets%2Ficons%2Fprimary_product_icon_standard.svg?format=svg&source=next-barrier-page) Essential digital access to quality FT journalism on any device. Pay a year upfront and save. [Select](https://www.ft.com/buy/offer/c8ad55e6-ba74-fea0-f9da-a4546ae2ee23?ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a#ref=opportunity-page) ![](https://images.ft.com/v3/image/raw/https%3A%2F%2Fbarrier-page-components.s3.eu-west-1.amazonaws.com%2Fassets%2Ficons%2Fprimary_product_icon_premium.svg?format=svg&source=next-barrier-page) Complete digital access to quality FT journalism with expert analysis from industry leaders. Pay a year upfront and save. [Select](https://www.ft.com/buy/offer/713f1e28-0bc5-8261-f1e6-eebab6f7600e?ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a#ref=opportunity-page) Check whether you already have free access via your [university](https://university-subscription-finder.ft.com/?segmentId=a0e9a794-4c6d-bb35-e4dc-8bd409e0f54f&ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a) or [organisation.](https://subs.enterprise.ft.com/en-gb/licence-finder/?segmentId=9fb23d7d-afe4-12f3-3eaa-ff7a41e9d073&ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a) [Terms & Conditions](https://help.ft.com/legal-privacy/terms-and-conditions/) apply ## Explore our full range of subscriptions. Discover all the plans currently available in your country [Digital](https://subs.ft.com/spa3_digital_v2?ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a) [Print](https://subs.ft.com/spa3_uk3m?ft-content-uuid=2041badc-7d50-419d-aa76-fa40c01d530a) [Print +…",
+     "url": "https://www.ft.com/content/2041badc-7d50-419d-aa76-fa40c01d530a?syn-25a6b1a6=1",
+     "published": "2026-12-28T05:01:44+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 18.477,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 7.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.664,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 7.755
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "OpenAI"
+     ],
+     "id": "9d77408424"
+    },
+    {
+     "source": "The Economic Times",
+     "source_type": "rss",
+     "title": "From Qualcomm to Amazon, thousands of US workers may lose jobs in January 2027 amid AI-driven layoffs",
+     "summary": "From Qualcomm to Amazon, thousands of US workers may lose jobs in January 2027 amid AI-driven layoffs The Economic Times",
+     "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQTGpIY3ZBMTY5QnpuR3daNkdNdzZQQjZqME1BcFJ0eTh4dDRXVzVHd1ZIWVlXLXB6bUNWR1VSYm1EN3lvYWZLRHVCUGlmZnprWHdlTTlKUVlTYllLT2hBeTBHS0l0UnE0Q1RZdm02V3NERUhKVWRVMDRCdFk0UlV2RU05TXoxdXlxdnhaWWZEcTlFZ2haQURYa0tScWxiOVV2ckFEdXJhTDgtQ05MOXNHOENRZVM1UW1nMlhVcnlOQ2dxdGRnU2s3aDlTU1FIY0NfaVA3cGV6ZDdaeG1vSjdiaTdUdXlkUkhWcmdIS1JvSnFJV1UyTVdsYVJTVkRFb2gxY3F3eC1KaDR2RUYtVW9JeXRB0gGXAkFVX3lxTE9vZ3I1bndkLXlfSkdkQl9sMy1OVDh6VDU0OGd6WVVMUENDV1hEWklYN2JGcDVRcXZBNFdsNWU2OWQ4MDQtNzQzMXhfbU5XeFBvUWVpTzZSWGZYVFJObDdxbHBEelhIOVpLMnpzVWlkMHpsSWhPVXc0Mnh4bWtJQWdwVkZBV3JoUVExYWVUcGFtNkJBZy1LVW5pY2xfb2JpVEFxTnVBU1JvNU5kYWZuMWFxa2JsS2JFY2kwSXdqeC0yMVdyUUZSUmJURnpqT3B6bXlfQ1Q4clR2akhNWWg1UnZLd2xMSWt3dC1kVzZxelZCQUdLN3FNTDNrNDZCMGpFV0lsbzFpU1VuTzc0MUVNUjhRU3ZpNGdvbw?oc=5",
+     "published": "2026-12-30T16:01:38+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 17.338,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.086,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 13.571
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "Qualcomm"
+     ],
+     "id": "686e0c25f2"
+    },
+    {
+     "source": "TechCrunch",
+     "source_type": "rss",
+     "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+     "summary": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027 TechCrunch",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPOE9SdlU0amFSNnA3ZDhRLV9vb2R0cFFBeTh3TWpsbUd2S2lYVktYQWZZQmN6Q3lSZEx6ZkJTYkZnVHJZVXhVMWZGZjJkVktpem5WNVlrdFE0MzdYVFBqSVpQakVlc1ZGaWwwMjBLQ18tNDFmQjJGUzlQLXFmUHdVSkRIQUdTck5vMWNjejRRSl9DZDRCVnF3bW1KWmpwaE5B?oc=5",
+     "published": "2026-12-28T20:33:01+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 16.214,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.756,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 12.744
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "OpenAI"
+     ],
+     "id": "87bb2298d8"
+    },
+    {
+     "source": "The National",
+     "source_type": "rss",
+     "title": "'Almost all' US Fed officials see more interest rate increases needed, minutes show",
+     "summary": "US Federal Reserve officials at their last meeting expressed near unanimity about the need to continue raising interest rates to bring down inflation, while some also argued more aggressive action may be necessary. The US central bank unanimously approved raising rates by 25 basis points at its December 8-9 meeting to bring the federal funds rate to a target range of 4 to 4.25 per cent . Most central banks in the Gulf similarly raised interest rates by a quarter percentage point because of their currency pegs to the dollar. Kuwait, whose dinar is tied to a basket of currencies, raised rates by 50 basis points. US Fed on alert for AI risks to financial system, Kevin Warsh says Updated economic projections from the December meeting also showed Fed officials were split about whether to raise rates a further two or three times in 2027 to ease inflation . “With regard to the outlook for monetary policy beyond the current meeting, almost all participants judged that further increases in the target range for the federal funds rate would likely be appropriate under their baseline outlooks,” the meeting's minutes, released on Wednesday, read. The Fed releases its minutes three weeks after every policy meeting. The latest notes showed some officials needed to accelerate the pace of rate increases to tackle inflation, which rose to a three-year high of 3.8 per cent in November. Inflation has been above the Fed's 2 per cent target for more than five years. “A couple of participants judged that increases in the target range larger than 25 basis points could become appropriate if inflation failed to show convincing progress towards 2 per cent,” the minutes said. The Fed's phrase “a couple of participants” typically refers to two of the 19 policymakers on the Fed's rate-setting committee. Of those 19 members, 12 vote on rate decisions, including the seven governors in Washington and the president of the New York Fed. The updated minutes reflected growing concern about the inflation outlook, driven by the enormous AI buildout , while officials also noted the pass-through effects of tariffs and the Iran war's energy shock. “A couple of participants remarked that if longer-term inflation expectations were to move higher, it may be too late for monetary policy to re-establish price stability without large economic costs,” the minutes said. Still, most officials assessed that medium- and long-term inflation remained consistent with the Fed's long-term 2 per cent goal. Fed…",
+     "url": "https://www.thenationalnews.com/business/economy/2026/12/30/fed-minutes-rate-hikes/",
+     "published": "2026-12-31T02:27:03+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 12.384,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 3.2,
+      "regional": 2.0,
+      "engagement": 0.0,
+      "recency": 1.184,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 6.0
+     },
+     "track": "",
+     "region": "gulf",
+     "entities": [],
+     "id": "35121611af"
+    }
+   ],
+   "outlets": [
+    "Google News",
+    "People Matters Global",
+    "Latin Times",
+    "Financial Times",
+    "PYMNTS.com",
+    "The Economic Times",
+    "https://www.thekeyword.co/",
+    "TechCrunch",
+    "Dealroom",
+    "X · Stephanie Palazzolo",
+    "The Defiant",
+    "shattered.io",
+    "The National",
+    "Yahoo Finance",
+    "Business Recorder",
+    "NewsBreak: Local News & Alerts",
+    "Business Standard",
+    "The Motley Fool",
+    "AI Weekly",
+    "MLQ.ai",
+    "Fortune",
+    "AiThority",
+    "Cincinnati Enquirer",
+    "Detroit Free Press",
+    "Seeking Alpha",
+    "The Next Web"
+   ],
+   "outlet_count": 26,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "trusted": 5,
+   "about_ai": true,
+   "verified": true,
+   "regions": [
+    "us"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-31T11:11:01+00:00",
+   "lead_score": 21.674,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "openai"
+   ],
+   "id": "s3fab",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 2,
+     "reason": "Rate expectations affect the cost of financing AI projects in Gulf markets with dollar pegs."
+    },
+    "regional_consequence": {
+     "score": 2,
+     "reason": "The National says most Gulf central banks followed the Fed because of their pegs, and Kuwait raised by 50 basis points."
+    },
+    "evidence": {
+     "score": 2,
+     "reason": "Fed minutes reported by The National and FT, mixed with forecast pieces and layoff items."
+    },
+    "tension": {
+     "score": 2,
+     "reason": "Officials cite inflation from the AI buildout, with disagreement on pace of hikes."
+    }
+   },
+   "regional_actor": "Kuwait",
+   "decision_frame": "cost",
+   "short": null,
+   "summary": "Fed minutes show near-unanimous support for further rate rises, partly citing inflation from the AI buildout, and Gulf central banks generally follow because of their dollar pegs.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 14,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (Google News, People Matters Global, Latin Times, Financial Times)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
+   "override": "",
+   "slot": "radar",
+   "slot_reason": "by rank",
+   "ref": 9,
+   "position": 9
+  },
+  {
+   "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+   "items": [
+    {
+     "source": "The New York Times",
+     "source_type": "rss",
+     "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+     "summary": "# Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety In the first major hearing before the new Democratic-led House, lawmakers are set to grill tech executives in February as anxiety mounts over their technology. The chief executives of the top artificial intelligence companies have been summoned to Capitol Hill to testify in one of the first hearings before the new Democratic-led Congress, the House said Tuesday, as anxiety mounts over the safety and security of the technology. Dario Amodei of Anthropic, Sundar Pichai of Google, Mark Zuckerberg of Meta, Sam Altman of OpenAI and Elon Musk of SpaceX have agreed to appear before the House Energy and Commerce Committee on Feb. 9. The lawmakers on the committee are expected to grill the executives on safety, the companies’ growing dominance and whether they will support new regulations that put guardrails on the development of the technology. The committee’s members have already introduced several bills aimed at bolstering the safety of A.I. models, securing technology supply chains and restraining the most powerful systems from launching cyberattacks. “The American people want Congress to establish rules of the road for A.I., and we are ready to deliver strong, enforceable guardrails,” Representative Frank Pallone, Democrat of New Jersey, who is the incoming chair of the committee, said in a statement. “I’m hopeful these companies will be a productive part of that process.” The hearing is a first step in what is expected to be increased congressional scrutiny over A.I. amid growing concerns about the technology’s ability to go rogue and enable hackers. Voters in the midterms overwhelmingly chose candidates — many of them Democrats — who said they supported more regulation of the technology. In recent years, lawmakers have held hearings with the leaders of the biggest tech companies on social media harms and their dominance and market power. But the hearing in February will for the first time bring together the heads of the most powerful A.I. companies, lined up and forced to answer tough questions about their businesses. Cecilia Kang reports on technology and regulatory policy for The Times from Washington. She has written about technology for over two decades.",
+     "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
+     "published": "2026-12-29T15:00:03+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 18.45,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.9,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.881,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 11.101
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "OpenAI",
+      "Together AI"
+     ],
+     "id": "6f68cda16a"
+    },
+    {
+     "source": "The Guardian",
+     "source_type": "rss",
+     "title": "Musk, Zuckerberg, Altman, Amodei to face US congressional hearing on AI",
+     "summary": "Musk, Zuckerberg, Altman, Amodei to face US congressional hearing on AI The Guardian",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONVQyeERYUWs4d1pqWExia01fb0V0VGsxV2Z5a2VHeHBwYzRGcGpPNDlFd0t4T3pZUmU4bGpKN3RrMXlVczlITnRKVXJ4OXg3VExBN3hOa3l6Nl9LUVQ1VmNIZ0ZubFJsU3RjSkpOTGVfQ2hhQkx0S2RfdTZoclZYVkYzaTZCd1BpZzF6elE4ZENnV3pZQUlHRU9lZHg4Q2R4LWFDXw?oc=5",
+     "published": "2026-12-29T18:11:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 12.324,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 0.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.905,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 9.51
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "xAI"
+     ],
+     "id": "1f6337d4fc"
+    },
+    {
+     "source": "The Verge",
+     "source_type": "rss",
+     "title": "AI execs will testify in front of Congress on February 9th.",
+     "summary": "AI execs will testify in front of Congress on February 9th. The Verge",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPOFU2ZUkxcTVRV1BSNjkzVG5QVlhzd2hLbTRMR2RyUzJveVV4YjVpX0JfOTVFR1ZGUld4bHBoSmFFT0QwTTRKbnNYeGgyTnlwb0tSMW1vNkx2emptSUJYbTF4c0g2T2o0bmxOUENrYUxsNGZZWk5NbnpNQThDRDFGNDRRT29UaVVDSTNuTFFuTTVQUkJoOE44OWRlRW02SEsxYnJEVXdVem14MTZnS0FQYnB3QnQ1Z0dGb0E?oc=5",
+     "published": "2026-12-29T16:58:21+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 10.578,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 0.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.896,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 8.422
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "xAI"
+     ],
+     "id": "7c50b8a85e"
+    },
+    {
+     "source": "Asharq Al-Awsat English",
+     "source_type": "rss",
+     "title": "Musk, Altman Among AI Bosses to Face US Congress as Democrats Seek Regulation",
+     "summary": "",
+     "url": "https://english.aawsat.com/node/5358402",
+     "published": "2026-12-30T08:48:46+00:00",
+     "author": "author",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 5.52,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 2.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.022,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 10.378,
+      "repeat": -8.28
+     },
+     "track": "",
+     "region": "gulf",
+     "entities": [],
+     "id": "374832a549"
+    },
+    {
+     "source": "Webrazzi",
+     "source_type": "rss",
+     "title": "Altman, Musk ve Zuckerberg dahil beş teknoloji CEO'su yapay zeka güvenliği için ABD Kongresi'nde ifade verecek",
+     "summary": "ABD Temsilciler Meclisi Enerji ve Ticaret Komitesi'nin yeni başkanı Frank Pallone , yapay zeka sektörünün önde gelen isimlerinin 9 Şubat 2027'de Kongre'de ifade vereceğini duyurdu . Söz konusu oturum, Demokratların Ocak ayında Kongre'de çoğunluğu devralmasının ardından gerçekleştirilecek ilk oturumlardan biri olacak. Komitenin paylaştığı katılımcı listesinde OpenAI CEO'su Sam Altman, Anthropic CEO'su Dario Amodei, Google ve Alphabet CEO'su Sundar Pichai, Meta CEO'su Mark Zuckerberg ve SpaceX CEO'su Elon Musk yer alıyor. Politico'nun komite sözcüsünden edindiği bilgilere göre beş yönetici de oturuma gönüllü olarak katılmayı kabul etti. Oturumda yapay zeka modellerinin güvenliği, şirketlerin artan pazar hakimiyeti ve t eknolojinin geliştirilmesine yönelik yeni yasal düzenlemelerin gündeme gelmesi bekleniyor. Pallone, Amerikan halkının Kongre'den yapay zekaya ilişkin kurallar belirlemesini beklediğini ve güçlü, uygulanabilir düzenlemeler oluşturmaya hazır olduklarını ifade etti. Kongre'nin bu alanda düzenleyici bir çerçeve oluşturma sorumluluğu taşıdığını belirten Pallone, yapay zeka şirketlerinin de bu sürece yapıcı katkılar sunmasını umduğunu dile getirdi. Pallone, 16 Aralık'ta yaptığı açıklamada yapay zekaya yönelik bağlayıcı yasal düzenlemelerin yeni Kongre'nin öncelikleri arasında yer alacağını belirtmiş ve büyük teknoloji şirketlerinin kendi kendilerini denetlediği dönemin sona erdiğini ifade etmişti. Öte yandan Ekim ayında Demokrat milletvekilleri, önde gelen yapay zeka şirketlerinden modellerin hedeflenen davranışların dışına çıkması ve güvenlik ihlalleri gibi olayları tespit edildikten sonraki 48 saat içinde Kongre'ye bildirmelerini talep etmişti. Kritik altyapıları ilgilendiren olaylar için ise bu süre 24 saat olarak belirlenmişti. Donald Trump yönetimi şimdiye kadar sektörün gönüllü güvenlik önlemlerine ve kendi kendini denetlemesine ağırlık verirken, Demokratlar bağlayıcı federal düzenlemeler getirmeyi hedefliyor. Bununla birlikte Sam Altman ve Dario Amodei de daha kapsamlı federal denetim çağrısında bulunan teknoloji yöneticileri arasında yer alıyor.",
+     "url": "https://webrazzi.com/2026/12/30/altman-musk-ve-zuckerberg-dahil-bes-teknoloji-ceosu-yapay-zeka-guvenligi-icin-abd-kongresinde-ifade-verecek/",
+     "published": "2026-12-30T08:30:00+00:00",
+     "author": "Tuğçe İçözü",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 5.314,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 0.8,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.02,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 9.966,
+      "repeat": -7.972
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "OpenAI"
+     ],
+     "id": "9b230d434e"
+    }
+   ],
+   "outlets": [
+    "The New York Times",
+    "Google News",
+    "The Guardian",
+    "The Verge",
+    "Asharq Al-Awsat",
+    "Webrazzi",
+    "Gulf News"
+   ],
+   "outlet_count": 7,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "trusted": 6,
+   "about_ai": true,
+   "verified": true,
+   "regions": [
+    "us"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-30T08:48:46+00:00",
+   "lead_score": 18.45,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "altman",
+    "congres",
+    "musk",
+    "zuckerberg"
+   ],
+   "id": "s821e",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 2,
+     "reason": "Signals possible US AI safety rules for the labs."
+    },
+    "regional_consequence": {
+     "score": 1,
+     "reason": "Asharq Al-Awsat covers it, but no regional actor or decision is named."
+    },
+    "evidence": {
+     "score": 3,
+     "reason": "NYT, The Guardian, The Verge and the House committee announcement."
+    },
+    "tension": {
+     "score": 3,
+     "reason": "Democrats want enforceable guardrails while the administration has favoured voluntary measures."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "regulation",
+   "short": {
+    "job": "breaking",
+    "fact": "Amodei, Pichai, Zuckerberg, Altman and Musk have agreed to appear before the House Energy and Commerce Committee on Feb. 9.",
+    "implication": "Managers relying on US AI vendors should watch for binding US rules on safety and supply chains that would reach their suppliers.",
+    "question": "Would your AI strategy survive a US rule forcing labs to delay or restrict releases?"
+   },
+   "summary": "The chiefs of Anthropic, Google, Meta, OpenAI and SpaceX have agreed to testify before the House Energy and Commerce Committee on Feb. 9 on AI safety and regulation.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 14,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (The New York Times, Google News, The Guardian, The Verge)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
+   "override": "",
+   "slot": "radar",
+   "slot_reason": "by rank",
+   "ref": 10,
+   "position": 10
+  },
+  {
+   "title": "Iran threatens US AI infrastructure if war resumes. What is at stake?",
+   "items": [
+    {
+     "source": "Al Jazeera",
+     "source_type": "rss",
+     "title": "Iran threatens US AI infrastructure if war resumes. What is at stake?",
+     "summary": "Iran’s Islamic Revolutionary Guard Corps (IRGC) has warned US officials that renewed military action in the new year could trigger retaliation against the country’s artificial intelligence (AI) infrastructure. In an address directed at the US public on Friday, the IRGC’s spokesman, Hossein Mohebbi, warned that air strikes on the country could have disastrous consequences for the US’s AI investments in the region. Although Mohebbi did not specify which assets Tehran had its sights set on, he guaranteed that it would turn them “into ashes”. Iran’s latest cyber threat arrives as Washington has declared its interest in establishing itself as a leader in the field, with US President Donald Trump announcing the “Super Intelligence” task force, the American president’s preferred term for AI, in October that would guarantee US dominance and protect US innovation. In March, Iran’s Tasnim news agency said the IRGC had published a list of Iran’s “new targets,” which included cloud infrastructure in the region belonging to Google, Microsoft, and Oracle in Israel, as well as similar centres in the Gulf states. Later that same month, Iran listed additional US firms in a Telegram statement, including Google, Meta, and Apple, as well as the Emirati AI company G42, a primary regional partner for US AI hardware, cloud, and model deployments. The United Arab Emirates (UAE) has strengthened its relationship with the US through key technological projects that offer US-based AI companies the necessary space, or “campuses”, to build out data centres. The move has placed AI among the UAE’s core national strategies, with heavy investment in US technology firms. One of the flagship projects is a collaboration with G42, an artificial intelligence and cloud holding company. G42 will oversee the construction of Stargate UAE, a planned one-gigawatt computer cluster in Abu Dhabi, with the likes of OpenAI and Nvidia. Saudi Arabia has also followed a similar model to the UAE. The country is building its own AI model, Humain, which launched in May 2025 and was backed by the Public Investment Fund and Saudi Aramco, the state-owned oil company. Saudi Arabia has proposed a six-gigawatt Humain al-Saad “campus” in Riyadh. Microsoft has committed heavily to the region as well, announcing in November 2025 that its total UAE investment would reach $15bn by the end of 2029, according to the Reuters news agency. This September, it announced via a blog post that it would invest more than $10bn in…",
+     "url": "https://www.aljazeera.com/news/2026/12/25/iran-threatens-us-ai-infrastructure-if-war-resumes-what-is-at-stake",
+     "published": "2026-12-25T22:19:48+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.69,
+     "score": 31.76,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.2,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.421,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 11.721
+     },
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "G42",
+      "Humain",
+      "NVIDIA",
+      "OpenAI"
+     ],
+     "id": "55c36fb3ea"
+    },
+    {
+     "source": "Gulf News",
+     "source_type": "rss",
+     "title": "Iran threatens to hit US AI infrastructure in Middle East",
+     "summary": "Iran threatens to attack US AI sites in Middle East if war resumes",
+     "url": "https://gulfnews.com/world/mena/iran-threatens-to-hit-us-ai-infrastructure-in-middle-east-1.500796436",
+     "published": "2026-12-26T11:52:02+00:00",
+     "author": "IANS",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 17.648,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 0.0,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.471,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 13.177
+     },
+     "track": "",
+     "region": "gulf",
+     "entities": [],
+     "id": "362e6a3020"
+    },
+    {
+     "source": "www.thenationalnews.com",
+     "source_type": "rss",
+     "title": "Trump's secret letter to Iran: Tehran rejects offer for direct talks to avert renewed war",
+     "summary": "US President Donald Trump's administration sent Iran a secret message earlier this month proposing direct negotiations to avert a renewed escalation of the war, but Tehran rejected the approach. A letter signed by US Vice President JD Vance and Treasury Secretary Scott Bessent said Mr Trump had authorised them to represent the \"unified position of the United States government\", Axios reported. The letter, dated December 5, also offered to present Washington's proposals directly to Tehran’s negotiators, without intermediaries, Axios added, quoting a copy of the message it obtained and a source briefed on its contents. \"The United States will no longer communicate through mediators. There needs to be direct contact within days if the two sides hope to avoid escalation and move beyond the current status quo of neither peace nor war,\" the letter said. The message was delivered to Iran around December 10 through an intermediary, although the precise channel remains unclear. Iran's semi-official Fars news agency, which is affiliated with the Islamic Revolutionary Guard Corps, said that Washington had sent a letter through three intermediaries. It reported that the message included a number for direct contact with US officials via a messaging app, but that Iran ignored it. The initiative followed two meetings at the White House on December 3 involving Mr Vance and Mr Bessent, Axios said. One brought together senior Gulf officials to discuss communication channels with Tehran and possible negotiations, it reported, while the other involved Indian-born businessman Gaurav Srivastava, who provided information about Iran's oil trade and served as an unofficial channel to Iranian officials. Gulf officials had reportedly expressed reservations about his involvement. The proposed talks came as the conflict remained deadlocked after months of fighting. Washington has maintained a naval blockade of Iranian ports, sharply restricting the country's ability to export oil and depriving Tehran of a crucial source of revenue. Iran's economic crisis has deepened under the pressure of the blockade, sanctions and wartime disruption, with inflation and the collapse of oil exports compounding the strain on government finances. In a post on X on Sunday night, Mr Bessent sought to highlight the scale of Iran's economic deterioration, pointing to the collapse of its currency to record lows of around three million to the US dollar. \"Congratulations to the IRGC: the Iranian rial was the…",
+     "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/trumps-secret-letter-to-iran-tehran-rejects-offer-for-direct-talks-to-avert-renewed-war/",
+     "published": "2026-12-28T05:16:19+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 13.266,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 0.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.665,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 11.101
+     },
+     "track": "chips",
+     "region": "inference",
+     "entities": [
+      "Together AI"
+     ],
+     "id": "db87a6e515"
+    },
+    {
+     "source": "Dawn",
+     "source_type": "rss",
+     "title": "WATCH: IRGC spokesman says Iran will target US intelligence infrastructure if war resumes",
+     "summary": "WATCH: IRGC spokesman says Iran will target US intelligence infrastructure if war resumes Dawn",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSmM5NmVlZ1M1YWh2YVNDTVZLTlpSX0JSOEw1REI1d2hUNEt5UTdld3ZmV0FLbmxZX0pKdlVFWi1qWXdiR216UTU2RkZqeTV4NzJka191Q1F4cFNWVWJuR254dmVZUW85d1hIbU44Ri1XUFRfMVR6ZTNLQlpyZ2dzdVRWV1NLaHNxQ1pEWmxQZXFMY1p0c0UteHJJT1FCQ0NKeENHNkNjS1p3a3Z3NW5FeXQ3ckgzdjRTaTBfTTFhZw?oc=5",
+     "published": "2026-12-26T07:50:36+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 12.966,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 0.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.456,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 12.51
+     },
+     "track": "",
+     "region": "pakistan",
+     "entities": [],
+     "id": "56805322ae"
+    },
+    {
+     "source": "Anadolu Ajansı",
+     "source_type": "rss",
+     "title": "Iran threatens to target US AI facilities in region if attacked again",
+     "summary": "Iran threatens to target US AI facilities in region if attacked again Anadolu Ajansı",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ2FRQU9KUENVdFhMQUNTTHdEZzJMVWU2X2VBY1JCbkhFZlItUmtZZXh6UVlwMEp4TXZHbmZUdDg5Rk5RV1BvU0RsVUFmT2Fkdi1jMDliYzNKWWNHcW9LZGZQYTg0LUY0bVQ5WUdQQUZRNnRfTUlzUXZpMnBBczNzbjEtTDhmLVBMWnMyRUlXeVZ0YXJqT0VGazJzQVFFbXREbVNvODU2ZDdTdTE3SmRlUTNB?oc=5",
+     "published": "2026-12-25T22:24:57+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 11.522,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 0.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.421,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 11.101
+     },
+     "track": "",
+     "region": "turkey",
+     "entities": [],
+     "id": "e2ba36e9f8"
+    }
+   ],
+   "outlets": [
+    "Al Jazeera",
+    "The Business Standard",
+    "Around Prague",
+    "Gulf News",
+    "Google News",
+    "CASRAI",
+    "The National",
+    "Dawn",
+    "Anadolu Agency"
+   ],
+   "outlet_count": 9,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "trusted": 5,
+   "about_ai": true,
+   "verified": true,
+   "regions": [
+    "gulf"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-31T08:11:11+00:00",
+   "lead_score": 31.76,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "iran",
+    "threaten"
+   ],
+   "id": "s87f6",
+   "kind": "regional",
+   "scores": {
+    "decision_impact": {
+     "score": 2,
+     "reason": "Gulf managers hosting or relying on US AI infrastructure must weigh physical and cyber risk."
+    },
+    "regional_consequence": {
+     "score": 3,
+     "reason": "Sources name G42, Stargate UAE, Humain and Microsoft's UAE investment as exposed targets."
+    },
+    "evidence": {
+     "score": 2,
+     "reason": "Al Jazeera, Gulf News, Anadolu and Dawn report the IRGC statement, but it is a threat, not an action."
+    },
+    "tension": {
+     "score": 3,
+     "reason": "US AI buildout in the Gulf sits against open threats from Iran if the war resumes."
+    }
+   },
+   "regional_actor": "G42",
+   "decision_frame": "risk",
+   "short": {
+    "job": "breaking",
+    "fact": "The IRGC spokesman warned that if war resumes, US AI investments in the region could be turned to ashes, without naming specific assets.",
+    "implication": "Gulf managers depending on US-linked data centres and cloud regions should review resilience and continuity plans.",
+    "question": "If AI campuses become strategic targets, how much of your workload sits in one site or one vendor?"
+   },
+   "summary": "Iran's IRGC warned that renewed US strikes could trigger attacks on US AI infrastructure in the region, and Tehran has previously listed G42 and Gulf cloud centres as targets.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 17,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (Al Jazeera, The Business Standard, Around Prague, Gulf News)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
+   "override": "drop",
+   "slot": "out",
+   "slot_reason": "dropped by the founder",
+   "ref": 11
+  },
+  {
+   "title": "The Bear Case for Anthropic: Open-Weight AI, Nvidia and the Erosion of Trust",
+   "items": [
+    {
+     "source": "Moomoo",
+     "source_type": "rss",
+     "title": "The Bear Case for Anthropic: Open-Weight AI, Nvidia and the Erosion of Trust",
+     "summary": "We can't give you access to this page right now. Access can be limited by regulatory requirements, or by security checks that protect our website from automated or unusual activity. Some of our services are not available in all jurisdictions. Some limits are temporary, so trying again later may help. If you think this is a mistake, or you need help with an existing account, please contact customer support.",
+     "url": "https://www.moomoo.com/community/feed/the-bear-case-for-anthropic-open-weight-ai-nvidia-and-117874538119178",
+     "published": "2026-12-30T09:25:13+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 16.545,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 4.1,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.027,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 12.966
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "NVIDIA"
+     ],
+     "id": "4e410a2318"
+    },
+    {
+     "source": "The Guardian",
+     "source_type": "rss",
+     "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling",
+     "summary": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling The Guardian",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQ0lJMUZ2OFZWcEhxV09tNXpUamhmUl9MU21pT2dFa2R3cURqY0Q1U256bFRPV0V4cEdsOTBXTVpRd25HSXVuQ19telY1NnNaaUwxZjV5dkRjTlpGZXpYUWZ0a0tjYWg3VjQySC1sNHpvV1VOV1pnemJneXBFenFvSFdZQlU3TUxGZ0EyMnBxWm5DWGxKX3A4MzRCRDN4OTQ3WTZsSjF1ZFBzMEllQ2c?oc=5",
+     "published": "2026-12-28T06:00:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 7.406,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.669,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 12.0,
+      "repeat": -11.11
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "7351a4d968"
+    },
+    {
+     "source": "Saudi Gazette",
+     "source_type": "rss",
+     "title": "Singapore charges Megaspeed in case linked to Nvidia chip smuggling scandal",
+     "summary": "SINGAPORE— Prosecutors in Singapore have brought criminal charges against Megaspeed, the tech firm at the center of Nvidia's unfolding scandal.Authorities in Singapore said Megaspeed International conspired to illegally transfer nearly $162 million worth of servers with Nvidia chips, outlining their case against the company whose executive had an affair with Nvidia’s Jensen Huang.Megaspeed was a little-known firm based in Singapore until October, when the affair between Alice Huang, an alleged Chinese spy, and the ​Nvidia CEO was revealed.The Singapore-based cloud-computing company is also being investigated in the US for alleged smuggling of advanced artificial-intelligence chips in violation of US export controls.Singapore prosecutors allege that ⁠between January and ​May 2024, Megaspeed conspired with a company called Aperia International to transfer computer servers that had been obtained through criminal conduct, according to court documents seen by Reuters.On Monday, Megaspeed was handed two charges related to the movement of Nvidia chips under an anti-corruption law, making it the first country in the world to bring charges against the company.Singapore has been investigating Megaspeed and ​several other companies since February 2025 over suspected false declarations involving the purchase of computer servers, officials said last week.Monday's charges relate to laws regarding the movement of criminal proceeds from Singapore's jurisdiction.Aperia, a technology company headquartered in Singapore, is accused by the US government of diverting chips to China.The alleged conspiracy involves the illegal transfer of 576 servers containing Nvidia chips worth around $162m (£126m) to another Singapore-registered firm called Superphi, which had been charged in November, Singapore police said in a statement on Monday.Singapore prosecutors agreed in court on Monday to an eight-week adjournment of court hearings after Megaspeed's lawyers said they had a \"short period of time\" to understand the charges they face.The public prosecutors told the court that they had informed Megaspeed on 23 December of their intention to serve charges against them.Speaking to reporters outside the court, Megaspeed's lawyer Sreenivasan Narayanan said that no charges were attached to a summons that was served on them.A convicted company can face a fine of up to 1m Singapore dollars (£602,000; $770,000) or twice the value of the criminal proceeds if that figure is higher.Once the…",
+     "url": "https://saudigazette.com.sa/article/667266/world/singapore-charges-megaspeed-in-case-linked-to-nvidia-chip-smuggling-scandal",
+     "published": "2026-12-28T07:23:53+00:00",
+     "author": "Agencies",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 7.235,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.677,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 12.51,
+      "repeat": -10.852
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "ffcf518e20"
+    },
+    {
+     "source": "Dawn",
+     "source_type": "rss",
+     "title": "Singapore prosecutors charge Megaspeed in case linked to Nvidia chips",
+     "summary": "Singapore prosecutors charge Megaspeed in case linked to Nvidia chips Dawn",
+     "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE12ZkhmcWVjZzZGa04tbHhKVHAyVXptaXhJVHRQZmJjdzZxcm95T1RMS1QwVldQZ0FZeUVRUXA3d0phYktWbTFzaA?oc=5",
+     "published": "2026-12-28T06:33:23+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 6.917,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.672,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 11.721,
+      "repeat": -10.376
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "76c254a42b"
+    },
+    {
+     "source": "Pasquale Pillitteri",
+     "source_type": "rss",
+     "title": "NVIDIA unveils PRQ for llama.cpp with 1 to 3.5 bit weights for a new Nemotron",
+     "summary": "NVIDIA unveils PRQ for llama.cpp with 1 to 3.5 bit weights for a new Nemotron Pasquale Pillitteri",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPa0VUMFp4VTdHdG5qZXVjOFUwSkdPTDRMdkYyNzNyQW9id0lvSDhFWWstYnNSMGFib25PZXhqRWdtNWdScUgzYk5zQldUQ1NUbEEzUzBFWTliQlI2WU9Vc3VCdWloanBrMkJLNnUxdHdVYzNmZkFJbmFzV1ZPeXprVVFfMmxvMktXTXZDNFBCWTVWOFRyaGM5RUpVQQ?oc=5",
+     "published": "2026-12-26T08:38:44+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 16.344,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 5.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.459,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 12.262
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Meta AI",
+      "NVIDIA"
+     ],
+     "id": "b5a0f66503"
+    }
+   ],
+   "outlets": [
+    "Moomoo",
+    "Google News",
+    "Dealroom",
+    "Universe Space Tech",
+    "The Guardian",
+    "Saudi Gazette",
+    "Trefis",
+    "The Motley Fool",
+    "Dawn"
+   ],
+   "outlet_count": 9,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "trusted": 3,
+   "about_ai": true,
+   "verified": true,
+   "regions": [
+    "us"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-30T09:25:13+00:00",
+   "lead_score": 16.545,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "anthropic",
+    "nvidia"
+   ],
+   "id": "s69e7",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 2,
+     "reason": "Chip diversion enforcement raises compliance and supplier-risk questions."
+    },
+    "regional_consequence": {
+     "score": 1,
+     "reason": "No regional actor named; link to Gulf chip access is only indirect."
+    },
+    "evidence": {
+     "score": 3,
+     "reason": "Court documents reported by Reuters, The Guardian and Dawn."
+    },
+    "tension": {
+     "score": 2,
+     "reason": "Chip smuggling scandal around Nvidia and open questions on the parties' roles."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "regulation",
+   "short": null,
+   "summary": "Singapore prosecutors charged Megaspeed with conspiring to transfer servers containing Nvidia chips worth about $162 million, the first charges against the firm in any country.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 13,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (Moomoo, Google News, Dealroom, Universe Space Tech)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
    "override": "",
    "slot": "out",
-   "slot_reason": "kill list: a global headline with no regional consequence",
-   "ref": 13
+   "slot_reason": "ranked below this week's slots",
+   "ref": 12
   },
   {
    "title": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
@@ -2987,7 +2884,7 @@
    "override": "",
    "slot": "out",
    "slot_reason": "kill list: a global headline with no regional consequence",
-   "ref": 14
+   "ref": 13
   },
   {
    "title": "ChatGPT Desktop bug sent users’ code to OpenAI servers",
@@ -3192,7 +3089,7 @@
    "override": "",
    "slot": "out",
    "slot_reason": "kill list: a global headline with no regional consequence",
-   "ref": 15
+   "ref": 14
   },
   {
    "title": "Google DeepMind Adds Cryptanalysis Safeguards to Gemini Carbon and Neon",
@@ -3453,7 +3350,7 @@
    "override": "",
    "slot": "out",
    "slot_reason": "kill list: a global headline with no regional consequence",
-   "ref": 16
+   "ref": 15
   },
   {
    "title": "SDAIA Partners with 11 Saudi Ministries to Launch Training Programs for Workplace Productivity Through AI",
@@ -3649,7 +3546,7 @@
    "override": "",
    "slot": "out",
    "slot_reason": "only an announcement: not enough for 60-180 s",
-   "ref": 17
+   "ref": 16
   },
   {
    "title": "Google DeepMind's MultiVerse benchmark finds top AI agents still fail about 30% of everyday tasks",
@@ -3881,7 +3778,7 @@
    "override": "",
    "slot": "out",
    "slot_reason": "no tier A or B outlet carries it; kill list: a global headline with no regional consequence",
-   "ref": 18
+   "ref": 17
   },
   {
    "title": "2026: The year AI took over, but also went down: What do tech outages from ChatGPT, Claude to Microsoft te",
@@ -4125,7 +4022,7 @@
    "override": "",
    "slot": "out",
    "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a global headline with no regional consequence",
-   "ref": 19
+   "ref": 18
   },
   {
    "title": "Pope Leo XIV, King Charles III Warn of AI Risks - NVIDIA (NASDAQ:NVDA)",
@@ -4344,7 +4241,7 @@
    "override": "",
    "slot": "out",
    "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a global headline with no regional consequence",
-   "ref": 20
+   "ref": 19
   },
   {
    "title": "SDAIA Enhances Individuals' Awareness of Rights Against Unlawful Personal Data Use",
@@ -4512,7 +4409,7 @@
    "override": "",
    "slot": "out",
    "slot_reason": "only an announcement: not enough for 60-180 s",
-   "ref": 21
+   "ref": 20
   },
   {
    "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
@@ -4649,7 +4546,7 @@
    "override": "",
    "slot": "out",
    "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a global headline with no regional consequence",
-   "ref": 22
+   "ref": 21
   },
   {
    "title": "2027 IT Outlook: Shadow AI, Microsoft 365 Outages, Data Center Limits and Cyber Threats",
@@ -4811,7 +4708,7 @@
    "override": "",
    "slot": "out",
    "slot_reason": "generic explainer: Shorts, not the episode",
-   "ref": 23
+   "ref": 22
   },
   {
    "title": "Anthropic’s $2 Trillion AI Empire Faces a Major Reality Check",
@@ -5041,6 +4938,109 @@
    "override": "",
    "slot": "out",
    "slot_reason": "kill list: a global headline with no regional consequence",
+   "ref": 23
+  },
+  {
+   "title": "Companies from Qatar, Turkey and Egypt to build $26bn Damascus Gateway project",
+   "items": [
+    {
+     "source": "The National",
+     "source_type": "rss",
+     "title": "Companies from Qatar, Turkey and Egypt to build $26bn Damascus Gateway project",
+     "summary": "A consortium of companies from Qatar, Egypt and Turkey will build Syria’s $26 billion Damascus Gateway project, as the country focuses on rebuilding homes, creating jobs and supporting the economy after years of civil war. Qatar’s Assets Group, Egypt’s Hassan Allam Holding and Turkey’s FTG Development will develop the project over 10 years, the Syrian Arab News Agency reported on Friday, quoting a statement from the Damascus governorate. Residential units are scheduled to be delivered between the end of the third year and the end of the fifth year, while commercial properties are to be ready by the end of the eighth year. UAE developer Arada to build $7bn 'UAE-style' mixed-use project in Syria “The consortium’s financial resources, technical expertise and operational capabilities would support the implementation of one of the largest urban development projects in Syria’s history,” Sana reported. \"The estimated $26 billion investment would cover debris removal, tunnel filling, infrastructure development, residential and commercial construction, and public facilities.\" Syria was devastated by a nearly 14-year civil war, with buildings and other infrastructure sustaining heavy damage. Thousands of people were displaced. The World Bank in 2025 estimated that Syria's reconstruction would cost about $216 billion , making it one of the most expensive rebuilding plans in history. But the fall of former leader Bashar Al Assad's regime in 2024 has led to the country being reintegrated into the global economy, with reconstruction work set to support growth. Apart from rebuilding homes, the Damascus Gateway project would also provide modern infrastructure, schools, hospitals, parks, mosques and public service facilities, “creating the conditions necessary for the return of families who were displaced due to the conflict\", Sana said. The project is expected to support economic activity in the construction, manufacturing and service sectors, generating substantial demand for local contractors, workers and suppliers. More than 100,000 workers would be required at the project site during the first year. By the second year, the workforce could reach 300,000, including 150,000 on-site workers and another 150,000 supporting manufacturing, supply chains and related industries. The latest announcement comes as developers from the Middle East rush to Syria to launch new projects amid growing opportunities. Abu Dhabi-based Eagle Hills is working on two major projects in Syria…",
+     "url": "https://www.thenationalnews.com/business/property/2026/12/26/companies-from-qatar-turkey-and-egypt-to-build-26bn-damascus-gateway-project/",
+     "published": "2026-12-26T10:06:58+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.69,
+     "score": 21.271,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 2.5,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.464,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 6.966
+     },
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "SDAIA"
+     ],
+     "id": "e8a11cab3c"
+    }
+   ],
+   "outlets": [
+    "The National"
+   ],
+   "outlet_count": 1,
+   "tiers": [
+    "B"
+   ],
+   "trusted": 1,
+   "about_ai": false,
+   "verified": true,
+   "regions": [
+    "africa",
+    "gulf"
+   ],
+   "flagged": false,
+   "repeat": [],
+   "published": "2026-12-26T10:06:58+00:00",
+   "lead_score": 21.271,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [],
+   "id": "s9c7b",
+   "kind": "regional",
+   "scores": {
+    "decision_impact": {
+     "score": 1,
+     "reason": "A partnership model among Gulf, Egyptian and Turkish firms, but not an AI decision."
+    },
+    "regional_consequence": {
+     "score": 1,
+     "reason": "Qatari, Egyptian and Turkish firms named, but the story is not about AI. (capped at 1: no named regional actor found in the sources)"
+    },
+    "evidence": {
+     "score": 1,
+     "reason": "One outlet quoting SANA."
+    },
+    "tension": {
+     "score": 1,
+     "reason": "Scale of the $26bn project against Syria's wider reconstruction needs."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "none",
+   "short": null,
+   "summary": "A consortium from Qatar, Egypt and Turkey will build Syria's $26 billion Damascus Gateway project over 10 years; the sources give no AI angle.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 7,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier B (The National)"
+    },
+    "depth": {
+     "pass": false,
+     "reason": "only an announcement: not enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
+   "override": "drop",
+   "slot": "out",
+   "slot_reason": "dropped by the founder",
    "ref": 24
   },
   {
@@ -6629,12 +6629,12 @@
  ],
  "shorts": [
   {
-   "story_id": "s87f6",
-   "title": "Iran threatens US AI infrastructure if war resumes. What is at stake?",
+   "story_id": "s75ec",
+   "title": "Google admits cyber intrusion to obtain code from two Gemini AI models",
    "job": "breaking",
-   "fact": "The IRGC spokesman warned that if war resumes, US AI investments in the region could be turned to ashes, without naming specific assets.",
-   "implication": "Gulf managers depending on US-linked data centres and cloud regions should review resilience and continuity plans.",
-   "question": "If AI campuses become strategic targets, how much of your workload sits in one site or one vendor?"
+   "fact": "Google says an attacker obtained code from two Gemini models via an employee credential, with no evidence of tampering or access to customer data.",
+   "implication": "Ask AI vendors how they protect test environments and credentials, since stolen model code is a supply-chain risk.",
+   "question": "What does your vendor contract say about disclosing a breach like this?"
   },
   {
    "story_id": "sfa74",
@@ -6669,22 +6669,63 @@
    "question": "Which files and systems could your AI assistant reach that it never needed to?"
   },
   {
-   "story_id": "s75ec",
-   "title": "Google admits cyber intrusion to obtain code from two Gemini AI models",
-   "job": "breaking",
-   "fact": "Google says an attacker obtained code from two Gemini models via an employee credential, with no evidence of tampering or access to customer data.",
-   "implication": "Ask AI vendors how they protect test environments and credentials, since stolen model code is a supply-chain risk.",
-   "question": "What does your vendor contract say about disclosing a breach like this?"
-  },
-  {
    "story_id": "s4395",
    "title": "Anthropic turns off cybersecurity test after AI scanned users’ desktops",
    "job": "breaking",
    "fact": "Anthropic says the Umber Finch test ran on fewer than 10% of Free, Pro, Max and Ultra accounts between Dec. 15 and Dec. 27 and not on Team or Enterprise accounts.",
    "implication": "Managers should check what desktop AI clients collect on staff machines and which account tiers are covered by data commitments.",
    "question": "Do you know what your AI vendor's desktop app can check on your employees' devices?"
+  },
+  {
+   "story_id": "s821e",
+   "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+   "job": "breaking",
+   "fact": "Amodei, Pichai, Zuckerberg, Altman and Musk have agreed to appear before the House Energy and Commerce Committee on Feb. 9.",
+   "implication": "Managers relying on US AI vendors should watch for binding US rules on safety and supply chains that would reach their suppliers.",
+   "question": "Would your AI strategy survive a US rule forcing labs to delay or restrict releases?"
   }
  ],
- "overrides": [],
+ "overrides": [
+  {
+   "story_id": "s0964",
+   "title": "CST Issues AI Services and Models Response Time Performance in Saudi Arabia 2026 Report",
+   "action": "deep",
+   "reason": "founder approved: lead with the Saudi AI First policy, the response-time report is a supporting line",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:53:59.114242+00:00"
+  },
+  {
+   "story_id": "s4395",
+   "title": "Anthropic turns off cybersecurity test after AI scanned users’ desktops",
+   "action": "quick",
+   "reason": "founder approved: it matters to any company whose staff use the desktop app",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:53:59.115266+00:00"
+  },
+  {
+   "story_id": "s5cac",
+   "title": "Elon Musk Confirms Grok 4.8 Testing at Tesla and SpaceX as AI Agent Push Gathers Steam",
+   "action": "quick",
+   "reason": "founder approved: cover the report that Anthropic cut SpaceX off from Claude, and give Musk's side too",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:53:59.115932+00:00"
+  },
+  {
+   "story_id": "s87f6",
+   "title": "Iran threatens US AI infrastructure if war resumes. What is at stake?",
+   "action": "drop",
+   "reason": "sensitive, and already covered in Shorts",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:53:59.116568+00:00"
+  },
+  {
+   "story_id": "s9c7b",
+   "title": "Companies from Qatar, Turkey and Egypt to build $26bn Damascus Gateway project",
+   "action": "drop",
+   "reason": "not an AI story",
+   "by": "wisamk-ctrl",
+   "at": "2027-01-01T07:53:59.117170+00:00"
+  }
+ ],
  "approved": null
 }
