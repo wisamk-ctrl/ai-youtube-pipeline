@@ -1,0 +1,30 @@
+{
+  "slug": "linked-data-centres",
+  "key": "three data centres linked by cable bridges at night",
+  "says": "Three buildings, working as one.",
+  "topics": [
+    "cloud regions and availability zones",
+    "backup and failover between sites",
+    "links between data centres",
+    "data centre campuses and expansion",
+    "sovereign and in-country hosting"
+  ],
+  "avoid": "A named company, country or site shown as if this were its campus (it is invented); a line about data centres in different cities or countries (these stand side by side); a line about an outage, a fault or a power cut (the lights only dim on their sensors and everything works); a line about workers or a visit (nobody is there); a count of servers, a speed or a power figure.",
+  "also": [
+    "three data centers linked by bridges of light",
+    "data center campus buildings connected by a cable bridge"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 200,
+  "sec_per_frame_1080_note": "Measured 2027-01-01 on the v2 look, frame 40, --threads 4, renders taking turns on the shared 4-core machine (v1: 194 s).",
+  "version": 2,
+  "colours": [
+    "blue-grey bridge steel, dark weathered wall sheet and doors",
+    "dark slate-blue dusk sky, pale grey-amber at the horizon",
+    "warm lamp light from the two bridges, falling on the walls and wet ground nearby",
+    "brass (one cable gland on the near bridge only)"
+  ]
+}
