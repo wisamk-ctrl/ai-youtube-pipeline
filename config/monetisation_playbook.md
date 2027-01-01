@@ -33,13 +33,21 @@ CLAUDE.md (facts traced to a source, no invented figures, no investment advice, 
   mid-roll ads on natural breaks.
 
 ## The presenter is a digital twin
-- **Every episode carries one «رأي وسام» (Wissam's view) segment** (founder 2026-11-23: "a differentiator, and people
-  really like it"; first viewer praise on W47). One view, on the week's biggest or most debated story, 45 to 90
+- **Every episode carries one main «رأي وسام» (Wissam's view) segment** (founder 2026-11-23: "a differentiator, and
+  people really like it"; first viewer praise on W47). One main view, on the week's biggest or most debated story, 45 to 90
   seconds, after the facts of that story, opened with a [Visual: title رأي وسام] card and a spoken line that says it is
   his view, not news. Use his stance from config/founder_views.md when one fits the story; otherwise draft one in his
   voice (responsibility of the builders, practical regional angle, a fair counterpoint) and mark the section
   «[DRAFT VIEW: founder to confirm]» in the script so the review shows it. No figures or legal claims inside the view
   unless they are sourced.
+- **Short views on the other stories too** (founder 2027-01-01: "we should add more (my view on the other topics!) people
+  like it"). Besides the main view, two to four short ones, about 15 seconds (30 to 40 words) each, as the last lines of
+  their own story: a [Visual: title رأي وسام] card (English: Wissam's view), a first line that opens «برأيي» ("In my
+  view"), then one stock shot. Voice over footage, no [Face]. One plain idea a person outside tech can retell, said as
+  people here say it, never an English image put into Arabic («ما حدا ماسكه» was sent back). None on a story about a
+  government body or regulator itself, unless the view is only about the idea; none where there is nothing real to say.
+  Mark each «[DRAFT VIEW: founder to confirm]» too: every view is approved by the founder before voicing. They count
+  inside the episode's target length.
 - **The view never judges a company or a person from our region** (founder 2026-12-24): no praise and no criticism of a
   named one, in the Gulf, the Levant or the wider region. Global companies and figures may be judged there. When the
   week's biggest story is about a regional company or person, the view speaks about the issue, the practice or the
