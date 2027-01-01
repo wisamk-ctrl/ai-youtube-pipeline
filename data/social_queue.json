@@ -5032,7 +5032,8 @@
         "status": "queued"
       }
     },
-    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h"
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h",
+    "hook": "Blackboard offline worldwide; thousands of students locked out"
   },
   {
     "id": "2026-12-28-brk-gemini-encryption-safeguards-en#1",
@@ -5093,7 +5094,8 @@
         "status": "queued"
       }
     },
-    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h"
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h",
+    "hook": "Gemini Carbon and Neon blocked from breaking encryption"
   },
   {
     "id": "2026-12-28-brk-megaspeed-nvidia-charges-en#1",
@@ -5217,7 +5219,8 @@
         "status": "queued"
       }
     },
-    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h"
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h",
+    "hook": "3,897 SBI customer records hit the dark web"
   },
   {
     "id": "2026-12-29-brk-codex-iphone-app-previews-en#1",
@@ -5337,7 +5340,8 @@
     "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h",
     "tiktok_file": "2026-12-28-brk-gemini-encryption-safeguards-ar-short-01-tiktok.mp4",
     "tiktok_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-28-brk-gemini-encryption-safeguards-ar/2026-12-28-brk-gemini-encryption-safeguards-ar-short-01-tiktok.mp4",
-    "tiktok_variant": "D"
+    "tiktok_variant": "D",
+    "hook": "غوغل تمنع استخدام جيميناي لاختراق التشفير"
   },
   {
     "id": "2026-12-29-brk-indian-bank-cyber-incidents-ar#1",
@@ -5399,7 +5403,8 @@
     "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h",
     "tiktok_file": "2026-12-29-brk-indian-bank-cyber-incidents-ar-short-01-tiktok.mp4",
     "tiktok_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-29-brk-indian-bank-cyber-incidents-ar/2026-12-29-brk-indian-bank-cyber-incidents-ar-short-01-tiktok.mp4",
-    "tiktok_variant": "D"
+    "tiktok_variant": "D",
+    "hook": "بيانات عملاء بنك هندي ظهرت على الإنترنت المظلم"
   },
   {
     "id": "2026-12-29-brk-codex-iphone-app-previews-ar#1",
@@ -5462,7 +5467,8 @@
     },
     "after": "2026-12-29-brk-codex-iphone-app-previews-en#1",
     "after_minutes": 0,
-    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h"
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h",
+    "hook": "بإمكانك تجربة تطبيق آيفون دون جهاز ماك"
   },
   {
     "id": "2026-12-30-brk-meta-ai-chief-apology-en#1",
@@ -5777,7 +5783,8 @@
     "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h",
     "tiktok_file": "2026-12-31-brk-oracle-openai-jalapeno-chips-en-short-01-tiktok.mp4",
     "tiktok_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-31-brk-oracle-openai-jalapeno-chips-en/2026-12-31-brk-oracle-openai-jalapeno-chips-en-short-01-tiktok.mp4",
-    "tiktok_variant": "D"
+    "tiktok_variant": "D",
+    "hook": "Oracle borrows up to $16 billion for OpenAI chips"
   },
   {
     "id": "2026-12-31-brk-oracle-openai-jalapeno-chips-ar#1",
@@ -5932,7 +5939,8 @@
     },
     "after": "2026-12-31-brk-oracle-openai-jalapeno-chips-en#1",
     "after_minutes": 0,
-    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h"
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h",
+    "hook": "أوراكل تقترض حتى 16 مليار دولار لشراء رقائق"
   },
   {
     "id": "2027-01-01-brk-iran-threatens-gulf-ai-en#1",
@@ -5980,7 +5988,8 @@
         "status": "queued"
       }
     },
-    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h"
+    "held": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1 went out Fri 05:28 UTC; one clip per 20 h",
+    "hook": "Iran threatens Google, Microsoft sites in the Gulf"
   },
   {
     "id": "2027-01-01-brk-chatgpt-desktop-code-bug-en#1",
@@ -6055,6 +6064,7 @@
         "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544635851117596672",
         "cover": "set"
       }
-    }
+    },
+    "hook": "ChatGPT app sent users' code despite privacy opt-outs"
   }
 ]
