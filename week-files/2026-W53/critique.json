@@ -436,5 +436,91 @@
       }
     ],
     "stable": true
+  },
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 10,
+      "pacing": 10,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    },
+    "minimum": 10,
+    "verdict": "Clean, warm and well-signposted Ammani script ready to record once the Gemini story tells ordinary users what it means for them and the cold open sticks to one story.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story",
+        "quote": "واليوم كمان: سرقة شيفرة من جيميناي، واختبار ما حدا خبّر المستخدمين عنه"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Story never says what it means for an ordinary person",
+        "quote": "وإذا شركتك بتستخدم جيميناي، غوغل بتقول إنه خدماتها شغّالة عادي"
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "Same transition phrase used more than twice",
+        "quote": "طيب، شو يعني لواحد بيشتغل بشركة عادية؟"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "لأنه كتير شركات بتعمل برامج عندها نفس الإشي"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "وكتير شركات عنّا شغلها ماشي على موديل واحد، من شركة واحدة"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "موظف فاتح حسابه الشخصي على كمبيوتر الشغل"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "وإذا شركتك بتستخدم جيميناي",
+        "problem": "An ordinary Gemini user never hears whether anything changes for them; the story only speaks to companies.",
+        "fix": "Keep «وإذا شركتك بتستخدم جيميناي، غوغل بتقول إنه خدماتها شغّالة عادي.» and add right after it: «وإذا إنت بتستخدم جيميناي على تلفونك، غوغل بتقول ما في دليل إنه حدا وصل لمحادثاتك أو بياناتك. يعني الموديل نفسه انسرق، مش معلوماتك إنت.»"
+      },
+      {
+        "where": "واليوم كمان: سرقة شيفرة من جيميناي",
+        "problem": "The cold open jumps to two more headlines, diluting the single G42 hook in the seconds where viewers drop.",
+        "fix": "Replace «واليوم كمان: سرقة شيفرة من جيميناي{Gemini}، واختبار ما حدا خبّر المستخدمين عنه.» with «وعنّا كمان أخبار تانية بتدور حوالين نفس السؤال.» and give Gemini its {Gemini} braces at its first mention in story three."
+      },
+      {
+        "where": "لأنه كتير شركات بتعمل برامج",
+        "problem": "The regional line could sit under any security story; no listener here recognises their own sector in it.",
+        "fix": "Replace «لأنه كتير شركات بتعمل برامج عندها نفس الإشي» with «لأنه البنوك وشركات الاتصالات عنّا اللي بتطوّر تطبيقاتها بنفسها ممكن يكون عندها نفس الإشي»."
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 10,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      },
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 10,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      }
+    ],
+    "stable": true
   }
 ]

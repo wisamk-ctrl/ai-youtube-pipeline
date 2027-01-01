@@ -3,40 +3,30 @@
  "week": "2026-W53",
  "findings": [
   {
-   "area": "structure",
-   "severity": "minor",
-   "problem": "About 9.4 minutes at 130 words a minute; the playbook asks 10 to 12.",
-   "fix": "Cut or deepen the analysis, never pad with stories.",
-   "at": null,
-   "kind": "fix now",
-   "gate": false,
-   "where": "whole episode"
-  },
-  {
-   "area": "structure",
-   "severity": "major",
-   "problem": "The view is still marked [DRAFT VIEW: founder to confirm].",
-   "fix": "The founder confirms or rewrites it before voicing.",
-   "at": null,
-   "kind": "fix now",
-   "gate": false,
-   "where": "view"
-  },
-  {
    "area": "pacing",
    "severity": "minor",
-   "problem": "«موافقة الشرائح» drags: Story 1 spends 69 seconds on a rule whose own text says nothing stops; the 'ما في إشي بيغيّر عليك' line deflates the lead just as the episode needs momentum.",
+   "problem": "«الافتتاحية» drags: Hook, teaser of two more stories, welcome and credentials: the first story only starts at ~29 s.",
    "fix": "Cut the repeat or the run of figures there.",
    "at": null,
    "kind": "fix now",
    "gate": false,
-   "where": "موافقة الشرائح"
+   "where": "الافتتاحية"
   },
   {
    "area": "pacing",
    "severity": "minor",
-   "problem": "«الذكاء الاصطناعي أولاً بالسعودية» drags: A policy with no targets or dates; the 'what it means' part is a list of possible questions.",
+   "problem": "«قواعد مركز دبي المالي» drags: The 'why it matters' line only comes after the date and deadline facts; the three-roles list and the Amman/Riyadh line stack up.",
    "fix": "Cut the repeat or the run of figures there.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "قواعد مركز دبي المالي"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "«الذكاء الاصطناعي أولاً بالسعودية» rushed: Three conditions and five principles pass quickly, with little news to support the analysis.",
+   "fix": "Give it room: a [Pause] or one more sentence of why it matters.",
    "at": null,
    "kind": "fix now",
    "gate": false,
@@ -45,7 +35,7 @@
   {
    "area": "pacing",
    "severity": "minor",
-   "problem": "«الأمن السيبراني بالإمارات» rushed: The jump from 250,000 attempts to AI tools opening payroll files is too fast, so the link is missing.",
+   "problem": "«الأمن السيبراني بالإمارات» rushed: The Formula 1 figure is given and then the story jumps to the meaning.",
    "fix": "Give it room: a [Pause] or one more sentence of why it matters.",
    "at": null,
    "kind": "fix now",
@@ -55,106 +45,106 @@
   {
    "area": "pacing",
    "severity": "minor",
-   "problem": "«سبيس إكس وكلود» rushed: The analysis is one line; 'فشو البديل؟' is left hanging and the wrap-up needs it.",
+   "problem": "«الرادار» rushed: Two items in 43 s, and the Trump item is the only one with a regional line.",
    "fix": "Give it room: a [Pause] or one more sentence of why it matters.",
    "at": null,
    "kind": "fix now",
    "gate": false,
-   "where": "سبيس إكس وكلود"
+   "where": "الرادار"
+  },
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "The 'why it matters' for story 1 arrives only after the rule text; a viewer waits ~40 s to hear what it means for them.",
+   "fix": "Move «يعني بيكفي واشنطن تسكت، عشان تنتهي» directly ahead of the «شو يعني؟» card and open the analysis with the answer, not the question «شو يعني هاد إلنا؟».",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "موافقة الشرائح: «طيب، شو يعني هاد إلنا؟»"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "The opening line says there will be an audit and a certificate, but the three-role list and the date slow down before the meaning arrives.",
+   "fix": "Fold the roles list into one sentence and cut the «وحلقتنا يوم الخميس ما ذكرته» line so the meaning comes earlier.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "قواعد مركز دبي المالي: «إذا شركة بالمركز عندها نظام بيستنتج...»"
+  },
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "Second and third headlines before the welcome make the opening feel like a list, and the credential line delays story 1 (agreeing with the critic on the hook).",
+   "fix": "Keep the teaser to one short line and cut «صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية...» from the cold open, or move it to the sign-off.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "الافتتاحية: «واليوم كمان: سرقة شيفرة من جيميناي، واختبار ما حدا خبّر المستخدمين عنه»"
+  },
+  {
+   "area": "pacing",
+   "severity": "major",
+   "problem": "A strong figure is given and then the story leaps to office AI tools, a link the viewer has no time to follow.",
+   "fix": "Add one bridging line after «مش حدا دخل»: the same count applies to the tools inside the company, then «طيب، شو يعني لواحد بيشتغل بشركة عادية؟».",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "الأمن السيبراني بالإمارات: «وبأيام سباق الفورمولا بأبوظبي، وصلت المحاولات لميتين وخمسين ألف باليوم»"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "The chip law item has no regional line, so it feels like a bare reading of news in the radar.",
+   "fix": "Close it with one line tying it to the G42 date that opened the episode: the bill is about China and no effect on the UAE approval is stated.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "الرادار: «وتاني خبر من واشنطن: قانون الشرائح»"
   },
   {
    "area": "pacing",
    "severity": "minor",
-   "problem": "«رأي وسام» rushed: 31 seconds is under the 45 to 90 the playbook asks for, and the argument lands in three short jumps.",
-   "fix": "Give it room: a [Pause] or one more sentence of why it matters.",
+   "problem": "A list of conditions and then the sovereignty principle sit together, and the viewer feels rushed through policy detail.",
+   "fix": "Keep one condition spoken aloud, the measurable benefit, and keep the list on screen only.",
    "at": null,
    "kind": "fix now",
    "gate": false,
-   "where": "رأي وسام"
-  },
-  {
-   "area": "structure",
-   "severity": "major",
-   "problem": "The lead is also the weakest on 'so what': the viewer hears the date, then hears it changes nothing today, and the energy of the hook drains in the first minute.",
-   "fix": "End the story on 'واشنطن تسكت، عشان تنتهي' plus the vendor question, and cut the 'if you only use AI tools nothing changes for you' line, so the story closes on the open date.",
-   "at": null,
-   "kind": "fix now",
-   "gate": false,
-   "where": "«الخبر الأول: موافقة الشرائح الأمريكية بالإمارات» to «ما في إشي بهاي القاعدة بيغيّر عليك اليوم»"
-  },
-  {
-   "area": "structure",
-   "severity": "major",
-   "problem": "Two policy stories with no concrete event (no targets, dates or budgets; attempts, not breaches) sit back to back in the middle, so the viewer gets a run of regulation with no incident to hold on to.",
-   "fix": "Move «سرقة شيفرة جيميناي» after story 4, or the Anthropic stories up between 3 and 5, so each policy story sits between two incident stories.",
-   "at": null,
-   "kind": "fix now",
-   "gate": false,
-   "where": "«الذكاء الاصطناعي أولاً بالسعودية» and «الأمن السيبراني بالإمارات», stories 4 and 5 in a row"
-  },
-  {
-   "area": "structure",
-   "severity": "major",
-   "problem": "The view is 31 seconds, short of the 45 to 90, and the closing 'الثقة بتنبني قبل المشكلة' sounds like a slogan, not a conclusion, so the segment feels cut short.",
-   "fix": "Add one line with the viewer's own example, such as the employee on a personal account, before the counterpoint, and close on the question a company here should ask its vendor.",
-   "at": null,
-   "kind": "fix now",
-   "gate": false,
-   "where": "«رأي وسام»: 'برأيي، الشركة اللي بتعمل الأداة هي اللي المفروض تحكيلك'"
-  },
-  {
-   "area": "structure",
-   "severity": "minor",
-   "problem": "Two Anthropic stories back to back, and the first (who cut off whom) is a dispute with no resolution, so the viewer gets Claude twice and then the view about it with no break.",
-   "fix": "Keep the bridge 'ولسّا مع كلود', and give story 6 one more line tying 'فشو البديل؟' to what the viewer should check, so the dispute has a point before the next Anthropic story.",
-   "at": null,
-   "kind": "fix now",
-   "gate": false,
-   "where": "«الخبر السادس» to «الخبر السابع، ولسّا مع كلود»"
-  },
-  {
-   "area": "structure",
-   "severity": "minor",
-   "problem": "The regional fact (sensitive sectors told to raise readiness) and the analysis (AI tools opening files) do not connect, so the 'what it means' feels borrowed from another story.",
-   "fix": "Insert a bridge line before the card: 'القطاعات هاي هي اللي بتشغّل أدوات ذكاء اصطناعي أكتر شي'.",
-   "at": null,
-   "kind": "fix now",
-   "gate": false,
-   "where": "«الأمن السيبراني بالإمارات»: 'أداة الذكاء الاصطناعي اللي الشركة جابتها عشان توفّر وقت'"
-  },
-  {
-   "area": "structure",
-   "severity": "minor",
-   "problem": "Both are short for stories that each carry a full 'what it means' card; the playbook's quick stories are 30 to 45 seconds and these sit in between, with the analysis squeezed.",
-   "fix": "Drop the Formula 1 framing line in story 5 and use the time for one more sentence of analysis in story 6.",
-   "at": null,
-   "kind": "fix now",
-   "gate": false,
-   "where": "«الأمن السيبراني بالإمارات» and «سبيس إكس وكلود»: 47 seconds each"
+   "where": "الذكاء الاصطناعي أولاً بالسعودية: «بس بتلات شروط: يكون مناسب، وممكن يتنفّذ...»"
   },
   {
    "area": "pacing",
    "severity": "minor",
-   "problem": "Seven 'الخبر N من 7' cards in a row all end on a question and the same 'شو يعني؟' rhythm, so by story 5 the structure is predictable and the viewer can drift.",
-   "fix": "Vary the close: end one or two stories on a statement (the Dubai one on 'مش قانون لكل الإمارات') instead of a question.",
+   "problem": "The same spoken transition opens the analysis in nearly every story, so by story 4 the viewer predicts it (echoing the critic's flow note).",
+   "fix": "Vary the wording in stories 3 to 7 and make each one name the story's own question, e.g. «ومين بيحاسب؟».",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "whole episode: «طيب، شو يعني...؟» before each «شو يعني؟» card"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "Every story ends on the same kind of question and a short company tip, which turns the last third into a run of similar closings.",
+   "fix": "Let the writer vary the closing question in the shallow stories, or end the weakest ones without one.",
    "at": null,
    "kind": "pipeline change",
    "gate": false,
-   "where": "whole episode"
+   "where": "whole episode: the «شو يعني؟» segment at the end of each story"
   },
   {
    "area": "structure",
    "severity": "minor",
-   "problem": "The teaser adds two more stories before the host is even introduced, so the hook's single promise blurs and the first story starts at about 29 seconds.",
-   "fix": "Keep one teaser line only, and move the introduction 'معكم وسام كِشِّك...' to after the first story's opening sentence.",
+   "problem": "The bottom line returns to the opening question and closes on the date, a strong finish worth keeping with the same cadence each week.",
+   "fix": "Keep the structure of tying the bottom line back to the cold open and the date to watch.",
    "at": null,
-   "kind": "fix now",
+   "kind": "pipeline change",
    "gate": false,
-   "where": "«الافتتاحية»: 'واليوم كمان: سرقة شيفرة من جيميناي، واختبار ما حدا خبّر المستخدمين عنه'"
+   "where": "خلاصة الأسبوع: «أول نقطة: القرار مش دايماً بإيدك»"
   }
  ],
  "measures": {
-  "minutes": 9.4,
+  "minutes": 9.8,
   "sections": 12,
   "wpm": 130.0,
   "first_30s": "شركة جي فورتي تو{G42} بالإمارات معها موافقة أمريكية تستلم شرائح ذكاء اصطناعي متقدّمة. بتنتهي لحالها بستة أبريل، إلا إذا واشنطن جدّدتها. الأدوات اللي شغلك معتمد عليها، مين بيتحكّم فيها، ومين شايف بياناتك؟ واليوم كمان: سرقة شيفرة من جيميناي{Gemini}، واختبار ما حدا خبّر المستخدمين عنه. أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي». معكم وسام كِشِّك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا. الخبر الأول: موافقة",
@@ -216,8 +206,8 @@
    {
     "title": "سبيس إكس وكلود",
     "kind": "story",
-    "words": 101,
-    "seconds": 47,
+    "words": 112,
+    "seconds": 52,
     "start": 342,
     "view": false,
     "means": true
@@ -227,25 +217,25 @@
     "kind": "story",
     "words": 113,
     "seconds": 52,
-    "start": 389,
+    "start": 394,
     "view": false,
     "means": true
    },
    {
     "title": "رأي وسام",
     "kind": "view",
-    "words": 68,
-    "seconds": 31,
-    "start": 441,
+    "words": 88,
+    "seconds": 41,
+    "start": 446,
     "view": true,
     "means": false
    },
    {
     "title": "الرادار",
     "kind": "radar",
-    "words": 82,
-    "seconds": 38,
-    "start": 472,
+    "words": 93,
+    "seconds": 43,
+    "start": 486,
     "view": false,
     "means": false
    },
@@ -254,7 +244,7 @@
     "kind": "bottom line",
     "words": 101,
     "seconds": 47,
-    "start": 510,
+    "start": 529,
     "view": false,
     "means": false
    },
@@ -263,79 +253,79 @@
     "kind": "sign-off",
     "words": 21,
     "seconds": 10,
-    "start": 557,
+    "start": 576,
     "view": false,
     "means": false
    }
   ],
   "hook": {
    "lands": true,
-   "note": "It opens on one story (G42 approval lapsing 6 April) with the stakes in the first sentences, but the teaser 'واليوم كمان: سرقة شيفرة...' and the identity line push the next story to about 29 seconds."
+   "note": "The G42 date lands in the first seconds, but 'واليوم كمان: سرقة شيفرة من جيميناي، واختبار ما حدا خبّر المستخدمين عنه' and a 25-year credential line keep the first 30 seconds from reaching the first story until ~29 s."
   },
   "pacing": [
    {
     "section": "الافتتاحية",
-    "verdict": "holds",
-    "why": "Hook, date and question land fast; the teaser line and credentials add a little before the first story."
+    "verdict": "drags",
+    "why": "Hook, teaser of two more stories, welcome and credentials: the first story only starts at ~29 s."
    },
    {
     "section": "موافقة الشرائح",
-    "verdict": "drags",
-    "why": "Story 1 spends 69 seconds on a rule whose own text says nothing stops; the 'ما في إشي بيغيّر عليك' line deflates the lead just as the episode needs momentum."
+    "verdict": "holds",
+    "why": "Clear sequence of what happened, meaning and a question for the vendor; the strongest story leads."
    },
    {
     "section": "قواعد مركز دبي المالي",
-    "verdict": "holds",
-    "why": "Clear beats, and the loan example carries the explanation."
+    "verdict": "drags",
+    "why": "The 'why it matters' line only comes after the date and deadline facts; the three-roles list and the Amman/Riyadh line stack up."
    },
    {
     "section": "سرقة شيفرة جيميناي",
     "verdict": "holds",
-    "why": "The test-environment image is easy to follow, and the door analogy arrives at the right moment."
+    "why": "Short and clear; the door analogy works."
    },
    {
     "section": "الذكاء الاصطناعي أولاً بالسعودية",
-    "verdict": "drags",
-    "why": "A policy with no targets or dates; the 'what it means' part is a list of possible questions."
+    "verdict": "rushed",
+    "why": "Three conditions and five principles pass quickly, with little news to support the analysis."
    },
    {
     "section": "الأمن السيبراني بالإمارات",
     "verdict": "rushed",
-    "why": "The jump from 250,000 attempts to AI tools opening payroll files is too fast, so the link is missing."
+    "why": "The Formula 1 figure is given and then the story jumps to the meaning."
    },
    {
     "section": "سبيس إكس وكلود",
-    "verdict": "rushed",
-    "why": "The analysis is one line; 'فشو البديل؟' is left hanging and the wrap-up needs it."
+    "verdict": "holds",
+    "why": "Two versions then a clear reason it matters; the email analogy makes the point."
    },
    {
     "section": "اختبار أنثروبيك",
     "verdict": "holds",
-    "why": "Clear sequence, and it sets up the view directly."
+    "why": "Three percentages and reassurances come in a row, yet the story stays short."
    },
    {
     "section": "رأي وسام",
-    "verdict": "rushed",
-    "why": "31 seconds is under the 45 to 90 the playbook asks for, and the argument lands in three short jumps."
+    "verdict": "holds",
+    "why": "Labelled, with a fair counterpoint and a closing question; a short 41 s."
    },
    {
     "section": "الرادار",
-    "verdict": "holds",
-    "why": "Quick, and the reason for each item is clear."
+    "verdict": "rushed",
+    "why": "Two items in 43 s, and the Trump item is the only one with a regional line."
    },
    {
     "section": "خلاصة الأسبوع",
     "verdict": "holds",
-    "why": "Returns to the opening question and ends on the date; the three conclusions are crisp."
+    "why": "Returns to the opening question and closes on the date."
    },
    {
     "section": "الختام",
     "verdict": "holds",
-    "why": "Short, with the call to action and a question viewers can answer."
+    "why": "One short line with a question for the comments."
    }
   ]
  },
  "notes": [],
  "ran": true,
- "cost_usd": 0.0591
+ "cost_usd": 0.0581
 }
