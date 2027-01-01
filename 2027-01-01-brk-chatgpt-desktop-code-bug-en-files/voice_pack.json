@@ -1,0 +1,10 @@
+{
+  "week": "2027-01-01-brk-chatgpt-desktop-code-bug-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "ChatGPT's desktop app sent users' code to OpenAI without permission. It happened even with both core privacy controls switched on. Security startup Mooth says working on Git code repositories triggered it. Up to 1 MiB left after every prompt. OpenAI's Thibault Sottiaux says the faulty code arrived in a June update. OpenAI has fixed the bug and removed the data. It now promises an audit. In the Gulf, would your team allow or block desktop AI coding apps?"
+    }
+  ]
+}

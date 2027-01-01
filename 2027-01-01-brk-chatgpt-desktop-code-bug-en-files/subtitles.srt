@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:03,770
+ChatGPT's desktop app sent users' code to OpenAI
+
+2
+00:00:03,820 --> 00:00:05,390
+without permission
+
+3
+00:00:05,440 --> 00:00:09,330
+It happened even with both core privacy controls switched on
+
+4
+00:00:09,380 --> 00:00:11,330
+Security startup Mooth says working on Git
+
+5
+00:00:11,380 --> 00:00:13,510
+code repositories triggered it
+
+6
+00:00:13,560 --> 00:00:16,650
+Up to 1 MiB left after every prompt
+
+7
+00:00:16,700 --> 00:00:18,850
+OpenAI's Thibault Sottiaux says the faulty
+
+8
+00:00:18,900 --> 00:00:21,190
+code arrived in a June update
+
+9
+00:00:21,240 --> 00:00:24,250
+OpenAI has fixed the bug and removed the data
+
+10
+00:00:24,300 --> 00:00:25,530
+It now promises an audit
+
+11
+00:00:25,580 --> 00:00:28,990
+In the Gulf, would your team allow or block
+
+12
+00:00:29,040 --> 00:00:30,530
+desktop AI coding apps?

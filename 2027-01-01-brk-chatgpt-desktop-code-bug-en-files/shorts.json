@@ -1,0 +1,24 @@
+[
+  {
+    "title": "ChatGPT App Sent Code to OpenAI",
+    "start": 0.0,
+    "end": 30.92,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "ChatGPT app sent users' code despite privacy opt-outs",
+    "hook_variant": "A",
+    "question": "Would your team allow or block desktop AI coding apps?",
+    "answer": "Our pick: allow, because OpenAI fixed the bug, removed the uploaded data and promised an audit.",
+    "hashtags": [
+      "#OpenAI",
+      "#ChatGPTDesktop",
+      "#DataPrivacy"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "security",
+    "cover_face": false,
+    "tiktok": "tiktok_01.mp4",
+    "tiktok_variant": "D"
+  }
+]
