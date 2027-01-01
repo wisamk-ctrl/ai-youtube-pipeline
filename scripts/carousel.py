@@ -6,6 +6,10 @@
     python scripts/carousel.py instagram <week> [out.pdf]  the same slides as JPEGs, posted as an Instagram carousel
                                                         (2026-12-13), once (data/announced.json, instagram_carousel)
 
+A stand-alone carousel (reviewed/<name>/carousel.json with `slides` and its own `caption`, founder 2027-01-01) has no
+script and goes to Instagram only: `render` shows it and checks the Instagram sign-in, `instagram` posts it, with
+`first_comment` under it.
+
 The draft's text can be edited in carousel.json before posting. A week's carousel posts once
 (data/announced.json, key linkedin_carousel).
 """
@@ -43,6 +47,8 @@ def post_text(data: dict, cfg: dict, lang: str, link: str) -> str:
 
 def instagram_text(data: dict, cfg: dict, lang: str) -> str:
     """The Instagram caption: the post's text (it ends on the question), the bio-link line and place tags."""
+    if data.get("slides"):
+        return data["caption"].strip()      # approved word for word, hashtags included
     from pipeline.publish.description import hashtag_set
     s = cfg.get("social", {})
     tags = hashtag_set([*data.get("hashtags", []), *s.get(f"hashtags_{lang}", [])], lang,
@@ -51,22 +57,51 @@ def instagram_text(data: dict, cfg: dict, lang: str) -> str:
     return "\n\n".join(x for x in (data["post"].strip(), more, " ".join(tags)) if x)
 
 
+def _instagram(cfg: dict):
+    from pipeline.publish.social import FB_GRAPH, Instagram
+    s = cfg.get("social", {})
+    return Instagram(os.environ["INSTAGRAM_GRAPH_TOKEN"], s.get("instagram_api_version", "v23.0"), base=FB_GRAPH,
+                     uid=str(s.get("instagram_user_id") or ""))
+
+
 def post_instagram(week: str, data: dict, cfg: dict, lang: str, link: str) -> str:
     """Render the slides, put them on the preview-media release (public links Instagram fetches), post them."""
     import tempfile
     sys.path.insert(0, str(ROOT / "scripts"))
     import preview_media as pm
-    from pipeline.publish.social import FB_GRAPH, Instagram
     with tempfile.TemporaryDirectory() as tmp:
         imgs = carousel.render_images(data, lang, Path(tmp), f"{week}-carousel", link)
         pm.release_id()
         pm._gh(["release", "upload", pm.TAG, "--repo", pm.repo(), "--clobber", *map(str, imgs)])
         urls = [pm.url(f.name) for f in imgs]
-    s = cfg.get("social", {})
-    ig = Instagram(os.environ["INSTAGRAM_GRAPH_TOKEN"], s.get("instagram_api_version", "v23.0"), base=FB_GRAPH,
-                   uid=str(s.get("instagram_user_id") or ""))
-    mid = ig.post_carousel(urls[:10], instagram_text(data, cfg, lang))
+    ig = _instagram(cfg)
+    mid = ig.post_carousel(urls, instagram_text(data, cfg, lang))
+    if data.get("first_comment") and not ig.comment(mid, data["first_comment"]):
+        print("first comment not posted: add it by hand")
     return ig.permalink(mid) or mid
+
+
+def standalone(action: str, week: str, pdf: Path, cfg: dict, lang: str) -> None:
+    if action not in ("render", "instagram"):
+        sys.exit(f"{week} is a stand-alone Instagram carousel: use render or instagram, not {action}")
+    data = json.loads((ROOT / "reviewed" / week / "carousel.json").read_text(encoding="utf-8"))
+    if not 2 <= len(data["slides"]) <= 10:
+        sys.exit(f"an Instagram carousel takes 2 to 10 slides, not {len(data['slides'])}")
+    carousel.render_pdf(data, lang, pdf)
+    print(f"{week}: {len(data['slides'])} slides, PDF {pdf}\n---\n{instagram_text(data, cfg, lang)}\n---\n"
+          f"First comment: {data.get('first_comment', '')}")
+    record = ROOT / "data" / "announced.json"
+    done = an.load(record, week)
+    if done.get("instagram_carousel"):
+        print(f"already posted: {done['instagram_carousel']}")
+        return
+    if action == "render":
+        if os.environ.get("INSTAGRAM_GRAPH_TOKEN"):
+            print(f"Instagram answers: @{_instagram(cfg).whoami()}. Nothing was posted.")
+        return
+    done["instagram_carousel"] = post_instagram(week, data, cfg, lang, "")
+    an.save(record, week, done)
+    print(f"posted: {done['instagram_carousel']}")
 
 
 def main() -> None:
@@ -75,6 +110,8 @@ def main() -> None:
     pdf = Path(sys.argv[3]) if len(sys.argv) > 3 else ROOT / f"{week}-carousel.pdf"
     cfg = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
     lang, week_dir, link = week_language(week), ROOT / "reviewed" / week, _link(week)
+    if (week_dir / "carousel.json").exists() and "slides" in json.loads((week_dir / "carousel.json").read_text(encoding="utf-8")):
+        return standalone(action, week, pdf, cfg, lang)
     if action == "draft":
         from pipeline import budget, usage
         budget.set_job("carousel", cfg=cfg)

@@ -128,3 +128,68 @@ def test_instagram_carousel_posts_each_slide_then_the_carousel():
     assert ig.post_carousel(["https://x/1.jpg", "https://x/2.jpg"], "caption") == "c4"
     assert [p[1].get("media_type") for p in http.posts] == [None, None, "CAROUSEL", None]
     assert http.posts[2][1]["children"] == "c1,c2" and http.posts[3][1] == {"creation_id": "c3"}
+
+
+# ── Stand-alone Instagram carousel (founder 2027-01-01) ──────────────────────
+GULF = "2027-01-04-carousel-gulf-cloud-en"
+
+
+def _standalone(monkeypatch, tmp_path, action, week=GULF, comment="c9"):
+    """Runs scripts/carousel.py on a copy of the approved file, with a fake Instagram; returns what was sent."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("carousel_script", ROOT / "scripts" / "carousel.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    for d in ("config", "data", f"reviewed/{week}"):
+        (tmp_path / d).mkdir(parents=True, exist_ok=True)
+    (tmp_path / "config/settings.yaml").write_text("social: {}", encoding="utf-8")
+    (tmp_path / f"reviewed/{week}/carousel.json").write_text(
+        (ROOT / "reviewed" / week / "carousel.json").read_text(encoding="utf-8"), encoding="utf-8")
+    sent = []
+
+    class Ig:
+        def whoami(self): return "show"
+        def permalink(self, mid): return "https://instagram.com/p/x"
+        def post_carousel(self, urls, text): sent.append(("post", urls, text)); return "m1"
+        def comment(self, mid, text): sent.append(("comment", mid, text)); return comment
+
+    import preview_media as pm
+    monkeypatch.setattr(pm, "release_id", lambda *a: "1")
+    monkeypatch.setattr(pm, "_gh", lambda *a, **k: None)
+    monkeypatch.setattr(pm, "repo", lambda: "o/r")
+    monkeypatch.setattr(pm, "url", lambda n: f"https://x/{n}")
+    monkeypatch.setattr(m, "ROOT", tmp_path)
+    monkeypatch.setattr(m, "_instagram", lambda cfg: Ig())
+    monkeypatch.setattr(m.carousel, "render_pdf", lambda *a, **k: None)
+    monkeypatch.setattr(m.carousel, "render_images",
+                        lambda data, lang, d, stem, link="": [d / f"{stem}-{i:02d}.jpg" for i in range(1, len(data["slides"]) + 1)])
+    monkeypatch.setenv("INSTAGRAM_GRAPH_TOKEN", "t")
+    monkeypatch.setattr(sys, "argv", ["carousel.py", action, week, str(tmp_path / "x.pdf")])
+    m.main()
+    return sent
+
+
+def test_a_standalone_carousel_posts_its_own_words_once(monkeypatch, tmp_path):
+    data = json.loads((ROOT / "reviewed" / GULF / "carousel.json").read_text(encoding="utf-8"))
+    sent = _standalone(monkeypatch, tmp_path, "instagram")
+    assert [s[0] for s in sent] == ["post", "comment"] and len(sent[0][1]) == 8 and sent[0][1] == sorted(sent[0][1])
+    assert sent[0][2] == data["caption"] and sent[1][2] == data["first_comment"]
+    assert json.loads((tmp_path / "data/announced.json").read_text())[GULF]["instagram_carousel"] == "https://instagram.com/p/x"
+    assert _standalone(monkeypatch, tmp_path, "instagram") == []
+
+
+def test_render_never_posts_and_linkedin_is_refused(monkeypatch, tmp_path, capsys):
+    import pytest
+    assert _standalone(monkeypatch, tmp_path, "render") == []
+    assert "@show. Nothing was posted." in capsys.readouterr().out and not (tmp_path / "data/announced.json").exists()
+    for action in ("post", "draft"):
+        with pytest.raises(SystemExit):
+            _standalone(monkeypatch, tmp_path, action)
+
+
+def test_the_approved_slides_are_all_drawn():
+    data = json.loads((ROOT / "reviewed" / GULF / "carousel.json").read_text(encoding="utf-8"))
+    page = carousel.render_html(data, "en")
+    assert page.count('<section class="page') == 8 and page.count("/ 05</div>") == 5
+    assert '<span class="gold">@aithisweekme</span>' in page and "*" not in page.split("<body>")[1]
+    assert len(data["caption"]) < 2200 and data["caption"].count("#") == 5

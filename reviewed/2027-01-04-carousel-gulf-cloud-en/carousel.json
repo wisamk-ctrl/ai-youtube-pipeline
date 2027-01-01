@@ -1,0 +1,114 @@
+{
+ "lang": "en",
+ "approved": "founder, 2027-01-01 (slides and caption; English first for this one test)",
+ "sources": [
+  "https://www.theregister.com/off-prem/2026/03/02/aws-says-drones-hit-two-of-its-datacenters-in-uae/4663049",
+  "https://www.datacenterdynamics.com/en/news/aws-unable-to-restore-access-to-data-centers-hit-by-iran-strikes/",
+  "approved scripts: 2026-s2e05-gulf-data-centres-en, 2026-s2e06-ai-rules-in-the-gulf-en, 2026-s3e03-data-residency-en"
+ ],
+ "judge": "72 h after posting: 3 saves or 1 follow = make another; 1-2 saves = one more try, other topic; none = stop",
+ "caption": "If your company's data lives in one Gulf cloud region, what happened in 2026 matters to you.\n\nAWS said it could not restore data held only in one UAE zone, or only in its Bahrain region, after the 2026 strikes.\n\nFive questions to take to your next cloud review. Save this post, and send it to whoever owns your backups.\n\nOne region or two: which does your company use today?\n\nFull episode on Gulf data centres on our YouTube channel: link in bio\n\n#CloudComputing #AWS #UAE #Bahrain #GCC",
+ "first_comment": "Our pick: two, because AWS said data held only in its Bahrain region could not be restored.",
+ "slides": [
+  {
+   "big": true,
+   "title": "One Gulf cloud region, or two?",
+   "sub": [
+    "*5* questions to ask before the next outage"
+   ],
+   "save": "Save this for your next cloud review"
+  },
+  {
+   "title": "In 2026, the backup plan was tested",
+   "parts": [
+    {
+     "label": "March",
+     "text": "AWS said drones directly struck two of its UAE facilities. A strike nearby also damaged a Bahrain site."
+    },
+    {
+     "label": "September",
+     "text": "AWS said it could not restore data held only in one UAE zone, or only in its Bahrain region."
+    }
+   ],
+   "note": "Sources: AWS statements, reported by The Register (2 March 2026) and DatacenterDynamics (16 September 2026)."
+  },
+  {
+   "count": "01 / 05",
+   "title": "Which data has only one home?",
+   "parts": [
+    {
+     "label": "Why it matters",
+     "text": "AWS said data held only in one damaged UAE zone, or only in Bahrain, could not be restored."
+    },
+    {
+     "label": "What to do",
+     "text": "List every critical system whose data sits in a single zone or a single region."
+    }
+   ]
+  },
+  {
+   "count": "02 / 05",
+   "title": "How many zones do our systems use?",
+   "parts": [
+    {
+     "label": "Why it matters",
+     "text": "A zone is a separate group of data centres in a region. AWS says its S3 storage is built to survive losing one. In March, two of three UAE zones were impaired."
+    },
+    {
+     "label": "What to do",
+     "text": "Ask for the number of zones each critical system runs in today."
+    }
+   ]
+  },
+  {
+   "count": "03 / 05",
+   "title": "How far away is the backup?",
+   "parts": [
+    {
+     "label": "Why it matters",
+     "text": "AWS's UAE and Bahrain regions were both damaged. A backup kept only in the neighbouring region was exposed too."
+    },
+    {
+     "label": "What to do",
+     "text": "Check that one event could not reach both copies."
+    }
+   ]
+  },
+  {
+   "count": "04 / 05",
+   "title": "Do our rules allow a copy there?",
+   "parts": [
+    {
+     "label": "Why it matters",
+     "text": "A second region can mean a second country, and moving personal data across borders may need safeguards."
+    },
+    {
+     "label": "What to do",
+     "text": "Get the answer from your compliance team now, not during an outage."
+    }
+   ]
+  },
+  {
+   "count": "05 / 05",
+   "title": "When did we last restore from it?",
+   "parts": [
+    {
+     "label": "Why it matters",
+     "text": "In April, AWS recommended that UAE customers restore from remote backups. That only helps if the restore works."
+    },
+    {
+     "label": "What to do",
+     "text": "Restore one critical system in a test and write down how long it took."
+    }
+   ]
+  },
+  {
+   "title": "One region or two: which does your company use today?",
+   "sub": [
+    "Tell us in the comments",
+    "Follow *@aithisweekme* for AI news that matters to Gulf companies"
+   ],
+   "note": "Full episode on our YouTube channel: link in bio. Informational only."
+  }
+ ]
+}

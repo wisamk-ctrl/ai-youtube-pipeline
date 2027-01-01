@@ -135,7 +135,36 @@ _UI = {
 }
 
 
+# A stand-alone carousel (founder 2027-01-01, the Instagram saves test): its slides are written out in carousel.json as
+# `slides`, and read on a phone, so the text is larger than on the weekly one.
+_SLIDES_CSS = """<style>.part p{font-size:46px}.part .label{font-size:29px}.sub{font-size:48px}h1{font-size:104px}
+h2{font-size:72px}.note{font-size:28px}.tag{font-size:34px}.count{font-size:28px}
+.save{position:absolute;bottom:84px;left:96px;right:96px;color:#FFFFFF;font-weight:700}</style></head>"""
+
+
+def slides_html(data: dict[str, Any], lang: str) -> str:
+    """One page per entry of `slides`: {title, big, count, parts: [{label, text}], sub: [...], note, save}. Words
+    between *stars* in a `sub` line are gold."""
+    ui, e = _UI.get(lang, _UI["en"]), html.escape
+    gold = lambda t: re.sub(r"\*([^*]+)\*", r'<span class="gold">\1</span>', e(t))
+    pages = []
+    for s in data["slides"]:
+        h = "h1" if s.get("big") else "h2"
+        pages.append(
+            f'<section class="page{"" if s.get("parts") else " cover"}"><div class="tag">{e(ui["show"])}<b>.</b></div>'
+            + (f'<div class="count">{e(s["count"])}</div>' if s.get("count") else "")
+            + f'<{h}>{e(s["title"])}</{h}><div class="bar"></div>'
+            + "".join(f'<div class="part"><div class="label">{e(x["label"])}</div><p>{e(x["text"])}</p></div>'
+                      for x in s.get("parts", []))
+            + "".join(f'<p class="sub">{gold(t)}</p>' for t in s.get("sub", []))
+            + (f'<p class="sub save">{e(s["save"])}</p>' if s.get("save") else "")
+            + (f'<p class="note">{e(s["note"])}</p>' if s.get("note") else "") + "</section>")
+    return document(pages, lang).replace("</head>", _SLIDES_CSS, 1)
+
+
 def render_html(data: dict[str, Any], lang: str, link: str = "") -> str:
+    if data.get("slides"):
+        return slides_html(data, lang)
     ui, e = _UI.get(lang, _UI["en"]), html.escape
     pages = []
     n = len(data["stories"])
