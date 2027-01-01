@@ -1,0 +1,10 @@
+{
+  "week": "2027-01-01-exp-difc-ai-roles-explained-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "In Dubai's DIFC, AI that assesses people will need certification. Think credit scoring or risk profiling. The rules call this inferential processing. Organisations must meet the certification requirements from 1 January 2028. The rules split responsibility between three roles. Providers design and train the system. Deployers put it into use. Operators run it. The rules also cover systems built by one party but run by another. Provider, deployer or operator: which role does your company hold?"
+    }
+  ]
+}

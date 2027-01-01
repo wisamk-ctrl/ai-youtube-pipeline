@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:03,410
+In Dubai's DIFC, AI that assesses people will
+
+2
+00:00:03,460 --> 00:00:05,110
+need certification
+
+3
+00:00:05,160 --> 00:00:08,490
+Think credit scoring or risk profiling
+
+4
+00:00:08,540 --> 00:00:10,840
+The rules call this inferential processing
+
+5
+00:00:10,890 --> 00:00:13,910
+Organisations must meet the certification requirements
+
+6
+00:00:13,960 --> 00:00:17,030
+from 1 January 2028
+
+7
+00:00:17,080 --> 00:00:20,450
+The rules split responsibility between three roles
+
+8
+00:00:20,500 --> 00:00:23,050
+Providers design and train the system
+
+9
+00:00:23,100 --> 00:00:24,870
+Deployers put it into use
+
+10
+00:00:24,920 --> 00:00:25,830
+Operators run it
+
+11
+00:00:25,880 --> 00:00:28,930
+The rules also cover systems built by one party
+
+12
+00:00:28,980 --> 00:00:30,990
+but run by another
+
+13
+00:00:31,040 --> 00:00:33,650
+Provider, deployer or operator: which role
+
+14
+00:00:33,700 --> 00:00:34,670
+does your company hold?

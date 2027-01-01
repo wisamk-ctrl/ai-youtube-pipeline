@@ -1,0 +1,86 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Gulf waterfront towers under pink clouds, palms and boats",
+  "start": 0.0,
+  "end": 5.16,
+  "seconds": 5.16,
+  "notes": [
+   "our own library clip «Gulf waterfront towers under pink clouds, palms and boats»"
+  ],
+  "asset": "shot_000_stock.mp4",
+  "line": "In Dubai's DIFC, AI that assesses people will need certification"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "risk assessment checklist on a clipboard, audit",
+  "start": 5.16,
+  "end": 10.89,
+  "seconds": 5.73,
+  "notes": [
+   "absorbed a 2.4s visual shot",
+   "our own library clip «risk assessment checklist on a clipboard, audit»"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Think credit scoring or risk profiling The rules call this inferential processing"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1 January 2028 | Certification requirements apply",
+  "start": 10.89,
+  "end": 17.08,
+  "seconds": 6.19,
+  "notes": [],
+  "asset": "f360b5239bafc1ffce3f8d62.mp4",
+  "line": "Organisations must meet the certification requirements from 1 January 2028"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Provider, deployer, operator",
+  "start": 17.08,
+  "end": 25.88,
+  "seconds": 8.8,
+  "notes": [
+   "absorbed a 2.6s visual shot",
+   "absorbed a 2.8s visual shot"
+  ],
+  "asset": "0843944475a35d0edf24f43d.mp4",
+  "line": "The rules split responsibility between three roles Providers design and train the system Deployers put it into use Operators run it"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "tabbed contract under lamp, vendor laptop, Gulf boardroom night",
+  "start": 25.88,
+  "end": 31.04,
+  "seconds": 5.16,
+  "notes": [
+   "our own library clip «tabbed contract under lamp, vendor laptop, Gulf boardroom night»"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "The rules also cover systems built by one party but run by another"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty conference room with a city view, long table and chairs",
+  "start": 31.04,
+  "end": 35.07,
+  "seconds": 4.03,
+  "notes": [
+   "our own library clip «empty conference room with a city view, long table and chairs»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Provider, deployer or operator: which role does your company hold?"
+ }
+]
