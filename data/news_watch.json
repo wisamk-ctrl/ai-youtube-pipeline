@@ -71131,7 +71131,7 @@
    ],
    "id": "a812088295",
    "first_seen": "2026-12-27T12:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "87e5d71bff": {
    "source": "Small Business Trends",
@@ -121749,7 +121749,7 @@
    ],
    "id": "e31a9e4685",
    "first_seen": "2026-12-30T22:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "4bc8fedfa4": {
    "source": "Investor's Business Daily",
@@ -132981,7 +132981,7 @@
    ],
    "id": "e95bcba2f6",
    "first_seen": "2026-12-31T18:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "ab529c6b70": {
    "source": "AMD",
@@ -133608,7 +133608,7 @@
    ],
    "id": "a844b603c8",
    "first_seen": "2026-12-31T20:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "ee81fa4d64": {
    "source": "Crypto Briefing",
@@ -134055,7 +134055,7 @@
    ],
    "id": "307491f45e",
    "first_seen": "2026-12-31T20:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "754b5fe296": {
    "source": "MLQ.ai",
@@ -134076,7 +134076,7 @@
    ],
    "id": "754b5fe296",
    "first_seen": "2026-12-31T20:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "2bb57d9e66": {
    "source": "Howl.Link",
@@ -135500,7 +135500,7 @@
    ],
    "id": "9b141176dd",
    "first_seen": "2027-01-01T00:53+00:00",
-   "flagged": false
+   "flagged": true
   },
   "ae7d9363f2": {
    "source": "TechRadar",
@@ -136029,15 +136029,761 @@
    "id": "067d487ee7",
    "first_seen": "2027-01-01T00:53+00:00",
    "flagged": false
+  },
+  "d277370f38": {
+   "source": "Fello AI",
+   "source_type": "rss",
+   "title": "ChatGPT Cloudflare Challenge Error: How to Fix It",
+   "summary": "Tap your answers and we'll write the email for you. You just press Send. Only if it's different from the address you'll email us from. Your mail app should now be open with your answers filled in. Press Send and we'll get you an invite. Mail app didn't open? Copy the message above and send it to . By Lenka Vojtechova · Updated December 31, 2026 · 12 min read The featured image for this article was created with the help of AI. When ChatGPT says “Please unblock challenges.cloudflare.com to proceed” , shows cloudflare_challenge where an answer should be, or keeps asking you to verify you are human, your account is fine. ChatGPT sits behind Cloudflare , and your browser could not finish a Cloudflare check. The ChatGPT Cloudflare challenge error is a front-door problem, not a ban. The cause is usually one of four things: a Cloudflare outage, a VPN or proxy, a browser extension or setting, or a work network that filters traffic. This guide shows how to tell which one you have in under a minute. It walks through the fixes that OpenAI and Cloudflare document themselves. It also gives you the exact list of domains to send your IT team when the whole office is locked out. Ask GPT, Claude and Gemini the same question and compare the answers. On Mac, iPhone and iPad. Ask GPT, Claude and Gemini the same question and compare the answers. On Mac, iPhone and iPad. Get GPT, Claude and Gemini in one app on one plan. On Mac, iPhone and iPad. Get GPT, Claude and Gemini in one app on one plan. On Mac, iPhone and iPad. Ask ChatGPT, Claude and Gemini the same question in one window and keep the best answer. On Mac, iPhone and iPad. Ask ChatGPT, Claude and Gemini the same question in one window and keep the best answer. On Mac, iPhone and iPad. Don't just read about AI models. Try them The newest AI models, ready in one app. On Mac, iPhone and iPad. Don't just read about AI models. Try them The newest AI models, ready in one app. On Mac, iPhone and iPad. Yes. ChatGPT runs behind Cloudflare, and Cloudflare decides whether your browser gets through to it. On 25 October 2026 we requested chatgpt.com, openai.com and auth.openai.com from a script, a test we call the Fello AI header check. All three answered with server: cloudflare and a Cloudflare Ray ID, and all three refused the script with a challenge instead of the page. We re-ran the check on 25 November 2026. All three still answered through Cloudflare, but this time they served the script without a challenge. Cloudflare…",
+   "url": "https://felloai.com/chatgpt-cloudflare-error/",
+   "published": "2027-01-01T00:12:15+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic",
+    "Google DeepMind",
+    "OpenAI"
+   ],
+   "id": "d277370f38",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": true
+  },
+  "329267b111": {
+   "source": "The National",
+   "source_type": "rss",
+   "title": "From deepfakes to rogue AI agents: Businesses in UAE face new era of cyber threats in 2027",
+   "summary": "A routine message from your colleague may be the next cyber threat to your company. A video call may not be what it seems. And an artificial intelligence tool brought in to save time could be reading files it was never meant to open. Businesses in the UAE are heading into 2027 facing threats that are harder to spot, while disruption can reach well beyond their own networks. The risks stretch from employee inboxes to the cloud services behind banking apps and the systems that run industrial equipment. On December 25, the UAE Cyber Security Council urged government and private sector organisations to report cyber attacks , attempted attacks and suspicious activity without delay. It also told critical sectors, including energy, finance, health and transport, to raise their alert levels and activate incident response plans. Regional tension , expanding digital infrastructure and the rapid adoption of AI are changing how businesses are exposed to cyber risks. For many, the challenge is no longer only keeping attackers out, but also restricting what their own AI tools can reach. At the height of the Iran conflict, the UAE faced up to 800,000 attempted cyber attacks a day, the council said, with electricity, water and other essential services among the targets. The pressure was evident again this month, when authorities reported up to 250,000 hacking attempt s focused on critical infrastructure during the Formula One Abu Dhabi Grand Prix. Some threats have also resulted in successful breaches. In September, Mohamed Al Kuwaiti, head of cyber security for the UAE government and chairman of the council, said a hacker had breached the systems of a private sector organisation supporting a government sector, accessed its data and demanded more than $5 million to prevent its release. The breach was traced to a software vulnerability that had not been patched. Cyber security company CloudSEK also recorded 2,588 indicators of cyber threat activity in the Emirates between April 2025 and August 2026. Those are warning signs identified by researchers rather than confirmed attacks. They involved maritime and industrial companies, as well as government and financial services. CloudSEK's Middle East Cyber Threat Landscape 2025-2026 report identified three main forces shaping the region: ransomware , politically driven hacktivism and state-linked espionage. The company also recorded activity by the hacktivist group Handala aimed at UAE infrastructure in April. The group has…",
+   "url": "https://www.thenationalnews.com/future/technology/2026/12/31/from-deepfakes-to-rogue-ai-agents-businesses-in-uae-face-new-era-of-cyber-threats-in-2027/",
+   "published": "2026-12-31T03:37:54+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "gulf",
+   "entities": [],
+   "id": "329267b111",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "05086b6082": {
+   "source": "The National",
+   "source_type": "rss",
+   "title": "Microsoft executive's AI outlook stands in stark contrast to Alexandr Wang's controversial comments",
+   "summary": "Technology executives at Microsoft and Meta ended the year by offering differing perspectives on the future of humanity and artificial intelligence . Microsoft AI's chief executive Mustafa Suleyman has written an essay outlining 15 predictions about how AI technology might affect the world. At least 100,000 humanoid robots equipped with AI will be sold in 2027, while “ cyber incidents will explode as the cost of attacks plummet”, he predicted. He said he expected the US and China to set up a mutual hotline for AI incidents. Perhaps most striking, however, was Mr Suleyman 's admission of agonising over his own role in AI development, as concerns about job displacement and cyber security mount. Yet the Microsoft executive also offered hope, saying he still believes technology will continue to be “the engine of human progress”. However, he warned that companies, organisations, governments and individuals need to work together and develop consensus to prevent AI from getting out of control and taking a turn for the worse. “This really is the greatest challenge our species has ever faced,” he said. Humans need to set aside partisan, geographical and cultural differences to make sure AI is beneficial to all, he added. “We humans are actually all on the same side.” Mr Suleyman's essay has already been viewed about 11 million times on X and attracted more than 1,000 comments. Another technology executive, however, has given a more foreboding outlook about AI. The New York Times on Tuesday reported that Meta's AI chief Alexandr Wang had called human beings “stupid” and said big tech companies would hollow out society. “Humans are so stupid,” he said in an audio recording obtained by the news outlet. AI would soon be better at creating businesses, he forecast. After the story was released and began generating negative reactions online about Meta and Big Tech, Mr Wang said he was sorry. “I apologise for language I used at a private event last summer,” he wrote on X. “It was totally dumb and wrong, and that's on me … I also understand people might see these statements as confirming all of their worst opinions of me and AI.” Mr Wang said his remarks were taken out of context and that the purpose of the event at which he said them was to “explore provocative scenarios” about AI. “I take seriously the risks associated with AI and believe it is important to discuss and debate them, but I firmly believe those risks can be mitigated, which is the work we're doing every day…",
+   "url": "https://www.thenationalnews.com/future/technology/2026/12/30/mustafa-suleyman-future-ai-predictions-alexandr-wang/",
+   "published": "2026-12-30T20:02:46+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Together AI"
+   ],
+   "id": "05086b6082",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "a20341a618": {
+   "source": "Arab News",
+   "source_type": "rss",
+   "title": "Israel says bus hit in northern Lebanon carried Hezbollah arms; Lebanese army finds none",
+   "summary": "# Israel says bus hit in northern Lebanon carried Hezbollah arms; Lebanese army finds none * Passenger vehicle set on fire by the strike on a highway in the Beddawi area near Tripoli, Lebanese media reports * Israeli military says it targeted a ‘shipment of weapons intended for Hezbollah’ and accuses group of using civilian vehicles to carry out its activities LONDON: An Israeli drone struck a passenger bus on a highway near the northern Lebanese city of Tripoli, which shares a porous border with Syria, on Wednesday. Lebanon’s state-run National News Agency said no casualties were reported in the incident. The Israeli army confirmed the strike, which it said had targeted a “shipment of weapons intended for Hezbollah.” In a statement posted on social media platform X, the military accused Hezbollah of using civilian vehicles to carry out its activities. The Lebanese army said an initial inspection of the bus showed no weapons on board, contradicting the Israeli claim. Hezbollah also denied that arms were on the bus. It said the strike was part of an Israeli attempt to “dictate new terms and return Lebanon to where it stood before March 2.” The group also accused local news outlets of adopting and promoting the Israeli narrative. It urged the judiciary and the Information Ministry to hold those outlets to account. The Lebanese military said in a statement it had detained two Syrians who fled the bus shortly before it was hit, adding that they were being questioned on the instruction of the competent judiciary. Lebanon’s NNA reported that a drone was visible to the naked eye in the sky at the time of the strike, which hit a passenger bus bearing Syrian license plates in the Beddawi area. Preliminary reports suggested the vehicle was traveling toward Port of Tripoli. The agency also reported that an initial strike had narrowly missed the bus, prompting passengers to flee before a second strike hit it. The Lebanese news channel Al-Jadeed, citing a security source, reported that initial assessments indicated two missiles hit the bus. There were no immediate reports of casualties. Firefighters from Tripoli responded to the incident and extinguished the fire, the Lebanese newspaper An-Nahar reported. Lebanese Civil Defense later said the fire had been extinguished and that no injuries were reported.",
+   "url": "https://www.arabnews.com/middle-east/israel-says-bus-hit-in-northern-lebanon-carried-hezbollah-arms-lebanese-army-finds-none-3018303",
+   "published": "2026-12-30T14:44:03+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "gulf",
+   "entities": [],
+   "id": "a20341a618",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "6d2474466e": {
+   "source": "Arab News",
+   "source_type": "rss",
+   "title": "Yemeni forces say they repelled Houthi attack in Taiz, report 764 strikes",
+   "summary": "# Yemeni forces say they repelled Houthi attack in Taiz, report 764 strikes * Yemen’s Armed Forces repelled a Houthi assault on Taiz’s eastern front * Troops carried out 764 strikes across several fronts ADEN: Yemen’s Armed Forces said on Thursday they repelled a Houthi assault on Taiz’s eastern front and carried out 764 strikes across several sectors. They also accused the Houthis of firing ballistic missiles at residential areas, killing and wounding civilians. A military spokesperson said in a statement that Yemeni forces, alongside allied local fighters, stopped the Houthi attack in Taiz and prevented any advance, hitting militia positions in the province with 123 airstrikes and killing or wounding 395 Houthi fighters. The statement said the forces also used artillery, rocket launchers and drones against Houthi positions in Marib, Al-Jawf, Hajjah, Lahij and Al-Dhale, disabling a tanker and other vehicles and breaking up infiltration attempts. Across all fronts, the statement said, forces carried out 764 strikes over the past hours, including 210 airstrikes, 487 field-artillery strikes, 44 drone strikes and 23 rocket-launcher strikes. It said the strikes killed or wounded 498 Houthi fighters and destroyed or disabled 126 vehicles and pieces of equipment. The Yemeni military accused the Iran-backed Houthis of escalating attacks on civilians. It said two ballistic missiles struck homes in Taiz’s Wadi Al-Qadi neighborhood, killing and wounding civilians, including women and children, and destroying houses. A third missile, which it said the Houthis failed to launch properly, fell on the village of Nakhla in Wadi Hanna in Jabal Habashi district, causing further casualties. It also said the Houthis blew up Taiz’s main sewage pipe, flooding residential areas and creating a public health threat. In addition, it said Houthi mortar fire and drones hit the grounds of the Faculty of Medicine, drones struck the old governorate building, and artillery and mortars shelled central neighborhoods. Elsewhere, the statement said a Houthi missile hit a market in the village of Al-Hijra in Lahij province. It also said naval forces found four Houthi sea mines that had washed ashore on Al-Rafa’a island, off Midi, and dealt with them. It described the mines as a threat to fishermen and shipping. The military said the operation Yemen Dawn would continue until its goals are met. They said they remain committed to international humanitarian law and to protecting civilians. The…",
+   "url": "https://www.arabnews.com/middle-east/yemeni-forces-say-they-repelled-houthi-attack-in-taiz-report-764-strikes-3018423",
+   "published": "2026-12-31T14:57:15+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "gulf",
+   "entities": [],
+   "id": "6d2474466e",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "20a06054d7": {
+   "source": "The Times of Israel",
+   "source_type": "rss",
+   "title": "Buyout boom year masks worries for future of startup pipeline as investments flag",
+   "summary": "Buyout boom year masks worries for future of startup pipeline as investments flag The Times of Israel",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZzlRMHY4b3Znd2hHbk5UaF9mMFJadTloUnd6MEZpYXpoTll3cmlvQUd1MUlXWXBxaVZpb25uci1xSk9fZUNrWERZcFZYOC1UWkFiTGppelFkMU1ONTIwUTFFNDhRYTdwV2R3blR0MjVORFpOZUdGM2ZpODNvSndtZFhMZW9rUl96dXJ5N0Z4Y1Y2Vy0tc2pJb3l5d21haG55MV82aWJsa0NveXBFY09Lelhn0gG3AUFVX3lxTFA1THdUTGhkaUFlRkJSM09lNmVjemd1V21aUWlpdHI4c25rdFJVdlZRa2FLbDVFTHVWcnZERGJ5dlF0YmlSUmUxSTktTzBXSkdWckV6TG5ZUkRwQ19DSlN2cGwyNVF2aEgzS2FzbzFSRi1tcVVuRkRTRGRiUllzRG01UE5nQjlmQTNnSi1QaFBROVR3ajZFSnE4NFdodVVVMGxjQ0hHdTlDa1pVVEtjM3ZvVGh5S3BPSQ?oc=5",
+   "published": "2026-12-31T18:09:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "",
+   "entities": [],
+   "id": "20a06054d7",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "9f7aa4db25": {
+   "source": "Ahram Online",
+   "source_type": "rss",
+   "title": "El-Sisi directs establishment of investment zones around Egypt airports to attract foreign capital",
+   "summary": "El-Sisi directs establishment of investment zones around Egypt airports to attract foreign capital Ahram Online",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9mZVMzeW9NRzM0YTlOUWp0T3ZzLVF4ZXFKbXpTb2JrWE51WUxHWDAxWUxsVUZIQjBBdktJV29yN1Q2Y3BMX041dlBiZ0ozWnhUeHI2ZzlIc1plTTBLYWxqNTdlZ1BNQW1VTUVvSGJOQ21VOVFjWGdB?oc=5",
+   "published": "2027-01-01T01:25:30+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "egypt",
+   "entities": [],
+   "id": "9f7aa4db25",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "7842f01901": {
+   "source": "Anadolu Ajansı",
+   "source_type": "rss",
+   "title": "Pakistan forms task force to counter rising AI-enabled cyberattacks on financial institutions",
+   "summary": "Pakistan forms task force to counter rising AI-enabled cyberattacks on financial institutions Anadolu Ajansı",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOMDFJd1hmS3AxQ2dfalg0cHd0ejRLdzNxSW1sZXFpeGRkVWZxZl9iaXRHbjRKbzNHX1NnQ3ZhaE9oVDdzTjhFUElWUElnOFo1VjBJQm9NTzhMQUJmaE95MGZNYzVFM09RLWFqNFh0R2Q3SnpESkJoYzN1alNjVkZ0TTRXNnYwSUFhRkFiWkNxaXktUDZVb2NhVTNJemJLWHh5TmttM2tpcUZSeXlQVjVSdGxNbUUzdEdxWW9BeVNteHVSNk5McjN6T2VwVGJrbzFyMXI0NWltRWlrTzk1dy0zTmY0OTU?oc=5",
+   "published": "2026-12-30T09:58:53+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "turkey",
+   "entities": [],
+   "id": "7842f01901",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "e45b03664f": {
+   "source": "Dawn",
+   "source_type": "rss",
+   "title": "Work, warfare, web: AI changed the rules for everything in 2026",
+   "summary": "Work, warfare, web: AI changed the rules for everything in 2026 Dawn",
+   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE90UjhDNGZtZ1U5N3I4c25YUHVWR05pZEdORGdMWVh3VVE4Y09YMnBFbWdTU3NLMUczV2hWVnlvMzcwR1RITFFucA?oc=5",
+   "published": "2026-12-31T05:14:49+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "pakistan",
+   "entities": [],
+   "id": "e45b03664f",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "38548a7021": {
+   "source": "Dawn",
+   "source_type": "rss",
+   "title": "Schools and AI",
+   "summary": "Schools and AI Dawn",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBTcmtIRWlMS1N5OHFiZU5hOENWTUIxTW1mZkQ5RENNV2Q4VWlEUWJ4dC1ocFZ5UkFDYlFXcVduX2tVeVB6STZvR2xIdFRkLUpvVzNGaGFXQTlKT3Z1?oc=5",
+   "published": "2027-01-01T00:57:12+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "pakistan",
+   "entities": [],
+   "id": "38548a7021",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "fcbe52784e": {
+   "source": "Business Recorder",
+   "source_type": "rss",
+   "title": "Cybersecurity cannot be an afterthought",
+   "summary": "Cybersecurity cannot be an afterthought Business Recorder",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBtVlRxcHpBb1pUU19mdXo2NG1NVjRueG85T21hRm5SWFROZ1d3MG5DSUYwTjZfQjduU3FpcW13TUxtaEFWWmpraXptZTc2ak9VTTJwRWVB0gFWQVVfeXFMUG1WVHFwekFvWlRTX2Z1ejY0bU1WNG54bzlPbWFGblJYVE5nV3cwbkNJRjBONl9CN25TcWlxbXdNTG1oQVZaamtpem1lNzZqT1VNMnBFZUE?oc=5",
+   "published": "2027-01-01T00:38:51+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "pakistan",
+   "entities": [],
+   "id": "fcbe52784e",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "ee922491e7": {
+   "source": "OPB",
+   "source_type": "rss",
+   "title": "2026 was the year that AI became impossible to ignore - Oregon Public Broadcasting",
+   "summary": "2026 was the year that artificial intelligence left the lab and became real in ways that we could no longer ignore. It was a year of major advances in AI — and flashing warning signs for the future. Meta , OpenAI , Google and xAI all launched consumer-facing AI agents, or systems, designed to autonomously perform real-world tasks, while Apple unveiled an AI-enabled version of its digital personal assistant Siri. These agents are marketed as a kind of digital helper — bots that can take on some of life’s more mundane tasks. Meta CEO Mark Zuckerberg explained the kind of things Meta’s Muse agent is capable of doing when he introduced his own personalized agent, which he named after a Roman general, at a company conference in September. “Last weekend, I was talking to Agrippa about an idea that my daughter had for baking something together, and it was kind of a wacky, far-out idea, but it helped us invent a real new recipe, while in the background it went and ordered all the ingredients from Instacart so we’d have them ready when we wanted to sit down and get started baking,” he said. OpenAI CEO Sam Altman described his company’s agent, Dots, as being “like an AI helper that always has your back,” running autonomously in the background to do things like filter email. These kinds of AI agents found an audience with people who used them for tasks like cancelling unused subscriptions or doing online shopping. In the fall, Muse was the most popular app on Apple’s app store. But there is a trade-off with agents. To be helpful, they require access to personal information, like account log-in details, or access to your emails or calendar. And as the year progressed, financial institutions started warning customers against giving AI agents sensitive banking information — and that they would be on the hook for bad purchases made by their bots. AI systems cracked some of the math world’s hardest nuts, potentially including two Millennium Prize problems. In October, OpenAI released a batch of more than 700 manuscripts of math problems that its AI systems purported to have solved. The journal Science dubbed AI’s “revolution in math” its breakthrough of the year. Damon Binder, a theoretical physicist who works at Coefficient Giving, a philanthropic organization, used AI to tabulate how many top math problems had been cracked. “More problems were solved since May this year than between, I think, now it would probably be 1985 and 2025,” he said in mid-December. The…",
+   "url": "https://www.opb.org/article/2026/12/31/2026-was-the-year-that-ai-became-impossible-to-ignore/",
+   "published": "2026-12-31T23:48:54+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI",
+    "Together AI",
+    "xAI"
+   ],
+   "id": "ee922491e7",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": true
+  },
+  "e611bbf1ba": {
+   "source": "SiliconANGLE",
+   "source_type": "rss",
+   "title": "ChatGPT Desktop bug sent users’ code to OpenAI servers",
+   "summary": "A bug in ChatGPT Desktop caused the application to send some users’ data to OpenAI Group PBC without their permission. Mooth Inc., a startup with an artificial intelligence service for detecting cybersecurity risks, revealed the issue this morning. OpenAI released a patch shortly thereafter. Mooth discovered the bug by analyzing the Electron-powered components of ChatGPT Desktop. Electron is an open-source framework used to build desktop versions of web applications. It enables engineers to reuse much of a web application’s original code, which can significantly speed up development. Mooth also reviewed the network activity generated by ChatGPT Desktop. The company’s researchers installed the client in a virtual machine and uploaded a set of test files. When ChatGPT Desktop started processing the files, Mooth intercepted the traffic that exited the virtual machine. The bug activated whenever users asked ChatGPT Desktop to work on a Git-powered code repository. Git is a ubiquitous open-source tool that underpins, among other platforms, GitHub and GitLab. “Your uncommitted source code changes and any local files outside .gitignore are already packaged in plaintext and sent to an OpenAI analytics endpoint,” Mooth staffer Clark Holton wrote in a blog post . ChatGPT Desktop uploaded as much as 1 MiB of data, or just over a megabyte, after every prompt. It did so even when users enabled the application’s two core privacy controls. The first control prohibits OpenAI from using ChatGPT Desktop data to train its models. The other setting, in turn, disables a feature that collects anonymized application health and usage data. Moosh determined that ChatGPT Desktop’s runtime, a software module that powers many of its core features, disabled data sharing when users turned on the privacy controls. The issue stemmed from the fact that the application’s Electron-powered components ignored the opt-out and sent code to OpenAI. Thibault Sottiaux, the company’s head of core products, acknowledged the bug in a post on X. He wrote that the faulty code rolled out as part of a June update. OpenAI has fixed the bug and removed the user data that ChatGPT Desktop uploaded to its servers. “We’ll do an audit to see if we’ve missed anything else and will follow-up with publication of the list of analytics that is intended to be collected when the settings is on,” Sottiaux added. A few hours before the bug came to light, an AI researcher revealed that Claude’s desktop client sends user…",
+   "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/",
+   "published": "2027-01-01T01:56:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic",
+    "OpenAI"
+   ],
+   "id": "e611bbf1ba",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "a837bc39d3": {
+   "source": "SFist",
+   "source_type": "rss",
+   "title": "Anthropic Cuts Off SpaceX After Engineers Caught Using Its AI to Train Grok",
+   "summary": "SpaceX engineers spent more than a year finding workarounds to use Anthropic’s AI to train Grok’s chatbot, despite terms of service prohibiting the practice, until Anthropic discovered the extent of the operation and cut off access. Last month, engineers at Elon Musk’s SpaceX and Tesla were told their access to Anthropic’s AI models, including its Claude chatbot, would be disabled immediately. As the New York Times reports , the company had been relying heavily on Anthropic’s tools for engineering and coding work, but SpaceX engineers had also been using the technology to train Grok’s chatbot. The process, known as AI distillation, involves using one AI model’s responses to train another. While it's become common across the tech industry, most AI companies prohibit the practice in their terms of service. SpaceX teams had reportedly spent more than a year comparing Grok’s answers with Claude’s and, in some cases, uploading Claude’s responses directly into Grok. According to the Times, Anthropic repeatedly detected the activity and blocked SpaceX’s access, prompting engineers to find workarounds. Some switched to personal accounts before those were also shut down, while others accessed Anthropic’s models through third-party services such as Blackbox AI. At one point, SpaceX launched a project to collect one million examples of Claude completing coding tasks to train Grok’s coding model. The team reportedly gathered 100,000 examples before the effort was stopped. The relationship between the companies became more complicated in April, when SpaceX agreed to lease computing power from its data centers to Anthropic. Per the Times, access to Claude was restored for many SpaceX engineers, and Musk subsequently walked back his earlier criticism of Anthropic, calling the company a leader in AI. By October, Grok Bot, SpaceX’s AI assistant, was also outsourcing certain tasks to other models, including Claude. However, Anthropic executives reportedly became concerned that SpaceX could use the detailed records of Claude's work to further train its own technology. The Times reports that after the latest cutoff, some Tesla engineers regained access, as did certain SpaceX employees. Those involved in training Grok, however, were permanently blocked, and Anthropic was given the right to audit SpaceX’s use of its models. The restrictions have since expanded to OpenAI, with SpaceX warning employees against using its models internally. Musk has instead reportedly pushed…",
+   "url": "https://sfist.com/2026/12/31/anthropic-cuts-off-spacex-after-engineers-caught-using-its-ai-to-train-grok/",
+   "published": "2027-01-01T00:38:25+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic",
+    "OpenAI",
+    "xAI"
+   ],
+   "id": "a837bc39d3",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "716578be4f": {
+   "source": "How-To Geek",
+   "source_type": "rss",
+   "title": "Microsoft's AI-driven Knowledge Base is coming to SharePoint",
+   "summary": "Microsoft's AI-driven Knowledge Base is coming to SharePoint How-To Geek",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPMEVKSUQ0a0xOcV9mZlF6UUhhZ1RPclpSMk1aZF9nYnBVVnNZWmRXMDBGQklpLWFpS19SUjNZa08ya2Q2cldyU0p6NjZwWDNhbS1hTERYRkMwZk84V3Q4aTRLU3YtZHBjeXpVdk9ocEM3VUNJWENOM3h6ZU1HZFJqSHpuLTIxaDdERlYxdXJn?oc=5",
+   "published": "2026-12-31T19:06:20+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Microsoft Copilot"
+   ],
+   "id": "716578be4f",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "f2d7bdfc01": {
+   "source": "The New York Times",
+   "source_type": "rss",
+   "title": "Meta A.I. Chief Apologizes to Colleagues for Comments About A.I. and Human Workers",
+   "summary": "Meta A.I. Chief Apologizes to Colleagues for Comments About A.I. and Human Workers The New York Times",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1kVklUZ212UmpWMDBONjdjTXRtb2FVdlZhS0FqRkhtQVo2MXl5TUtOVFItbWxZbFpkZUJHRVVFSDRQaHljekczc29Ia0t1ZzlaZE5EMU5BelgwRGlHUTFzNk5GV0tEY2l3dVkwM2VDaVhXNnlmU2lLUGJCM08?oc=5",
+   "published": "2027-01-01T01:24:16+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Humain",
+    "Meta AI"
+   ],
+   "id": "f2d7bdfc01",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "6d3bd074e3": {
+   "source": "Bloomberg",
+   "source_type": "rss",
+   "title": "Meta Pushes Muse Out Front as Promise of AI’s Next Big Thing",
+   "summary": "Meta Pushes Muse Out Front as Promise of AI’s Next Big Thing Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNcWFaclh5emdWa3A0eFZxcVBqQU1KM2JOeHYzWFhsaThETjVXS2JPZHNHOXp0YkEya1hRcW1PZzFLS2tzcVZndGxQMUlBZUo1c0xSLXlwUlkzeE13MlhMV0xYRFBpa0RPVTBBZmh1dV93emZGV0R0eUZTUVVkbHpkbS1ka0x4NHgxNTVLTU1xSnFURnNJdVMyNGtCRW1pS3MtWE1ZR2ZB?oc=5",
+   "published": "2027-01-01T01:33:17+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Meta AI"
+   ],
+   "id": "6d3bd074e3",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "f5472432c4": {
+   "source": "Nacionale",
+   "source_type": "rss",
+   "title": "Who makes Grok 5? SpaceX's AI arm, once xAI and now called SpaceX Super Intelligence",
+   "summary": "Who makes Grok 5? SpaceX's AI arm, once xAI and now called SpaceX Super Intelligence Nacionale",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOOGtjMk41M0VXRGwzZU1IM3VOVnVKMW14RnVVejlyaGx4QzFPUnRZb2xVS3Zra1NmVU82ZWhncDlnelRNUU9SZjN1d0YtS0xLUmFkWHctV3hfNDcwSWljTEhnalFEM2o0UjkzQmpZRnpSZndhSERPRFo5UE0zUGZGR3R6RWJxSkJuNWU3dDFIdmxSeXZFNWFlSjhIVjhpU1hZbm53?oc=5",
+   "published": "2027-01-01T02:30:03+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Arm",
+    "xAI"
+   ],
+   "id": "f5472432c4",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "19dbe94890": {
+   "source": "NextBigFuture.com",
+   "source_type": "rss",
+   "title": "SpaceXAI Grok 5 Ends 2026 Fourth AI Model",
+   "summary": "SpaceXAI Grok 5 Ends 2026 Fourth AI Model NextBigFuture.com",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOczhha0U3bERxNTk3SEdQS2dYMDV5cVNKRm9MYm8zZ2V6b19BMmxKRzlFcEtEVXhhT0JLVjRaV0kxSUJfQndKdzNNdGdpVGVkMHg0VnU4dElEVWVjQ3lHQmJpREhiYUtGMkpEMHVXNHhhckJoeEluM2dtUzRaRDJnN0xpcnduUzNyWk1Baw?oc=5",
+   "published": "2026-12-31T21:38:20+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "xAI"
+   ],
+   "id": "19dbe94890",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "252d598abe": {
+   "source": "CEO Economy",
+   "source_type": "rss",
+   "title": "xAI opens closed beta of 1.8 trillion-parameter Grok 5, doubling prior benchmark score",
+   "summary": "xAI opens closed beta of 1.8 trillion-parameter Grok 5, doubling prior benchmark score CEO Economy",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOV1dPRnIxR1FkdVlmQkstb0wwWVFLeGE5TzdxUW9TNkVOSUxNQms4TGVFRWdsNmlHaGpZX1VIbUZQX2sxaHlYZjI5VGttWWMzVW1mWjJGeEFEVEZkdDUxcmhEdXIxTEhQblJEclh5c1hNR2Z4alNhZzBWUE5SRE9namZwUGpLdkdCRGh3RmxwX0RTMGpYdW9CRzNUbzRkMDhYQ0E?oc=5",
+   "published": "2027-01-01T00:54:04+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "xAI"
+   ],
+   "id": "252d598abe",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "c2c5351081": {
+   "source": "BigGo Finance",
+   "source_type": "rss",
+   "title": "DeepSeek Model Sees Bitcoin at $61,000 by End-2027, With Fed Policy as the Deciding Factor",
+   "summary": "DeepSeek Model Sees Bitcoin at $61,000 by End-2027, With Fed Policy as the Deciding Factor BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1DYzQzeHRucGw5b1VJMFpaUnh2Q1ZtS2xEMEJwVUN6Q3YwM2s2aVcwRHUtS0JOb1VoTlB4Q0RsS3o3VG00XzNaVjRfZ3hhNVluaUJmMlZvNXFZWXd1Z25fVWR3bUY1dWZIZWdGVlk2UDdCVXljbXc?oc=5",
+   "published": "2026-12-31T11:06:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "DeepSeek"
+   ],
+   "id": "c2c5351081",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "e934507342": {
+   "source": "AASTOCKS.com",
+   "source_type": "rss",
+   "title": "TENCENT: WeChat Currently Has No Paid Cloud Storage Feature; Some Devices Testing Personal iCloud Sync Capability on Limited Basis",
+   "summary": "TENCENT: WeChat Currently Has No Paid Cloud Storage Feature; Some Devices Testing Personal iCloud Sync Capability on Limited Basis AASTOCKS.com",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVGJBaFBZN3FmU2c2N1NiZW1laFFZclJhSjdDa0hUdnZPVTd1WU5DcWY0Q2QwaEpPSHpTQ0xpZXprX1RwOGYtV00wNUlscFlST2dIV3M5NVVvY3JKT2NmTTZqdjBSMFpvdGtEVUNfdV9HMGNaQVZHOGNyNkdyVWFkZGI1MUNRQzNBUUpr?oc=5",
+   "published": "2026-12-31T04:30:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "Tencent Hunyuan"
+   ],
+   "id": "e934507342",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "9678a4677a": {
+   "source": "MLQ.ai",
+   "source_type": "rss",
+   "title": "Claude Opus 5.6 tops new audio-visual agent benchmark at 62.34 of 100",
+   "summary": "Claude Opus 5.6 tops new audio-visual agent benchmark at 62.34 of 100 MLQ.ai",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQUk1xXzRGMjhJNUppbU93R294M0RwZXRYQkFEWXhkTkpLQXZRYTFqMm1zeG9WYUQ5UzlQTXNOOERYUjN4MFFidElDcUJ3b2ZsdjNId2pnLWJDRXZ5NElDcWUtU09fNVRtc3pfU0FINUV5cDA2bkNUX2lMeVpoanFXeUNLQlg3NFJzdnViZ2QtLVdIZw?oc=5",
+   "published": "2026-12-31T11:35:52+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic"
+   ],
+   "id": "9678a4677a",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "b8e4b20f8b": {
+   "source": "Davis Vanguard",
+   "source_type": "rss",
+   "title": "Op-ed | Sacramento’s AI Parking Tickets Have Human Oversight — Why Don’t All AI Systems?",
+   "summary": "Op-ed | Sacramento’s AI Parking Tickets Have Human Oversight — Why Don’t All AI Systems? Davis Vanguard",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5rbVk0ZzlNLVJyazIwUVZmSmFBSFhRdXRKQXNvWHIxWDMzOXo1b0JtWU5CNUFpY0dsQVFpZExRZmdOaHAxbWd6UUk3VklzM014SFZEbWFSOU5kb2IzSDlWN0tPU2dIdllwQ2JfNXNZMl9zT2J4c1hB?oc=5",
+   "published": "2026-12-31T12:05:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "Humain"
+   ],
+   "id": "b8e4b20f8b",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "02b0eecd34": {
+   "source": "The Decoder",
+   "source_type": "rss",
+   "title": "Changing one word flips AI detector Pangram's verdict from 100 percent AI to fully human",
+   "summary": "Changing one word flips AI detector Pangram's verdict from 100 percent AI to fully human The Decoder",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdUhOX1pFMnpiQXVGYjV1UGcydTBvT0pHQzk0eFZxNTk1ejdINDJBVWVxZGNiR0pTVVVUdHZLM0pkUFA2VDZtRmlvTk5NVlJsUVhpWkxYc3daN1hhR3FoeTk5T1loSGhyTndNREx6b241QkRsNHYzQ01BM2FQU0FGeFBPODBKcTg4MnJONzZpSi15Y284ZDMxQTZfQnVPQ3NDdzE3aTJvdUFqRzNhNmU4Z0Vn?oc=5",
+   "published": "2026-12-31T12:33:29+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "Humain"
+   ],
+   "id": "02b0eecd34",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "365ecdde5f": {
+   "source": "Times West Virginian",
+   "source_type": "rss",
+   "title": "Human monitoring essential in AI deployment",
+   "summary": "Human monitoring essential in AI deployment Times West Virginian",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQYktoNks1UlZGQXM2bkU5WklZUTd2ajI5RmlPMUJkaGxjcE9SdDU2UzI5UHBQVUtzaDlHM1JaNU41MjkydXcteE01SmZHREJJM2x4Y0ZvQmhaLWpOU2t3Y3hJM25OckgzLUJRU1BzX251Sll1RU42SjhXQkppTTNyRlY1ODF4UXpSQ2JSc1Byb0RKV0lfb0NKQzk4dm1hZkNzeUlkSVJNc0k1WjlycVdDaGk2Nmp0OVdMYTFSWEdHM0R0b0FTaFZvZjZR?oc=5",
+   "published": "2026-12-31T20:15:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "Humain"
+   ],
+   "id": "365ecdde5f",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "0754f3279b": {
+   "source": "Milwaukee Independent",
+   "source_type": "rss",
+   "title": "Year In Review 2026: The dark side of AI reveals how human flaws are amplified by corporate greed",
+   "summary": "Year In Review 2026: The dark side of AI reveals how human flaws are amplified by corporate greed Milwaukee Independent",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPTzQ5endaS1ZLNG9TTjFJSVBINE1Gc2ZxTXFUdWo0a1F3S3l3M09wY1VDWHBsa0dEc2MzOTMtZG8tbGxhQk9GZjNPQm5XVjV5S2VXc0lkUFBGbExNb2ZESGlNVnN1RkMwV0VRc25COXJCOFB3RldTRWk2bkJtR3JkSlo1eTA3TGJiT0ZKb3R1dF9PTmF4anBrWHJ1bHBQdmpwTW8tOXZPTmFTdmZlaEFYNlZWb1hOQ1h5cTlWNHZWOGkwYzNmNXc?oc=5",
+   "published": "2026-12-31T11:00:38+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "Humain"
+   ],
+   "id": "0754f3279b",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "633d1b7611": {
+   "source": "Dailyhunt",
+   "source_type": "rss",
+   "title": "How Python Automates Tool Calling in Large Language Models",
+   "summary": "How Python Automates Tool Calling in Large Language Models Dailyhunt",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNTE9qcllqY295YlJLeWJaSmRMQnl1Z0VwOXM5NE5KaEo0VVI5WmNpaXZWNjlLMm1YLXhZbGY3NjhmWklLcnhGSTBXRDRuSU56LWdnc2ctQ05vRU9iNmdoRWR6Rkg2Wm1ZaERCR2lVTEVnczlHeGhFTHpDNnJzVGp2QnpBbFE1YzhVTGVFcWhDVjlGUi1May1hSnJ3SGwycFN1OTA4VERneU1ZdHhiNUFjNXdKb2lORkVULWdtZGs3TmFCV3VyTEJfdDJXY2xqYzJMUjhlaS13Q2VXUzhCOTBxM0lZbUR6blU?oc=5",
+   "published": "2026-12-31T23:43:24+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "frameworks",
+   "entities": [
+    "LangChain"
+   ],
+   "id": "633d1b7611",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "e42511c1e6": {
+   "source": "TechGig",
+   "source_type": "rss",
+   "title": "TestMu AI introduces Embody sandbox for AI coding and testing agents",
+   "summary": "TestMu AI introduces Embody sandbox for AI coding and testing agents TechGig",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPems2UzlZY3dJYkFkdDlEdnh3TjVNYjhybnR0alRGbmxVV1ZPV0QtN0VJZ1F2aDFTb2pKbHBHQkFnVXd2bGdBc3BwZ0NzU21IRDFUSXg2Vk9YRzA1U3hwUHExSkczbTJMR0VMdXFkZnBBUkdhdnc4WkNQaFBmbExzSkhndkZhWXJJcEJ1QndGN3VPaXByNnZuU01IS0VkSW1FakpYSEtLdUN5Z9IBrwFBVV95cUxNYUthTzZaR0pUTXhWWmhQTnNYUUkwQmgxRXR1dEJGdG9Va0VpNXI2YWJyZGRJWWUtR0hHeVMwckVRS2JjaVZ4Um9yQjRTZ08tX3ZRNXpIdG5nRk1PeFluT2pwSENwS0N1d0loeTZNd0c1RUFYNFJ0OTNGX1pyV1ZIUUtwc2ZZbS1VcG5sUmZJandNcmhBRVRGeU9IOHhmZ2xiaWFQMWFXSDdzYlFCdmhr?oc=5",
+   "published": "2026-12-31T23:48:19+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "frameworks",
+   "entities": [
+    "Model Context Protocol"
+   ],
+   "id": "e42511c1e6",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "072118d4c9": {
+   "source": "Howl.Link",
+   "source_type": "rss",
+   "title": "OpenAI switches off Codex app’s Git diff uploads",
+   "summary": "OpenAI switches off Codex app’s Git diff uploads Howl.Link",
+   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5wNEJ5SnNnN0JWb0s5aHF5NW9wZmJfRXZ5Z1QzeHZGbkY3UkVFRnZBVzdCSGdmTE9FMVFN?oc=5",
+   "published": "2027-01-01T00:55:07+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI"
+   ],
+   "id": "072118d4c9",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": true
+  },
+  "760cb2cde3": {
+   "source": "Demokratis.co.id",
+   "source_type": "rss",
+   "title": "Musk Says Grok Needs 3.6T Model to Match Google Gemini",
+   "summary": "Musk Says Grok Needs 3.6T Model to Match Google Gemini Demokratis.co.id",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9OYzNsRHBaSFR4N2VaWGxzTHRIdHJUcHc4N2hOQldGOTBGNmpZV1RBc0dzY0pIOTJkNEdpdkV3WnZDS05PaS1XcWdQWWhiXzdDUVpodWd0S21xQXdK?oc=5",
+   "published": "2027-01-01T02:31:49+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Google DeepMind",
+    "xAI"
+   ],
+   "id": "760cb2cde3",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "7de117bdbc": {
+   "source": "Larry Brown Sports",
+   "source_type": "rss",
+   "title": "Devin Booker gets punished by the NBA over dangerous foul on VJ Edgecombe",
+   "summary": "Devin Booker gets punished by the NBA over dangerous foul on VJ Edgecombe Larry Brown Sports",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdkhOZ3VWOXpxbVd4M1d1YlpGMDhERjczX3pMY2l4U2dKNk91Vkpua0ZCLXY0cFlPTEJQbE5sTkg5YTUtVTgzUnFfdzMzck1jOWZJcV9nMVBEeTh4YXlaUEd6TU9kMGt1XzMtOTVsNUpuSlRzcGpQWDdxQTdza0YwRkxjN3B1bDNFaU1wNElqVHNxTWs5?oc=5",
+   "published": "2027-01-01T01:05:48+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Devin"
+   ],
+   "id": "7de117bdbc",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "e8935eb9c9": {
+   "source": "Yahoo Finance",
+   "source_type": "rss",
+   "title": "Michael Burry Thinks AI’s Biggest Boom Is Already Over — Nvidia Is at the Center of His Warning",
+   "summary": "Michael Burry Thinks AI’s Biggest Boom Is Already Over — Nvidia Is at the Center of His Warning Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMXMwMncyUWEyMlY4UU5ybThxMjloV081NjFBTmpoVk12aFFiSzFPel80OEt4SWJfNVJIR2Q1ZVJBZXpUT2NBWWJVbnN5bjVadkw5THVUcElsaEF6ZmVMU2N6RDJCbWJnVnJjNUNEam5vQUVJTGMteXNlTlJXN2RlLWQ1U3Y0SUxWcG5yX1YwX1VHb08yRnFobEVqRQ?oc=5",
+   "published": "2027-01-01T02:43:16+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "e8935eb9c9",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "9fc238c0b9": {
+   "source": "Livemint",
+   "source_type": "rss",
+   "title": "US markets today: Nvidia, Broadcom to Anthropic – Which AI stocks ended 2026 with biggest gains and losses?",
+   "summary": "US markets today: Nvidia, Broadcom to Anthropic – Which AI stocks ended 2026 with biggest gains and losses? Livemint",
+   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPUXJCNnlUM2FTNEtrTFExNjJiV1FDV016eFpOOGZ5b19aNnFiTDZiejR4X0NNazdQdVdZQjRZdFdZazdNVUJuTGtwVWVRMXN6NnNQNzI3RFNsYmVjRWFhYUlCM3NIaEVLQURKNkJXTUxuMHVZeEtiM1VnUzMydDh2TGFkRWNuMWJCRzlBcDc1YVkzUkhuQ01NbUhwSlY1S3EtYm1fajUtZzBIUlo0SW9ZZDdQVFdwWG40OWxxT3Y0bzA4T2t2WF9LM1JCakxlTnU2aXFkOTg1RnRTMjZ5cy1kNWo0d0JYY1dqVVdtTTBRVHFQOE1zS1NlVU9vdFFoYlhrckHSAYcCQVVfeXFMTzYzV2xxSFUyMG9xQ1U4T05DVnpXeXFaVkg0NkJ2VEU0ZjlFZGdhc1JZcldZS0hkQ1RoSXIzVkNCXzdIQWFEVTV0NVF6dXBKY0MtX0I2STlMak44ZG9qQVgyZGxQWWJxa0stZ2plNnkyX3lRalRNSHRWb05CdDNFdnNjWlVqVTQ3TVdpWWJJTWJrTWFTd0JvUUNSUWtsT0hIU1lQdUNGRkxCbDY4Z0hiMkhOV1VwNFRkdy1ncVd3eHVHbEgwQWhxTUl1dnFhby1rTnFpMlNEVnh5Mkw1R0pRMjJUQTZIb2laNHZqLTM0UlVuVE1MOVBUeWpxRDV0eDlQbk5ESXhubms?oc=5",
+   "published": "2027-01-01T02:37:11+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic",
+    "Broadcom",
+    "NVIDIA"
+   ],
+   "id": "9fc238c0b9",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "b69ff5648c": {
+   "source": "Fello AI",
+   "source_type": "rss",
+   "title": "What Is Grok AI? Free Tier, Grok 4.7 and Prices (2026)",
+   "summary": "What Is Grok AI? Free Tier, Grok 4.7 and Prices (2026) Fello AI",
+   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9JM0ZtUldQRjVRUUI0UzNEdUpSQ1plQ242NE9KaV9JdlBhcjVlX0g0Tl9zWU9uWmo0Qm9FeEstTXdlQlBOaElSNzdZWXQ?oc=5",
+   "published": "2026-12-31T13:32:45+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "xAI"
+   ],
+   "id": "b69ff5648c",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": false
+  },
+  "82293a45c5": {
+   "source": "TIKR.com",
+   "source_type": "rss",
+   "title": "Broadcom Reportedly Agrees to Lend Oracle Up to $15.7 Billion for OpenAI’s Jalapeño Chips. Cerebras Is the Real Loser",
+   "summary": "Broadcom Reportedly Agrees to Lend Oracle Up to $15.7 Billion for OpenAI’s Jalapeño Chips. Cerebras Is the Real Loser TIKR.com",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNVG9mTDdvdzJRRlVJWnlXYUN5cnRNWnpPMlJTeFpHN0hkRGY0ZThJaTA3YXpVV0EtZ24xd3ktVnZscE42UDV4YkZ1U1dUa1lhVXhmYUx5NXdWLXZvNGFhUHNPTk5kTnhOel9OVzRHT1BzMTZ2MnRwQ042dGJYLU9telN3MjZqWUlrUlRlQ2NXLTNHWVFlSEM0Ulc2Q0xQRnFCVTVobDBwdzFMR2w4LWYwVHZwZ19mVVVNZnBJYzZEcnpKQnJKNEVyQkt1ZTF1bTN4dDQyQ0lQdTF2S1I2ZUhCLWxucGdCcnBO?oc=5",
+   "published": "2026-12-31T22:52:30+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Broadcom",
+    "Cerebras",
+    "OpenAI"
+   ],
+   "id": "82293a45c5",
+   "first_seen": "2027-01-01T02:41+00:00",
+   "flagged": true
   }
  },
  "runs": [
-  {
-   "at": "2026-12-27T02:41+00:00",
-   "found": 474,
-   "new": 33,
-   "flagged": 1
-  },
   {
    "at": "2026-12-27T04:41+00:00",
    "found": 460,
@@ -136391,6 +137137,12 @@
    "found": 520,
    "new": 34,
    "flagged": 2
+  },
+  {
+   "at": "2027-01-01T02:41+00:00",
+   "found": 518,
+   "new": 36,
+   "flagged": 3
   }
  ]
 }
