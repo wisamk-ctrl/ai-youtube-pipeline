@@ -9,7 +9,7 @@ Data from YouTube's retention curves for our own episodes, not instructions. Use
 | AI Data Centers Explained: The Gulf's Gigawatt Build-Out | English | 72 | 18:39 | 102% | 66% | 45% | 3:20 | 46% |
 | لماذا أجّلت أنثروبيك نموذجها القادم؟ | Arabic | 126 | 16:48 | 87% | 68% | 48% | 0:27 | 69% |
 | Why Anthropic Is Delaying Its Next AI Model | English | 263 | 17:06 | 89% | 64% | 46% | 0:36 | 60% |
-| Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟ | Arabic | 143 | 23:05 | 95% | 63% | 49% | 4:15 | 35% |
+| Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟ | Arabic | 145 | 23:05 | 95% | 63% | 49% | 4:15 | 35% |
 | What Is Sovereign AI? Why the Gulf Wants Its Own | English | 35 | 21:46 | 84% | 36% | 30% | 4:00 | 22% |
 
 Across the 7 episodes with 30 views or more (medians):
