@@ -1,0 +1,7 @@
+# W53-en: public Sunday 3 January 2027 at 17:00 Gulf, one hour before the Arabic at 18:00 (as W50 to W52).
+release_at: "2027-01-03T13:00:00Z"
+# The English of the title and thumbnail the founder chose for the Arabic (2027-01-01: title 2, option B).
+episode_title_en: "Who Controls the AI Tools You Work With?"
+thumbnail_text_en: "The AI tools you work with: Who controls them?"
+hashtags: ["#AI", "#AIChips", "#Gulf", "#G42", "#Gemini", "#Claude", "#Anthropic", "#AINews", "#DIFC"]
+hashtag_limit: 9
