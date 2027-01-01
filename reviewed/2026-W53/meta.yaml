@@ -1,0 +1,8 @@
+# W53 Arabic: Sunday 3 January 2027 at 18:00 Gulf, the slot of W50 to W52. Uploaded unlisted; public at this time.
+release_at: "2027-01-03T14:00:00Z"
+# Founder 2027-01-01: title 2 and thumbnail option B ("much better"). Picture: our own clip server-power-switch.
+episode_title_ar: "من يتحكّم في أدوات الذكاء الاصطناعي التي تعمل بها؟"
+thumbnail_text_ar: "الأدوات التي تعمل بها: من يتحكّم فيها؟"
+# The story first (the first three show above the title), then the generic tags, as W52.
+hashtags: ["#الذكاء_الاصطناعي", "#رقائق_الذكاء_الاصطناعي", "#الخليج", "#ذكاء_اصطناعي", "#جيميناي", "#كلود", "#السعودية", "#الامارات", "#تكنولوجيا", "#تقنية"]
+hashtag_limit: 10
