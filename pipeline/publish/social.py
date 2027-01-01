@@ -306,6 +306,7 @@ def plan_week(out_dir: Path, cfg: dict[str, Any], queue: list[dict[str, Any]], a
             # TikTok's own cut (post/tiktok_cut.py, founder 2026-12-31); every other platform keeps `file`
             **({"tiktok_file": f"{week}-short-{n:02d}-tiktok.mp4", "tiktok_url": asset_url(f"{week}-short-{n:02d}-tiktok.mp4"),
                 "tiktok_variant": sh.get("tiktok_variant", "D")} if (out_dir / "shorts" / str(sh.get("tiktok") or "-")).is_file() else {}),
+            **({"hook": sh["hook"]} if sh.get("hook") else {}),      # the YouTube title during its test (youtube_title)
             "title": sh.get("title", ""), "due": due.strftime("%Y-%m-%dT%H:%M:%SZ"),
             **({"question": sh["question"]} if sh.get("question") else {}),
             **({"answer": sh["answer"]} if sh.get("answer") else {}),
@@ -1191,6 +1192,19 @@ def gulf_story(e: dict[str, Any], s: dict[str, Any]) -> bool:
     return bool(words and re.search(rf"\b(?:{words})\b", str(e.get("title") or ""), re.I))
 
 
+def story_age(e: dict[str, Any], now: datetime) -> int | None:
+    """Days since a news Short's story day (its id begins with it); None for any other clip."""
+    m = re.match(r"(\d{4}-\d{2}-\d{2})-brk-", str(e.get("id") or ""))
+    return (now.date() - datetime.strptime(m[1], "%Y-%m-%d").date()).days if m else None
+
+
+def youtube_title(e: dict[str, Any], s: dict[str, Any]) -> str:
+    """The Short's title on YouTube: with `title_from_hook` its opening line, the fact people repeat, else its plain one."""
+    yt = (s.get("per_platform") or {}).get("youtube") or {}
+    line = str(e.get("hook") or "").strip().rstrip(".") if yt.get("title_from_hook") else ""
+    return (line or e.get("title") or e["file"])[:90] + " #Shorts"
+
+
 def for_platform(e: dict[str, Any], p: str, s: dict[str, Any]) -> dict[str, Any]:
     """The clip as `p` posts it: with `full_screen`, the full-screen cut made for TikTok in place of the usual file."""
     if ((s.get("per_platform") or {}).get(p) or {}).get("full_screen") and e.get("tiktok_url"):
@@ -1218,6 +1232,9 @@ def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: d
     if (pp.get("gulf_only_lang") and e.get("lang", "en") == pp["gulf_only_lang"] and p not in (e.get("keep_on") or [])
             and f"{now:%Y-%m-%d}" <= str(pp.get("gulf_only_until") or "9999") and not gulf_story(e, s)):
         return "skip", f"{NAMES.get(p, p)} test until {pp.get('gulf_only_until')}: {pp['gulf_only_lang']} only for Gulf stories"
+    age = story_age(e, now)
+    if pp.get("max_age_days") is not None and age is not None and age > int(pp["max_age_days"]):
+        return "skip", f"{NAMES.get(p, p)}: the story is {age} days old, news goes there within {pp['max_age_days']}"
     if pp.get("hour_utc") is not None:
         due = _ts(e["due"])
         slot = due.replace(hour=int(pp["hour_utc"]), minute=0, second=0, microsecond=0)
@@ -1347,7 +1364,7 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
                 mine = for_platform(e, p, s)
                 if mine is not e:
                     r["cut"] = e.get("tiktok_variant", "D")     # so the test's posts can be told apart
-                res = posters[p](mine, local)
+                res = posters[p](mine, fetch(mine) if mine is not e else local)
             except Unconfirmed as exc:
                 r.update(status="unconfirmed", ref=exc.ref or r.get("ref", ""), error=str(exc)[:500], at=stamp)
                 if exc.via:
@@ -1444,7 +1461,7 @@ def youtube_poster(cfg: dict[str, Any]):
     yt = client("youtube")
 
     def post(e: dict[str, Any], local: Path) -> dict[str, Any]:
-        title = (e.get("title") or e["file"])[:90] + " #Shorts"
+        title = youtube_title(e, cfg.get("social", {}))
         body = {"snippet": {"title": title, "description": e["captions"]["youtube"],
                             "tags": cfg["publish"].get("tags_en" if e["lang"] == "en" else "tags", [])[:30],
                             "categoryId": yu.CATEGORY_SCIENCE_TECH, "defaultLanguage": e["lang"],

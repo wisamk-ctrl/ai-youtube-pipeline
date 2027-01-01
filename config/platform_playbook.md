@@ -64,6 +64,10 @@ design (accent, tag, presenter) is under "Every platform" above.
 
 ## YouTube
 
+Test from 1 January 2027 (`docs/research/2027-01-01-youtube-shorts-reach-review.md`, founder "Start YouTube test"): Shorts use the
+full-screen cut, the title is the opening line (fact-checked with the script since then), and news older than 3 days is not uploaded
+(`per_platform.youtube`: `full_screen`, `title_from_hook`, `max_age_days`). Judge on engaged views as a share of starts: 23% before.
+
 Review 2026-12-15: 68 subscribers, 26 long-form watch hours in 12 months, episodes half gone by 33-37 s, 4 in 10 views
 from the US through the Shorts feed. The only platform with a payout, and the pick for paid ads: $150 from
 12 to 25 Jan 2027 (founder 2026-12-15: not over the holidays), UAE/KSA/Qatar/Kuwait, judged on cost per subscriber.
