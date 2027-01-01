@@ -182,6 +182,10 @@ happened, why it matters, what it means for the Gulf; then a closing page with t
 2. Actions → **carousel** → same week, action **post**: renders the PDF from the JSON and posts it, once per week.
 Arabic pages are right to left, in MSA (text on screen), with Arabic hashtags only.
 
+A stand-alone Instagram carousel (founder 2027-01-01, the saves test) has its own folder with only a `carousel.json`: the
+slides written out under `slides`, and the approved `caption` and `first_comment`. Action **render** shows the PDF and checks
+that Instagram answers, without posting; action **instagram** posts it once. First one: `2027-01-04-carousel-gulf-cloud-en`.
+
 ## Facebook Stories and picture posts (founder 2026-12-25)
 Workflow **facebook** (`scripts/facebook.py`), with its own record `data/facebook.json`. Both parts are on since
 2026-12-25.

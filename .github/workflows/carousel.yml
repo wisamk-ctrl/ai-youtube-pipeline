@@ -5,12 +5,12 @@ on:
   workflow_dispatch:
     inputs:
       week:
-        description: "episode week, e.g. 2026-W49-en (English) or 2026-W49 (Arabic)"
+        description: "episode week, e.g. 2026-W49-en (English) or 2026-W49 (Arabic), or a stand-alone carousel's folder"
         required: true
       action:
-        description: "draft, post (LinkedIn) or instagram (the same slides as an Instagram carousel)"
+        description: "draft, render (only shows the slides), post (LinkedIn) or instagram (the slides as an Instagram carousel)"
         type: choice
-        options: [draft, post, instagram]
+        options: [draft, render, post, instagram]
         default: draft
 
 permissions:
