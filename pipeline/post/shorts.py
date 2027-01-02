@@ -215,8 +215,10 @@ padding:.12em .45em .22em;border-radius:.35em;text-shadow:{'none' if (theme or H
 FACE_H = W                         # the presenter's square at the top of the closing card
 def outro_for(breaking: dict | None, cfg: dict) -> Path | None:
     """The closing line this Short speaks, or None. A Short that names its own recording (breaking.yaml `outro`)
-    plays it in any language; the default recording is English and plays on English weeks only."""
+    plays it in any language, and `outro: none` plays nothing; the default recording is English and plays on English weeks only."""
     own = str((breaking or {}).get("outro") or "")
+    if own.lower().rsplit("/", 1)[-1] == "none":   # the Short's own last words stay last (founder 2027-01-02: a prayer)
+        return None
     f = Path(own or OUTRO)
     if not f.is_absolute():
         f = Path(__file__).resolve().parents[2] / f

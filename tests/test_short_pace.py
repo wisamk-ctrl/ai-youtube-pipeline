@@ -22,3 +22,10 @@ def test_other_shorts_keep_the_channel_pace():
     run_pipeline._timing_from_style(cfg, {"tempo": 1.13})
     vf = voicefirst.for_short(cfg)["video"]["voicefirst"]
     assert vf["tempo_en"] == 1.04 and vf["pace_ends"] == 0.9 and cfg["visuals"]["min_shot_seconds"] == 3.0
+
+
+def test_a_short_can_end_on_its_own_last_words():
+    from pipeline.post.shorts import outro_for
+    assert outro_for({"outro": "/repo/none"}, {"language": "en"}) is None      # run_pipeline puts the repo's path before it
+    assert outro_for({"outro": "none"}, {"language": "en"}) is None
+    assert outro_for({}, {"language": "en"}) is not None
