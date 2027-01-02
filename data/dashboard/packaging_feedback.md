@@ -2,7 +2,7 @@
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (19 with views; median 37 views in the first two days)
+## Shorts (20 with views; median 34 views in the first two days)
 
 Drew the most:
 - Anthropic Finds Encryption Flaws (118)
@@ -12,14 +12,15 @@ Drew the most:
 - Anthropic Blocks AI Research (94)
 
 Drew the least:
-- أبوظبي: تطبيق «تم» يضيف GovIQ (17)
 - Singapore Charges Megaspeed (16)
 - Meta AI Chief Says He's Sorry (11)
 - Abu Dhabi's TAMM Gets GovIQ (8)
 - OpenAI Puts App Previews on iPhone (4)
+- Iran threatens Google, Microsoft sites in the Gulf (2)
 
-Names in the title (in 3+ Shorts), by median views against 37 overall:
+Names in the title (in 3+ Shorts), by median views against 34 overall:
 - Anthropic: 94 over 3 Shorts
+- Google: 89 over 3 Shorts
 
 Watched furthest (average share viewed):
 - Meta AI Chief Says He's Sorry (98%)
