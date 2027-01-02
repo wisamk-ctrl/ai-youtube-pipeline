@@ -892,7 +892,7 @@ jobs:
           $newer"
             echo "::warning::A newer render of $WEEK is queued: publish not started ($newer)"; exit 0
           fi
-          gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" --ref main -f phase=publish -f week="$WEEK" -f publish_again="$PUBLISH_AGAIN"
+          gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f phase=publish -f week="$WEEK" -f publish_again="$PUBLISH_AGAIN"
       - name: Chain — rendered → preview and ask the founder to publish
         if: success() && inputs.chain && !inputs.final4k && !inputs.test_run && inputs.phase == 'assemble' && hashFiles(format('reviewed/{0}/breaking.yaml', inputs.week)) == ''
         env:
