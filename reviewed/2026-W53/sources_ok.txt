@@ -7,4 +7,11 @@ Approved by the founder in chat, 1 January 2027, after reading each note in plai
 (56) reworded as a possibility: any software company could have it.
 (80) The National: up to 250,000 attempts; "per day" from its 9 December report.
 (95) reworded as a condition: if your company depends on one model.
-(133) Keep. Reuters exclusive of 23 December 2026, carried by Kitco, Taipei Times and others; the next line says no official decision. Approved by the founder in chat, 1 January 2027.
+Added 2 January 2027: approved by the founder in chat after reading each answer in plain words (numbers from score run 53299666660).
+(114) Keep. The company's own public admission, reported by The Hacker News and Trending Topics (January 2027; read as search summaries): chat titles went to its fraud-check vendor Sift by mistake.
+(115) Keep. Same notice: mobile location in limited cases.
+(116) Keep. Same notice: June 2024 to December 2026, all plans.
+(118) Keep. Spoken as the company's own account: full conversations were not shared, deletion is under way with the vendor.
+(141) Keep. Reuters exclusive of 23 December 2026, carried by Kitco, Taipei Times and others; the next line says no official decision (approved 1 January 2027, renumbered).
+(152) Keep. AWS Health Dashboard statement of 15 September 2026, reported by webhosting.today and others; also in our Gulf data centres episode.
+(153) Keep. Our plain explanation of that statement.
