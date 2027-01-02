@@ -106,8 +106,10 @@
   "url": "https://www.facebook.com/1703038634704809"
  },
  "story:2027-01-01-brk-chatgpt-desktop-code-bug-en#1": {
-  "status": "sending",
+  "status": "posted",
   "attempts": 1,
-  "at": "2027-01-02T05:52:03Z"
+  "at": "2027-01-02T05:52:03Z",
+  "ref": "4709883112664190",
+  "url": "https://www.facebook.com/4709883112664190"
  }
 }
