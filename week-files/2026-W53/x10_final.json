@@ -3,6 +3,26 @@
  "week": "2026-W53",
  "findings": [
   {
+   "area": "sound",
+   "severity": "minor",
+   "problem": "join after chunk 02-face: the voice jumps +4.2 dB from one chunk to the next.",
+   "fix": "Level the two chunks (the master's loudnorm does not even out a jump inside the voice).",
+   "at": 32.57,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "sound",
+   "severity": "minor",
+   "problem": "The music bed sits only 10 dB under the voice (aim about 24 dB): it competes with the words.",
+   "fix": "Lower post.audio.music_db or check the ducking.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
    "area": "picture",
    "severity": "minor",
    "problem": "One background for about 10 s: 2 shots change only what is written on it.",
@@ -85,7 +105,7 @@
   {
    "area": "picture",
    "severity": "minor",
-   "problem": "One background for about 30 s: 3 shots change only what is written on it.",
+   "problem": "One background for about 32 s: 5 shots change only what is written on it.",
    "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
    "at": 352.5,
    "kind": "fix now",
@@ -97,7 +117,7 @@
    "severity": "minor",
    "problem": "One background for about 18 s: 3 shots change only what is written on it.",
    "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
-   "at": 400.0,
+   "at": 402.5,
    "kind": "fix now",
    "gate": false,
    "where": ""
@@ -107,7 +127,7 @@
    "severity": "minor",
    "problem": "One background for about 10 s.",
    "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
-   "at": 427.5,
+   "at": 477.5,
    "kind": "fix now",
    "gate": false,
    "where": ""
@@ -115,9 +135,9 @@
   {
    "area": "picture",
    "severity": "minor",
-   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "problem": "One background for about 30 s: 5 shots change only what is written on it.",
    "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
-   "at": 475.0,
+   "at": 525.0,
    "kind": "fix now",
    "gate": false,
    "where": ""
@@ -125,9 +145,29 @@
   {
    "area": "picture",
    "severity": "minor",
-   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "problem": "One background for about 10 s.",
    "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
-   "at": 650.0,
+   "at": 620.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 42 s: 6 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 655.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 707.5,
    "kind": "fix now",
    "gate": false,
    "where": ""
@@ -145,7 +185,7 @@
   {
    "area": "words",
    "severity": "minor",
-   "problem": "«الافتتاحية» drags: 101 words a minute against the episode's 129 (38 s).",
+   "problem": "«الافتتاحية» drags: 101 words a minute against the episode's 126 (38 s).",
    "fix": "Look for long pauses, a slow chunk or a section that says one thing twice; cut there.",
    "at": 0.0,
    "kind": "fix now",
@@ -158,32 +198,32 @@
    "name": "final_subtitled.mp4",
    "width": 3840,
    "height": 2160,
-   "duration": 697.9,
+   "duration": 837.433333,
    "video": true,
    "audio": true
   },
   "sound": {
    "loudness": {
     "lufs": -14.1,
-    "lra": 2.7,
-    "true_peak": -1.7
+    "lra": 2.6,
+    "true_peak": -1.9
    },
    "dead_air": [],
    "pauses": {
-    "count": 169,
+    "count": 205,
     "median_s": 0.46,
     "longest_s": 0.96
    },
-   "music_bed_db": -12.1
+   "music_bed_db": -9.7
   },
   "picture": {
-   "frames": 279,
+   "frames": 335,
    "every_s": 2.5,
-   "same_background_s": 175.0
+   "same_background_s": 250.0
   },
   "words": {
    "captions_match": 1.0,
-   "heard_match": 0.005,
+   "heard_match": 0.004,
    "pace": [
     {
      "title": "الافتتاحية",
@@ -223,51 +263,58 @@
     {
      "title": "الأمن السيبراني بالإمارات",
      "start": 353.35,
-     "seconds": 52.2,
-     "words": 108,
-     "wpm": 124.2
+     "seconds": 53.9,
+     "words": 112,
+     "wpm": 124.6
     },
     {
      "title": "سبيس إكس وكلود",
-     "start": 405.52,
+     "start": 407.28,
      "seconds": 64.3,
      "words": 151,
      "wpm": 140.9
     },
     {
      "title": "اختبار أنثروبيك",
-     "start": 469.8,
-     "seconds": 53.1,
-     "words": 115,
-     "wpm": 130.0
+     "start": 471.56,
+     "seconds": 85.9,
+     "words": 180,
+     "wpm": 125.7
     },
     {
      "title": "رأي وسام",
-     "start": 522.89,
+     "start": 557.45,
      "seconds": 41.3,
      "words": 89,
      "wpm": 129.4
     },
     {
      "title": "الرادار",
-     "start": 564.16,
+     "start": 598.72,
      "seconds": 57.1,
      "words": 118,
-     "wpm": 124.1
+     "wpm": 123.9
+    },
+    {
+     "title": "شو لو؟",
+     "start": 655.84,
+     "seconds": 97.3,
+     "words": 207,
+     "wpm": 127.7
     },
     {
      "title": "خلاصة الأسبوع",
-     "start": 621.21,
-     "seconds": 51.8,
-     "words": 105,
-     "wpm": 121.6
+     "start": 753.13,
+     "seconds": 49.4,
+     "words": 98,
+     "wpm": 119.1
     },
     {
      "title": "الختام",
-     "start": 673.03,
-     "seconds": 9.9,
-     "words": 21,
-     "wpm": 127.7
+     "start": 802.52,
+     "seconds": 19.9,
+     "words": 40,
+     "wpm": 120.5
     }
    ]
   }

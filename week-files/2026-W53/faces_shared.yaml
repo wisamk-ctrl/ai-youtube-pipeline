@@ -3564,3 +3564,203 @@ dd35be0a03d0fc92cd2f:
   - word: العافية.
     start: 19.56
     end: 20.16
+51c7c47b85c23ec70123:
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-063d6046d36d920f7e84.mp4
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-51c7c47b85c23ec70123.wav
+  duration: 11.928
+  text_sha: 189a4f6e41e62a1f
+  voice_sig: heygen:629e19b7e047
+  week: 2026-W53-en
+  at: '2027-01-02T04:42:31Z'
+0b60a0f74faaf12d880c:
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-e18cd2c79f1ea9d39500.mp4
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-0b60a0f74faaf12d880c.wav
+  duration: 10.273
+  text_sha: ba8b6ee77ff1a328
+  voice_sig: heygen:629e19b7e047
+  week: 2026-W53-en
+  at: '2027-01-02T04:42:31Z'
+05649fbcb7da95c5b675:
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-a07650ed1e5cdd4a2fc2.mp4
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-05649fbcb7da95c5b675.wav
+  duration: 10.83
+  text_sha: ec591fb50c41bfc4
+  voice_sig: heygen:629e19b7e047
+  week: 2026-W53-en
+  at: '2027-01-02T04:42:31Z'
+829e5ad953d9f66bc414:
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-5d1d723baeb118cfdd63.mp4
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-829e5ad953d9f66bc414.wav
+  duration: 7.636
+  text_sha: 06ed513561c328f5
+  voice_sig: heygen:629e19b7e047
+  week: 2026-W53-en
+  at: '2027-01-02T04:42:31Z'
+d08e60318725bf9c2519:
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-d3bb6b9b6b4306bcfa8b.mp4
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-d08e60318725bf9c2519.wav
+  duration: 10.406
+  text_sha: e284eabe5e1de448
+  voice_sig: heygen:629e19b7e047
+  week: 2026-W53-en
+  at: '2027-01-02T04:42:31Z'
+a5de3dd00671e56886e6:
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-93ad68b3876c904bb1b6.mp4
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-a5de3dd00671e56886e6.wav
+  duration: 3.457
+  text_sha: f4c119cb0d1fd673
+  voice_sig: heygen:629e19b7e047
+  week: 2026-W53-en
+  at: '2027-01-02T04:42:31Z'
+142d20aa3c4158de42cf:
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-43d8dcf31547a89ee9b1.mp4
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-142d20aa3c4158de42cf.wav
+  duration: 14.012
+  text_sha: 0b8aa67ee5fb71a8
+  voice_sig: heygen:629e19b7e047
+  week: 2026-W53-en
+  at: '2027-01-02T15:51:19Z'
+bcda6e55a674d33c15a4:
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/face-8d2f72e0fc2ea9ab7ab7.mp4
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-bcda6e55a674d33c15a4.mp3
+  duration: 10.12
+  text_sha: 04d9bdca44c621d8
+  voice_sig: elevenlabs:32e43972178b
+  week: 2026-W53
+  at: '2027-01-02T15:50:40Z'
+  words:
+  - word: والتاريخ
+    start: 0.0
+    end: 0.48
+  - word: اللي
+    start: 0.52
+    end: 0.64
+  - word: رح
+    start: 0.72
+    end: 0.8
+  - word: نضل
+    start: 0.84
+    end: 1.12
+  - word: 'نراقبه:'
+    start: 1.2
+    end: 2.0
+  - word: ستة
+    start: 2.12
+    end: 2.32
+  - word: أبريل
+    start: 2.4
+    end: 2.88
+  - word: '2027.'
+    start: 2.96
+    end: 4.4
+  - word: بهداك
+    start: 4.52
+    end: 4.92
+  - word: اليوم
+    start: 5.04
+    end: 5.48
+  - word: بتخلص
+    start: 5.6
+    end: 6.0
+  - word: الموافقة
+    start: 6.04
+    end: 6.52
+  - word: الأمريكية
+    start: 6.64
+    end: 7.24
+  - word: لجي
+    start: 7.32
+    end: 7.64
+  - word: فورتي
+    start: 7.72
+    end: 8.04
+  - word: تو،
+    start: 8.28
+    end: 8.56
+  - word: إلا
+    start: 8.6
+    end: 8.92
+  - word: إذا
+    start: 9.0
+    end: 9.16
+  - word: تجدّدت.
+    start: 9.28
+    end: 10.2
+bf2d8e294196c6147f89:
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/face-63b4af5325451e9b2d54.mp4
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-bf2d8e294196c6147f89.mp3
+  duration: 11.2
+  text_sha: 59241832802e352a
+  voice_sig: elevenlabs:32e43972178b
+  week: 2026-W53
+  at: '2027-01-02T15:50:40Z'
+  words:
+  - word: '...'
+    start: 0.04
+    end: 0.08
+  - word: وقبل
+    start: 0.2
+    end: 0.52
+  - word: ما
+    start: 0.56
+    end: 0.6
+  - word: 'نودّعكم:'
+    start: 0.68
+    end: 1.56
+  - word: الله
+    start: 1.64
+    end: 1.8
+  - word: يحمي
+    start: 1.88
+    end: 2.12
+  - word: الإمارات
+    start: 2.16
+    end: 2.84
+  - word: والخليج
+    start: 2.96
+    end: 3.56
+  - word: والأردن
+    start: 3.64
+    end: 4.2
+  - word: من
+    start: 4.28
+    end: 4.44
+  - word: هالهجوم
+    start: 4.493
+    end: 4.92
+  - word: الفظيع،
+    start: 5.0
+    end: 5.64
+  - word: ويحمي
+    start: 5.72
+    end: 6.2
+  - word: كل
+    start: 6.36
+    end: 6.52
+  - word: أهلنا
+    start: 6.64
+    end: 6.92
+  - word: فيها.
+    start: 7.0
+    end: 7.4
+  - word: وبندعي
+    start: 7.52
+    end: 8.24
+  - word: إنه
+    start: 8.32
+    end: 8.48
+  - word: يخلص
+    start: 8.56
+    end: 8.92
+  - word: قريب.
+    start: 8.96
+    end: 9.76
+  - word: '...'
+    start: 9.92
+    end: 9.96
+  - word: يعطيكم
+    start: 10.08
+    end: 10.56
+  - word: العافية.
+    start: 10.6
+    end: 11.2

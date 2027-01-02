@@ -3813,8 +3813,8 @@
   video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/face-eb96512f0005aa2b64da.mp4
   video_at: '2027-01-01T18:44:16Z'
 09-voice:
-  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-09-voice-b2e84994.mp3
-  duration: 157.48
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-09-voice-65ac34f7.mp3
+  duration: 162.52
   words:
   - word: وعشان
     start: 0.0
@@ -4550,251 +4550,284 @@
     end: 116.68
   - word: خطوة،
     start: 116.76
-    end: 117.36
+    end: 117.373
   - word: 'الكهربا:'
-    start: 117.4
-    end: 118.173
-  - word: اعرفوا
-    start: 118.227
-    end: 118.6
-  - word: كم
-    start: 118.72
-    end: 118.84
-  - word: ساعة
-    start: 118.92
-    end: 119.16
-  - word: بتكفّيكم
-    start: 119.24
-    end: 119.8
-  - word: البطارية.
-    start: 119.88
-    end: 120.76
-  - word: وإذا
-    start: 120.8
-    end: 121.04
-  - word: عندكم
-    start: 121.08
-    end: 121.44
-  - word: مولّد،
-    start: 121.6
-    end: 122.24
-  - word: جرّبوه
-    start: 122.32
-    end: 122.693
+    start: 117.427
+    end: 118.08
+  - word: جهّزوا
+    start: 118.12
+    end: 118.44
+  - word: مولّد
+    start: 118.52
+    end: 118.96
+  - word: بيشغّل
+    start: 119.0
+    end: 119.44
+  - word: الأشياء
+    start: 119.48
+    end: 119.88
+  - word: الأساسية،
+    start: 119.96
+    end: 120.867
+  - word: واتفقوا
+    start: 120.973
+    end: 121.24
   - word: من
-    start: 122.747
-    end: 122.8
-  - word: هلّأ.
-    start: 122.92
-    end: 123.36
-  - word: تالت
-    start: 123.48
-    end: 123.8
-  - word: خطوة،
+    start: 121.32
+    end: 121.4
+  - word: هلّأ
+    start: 121.48
+    end: 121.96
+  - word: مين
+    start: 122.04
+    end: 122.2
+  - word: بيزوّدكم
+    start: 122.28
+    end: 122.76
+  - word: بالوقود.
+    start: 122.84
+    end: 123.56
+  - word: وإذا
+    start: 123.6
+    end: 123.84
+  - word: عندكم
     start: 123.92
-    end: 124.44
-  - word: 'الإنترنت:'
-    start: 124.52
-    end: 125.4
-  - word: خلّوا
-    start: 125.48
-    end: 125.68
-  - word: عندكم
-    start: 125.72
-    end: 126.12
-  - word: خط
-    start: 126.24
-    end: 126.36
-  - word: تاني،
-    start: 126.44
-    end: 126.92
-  - word: من
-    start: 127.0
-    end: 127.08
-  - word: شركة
-    start: 127.28
-    end: 127.48
-  - word: تانية،
-    start: 127.52
-    end: 127.96
-  - word: وما
-    start: 128.08
-    end: 128.28
-  - word: بيمشي
-    start: 128.36
-    end: 128.68
-  - word: بنفس
-    start: 128.8
-    end: 129.0
-  - word: طريق
-    start: 129.08
-    end: 129.32
-  - word: الأول.
-    start: 129.44
-    end: 130.12
-  - word: رابع
-    start: 130.24
-    end: 130.56
-  - word: خطوة،
-    start: 130.64
-    end: 131.2
-  - word: 'البيانات:'
-    start: 131.28
-    end: 132.08
-  - word: احتفظوا
-    start: 132.16
-    end: 132.56
-  - word: بنسخة
-    start: 132.68
-    end: 133.04
-  - word: تانية،
-    start: 133.12
-    end: 133.6
-  - word: بعيدة
-    start: 133.68
-    end: 134.0
-  - word: عن
-    start: 134.08
-    end: 134.16
-  - word: الأولى.
-    start: 134.24
-    end: 134.8
-  - word: وإذا
-    start: 134.84
-    end: 135.08
-  - word: في
-    start: 135.16
-    end: 135.24
-  - word: قانون
-    start: 135.32
-    end: 135.64
-  - word: بيحدّد
-    start: 135.72
-    end: 136.24
-  - word: وين
-    start: 136.28
-    end: 136.44
-  - word: بتنحفظ،
-    start: 136.52
-    end: 137.32
+    end: 124.24
+  - word: طاقة
+    start: 124.32
+    end: 124.56
+  - word: شمسية،
+    start: 124.6
+    end: 125.28
   - word: اسألوا
-    start: 137.44
-    end: 137.72
-  - word: الجهة
-    start: 137.76
-    end: 137.987
-  - word: المسؤولة
-    start: 138.013
-    end: 138.44
-  - word: عنكم
-    start: 138.52
-    end: 139.0
-  - word: قبل
-    start: 139.08
-    end: 139.24
-  - word: ما
-    start: 139.32
-    end: 139.4
-  - word: تنقلوها.
-    start: 139.48
-    end: 140.28
-  - word: وخامس
-    start: 140.32
-    end: 140.72
+    start: 125.4
+    end: 125.68
+  - word: إذا
+    start: 125.76
+    end: 125.92
+  - word: بتضل
+    start: 126.0
+    end: 126.32
+  - word: شغّالة
+    start: 126.4
+    end: 126.88
+  - word: لمّا
+    start: 126.96
+    end: 127.12
+  - word: تنقطع
+    start: 127.2
+    end: 127.52
+  - word: الكهربا.
+    start: 127.6
+    end: 128.4
+  - word: تالت
+    start: 128.52
+    end: 128.84
   - word: خطوة،
-    start: 140.8
-    end: 141.413
-  - word: الشغل
-    start: 141.467
-    end: 141.76
-  - word: 'اليومي:'
-    start: 141.84
-    end: 142.427
-  - word: اكتبوا
-    start: 142.453
-    end: 142.8
-  - word: كيف
-    start: 142.88
-    end: 143.04
-  - word: بتدفعوا
-    start: 143.12
-    end: 143.52
-  - word: الرواتب
+    start: 128.96
+    end: 129.48
+  - word: 'الإنترنت:'
+    start: 129.56
+    end: 130.44
+  - word: خلّوا
+    start: 130.52
+    end: 130.72
+  - word: عندكم
+    start: 130.76
+    end: 131.16
+  - word: خط
+    start: 131.28
+    end: 131.4
+  - word: تاني،
+    start: 131.48
+    end: 131.96
+  - word: من
+    start: 132.04
+    end: 132.12
+  - word: شركة
+    start: 132.32
+    end: 132.52
+  - word: تانية،
+    start: 132.56
+    end: 133.0
+  - word: وما
+    start: 133.12
+    end: 133.32
+  - word: بيمشي
+    start: 133.4
+    end: 133.72
+  - word: بنفس
+    start: 133.84
+    end: 134.04
+  - word: طريق
+    start: 134.12
+    end: 134.36
+  - word: الأول.
+    start: 134.48
+    end: 135.16
+  - word: رابع
+    start: 135.28
+    end: 135.6
+  - word: خطوة،
+    start: 135.68
+    end: 136.24
+  - word: 'البيانات:'
+    start: 136.32
+    end: 137.12
+  - word: احتفظوا
+    start: 137.2
+    end: 137.6
+  - word: بنسخة
+    start: 137.72
+    end: 138.08
+  - word: تانية،
+    start: 138.16
+    end: 138.64
+  - word: بعيدة
+    start: 138.72
+    end: 139.04
+  - word: عن
+    start: 139.12
+    end: 139.2
+  - word: الأولى.
+    start: 139.28
+    end: 139.84
+  - word: وإذا
+    start: 139.88
+    end: 140.12
+  - word: في
+    start: 140.2
+    end: 140.28
+  - word: قانون
+    start: 140.36
+    end: 140.68
+  - word: بيحدّد
+    start: 140.76
+    end: 141.28
+  - word: وين
+    start: 141.32
+    end: 141.48
+  - word: بتنحفظ،
+    start: 141.56
+    end: 142.36
+  - word: اسألوا
+    start: 142.48
+    end: 142.76
+  - word: الجهة
+    start: 142.8
+    end: 143.027
+  - word: المسؤولة
+    start: 143.053
+    end: 143.48
+  - word: عنكم
     start: 143.56
-    end: 144.2
-  - word: وبتخدموا
-    start: 144.24
-    end: 144.72
-  - word: الزباين
-    start: 144.8
-    end: 145.28
-  - word: ليومين،
-    start: 145.36
-    end: 146.12
-  - word: بدون
-    start: 146.16
-    end: 146.4
-  - word: كمبيوتر.
-    start: 146.48
-    end: 147.36
-  - word: وبعدها،
-    start: 147.4
-    end: 148.24
-  - word: جرّبوا
-    start: 148.28
-    end: 148.573
-  - word: البديل
-    start: 148.627
-    end: 149.08
-  - word: ساعة
-    start: 149.16
-    end: 149.48
-  - word: وحدة،
-    start: 149.72
-    end: 150.0
-  - word: بيوم
-    start: 150.04
-    end: 150.28
-  - word: هادي.
-    start: 150.36
-    end: 151.08
-  - word: والفكرة
-    start: 151.12
-    end: 151.68
-  - word: مش
-    start: 151.84
-    end: 152.0
-  - word: إنّا
-    start: 152.08
-    end: 152.24
-  - word: نخاف.
-    start: 152.28
-    end: 153.04
-  - word: زي
-    start: 153.16
-    end: 153.32
-  - word: طفّاية
-    start: 153.44
-    end: 153.8
-  - word: الحريق
-    start: 153.84
-    end: 154.2
-  - word: 'بالمكتب:'
-    start: 154.24
-    end: 155.0
-  - word: موجودة،
-    start: 155.04
-    end: 155.8
-  - word: وبنتمنّى
-    start: 155.92
-    end: 156.52
+    end: 144.04
+  - word: قبل
+    start: 144.12
+    end: 144.28
   - word: ما
-    start: 156.6
-    end: 156.68
+    start: 144.36
+    end: 144.44
+  - word: تنقلوها.
+    start: 144.52
+    end: 145.32
+  - word: وخامس
+    start: 145.36
+    end: 145.76
+  - word: خطوة،
+    start: 145.84
+    end: 146.453
+  - word: الشغل
+    start: 146.507
+    end: 146.8
+  - word: 'اليومي:'
+    start: 146.88
+    end: 147.467
+  - word: اكتبوا
+    start: 147.493
+    end: 147.84
+  - word: كيف
+    start: 147.92
+    end: 148.08
+  - word: بتدفعوا
+    start: 148.16
+    end: 148.56
+  - word: الرواتب
+    start: 148.6
+    end: 149.24
+  - word: وبتخدموا
+    start: 149.28
+    end: 149.76
+  - word: الزباين
+    start: 149.84
+    end: 150.32
+  - word: ليومين،
+    start: 150.4
+    end: 151.16
+  - word: بدون
+    start: 151.2
+    end: 151.44
+  - word: كمبيوتر.
+    start: 151.52
+    end: 152.4
+  - word: وبعدها،
+    start: 152.44
+    end: 153.28
+  - word: جرّبوا
+    start: 153.32
+    end: 153.613
+  - word: البديل
+    start: 153.667
+    end: 154.12
+  - word: ساعة
+    start: 154.2
+    end: 154.52
+  - word: وحدة،
+    start: 154.76
+    end: 155.04
+  - word: بيوم
+    start: 155.08
+    end: 155.32
+  - word: هادي.
+    start: 155.4
+    end: 156.12
+  - word: والفكرة
+    start: 156.16
+    end: 156.72
+  - word: مش
+    start: 156.88
+    end: 157.04
+  - word: إنّا
+    start: 157.12
+    end: 157.28
+  - word: نخاف.
+    start: 157.32
+    end: 158.08
+  - word: زي
+    start: 158.2
+    end: 158.36
+  - word: طفّاية
+    start: 158.48
+    end: 158.84
+  - word: الحريق
+    start: 158.88
+    end: 159.24
+  - word: 'بالمكتب:'
+    start: 159.28
+    end: 160.04
+  - word: موجودة،
+    start: 160.08
+    end: 160.84
+  - word: وبنتمنّى
+    start: 160.96
+    end: 161.56
+  - word: ما
+    start: 161.64
+    end: 161.72
   - word: نحتاجها.
-    start: 156.72
-    end: 157.56
-  text_sha: 4afd3a026b013516
+    start: 161.76
+    end: 162.6
+  text_sha: bf8c54eaca998967
   voice_sig: elevenlabs:32e43972178b
 10-face:
   audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-10-face-0c2dde5b.mp3
@@ -5048,8 +5081,8 @@
   text_sha: 8655253eb78ce2d4
   voice_sig: elevenlabs:32e43972178b
 12-face:
-  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-12-face-b1696715.mp3
-  duration: 20.16
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-12-face-db83122a.mp3
+  duration: 10.12
   words:
   - word: والتاريخ
     start: 0.0
@@ -5108,76 +5141,150 @@
   - word: تجدّدت.
     start: 9.28
     end: 10.2
-  - word: إذا
-    start: 10.24
-    end: 10.4
-  - word: فادتكم
-    start: 10.52
-    end: 10.88
-  - word: الحلقة،
-    start: 10.96
-    end: 11.6
-  - word: اعملوا
-    start: 11.68
-    end: 12.0
-  - word: لايك،
-    start: 12.08
-    end: 12.56
-  - word: اشتركوا
-    start: 12.64
-    end: 12.96
-  - word: بالقناة،
-    start: 13.04
-    end: 13.6
-  - word: واكتبولنا
-    start: 13.64
-    end: 14.08
-  - word: 'رأيكم:'
-    start: 14.16
-    end: 14.72
-  - word: إذا
-    start: 14.76
-    end: 14.88
-  - word: وقفت
-    start: 15.08
-    end: 15.36
-  - word: خدمة
-    start: 15.52
-    end: 15.68
-  - word: الذكاء
-    start: 15.72
-    end: 16.08
-  - word: الاصطناعي
-    start: 16.12
-    end: 16.68
-  - word: عندكم
-    start: 16.72
-    end: 17.04
-  - word: بكرا،
-    start: 17.12
-    end: 17.6
-  - word: في
-    start: 17.68
-    end: 17.76
-  - word: عندكم
-    start: 17.8
-    end: 18.08
-  - word: بديل؟
-    start: 18.16
-    end: 18.72
-  - word: '...'
-    start: 18.88
-    end: 18.92
-  - word: يعطيكم
-    start: 19.04
-    end: 19.52
-  - word: العافية.
-    start: 19.56
-    end: 20.16
-  text_sha: 00c6644697c9c9e2
+  text_sha: 04d9bdca44c621d8
   voice_sig: elevenlabs:32e43972178b
   motion: Calm, natural delivery to camera. Both hands stay together at waist height
     with small, relaxed movements. No raised hand, no open palm to camera, no finger
     counting, no pointing.
-  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/face-9dc3c72b0c204c142ad7.mp4
-  video_at: '2027-01-01T18:44:16Z'
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/face-8d2f72e0fc2ea9ab7ab7.mp4
+  video_at: '2027-01-02T15:50:40Z'
+13-voice:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-13-voice-2426837e.mp3
+  duration: 8.48
+  words:
+  - word: إذا
+    start: 0.0
+    end: 0.16
+  - word: فادتكم
+    start: 0.28
+    end: 0.64
+  - word: الحلقة،
+    start: 0.72
+    end: 1.36
+  - word: اعملوا
+    start: 1.44
+    end: 1.76
+  - word: لايك،
+    start: 1.84
+    end: 2.32
+  - word: اشتركوا
+    start: 2.4
+    end: 2.72
+  - word: بالقناة،
+    start: 2.8
+    end: 3.36
+  - word: واكتبولنا
+    start: 3.4
+    end: 3.84
+  - word: 'رأيكم:'
+    start: 3.92
+    end: 4.48
+  - word: إذا
+    start: 4.52
+    end: 4.64
+  - word: وقفت
+    start: 4.84
+    end: 5.12
+  - word: خدمة
+    start: 5.28
+    end: 5.44
+  - word: الذكاء
+    start: 5.48
+    end: 5.84
+  - word: الاصطناعي
+    start: 5.88
+    end: 6.44
+  - word: عندكم
+    start: 6.48
+    end: 6.8
+  - word: بكرا،
+    start: 6.88
+    end: 7.36
+  - word: في
+    start: 7.44
+    end: 7.52
+  - word: عندكم
+    start: 7.56
+    end: 7.84
+  - word: بديل؟
+    start: 7.92
+    end: 8.48
+  text_sha: 9d18ed6a6312456f
+  voice_sig: elevenlabs:32e43972178b
+14-face:
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-14-face-4bc930da.mp3
+  duration: 11.2
+  words:
+  - word: '...'
+    start: 0.04
+    end: 0.08
+  - word: وقبل
+    start: 0.2
+    end: 0.52
+  - word: ما
+    start: 0.56
+    end: 0.6
+  - word: 'نودّعكم:'
+    start: 0.68
+    end: 1.56
+  - word: الله
+    start: 1.64
+    end: 1.8
+  - word: يحمي
+    start: 1.88
+    end: 2.12
+  - word: الإمارات
+    start: 2.16
+    end: 2.84
+  - word: والخليج
+    start: 2.96
+    end: 3.56
+  - word: والأردن
+    start: 3.64
+    end: 4.2
+  - word: من
+    start: 4.28
+    end: 4.44
+  - word: هالهجوم
+    start: 4.493
+    end: 4.92
+  - word: الفظيع،
+    start: 5.0
+    end: 5.64
+  - word: ويحمي
+    start: 5.72
+    end: 6.2
+  - word: كل
+    start: 6.36
+    end: 6.52
+  - word: أهلنا
+    start: 6.64
+    end: 6.92
+  - word: فيها.
+    start: 7.0
+    end: 7.4
+  - word: وبندعي
+    start: 7.52
+    end: 8.24
+  - word: إنه
+    start: 8.32
+    end: 8.48
+  - word: يخلص
+    start: 8.56
+    end: 8.92
+  - word: قريب.
+    start: 8.96
+    end: 9.76
+  - word: '...'
+    start: 9.92
+    end: 9.96
+  - word: يعطيكم
+    start: 10.08
+    end: 10.56
+  - word: العافية.
+    start: 10.6
+    end: 11.2
+  text_sha: 59241832802e352a
+  voice_sig: elevenlabs:32e43972178b
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/face-63b4af5325451e9b2d54.mp4
+  video_at: '2027-01-02T15:50:40Z'

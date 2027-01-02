@@ -1,17 +1,18 @@
 ## Shot list
 
-Face on screen **8%** · 100 shots · 10 source · 3 number · 25 title · 43 stock · 2 photo · 0 generated · 0 motion · 0 timeline · 0 map · 2 list · 1 gulfmap · 9 illustration · 0 corner
+Face on screen **7%** · 121 shots · 10 source · 3 number · 38 title · 46 stock · 2 photo · 0 generated · 2 motion · 0 timeline · 0 map · 4 list · 1 gulfmap · 9 illustration · 0 corner
 
 ⚠️ Against the visual standard:
 - 13s list chart at 310s (max 10s)
-- 13s source card at 353s (max 11s still)
-- 11s photo shot at 423s (max 9s; the clip will loop or hold)
-- 11s photo shot at 581s (max 9s; the clip will loop or hold)
-- 20s face stretch at 658s (max 12s)
+- 11s photo shot at 425s (max 9s; the clip will loop or hold)
+- 11s photo shot at 616s (max 9s; the clip will loop or hold)
 - 3 cards in a row from 49s (max 2: put a picture between them)
 - 3 cards in a row from 131s (max 2: put a picture between them)
 - 4 cards in a row from 348s (max 2: put a picture between them)
-- 3 cards in a row from 395s (max 2: put a picture between them)
+- 3 cards in a row from 397s (max 2: put a picture between them)
+- 4 cards in a row from 520s (max 2: put a picture between them)
+- 6 cards in a row from 651s (max 2: put a picture between them)
+- stock search «risk assessment checklist on a clipboard, audit» used 2 times
 - 20 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
@@ -64,59 +65,80 @@ Face on screen **8%** · 100 shots · 10 source · 3 number · 25 title · 43 st
 | 4:34–4:40 | title | رأي وسام |
 | 4:40–4:48 | stock | worn steel lock on a mesh cage door, soft server hall behind it |
 | 4:48–4:53 | title | الخبر 4 من 7: السعودية و«الذكاء الاصطناعي أولاً» |
-| 4:53–5:02 | source | Arab News: Saudi Arabia issues ‘AI First’ policy to boost productivity, improve services |
-| 5:02–5:09 | illustration | a miniature limestone civic building with a row of doors along its front, one brass door standing open with a soft glow while the others stay closed |
+| 4:53–5:03 | source | Arab News: Saudi Arabia issues ‘AI First’ policy to boost productivity, improve services |
+| 5:03–5:09 | illustration | a miniature limestone civic building with a row of doors along its front, one brass door standing open with a soft glow while the others stay closed |
 | 5:09–5:22 | list | ثلاثة شروط / مناسب / قابل للتنفيذ / فائدته تُقاس |
 | 5:22–5:25 | title | شو يعني؟ |
 | 5:25–5:33 | stock | room where startup founders pitch to a panel |
 | 5:33–5:40 | stock | concrete vault blast door opens onto caged server racks |
 | 5:40–5:48 | stock | archived patient files on shelves in a records room |
 | 5:48–5:53 | title | الخبر 5 من 7: الإمارات ترفع درجة الجاهزية السيبرانية |
-| 5:53–6:06 | source | The National: From deepfakes to rogue AI agents: Businesses in UAE face new era of cyber threats in 2027 |
-| 6:06–6:17 | number | 250,000 / محاولة في اليوم كحد أعلى، وليست اختراقات |
-| 6:17–6:20 | title | شو يعني؟ |
-| 6:20–6:28 | stock | confidential document folders in a filing cabinet drawer |
-| 6:28–6:35 | stock | confidential document folders in a filing cabinet drawer |
-| 6:35–6:40 | title | أي ملفات بتقدر أدواتنا تفتحها؟ |
-| 6:40–6:47 | title | الخبر 6 من 7: خلاف Anthropic وسبيس إكس على Claude |
-| 6:47–6:56 | source | Bloomberg.com: SpaceX and Tesla Lose Anthropic Access After Covertly Lifting Models: NYT |
-| 6:56–7:03 | illustration | a brass gate on a track sliding shut across a narrow channel between two limestone buildings, a line of small sealed boxes waiting before it |
-| 7:03–7:14 | photo | Elon Musk / إيلون ماسك، صاحب سبيس إكس |
-| 7:14–7:17 | title | شو يعني؟ |
-| 7:17–7:25 | stock | empty conference room with a city view, long table and chairs |
-| 7:25–7:33 | stock | empty conference room with a city view, long table and chairs |
-| 7:33–7:36 | title | رأي وسام |
-| 7:36–7:44 | stock | blue-hour Gulf office, blue task tiles leave screen, gold arrives |
-| 7:44–7:50 | title | الخبر 7 من 7: Anthropic توقف اختباراً على أجهزة المستخدمين |
-| 7:50–7:56 | stock | sending a customer file from an office laptop |
-| 7:56–8:02 | stock | sending a customer file from an office laptop |
-| 8:02–8:11 | number | أقل من 10% / من الحسابات المجانية والفردية المدفوعة، حسب Anthropic |
-| 8:11–8:19 | stock | hard drive pulled half out of a storage server full of drives |
-| 8:19–8:25 | source | Axios: Claude users are canceling in fury over Anthropic's hidden tracking tool |
-| 8:25–8:28 | title | شو يعني؟ |
-| 8:28–8:32 | illustration | an open laptop with a blank softly glowing screen on a tidy office desk, a personal brass house key ring lying on its keyboard, rows of empty office desks behind |
-| 8:32–8:37 | illustration | an open laptop with a blank softly glowing screen on a tidy office desk, a personal brass house key ring lying on its keyboard, rows of empty office desks behind |
-| 8:37–8:48 | face |  |
-| 8:48–8:54 | stock | sealed steel vault cabinet beside a lit glass server cabinet |
-| 8:54–9:01 | stock | sealed steel vault cabinet beside a lit glass server cabinet |
-| 9:01–9:10 | face |  |
-| 9:10–9:19 | stock | engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk |
-| 9:19–9:23 | title | الرادار |
-| 9:23–9:30 | stock | text appearing line by line on a dark screen, blinking cursor |
-| 9:30–9:37 | source | وكالة الأنباء السعودية: CST Issues AI Services and Models Response Time Performance in Saudi Arabia 2026 Report |
-| 9:37–9:41 | stock | macro across phone glass, chat text, black gold pen |
-| 9:41–9:52 | photo | Donald Trump / دونالد ترامب، الرئيس الأمريكي |
-| 9:52–9:58 | source | Dawn: Trump will not sign China AI chip bill but will let it become law |
-| 9:58–10:02 | stock | cased gold chips at control gate, cyan lanes open, orange lane shuttered |
-| 10:02–10:09 | source | Business Recorder: China weighs broader rare earth export curbs in showdown over US chip bill, sources say |
-| 10:09–10:16 | stock | electronics assembly line in a factory, machine head placing components |
-| 10:16–10:23 | face |  |
-| 10:23–10:28 | stock | drone fly-in over desert data halls, rooftop fans and rising vapour |
-| 10:28–10:34 | stock | drone fly-in over desert data halls, rooftop fans and rising vapour |
-| 10:34–10:40 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
-| 10:40–10:46 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
-| 10:46–10:52 | stock | data centre security door with access control |
-| 10:52–10:57 | stock | data centre security door with access control |
-| 10:57–11:17 | face |  |
+| 5:53–6:04 | source | The National: From deepfakes to rogue AI agents: Businesses in UAE face new era of cyber threats in 2027 |
+| 6:04–6:08 | motion | house animation |
+| 6:08–6:19 | number | 250,000 / محاولة في اليوم كحد أعلى، وليست اختراقات |
+| 6:19–6:22 | title | شو يعني؟ |
+| 6:22–6:29 | stock | confidential document folders in a filing cabinet drawer |
+| 6:29–6:37 | stock | confidential document folders in a filing cabinet drawer |
+| 6:37–6:42 | title | أي ملفات بتقدر أدواتنا تفتحها؟ |
+| 6:42–6:50 | title | الخبر 6 من 7: خلاف Anthropic وسبيس إكس على Claude |
+| 6:50–6:57 | source | Bloomberg.com: SpaceX and Tesla Lose Anthropic Access After Covertly Lifting Models: NYT |
+| 6:57–7:05 | illustration | a brass gate on a track sliding shut across a narrow channel between two limestone buildings, a line of small sealed boxes waiting before it |
+| 7:05–7:15 | photo | Elon Musk / إيلون ماسك، صاحب سبيس إكس |
+| 7:15–7:18 | title | شو يعني؟ |
+| 7:18–7:26 | stock | empty conference room with a city view, long table and chairs |
+| 7:26–7:35 | stock | empty conference room with a city view, long table and chairs |
+| 7:35–7:38 | title | رأي وسام |
+| 7:38–7:46 | stock | blue-hour Gulf office, blue task tiles leave screen, gold arrives |
+| 7:46–7:51 | title | الخبر 7 من 7: Anthropic توقف اختباراً على أجهزة المستخدمين |
+| 7:51–7:58 | stock | sending a customer file from an office laptop |
+| 7:58–8:04 | stock | sending a customer file from an office laptop |
+| 8:04–8:12 | number | أقل من 10% / من الحسابات المجانية والفردية المدفوعة، حسب Anthropic |
+| 8:12–8:21 | stock | hard drive pulled half out of a storage server full of drives |
+| 8:21–8:27 | source | Axios: Claude users are canceling in fury over Anthropic's hidden tracking tool |
+| 8:27–8:30 | title | شو يعني؟ |
+| 8:30–8:34 | illustration | an open laptop with a blank softly glowing screen on a tidy office desk, a personal brass house key ring lying on its keyboard, rows of empty office desks behind |
+| 8:34–8:39 | illustration | an open laptop with a blank softly glowing screen on a tidy office desk, a personal brass house key ring lying on its keyboard, rows of empty office desks behind |
+| 8:39–8:50 | title | موضوع ثانٍ: عناوين محادثات وصلت لشركة خارجية |
+| 8:50–8:53 | motion | house animation |
+| 8:53–9:00 | title | أكثر من سنتين، وعلى كل أنواع الاشتراكات |
+| 9:00–9:06 | title | الشركة: المحادثات نفسها لم تُرسل |
+| 9:06–9:12 | title | العنوان وحده يكشف الكثير |
+| 9:12–9:22 | face |  |
+| 9:22–9:29 | stock | sealed steel vault cabinet beside a lit glass server cabinet |
+| 9:29–9:35 | stock | sealed steel vault cabinet beside a lit glass server cabinet |
+| 9:35–9:45 | face |  |
+| 9:45–9:53 | stock | engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk |
+| 9:53–9:57 | title | الرادار |
+| 9:57–10:05 | stock | text appearing line by line on a dark screen, blinking cursor |
+| 10:05–10:12 | source | وكالة الأنباء السعودية: CST Issues AI Services and Models Response Time Performance in Saudi Arabia 2026 Report |
+| 10:12–10:15 | stock | macro across phone glass, chat text, black gold pen |
+| 10:15–10:27 | photo | Donald Trump / دونالد ترامب، الرئيس الأمريكي |
+| 10:27–10:32 | source | Dawn: Trump will not sign China AI chip bill but will let it become law |
+| 10:32–10:37 | stock | cased gold chips at control gate, cyan lanes open, orange lane shuttered |
+| 10:37–10:44 | source | Business Recorder: China weighs broader rare earth export curbs in showdown over US chip bill, sources say |
+| 10:44–10:50 | stock | electronics assembly line in a factory, machine head placing components |
+| 10:50–10:56 | title | ماذا لو توقّفت الخدمات؟ |
+| 10:56–11:05 | title | هذا سؤال «ماذا لو»، وليس توقّعاً |
+| 11:05–11:13 | list | ماذا لو توقّف واحد منها؟ / الكهرباء / الإنترنت / الخدمات السحابية |
+| 11:13–11:24 | title | بيان AWS، أيلول 2026 |
+| 11:24–11:30 | title | النسخة الثانية هي الفرق |
+| 11:30–11:36 | list | خمس خطوات / الناس / الكهرباء / الإنترنت / البيانات / العمل اليومي |
+| 11:36–11:41 | stock | customer service headset on a call centre desk |
+| 11:41–11:48 | title | الكهرباء: مولّد للأساسيات، ومورّد للوقود |
+| 11:48–11:53 | title | الطاقة الشمسية: هل تعمل عند انقطاع الكهرباء؟ |
+| 11:53–12:00 | stock | network cables plugged into a server rack |
+| 12:00–12:10 | title | نسخة ثانية، بعيدة عن الأولى |
+| 12:10–12:17 | stock | risk assessment checklist on a clipboard, audit |
+| 12:17–12:28 | title | جرّبوا البديل ساعة واحدة |
+| 12:28–12:35 | face |  |
+| 12:35–12:40 | stock | drone fly-in over desert data halls, rooftop fans and rising vapour |
+| 12:40–12:46 | stock | drone fly-in over desert data halls, rooftop fans and rising vapour |
+| 12:46–12:52 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
+| 12:52–12:58 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
+| 12:58–13:02 | stock | data centre security door with access control |
+| 13:02–13:07 | stock | data centre security door with access control |
+| 13:07–13:17 | face |  |
+| 13:17–13:26 | title | إذا توقّفت خدمة الذكاء الاصطناعي غداً، هل لديك بديل؟ |
+| 13:26–13:37 | face |  |
 
 </details>

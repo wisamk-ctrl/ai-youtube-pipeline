@@ -33,3 +33,17 @@ eb96512f0005aa2b64da:
   seconds: 20.16
   size: 2k
   audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-12-face-b1696715.mp3
+63b4af5325451e9b2d54:
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/face-63b4af5325451e9b2d54.mp4
+  at: '2027-01-02T15:50:40Z'
+  text_sha: 59241832802e352a
+  seconds: 11.2
+  size: 2k
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-14-face-4bc930da.mp3
+8d2f72e0fc2ea9ab7ab7:
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/face-8d2f72e0fc2ea9ab7ab7.mp4
+  at: '2027-01-02T15:50:40Z'
+  text_sha: 04d9bdca44c621d8
+  seconds: 10.12
+  size: 2k
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-12-face-db83122a.mp3

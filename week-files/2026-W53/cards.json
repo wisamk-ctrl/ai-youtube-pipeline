@@ -52,77 +52,84 @@
     "kind": "topic",
     "text": "الأمن السيبراني بالإمارات",
     "at": 348.75,
-    "seconds": 51.36999999999996,
+    "seconds": 53.12999999999995,
     "png": "topic_05.png"
   },
   {
     "kind": "topic",
     "text": "سبيس إكس وكلود",
-    "at": 400.92,
+    "at": 402.68,
     "seconds": 63.48000000000003,
     "png": "topic_06.png"
   },
   {
     "kind": "topic",
     "text": "اختبار أنثروبيك",
-    "at": 465.2,
-    "seconds": 52.28999999999998,
+    "at": 466.96,
+    "seconds": 85.09000000000005,
     "png": "topic_07.png"
   },
   {
     "kind": "topic",
     "text": "رأي وسام",
-    "at": 518.29,
+    "at": 552.85,
     "seconds": 40.469999999999985,
     "png": "topic_08.png"
   },
   {
     "kind": "onscreen",
     "text": "رأي وسام",
-    "at": 521.05,
+    "at": 555.61,
     "seconds": 6.0,
     "png": "card_03_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "الرادار",
-    "at": 559.56,
-    "seconds": 56.25000000000007,
+    "at": 594.12,
+    "seconds": 56.32000000000001,
     "png": "topic_09.png"
   },
   {
     "kind": "topic",
-    "text": "خلاصة الأسبوع",
-    "at": 616.61,
-    "seconds": 51.01999999999994,
+    "text": "شو لو؟",
+    "at": 651.24,
+    "seconds": 96.48999999999997,
     "png": "topic_10.png"
+  },
+  {
+    "kind": "topic",
+    "text": "خلاصة الأسبوع",
+    "at": 748.53,
+    "seconds": 48.58999999999999,
+    "png": "topic_11.png"
   },
   {
     "kind": "onscreen",
     "text": "مين بيتحكّم فيها؟",
-    "at": 623.58,
+    "at": 755.5,
     "seconds": 6.0,
     "png": "card_05_onscreen.png"
   },
   {
     "kind": "onscreen",
     "text": "شو الإثبات؟",
-    "at": 634.18,
+    "at": 766.1,
     "seconds": 6.0,
     "png": "card_06_onscreen.png"
   },
   {
     "kind": "onscreen",
     "text": "مين شايف بياناتك؟",
-    "at": 646.22,
+    "at": 778.14,
     "seconds": 6.0,
     "png": "card_07_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "الختام",
-    "at": 668.43,
-    "seconds": 9.122000000000025,
-    "png": "topic_11.png"
+    "at": 797.92,
+    "seconds": 19.130000000000063,
+    "png": "topic_12.png"
   }
 ]

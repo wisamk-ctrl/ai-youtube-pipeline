@@ -1,31 +1,32 @@
 {
-  "face_share": 0.085,
-  "shots": 100,
+  "face_share": 0.072,
+  "shots": 121,
   "kinds": {
     "source": 10,
     "number": 3,
-    "title": 25,
-    "stock": 43,
+    "title": 38,
+    "stock": 46,
     "photo": 2,
     "generated": 0,
-    "motion": 0,
+    "motion": 2,
     "timeline": 0,
     "map": 0,
-    "list": 2,
+    "list": 4,
     "gulfmap": 1,
     "illustration": 9
   },
   "corner": 0,
   "warnings": [
     "13s list chart at 310s (max 10s)",
-    "13s source card at 353s (max 11s still)",
-    "11s photo shot at 423s (max 9s; the clip will loop or hold)",
-    "11s photo shot at 581s (max 9s; the clip will loop or hold)",
-    "20s face stretch at 658s (max 12s)",
+    "11s photo shot at 425s (max 9s; the clip will loop or hold)",
+    "11s photo shot at 616s (max 9s; the clip will loop or hold)",
     "3 cards in a row from 49s (max 2: put a picture between them)",
     "3 cards in a row from 131s (max 2: put a picture between them)",
     "4 cards in a row from 348s (max 2: put a picture between them)",
-    "3 cards in a row from 395s (max 2: put a picture between them)",
+    "3 cards in a row from 397s (max 2: put a picture between them)",
+    "4 cards in a row from 520s (max 2: put a picture between them)",
+    "6 cards in a row from 651s (max 2: put a picture between them)",
+    "stock search «risk assessment checklist on a clipboard, audit» used 2 times",
     "20 digital shots in a row before a real one (aim for no more than 2)"
   ]
 }
