@@ -3540,7 +3540,7 @@
           "video_id": "2323490178597845",
           "url": "https://www.facebook.com/reel/2323490178597845"
         },
-        "note": "waits: facebook posted 2026-12-31-brk-oracle-openai-jalapeno-chips-en#1 at Sat 16:26 UTC; 10 h apart"
+        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
       },
       "tiktok": {
         "status": "queued",
@@ -3549,7 +3549,7 @@
           "buffer_id": "6b2e996f73b72b98a4be0302",
           "url": "https://tiktok.com/@aithisweek/video/7723279104719506696"
         },
-        "note": "waits: tiktok posted 2026-12-29-brk-indian-bank-cyber-incidents-ar#1 at Sat 17:26 UTC; 3 h apart"
+        "note": "waits: tiktok posts between 13:00 and 19:00 UTC"
       },
       "linkedin": {
         "status": "posted",
@@ -5233,7 +5233,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posted 2026-12-31-brk-oracle-openai-jalapeno-chips-en#1 at Sat 16:26 UTC; 10 h apart"
+        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
       },
       "tiktok": {
         "status": "posted",
@@ -5293,7 +5293,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posted 2026-12-31-brk-oracle-openai-jalapeno-chips-en#1 at Sat 16:26 UTC; 10 h apart"
+        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
       },
       "tiktok": {
         "status": "posted",
@@ -5353,11 +5353,11 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posted 2026-12-31-brk-oracle-openai-jalapeno-chips-en#1 at Sat 16:26 UTC; 10 h apart"
+        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok posted 2026-12-29-brk-indian-bank-cyber-incidents-ar#1 at Sat 17:26 UTC; 3 h apart"
+        "note": "waits: tiktok posts between 13:00 and 19:00 UTC"
       },
       "linkedin": {
         "status": "queued"
@@ -6470,7 +6470,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: Facebook leads with ar: waits for that version until Sun 02:57 UTC"
+        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
       },
       "tiktok": {
         "status": "queued",
@@ -6519,7 +6519,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: Facebook leads with ar: waits for that version until Sun 06:55 UTC"
+        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
       },
       "tiktok": {
         "status": "queued",
