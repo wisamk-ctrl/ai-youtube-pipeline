@@ -6,144 +6,146 @@ Advisory: the presenter decides what changes. Nothing here edits the script.
 
 ## Where the Council Agrees
 
-**1. Story 5 has a logic gap.** Almost every reviewer flagged this, including both outside models. The news is about external attack attempts: *«هدول محاولات، يعني حدا عم يدقّ عالباب، مش حدا دخل»*. The takeaway then jumps to internal permissions: *«أداة الذكاء الاصطناعي اللي الشركة جابتها… ممكن تفتح ملفات ما المفروض تشوفها»*. Nothing in the council's statement mentions AI tools. Viewers will ask what the connection is.
+**1. Story 7 confuses two incidents.** Nearly every advisor and both outside reviews flagged this. The device-data test ran on "أقل من عشرة بالمية من الحسابات الفردية... ومش على حسابات الشركات". The conversation-title leak lasted "أكتر من سنتين، وعلى كل أنواع الاشتراكات". The only thing separating them is "وبعدها طلع إشي جديد". A viewer who misses that line hears a contradiction.
 
-**2. The Story 2 back-reference confuses first-time viewers.** *«وحلقتنا يوم الخميس ما ذكرته، فهاد الخبر تكملة إلها»* assumes viewers saw an earlier episode. It adds nothing to the news.
+**2. References to earlier episodes lose viewers.** Two lines assume the viewer saw a previous episode:
+- "وحلقتنا يوم الخميس ما ذكرته، فهاد الخبر تكملة إلها"
+- "قانون الشرائح اللي حكينا عنه الأسبوع الماضي"
 
-**3. Story 1's stakes are muddy.** The hook says *«بتنتهي لحالها بستة أبريل»* flatly. Later the body says *«ما حدا بيقدر يقول من هلّأ إنه في خدمة رح توقف»* and *«ما في إشي بيتغيّر عليك اليوم»*. Each line is accurate on its own, but the viewer is never told plainly what expires: the authorisation to receive chips. Existing chips and other licensing routes are a separate question.
+The first adds nothing and can be cut. The second needs one clause saying what the law is. The Radar already describes the law a line later, so move that description up.
 
-**4. The Radar relies on last week's episode.** *«قانون الشرائح اللي حكينا عنه الأسبوع الماضي»* is undefined for new viewers.
+**3. The AWS claim has no source card.** Every other factual claim gets a `[Visual: source …]`. This one only gets a title card: "بيان AWS، أيلول 2026". It is also the most alarming fact in the episode. There is a second problem. AWS said it "ما بتقدر ترجّع" the data. "بياناته راحت" is your paraphrase, and it is stronger than the quote. Attribute the fact and soften the inference.
 
-**5. The close works.** The hook's question returns in *«بنرجع لسؤالنا بالبداية»*, and the three-part recap (مين بيتحكّم / شو الإثبات / مين شايف بياناتك) holds the episode together.
+**4. "شو لو؟" arrives with no bridge.** After the Anthropic opinion, "الفقرة الجاي مش خبر، ومش توقّع" feels like a new episode starting.
+
+**5. The opening-to-recap callback works.** "الأدوات اللي شغلك معتمد عليها..." returning as "بنرجع لسؤالنا بالبداية" is the episode's spine. Keep it.
 
 ## Where the Council Clashes
 
-**Story order.**
-- *For reordering:* The First Principles Thinker, the Executor and the OpenAI reviewer want the stories grouped by the recap's three themes.
-- *Against:* DeepSeek says the order works, and the peer reviews point out that the recap already does the regrouping.
-- **My ruling:** Don't restructure. The recap does the thematic work, and stories 6 and 7 are joined cleanly by *«ولسّا مع كلود»*. A full reorder costs more than it returns. Fix the links inside each story instead.
+**Whether G42 should lead.**
+- **The case for moving it:** The First Principles Thinker and the Contrarian want G42 moved later, because the script itself says "ما في إشي بيتغيّر عليك اليوم" for most viewers.
+- **The case for keeping it:** The Expansionist and several peer reviewers note that the hook, the on-screen date and the recap are all built around 6 April.
+- **My ruling: keep G42 first.** The "ما في إشي بيتغيّر عليك اليوم" line is honest scoping, not self-sabotage. It tells viewers who should care. The real problem is a tone gap: the hook sounds like a cliff and the body sounds like a shrug. Fix that gap, not the order.
 
-**The "duplicated opinion" on Story 7.** The Contrarian and the Executor say the standalone «رأي وسام» repeats Story 7. **It doesn't.** Story 7's «شو يعني» is about personal versus company accounts. The opinion section is about disclosure: *«في فرق بين إنك تخبّي كيف بتفحص، وإنك تخبّي إنك بتفحص أصلاً»*. That is Story 7's only opinion, not a second one. Keep it.
+**How much to reorder the rest.**
+- The Executor wants Story 5 moved next to Story 3.
+- The First Principles Thinker wants the stories regrouped by "control" versus "visibility".
+- The OpenAI review wants the Radar moved ahead of "شو لو؟".
+- **My ruling:** Only the Radar move is worth the disruption. It gives a clean arc of news, then practical steps, then recap. It also puts the chip-tracking law closer to Story 1, which the Expansionist rightly says it connects to.
 
-**«يعني بيكفي واشنطن تسكت، عشان تنتهي».** The Executor wants it cut as repetition, and the Contrarian calls it editorialising. **It's an accurate plain-language gloss** of "expires unless BIS announces otherwise," and it is the clearest sentence in the story for a non-specialist. Keep it.
+**Whether Story 7's "شو يعني" contradicts itself.**
+- The Contrarian and the Executor say the personal-account line contradicts "ومش على حسابات الشركات".
+- It doesn't. For the first test, personal accounts were in scope and company accounts weren't. So "الحساب اللي الموظف بيشتغل عليه بيفرق" is correct for that test. Peer Review 4 caught this.
+- The real flaw is different. The takeaway sits *after* the title leak, and that leak hit all subscription types. Once you include the second incident, using a company account is not protection, and the advice no longer holds.
 
-**Story 7's hypothetical.** The First Principles Thinker says *«كان ممكن يكون جوّا هاد الاختبار»* undercuts the statement that company accounts weren't affected. **It's actually consistent:** the test ran on individual accounts, so a personal account on a work laptop is exactly the exposure. The Executor's fix is still right, though. The closing line *«يعني الحساب اللي الموظف بيشتغل عليه بيفرق»* is vague. Say it outright: the personal account was in scope and the company account wasn't.
+**Recap point 1, "واللي عنده بديل، بينام مرتاح أكتر".** The Executor calls it new and unsupported. I disagree. It pays off Story 6's "فشو البديل؟", the whole "شو لو؟" segment and the closing question. Keep it.
 
-**The Expansionist's additions.** Reject the *"the Gulf writes the rules while Washington holds the switch"* thesis. So does every peer review, because it's editorialising the sources don't carry. Also reject the extra HUMAIN line and the Gulf-cloud-providers angle for Gemini unless you have a source. Tying the subscribe ask to the April date is harmless and optional.
+**The AWS line in the cold open.** The Expansionist proposed this. Every peer reviewer rejected it because it would put an unsourced claim in the most prominent slot. I agree with the reviewers.
 
 ## Blind Spots the Council Caught
 
-**1. Story 3 implies Google was negligent, and nothing establishes that.** The OpenAI reviewer caught this in the recap, *«بيئة اختبار منسية»*, but it runs through the body too:
-- *«بتحمي النظام الأساسي منيح، وبتنسى النسخة اللي بتجرّب عليها»*
-- the on-screen title *«نسخة التجربة هي الباب المنسي»*
-- *«ترك باب المطبخ مفتوح»*
+**The recap overstates Story 3.** The OpenAI review raised this and every peer review endorsed it. Under "مين شايف بياناتك؟", the recap lists "بيئة اختبار دخل عليها حدا غريب". Google said the attacker took model code, with "ما في دليل إنه وصل لبيانات الزباين أو المستخدمين". The body is careful, but the recap undoes that care.
 
-The only established fact is *«استغلّ ثغرة إلها علاقة بحساب موظف»*. This is the most serious accuracy issue in the script.
+**Story 5 makes a leap.** The OpenAI review and the Outsider flagged this. The Council's request was about external attacks and reporting them. "الجاهزية مش بس للهجمات من برّا، كمان للي جوّا الشركة... أداة الذكاء الاصطناعي... ممكن تفتح ملفات" is your own extension, but it is voiced as if it follows from the government warning. Label it as your advice.
 
-**2. The Radar's back-reference is half-solved already.** The law is explained right after Trump: *«القانون بيشدّد على تصدير الشرائح، وبيطلب متابعة الشريحة»*. Move that explanation *before* the Trump line and the back-reference stops mattering.
+**Leftover jargon and loose references.** The Outsider flagged three:
+- "ما بتسكّر باقي طرق الترخيص" is hard to parse when spoken. Something like "وفي طرق تانية للترخيص لسّا مفتوحة" would land better.
+- "المبادئ الخمسة بالسياسة" refers to principles that were never introduced. Say "من مبادئ السياسة" instead.
+- "أمريكا سمحت لشركتين" sounds like a new approval, but what follows describes an existing list with an expiry clause. Add one line saying what is new this week. Use only what your source says.
 
-**3. The Story 5 fix affects the recap.** The recap's third point lists *«أداة بتفتح ملفات زيادة»*. If you cut the AI-tools pivot from Story 5, change the recap too.
+**The spoken hook has no year.** Several reviewers noticed that "بستة أبريل" appears without a year. It appears on screen, and you say "2027" in the recap. Say it in the hook too.
 
-**4. The closing drops Core42.** The body says the approval covers both companies. The close says *«بتخلص الموافقة الأمريكية لجي فورتي تو»*. It's a small accuracy point.
+**The SpaceX opinion repeats itself.** The OpenAI review is right: the "رأي وسام" block restates "فشو البديل؟". It is the easiest cut if you need time.
 
-**5. The Gemini reassurance is misplaced.** *«إذا شركتك بتستخدم جيميناي، غوغل بتقول إنه خدماتها شغّالة عادي»* interrupts the general lesson. It belongs next to Google's other statements.
+**Two peer-review claims don't hold up.**
+- The Trump and Reuters lines do have source cards (`46701037f5` and `2da1177aea`).
+- The Musk story already flags "ناس ما انذكرت أساميهم".
 
-**6. Some peer-review "catches" don't hold up. Ignore them:**
-- *533 ms vs "نص ثانية تقريباً":* these are consistent.
-- *Axios "lacks attribution":* the script names Axios.
-- *Dialect concerns:* the Levantine register is consistent.
-
-Thursday versus "الأسبوع الماضي" is only a problem if the show is strictly weekly. You know your schedule.
-
-**7. Length.** Seven stories plus the Radar and a standalone opinion section is a lot for one spoken episode. Nobody weighed this properly. It's your call, but the fixes below are cuts or swaps, not additions.
+Don't spend time on either.
 
 ## The Recommendation
 
-Keep the structure. Make targeted repairs:
+Keep the structure and the G42 lead. Make targeted accuracy and clarity fixes, in this order:
 
-1. **Story 5:** rebuild the takeaway around what the council actually asked for, which is reporting without delay. For example:
-   > *«المجلس طلب من الكل يبلّغوا عن أي محاولة بدون تأخير. فالسؤال: إذا صار إشي بكرا، مين عنّا بيبلّغ، ولمين؟»*
+1. **Story 7:** Separate the two incidents explicitly. Rewrite the takeaway so it accounts for the title leak.
+2. **The recap:** Move the Gemini test environment out of the "مين شايف بياناتك" list, or reword it as "حدا دخل على نظام"*, not* "شاف بياناتك".
+3. **The AWS claim:** Add a source card. Change "بياناته راحت" to something closer to what AWS actually said.
+4. **Story 5:** Mark the internal-tools point as your view. For example: "وبرأيي، الجاهزية كمان..."
+5. **Dangling references:** Cut the Thursday line. Give the chip law a one-clause description where it first appears.
+6. **The hook:** Add "2027". Optionally add "وهاد لسّا ما يعني إنه خدمة رح توقف" so the hook and body match.
+7. **Order:** Move the Radar before "شو لو؟". Add one bridge line, such as "خلّينا نرجع للسؤال اللي طرحناه بأول خبر: إذا وقفت الخدمة، شو بنعمل بكرا الصبح؟". This also closes the loop the Expansionist pointed out.
+8. **If you need time:** Trim the SpaceX opinion block.
 
-   If you want to keep the AI-tools point, flag it as a separate risk with a bridge, e.g. *«والجاهزية مش بس الباب اللي برّا، كمان صلاحيات الأدوات اللي جوّا»*. Then make sure the recap line still fits.
-
-2. **Story 1:** make the object of the approval explicit early. Say *«موافقة تستلم شرائح جديدة»* rather than leaving "service" implied. Then the later caveat reads as a clarification, not a contradiction.
-
-3. **Story 3:** remove the negligence framing. Replace the kitchen-door analogy and *«الباب المنسي»* with a hedged general lesson, e.g. *«ما منعرف التفاصيل عند غوغل، بس بيئات الاختبار عادةً بتاخد حماية أقل»*. Only keep that line if you're comfortable it's general knowledge and not a claim about Google. In the recap, change *«بيئة اختبار منسية»* to *«بيئة اختبار انخترقت»*. Move the Gemini-customers reassurance up next to Google's statement.
-
-4. **Story 2:** delete *«وحلقتنا يوم الخميس ما ذكرته، فهاد الخبر تكملة إلها»*.
-
-5. **Radar:** put *«القانون بيشدّد على تصدير الشرائح…»* before the Trump line. Drop or soften *«اللي حكينا عنه الأسبوع الماضي»*.
-
-6. **Story 7:** sharpen the last line to *«الاختبار كان على الحسابات الفردية، مش حسابات الشركات. فالحساب الشخصي على جهاز الشغل هو اللي بيفرق»*.
-
-7. **Closing:** add Core42 to the 6 April line.
+Before recording, confirm against your sources the details reviewers said they couldn't verify: the on-screen model names, the 533 ms figure and the AWS date.
 
 ## The One Thing to Do First
 
-**Fix Story 5's pivot from 250,000 attack attempts to AI tools opening files.** Every reviewer caught it, it's the one place where the "why it matters" claims something the news doesn't support, and the recap depends on it. Either re-anchor the takeaway on the reporting requirement or add an explicit bridge. Then check the recap's third point still matches.
+**Rewrite Story 7 from "وبعدها طلع إشي جديد" through the "شو يعني" line.**
+
+- Name the two incidents as separate: first the test, then the title leak.
+- Fix the takeaway so it fits both. The account type mattered for the test. It did not matter for the title leak, which hit every subscription type.
+
+That points to a takeaway that actually survives the facts: ask your vendor what its software collects and who it sends data to. That is the question your closing opinion already asks, so the story will flow straight into it.
 
 **Not run:**
 - gemini: not run: HTTP 402 (402: Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with highe)
 
 <details><summary>The Contrarian: response D</summary>
 
-**Contrarian review: logic and narrative flow**
+**Contrarian review: logic and flow**
 
-1. **The hook promises a unified question the episode only half answers.** "مين بيتحكّم فيها، ومين شايف بياناتك؟" fits stories 1, 6 and 7. Stories 2, 4 and the CST item are about regulation and speed, not control or data visibility. The closing recap forces them in ("الحكومة السعودية بدها فايدة بتنقاس" under "شو الإثبات؟"), which drifts from the hook's question.
+1. **The hook promises a thesis the episode only half delivers.** "الأدوات اللي شغلك معتمد عليها، مين بيتحكّم فيها، ومين شايف بياناتك؟" is a strong frame. But the G42 story is about chip supply to a cloud provider, and the script itself says "أما إذا إنت بس بتستخدم أدوات الذكاء الاصطناعي بشغلك، فما في إشي بيتغيّر عليك اليوم." The opener leads with the story the script tells most viewers to discount. The recap then leans on it with "والتاريخ اللي رح نضل نراقبه".
 
-2. **Story 1 contradicts itself.** "بتنتهي لحالها بستة أبريل" is stated flatly, then "ما حدا بيقدر يقول من هلّأ إنه في خدمة رح توقف" and "ما في إشي بيتغيّر عليك اليوم." A viewer hears "expires" and "nothing stops" together with no bridge. The hook also says "معها موافقة… تستلم شرائح," while the body says the rule is silent on chips already delivered. The stakes are muddy.
+2. **The G42 logic is internally shaky.** "بتنتهي لحالها بستة أبريل" is stated flatly in the hook. The body then says "ما بتحكي شو بيصير بالشرائح اللي وصلت" and "ما حدا بيقدر يقول من هلّأ إنه في خدمة رح توقف." Viewers get a deadline with no stakes. The Wissam opinion, "مفيد أكتر ما هو مخيف", then sounds like it is defusing the lead story.
 
-3. **Story 1's "after" is oddly sourced.** "وعلى قائمته شركتين… مسموح يستلموها" and "إذا المكتب ما أعلن إشي جديد… بتخلص لحالها" are both stated as fact. "بيكفي واشنطن تسكت" is a sharp gloss and reads as editorializing inside the news beat.
+3. **Story 1 is confusing in its sourcing.** "أمريكا سمحت لشركتين" suggests a new approval. The following lines describe an existing list and an expiry clause. Is this news or background? A viewer who missed one sentence will not know.
 
-4. **Story 2 has a broken cross-reference.** "وحلقتنا يوم الخميس ما ذكرته" is confusing for a weekly show and distracts from the news. Also, "ما كتبت بولا محل إنك زبون فيه مخاطرة" is a loan example the source may not contain, and it is presented as what the rules address.
+4. **Story 2 has a timing muddle.** "وحلقتنا يوم الخميس ما ذكرته" is an in-house aside that confuses a viewer who never saw that episode. The update is dated 22 December, with no sense of why it is news now.
 
-5. **Story 3 contains a non sequitur.** "أي شركة بتعمل برامج ممكن يصير معها نفس الإشي" is the lesson. But "إذا شركتك بتستخدم جيميناي، غوغل بتقول… شغّالة عادي" interrupts it, and the analogy comes before the customer reassurance.
+5. **Story 7 ends on a weak hypothetical.** "كان ممكن يكون جوّا هاد الاختبار" is speculation. The script also says the test did not touch company accounts, which undercuts its own conclusion. The later line "على كل أنواع الاشتراكات" contradicts the earlier "أقل من عشرة بالمية من الحسابات الفردية", and nothing reconciles them. Presenting the update as "إشي جديد" leaves the viewer unsure which claim stands.
 
-6. **Story 5 is the weakest link.** The jump from "الإمارات ترفع الجاهزية" and the 250,000 attempts to "أداة الذكاء الاصطناعي… ممكن تفتح ملفات" is unsupported. Nothing in the news mentions AI tools. The viewer will ask what the connection is.
+6. **Story order.** Stories 3, 6 and 7 are all about vendor trust. They are split by two policy stories, and the Anthropic pair runs straight into a long opinion segment and then "شو لو؟". The energy drops, and the "شو لو؟" segment feels detached from everything before it.
 
-7. **Stories 6 and 7 both run on Claude.** Story 6's lesson (diversify vendors) and story 7's lesson (personal accounts) are different, so the back-to-back order blurs them. Story 7 also ends on a hypothetical ("كان ممكن يكون") with no closing line before the opinion section.
+7. **The AWS line is a non sequitur.** "بأيلول الماضي... بياناتهم راحت" is introduced without any link to this week's news. It also opens a five-step checklist that repeats what the closing question already asks.
 
-8. **The opinion section repeats story 7's opinion.** It delivers a second opinion slot right after the "شو يعني" beat, so the viewer gets no regional lens for story 7.
-
-9. **Regional lens is missing** for stories 3, 6 and 7, and only implied for 5.
+8. **The Radar's first item has no "why it matters".** The speed of HUMAIN Chat is followed only by a caveat.
 
 </details>
 
 <details><summary>The First Principles Thinker: response F</summary>
 
-**The First Principles Thinker**
+**The core problem: the episode promises one question, then delivers seven stories, and the order doesn't serve that question.**
 
-The script's real job is to help a Gulf decision-maker ask, "Where am I dependent, and what should I check?" The opening question is "who controls the tools, and who sees your data?" That is the right question, and the closing recap answers it well. The middle of the episode serves it unevenly.
+The hook asks: "الأدوات اللي شغلك معتمد عليها، مين بيتحكّم فيها، ومين شايف بياناتك؟" That is a good viewer question (control and visibility). But the order of stories doesn't build toward it. The episode opens with a chip-export permit expiring, which is the story furthest from a decision-maker's daily tools. Its own script admits "إذا إنت بس بتستخدم أدوات الذكاء الاصطناعي بشغلك، فما في إشي بيتغيّر عليك اليوم." Leading with your weakest relevance to the audience, and then saying so, is the wrong emphasis for the opening slot.
 
-**1. The hook promises one question and opens with another.** The G42 story is hooked as a control question, but "بتنتهي لحالها بستة أبريل، إلا إذا واشنطن جدّدتها" is really a supply-continuity story. Then the script admits "ما في إشي بيتغيّر عليك اليوم" for most viewers. Leading with the weakest-impact story for the typical viewer is a risky order. The Anthropic stories are the ones that actually answer "who sees your data," yet they sit at 6 and 7.
+**The hook's tease also misleads.** "سرقة شيفرة من جيميناي" and "اختبار ما حدا خبّر المستخدمين عنه" are promised, but the strongest "who sees your data" story (Story 7) is placed last, after a long stretch. The viewer's payoff arrives late.
 
-**2. Story order has no logic.** The sequence runs UAE, UAE, Google, Saudi, UAE, Anthropic, Anthropic. The two data-visibility stories (Gemini theft, Anthropic test) are separated by Saudi and UAE policy. The recap then regroups them into three themes, which shows the script knew the real structure and didn't use it. Group the stories by those three points.
+**Structure of the middle:** Stories 6 and 7 are both Anthropic/Claude but answer different questions (control vs. visibility). Story 6 ends on "شو البديل؟" and then the script moves on without resolving it. Grouping by the two hook questions, control (G42, Anthropic/SpaceX, Saudi policy) and visibility (Gemini, Anthropic test, UAE cyber), would make the closing "خلاصة" feel earned rather than retrofitted.
 
-**3. The Gemini story drifts from its own point.** "الدرس... السرقة صارت من باب جانبي" is fine. But Google says no customer data was touched, so this story doesn't answer "who sees your data." The recap's "بيئة اختبار منسية" stretches it.
+**Flow breaks:**
+- Story 2 opens "وحلقتنا يوم الخميس ما ذكرته، فهاد الخبر تكملة إلها." That is confusing; a viewer who missed Thursday is lost, and a viewer who saw it wonders what was omitted.
+- The "شو لو؟" segment is a tonal jump with no bridge from the opinion block. Its AWS fact ("بأيلول الماضي") is not linked to any of the seven stories, so it reads as a separate episode.
+- The Radar's "قانون الشرائح اللي حكينا عنه الأسبوع الماضي" again depends on a missed episode, and it is the only place the chip-law context returns, disconnected from Story 1.
 
-**4. The Story 7 "why it matters" doesn't follow.** The claim "موظف فاتح حسابه الشخصي... كان ممكن يكون جوّا هاد الاختبار" is speculation. It sits right after the script says company accounts weren't affected, which undercuts the logic.
+**The wrap-up is the strongest part**, but it leans on a "date to watch" that the body treated as low-impact for most viewers. The closing emphasis contradicts the opening's own caveat.
 
-**5. The Story 5 bridge is a non sequitur.** It moves from attempt counts to "أداة الذكاء الاصطناعي... ممكن تفتح ملفات." The cyber council news never mentions AI tools.
-
-**6. The Radar is unanchored.** "قانون الشرائح اللي حكينا عنه الأسبوع الماضي" relies on a missed episode, and the Trump and China items have no regional lens.
-
-**7. The Story 2 continuity line hurts.** "وحلقتنا يوم الخميس ما ذكرته" confuses anyone who missed it.
+**Fix:** open with the Gemini or Claude-data story, move G42 later, and add one sentence of context wherever a prior episode is referenced.
 
 </details>
 
 <details><summary>The Expansionist: response C</summary>
 
-**The Expansionist: upside left on the table**
+**The Expansionist: what's left on the table**
 
-**1. The hook is strong, but the script never pays off its second promise.** "واليوم كمان: سرقة شيفرة من جيميناي، واختبار ما حدا خبّر المستخدمين عنه" teases both items, yet the closing recap gives them only a throwaway line. Use the strongest shareable moment, "بين إنك تخبّي كيف بتفحص، وإنك تخبّي إنك بتفحص أصلاً", as the emotional peak. It is currently buried in the Opinion section after story 7. Move it up as a teaser, or restate it in the wrap.
+**1. The hook is the strongest asset, and the script buries its payoff.** "بتنتهي لحالها بستة أبريل، إلا إذا واشنطن جدّدتها" is a real cliffhanger. Then the episode spends six stories before returning to it. Story 1 already raises the best shareable question: "إذا وقفت الخدمة، شو بنعمل بكرا الصبح؟" The closing question, "في عندكم بديل؟", is the same idea, but the script never says so. Add one bridge line in the Story 1 opinion: "هاد السؤال رح يرجع بآخر الحلقة."
 
-**2. The best regional thread is never named.** Stories 1, 2, 4 and 5 (G42, DIFC, SDAIA, the UAE Cyber Security Council) all share one theme: Gulf governments are turning AI into a compliance and sovereignty question. The recap says "القرار مش دايماً بإيدك" but never says outright that the Gulf is writing the rules while Washington holds the switch. A single sentence tying UAE dependence on a US decision to Saudi "سيادة البيانات" would be the quotable line viewers forward.
+**2. The regional lens is uneven.** Stories 1, 2, 4 and 5 are strongly Gulf. Story 3 (Gemini) and Story 6 (SpaceX) are generic, and Story 7 has only "شركاتنا". Story 6 has an untapped angle already in the script: "شركتك شغلها ماشي على موديل واحد، من شركة واحدة". Tie that to the Story 1 dependency on a single cloud provider. That makes one throughline, concentration risk, and it is the episode's real thesis.
 
-**3. The ending wastes the shareable moment.** "في عندكم بديل؟" is a good comment prompt, but it sits after a generic "اعملوا لايك، اشتركوا". Tie the subscribe ask to the date: "اشتركوا عشان نتابع ستة أبريل معكم". That gives viewers a reason to come back.
+**3. The closing lands on a trailing CTA.** "اعملوا لايك، اشتركوا" is generic and comes after a strong question. Reverse the order. Put the subscribe ask earlier, right after the "شو لو؟" checklist, since that is the most saveable segment. Tell viewers to save or share the five steps, and end on "في عندكم بديل؟" alone.
 
-**4. Seven stories is a lot, and the Radar gets lost.** The HUMAIN Chat item ("نص ثانية تقريباً") is the only story that shows a Saudi product competing. It deserves one more line on why a regional assistant leading on speed matters, rather than only "بس التقرير بيقيس السرعة". Otherwise the Gulf angle in the Radar is thin.
+**4. The radar is wasted.** The CST speed result ("نص ثانية") and the chip law are the most Saudi- and Gulf-relevant items, yet they get a few lines each. The tracking requirement, "أمريكا بدها تعرف وين راحت", connects directly to Story 1 and should be said that way.
 
-**5. Missed regional lens in story 3.** The Gemini story ends on general advice. Add the Gulf angle: Gulf firms that use Gemini through cloud providers should ask those providers the test-environment question.
+**5. The AWS line is the most striking fact in the episode.** "اللي ما كان عنده نسخة بمكان تاني، بياناته راحت." It sits mid-segment. Raise it in the cold open as a teaser.
 
 </details>
 
@@ -151,147 +153,160 @@ The script's real job is to help a Gulf decision-maker ask, "Where am I dependen
 
 **Where I got lost**
 
-1. **Opening hook.** The G42 line says it has "موافقة أمريكية" to receive chips and that it "بتنتهي لحالها بستة أبريل". Then, with no bridge, the script asks "الأدوات اللي شغلك معتمد عليها، مين بيتحكّم فيها؟" A newcomer doesn't yet know why chips matter to "my tools." The connection is only made much later.
+1. **The opening hook.** "شركة جي فورتي تو بالإمارات معها موافقة أمريكية... بتنتهي لحالها بستة أبريل" assumes I know who G42 is and why chips matter. The pivot to "الأدوات اللي شغلك معتمد عليها، مين بيتحكّم فيها" is a leap. The link between an export license and my daily tools is never stated. I only understand it at Story 1's end.
 
-2. **Story 1, jargon and logic.** "شرائح ذكاء اصطناعي متقدّمة" is never explained, and neither is why the US decides who gets them. The script says "بيكفي واشنطن تسكت، عشان تنتهي" and then "ما حدا بيقدر يقول من هلّأ إنه في خدمة رح توقف". I couldn't tell whether this is serious or a non-event. The "إقامة" analogy helps, but the script never says what the consequence would be.
+2. **Story 1 is confusing.** "أمريكا سمحت لشركتين" and then "موافقته للشركتين بتخلص لحالها" feels contradictory. The approval is granted but expires on its own, and the script never says plainly who wrote the rule or when. The date also comes before any explanation. The residence-permit analogy helps, but "ما بتسكّر باقي طرق الترخيص" is jargon I can't parse.
 
-3. **Story 2, unexplained reference.** "وحلقتنا يوم الخميس ما ذكرته" assumes I know a previous episode. It is confusing, and I don't know what "تكملة إلها" refers to. The "بيستنتج" example is clear, but the story also names "اللي بنى النظام، والشركة... واللي بيشغّله" without a concrete example.
+3. **Unexplained references.**
+   - "حلقتنا يوم الخميس ما ذكرته" (Story 2). I don't know that episode, and the show is weekly.
+   - "قانون الشرائح اللي حكينا عنه الأسبوع الماضي" (Radar). I have no idea what law this is.
+   - "المبادئ الخمسة بالسياسة" (Story 4). The five principles were never introduced.
+   - "شركة تانية بتساعدها تكشف الاحتيال" (Story 7) is unnamed and vague.
 
-4. **Story 5.** The jump from "250,000 محاولة" to "أداة الذكاء الاصطناعي... ممكن تفتح ملفات" doesn't follow. The Emirati council news is about external attacks, and the "why it matters" talks about internal tools. I didn't see the link.
+4. **Logic jumps.**
+   - Story 3: "الدرس إنه السرقة صارت من باب جانبي" generalizes from one incident.
+   - Story 5: the move from "250,000 attempts" to "أداة الذكاء الاصطناعي... تفتح ملفات الرواتب" is a non sequitur. The Council's request was about attacks, not internal AI tools.
+   - Story 7's close ("موظف فاتح حسابه الشخصي") arrives abruptly.
 
-5. **Story 6.** It opens with "خلاف" but the dispute is actually about alleged secret use of Claude to train Grok. The title "خلاف" undersells it. The "شو يعني" also shifts to "شركتك على موديل واحد" without saying what the user should do.
+5. **Structure.** Seven stories plus an opinion segment, a "what if" segment and a Radar is a lot. The "شو لو؟" segment feels detached. Why does AWS in Bahrain appear here and not earlier? The transition into it is just "مش خبر، ومش توقّع."
 
-6. **Radar.** "قانون الشرائح اللي حكينا عنه الأسبوع الماضي" is another undefined back-reference. "ما رضي يوقّعه، بس كمان ما منعه" is confusing for anyone who doesn't know the mechanics. The CST item has no "so what."
-
-7. **Closing.** "بنرجع لسؤالنا بالبداية" works. But "واللي عنده بديل، بينام مرتاح أكتر" appears for the first time here, and the script never established the alternatives idea earlier.
+6. **Promise versus payoff.** The hook promises "سرقة شيفرة... واختبار" but the closing recap mixes in other points. The "ستة أبريل" callback works, though.
 
 </details>
 
 <details><summary>The Executor: response B</summary>
 
-**Executor's cuts and moves, in order of impact:**
+**Executor's cuts and fixes, in order of impact**
 
-1. **Fix the hook's promise.** The opening says "واليوم كمان: سرقة شيفرة من جيميناي، واختبار ما حدا خبّر المستخدمين عنه." Those two items sit at stories 3 and 7, and the central question is never tied to the G42 date. Rewrite it as one thread: "ستة أبريل… الأدوات اللي شغلك معتمد عليها، مين بيتحكّم فيها". Then use the same three-part structure in the close ("مين بيتحكّم / شو الإثبات / مين شايف بياناتك"), which is already good.
+1. **Story 1 contradicts itself.** The hook says "بتنتهي لحالها بستة أبريل". Later the script says "ما حدا بيقدر يقول من هلّأ إنه في خدمة رح توقف", and it also says the rule doesn't cover chips already delivered. Rewrite the opening line to "موافقتها بتنتهي بستة أبريل إلا إذا واشنطن جدّدتها، وهاد لسّا ما يعني وقف خدمة". Otherwise viewers hear a cliff in the hook and a shrug in the body.
 
-2. **Reorder stories 5 and 6.** Story 5 (UAE cyber readiness) ends with "أي ملفات بتقدر أدواتنا تفتحها". That question belongs beside story 7, the Anthropic test on devices. Story 6 (SpaceX/Claude) is about dependency and belongs next to G42. Move 6 to sit after 1, and put 5 right before 7.
+2. **Line "أما إذا إنت بس بتستخدم أدوات الذكاء الاصطناعي بشغلك، فما في إشي بيتغيّر عليك اليوم".** It undercuts the closing promise "مين شايف بياناتك". Move it to just before the "رأي وسام" of Story 1, or cut it. It also sits between two audience-specific lines and breaks their flow.
 
-3. **Cut the 250,000 line's weak link.** "بأيام سباق الفورمولا… ميتين وخمسين ألف" is followed by "الخطر مش بس من برّا. أداة الذكاء الاصطناعي…". The jump from attack attempts to internal AI tools has no connecting sentence. Either add one bridging line or cut the paragraph about tools that open files.
+3. **Story 2 "وحلقتنا يوم الخميس ما ذكرته".** This is a dangling reference. Viewers who missed Thursday can't place it, and it adds nothing to the logic. Cut it.
 
-4. **Remove the unsupported leap in story 1.** "والتجديد هون بإيد واشنطن" is fine. But "يعني بيكفي واشنطن تسكت، عشان تنتهي" is framed as dramatic and repeats the previous sentence. Cut it.
+4. **Story 7 is the weakest link.** "موظف فاتح حسابه الشخصي... كان ممكن يكون جوّا هاد الاختبار" is speculation, and it contradicts "ومش على حسابات الشركات". Then the update says "على كل أنواع الاشتراكات". Reorder so the update comes first, or state clearly that the update widens the scope. Rewrite the "شو يعني" line to: "الحساب اللي بتستخدموه بالشغل بيفرق، والأحدث دخل كل الاشتراكات".
 
-5. **Fix the story 2 continuity line.** "وحلقتنا يوم الخميس ما ذكرته" is confusing, because the Radar later says "الأسبوع الماضي". Rewrite the line to state plainly that the story is a follow-up, or delete it.
+5. **Story order.** Stories 6 and 7 are both Anthropic, yet the opening promises "سرقة شيفرة... واختبار". Stories 5 and 4 are unrelated to the opening question until the recap. Move Story 5 (UAE cyber readiness) to after Story 3 so the security stories cluster.
 
-6. **Tighten story 7's ending.** "يعني الحساب اللي الموظف بيشتغل عليه بيفرق" is vague. It needs to say personal accounts are the ones affected, not company accounts. That is the only takeaway the viewer needs.
+6. **"شو لو؟" segment.** The transition from Story 7's opinion into "الفقرة الجاي مش خبر" is abrupt. Add one bridge line tying it to "إذا وقفت الخدمة". The AWS statement "بأيلول الماضي... بياناتها راحت" is stated as fact with no source visual, so add one.
 
-7. **Cut the duplicated opinion.** Story 7 ends with a "شو يعني؟" section, and then a separate "رأي وسام" section repeats the same argument. Fold the opinion into story 7's own slot.
+7. **Radar.** "قانون الشرائح اللي حكينا عنه الأسبوع الماضي" is another backward reference viewers may not follow. Add "قانون أمريكي لتصدير الشرائح" up front.
 
-8. **Radar.** "قانون الشرائح… ما رضي يوقّعه" appears with no antecedent beyond "الأسبوع الماضي". Add a clause saying what the law is, or drop it.
+8. **Recap, point 1.** "واللي عنده بديل، بينام مرتاح أكتر" is new advice and not tied to a story. Cut it, or link it to the Story 6 line "فشو البديل؟".
 
 </details>
 
 <details><summary>openai (outside model): response G</summary>
 
-The episode has a strong central question — «مين بيتحكم فيها، ومين شايف بياناتك؟» — but several stories stretch their evidence to fit that theme. Ranked by impact:
+The episode has a strong thematic spine—control, continuity and data visibility—but several narrative connections need tightening.
 
-1. **Fix the cybersecurity story’s logical leap.** «هدول محاولات، يعني حدا عم يدق عالباب» leads directly to «أداة الذكاء الاصطناعي… ممكن تفتح ملفات ما المفروض تشوفها». External attacks do not establish excessive internal permissions. Cut the AI example or explicitly introduce it as a separate risk. Give companies a takeaway tied to the reporting advisory.
+### Ranked by impact
 
-2. **Correct the opening’s implied consequence.** «بتنتهي لحالها بستة أبريل» creates urgency, but viewers only later hear «ما حدا بيقدر يقول من هلأ إنه في خدمة رح توقف». Move that qualification into the opening. Distinguish authorization for new deliveries from continuity of existing services.
+1. **The cybersecurity story makes an unsupported leap.** “إنه الجاهزية مش بس للهجمات من برا، كمان للي جوا الشركة” jumps from national cyberattack alerts to AI tools accessing payroll files. The preceding evidence does not establish that connection. Rewrite the transition explicitly as the host’s broader recommendation, not an implication of the government warning.
 
-3. **Strengthen the SpaceX story’s regional relevance.** «بالروايتين، في ناس وقفت عنهم الأداة» does not establish operational disruption. Rewrite the takeaway as a contingency question for regional buyers, not an implied consequence of this dispute.
+2. **The Anthropic story conflates two separate incidents.** “وبعدها طلع إشي جديد” introduces conversation-title disclosures immediately after describing a device-monitoring experiment. Viewers could mistake them for the same incident. Rewrite to explicitly distinguish the two, particularly because “ومش على حسابات الشركات” contrasts with “وعلى كل أنواع الاشتراكات.”
 
-4. **Improve story sequencing.** Move «السعودية و«الذكاء الاصطناعي أولا»» immediately after «قواعد الذكاء الاصطناعي في مركز دبي المالي». Both concern institutional requirements. Then group Gemini, cybersecurity and the two Claude stories around access and trust.
+3. **The opening overstates certainty.** “بتنتهي لحالها بستة أبريل” omits the year in narration, while the important qualification “وما بتسكر باقي طرق الترخيص” arrives considerably later. Move both the year and qualification into the opening to prevent a misleading first impression.
 
-5. **Remove repetitive transitions.** «طيب، شو يعني؟» and «برأيي» repeatedly reset momentum. Replace some with bridges between stories. Keep «الكلام الجاي رأيي الشخصي، مش خبر» for the dedicated commentary.
+4. **The continuity segment interrupts the closing momentum.** “الفقرة الجاي مش خبر، ومش توقع” introduces a substantial new discussion after the seventh story and editorial commentary. Move “الرادار” before “شو لو؟” so the episode progresses from news to practical preparation to conclusions.
 
-6. **Avoid an unsupported inference in the recap.** «بيئة اختبار منسية» implies negligence, whereas the Gemini account establishes only «استغل ثغرة إلها علاقة بحساب موظف». Rewrite as «بيئة اختبار تعرضت لاختراق».
+5. **The SpaceX takeaway is repetitive.** “فشو البديل؟” already delivers the business implication. Cut the subsequent “برأيي، مش مهم مين معه حق بهالخلاف” and its explanation, which repeat the same point. Instead, add a concrete regional procurement question about alternative providers.
+
+6. **The closing risks implying customer-data exposure.** “بياناتك ممكن يشوفها حدا” followed by “بيئة اختبار دخل عليها حدا غريب” weakens Google’s earlier qualification. Rewrite to distinguish unauthorized system access from confirmed data exposure.
 
 </details>
 
 <details><summary>deepseek (outside model): response A</summary>
 
-The script is coherent overall: the opening hook “مين بيتحكم فيها، ومين شايف بياناتك؟” returns cleanly in the summary, and most stories follow a clear “what / why it matters / regional lens” structure.
+Ranked by impact:
 
-**Points ranked by impact:**
+1. **Anthropic section undercuts itself.** You say the test ran “مش على حسابات الشركات,” then later say the title leak lasted “على كل أنواع الاشتراكات.” A viewer missing “وبعدها طلع إشي جديد” will hear a contradiction. Rewrite to clearly separate: “الاختبار الأول... أما تسريب عناوين المحادثات...”.
 
-**1. Story 5 has the weakest narrative transition.** After the UAE cyber alert and the figure “وصلت المحاولات لميتين وخمسين ألف باليوم”, the section asks “شو يعني لواحد بيشتغل بشركة عادية؟” and answers “إنه الخطر مش بس من برا. أداة الذكاء الاصطناعي اللي الشركة جابتها عشان توفر وقت، ممكن تفتح ملفات ما المفروض تشوفها.” This is a separate internal data-access issue and does not follow directly from the external attack count. A viewer who missed the bridge would be lost. **Rewrite the bridge**, e.g.: “الجاهزية السيبرانية مش بس جدار خارجي، كمان صلاحيات الأدوات اللي جوا.” Or **move this internal-access point** to the data/privacy section.
+2. **DIFC transition is self-referential dead weight.** Cut “وحلقتنا يوم الخميس ما ذكرته، فهاد الخبر تكملة إلها.” It assumes recall and adds no information. Replace with a neutral date: “صدر التحديث في 22 ديسمبر...”.
 
-**2. Story 2’s meta-reference breaks flow.** The line “وحلقتنا يوم الخميس ما ذكرته، فهاد الخبر تكملة إلها” is unnecessary and excludes first-time viewers. **Cut it** or replace with: “هالتحديث يكمل قواعد حماية البيانات بالمركز.”
+3. **AWS claim breaks the source-tracing rule.** In the “شو لو؟” section, “بأيلول الماضي، إيه دبليو إس... قالت إنها ما بتقدر ترجع بيانات...” is a factual claim without a source tag. Add the on-screen source or move it into the news/radar section.
 
-**3. Story 6 and Story 7 are well linked** by “الخبر السابع، ولسا مع كلود”, so the order works. The summary also ties the themes back neatly, especially “بيئة اختبار منسية، أو أداة بتفتح ملفات زيادة، أو برنامج بيجمع وما بيخبرك.” No move needed there.
+4. **Opening-to-summary callback works well.** Keep “الأدوات اللي شغلك معتمد عليها...” and “بنرجع لسؤالنا بالبداية...” — it ties the episode together.
+
+5. **The Claude transition is serviceable but weak.** “ولسا مع كلود” is clear enough, but rewrite to “الخبر السابع يتعلق أيضًا بكلود...” to avoid pronoun drift and make the link explicit.
+
+Overall, the story order from G42 to regulation to security to vendor risk is logical, and the 6 April date is threaded effectively.
 
 </details>
 
 <details><summary>Peer review 1</summary>
 
-1. **Strongest: Response G.** Its points are specific, tied to quoted lines, and ranked by impact. It catches the Story 5 logical leap, which D, E and F also flag. It also catches what only G sees: the opening implies expiry while the body says service isn't necessarily affected. It flags the recap's "بيئة اختبار منسية" as an unsupported inference about negligence, which is a real accuracy problem. Its fixes are concrete and don't invent content.
+1. **Strongest: Response G.** Its points are grounded in the script and specific. The cyber-story leap from attack alerts to internal AI file access is real. It also catches that the closing recap ("بيئة اختبار دخل عليها حدا غريب") overstates what Google said, since Google said no customer data was accessed. It flags the two-incident conflation in the Anthropic story. Response B is a close second: it has more fixes, but some are weaker, such as moving Story 5.
 
-**2. Biggest blind spot: Response C.** It is an "expansionist" review that mostly adds material and ignores the script's real flaws: the Story 5 non sequitur, the confusing "الخميس" cross-reference, and the duplicated opinion. Its suggestion to tie the subscribe ask to April 6 is fine, but "Gulf governments write rules while Washington holds the switch" is editorializing, and the Gemini Gulf-angle suggestion is speculative. A close second is A, which is too thin and calls Story 6/7 "well linked" without checking the lesson blur.
+2. **Biggest blind spot: Response C.** It is the "expansionist" and praises the script's structure. It misses the internal contradictions (the 10% figure versus "كل أنواع الاشتراكات", the unsourced AWS claim, the dangling Thursday reference). It also proposes hyping the AWS line in the cold open, which would worsen the sourcing problem.
 
-3. **Missed by all:**
-- Nobody checked for dated or factual inconsistency. For example, the script says "الأسبوع الماضي" in the Radar but "يوم الخميس" in Story 2.
-- Nobody noted that Story 7's "شو يعني" ends on a hypothetical while the opinion section is separated from it by a section break.
-- Nobody weighed the length or pacing of a seven-story episode for a spoken video.
-- Nobody flagged the two-source claim in the hook, "G42 وCore42 معها موافقة", against the later wording "شركتين".
-- Nobody examined Story 6's handling of contested claims: the NYT's anonymous sources against Musk's denial. Only the script's own framing addresses this.
+3. **What all missed:**
+- The script's factual hygiene: Story 1's "أمريكا سمحت" framing is mixed up with the expiry mechanics, and the Story 1 date in the hook lacks a year in speech.
+- Spoken-delivery problems: many English-named entities and numbers (4 Hydrogen/Carbon, 533ms, 250,000) are read aloud in Levantine Arabic, and the "Carbon/Hydrogen" model names may be unverified.
+- Runtime: seven stories plus three segments is likely too long for one episode.
+- The Musk dispute is presented as two competing accounts without saying which is better sourced.
+- The "Wissam opinion" blocks sit inside news stories, which blurs news and opinion despite the "رأي وسام" disclaimer.
+- The CTA and closing question lack a comment prompt tied to the episode.
 
 </details>
 
 <details><summary>Peer review 2</summary>
 
-1. **Strongest: Response G.** Its points are specific and tied to the script's own wording. It catches the story 5 leap from attack attempts to internal permissions. It also flags the opening's implied consequence ("تنتهي لحالها") against the later caveat that no service is known to stop. Its recap catch is sharp: "بيئة اختبار منسية" implies negligence, but the source only says a vulnerability was exploited. Its fixes are concrete. Response D is a close second, with similar catches, though it drifts into guessing at source content.
+1. **Strongest: G.** It is the only response that catches the recap's overreach. "بيئة اختبار دخل عليها حدا غريب" sits beside "بياناتك ممكن يشوفها حدا", which undercuts Google's "no evidence of data access". It also flags the Story 5 leap from attack attempts to internal AI tools, and the conflation of the two Anthropic incidents. Its findings are specific and actionable. B is a close second for breadth and concrete rewrites.
 
-2. **Biggest blind spot: Response C.** It reads as a marketing review, asking for more teasers, more shareability and more subscribe hooks. It finds none of the logic gaps everyone else noticed (the story 5 non sequitur, the confusing "الخميس" reference). Its claim that the recap gives the Gemini item only a throwaway line is also weak, since the recap does name the forgotten test environment. Response A is also shallow, and it wrongly praises the structure.
+2. **Biggest blind spot: C.** It praises the script and suggests expanding it, such as moving AWS to the cold open. It misses the real defects: the contradiction between "<10% individual accounts, not company accounts" and "all subscription types", and the dangling "Thursday" reference. Its AWS teaser would also put an unsourced claim in the hook. D and F are also weaker, since they argue for restructuring the episode rather than fixing errors.
 
 3. **Missed by all:**
-- The script's hook says the G42 approval expires on 6 April 2027, but the script never states that the rule is a 2027 date far in the future, so the urgency may be overstated.
-- It makes no attribution check on claims such as "Gemini 4 Hydrogen/Carbon" or the Trump no-signature mechanics, and it doesn't ask whether the name glosses ({G42}, {BIS}) are consistent.
-- It gives no assessment of length and pacing. Seven stories, plus the Radar and a standalone opinion section, may be too long for spoken delivery.
-- It does not check whether the Levantine dialect is consistent for a Gulf audience.
-- The duplicated opinion structure for story 7 is noticed only by B and D.
+- **Source and attribution gaps.** The Story 1 claim that the approval "بتخلص لحالها" rests on one interpretation of the rule. Nobody checked whether "Gemini 4 Hydrogen/Carbon" or the "Sept 2026" AWS statement are verifiable.
+- **Unverified "Story 5" numbers.** The 250,000 figure is attributed to The National, yet on screen it appears without a source.
+- **Dialect inconsistency.** Levantine wording is mixed with formal on-screen text.
+- **Length and pacing.** No one estimated runtime, although seven stories plus three segments is heavy.
+- **Host credibility.** The "25 years" claim and the opinion-labelling rules went unexamined.
+- **Assertions presented as fact.** "الشركة ... عم تمحي" and the Musk claim are attributed, but the "Anthropic cut access" version rests on anonymous sources; the script does flag this.
 
 </details>
 
 <details><summary>Peer review 3</summary>
 
-1. **Strongest: Response G.** It is the most precise and the best grounded in the script. It catches the Story 5 logical leap, which most others also flag. It also separates authorization for new deliveries from continuity of existing service (Story 1). It flags "بيئة اختبار منسية" as an unsupported inference, which matches the script's evidence (Google only says the attacker exploited a flaw tied to an employee account). Its suggested fixes are concrete, and it respects the script's hedging discipline. Response D is a close second.
+1. **Strongest: Response G.** It finds the real logic problems and anchors each to a quote. The Story 5 leap, from national attack alerts to AI tools opening payroll files, is a genuine unsupported inference. The Story 7 conflation of two incidents is also real. G alone flags the recap's overstatement about Gemini, where Google said no data was exposed but the recap implies someone else could see your data. B is a close second for its breadth.
 
-2. **Biggest blind spot: Response C.** It treats the script as a growth or shareability exercise. It never notices the Story 5 non sequitur or the confusing "الخميس" back-reference. It also suggests adding claims, such as a Gulf-sovereignty thesis and Gulf firms using Gemini via cloud providers, that the sources don't support, which pushes against the script's careful attribution. Response B is also risky: it proposes reordering stories and cutting the "يكفي واشنطن تسكت" line without weighing the structure.
+2. **Biggest blind spot: Response C.** It is pure upside-seeking and misses the script's actual defects: the Story 7 scope contradiction, the dangling "Thursday" reference, and the unsourced AWS claim. Its suggestion to put the AWS fact in the cold open would worsen the sourcing problem. Response F is also weak, since its fix of moving G42 out of the lead slot ignores that the hook is built around the 6 April date.
 
-3. **What all responses missed:**
-- **Unsupported specifics:** none checked whether specific details match the sources, such as the Radar's "533 ملّي ثانية" against "نص ثانية", or Trump's "ما وقّعه" mechanics.
-- **Broken continuity:** the "الخميس" line versus "الأسبوع الماضي" conflict was noted only partly.
-- **Spoken Levantine delivery:** nobody judged pacing, length or listener fatigue across seven stories.
-- **Claude transparency:** the Story 7 line "Axios لقى ما في طريقة للرفض" is the strongest user-control fact, yet it is underused in the opinion section.
-- **Visual cues:** none examined whether the visual cues match the narration.
+3. **Missed by all:**
+- The "Pause 2s" at the end of Story 7 is followed by a section called رأي وسام that then repeats the opinion format, so Story 7 gets a second, standalone opinion block. The episode therefore has uneven opinion placement.
+- Nobody checked that "أقل من 10%" of individual accounts squares with "على كل أنواع الاشتراكات" as a difference in scope between the two incidents. They only flagged it as a contradiction.
+- Nobody noted the script's numbers: the 250,000 attempts labeled "كحد أعلى", and the claim "Gemini 4" model names on screen without narration.
+- Nobody checked the date logic: a 6 April 2027 expiry against a "September last year" AWS statement and a 22 December update. Whether these fit one coherent timeline is unverified.
+- Nobody flagged that the Radar's Trump "didn't sign but didn't veto" claim is a factual procedural claim that needs a source.
 
 </details>
 
 <details><summary>Peer review 4</summary>
 
-1. **Strongest: Response G.** It is specific and quotes the script accurately. It catches the Story 5 non sequitur, and it separates authorization for new deliveries from continuity of existing service, which is the muddle in Story 1. It also flags the recap's "بيئة اختبار منسية" as an unsupported inference, since the source only says a employee-account vulnerability was exploited. Its fixes are concrete and don't invent problems. Response D is a close second, but it speculates about what the source contains.
+1. **Strongest: Response G.** Its points are specific and check out against the script. The Story 5 leap from national attack alerts to internal AI tools opening payroll files is real. It also catches that the closing recap ("بيئة اختبار دخل عليها حدا غريب") weakens Google's own caveat that no customer data was reached. It separates the two Anthropic incidents and offers concrete rewrites. Response B is close behind: it covers a lot, and its fix for the hook's cliff-versus-shrug problem is good.
 
-2. **Biggest blind spot: Response C.** It is a growth-and-engagement review that ignores the script's real logic problems. It never mentions the Story 5 leap or the continuity line, and it suggests a "Gulf writes rules while Washington holds the switch" line that adds unsupported editorializing. Response F also misses the mark by calling the story order illogical, when the recap already regroups the stories.
+2. **Biggest blind spot: Response C.** It reads the script as a marketing asset and pushes teasers, CTA placement and "concentration risk" as a thesis. It misses the real editorial problems: the Anthropic scope contradiction, the unsourced AWS claim and the dangling references. Suggesting the AWS line go into the cold open adds an unsourced fact to the most prominent slot. Response A is also thin, and it wrongly calls the "10% of individual accounts" versus "all subscription types" tension a contradiction, when they are two separate incidents.
 
 3. **What all responses missed:**
-- Several are attribution and hedging checks. The script states "أمريكا سمحت لشركتين" and the BIS rule as fact, and the Reuters and NYT claims are hedged, but nobody verified whether those hedges are preserved.
-- Nobody checked the internal contradiction in the Radar: the Trump "ما رضي يوقّعه" line and the chip law are described as "الأسبوع الماضي", while Story 2 says "حلقتنا يوم الخميس". Only B noticed this, and only partly.
-- Nobody flagged that the script has two Anthropic opinion slots, or that the Story 7 "شو يعني" speculates ("كان ممكن") after saying company accounts were unaffected. Only F caught that.
-- Nobody considered length or pacing for a spoken episode: seven stories plus the Radar and the opinion sections, in dialect TTS.
-- Nobody checked that the "less than 10%" and "250,000" figures are framed accurately.
+   - The G42 hook says "6 أبريل 2027" on screen but never explains why the expiry is tied to that date, and no one checks it against the cited rule.
+   - The Story 1 hook says "موافقة ... بتنتهي", yet the body says the rule is silent on chips already delivered.
+   - Nobody flagged the Radar's Trump line ("ما رضي يوقّعه") or the Reuters rare-earths claim as needing careful attribution.
+   - Nobody checked whether the episode is too long for a single sitting.
+   - Nobody noticed that the "Wissam opinion" label is repeated, including a separate closing opinion block, which dilutes the opinion-versus-news boundary.
 
 </details>
 
 <details><summary>Peer review 5</summary>
 
-1. **Strongest: Response G.** Its points are specific, tied to the script's own wording, and ranked by impact. It catches the Story 5 logical leap (shared with A, B, D, E and F). It also separates "new deliveries authorized" from "existing service continuity" in Story 1. Finally, it flags that "بيئة اختبار منسية" in the recap overstates what Google said. That last point is the kind of factual-precision catch a news script needs. Response D is a close second.
+1. **Strongest: Response G.** Its points are specific, checkable, and ranked by impact. It catches the Story 5 leap from government attack alerts to internal AI file access. It separates the two Anthropic incidents. It flags that the closing recap ("بيئة اختبار دخل عليها حدا غريب") overstates Google's qualification that no customer data was reached. Response B is a close second: it is thorough and catches the hook-versus-body tension on G42.
 
-2. **Biggest blind spot: Response C.** It is the "expansionist" review and treats the script as a growth opportunity. It never notices the Story 5 non sequitur, the confusing "الخميس" reference, or the overstatements. It also suggests adding claims the sources don't support, such as "Gulf writing rules while Washington holds the switch." That would add editorializing and risk. Response F also wrongly says "no logic" in the story order, when the order is clearly grouped by region and theme.
+**Biggest blind spot: Response C.** It does no logic or accuracy checking. It proposes moving the AWS fact into the cold open, which would amplify an unsourced claim. It also says "save or share" where the script's own tone is cautious. It misses the Anthropic scope contradiction entirely. Response A is weaker too: it flags the contradiction but treats it as a wording problem.
 
-3. **What all missed:**
-- **Hook–body mismatch on timing:** the hook says "اليوم كمان" for stories 3 and 7, but the Gemini theft happened on Dec 24–25 and the DIFC update on Dec 22. Nobody checked whether these are fresh for a weekly show, or whether "6 April 2027" is plausible given the "1 January 2028" DIFC date.
-- **Length and pacing:** nobody estimated runtime, or whether seven stories plus Radar and Opinion is too long for spoken delivery.
-- **Dialect and spoken register:** nobody checked for mixed Levantine dialect and some formal phrasing, or for readability of the TTS tags.
-- **Source attribution:** some claims, like Axios's finding that there is no opt-out, lack visible attribution in the spoken text.
-- **Story 7's duplication:** only B and D noticed the separate opinion block, and neither considered merging it with the closing opinion.
+**What all responses missed:**
+- **The script may use on-screen text badly.** "Gemini 4 Hydrogen وGemini 4 Carbon" and the "533 ms" figure have no visible sourcing in the narration. The "250,000" number carries the correct caveat.
+- **The "بتنتهي لحالها" framing is the script's central claim.** Nobody verified it against the source ("lapses unless BIS announces something"). It could be read either way.
+- **The Story 6 "الحساب اللي الموظف بيشتغل عليه" point is unsupported.** The script says company accounts were excluded, yet builds a company-risk conclusion from it.
+- **Nobody checked the episode's length or pacing.** Nobody checked whether the opinion sections are too frequent either.
+- **Dialect consistency (Levantine) and the mix of English names were not assessed.**
 
 </details>
