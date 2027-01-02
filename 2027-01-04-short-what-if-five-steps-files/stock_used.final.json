@@ -1,0 +1,32 @@
+[
+  {
+    "shot": 0,
+    "start": 0.0,
+    "end": 3.5,
+    "search": "office team working at computers",
+    "id": "pixabay_137248",
+    "url": "https://pixabay.com/videos/id-137248/",
+    "final_start": 0.0,
+    "final_end": 3.5
+  },
+  {
+    "shot": 2,
+    "start": 9.5,
+    "end": 12.5,
+    "search": "printer printing paper in an office",
+    "id": "pixabay_3496",
+    "url": "https://pixabay.com/videos/id-3496/",
+    "final_start": 9.5,
+    "final_end": 12.5
+  },
+  {
+    "shot": 7,
+    "start": 29.1,
+    "end": 33.1,
+    "search": "clock with a moving second hand",
+    "id": "pixabay_43295",
+    "url": "https://pixabay.com/videos/id-43295/",
+    "final_start": 29.1,
+    "final_end": 33.1
+  }
+]

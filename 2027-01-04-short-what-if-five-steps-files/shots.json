@@ -1,0 +1,112 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office team working at computers",
+  "start": 0.0,
+  "end": 3.48,
+  "seconds": 3.48,
+  "notes": [
+   "pinned pixabay_137248"
+  ],
+  "asset": "shot_000_stock.mp4",
+  "line": "شو لو انقطعت الكهربا أو الإنترنت عن شركتكم كم يوم؟"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "list",
+  "payload": "خمس خطوات | الناس | الكهرباء | الإنترنت | البيانات | الرواتب",
+  "start": 3.48,
+  "end": 9.48,
+  "seconds": 6.0,
+  "notes": [
+   "list «خمس خطوات» (5 items)"
+  ],
+  "asset": "ce8f876f9309c590ba0acae2.mp4",
+  "line": "هاد سؤال، مش توقّع وبرأيي، في خمس خطوات بتساعدكم"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "printer printing paper in an office",
+  "start": 9.48,
+  "end": 12.48,
+  "seconds": 3.0,
+  "notes": [
+   "pinned pixabay_3496"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "أول خطوة: اطبعوا أرقام الموظفين على ورق"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مولّد للأساسيات، ومورّد للوقود",
+  "start": 12.48,
+  "end": 17.0,
+  "seconds": 4.52,
+  "notes": [],
+  "asset": "8f231b3f9e75b2e869e9af55.mp4",
+  "line": "تاني خطوة: جهّزوا مولّد، واتفقوا مين بيزوّدكم بالوقود"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network cables plugged into a server rack",
+  "start": 17.0,
+  "end": 20.88,
+  "seconds": 3.88,
+  "notes": [
+   "our own library clip «network cables plugged into a server rack»"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "تالت خطوة: خط إنترنت تاني، من شركة تانية"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hard drive pulled half out of a storage server full of drives",
+  "start": 20.88,
+  "end": 24.92,
+  "seconds": 4.04,
+  "notes": [
+   "our own library clip «hard drive pulled half out of a storage server full of drives»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "رابع خطوة: نسخة تانية من بياناتكم، بمكان بعيد"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "risk assessment checklist on a clipboard, audit",
+  "start": 24.92,
+  "end": 29.12,
+  "seconds": 4.2,
+  "notes": [
+   "our own library clip «risk assessment checklist on a clipboard, audit»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "وخامس خطوة: اكتبوا كيف بتدفعوا الرواتب بدون كمبيوتر"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "clock with a moving second hand",
+  "start": 29.12,
+  "end": 33.08,
+  "seconds": 3.96,
+  "notes": [
+   "pinned pixabay_43295"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "وجرّبوا البديل ساعة وحدة عندكم بديل جاهز؟"
+ }
+]
