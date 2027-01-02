@@ -1,0 +1,33 @@
+{
+  "slug": "open-model-library",
+  "key": "open library of AI models on shelves",
+  "says": "Open-weight models are like a library: many different models on the shelves, and anyone can take one and use it.",
+  "topics": [
+    "open-weight models",
+    "open source AI",
+    "choosing between AI models",
+    "model releases and model hubs",
+    "running AI models yourself"
+  ],
+  "avoid": "A named model, company or model website shown as if this were its product; a line about closed or secret models, locks or access rules; a line about deleting, stealing or leaking models; a count of models or parameters; a line that calls the blocks chips, drives or servers (they are glass blocks with wire models inside); a line about a shop or prices.",
+  "also": [
+    "open model library, glowing data cubes",
+    "open source model library",
+    "library of AI models"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 121,
+  "sec_per_frame_1080_note": "Measured 2027-01-01 on the v2 look, frame 1, 64 samples, --threads 4, on a shared machine: 121.2 s. Near-identical versions took 102 and 106 s.",
+  "version": 2,
+  "colours": [
+    "tarnished dark steel",
+    "brown oak",
+    "smoked and clear glass",
+    "dark green machine paint",
+    "brass (the wire model in the hero block only)",
+    "blue-grey daylight"
+  ]
+}

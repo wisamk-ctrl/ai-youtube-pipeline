@@ -1,0 +1,32 @@
+{
+  "slug": "linked-chips-gold-wire",
+  "key": "computer chips linked by fine gold wires",
+  "says": "Separate chips, wired together so that they work as one.",
+  "topics": [
+    "many AI chips working as one",
+    "chip interconnect and clusters",
+    "chip packaging and multi-chip modules",
+    "semiconductors",
+    "computer hardware",
+    "how AI hardware is put together"
+  ],
+  "avoid": "A named chip or device maker shown as if this were its product (the hardware is invented); a line about light, lasers, optical links or data glowing (only a lamp passes over plain gold wire); a line about a graphics card, server, rack or data centre (none is seen); a line about a person or a robot assembling chips (the tool behind stands still); a count of chips, a speed or a size figure.",
+  "also": [
+    "AI chips linked together",
+    "chips connected together on one board"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": 128,
+  "sec_per_frame_1080_note": "Mean of two renders of frame 98 in near-identical versions (141.8 and 114.4 s; the last is the final one), --threads 4, on the shared 4-core machine.",
+  "version": 1,
+  "colours": [
+    "gold (the bonding wires only)",
+    "silicon grey",
+    "green-brown and copper tints on the dies",
+    "dark ceramic",
+    "blue-black soft background"
+  ]
+}

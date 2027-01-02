@@ -2718,3 +2718,10 @@ does not see an article's date.
 - **Fix (founder):** `breaking.arabic_twin.max_words: 65`. `breaking_ar.shorten` leaves out supporting lines before the translation; what stays is
   said in full, because clipped Arabic could not be followed by ear (2026-12-11). A twin that is still long gets one more try, then goes to the founder.
 - **Open:** compare the next five on watch time and views with those seven. Longer Arabic Reels had been out-viewing the English ones on Instagram.
+
+## 2027-01-01: blurred shelf edges came back as the fat bars the founder had rejected
+- **What happened:** the first still of `open-model-library` had long shelf edges running away from the lens in the dark behind the block. Out of focus they
+  spread into pale diagonal bars, the look turned down before. Nothing in the scene was a bar: the blur made it.
+- **Fix:** one standing rack across the aisle, facing the lens, with file boxes on it, and a door frame.
+- **Lesson:** judge the background after the blur, not in the model. Long bright edges that run towards or away from the lens turn into bars; use things that
+  face it and break into short, uneven shapes.
