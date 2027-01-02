@@ -9,3 +9,6 @@ tones:
 
 # Founder 2026-12-13: "speed up the narration by 1.2": the English tempo (0.94) x 1.2, pitch kept (voice-first tempo)
 tempo: 1.13
+
+# Founder 2027-01-02: "adjust the slightly quieter voice at the end": the goodbye, in dB
+lift: {15-face: 3}
