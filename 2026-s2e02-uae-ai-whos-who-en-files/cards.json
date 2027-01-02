@@ -1,0 +1,65 @@
+[
+  {
+    "kind": "onscreen",
+    "text": "One council. One company. One fund.",
+    "at": 0.0,
+    "seconds": 6.0,
+    "png": "card_01_onscreen.png"
+  },
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 14.43,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "topic",
+    "text": "G42, a family of companies",
+    "at": 203.22,
+    "seconds": 265.78,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The money and the brains",
+    "at": 469.8,
+    "seconds": 312.32,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "question",
+    "text": "How does this all fit?",
+    "at": 740.84,
+    "seconds": 3.0,
+    "png": "question_02.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Dubai's lane",
+    "at": 782.92,
+    "seconds": 103.00000000000007,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Dubai Centre for AI | June 2023",
+    "at": 788.6,
+    "seconds": 6.0,
+    "png": "card_14_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The US partnership",
+    "at": 886.72,
+    "seconds": 254.21999999999986,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The bottom line",
+    "at": 1141.74,
+    "seconds": 43.11800000000012,
+    "png": "topic_05.png"
+  }
+]

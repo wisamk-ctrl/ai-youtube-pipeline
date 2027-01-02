@@ -1,0 +1,147 @@
+[
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 3,
+      "pacing": 6,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    },
+    "minimum": 3,
+    "verdict": "The structure, sourcing and signposting are solid, but it buries the ear in stacked figures, unexplained names and long unbroken runs, so fix the number-heavy sentences and add pauses before we record.",
+    "defects": [
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "A sentence carrying three or more figures",
+        "quote": "In 2026, Core42 raised 550 million dollars from HSBC, through two trade finance facilities"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "A sentence carrying three or more figures",
+        "quote": "In September 2025, The National reports, G42 sold a 2 per cent stake for 100 million dollars"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "A sentence carrying three or more figures",
+        "quote": "In the first quarter of 2026, Presight says 30 per cent of its revenue"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "A sentence carrying three or more figures",
+        "quote": "By February 2026, MBZUAI reported 653 students, from 59 nationalities"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "A sentence carrying three or more figures",
+        "quote": "in November 2025 that just over 7.3 billion of it would be invested by the end of 2025"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Unexplained name a non-specialist would not know",
+        "quote": "it is a partner with Bpifrance, Mistral and NVIDIA"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Unexplained term such as 'foundation model'",
+        "quote": "Its Institute of Foundation Models, the team behind K2 Think"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Pronoun whose referent could be two things",
+        "quote": "Its first undergraduates arrived in August 2025"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Pronoun whose referent could be two things",
+        "quote": "In February 2026, it announced a deal for an AI supercomputer"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "At its founding, the members included Their Excellencies Khaldoon Al Mubarak"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Written construction that does not work aloud",
+        "quote": "along with AI research and open AI models"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Khazna builds data centres, the warehouses of servers that AI runs on"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Megawatts and gigawatts measure electrical power"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "So read these deals in layers."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Its first undergraduates arrived in August 2025, so it's no longer"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Picture a made-up system integrator selling an Arabic document-search tool"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "The third covers AI for Mubadala's investment analysis."
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "Its first undergraduates arrived",
+        "problem": "Coming straight after a sentence about MBZUAI, G42 and K2 Think, the listener cannot tell whose undergraduates these are, and the line then runs into a long stretch with no breath.",
+        "fix": "Move the line up to sit right after 'Its first cohort arrived in January 2021.' and name the subject: 'MBZUAI's first undergraduates arrived in August 2025, so it is no longer only a graduate school. [Pause]' Then add a [Pause] before 'How does this all fit?'"
+      },
+      {
+        "where": "G42 sold a 2 per",
+        "problem": "Date, percentage and dollar amount land in one breath, and the next line adds a fourth figure, so listeners lose which number is which.",
+        "fix": "Split it: 'In September 2025, G42 sold a small slice of Presight, The National reports. [Pause] Two per cent, for 100 million dollars. [Pause] It kept about 68.5 per cent.' Apply the same split to the Core42 line: 'In 2026, Core42 borrowed 550 million dollars from HSBC. [Pause] The money funds AI computing in the US and Europe.'"
+      },
+      {
+        "where": "So read these deals in",
+        "problem": "About 88 words with no pause run through Vietnam, India, Greece and Digital Embassies, and on a phone it blurs into one list.",
+        "fix": "Add [Pause] after '...and Greece's with an MoU to explore.' and again after 'G42 launched them in January 2026, and Core42 runs the controls.' so that 'So step back.' starts on a fresh breath."
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 3,
+        "pacing": 6,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      }
+    ],
+    "stable": true,
+    "language": "en"
+  }
+]

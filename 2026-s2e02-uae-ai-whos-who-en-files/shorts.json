@@ -1,0 +1,35 @@
+[
+  {
+    "title": "G42, a family of companies",
+    "start": 202.45,
+    "end": 228.91,
+    "file": "short_01.mp4",
+    "episode_start": 207.45,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "The money and the brains",
+    "start": 469.07,
+    "end": 497.65,
+    "file": "short_02.mp4",
+    "episode_start": 474.07,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "Dubai's lane",
+    "start": 782.24,
+    "end": 812.49,
+    "file": "short_03.mp4",
+    "episode_start": 787.24,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
+  }
+]
