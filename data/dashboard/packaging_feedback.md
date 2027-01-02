@@ -16,7 +16,7 @@ Drew the least:
 - Meta AI Chief Says He's Sorry (11)
 - Abu Dhabi's TAMM Gets GovIQ (8)
 - OpenAI Puts App Previews on iPhone (4)
-- Iran threatens Google, Microsoft sites in the Gulf (2)
+- Iran threatens Google, Microsoft sites in the Gulf (4)
 
 Names in the title (in 3+ Shorts), by median views against 34 overall:
 - Anthropic: 94 over 3 Shorts
@@ -30,9 +30,9 @@ Watched furthest (average share viewed):
 ## Episodes (8 with retention data)
 
 - Why Anthropic Is Delaying Its Next AI Model: 263 views, 23% viewed on average, +1 subscribers
-- Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 145 views, 24% viewed on average, +1 subscribers
+- Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 146 views, 24% viewed on average, +1 subscribers
 - لماذا أجّلت أنثروبيك نموذجها القادم؟: 127 views, 15% viewed on average, +0 subscribers
-- AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 86 views, 35% viewed on average, +0 subscribers
+- AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 87 views, 35% viewed on average, +0 subscribers
 - قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق: 84 views, 23% viewed on average, +1 subscribers
 - AI Data Centers Explained: The Gulf's Gigawatt Build-Out: 77 views, 24% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 35 views, 12% viewed on average, +0 subscribers
