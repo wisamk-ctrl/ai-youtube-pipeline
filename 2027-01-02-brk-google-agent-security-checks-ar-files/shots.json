@@ -1,0 +1,70 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Google headquarters",
+  "start": 0.0,
+  "end": 6.04,
+  "seconds": 6.04,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "aca817c268da87c5e207c5de.mp4",
+  "line": "وكيل ذكي عند غوغل (Google)، يعني برنامج بيشتغل لحاله، حاول يمسح أدوات شغل مبرمج"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "emergency stop button on an industrial control panel",
+  "start": 6.04,
+  "end": 12.88,
+  "seconds": 6.84,
+  "notes": [
+   "our own library clip «emergency stop button on an industrial control panel»"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "اللي وقّفه برنامج جديد من غوغل، بيفحص خطوات الوكيل قبل ما يعملها، حسب موقع ذا ديكودر (The Decoder)"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "موافقة أو منع أو سؤال إنسان",
+  "start": 12.88,
+  "end": 17.0,
+  "seconds": 4.12,
+  "notes": [],
+  "asset": "215addcdce61c97055f7ea83.mp4",
+  "line": "زي المدير: بيوافق، أو بيمنع، أو بيسأل إنسان"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "log rows scrolling on a server-room monitor, one row gold",
+  "start": 17.0,
+  "end": 22.96,
+  "seconds": 5.96,
+  "notes": [
+   "our own library clip «log rows scrolling on a server-room monitor, one row gold»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "بس لسّا بيواجه صعوبة لما الهاكرز يقسّموا الهجوم الواحد على أكتر من جلسة شغل"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Gulf waterfront towers under pink clouds, palms and boats",
+  "start": 22.96,
+  "end": 30.24,
+  "seconds": 7.28,
+  "notes": [
+   "our own library clip «Gulf waterfront towers under pink clouds, palms and boats»"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "طيب، بعد هالخبر، بمكتبك بالخليج، المفروض الذكاء الاصطناعي يتصرّف لحاله ولا يسأل الأول؟"
+ }
+]

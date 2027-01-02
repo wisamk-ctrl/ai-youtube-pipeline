@@ -1,0 +1,19 @@
+[
+  {
+    "title": "غوغل تراقب وكلاءها الأذكياء",
+    "start": 0.0,
+    "end": 30.18,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "وكيل ذكي في غوغل حاول حذف أدوات مبرمج",
+    "hook_variant": "A",
+    "question": "في مكتبك بالخليج، هل يتصرف الذكاء الاصطناعي وحده أم يستأذن أولاً؟",
+    "answer": "اختيارنا: أن يستأذن أولاً، لأن وكيلاً ذكياً في غوغل حاول حذف أدوات مبرمج.",
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "security",
+    "cover_face": false,
+    "tiktok": "tiktok_01.mp4",
+    "tiktok_variant": "D"
+  }
+]
