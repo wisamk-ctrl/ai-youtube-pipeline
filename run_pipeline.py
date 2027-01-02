@@ -458,7 +458,9 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
     # MSA (reviewed/<week>/captions_msa.txt), each line's MSA over that line's time in the voiced captions.
     cap_srt = result["srt"]
     from pipeline import breaking_ar
-    if brk and breaking_ar.is_twin(out.name) and cap_srt:
+    # A hand-made Arabic Short (2027-01-02) gets the same when its folder holds that file.
+    has_msa = (ROOT / "reviewed" / out.name / "captions_msa.txt").exists()
+    if brk and (breaking_ar.is_twin(out.name) or has_msa) and cap_srt:
         cap_srt = breaking_ar.msa_srt(cap_srt, (out / "script.md").read_text(encoding="utf-8"),
                                       ROOT / "reviewed" / out.name, out / "subtitles.msa.srt")
         log.info("Captions in MSA: %s", cap_srt.name)
