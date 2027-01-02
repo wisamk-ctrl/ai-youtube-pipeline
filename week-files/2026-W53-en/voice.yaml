@@ -9,17 +9,20 @@
   duration: 11.928
   text_sha: 189a4f6e41e62a1f
   voice_sig: heygen:629e19b7e047
-  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W52-en/face-0cae4327e4f86b7b3ff7.mp4
-  video_at: '2026-12-26T05:25:21Z'
+  motion: Calm, natural delivery to camera. Both hands stay together at waist height
+    with small, relaxed movements. No raised hand, no open palm to camera, no finger
+    counting, no pointing.
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-063d6046d36d920f7e84.mp4
+  video_at: '2027-01-02T04:42:31Z'
 03-voice:
   audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-03-voice-dd42d470.wav
   duration: 167.061
   text_sha: dd42d470d95722d7
   voice_sig: heygen:629e19b7e047
 04-voice:
-  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-04-voice-e03c5564.wav
-  duration: 160.405
-  text_sha: e03c5564d9a1cabb
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-04-voice-e9f574e9.wav
+  duration: 161.137
+  text_sha: e9f574e974cd5944
   voice_sig: heygen:629e19b7e047
 05-voice:
   audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-05-voice-062a4f85.wav
@@ -36,6 +39,8 @@
   duration: 10.273
   text_sha: ba8b6ee77ff1a328
   voice_sig: heygen:629e19b7e047
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-e18cd2c79f1ea9d39500.mp4
+  video_at: '2027-01-02T04:42:31Z'
 08-voice:
   audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-08-voice-a734803b.wav
   duration: 19.777
@@ -46,6 +51,8 @@
   duration: 10.83
   text_sha: ec591fb50c41bfc4
   voice_sig: heygen:629e19b7e047
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-a07650ed1e5cdd4a2fc2.mp4
+  video_at: '2027-01-02T04:42:31Z'
 10-voice:
   audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-10-voice-2a64ed14.wav
   duration: 78.53
@@ -56,6 +63,8 @@
   duration: 7.636
   text_sha: 06ed513561c328f5
   voice_sig: heygen:629e19b7e047
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-5d1d723baeb118cfdd63.mp4
+  video_at: '2027-01-02T04:42:31Z'
 12-voice:
   audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-12-voice-6dfa6466.wav
   duration: 43.143
@@ -66,6 +75,11 @@
   duration: 10.406
   text_sha: e284eabe5e1de448
   voice_sig: heygen:629e19b7e047
+  motion: Calm, natural delivery to camera. Both hands stay together at waist height
+    with small, relaxed movements. No raised hand, no open palm to camera, no finger
+    counting, no pointing.
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-d3bb6b9b6b4306bcfa8b.mp4
+  video_at: '2027-01-02T04:42:31Z'
 14-voice:
   audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-14-voice-09f60d52.wav
   duration: 9.587
@@ -76,3 +90,5 @@
   duration: 3.457
   text_sha: f4c119cb0d1fd673
   voice_sig: heygen:629e19b7e047
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-93ad68b3876c904bb1b6.mp4
+  video_at: '2027-01-02T04:42:31Z'

@@ -1,14 +1,12 @@
 ## Shot list
 
-Face on screen **2%** · 109 shots · 10 source · 3 number · 25 title · 51 stock · 2 photo · 0 generated · 4 motion · 0 timeline · 0 map · 2 list · 1 gulfmap · 10 illustration · 0 corner
+Face on screen **7%** · 111 shots · 10 source · 3 number · 27 title · 50 stock · 2 photo · 0 generated · 0 motion · 0 timeline · 0 map · 2 list · 1 gulfmap · 10 illustration · 0 corner
 
 ⚠️ Against the visual standard:
-- 13s source card at 378s (max 11s still)
+- 13s source card at 379s (max 11s still)
 - 10s photo shot at 452s (max 9s; the clip will loop or hold)
-- 14s motion shot at 551s (max 9s; the clip will loop or hold)
-- 10s motion shot at 578s (max 9s; the clip will loop or hold)
+- 9s stock shot at 588s (max 9s; the clip will loop or hold)
 - 11s photo shot at 621s (max 9s; the clip will loop or hold)
-- 21s motion shot at 703s (max 9s; the clip will loop or hold)
 - 3 cards in a row from 48s (max 2: put a picture between them)
 - 3 cards in a row from 138s (max 2: put a picture between them)
 - 4 cards in a row from 373s (max 2: put a picture between them)
@@ -50,8 +48,8 @@ Face on screen **2%** · 109 shots · 10 source · 3 number · 25 title · 51 st
 | 2:45–2:51 | stock | risk assessment checklist on a clipboard, audit |
 | 2:51–2:59 | list | Who's responsible? / Whoever builds the system / Whoever uses it / Whoever operates it |
 | 2:59–3:05 | stock | contract clause highlighted with a marker pen |
-| 3:05–3:16 | gulfmap | Where the impact reaches / Dubai / Riyadh |
-| 3:16–3:26 | title | Inside the center only, not the whole UAE |
+| 3:05–3:15 | gulfmap | Where the impact reaches / Dubai / Riyadh |
+| 3:15–3:26 | title | Inside the center only, not the whole UAE |
 | 3:26–3:32 | title | Wissam's take |
 | 3:32–3:37 | stock | empty marble bank hall at night, one terminal glowing |
 | 3:37–3:42 | stock | empty marble bank hall at night, one terminal glowing |
@@ -67,66 +65,68 @@ Face on screen **2%** · 109 shots · 10 source · 3 number · 25 title · 51 st
 | 4:34–4:39 | title | Who protects the test copy? |
 | 4:39–4:44 | stock | cybersecurity shield, steel shield deflecting steel balls |
 | 4:44–4:52 | title | Who can get into the test environment? |
-| 4:52–4:58 | title | Wissam's take |
-| 4:58–5:03 | stock | worn steel lock on a mesh cage door, soft server hall behind it |
-| 5:03–5:07 | stock | worn steel lock on a mesh cage door, soft server hall behind it |
+| 4:52–4:59 | title | Wissam's take |
+| 4:59–5:07 | stock | worn steel lock on a mesh cage door, soft server hall behind it |
 | 5:07–5:12 | title | Story 4 of 7: Saudi Arabia and "AI First" |
 | 5:12–5:20 | source | Arab News: Saudi Arabia issues ‘AI First’ policy to boost productivity, improve services |
-| 5:20–5:27 | illustration | a miniature limestone civic building with a row of doors along its front, one brass door standing open with a soft glow while the others stay closed |
-| 5:27–5:35 | list | Three conditions / Suitable / Doable / Measurable benefit |
-| 5:35–5:43 | stock | stack of policy documents and compliance reports on an office desk |
-| 5:43–5:46 | title | What does it mean? |
-| 5:46–5:54 | stock | room where startup founders pitch to a panel |
-| 5:54–5:59 | stock | concrete vault blast door opens onto caged server racks |
-| 5:59–6:04 | stock | concrete vault blast door opens onto caged server racks |
-| 6:04–6:12 | stock | archived patient files on shelves in a records room |
-| 6:12–6:18 | title | Story 5 of 7: The UAE raises its cyber readiness |
-| 6:18–6:31 | source | The National: From deepfakes to rogue AI agents: Businesses in UAE face new era of cyber threats in 2027 |
-| 6:31–6:43 | number | 250,000 / attempts a day at the peak, not breaches |
-| 6:43–6:47 | title | What does it mean? |
-| 6:47–6:55 | stock | confidential document folders in a filing cabinet drawer |
-| 6:55–7:03 | stock | confidential document folders in a filing cabinet drawer |
-| 7:03–7:08 | title | Which files can our tools open? |
-| 7:08–7:15 | title | Story 6 of 7: Anthropic and SpaceX clash over Claude |
-| 7:15–7:22 | source | Bloomberg.com: SpaceX and Tesla Lose Anthropic Access After Covertly Lifting Models: NYT |
-| 7:22–7:31 | illustration | a brass gate on a track sliding shut across a narrow channel between two limestone buildings, a line of small sealed boxes waiting before it |
-| 7:31–7:42 | photo | Elon Musk / Elon Musk, owner of SpaceX |
+| 5:20–5:28 | illustration | a miniature limestone civic building with a row of doors along its front, one brass door standing open with a soft glow while the others stay closed |
+| 5:28–5:36 | list | Three conditions / Suitable / Doable / Measurable benefit |
+| 5:36–5:43 | stock | stack of policy documents and compliance reports on an office desk |
+| 5:43–5:47 | title | What does it mean? |
+| 5:47–5:55 | stock | room where startup founders pitch to a panel |
+| 5:55–6:00 | stock | concrete vault blast door opens onto caged server racks |
+| 6:00–6:05 | stock | concrete vault blast door opens onto caged server racks |
+| 6:05–6:13 | stock | archived patient files on shelves in a records room |
+| 6:13–6:18 | title | Story 5 of 7: The UAE raises its cyber readiness |
+| 6:18–6:32 | source | The National: From deepfakes to rogue AI agents: Businesses in UAE face new era of cyber threats in 2027 |
+| 6:32–6:44 | number | 250,000 / attempts a day at the peak, not breaches |
+| 6:44–6:47 | title | What does it mean? |
+| 6:47–6:56 | stock | confidential document folders in a filing cabinet drawer |
+| 6:56–7:04 | stock | confidential document folders in a filing cabinet drawer |
+| 7:04–7:09 | title | Which files can our tools open? |
+| 7:09–7:16 | title | Story 6 of 7: Anthropic and SpaceX clash over Claude |
+| 7:16–7:24 | source | Bloomberg.com: SpaceX and Tesla Lose Anthropic Access After Covertly Lifting Models: NYT |
+| 7:24–7:32 | illustration | a brass gate on a track sliding shut across a narrow channel between two limestone buildings, a line of small sealed boxes waiting before it |
+| 7:32–7:42 | photo | Elon Musk / Elon Musk, owner of SpaceX |
 | 7:42–7:45 | title | What does it mean? |
 | 7:45–7:54 | stock | empty conference room with a city view, long table and chairs |
-| 7:54–8:02 | stock | empty conference room with a city view, long table and chairs |
-| 8:02–8:06 | title | Wissam's take |
-| 8:06–8:15 | stock | blue-hour Gulf office, blue task tiles leave screen, gold arrives |
-| 8:15–8:20 | title | Story 7 of 7: Anthropic stops a test on users' computers |
-| 8:20–8:27 | stock | sending a customer file from an office laptop |
-| 8:27–8:33 | stock | sending a customer file from an office laptop |
-| 8:33–8:41 | number | Less than 10% / of free and paid individual accounts, according to Anthropic |
-| 8:41–8:46 | stock | hard drive pulled half out of a storage server full of drives |
+| 7:54–8:03 | stock | empty conference room with a city view, long table and chairs |
+| 8:03–8:07 | title | Wissam's take |
+| 8:07–8:16 | stock | blue-hour Gulf office, blue task tiles leave screen, gold arrives |
+| 8:16–8:21 | title | Story 7 of 7: Anthropic stops a test on users' computers |
+| 8:21–8:28 | stock | sending a customer file from an office laptop |
+| 8:28–8:34 | stock | sending a customer file from an office laptop |
+| 8:34–8:42 | number | Less than 10% / of free and paid individual accounts, according to Anthropic |
+| 8:42–8:46 | stock | hard drive pulled half out of a storage server full of drives |
 | 8:46–8:51 | stock | hard drive pulled half out of a storage server full of drives |
-| 8:51–8:56 | source | Axios: Claude users are canceling in fury over Anthropic's hidden tracking tool |
-| 8:56–8:59 | title | What does it mean? |
-| 8:59–9:05 | illustration | an open laptop with a blank softly glowing screen on a tidy office desk, a personal brass house key ring lying on its keyboard, rows of empty office desks behind |
-| 9:05–9:10 | illustration | an open laptop with a blank softly glowing screen on a tidy office desk, a personal brass house key ring lying on its keyboard, rows of empty office desks behind |
-| 9:10–9:24 | motion | house animation |
-| 9:24–9:31 | stock | sealed steel vault cabinet beside a lit glass server cabinet |
-| 9:31–9:37 | stock | sealed steel vault cabinet beside a lit glass server cabinet |
-| 9:37–9:47 | motion | house animation |
+| 8:51–8:57 | source | Axios: Claude users are canceling in fury over Anthropic's hidden tracking tool |
+| 8:57–9:00 | title | What does it mean? |
+| 9:00–9:05 | illustration | an open laptop with a blank softly glowing screen on a tidy office desk, a personal brass house key ring lying on its keyboard, rows of empty office desks behind |
+| 9:05–9:11 | illustration | an open laptop with a blank softly glowing screen on a tidy office desk, a personal brass house key ring lying on its keyboard, rows of empty office desks behind |
+| 9:11–9:20 | face |  |
+| 9:20–9:25 | title | The tool's maker should say what it collects |
+| 9:25–9:31 | stock | sealed steel vault cabinet beside a lit glass server cabinet |
+| 9:31–9:38 | stock | sealed steel vault cabinet beside a lit glass server cabinet |
+| 9:38–9:47 | face |  |
 | 9:47–9:56 | stock | engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk |
-| 9:56–10:00 | title | The Radar |
-| 10:00–10:08 | stock | text appearing line by line on a dark screen, blinking cursor |
-| 10:08–10:16 | source | وكالة الأنباء السعودية: CST Issues AI Services and Models Response Time Performance in Saudi Arabia 2026 Report |
-| 10:16–10:20 | stock | macro across phone glass, chat text, black gold pen |
-| 10:20–10:32 | photo | Donald Trump / Donald Trump, US President |
-| 10:32–10:37 | source | Dawn: Trump will not sign China AI chip bill but will let it become law |
-| 10:37–10:42 | stock | cased gold chips at control gate, cyan lanes open, orange lane shuttered |
-| 10:42–10:49 | source | Business Recorder: China weighs broader rare earth export curbs in showdown over US chip bill, sources say |
-| 10:49–10:57 | stock | electronics assembly line in a factory, machine head placing components |
-| 10:57–11:04 | motion | house animation |
+| 9:56–10:01 | title | The Radar |
+| 10:01–10:09 | stock | text appearing line by line on a dark screen, blinking cursor |
+| 10:09–10:16 | source | وكالة الأنباء السعودية: CST Issues AI Services and Models Response Time Performance in Saudi Arabia 2026 Report |
+| 10:16–10:21 | stock | macro across phone glass, chat text, black gold pen |
+| 10:21–10:32 | photo | Donald Trump / Donald Trump, US President |
+| 10:32–10:38 | source | Dawn: Trump will not sign China AI chip bill but will let it become law |
+| 10:38–10:42 | stock | cased gold chips at control gate, cyan lanes open, orange lane shuttered |
+| 10:42–10:50 | source | Business Recorder: China weighs broader rare earth export curbs in showdown over US chip bill, sources say |
+| 10:50–10:57 | stock | electronics assembly line in a factory, machine head placing components |
+| 10:57–11:04 | face |  |
 | 11:04–11:11 | stock | drone fly-in over desert data halls, rooftop fans and rising vapour |
-| 11:11–11:17 | stock | drone fly-in over desert data halls, rooftop fans and rising vapour |
-| 11:17–11:23 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
-| 11:23–11:29 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
-| 11:29–11:36 | stock | data center security door with access control |
-| 11:36–11:42 | stock | data center security door with access control |
-| 11:42–12:03 | motion | house animation |
+| 11:11–11:18 | stock | drone fly-in over desert data halls, rooftop fans and rising vapour |
+| 11:18–11:24 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
+| 11:24–11:30 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
+| 11:30–11:36 | stock | data center security door with access control |
+| 11:36–11:43 | stock | data center security door with access control |
+| 11:43–11:52 | face |  |
+| 11:52–12:01 | title | If your AI service stopped tomorrow, do you have a backup? |
+| 12:01–12:04 | face |  |
 
 </details>

@@ -258,5 +258,132 @@
     ],
     "stable": true,
     "language": "en"
+  },
+  {
+    "scores": {
+      "hook": 9,
+      "clarity": 9,
+      "pacing": 9,
+      "flow": 10,
+      "arabic": 10,
+      "value": 9
+    },
+    "minimum": 9,
+    "verdict": "Clean, well-sourced English that sounds native. Before recording, tighten the cold open, add pauses to the three long runs, label the What If advice as Wissam's view, and give the SpaceX story a Gulf angle.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story or question",
+        "quote": "Also today: code stolen from Gemini, and a test nobody told users about."
+      },
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook exceeds 45 words (62 spoken words)",
+        "quote": "G42, a company in the UAE, has US approval to receive advanced AI chips."
+      },
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts instead of continuing",
+        "quote": "the US has allowed two companies in the UAE to receive advanced chips, but only until a set date."
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "If a company in the center has a system that infers things about people"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "If your company is in Amman or Riyadh and it sells a system"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "because data sovereignty, meaning keeping control over your own data, is one of the policy's five principles"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "Google says it has shut off the attacker's access, and that there's no evidence"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Story never says what it means for an ordinary person",
+        "quote": "But China hasn't announced an official decision yet."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Because the same thing could happen to any company that makes software"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Then something else came out, separate from the test."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "In my opinion, there are five steps any company can start on now."
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "Transition reads as translated",
+        "quote": "And now the radar: one story from Riyadh, and one from Washington."
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Story has no regional-lens beat for the Gulf",
+        "quote": "And that can happen at any company."
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Personal view not labelled on screen as Wissam's view",
+        "quote": "In my opinion, there are five steps any company can start on now."
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "Then something else came out",
+        "problem": "Over 90 words of new facts (chat titles, location, two years, deletion, example) pour out with no breath, so listeners lose the second revelation.",
+        "fix": "Insert [Pause] after 'to an outside company that helps it catch fraud.' and another after 'So here, the type of account made no difference.' so the chat-title leak, its scope, and the company's response land as three separate beats."
+      },
+      {
+        "where": "In my opinion, there are five steps",
+        "problem": "The host switches into personal recommendation inside the What If segment with no on-screen label, and then runs five long steps without a single pause.",
+        "fix": "Add [Visual: title Wissam's take] before the line, or rephrase to 'Here are five steps many continuity plans start with.' Add [Pause] after step two and after step four."
+      },
+      {
+        "where": "Our first story: the US",
+        "problem": "The listener just heard the G42 approval and its end date, then hears it again, while the cold open itself runs 62 words and teases two other stories.",
+        "fix": "Cut the cold open to: 'G42, a company in the UAE, has US approval to receive advanced AI chips. That approval ends on its own on April 6, unless Washington renews it. So who really controls the tools your work depends on?' Then open story 1 with: 'Our first story picks up there: the rules are set by a government office called the Bureau of Industry and Security, or BIS.'"
+      }
+    ],
+    "samples": [
+      {
+        "hook": 9,
+        "clarity": 9,
+        "pacing": 9,
+        "flow": 10,
+        "arabic": 10,
+        "value": 9
+      }
+    ],
+    "stable": true,
+    "language": "en"
   }
 ]

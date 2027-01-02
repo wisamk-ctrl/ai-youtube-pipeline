@@ -14,8 +14,8 @@
   },
   {
    "area": "structure",
-   "severity": "minor",
-   "problem": "About 13.8 minutes at 150 words a minute; the playbook asks 11 to 12.",
+   "severity": "major",
+   "problem": "About 16.2 minutes at 150 words a minute; the playbook asks 11 to 12.",
    "fix": "Cut or deepen the analysis, never pad with stories.",
    "at": null,
    "kind": "fix now",
@@ -35,7 +35,7 @@
   {
    "area": "structure",
    "severity": "minor",
-   "problem": "7 deep stories without the «What it means» switch: «US Approval for G42», «The DIFC Rules», «The Gemini Code Theft», «AI First in Saudi Arabia».",
+   "problem": "8 deep stories without the «What it means» switch: «US Approval for G42», «The DIFC Rules», «The Gemini Code Theft», «AI First in Saudi Arabia».",
    "fix": "One spoken line and a [Visual: title What it means] card where the news ends.",
    "at": null,
    "kind": "fix now",
@@ -53,29 +53,9 @@
    "where": "whole episode"
   },
   {
-   "area": "structure",
-   "severity": "major",
-   "problem": "The hook does not land: The first 30 seconds name G42 and the April 6 date, then pivot to a vague question and a teaser for two more stories, so the hook is a headline list with no single 'why it matters' beat.",
-   "fix": "Rewrite the first 30 seconds around one story and why it matters.",
-   "at": null,
-   "kind": "fix now",
-   "gate": false,
-   "where": "cold open"
-  },
-  {
    "area": "pacing",
    "severity": "minor",
-   "problem": "«Opening» drags: Three stories are packed into 79 words and the host intro arrives at 32 s; the hook never settles on one.",
-   "fix": "Cut the repeat or the run of figures there.",
-   "at": null,
-   "kind": "fix now",
-   "gate": false,
-   "where": "Opening"
-  },
-  {
-   "area": "pacing",
-   "severity": "minor",
-   "problem": "«US Approval for G42» drags: About 105 s. It opens with background on BIS, and the fact is restated as 'simply runs out' and then 'if Washington says nothing, it ends'.",
+   "problem": "«US Approval for G42» drags: Opens on BIS background, and the caveat, the permit metaphor and the question to ask all come after the date has already been said twice.",
    "fix": "Cut the repeat or the run of figures there.",
    "at": null,
    "kind": "fix now",
@@ -85,7 +65,7 @@
   {
    "area": "pacing",
    "severity": "minor",
-   "problem": "«The DIFC Rules» drags: At 116 s it is the longest story for the least gripping subject. The 'infers' explainer, the three-role list, the map and the caveat stack up before the view.",
+   "problem": "«The DIFC Rules» drags: Almost two minutes; the 'why it matters' line is late and the Amman/Riyadh detail adds a branch.",
    "fix": "Cut the repeat or the run of figures there.",
    "at": null,
    "kind": "fix now",
@@ -95,7 +75,7 @@
   {
    "area": "pacing",
    "severity": "minor",
-   "problem": "«Cybersecurity in the UAE» rushed: At 56 s the 250,000 figure is followed by an abrupt swerve to internal AI tool permissions; the 'so what' is not earned.",
+   "problem": "«Cybersecurity in the UAE» rushed: The pivot from outside attacks to internal AI file access comes in one breath and the regional lens is thin.",
    "fix": "Give it room: a [Pause] or one more sentence of why it matters.",
    "at": null,
    "kind": "fix now",
@@ -105,8 +85,8 @@
   {
    "area": "pacing",
    "severity": "minor",
-   "problem": "«Anthropic's Test» rushed: The story ends on a single analysis line and then cuts to a separate view section, so the beats feel clipped.",
-   "fix": "Give it room: a [Pause] or one more sentence of why it matters.",
+   "problem": "«Anthropic's Test» drags: Two separate revelations stack up with a run of figures in quick succession, so the second one gets lost.",
+   "fix": "Cut the repeat or the run of figures there.",
    "at": null,
    "kind": "fix now",
    "gate": false,
@@ -115,18 +95,8 @@
   {
    "area": "pacing",
    "severity": "minor",
-   "problem": "«Wissam's Take» drags: A stand-alone view after the Story 7 analysis delays the Radar, and it sits between two story-shaped blocks with no break.",
-   "fix": "Cut the repeat or the run of figures there.",
-   "at": null,
-   "kind": "fix now",
-   "gate": false,
-   "where": "Wissam's Take"
-  },
-  {
-   "area": "pacing",
-   "severity": "minor",
-   "problem": "«The Radar» drags: Two unrelated items are packed into 67 s, and the chip law runs on with a China follow-up.",
-   "fix": "Cut the repeat or the run of figures there.",
+   "problem": "«The Radar» rushed: Two unrelated items, with the chip law rushed and linked to nothing.",
+   "fix": "Give it room: a [Pause] or one more sentence of why it matters.",
    "at": null,
    "kind": "fix now",
    "gate": false,
@@ -135,28 +105,18 @@
   {
    "area": "pacing",
    "severity": "minor",
-   "problem": "«The Week in Short» drags: 61 s, roughly twice the 45 to 60 s target. It re-reads earlier material as three points and adds a 'Where's the proof?' theme the opening never set up.",
+   "problem": "«What If?» drags: Almost two minutes of a five-step list, and the personal view is not marked until the middle.",
    "fix": "Cut the repeat or the run of figures there.",
    "at": null,
    "kind": "fix now",
    "gate": false,
-   "where": "The Week in Short"
+   "where": "What If?"
   },
   {
    "area": "structure",
    "severity": "major",
-   "problem": "'G42... April 6' then 'The tools your work depends on...' then 'Also today...' feels like three openings, and the viewer doesn't know which one is the point.",
-   "fix": "Hook on one line (G42's approval lapses on April 6 unless Washington renews), give one sentence on why it matters to a regional company, and cut the 'Also today' teaser or move it after the intro.",
-   "at": null,
-   "kind": "fix now",
-   "gate": false,
-   "where": "cold open"
-  },
-  {
-   "area": "structure",
-   "severity": "major",
-   "problem": "At about 13.8 minutes the episode is over the 11 to 12 minute target, and a viewer feels the back half sag from 'Wissam's Take' onward.",
-   "fix": "Trim about two minutes: shorten the DIFC and G42 background, cut the repeated 'What does it mean?' lead-ins, and tighten the Radar and the week recap.",
+   "problem": "At 16.2 minutes the episode runs about four minutes over the 11 to 12 minute target, and a viewer will feel it by the middle.",
+   "fix": "Cut to about 12 minutes: shorten stories 5 and 7 to quick ones, cut the Radar to two lines, and drop the separate 'What If?' section or fold it into two steps.",
    "at": null,
    "kind": "fix now",
    "gate": false,
@@ -165,8 +125,28 @@
   {
    "area": "structure",
    "severity": "major",
-   "problem": "'The US has rules for selling its advanced chips abroad' opens on background, then 'if Washington says nothing, it ends' restates the hook before the caveat that 'nobody can say today that any service is going to stop'.",
-   "fix": "Open with the fact itself, put the 'nothing stops today' caveat straight after 'simply runs out', and delete the repeated 'if it isn't renewed, it ends' line.",
+   "problem": "Seven deep stories of 60 to 116 seconds each, with no quick ones, make every story feel the same weight, so there is no change of pace.",
+   "fix": "Rank the seven by importance: keep three as deep stories and turn the others (for example AI First, Cybersecurity, SpaceX) into 30 to 45 second quick ones.",
+   "at": null,
+   "kind": "pipeline change",
+   "gate": false,
+   "where": "whole episode"
+  },
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "'In my opinion, there are five steps' comes after a long stretch of lists with no label, and the viewer feels they are getting a checklist, not the news they came for.",
+   "fix": "Cut the five steps to two or three, and move the on-screen 'Wissam's view' label to the first line of the segment.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "What If?"
+  },
+  {
+   "area": "structure",
+   "severity": "major",
+   "problem": "The first story starts with 'The US has rules for selling its advanced chips abroad' and restates the hook, so the viewer hears the date again and waits for something new.",
+   "fix": "Open the story on the new fact, Core42 and the note in the rule, and put 'nobody can say today that any service is going to stop' directly after 'simply runs out'.",
    "at": null,
    "kind": "fix now",
    "gate": false,
@@ -174,9 +154,29 @@
   },
   {
    "area": "structure",
-   "severity": "major",
-   "problem": "'What comes next is my personal opinion, not news. In my opinion...' says the label twice, and the view sits as its own section after Story 7 with no link back to it, so it reads as stacked.",
-   "fix": "Fold it into the end of Story 7 as the main view, drop the second 'In my opinion', and keep the other stories' views to about 15 seconds.",
+   "severity": "minor",
+   "problem": "'Also today: code stolen from Gemini, and a test nobody told users about' plus the control-and-data question make two hooks, and the closing theme 'Where's the proof?' is never set up.",
+   "fix": "Keep one line of thesis after the G42 date, 'who controls the tools and who can see your data', and cut the teaser for the other stories.",
+   "at": null,
+   "kind": "fix now",
+   "gate": false,
+   "where": "Opening"
+  },
+  {
+   "area": "pacing",
+   "severity": "minor",
+   "problem": "The same 'What does it mean?' card and a 'So, ...?' question appear six times, so by story 5 the device feels mechanical (the rules check flagged this too).",
+   "fix": "Keep the card on the three deep stories with a different wording each, and state the meaning directly in the quick ones.",
+   "at": null,
+   "kind": "pipeline change",
+   "gate": false,
+   "where": "What does it mean?"
+  },
+  {
+   "area": "structure",
+   "severity": "minor",
+   "problem": "A main view comes straight after story 7 as its own section, then the Radar follows, so the view feels stacked and the short views in each story dilute it.",
+   "fix": "Label it as the view on the Anthropic test and make it the one main view, and cut the short 'In my opinion' lines from the DIFC and Gemini stories to one or two.",
    "at": null,
    "kind": "fix now",
    "gate": false,
@@ -184,29 +184,9 @@
   },
   {
    "area": "structure",
-   "severity": "major",
-   "problem": "After 'someone knocking on the door' the script jumps to 'the danger isn't only from outside. The AI tool the company brought in...' and a viewer feels the logic break.",
-   "fix": "Add one bridging line on why a raised alert level makes a company check what its own tools can reach, before the salaries and contracts example.",
-   "at": null,
-   "kind": "fix now",
-   "gate": false,
-   "where": "Cybersecurity in the UAE"
-  },
-  {
-   "area": "structure",
    "severity": "minor",
-   "problem": "The recap brings in 'Where's the proof?', a theme the opening never set up, and at 61 s it runs long as a re-read of the stories.",
-   "fix": "Align the opening question with the three recap points (control, proof, data) and cut the recap to 45 to 60 seconds with one line per point.",
-   "at": null,
-   "kind": "fix now",
-   "gate": false,
-   "where": "The Week in Short"
-  },
-  {
-   "area": "pacing",
-   "severity": "minor",
-   "problem": "'the chip law we talked about last week' means nothing to a new viewer, and the law is easily merged with the G42 rule.",
-   "fix": "Say in the script's own words that the law is separate from the G42 approval, and drop the reference to last week.",
+   "problem": "'the chip law we talked about last week' means nothing to a new viewer, and it is not clear how it relates to G42.",
+   "fix": "Say 'a US chip export law, a different thing from the G42 approval' and drop the reference to last week.",
    "at": null,
    "kind": "fix now",
    "gate": false,
@@ -215,37 +195,27 @@
   {
    "area": "structure",
    "severity": "minor",
-   "problem": "'Our Thursday episode didn't mention it, so this story is a follow-up' is a dangling reference that pulls a new viewer out of the story.",
-   "fix": "Cut the sentence and start the story on the audit-and-certificate fact.",
+   "problem": "The bottom line repeats all the conclusions at length and comes before the closing CTA, which asks a backup question that the 'What If?' section already raised.",
+   "fix": "Cut the recap to about 45 seconds, and make the CTA one short line: like, subscribe, and comment on the backup question.",
    "at": null,
    "kind": "fix now",
    "gate": false,
-   "where": "The DIFC Rules"
+   "where": "The Week in Short"
   },
   {
    "area": "pacing",
    "severity": "minor",
-   "problem": "The 'What does it mean?' card with a 'So, ...?' question appears in six stories, and by the fourth it feels like a routine rather than a turn.",
-   "fix": "Keep the card in three or four stories with different wording, and state the meaning directly in the rest.",
+   "problem": "'Then something else came out, separate from the test' begins a second revelation with figures in quick succession, and the listener loses it.",
+   "fix": "Add a [Pause] before it and cut it to two steps: the chat titles, then the two years.",
    "at": null,
-   "kind": "pipeline change",
+   "kind": "fix now",
    "gate": false,
-   "where": "whole episode"
-  },
-  {
-   "area": "structure",
-   "severity": "minor",
-   "problem": "Almost every story closes with a 'Wissam's take' beat, so the views blur together and the main one loses weight.",
-   "fix": "Pick one main view, cap the short views at a few, and leave out any that would only repeat the story's question.",
-   "at": null,
-   "kind": "pipeline change",
-   "gate": false,
-   "where": "whole episode"
+   "where": "Anthropic's Test"
   }
  ],
  "measures": {
-  "minutes": 13.8,
-  "sections": 12,
+  "minutes": 16.2,
+  "sections": 13,
   "wpm": 150.0,
   "first_30s": "G42, a company in the UAE, has US approval to receive advanced AI chips. That approval ends on its own on April 6, unless Washington renews it. The tools your work depends on: who controls them, and who can see your data? Also today: code stolen from Gemini, and a test nobody told users about. Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle",
   "sections_table": [
@@ -297,8 +267,8 @@
    {
     "title": "Cybersecurity in the UAE",
     "kind": "story",
-    "words": 139,
-    "seconds": 56,
+    "words": 151,
+    "seconds": 60,
     "start": 431,
     "view": false,
     "means": false
@@ -308,16 +278,16 @@
     "kind": "story",
     "words": 200,
     "seconds": 80,
-    "start": 486,
+    "start": 491,
     "view": false,
     "means": false
    },
    {
     "title": "Anthropic's Test",
     "kind": "story",
-    "words": 157,
-    "seconds": 63,
-    "start": 566,
+    "words": 251,
+    "seconds": 100,
+    "start": 571,
     "view": false,
     "means": false
    },
@@ -326,7 +296,7 @@
     "kind": "story",
     "words": 134,
     "seconds": 54,
-    "start": 629,
+    "start": 672,
     "view": false,
     "means": false
    },
@@ -335,16 +305,25 @@
     "kind": "radar",
     "words": 167,
     "seconds": 67,
-    "start": 683,
+    "start": 725,
+    "view": false,
+    "means": false
+   },
+   {
+    "title": "What If?",
+    "kind": "story",
+    "words": 271,
+    "seconds": 108,
+    "start": 792,
     "view": false,
     "means": false
    },
    {
     "title": "The Week in Short",
     "kind": "story",
-    "words": 153,
-    "seconds": 61,
-    "start": 750,
+    "words": 148,
+    "seconds": 59,
+    "start": 900,
     "view": false,
     "means": false
    },
@@ -353,79 +332,79 @@
     "kind": "sign-off",
     "words": 37,
     "seconds": 15,
-    "start": 811,
+    "start": 960,
     "view": false,
     "means": false
    }
   ],
   "hook": {
-   "lands": false,
-   "note": "The first 30 seconds name G42 and the April 6 date, then pivot to a vague question and a teaser for two more stories, so the hook is a headline list with no single 'why it matters' beat."
+   "lands": true,
+   "note": "The G42 date and stake land inside 15 seconds, but the teaser for two more stories and the control-and-data question make it feel like two openings, and the host intro comes at about 25 seconds."
   },
   "pacing": [
    {
     "section": "Opening",
-    "verdict": "drags",
-    "why": "Three stories are packed into 79 words and the host intro arrives at 32 s; the hook never settles on one."
+    "verdict": "holds",
+    "why": "Starts straight on the story; the extra teaser line is the only weight."
    },
    {
     "section": "US Approval for G42",
     "verdict": "drags",
-    "why": "About 105 s. It opens with background on BIS, and the fact is restated as 'simply runs out' and then 'if Washington says nothing, it ends'."
+    "why": "Opens on BIS background, and the caveat, the permit metaphor and the question to ask all come after the date has already been said twice."
    },
    {
     "section": "The DIFC Rules",
     "verdict": "drags",
-    "why": "At 116 s it is the longest story for the least gripping subject. The 'infers' explainer, the three-role list, the map and the caveat stack up before the view."
+    "why": "Almost two minutes; the 'why it matters' line is late and the Amman/Riyadh detail adds a branch."
    },
    {
     "section": "The Gemini Code Theft",
     "verdict": "holds",
-    "why": "A clear incident with a strong image (the forgotten kitchen door), attributed well."
+    "why": "Clean beats, but 'lock on the front door' repeats the test-environment point made just before it."
    },
    {
     "section": "AI First in Saudi Arabia",
     "verdict": "holds",
-    "why": "Tight, with a clear regional payoff for anyone who sells to the government."
+    "why": "Short, clear, and the three conditions are easy to follow."
    },
    {
     "section": "Cybersecurity in the UAE",
     "verdict": "rushed",
-    "why": "At 56 s the 250,000 figure is followed by an abrupt swerve to internal AI tool permissions; the 'so what' is not earned."
+    "why": "The pivot from outside attacks to internal AI file access comes in one breath and the regional lens is thin."
    },
    {
     "section": "SpaceX and Claude",
     "verdict": "holds",
-    "why": "The two versions are clear and the email analogy lands, but it gives no regional lens."
+    "why": "Two versions are laid out clearly; the view at the end is short."
    },
    {
     "section": "Anthropic's Test",
-    "verdict": "rushed",
-    "why": "The story ends on a single analysis line and then cuts to a separate view section, so the beats feel clipped."
+    "verdict": "drags",
+    "why": "Two separate revelations stack up with a run of figures in quick succession, so the second one gets lost."
    },
    {
     "section": "Wissam's Take",
-    "verdict": "drags",
-    "why": "A stand-alone view after the Story 7 analysis delays the Radar, and it sits between two story-shaped blocks with no break."
+    "verdict": "holds",
+    "why": "A proper view with a counterpoint, but it sits as a separate block after story 7 and is followed at once by the Radar."
    },
    {
     "section": "The Radar",
+    "verdict": "rushed",
+    "why": "Two unrelated items, with the chip law rushed and linked to nothing."
+   },
+   {
+    "section": "What If?",
     "verdict": "drags",
-    "why": "Two unrelated items are packed into 67 s, and the chip law runs on with a China follow-up."
+    "why": "Almost two minutes of a five-step list, and the personal view is not marked until the middle."
    },
    {
     "section": "The Week in Short",
-    "verdict": "drags",
-    "why": "61 s, roughly twice the 45 to 60 s target. It re-reads earlier material as three points and adds a 'Where's the proof?' theme the opening never set up."
-   },
-   {
-    "section": "Closing",
     "verdict": "holds",
-    "why": "Short, with a specific comment question that matches the theme."
+    "why": "The recap gives a useful thread, but it runs close to a minute and adds a third theme the opening never set up."
    }
   ]
  },
  "notes": [],
  "ran": true,
- "cost_usd": 0.052
+ "cost_usd": 0.0535
 }

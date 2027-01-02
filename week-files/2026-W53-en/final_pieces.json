@@ -3,8 +3,8 @@
  "main": "final_subtitled.mp4",
  "master": null,
  "settings": {
-  "w": 1280,
-  "h": 720,
+  "w": 3840,
+  "h": 2160,
   "rate": "30/1",
   "preset": "veryfast",
   "crf": 16,
@@ -12,91 +12,91 @@
   "font_size": 54,
   "master": null
  },
- "reused": 0,
- "encoded": 14,
+ "reused": 2,
+ "encoded": 12,
  "pieces": [
   {
    "kind": "programme",
-   "key": "3fd787d130820022cebc48d05a5b46e04b6d8cda26c0cd3f2485278482a7d6f1",
+   "key": "71f484d278fe3d465410a4f88144500605c449d917e013e4c7eb37160f39137f",
    "start": 0,
    "frames": 964
   },
   {
    "kind": "sting",
-   "key": "4abdef75aa7d009f906eb7709b6969eb384cac4104b45746986d6ad0fde27a0f",
+   "key": "a249eea2f1b93f0d8509adde236326d895df501bcb2da9e932be00cbf0101a57",
    "start": 964,
    "frames": 150
   },
   {
    "kind": "programme",
-   "key": "4c210a3345021e45828ebf45857fe3d331f77d12e1a931a269aaf6d07c0775df",
+   "key": "cf5f0d8c2b45f3aab4c5450cf2911801b17324b6695052a1f673ca70daf436f2",
    "start": 1114,
    "frames": 2699
   },
   {
    "kind": "programme",
-   "key": "668407581e0dfc94079a6776951bea982da06eadcd05b2344bfe5ab947860913",
+   "key": "0b588b47e3748cd5cd38f374cf13d2eda316a68274a6a12d8318affcdb8bb8fa",
    "start": 3813,
    "frames": 3001
   },
   {
    "kind": "programme",
-   "key": "bedd4d74d1dd6ce6bfa61bc16242d514cb94de554ecf7d23c2ad76837f83a830",
+   "key": "3cd3303f4b7f8d7634c51b076602f14cc6f9688e2f50687a2d070625b8620d7b",
    "start": 6814,
-   "frames": 2565
+   "frames": 2562
   },
   {
    "kind": "programme",
-   "key": "992d8f34bb8c8efaab8f7a94e7580bb0845a50bf92c44c63077b7b2f1b9a59f8",
-   "start": 9379,
-   "frames": 1953
+   "key": "807c29d1b0a41cab3722243a6502e69e4d54e29d921a98a3cf0c48303571064d",
+   "start": 9376,
+   "frames": 1975
   },
   {
    "kind": "programme",
-   "key": "f5c573cb4c261a77852c4800f785d226fb665a569bfc5203fb39e623f4d1b871",
-   "start": 11332,
+   "key": "c4ed832a4835db3e1f4da66d3dc2cf4733527ea46ed65adb02c89ec40c7f3f2d",
+   "start": 11351,
    "frames": 1685
   },
   {
    "kind": "programme",
-   "key": "ac69011286eed2fdf83e471d51ab1aa30dbb8aa7eeac2c81a1179ed61a7fc68a",
-   "start": 13017,
-   "frames": 2002
+   "key": "bb0f2767fd942f2f2a6583af7cf1cbd9f54aaa5b047b6767c16b5025332bcdd4",
+   "start": 13036,
+   "frames": 2005
   },
   {
    "kind": "programme",
-   "key": "d6e5b1eebd9003fa195868f30e17d53e1eaeca960f4e11be1b61b804ae57c59e",
-   "start": 15019,
-   "frames": 1653
+   "key": "a966c3c424f7a8427da5385ccaadc151e764074789873dd814ac9feba5f14f66",
+   "start": 15041,
+   "frames": 1656
   },
   {
    "kind": "programme",
-   "key": "df291aa1a6547d61636335af20b52878bddb3f2b3852bd25fc77fa5a07d77322",
-   "start": 16672,
-   "frames": 1367
+   "key": "25e93a3a7b745290e292ca23ae9fcb0fdb7e2330b48f5dbaee4d1ac999e39143",
+   "start": 16697,
+   "frames": 1361
   },
   {
    "kind": "programme",
-   "key": "964e366675abde57ec40d74777615a03bb21b2e663b3fe83ee763e0ee1e6f935",
-   "start": 18039,
-   "frames": 1834
+   "key": "211871811a6e21f4946bab107978ca2c70cdb3033d6a47a4496b98cbd9993413",
+   "start": 18058,
+   "frames": 1831
   },
   {
    "kind": "programme",
-   "key": "ab66c251f92d6d53540d46a1ddb5e70e3980faa006ed1d760d8b5b3389c4facb",
-   "start": 19873,
-   "frames": 1645
+   "key": "cc75a23787901f2bbf18a443a535ecf78cfb5f0b7cb991288a5f34e16f350feb",
+   "start": 19889,
+   "frames": 1649
   },
   {
    "kind": "programme",
-   "key": "19360b26abdb89a4a2aeb5dfecc5bec8f0c40a1f451e6dd28252fc9eb82e38f6",
-   "start": 21518,
-   "frames": 349
+   "key": "0439fa2f16cf7d2d1d9c11b859815688562443102cabace8c0b90e1ba252623f",
+   "start": 21538,
+   "frames": 345
   },
   {
    "kind": "tail",
-   "key": "da5e718ce95dc915c4c56b80bc62e14f9d4916f9b4a6c7d770c3ce64554bba38",
-   "start": 21867,
+   "key": "b1f35b5266fec48eff91a4551ad677c718a5477506c503ea695577f141986ecc",
+   "start": 21883,
    "frames": 450
   }
  ]

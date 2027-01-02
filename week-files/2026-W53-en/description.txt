@@ -1,0 +1,46 @@
+One date sits in a US government rulebook: 6 April 2027. That day, the authorization that lets G42 and Core42 in the UAE receive advanced American AI chips expires automatically, unless Washington gives notice otherwise. So the question for managers in the region this week is less which model is smartest, and more who controls your access and who you can trust with your data. Also coming: new AI rules in Dubai's DIFC, and Google's confirmation that an attacker copied code from two Gemini models.
+
+In this episode:
+00:00 Opening
+00:37 US Approval for G42
+02:07 The DIFC Rules
+03:47 The Gemini Code Theft
+05:12 AI First in Saudi Arabia
+06:18 Cybersecurity in the UAE
+07:14 SpaceX and Claude
+08:21 Anthropic's Test
+09:16 Wissam's Take
+10:01 The Radar
+11:02 The Week in Short
+11:57 Closing
+
+Sources:
+- Supplement No. 8 to Part 740: approved end users for advanced computing items in the UAE: https://www.bis.gov/regulations/ear/740
+- Dubai's DIFC tightens AI data protection rules, sets 2028 deadline: https://www.khaleejtimes.com/business/dubais-difc-tightens-ai-data-protection-rules-sets-2028-deadline
+- Google admits cyber intrusion to obtain code from two Gemini AI models: https://www.zawya.com/en/special-coverage/technology-telecom/google-admits-cyber-intrusion-to-obtain-code-from-two-gemini-ai-models-3348376
+- Google confirms theft of code from two Gemini AI models in cyberattack; no customer data accessed: https://gulfnews.com/technology/google-confirms-theft-of-code-from-two-gemini-ai-models-in-cyberattack-no-customer-data-accessed-1.500799772
+- Anthropic pledges to make cybersecurity ‘top priority’ in 2027 following AI lab breaches: https://siliconangle.com/2026/12/31/anthropic-pledges-to-make-cybersecurity-top-priority-in-2027-following-ai-lab-breaches/
+- Saudi Arabia issues ‘AI First’ policy to boost productivity, improve services: https://www.arabnews.com/saudi-arabia/saudi-arabia-issues-ai-first-policy-to-boost-productivity-improve-services-3018040
+- From deepfakes to rogue AI agents: Businesses in UAE face new era of cyber threats in 2027: https://www.thenationalnews.com/future/technology/2026/12/31/from-deepfakes-to-rogue-ai-agents-businesses-in-uae-face-new-era-of-cyber-threats-in-2027/
+- SpaceX and Tesla Lose Anthropic Access After Covertly Lifting Models: NYT: https://www.bloomberg.com/news/articles/2026-12-30/spacex-and-tesla-lose-anthropic-access-after-covertly-lifting-models-nyt
+- Musk says he cut off Anthropic at SpaceX, Tesla over 'tainted data' dispute: https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/
+- SpaceX'in Grok'u eğitmek için gizlice Claude'u kullandığı ortaya çıktı: https://webrazzi.com/2026/12/31/spacexin-groku-egitmek-icin-gizlice-claudeu-kullandigi-ortaya-cikti/
+- Anthropic turns off cybersecurity test after AI scanned users’ desktops: https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan
+- Claude users are canceling in fury over Anthropic's hidden tracking tool: https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool
+- Anthropic ends Claude data collection test from desktops after privacy backlash: https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html
+- CST Issues AI Services and Models Response Time Performance in Saudi Arabia 2026 Report: https://www.spa.gov.sa/en/N2766469
+- Saudi Arabia: HUMAIN Chat Records Shortest Average AI Model Response Time: https://english.aawsat.com/business/5357697-saudi-arabia-humain-chat-records-shortest-average-ai-model-response-time
+- China threatens reprisals as Trump says he will sign chip controls law: https://saudigazette.com.sa/article/667223/world/china-threatens-reprisals-as-trump-says-he-will-sign-chip-controls-law
+- Trump will not sign China AI chip bill but will let it become law: https://www.dawn.com/news/2054339/trump-will-not-sign-china-ai-chip-bill-but-will-let-it-become-law
+- China weighs broader rare earth export curbs in showdown over US chip bill, sources say: https://www.brecorder.com/news/40455005
+
+About the host:
+Wissam Kishek has spent 25 years in enterprise software across the Middle East, Turkey and Africa, at companies including Microsoft, Oracle and TIBCO. He now advises AI and software companies entering the region and builds AI products of his own.
+
+Stock footage: Wikimedia Commons (Gage Skidmore, CC BY-SA 4.0, Daniel Torok, Public domain)
+
+Partnerships: aithisweek.partnerships@gmail.com
+
+Note: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.
+
+#AI #AIChips #Gulf #G42 #Gemini #Claude #Anthropic #AINews #DIFC

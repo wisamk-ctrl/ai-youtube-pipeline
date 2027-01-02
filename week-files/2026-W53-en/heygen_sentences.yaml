@@ -698,3 +698,8 @@ dc176367d9c6492e:
   duration: 8.612
   text: '[warm] Through a test environment someone broke into, or a tool that opens
     more files than it should, or software that collects and doesn''t tell you.'
+92a44bdadf819464:
+  url: https://heygen-resources-prod.s3.amazonaws.com/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/25dd1b60a483415185d86ecc1465a8ff/id%3Dcbe9b5011c0a4369bc1c344919574c47.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3FLD4S3A4KKUO6OV%2F20270102%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Date=20270102T061857Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=6391140f73a31630f54b0c6ed238730247e1ba06365a57f54324c5abcd361a75
+  duration: 9.169
+  text: '[warm] The Saudi Data and AI Authority, Sadaaya, has issued a policy called
+    "AI First", together with the Digital Government Authority.'

@@ -142,7 +142,7 @@ And for ordinary people, the stated goal is better service. The question we want
 [Pause 2s]
 Our fifth story: the UAE is asking its sensitive sectors to raise their readiness.
 [Visual: source 329267b111]
-The Cybersecurity Council asked the energy, finance, health and transport sectors to raise their alert level. And it asked everyone, government and companies, to report any attack or attempted attack without delay.
+On December 25, the Cybersecurity Council asked the energy, finance, health and transport sectors to raise their alert level. And it asked everyone, government and companies, to report any attack or attempted attack without delay.
 [Pause]
 [Visual: number 250,000 | attempts a day at the peak, not breaches]
 During the Formula 1 race days in Abu Dhabi, attempts reached up to 250,000 a day, according to The National. Those are attempts. That's someone knocking on the door, not someone who got in.
@@ -198,6 +198,17 @@ So, what does this have to do with our companies?
 [Pause]
 [Visual: illustration an open laptop with a blank softly glowing screen on a tidy office desk, a personal brass house key ring lying on its keyboard, rows of empty office desks behind]
 An employee with their personal account open on a work computer could have been part of this test, without the company knowing. So it makes a difference which account the employee is working on.
+[Pause]
+[Visual: title A second matter: chat titles went to an outside company]
+Then something else came out, separate from the test. Anthropic admitted that it had been sending chat titles, by mistake, to an outside company that helps it catch fraud.
+[Visual: title In a few cases, the user's location too]
+In a few cases, it sent the user's location too.
+[Visual: title More than two years, on every type of plan]
+That went on for more than two years, on every type of plan. So here, the type of account made no difference.
+[Visual: title The company: the chats themselves were not sent]
+The company says the chats themselves weren't sent, and that it's working on getting the data deleted.
+[Visual: title A title alone can say a lot]
+But a title on its own can say a lot. Imagine one like: "Sales director's resignation".
 [Pause 2s]
 
 [Section: Wissam's Take]
@@ -205,7 +216,9 @@ An employee with their personal account open on a work computer could have been 
 [Face]
 What comes next is my personal opinion, not news.
 [On-Screen Text: Wissam's take]
-In my opinion, the company that makes the tool is the one that should tell you what it collects about you. It shouldn't take an outside researcher to discover it.
+In my opinion, the company that makes the tool is the one that should tell you what it collects about you.
+[Visual: title The tool's maker should say what it collects]
+It shouldn't take an outside researcher to discover it.
 [Pause]
 [Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
 And I understand the other side. If they explain every detail, the fraudster learns how to get around it. That's true.
@@ -242,6 +255,37 @@ China has threatened to respond. And according to Reuters, it's considering tigh
 Those are metals that factories need to make chips and devices. But China hasn't announced an official decision yet.
 [Pause 2s]
 
+[Section: What If?]
+[Visual: title What if the services stopped?]
+[Pause 2s]
+In our first story, we asked: if the service stops, what do we do tomorrow morning? Let's answer that.
+[Visual: title This is a "what if", not a prediction]
+This isn't news, and it isn't a prediction. It's just a question: what if? For news and safety instructions, follow the official channels in your country.
+[Visual: list What if one of these stopped? | Electricity | Internet | Cloud services]
+What if the electricity went out for a few days? Or the internet? Or the cloud stopped, meaning the faraway computers where your work is stored?
+[Pause]
+[Visual: title AWS statement, September 2026]
+Last September, AWS, Amazon's cloud company, said it couldn't restore data that was kept only in Bahrain, or only in one of its locations in the UAE.
+[Visual: title The second copy makes the difference]
+So for anyone who didn't have a copy somewhere else, even Amazon can't bring that data back.
+[Pause]
+[Visual: list Five steps | People | Electricity | Internet | Data | Daily work]
+In my opinion, there are five steps any company can start on now.
+[Visual: stock customer service headset on a call centre desk]
+Step one, people: agree how you'll reach each other if WhatsApp is down, and print the phone numbers on paper.
+[Visual: title Electricity: how many hours will the battery last?]
+Step two, electricity: know how many hours your batteries will last. And if you have a generator, test it now.
+[Visual: stock network cables plugged into a server rack]
+Step three, internet: have a second line, from a different provider, that doesn't follow the same route as the first.
+[Visual: title A second copy, far from the first]
+Step four, data: keep a second copy, far from the first. And if there's a law about where your data can be kept, ask your regulator before you move it.
+[Visual: stock risk assessment checklist on a clipboard, audit]
+And step five, daily work: write down how you'd pay salaries and serve customers for two days without computers.
+[Visual: title Try the backup for one hour]
+Then try the backup for one hour, on a quiet day.
+The idea isn't to be afraid. It's like the fire extinguisher in the office: it's there, and we hope we never need it.
+[Pause 2s]
+
 [Section: The Week in Short]
 [Visual: title The week in short]
 [Face]
@@ -257,13 +301,14 @@ Second point: big promises about AI aren't enough anymore. The DIFC wants a cert
 [Pause]
 [Visual: stock data center security door with access control]
 [On-Screen Text: Who can see your data?]
-And the third point: your data might be seen by someone you never thought of. Through a test environment someone broke into, or a tool that opens more files than it should, or software that collects and doesn't tell you.
+And the third point: your data might be seen by someone you never thought of. Through a tool that opens more files than it should, or software that collects and doesn't tell you.
 [Face]
 And the date we'll keep watching: April 6, 2027. That's the day the US approval for G42 ends, unless it's renewed.
 [Pause 2s]
 
 [Section: Closing]
-[Face]
+[Visual: title If your AI service stopped tomorrow, do you have a backup?]
 If you found this episode useful, give it a like, subscribe to the channel, and tell us in the comments: if your AI service stopped tomorrow, do you have a backup?
+[Face]
 [Pause]
 Thanks for watching, and take care.

@@ -7,19 +7,19 @@ G42, a company in the UAE, has US approval
 to receive advanced AI chips.
 
 3
-00:00:06,300 --> 00:00:08,900
+00:00:06,280 --> 00:00:08,900
 That approval ends on its own on April 6th,
 
 4
-00:00:08,900 --> 00:00:10,460
+00:00:08,900 --> 00:00:10,420
 unless Washington renews it.
 
 5
-00:00:10,880 --> 00:00:13,240
+00:00:10,880 --> 00:00:13,260
 The tools your work depends on, who controls
 
 6
-00:00:13,240 --> 00:00:14,900
+00:00:13,260 --> 00:00:14,880
 them, and who can see your data.
 
 7
@@ -47,7 +47,7 @@ I've spent 25 years in enterprise software
 across the Middle East, Turkey, and Africa.
 
 13
-00:00:32,320 --> 00:00:35,140
+00:00:32,340 --> 00:00:35,140
 Our first story, the US has allowed two companies
 
 14
@@ -59,7 +59,7 @@ in the UAE to receive advanced chips, but only
 until a set date.
 
 16
-00:00:39,880 --> 00:00:42,440
+00:00:39,900 --> 00:00:42,440
 The US has rules for selling its advanced chips
 
 17
@@ -75,19 +75,19 @@ They're set by a government office called the
 Bureau of Industry and Security, or BEAS.
 
 20
-00:00:48,300 --> 00:00:51,200
+00:00:48,300 --> 00:00:51,220
 Two UAE companies are on the office's approved
 
 21
-00:00:51,200 --> 00:00:54,940
-list, G42 and its cloud company, Core42.
+00:00:51,220 --> 00:00:54,960
+list, G42 and its cloud company Core42.
 
 22
-00:00:55,580 --> 00:00:57,460
+00:00:55,620 --> 00:00:57,480
 There's a small note in the rule.
 
 23
-00:00:58,100 --> 00:01:00,080
+00:00:58,080 --> 00:01:00,080
 If the Bureau doesn't announce anything new,
 
 24
@@ -99,7 +99,7 @@ its approval for the two companies simply runs
 out.
 
 26
-00:01:03,520 --> 00:01:05,640
+00:01:03,500 --> 00:01:05,640
 In other words, if Washington says nothing,
 
 27
@@ -107,7 +107,7 @@ In other words, if Washington says nothing,
 it ends.
 
 28
-00:01:07,360 --> 00:01:10,560
+00:01:07,340 --> 00:01:10,560
 So what does this mean for us? Think of it
 
 29
@@ -115,7 +115,7 @@ So what does this mean for us? Think of it
 like a residence permit with an expiry date.
 
 30
-00:01:13,420 --> 00:01:15,580
+00:01:13,400 --> 00:01:15,580
 If it isn't renewed, it ends.
 
 31
@@ -131,11 +131,11 @@ But the rule doesn't say what happens to chips
 that have already arrived, and it doesn't close
 
 34
-00:01:24,160 --> 00:01:25,640
+00:01:24,160 --> 00:01:25,660
 off the other ways to get a license.
 
 35
-00:01:26,300 --> 00:01:29,600
+00:01:26,280 --> 00:01:29,600
 So nobody can say today that any service is
 
 36
@@ -151,23 +151,23 @@ The people this date matters to most are those
 running on cloud from these two companies,
 
 39
-00:01:35,300 --> 00:01:36,020
+00:01:35,280 --> 00:01:36,020
 or planning to.
 
 40
-00:01:36,480 --> 00:01:39,460
+00:01:36,500 --> 00:01:39,460
 If you just use AI tools at work, nothing changes
 
 41
-00:01:39,460 --> 00:01:40,120
+00:01:39,460 --> 00:01:40,100
 for you today.
 
 42
-00:01:40,780 --> 00:01:42,800
+00:01:40,760 --> 00:01:42,780
 And here's the important question for the cloud
 
 43
-00:01:42,800 --> 00:01:43,880
+00:01:42,780 --> 00:01:43,880
 company you deal with.
 
 44
@@ -183,11 +183,11 @@ to our service? And what does the contract
 say? In my opinion, a date like April 6th is
 
 47
-00:01:52,780 --> 00:01:54,320
+00:01:52,780 --> 00:01:54,340
 more useful than it is scary.
 
 48
-00:01:54,880 --> 00:01:57,440
+00:01:54,840 --> 00:01:57,440
 Because it gets companies to ask now what usually
 
 49
@@ -195,7 +195,7 @@ Because it gets companies to ask now what usually
 gets asked after the problem.
 
 50
-00:01:59,240 --> 00:02:01,220
+00:01:59,200 --> 00:02:01,220
 If the service stops, what do we do tomorrow
 
 51
@@ -223,7 +223,7 @@ infers things about people from their data,
 meaning it works them out by itself, that system
 
 57
-00:02:15,260 --> 00:02:17,020
+00:02:15,260 --> 00:02:17,040
 will need an audit and a certificate.
 
 58
@@ -231,7 +231,7 @@ will need an audit and a certificate.
 The update came out on December 22nd, and it
 
 59
-00:02:20,340 --> 00:02:22,360
+00:02:20,340 --> 00:02:22,380
 changes the center's data protection rules.
 
 60
@@ -247,7 +247,7 @@ this story is a follow-up.
 And companies have until January 1st, 2028.
 
 63
-00:02:31,500 --> 00:02:34,460
+00:02:31,480 --> 00:02:34,460
 So what does it mean when a system infers?
 
 64
@@ -255,11 +255,11 @@ So what does it mean when a system infers?
 Say you applied for a loan and filled in your
 
 65
-00:02:37,420 --> 00:02:37,820
+00:02:37,420 --> 00:02:37,800
 details.
 
 66
-00:02:38,540 --> 00:02:41,020
+00:02:38,520 --> 00:02:41,020
 Nowhere did you write that you're a risky customer.
 
 67
@@ -275,7 +275,7 @@ by itself.
 And that can affect the decision.
 
 70
-00:02:47,760 --> 00:02:50,160
+00:02:47,740 --> 00:02:50,160
 That's why the new rules are stricter on this
 
 71
@@ -283,11 +283,11 @@ That's why the new rules are stricter on this
 kind of system.
 
 72
-00:02:51,440 --> 00:02:53,480
+00:02:51,440 --> 00:02:53,500
 The rules also make clear who's responsible
 
 73
-00:02:53,480 --> 00:02:54,120
+00:02:53,500 --> 00:02:54,120
 for what.
 
 74
@@ -307,11 +307,11 @@ So if you bought a ready-made system, it's
 not enough to say, go ask the people who sold
 
 78
-00:03:04,680 --> 00:03:05,280
+00:03:04,680 --> 00:03:05,220
 it to me.
 
 79
-00:03:05,520 --> 00:03:07,940
+00:03:05,540 --> 00:03:07,940
 And the impact can reach beyond Dubai.
 
 80
@@ -323,15 +323,15 @@ If your company is in Amman or Riyadh, and
 it sells a system to a customer in the center,
 
 82
-00:03:13,500 --> 00:03:15,400
+00:03:13,480 --> 00:03:15,400
 they may ask you how your system works.
 
 83
-00:03:16,000 --> 00:03:18,720
+00:03:15,980 --> 00:03:18,700
 But these are the center's own rules, not a
 
 84
-00:03:18,720 --> 00:03:19,820
+00:03:18,700 --> 00:03:19,820
 law for the whole UAE.
 
 85
@@ -339,7 +339,7 @@ law for the whole UAE.
 And so far, no penalties have been announced,
 
 86
-00:03:23,260 --> 00:03:25,660
+00:03:23,240 --> 00:03:25,660
 according to the website Middle East AI News.
 
 87
@@ -367,7 +367,7 @@ Software doesn't get held accountable.
 The one who's accountable is whoever chose
 
 93
-00:03:40,360 --> 00:03:41,340
+00:03:40,360 --> 00:03:41,320
 to use it.
 
 94
@@ -375,7 +375,7 @@ to use it.
 Our third story, code from two Gemini models
 
 95
-00:03:44,980 --> 00:03:45,920
+00:03:44,980 --> 00:03:45,940
 has been stolen.
 
 96
@@ -383,7 +383,7 @@ has been stolen.
 Google confirmed that an attacker copied code
 
 97
-00:03:49,000 --> 00:03:50,140
+00:03:49,000 --> 00:03:50,160
 from two of its models.
 
 98
@@ -395,7 +395,7 @@ Both are in public use today.
 This happened on December 24th and 25th.
 
 100
-00:03:56,040 --> 00:03:58,760
+00:03:56,020 --> 00:03:58,760
 So over the Christmas holiday, the attacker
 
 101
@@ -403,16 +403,16 @@ So over the Christmas holiday, the attacker
 didn't come in through the main door.
 
 102
-00:04:00,340 --> 00:04:03,260
+00:04:00,830 --> 00:04:03,260
 They got into a test environment, a separate
 
 103
-00:04:03,260 --> 00:04:05,080
+00:04:03,260 --> 00:04:05,100
 place where the models get tried out.
 
 104
-00:04:05,480 --> 00:04:08,000
-And they used a security hole linked to an
+00:04:05,520 --> 00:04:08,000
+And they use the security hole linked to an
 
 105
 00:04:08,000 --> 00:04:08,900
@@ -424,7 +424,7 @@ Google says it has shut off the attacker's
 
 107
 00:04:11,540 --> 00:04:13,820
-access and that there's no evidence they reached
+access, and that there's no evidence they reached
 
 108
 00:04:13,820 --> 00:04:16,760
@@ -435,11 +435,11 @@ customer or user data or changed anything in
 the models.
 
 110
-00:04:17,760 --> 00:04:20,140
+00:04:17,740 --> 00:04:20,160
 That's Google's own account, and the investigation
 
 111
-00:04:20,140 --> 00:04:21,540
+00:04:20,160 --> 00:04:21,540
 is still going on.
 
 112
@@ -451,19 +451,19 @@ So why does a story like this matter to a company
 in our region? Because the same thing could
 
 114
-00:04:27,380 --> 00:04:29,400
+00:04:27,380 --> 00:04:29,380
 happen to any company that makes software.
 
 115
-00:04:29,400 --> 00:04:32,120
+00:04:29,380 --> 00:04:32,140
 It protects the main system well and forgets
 
 116
-00:04:32,120 --> 00:04:33,520
+00:04:32,140 --> 00:04:33,540
 the copy it uses for testing.
 
 117
-00:04:34,180 --> 00:04:36,140
+00:04:34,200 --> 00:04:36,140
 It's like someone who puts the best lock on
 
 118
@@ -475,7 +475,7 @@ the front door and leaves the kitchen door
 open.
 
 120
-00:04:39,160 --> 00:04:41,980
+00:04:39,220 --> 00:04:41,980
 And if your company uses Gemini, Google says
 
 121
@@ -487,11 +487,11 @@ its services are running normally.
 But there's an important question for any company.
 
 123
-00:04:47,380 --> 00:04:50,160
+00:04:47,400 --> 00:04:50,180
 Who can get into our test environment? And
 
 124
-00:04:50,160 --> 00:04:53,560
+00:04:50,180 --> 00:04:53,560
 do they still need to? In my opinion, the lesson
 
 125
@@ -499,7 +499,7 @@ do they still need to? In my opinion, the lesson
 here isn't that Google was robbed.
 
 126
-00:04:55,780 --> 00:04:58,040
+00:04:55,800 --> 00:04:58,040
 The lesson is that the theft came through a
 
 127
@@ -507,753 +507,745 @@ The lesson is that the theft came through a
 side door.
 
 128
-00:04:58,580 --> 00:05:01,760
-We all look after the big door because everyone
+00:04:59,000 --> 00:05:01,740
+We all look after the big door, because everyone
 
 129
-00:05:01,760 --> 00:05:02,720
+00:05:01,740 --> 00:05:02,680
 can see it.
 
 130
-00:05:03,000 --> 00:05:05,280
-And we forget the small one because everyone
+00:05:02,920 --> 00:05:05,280
+And we forget the small one, because everyone
 
 131
-00:05:05,280 --> 00:05:07,200
+00:05:05,280 --> 00:05:07,160
 thinks somebody else is watching it.
 
 132
-00:05:07,640 --> 00:05:10,320
+00:05:07,520 --> 00:05:10,320
 Our fourth story, Saudi Arabia wants its government
 
 133
-00:05:10,320 --> 00:05:12,080
+00:05:10,320 --> 00:05:12,100
 bodies to think of AI first.
 
 134
-00:05:12,760 --> 00:05:15,620
-The Saudi data and AI authority, Sadoia, has
+00:05:12,740 --> 00:05:15,880
+The Saudi Data and AI Authority, Sadaiah, has
 
 135
-00:05:15,620 --> 00:05:18,460
+00:05:15,880 --> 00:05:19,100
 issued a policy called AI first, together with
 
 136
-00:05:18,460 --> 00:05:19,840
-a digital government authority.
+00:05:19,100 --> 00:05:20,300
+the Digital Government Authority.
 
 137
-00:05:20,200 --> 00:05:21,220
+00:05:20,820 --> 00:05:21,860
 The idea is simple.
 
 138
-00:05:21,920 --> 00:05:23,860
+00:05:22,560 --> 00:05:24,520
 When a government body wants to create a new
 
 139
-00:05:23,860 --> 00:05:26,680
+00:05:24,520 --> 00:05:27,320
 service, the first question it asks is, can
 
 140
-00:05:26,680 --> 00:05:29,680
+00:05:27,320 --> 00:05:30,300
 AI solve this? But there are three conditions.
 
 141
-00:05:30,180 --> 00:05:31,060
-It has to be suitable.
+00:05:30,760 --> 00:05:33,260
+It has to be suitable, it has to be doable,
 
 142
-00:05:31,560 --> 00:05:32,620
-It has to be doable.
+00:05:33,580 --> 00:05:35,840
+and it has to have a benefit we can measure.
 
 143
-00:05:33,100 --> 00:05:35,180
-And it has to have a benefit we can measure.
-
-144
-00:05:35,980 --> 00:05:38,440
+00:05:36,460 --> 00:05:39,100
 So it's not use it everywhere.
 
-145
-00:05:39,200 --> 00:05:41,720
+144
+00:05:39,780 --> 00:05:42,360
 And no targets, deadlines, or budgets have
 
-146
-00:05:41,720 --> 00:05:42,460
+145
+00:05:42,360 --> 00:05:43,120
 been announced yet.
 
-147
-00:05:43,280 --> 00:05:45,600
+146
+00:05:43,840 --> 00:05:46,240
 So what changes for someone who sells to the
 
-148
-00:05:45,600 --> 00:05:48,340
+147
+00:05:46,240 --> 00:05:48,980
 Saudi government? A good pitch isn't enough
 
-149
-00:05:48,340 --> 00:05:48,900
+148
+00:05:48,980 --> 00:05:49,540
 on its own.
 
-150
-00:05:49,520 --> 00:05:51,920
+149
+00:05:50,100 --> 00:05:52,580
 They may ask you, why is your solution better
 
-151
-00:05:51,920 --> 00:05:54,240
+150
+00:05:52,580 --> 00:05:54,900
 than the other ones? The ones with no AI in
 
-152
-00:05:54,240 --> 00:05:54,420
+151
+00:05:54,900 --> 00:05:55,160
 them.
 
-153
-00:05:54,420 --> 00:05:57,400
+152
+00:05:55,660 --> 00:05:58,040
 They may also ask where the data is and who
 
+153
+00:05:58,040 --> 00:06:00,400
+controls it, because data sovereignty, meaning
+
 154
-00:05:57,400 --> 00:05:58,120
-controls it.
+00:06:00,400 --> 00:06:02,840
+keeping control over your own data, is one
 
 155
-00:05:58,300 --> 00:06:00,520
-Because data sovereignty, meaning keeping control
+00:06:02,840 --> 00:06:04,260
+of the policy's five principles.
 
 156
-00:06:00,520 --> 00:06:02,940
-over your own data, is one of the policy's
-
-157
-00:06:02,940 --> 00:06:03,580
-five principles.
-
-158
-00:06:04,440 --> 00:06:07,060
+00:06:05,100 --> 00:06:07,700
 And for ordinary people, the stated goal is
 
-159
-00:06:07,060 --> 00:06:07,780
+157
+00:06:07,700 --> 00:06:08,420
 better service.
 
-160
-00:06:08,340 --> 00:06:10,180
+158
+00:06:09,060 --> 00:06:10,840
 The question we want to keep following is,
 
-161
-00:06:10,540 --> 00:06:13,260
+159
+00:06:11,280 --> 00:06:13,920
 how will they protect people's data? Our fifth
 
-162
-00:06:13,260 --> 00:06:16,340
+160
+00:06:13,920 --> 00:06:16,980
 story, the UAE is asking its sensitive sectors
 
-163
-00:06:16,340 --> 00:06:17,400
+161
+00:06:16,980 --> 00:06:18,040
 to raise their readiness.
 
-164
-00:06:18,020 --> 00:06:20,340
-The cybersecurity council asked the energy,
+162
+00:06:18,680 --> 00:06:20,980
+The Cyber Security Council asked the energy,
 
-165
-00:06:20,580 --> 00:06:23,260
+163
+00:06:21,260 --> 00:06:23,900
 finance, health and transport sectors to raise
 
-166
-00:06:23,260 --> 00:06:24,000
+164
+00:06:23,900 --> 00:06:24,740
 their alert level.
 
-167
-00:06:24,420 --> 00:06:27,380
+165
+00:06:25,260 --> 00:06:28,040
 And it asked everyone, government and companies,
 
-168
-00:06:27,580 --> 00:06:30,380
+166
+00:06:28,340 --> 00:06:31,020
 to report any attack or attempted attack without
 
-169
-00:06:30,380 --> 00:06:30,780
+167
+00:06:31,020 --> 00:06:31,420
 delay.
 
-170
-00:06:31,400 --> 00:06:33,460
-During the Formula 1 race days in Abu Dhabi,
+168
+00:06:32,060 --> 00:06:34,080
+During the Formula One race days in Abu Dhabi,
 
-171
-00:06:33,880 --> 00:06:37,120
+169
+00:06:34,540 --> 00:06:37,760
 attempts reached up to 250,000 a day, according
 
-172
-00:06:37,120 --> 00:06:37,740
+170
+00:06:37,760 --> 00:06:38,400
 to the national.
 
-173
-00:06:38,220 --> 00:06:39,060
+171
+00:06:38,880 --> 00:06:39,720
 Those are attempts.
 
-174
-00:06:39,760 --> 00:06:42,260
+172
+00:06:40,500 --> 00:06:42,900
 That's someone knocking on the door, not someone
 
-175
-00:06:42,260 --> 00:06:42,840
+173
+00:06:42,900 --> 00:06:43,480
 who got in.
 
-176
-00:06:43,380 --> 00:06:45,680
+174
+00:06:44,020 --> 00:06:46,340
 So what does this mean for someone working
 
-177
-00:06:45,680 --> 00:06:49,020
+175
+00:06:46,340 --> 00:06:49,680
 at an ordinary company? It means being ready
 
-178
-00:06:49,020 --> 00:06:51,080
+176
+00:06:49,680 --> 00:06:51,720
 isn't only about attacks from outside.
 
-179
-00:06:51,660 --> 00:06:54,180
+177
+00:06:52,460 --> 00:06:54,820
 It's also about what's inside the company.
 
-180
-00:06:54,420 --> 00:06:56,720
+178
+00:06:55,500 --> 00:06:57,380
 The AI tool the company brought in to save
 
-181
-00:06:56,720 --> 00:06:59,200
+179
+00:06:57,380 --> 00:06:59,860
 time might open files it isn't supposed to
 
-182
-00:06:59,200 --> 00:06:59,620
+180
+00:06:59,860 --> 00:07:00,180
 see.
 
-183
-00:07:00,240 --> 00:07:02,960
+181
+00:07:00,900 --> 00:07:03,600
 Salaries, for example, or customer contracts.
 
-184
-00:07:03,820 --> 00:07:06,540
+182
+00:07:04,480 --> 00:07:07,200
 So the question is, which files can our tools
 
-185
-00:07:06,540 --> 00:07:09,960
+183
+00:07:07,200 --> 00:07:10,580
 open today and who approved it? Our sixth story,
 
-186
-00:07:10,380 --> 00:07:12,620
+184
+00:07:11,020 --> 00:07:13,280
 a dispute between Anthropic, the company that
 
-187
-00:07:12,620 --> 00:07:14,900
+185
+00:07:13,280 --> 00:07:15,560
 makes the chat assistant Claude, and SpaceX.
 
-188
-00:07:15,640 --> 00:07:18,120
+186
+00:07:16,190 --> 00:07:18,760
 The New York Times says engineers at SpaceX
 
-189
-00:07:18,120 --> 00:07:21,220
+187
+00:07:18,760 --> 00:07:21,880
 secretly used Claude to train Grok, the rival
 
-190
-00:07:21,220 --> 00:07:22,760
+188
+00:07:21,880 --> 00:07:23,480
 assistant their own company makes.
 
-191
-00:07:22,760 --> 00:07:25,520
+189
+00:07:24,080 --> 00:07:26,160
 And according to the report, when Anthropic
 
-192
-00:07:25,520 --> 00:07:27,480
+190
+00:07:26,160 --> 00:07:28,080
 found out, it cut off their access.
 
-193
-00:07:28,220 --> 00:07:30,940
+191
+00:07:28,800 --> 00:07:31,580
 The report is based on people who weren't named.
 
-194
-00:07:31,600 --> 00:07:34,300
+192
+00:07:32,240 --> 00:07:34,940
 Elon Musk, the owner of SpaceX, has a different
 
-195
-00:07:34,300 --> 00:07:34,680
+193
+00:07:34,940 --> 00:07:35,320
 version.
 
-196
-00:07:35,200 --> 00:07:37,140
+194
+00:07:35,840 --> 00:07:37,760
 He says he's the one who stopped the use of
 
-197
-00:07:37,140 --> 00:07:39,560
+195
+00:07:37,760 --> 00:07:40,200
 Claude because of a dispute over data, and
 
-198
-00:07:39,560 --> 00:07:41,400
+196
+00:07:40,200 --> 00:07:42,040
 that the dispute was settled in a few days.
 
-199
-00:07:42,000 --> 00:07:45,760
+197
+00:07:42,600 --> 00:07:46,420
 So why do we care who cut off whom? We care
 
-200
-00:07:45,760 --> 00:07:47,960
+198
+00:07:46,420 --> 00:07:48,600
 because in both versions, there are people
 
-201
-00:07:47,960 --> 00:07:49,540
+199
+00:07:48,600 --> 00:07:50,220
 who lost the tool they work with.
 
-202
-00:07:49,960 --> 00:07:52,280
-And if your company's work runs on one model,
+200
+00:07:50,760 --> 00:07:52,900
+And if your company's work runs on one model
 
-203
-00:07:52,280 --> 00:07:54,820
+201
+00:07:52,900 --> 00:07:55,460
 from one company, the same thing could happen
 
-204
-00:07:54,820 --> 00:07:55,260
+202
+00:07:55,460 --> 00:07:55,920
 to you.
 
-205
-00:07:55,800 --> 00:07:58,020
+203
+00:07:56,320 --> 00:07:58,680
 It's like running all your work on one email
 
-206
-00:07:58,020 --> 00:08:00,240
-account, and suddenly you're locked out.
+204
+00:07:58,680 --> 00:08:00,880
+account and suddenly you're locked out.
 
-207
-00:08:00,640 --> 00:08:04,500
+205
+00:08:01,300 --> 00:08:05,160
 So what's the backup? In my opinion, it doesn't
 
-208
-00:08:04,500 --> 00:08:06,220
+206
+00:08:05,160 --> 00:08:06,880
 matter who's right in this dispute.
 
-209
-00:08:06,860 --> 00:08:09,060
-What matters is that two companies disagreed,
+207
+00:08:07,480 --> 00:08:09,700
+What matters is that two companies disagreed
 
-210
-00:08:09,480 --> 00:08:11,540
+208
+00:08:09,700 --> 00:08:12,180
 and the one who lost the tool was the employee
 
-211
-00:08:11,540 --> 00:08:12,520
+209
+00:08:12,180 --> 00:08:13,200
 who works with it.
 
-212
-00:08:13,020 --> 00:08:15,080
+210
+00:08:13,680 --> 00:08:15,700
 And that can happen at any company.
 
-213
-00:08:15,640 --> 00:08:18,220
+211
+00:08:16,360 --> 00:08:18,860
 Our seventh story, and we're still with Claude,
 
-214
-00:08:18,620 --> 00:08:20,520
+212
+00:08:19,240 --> 00:08:21,180
 a test nobody told users about.
 
-215
-00:08:20,520 --> 00:08:23,180
-Anthropik was trying something out inside the
+213
+00:08:21,880 --> 00:08:23,820
+Anthropic was trying something out inside the
 
-216
-00:08:23,180 --> 00:08:25,500
+214
+00:08:23,820 --> 00:08:26,120
 Claude app on computers to catch fraudsters.
 
-217
-00:08:26,300 --> 00:08:28,580
+215
+00:08:26,740 --> 00:08:29,220
 It was collecting information about some people's
 
-218
-00:08:28,580 --> 00:08:29,060
+216
+00:08:29,220 --> 00:08:29,700
 devices.
 
+217
+00:08:30,500 --> 00:08:32,700
+Independent researchers discovered it and the
+
+218
+00:08:32,700 --> 00:08:33,840
+company stopped it.
+
 219
-00:08:29,800 --> 00:08:31,940
-Independent researchers discovered it, and
-
-220
-00:08:31,940 --> 00:08:33,200
-the company stopped it.
-
-221
-00:08:33,480 --> 00:08:36,220
+00:08:34,120 --> 00:08:36,860
 The company says it ran on less than 10% of
 
-222
-00:08:36,220 --> 00:08:38,440
+220
+00:08:36,860 --> 00:08:39,080
 individual accounts, free and paid.
 
-223
-00:08:39,420 --> 00:08:40,860
-Not on company accounts.
+221
+00:08:39,080 --> 00:08:41,500
+And not on company accounts.
 
-224
-00:08:41,420 --> 00:08:43,680
+222
+00:08:42,140 --> 00:08:44,380
 It also says the test didn't read conversations
 
-225
-00:08:43,680 --> 00:08:46,460
-or files, and that it's deleting what was collected.
+223
+00:08:44,380 --> 00:08:47,120
+or files and that it's deleting what was collected.
 
-226
-00:08:47,020 --> 00:08:49,880
+224
+00:08:47,700 --> 00:08:50,520
 But it admitted the test was broader than it
 
-227
-00:08:49,880 --> 00:08:50,640
+225
+00:08:50,520 --> 00:08:51,260
 needed to be.
 
-228
-00:08:51,200 --> 00:08:53,760
+226
+00:08:51,700 --> 00:08:54,420
 And the new site Axios looked inside the app
 
-229
-00:08:53,760 --> 00:08:56,080
+227
+00:08:54,420 --> 00:08:56,700
 and found no way for the user to say no.
 
-230
-00:08:56,860 --> 00:08:59,140
+228
+00:08:57,440 --> 00:08:59,820
 So what does this have to do with our companies?
 
-231
-00:08:59,780 --> 00:09:01,880
+229
+00:09:00,420 --> 00:09:02,540
 An employee with their personal account open
 
-232
-00:09:01,880 --> 00:09:03,880
+230
+00:09:02,540 --> 00:09:04,540
 on a work computer could have been part of
 
-233
-00:09:03,880 --> 00:09:05,700
-this test, without the company knowing.
+231
+00:09:04,540 --> 00:09:06,340
+this test without the company knowing.
 
-234
-00:09:06,340 --> 00:09:08,880
+232
+00:09:06,340 --> 00:09:09,540
 So it makes a difference which account the
 
-235
-00:09:08,880 --> 00:09:10,100
+233
+00:09:09,540 --> 00:09:10,840
 employee is working on.
 
-236
-00:09:10,720 --> 00:09:13,540
+234
+00:09:11,560 --> 00:09:14,180
 What comes next is my personal opinion, not
 
-237
-00:09:13,540 --> 00:09:13,880
+235
+00:09:14,180 --> 00:09:14,540
 news.
 
-238
-00:09:13,880 --> 00:09:17,000
+236
+00:09:15,200 --> 00:09:17,620
 In my opinion, the company that makes the tool
 
-239
-00:09:17,000 --> 00:09:18,940
+237
+00:09:17,620 --> 00:09:19,580
 is the one that should tell you what it collects
 
-240
-00:09:18,940 --> 00:09:19,560
+238
+00:09:19,580 --> 00:09:20,220
 about you.
 
-241
-00:09:20,080 --> 00:09:22,200
+239
+00:09:20,640 --> 00:09:22,840
 It shouldn't take an outside researcher to
 
-242
-00:09:22,200 --> 00:09:23,060
+240
+00:09:22,840 --> 00:09:23,660
 discover it.
 
-243
-00:09:24,420 --> 00:09:26,380
+241
+00:09:25,060 --> 00:09:27,020
 And I understand the other side.
 
-244
-00:09:26,840 --> 00:09:29,580
+242
+00:09:27,540 --> 00:09:30,240
 If they explain every detail, the fraudster
 
-245
-00:09:29,580 --> 00:09:30,980
+243
+00:09:30,240 --> 00:09:31,620
 learns how to get around it.
 
-246
-00:09:31,260 --> 00:09:31,920
+244
+00:09:31,940 --> 00:09:32,560
 That's true.
 
-247
-00:09:32,780 --> 00:09:34,760
+245
+00:09:33,400 --> 00:09:35,400
 But there's a difference between hiding how
 
-248
-00:09:34,760 --> 00:09:36,940
+246
+00:09:35,400 --> 00:09:37,600
 you check and hiding that you're checking at
 
-249
-00:09:36,940 --> 00:09:37,280
+247
+00:09:37,600 --> 00:09:37,940
 all.
 
+248
+00:09:38,680 --> 00:09:40,680
+Anthropics stopped the test and admitted it
+
+249
+00:09:40,680 --> 00:09:41,920
+was broader than necessary.
+
 250
-00:09:38,020 --> 00:09:40,020
-Anthropik stopped the test and admitted it
+00:09:42,320 --> 00:09:43,660
+And that counts in its favor.
 
 251
-00:09:40,020 --> 00:09:42,320
-was broader than necessary, and that counts
-
-252
-00:09:42,320 --> 00:09:43,000
-in its favor.
-
-253
-00:09:43,000 --> 00:09:46,420
+00:09:44,300 --> 00:09:47,060
 But trust gets built before the problem, not
 
-254
-00:09:46,420 --> 00:09:47,140
+252
+00:09:47,060 --> 00:09:47,780
 after it.
 
-255
-00:09:47,860 --> 00:09:49,780
+253
+00:09:48,260 --> 00:09:50,420
 That's why any company in our region that's
 
-256
-00:09:49,780 --> 00:09:51,740
+254
+00:09:50,420 --> 00:09:52,380
 about to sign with a provider has the right
 
-257
-00:09:51,740 --> 00:09:54,380
+255
+00:09:52,380 --> 00:09:55,020
 to ask, what does your software collect? And
 
-258
-00:09:54,380 --> 00:09:57,180
+256
+00:09:55,020 --> 00:09:57,840
 who tells us if that changes? And now the radar.
 
-259
-00:09:57,680 --> 00:10:00,180
+257
+00:09:58,340 --> 00:10:00,820
 One story from Riyadh and one from Washington.
 
-260
-00:10:00,800 --> 00:10:03,600
+258
+00:10:01,420 --> 00:10:04,220
 In Riyadh, the Communications Space and Technology
 
-261
-00:10:03,600 --> 00:10:06,320
+259
+00:10:04,220 --> 00:10:06,980
 Commission, CST, measured the speed of the
 
-262
-00:10:06,320 --> 00:10:08,400
+260
+00:10:06,980 --> 00:10:09,020
 most used AI services in the kingdom.
 
+261
+00:10:09,640 --> 00:10:12,300
+According to its report, Humane Chat, the Saudi
+
+262
+00:10:12,300 --> 00:10:14,600
+chat assistant, was the fastest to answer,
+
 263
-00:10:08,980 --> 00:10:12,400
-According to its report, the Saudi chat assistant
+00:10:14,920 --> 00:10:16,440
+about half a second on average.
 
 264
-00:10:12,400 --> 00:10:15,180
-was the fastest to answer, about half a second
-
-265
-00:10:15,180 --> 00:10:15,820
-on average.
-
-266
-00:10:16,440 --> 00:10:19,080
+00:10:16,980 --> 00:10:19,700
 But the report measures speed, not whether
 
-267
-00:10:19,080 --> 00:10:20,000
+265
+00:10:19,700 --> 00:10:20,640
 the answer is correct.
 
-268
-00:10:20,700 --> 00:10:22,880
+266
+00:10:21,260 --> 00:10:23,540
 And in Washington, there's the chip law we
 
-269
-00:10:22,880 --> 00:10:23,880
+267
+00:10:23,540 --> 00:10:24,520
 talked about last week.
 
-270
-00:10:24,520 --> 00:10:26,700
+268
+00:10:25,140 --> 00:10:27,360
 US President Donald Trump wouldn't sign it,
 
-271
-00:10:26,880 --> 00:10:28,320
+269
+00:10:27,540 --> 00:10:28,960
 but he didn't block it either.
 
-272
-00:10:28,880 --> 00:10:31,580
+270
+00:10:29,460 --> 00:10:32,180
 So the law goes ahead without his signature.
 
-273
-00:10:32,100 --> 00:10:34,500
+271
+00:10:32,680 --> 00:10:35,120
 The law tightens the rules on exporting chips,
 
-274
-00:10:34,900 --> 00:10:36,960
+272
+00:10:35,580 --> 00:10:37,600
 and it requires tracking where each chip ends
 
-275
-00:10:36,960 --> 00:10:37,240
+273
+00:10:37,600 --> 00:10:37,960
 up.
 
-276
-00:10:37,240 --> 00:10:40,500
+274
+00:10:38,400 --> 00:10:41,160
 So even after a chip is sold, the US wants
 
-277
-00:10:40,500 --> 00:10:41,380
+275
+00:10:41,160 --> 00:10:42,020
 to know where it went.
 
-278
-00:10:42,160 --> 00:10:43,920
+276
+00:10:42,760 --> 00:10:44,560
 China has threatened to respond.
 
-279
-00:10:44,580 --> 00:10:46,620
+277
+00:10:45,200 --> 00:10:47,260
 And according to Reuters, it's considering
 
-280
-00:10:46,620 --> 00:10:48,860
+278
+00:10:47,260 --> 00:10:49,940
 tighter limits on exports of rare earths.
 
-281
-00:10:49,500 --> 00:10:51,900
+279
+00:10:50,160 --> 00:10:52,560
 Those are metals that factories need to make
 
-282
-00:10:51,900 --> 00:10:53,020
+280
+00:10:52,560 --> 00:10:53,680
 chips and devices.
 
-283
-00:10:53,680 --> 00:10:56,340
+281
+00:10:54,340 --> 00:10:56,980
 But China hasn't announced an official decision
 
-284
-00:10:56,340 --> 00:10:56,700
+282
+00:10:56,980 --> 00:10:57,340
 yet.
 
-285
-00:10:57,420 --> 00:10:59,220
+283
+00:10:57,980 --> 00:10:59,860
 Let's go back to our question from the start.
 
-286
-00:10:59,700 --> 00:11:01,980
+284
+00:11:00,280 --> 00:11:02,640
 The tools your work depends on, who controls
 
-287
-00:11:01,980 --> 00:11:03,680
+285
+00:11:02,640 --> 00:11:04,420
 them, and who can see your data.
 
-288
-00:11:04,400 --> 00:11:07,400
+286
+00:11:05,200 --> 00:11:08,060
 First point, the decision isn't always yours.
 
-289
-00:11:08,160 --> 00:11:09,900
+287
+00:11:08,780 --> 00:11:10,560
 Sometimes it's in the hands of a government,
 
-290
-00:11:10,400 --> 00:11:12,360
+288
+00:11:11,000 --> 00:11:13,000
 and sometimes it's in the hands of the company
 
-291
-00:11:12,360 --> 00:11:13,520
+289
+00:11:13,000 --> 00:11:14,160
 that sells you the service.
 
-292
-00:11:14,240 --> 00:11:17,080
+290
+00:11:14,860 --> 00:11:17,720
 And whoever has a backup sleeps better at night.
 
-293
-00:11:17,740 --> 00:11:20,640
+291
+00:11:18,320 --> 00:11:21,280
 Second point, big promises about AI aren't
 
-294
-00:11:20,640 --> 00:11:21,300
+292
+00:11:21,280 --> 00:11:21,940
 enough anymore.
 
-295
-00:11:21,920 --> 00:11:22,820
+293
+00:11:22,540 --> 00:11:23,460
 The D.I.F.C.
 
-296
-00:11:22,840 --> 00:11:25,080
+294
+00:11:23,480 --> 00:11:25,720
 wants a certificate for systems that infer
 
-297
-00:11:25,080 --> 00:11:26,080
+295
+00:11:25,720 --> 00:11:26,720
 things about people.
 
-298
-00:11:26,620 --> 00:11:28,900
+296
+00:11:27,260 --> 00:11:29,560
 And the Saudi government wants a benefit that
 
-299
-00:11:28,900 --> 00:11:29,640
+297
+00:11:29,560 --> 00:11:30,280
 can be measured.
 
-300
-00:11:29,640 --> 00:11:32,880
+298
+00:11:30,280 --> 00:11:33,520
 And the third point, your data might be seen
 
-301
-00:11:32,880 --> 00:11:34,540
+299
+00:11:33,520 --> 00:11:35,180
 by someone you never thought of.
 
-302
-00:11:34,900 --> 00:11:37,140
+300
+00:11:35,560 --> 00:11:37,780
 Through a test environment someone broke into,
 
-303
-00:11:37,440 --> 00:11:39,580
+301
+00:11:38,100 --> 00:11:40,220
 or a tool that opens more files than it should,
 
-304
-00:11:39,960 --> 00:11:42,040
+302
+00:11:40,600 --> 00:11:42,700
 or software that collects and doesn't tell
 
-305
-00:11:42,040 --> 00:11:42,380
+303
+00:11:42,700 --> 00:11:43,060
 you.
 
+304
+00:11:43,440 --> 00:11:46,540
+And the date will keep watching, April 6th,
+
+305
+00:11:46,540 --> 00:11:47,380
+2027.
+
 306
-00:11:42,800 --> 00:11:44,480
-And the date will keep watching.
-
-307
-00:11:44,960 --> 00:11:46,740
-April 6th, 2027.
-
-308
-00:11:47,460 --> 00:11:50,280
+00:11:48,020 --> 00:11:50,940
 That's the day the US approval for G42 ends,
 
-309
-00:11:50,680 --> 00:11:51,540
+307
+00:11:51,360 --> 00:11:52,200
 unless it's renewed.
 
-310
-00:11:52,260 --> 00:11:54,500
+308
+00:11:52,920 --> 00:11:55,140
 If you found this episode useful, give it a
 
-311
-00:11:54,500 --> 00:11:56,760
+309
+00:11:55,140 --> 00:11:57,400
 like, subscribe to the channel, and tell us
 
-312
-00:11:56,760 --> 00:11:57,220
+310
+00:11:57,400 --> 00:11:57,860
 in the comments.
 
-313
-00:11:57,220 --> 00:11:59,860
+311
+00:11:58,300 --> 00:12:00,500
 If your AI service stopped tomorrow, do you
 
-314
-00:11:59,860 --> 00:12:03,440
+312
+00:12:00,500 --> 00:12:04,100
 have a backup? Thanks for watching, and take
 
-315
-00:12:03,440 --> 00:12:03,700
-care!
+313
+00:12:04,100 --> 00:12:04,360
+care.

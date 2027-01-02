@@ -1,17 +1,17 @@
 voice-first assemble
 01-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-01-voice-76a3f8c0.wav
-02-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-6a332a1c01b7ca6f8f1e.wav https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W52-en/face-0cae4327e4f86b7b3ff7.mp4
+02-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-6a332a1c01b7ca6f8f1e.wav https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-063d6046d36d920f7e84.mp4
 03-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-03-voice-dd42d470.wav
-04-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-04-voice-e03c5564.wav
+04-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-04-voice-e9f574e9.wav
 05-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-05-voice-062a4f85.wav
 06-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-06-voice-b0160696.wav
-07-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-07-face-ba8b6ee7.wav
+07-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-07-face-ba8b6ee7.wav https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-e18cd2c79f1ea9d39500.mp4
 08-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-08-voice-a734803b.wav
-09-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-09-face-ec591fb5.wav
+09-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-09-face-ec591fb5.wav https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-a07650ed1e5cdd4a2fc2.mp4
 10-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-10-voice-2a64ed14.wav
-11-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-11-face-06ed5135.wav
+11-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-11-face-06ed5135.wav https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-5d1d723baeb118cfdd63.mp4
 12-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-12-voice-6dfa6466.wav
-13-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-13-face-e284eabe.wav
+13-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-13-face-e284eabe.wav https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-d3bb6b9b6b4306bcfa8b.mp4
 14-voice: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-14-voice-09f60d52.wav
-15-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-15-face-f4c119cb.wav
-{"duration": 723.916, "width": 1280, "height": 720, "faces": 1, "voice": "be92dce8006b3d2adb2bee51ded59865"}
+15-face: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-15-face-f4c119cb.wav https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-93ad68b3876c904bb1b6.mp4
+{"duration": 724.565, "width": 3840, "height": 2160, "faces": 6, "voice": "eb9bbe24db73ee5c4fc3a64dd51c02e2"}
