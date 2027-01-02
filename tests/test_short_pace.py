@@ -1,0 +1,24 @@
+"""A Short can carry the pace and the shortest shot the founder approved (2027-01-02, the what-if Short)."""
+import run_pipeline
+from pipeline.video import voicefirst
+
+
+def _cfg():
+    return {"language": "en", "visuals": {"min_shot_seconds": 3.0},
+            "video": {"voicefirst": {"tempo_en": 0.94, "tempo_short_en": 1.04, "pace_short_ends": 0.9}}}
+
+
+def test_a_short_plays_at_its_own_approved_pace():
+    cfg, style = _cfg(), {"tempo": 1.13, "tempo_short": 1.13, "min_shot_seconds": 2.5, "tag": "warm"}
+    run_pipeline._timing_from_style(cfg, style)
+    vf = voicefirst.for_short(cfg)["video"]["voicefirst"]
+    assert vf["tempo_en"] == 1.13 and vf["pace_ends"] == 1.0
+    assert cfg["visuals"]["min_shot_seconds"] == 2.5
+    assert style == {"tag": "warm"}          # the speech itself is unchanged, so nothing is voiced again
+
+
+def test_other_shorts_keep_the_channel_pace():
+    cfg = _cfg()
+    run_pipeline._timing_from_style(cfg, {"tempo": 1.13})
+    vf = voicefirst.for_short(cfg)["video"]["voicefirst"]
+    assert vf["tempo_en"] == 1.04 and vf["pace_ends"] == 0.9 and cfg["visuals"]["min_shot_seconds"] == 3.0

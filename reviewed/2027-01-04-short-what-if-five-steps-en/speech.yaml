@@ -3,3 +3,5 @@ voice_id: 25dd1b60a483415185d86ecc1465a8ff
 tag: warm
 tag_span: 110
 tempo: 1.13
+tempo_short: 1.13        # as heard and approved by the founder, 2 January
+min_shot_seconds: 2.5

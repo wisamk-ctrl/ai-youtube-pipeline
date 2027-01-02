@@ -680,6 +680,11 @@ def _timing_from_style(cfg: dict, style: dict) -> None:
             vf[k] = style.pop(k)
     if "tempo" in style:
         vf[f"tempo_{cfg.get('language', 'ar')}"] = float(style.pop("tempo"))
+    if "tempo_short" in style:      # a Short the founder heard and approved at this pace (2027-01-02): it plays so throughout
+        vf[f"tempo_short_{cfg.get('language', 'ar')}"] = float(style.pop("tempo_short"))
+        vf["pace_short_ends"] = 1.0
+    if "min_shot_seconds" in style:  # a Short's quick line keeps its own picture (2027-01-02: 2.8 s of printer was folded into a card)
+        cfg.setdefault("visuals", {})["min_shot_seconds"] = float(style.pop("min_shot_seconds"))
     if "face_words_max" in style:   # a longer face passage for one week (founder 2026-12-15: his view on camera)
         vf["face_words_max"] = float(style.pop("face_words_max"))
     if "lift" in style:             # {chunk id: dB}: a line that fades next to its neighbour (founder 2027-01-02, W53's goodbye)
