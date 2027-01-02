@@ -200,7 +200,9 @@ So, what does this have to do with our companies?
 An employee with their personal account open on a work computer could have been part of this test, without the company knowing. So it makes a difference which account the employee is working on.
 [Pause]
 [Visual: title A second matter: chat titles went to an outside company]
-Then something else came out, separate from the test. Anthropic admitted that it had been sending chat titles, by mistake, to an outside company that helps it catch fraud. In a few cases, it sent the user's location too.
+Then something else came out, separate from the test. Anthropic admitted that it had been sending chat titles, by mistake, to an outside company that helps it catch fraud.
+[Visual: title In a few cases, the user's location too]
+In a few cases, it sent the user's location too.
 [Visual: title More than two years, on every type of plan]
 That went on for more than two years, on every type of plan. So here, the type of account made no difference.
 [Visual: title The company: the chats themselves were not sent]
