@@ -1,6 +1,6 @@
 ## Shot list
 
-Face on screen **2%** · 208 shots · 9 source · 28 number · 62 title · 61 stock · 15 photo · 0 generated · 1 motion · 2 timeline · 2 map · 23 list · 2 gulfmap · 0 illustration · 0 corner
+Face on screen **2%** · 208 shots · 9 source · 28 number · 63 title · 60 stock · 15 photo · 0 generated · 0 motion · 2 timeline · 2 map · 24 list · 2 gulfmap · 0 illustration · 0 corner
 
 ⚠️ Against the visual standard:
 - 10s photo shot at 72s (max 9s; the clip will loop or hold)
@@ -37,7 +37,7 @@ Face on screen **2%** · 208 shots · 9 source · 28 number · 62 title · 61 st
 - 6 cards in a row from 1079s (max 2: put a picture between them)
 - 3 cards in a row from 1134s (max 2: put a picture between them)
 - 6 cards in a row from 1156s (max 2: put a picture between them)
-- 6 cards in a row from 1256s (max 2: put a picture between them)
+- 7 cards in a row from 1256s (max 2: put a picture between them)
 - 4 cards in a row from 1338s (max 2: put a picture between them)
 - 4 cards in a row from 1387s (max 2: put a picture between them)
 - 4 cards in a row from 1438s (max 2: put a picture between them)
@@ -217,14 +217,14 @@ Face on screen **2%** · 208 shots · 9 source · 28 number · 62 title · 61 st
 | 20:50–20:56 | stock | macro of liquid-cooled server blade, glass coolant tubes, amber and cyan |
 | 20:56–21:05 | title | التزام الإمارات: دعم مراكز بيانات في أمريكا، حسب البيت الأبيض |
 | 21:05–21:16 | source | OpenAI: Introducing Stargate UAE |
-| 21:16–21:20 | motion | house animation |
-| 21:20–21:33 | source | 42a45bfa29 |
+| 21:16–21:22 | list | خطة أيار 2025 / خزنة: البناء / OpenAI وOracle: التشغيل / NVIDIA: الشرائح |
+| 21:22–21:33 | source | The National: UAE-US AI campus completes two buildings for first 200 megawatts |
 | 21:33–21:39 | title | أول شراكة ضمن OpenAI for Countries |
 | 21:39–21:45 | title | OpenAI: الإمارات أول دولة تشغّل ChatGPT على مستوى البلد |
 | 21:45–21:48 | number | 30 مليار دولار / المرحلة الأولى من Stargate UAE، حسب Reuters |
 | 21:48–21:54 | stock | construction cranes site |
-| 21:54–22:00 | stock | construction cranes site |
-| 22:00–22:07 | stock | construction cranes site |
+| 21:54–22:02 | stock | construction cranes site |
+| 22:02–22:07 | title | حتى بداية 2027: لا إعلان رسمي عن بدء التشغيل |
 | 22:07–22:17 | timeline | what_they_did_next |
 | 22:17–22:20 | title | تموز 2026: الإمارات في مجموعة أقرب لأمريكا في قواعد تصدير الشرائح |
 | 22:20–22:26 | number | 270 يوماً / موافقة أولية لاستلام شرائح متقدّمة (G42) |

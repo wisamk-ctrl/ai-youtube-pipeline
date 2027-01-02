@@ -142,32 +142,22 @@
   {
     "shot": 174,
     "start": 1308.0,
-    "end": 1314.3,
+    "end": 1314.9,
     "search": "construction cranes site",
     "id": "pixabay_342759",
     "url": "https://pixabay.com/videos/id-342759/",
     "final_start": 1313.0,
-    "final_end": 1319.3
+    "final_end": 1319.9
   },
   {
     "shot": 175,
-    "start": 1314.3,
-    "end": 1320.8,
+    "start": 1314.9,
+    "end": 1322.1,
     "search": "construction cranes site",
     "id": "pixabay_52886",
     "url": "https://pixabay.com/videos/id-52886/",
-    "final_start": 1319.3,
-    "final_end": 1325.8
-  },
-  {
-    "shot": 176,
-    "start": 1320.8,
-    "end": 1327.4,
-    "search": "construction cranes site",
-    "id": "pixabay_46512",
-    "url": "https://pixabay.com/videos/id-46512/",
-    "final_start": 1325.8,
-    "final_end": 1332.4
+    "final_start": 1319.9,
+    "final_end": 1327.1
   },
   {
     "shot": 184,
