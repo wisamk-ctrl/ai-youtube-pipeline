@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:03,710
+Anthropic, worth nearly $2 trillion, wants
+
+2
+00:00:03,760 --> 00:00:05,710
+an AI speed limit
+
+3
+00:00:05,760 --> 00:00:08,250
+CEO Dario Amodei backs a law putting security
+
+4
+00:00:08,300 --> 00:00:09,990
+before new AI
+
+5
+00:00:10,040 --> 00:00:13,490
+For you, new AI tools could arrive more slowly
+
+6
+00:00:13,540 --> 00:00:15,650
+A similar California plan would limit computer
+
+7
+00:00:15,700 --> 00:00:17,690
+power for building new AI
+
+8
+00:00:17,740 --> 00:00:20,890
+Running AI tools people already use wouldn't count
+
+9
+00:00:20,940 --> 00:00:24,050
+So companies with more customers could build more
+
+10
+00:00:24,100 --> 00:00:26,390
+Critics say such rules can end up protecting the giants
+
+11
+00:00:26,440 --> 00:00:30,510
+Security or speed: which would your Gulf company pick first?

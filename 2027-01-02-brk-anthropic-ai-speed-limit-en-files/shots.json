@@ -1,0 +1,100 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 0.0,
+  "end": 5.76,
+  "seconds": 5.76,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "aefb901c853de6dd7d78f0df.mp4",
+  "line": "Anthropic, worth nearly $2 trillion, wants an AI speed limit"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Dario Amodei | Dario Amodei, CEO of Anthropic",
+  "start": 5.76,
+  "end": 10.04,
+  "seconds": 4.28,
+  "notes": [
+   "Dario Amodei: no hand-checked photo pinned; name card instead"
+  ],
+  "asset": "e1362edb6cab98b4413fc533.mp4",
+  "line": "CEO Dario Amodei backs a law putting security before new AI"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "gold caret typing in a laptop prompt field, dark keyboard",
+  "start": 10.04,
+  "end": 13.54,
+  "seconds": 3.5,
+  "notes": [
+   "our own library clip «gold caret typing in a laptop prompt field, dark keyboard»"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "For you, new AI tools could arrive more slowly"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "giant amber training pod beside cyan request-lit inference cabinets",
+  "start": 13.54,
+  "end": 17.74,
+  "seconds": 4.2,
+  "notes": [
+   "our own library clip «giant amber training pod beside cyan request-lit inference cabinets»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "A similar California plan would limit computer power for building new AI"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "macro across phone glass, chat text, black gold pen",
+  "start": 17.74,
+  "end": 20.94,
+  "seconds": 3.2,
+  "notes": [
+   "our own library clip «macro across phone glass, chat text, black gold pen»"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Running AI tools people already use wouldn't count"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "More customers, more new AI",
+  "start": 20.94,
+  "end": 26.44,
+  "seconds": 5.5,
+  "notes": [
+   "absorbed a 2.3s visual shot"
+  ],
+  "asset": "e5d21012e6af483f0eba10c6.mp4",
+  "line": "So companies with more customers could build more Critics say such rules can end up protecting the giants"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Gulf waterfront towers under pink clouds, palms and boats",
+  "start": 26.44,
+  "end": 31.07,
+  "seconds": 4.63,
+  "notes": [
+   "our own library clip «Gulf waterfront towers under pink clouds, palms and boats»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Security or speed: which would your Gulf company pick first?"
+ }
+]

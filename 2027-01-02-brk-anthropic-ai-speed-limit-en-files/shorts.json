@@ -1,0 +1,24 @@
+[
+  {
+    "title": "Anthropic Wants AI Speed Limit",
+    "start": 0.0,
+    "end": 31.02,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "Anthropic, worth nearly $2 trillion, wants AI speed limit",
+    "hook_variant": "A",
+    "question": "Security or speed: which would your Gulf company pick first?",
+    "answer": "Our pick: security, because Anthropic's own CEO says it comes first, even if it slows things down.",
+    "hashtags": [
+      "#Anthropic",
+      "#DarioAmodei",
+      "#AIRegulation"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "security",
+    "cover_face": false,
+    "tiktok": "tiktok_01.mp4",
+    "tiktok_variant": "D"
+  }
+]
