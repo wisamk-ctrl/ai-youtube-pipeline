@@ -1,6 +1,6 @@
 [Section: شو لو وقفت الكهربا أو الإنترنت؟]
 
-[Visual: stock office team working at computers]
+[Visual: stock guarded brass power switch on the back of a server]
 شو لو انقطعت الكهربا أو الإنترنت عن شركتكم كم يوم؟
 
 [Visual: list خمس خطوات | الناس | الكهرباء | الإنترنت | البيانات | الرواتب]

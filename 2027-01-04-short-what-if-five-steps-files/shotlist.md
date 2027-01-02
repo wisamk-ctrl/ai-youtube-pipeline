@@ -9,7 +9,7 @@ Face on screen **0%** · 8 shots · 0 source · 0 number · 1 title · 6 stock �
 
 | time | shot | content |
 |---|---|---|
-| 0:00–0:03 | stock | office team working at computers |
+| 0:00–0:03 | stock | guarded brass power switch on the back of a server |
 | 0:03–0:09 | list | خمس خطوات / الناس / الكهرباء / الإنترنت / البيانات / الرواتب |
 | 0:09–0:12 | stock | printer printing paper in an office |
 | 0:12–0:17 | title | مولّد للأساسيات، ومورّد للوقود |

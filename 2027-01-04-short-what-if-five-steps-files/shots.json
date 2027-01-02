@@ -3,12 +3,12 @@
   "n": 1,
   "mode": "visual",
   "kind": "stock",
-  "payload": "office team working at computers",
+  "payload": "guarded brass power switch on the back of a server",
   "start": 0.0,
   "end": 3.48,
   "seconds": 3.48,
   "notes": [
-   "pinned pixabay_137248"
+   "our own library clip «guarded brass power switch on the back of a server»"
   ],
   "asset": "shot_000_stock.mp4",
   "line": "شو لو انقطعت الكهربا أو الإنترنت عن شركتكم كم يوم؟"
@@ -36,9 +36,9 @@
   "end": 12.48,
   "seconds": 3.0,
   "notes": [
-   "pinned pixabay_3496"
+   "reused from the last render"
   ],
-  "asset": "shot_002_stock.mp4",
+  "asset": "1359f10b6590db8fc92d5849.mp4",
   "line": "أول خطوة: اطبعوا أرقام الموظفين على ورق"
  },
  {
@@ -104,9 +104,9 @@
   "end": 33.08,
   "seconds": 3.96,
   "notes": [
-   "pinned pixabay_43295"
+   "reused from the last render"
   ],
-  "asset": "shot_007_stock.mp4",
+  "asset": "d55a48123254accb4ced9777.mp4",
   "line": "وجرّبوا البديل ساعة وحدة عندكم بديل جاهز؟"
  }
 ]
