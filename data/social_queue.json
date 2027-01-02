@@ -3540,7 +3540,7 @@
           "video_id": "2323490178597845",
           "url": "https://www.facebook.com/reel/2323490178597845"
         },
-        "note": "waits: facebook posted 2027-01-01-brk-chatgpt-desktop-code-bug-en#1 at Sat 05:26 UTC; 10 h apart"
+        "note": "waits: facebook posted 2026-12-31-brk-oracle-openai-jalapeno-chips-en#1 at Sat 16:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "queued",
@@ -5233,7 +5233,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posted 2027-01-01-brk-chatgpt-desktop-code-bug-en#1 at Sat 05:26 UTC; 10 h apart"
+        "note": "waits: facebook posted 2026-12-31-brk-oracle-openai-jalapeno-chips-en#1 at Sat 16:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -5293,7 +5293,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posted 2027-01-01-brk-chatgpt-desktop-code-bug-en#1 at Sat 05:26 UTC; 10 h apart"
+        "note": "waits: facebook posted 2026-12-31-brk-oracle-openai-jalapeno-chips-en#1 at Sat 16:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -5353,7 +5353,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posted 2027-01-01-brk-chatgpt-desktop-code-bug-en#1 at Sat 05:26 UTC; 10 h apart"
+        "note": "waits: facebook posted 2026-12-31-brk-oracle-openai-jalapeno-chips-en#1 at Sat 16:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "queued",
@@ -5784,7 +5784,7 @@
     "captions": {
       "youtube": "Nvidia or custom chips: which would your company choose? Answer in the comments.\n\nOracle to Buy OpenAI's AI Chips\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #Oracle #OpenAI #Jalapeño",
       "instagram": "Nvidia or custom chips: which would your company choose? Answer in the comments.\n\nOracle to Buy OpenAI's AI Chips\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Oracle #OpenAI #Jalapeño #UAE #SaudiArabia",
-      "facebook": "Nvidia or custom chips: which would your company choose? Answer in the comments.\n\nOracle to Buy OpenAI's AI Chips\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Oracle #OpenAI #Jalapeño #UAE #SaudiArabia #GCC",
+      "facebook": "Nvidia or custom chips: which would your company choose? Answer in the comments.\n\nOracle to Buy OpenAI's AI Chips\n\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Oracle #OpenAI #Broadcom #UAE #NewYear2027 #newyear",
       "tiktok": "Nvidia or custom chips: which would your company choose? Answer in the comments.\n\nOracle to Buy OpenAI's AI Chips\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Oracle #OpenAI #Broadcom #NewYear2027 #DubaiNewYear2027",
       "linkedin": "Oracle is borrowing up to $16 billion to buy OpenAI's custom Jalapeño chips, The Information reports.\n\nBroadcom, which designed the chip with OpenAI, is providing the vendor financing at a 5.5% interest rate. The Information's reporter estimates a successful custom chip could cut OpenAI's compute costs by 50%. OpenAI says Jalapeño runs at least as well as Nvidia's previous-generation Blackwell on some internal benchmarks, but performance at scale is still unclear.\n\nFor technology teams in the Gulf, it raises a practical question: Nvidia or custom chips, which would your company choose?\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/7I1-okR0Wjo\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
     },
@@ -5797,8 +5797,46 @@
         "note": "Instagram test until 2027-01-14: en only for Gulf stories"
       },
       "facebook": {
-        "status": "queued",
-        "note": "waits: facebook posted 2027-01-01-brk-chatgpt-desktop-code-bug-en#1 at Sat 05:26 UTC; 10 h apart"
+        "status": "posted",
+        "hashtags": {
+          "at": "2027-01-02T16:26:53Z",
+          "from": "facebook",
+          "search": "Oracle OpenAI Jalapeño chips",
+          "tags": [
+            "#Oracle",
+            "#OpenAI",
+            "#Broadcom",
+            "#UAE",
+            "#NewYear2027",
+            "#newyear"
+          ],
+          "added": [
+            "#Broadcom",
+            "#NewYear2027",
+            "#newyear"
+          ],
+          "dropped": [
+            "#GCC",
+            "#SaudiArabia",
+            "#Jalapeño"
+          ],
+          "off_topic": [
+            "#NewYear2027",
+            "#newyear"
+          ],
+          "use": {
+            "#Broadcom": [
+              4,
+              503
+            ]
+          }
+        },
+        "attempts": 1,
+        "at": "2027-01-02T16:26:15Z",
+        "video_id": "1660732022465921",
+        "url": "https://www.facebook.com/reel/1660732022465921",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
         "status": "posted",
