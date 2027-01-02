@@ -1,0 +1,72 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 0.0,
+  "end": 6.76,
+  "seconds": 6.76,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "c90fe300f1f4239868421bf2.mp4",
+  "line": "شركة أنثروبيك (Anthropic)، اللي قيمتها تقريباً تريليونين دولار، بدها حدّ لسرعة تطوير الذكاء الاصطناعي"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Dario Amodei | داريو أمودي, الرئيس التنفيذي لأنثروبيك",
+  "start": 6.76,
+  "end": 13.12,
+  "seconds": 6.36,
+  "notes": [
+   "Dario Amodei: no hand-checked photo pinned; name card instead"
+  ],
+  "asset": "a07bf39b80592710ce8e0c5d.mp4",
+  "line": "رئيسها التنفيذي داريو أمودي (Dario Amodei) مع قانون بيحطّ الحماية قبل أي ذكاء اصطناعي جديد"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "gold caret typing in a laptop prompt field, dark keyboard",
+  "start": 13.12,
+  "end": 17.88,
+  "seconds": 4.76,
+  "notes": [
+   "our own library clip «gold caret typing in a laptop prompt field, dark keyboard»"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "يعني إلك، أدوات الذكاء الاصطناعي الجديدة ممكن توصلك أبطأ"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "thick open law book on a walnut lectern, lattice sunlight across pages",
+  "start": 17.88,
+  "end": 23.52,
+  "seconds": 5.64,
+  "notes": [
+   "our own library clip «thick open law book on a walnut lectern, lattice sunlight across pages»"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "بس في منتقدين بيقولوا إنه هيك قوانين ممكن بالآخر تحمي الشركات العملاقة"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Gulf waterfront towers under pink clouds, palms and boats",
+  "start": 23.52,
+  "end": 28.97,
+  "seconds": 5.45,
+  "notes": [
+   "our own library clip «Gulf waterfront towers under pink clouds, palms and boats»"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "طيب، بعد هالخبر، شو بتختار شركتك بالخليج أول الحماية ولا السرعة؟"
+ }
+]
