@@ -6,275 +6,287 @@ Advisory: the presenter decides what changes. Nothing here edits the script.
 
 ## Where the Council Agrees
 
-**The segment has no "what happened."** Every advisor and both outside reviews flagged this. "شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟" is a hypothetical with no reason to ask it this week. The only clue to the trigger is the final line, "من هالحرب الفظيعة." It arrives after all the advice and is never linked to any outage. A viewer reaches the end before learning why the segment exists.
+**The script never says why this matters now.** All five advisors and both outside reviews raised this. "شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟" is a sound question, but nothing after it explains why the viewer should ask it this week. The only clue is "من هالحرب الفظيعة", and that comes in the last line. As a result, the advice reads like a generic IT checklist, and the closing prayer feels like it belongs to another video.
 
-**"الخبر الحلو: برأيي" doesn't work.** No bad news comes before it, so the "good news" has nothing to relieve. "برأيي" also turns practical advice into unsourced opinion. The Executor adds that "بسيطة" oversells the steps, since a generator and a second line are not simple for many firms.
+**The backup line has no stage.** "وانسخوا أهم ملفاتكم بمكان بعيد، عشان ما تضيع." comes after the "هالأسبوع" item without a label. A viewer can't tell whether it belongs to this week, starts the month stage, or is a fourth item. Several reviewers also noted that it may be the most important action in the script, yet it is tucked between two stages.
 
-**Step 2 bundles two fixes.** "مولّد للكهربا، وخط إنترنت من شركة تانية" covers two different failures in one step. In "إذا وقف الأساسي، بتكمّلوا عالتاني," the word "الأساسي" could mean power or internet.
+**The "هيك" payoffs are formulaic.** Three items end on "هيك…", and "هيك ما حدا بيضلّ يستنّى" doesn't follow from the WhatsApp point.
 
-**Step 3 solves a different problem.** "ملفاتكم بتضل عندكم" preserves files. It does not keep the company working. Having a backup is not the same as being able to restore and use it.
+**The regional lens appears only in the prayer.** "الله يحمي الإمارات والخليج والأردن" is the only regional reference. Nothing in the three stages speaks to viewers in those places.
 
-**The drill line is loose.** "وجرّبوا البديل ساعة وحدة" sits outside the promised three steps and is missing from the on-screen list. It is unclear which "البديل" it means. DeepSeek also notes that "ساعة وحدة" can be heard as one hour or one time.
-
-**The regional lens exists only as a prayer.** The UAE, the Gulf and Jordan are named only in the sign-off. Nothing says why this matters for their businesses.
+**The three-stage frame works.** Everyone agreed the week, month and year structure is clear and easy to remember. The navigation is fine. The problem is what fills it.
 
 ## Where the Council Clashes
 
-**Is the hook strong?** OpenAI and DeepSeek call it strong and practical. The Contrarian and the Outsider say it gives no reason to ask now.
-- **Resolution:** Keep the question. It is only weak because nothing follows it.
+**Should the war move to the top?**
+- **For moving it:** The Expansionist, the Contrarian, the Outsider and both outside reviews want the context right after the hook.
+- **Against:** Several peer reviewers warned that using the war as a hook risks exploiting it for urgency. They suggested the low-key treatment may be a deliberate and appropriate editorial choice.
+- **Middle path:** The Executor offered two options: add a short setup line at the top, or cut the war reference and keep only the prayer.
 
-**What to do with the prayer.** DeepSeek says cut it, or move it behind a bridge. The Executor, the Expansionist and OpenAI say to move the context to the top and keep the prayer short and last. All five peer reviewers sided against cutting it, because it is currently the only reference to the situation behind the segment.
-- **Resolution:** Keep it, but do not let it carry the context alone.
+I side with the Executor. The real fault is inconsistency, not where the war sits. The script currently mentions the war once, late, with no setup, and that is the one option that doesn't work.
 
-**How to fill the regional gap.** The Expansionist wants a bigger framing ("something a decision-maker would forward to their COO") and wants the one-hour test to replace the prayer as the closing "subscribe moment." The peer reviewers called this tone-deaf next to a war prayer. They also warned that it invites framing the sources may not support. The Executor's rule is the better one: say only what your sources support, and if you have no sourced event, reframe the segment openly.
+**How to end.**
+- The Expansionist wants to end on "التحضير علينا، والباقي على الله" and add a share or subscribe prompt.
+- Peer reviewers rejected the call to action as tonally wrong next to a wartime prayer. I agree. A sales-style CTA doesn't belong after "وبندعي تخلص قريب".
+- The Executor wants a recap ("أسبوع، شهر، سنة") before the sign-off. That is cheap and useful.
 
-**Does it need to be about AI?** The First Principles Thinker says the segment has no AI and doesn't fit the show. One peer review called that an invented requirement. This depends on your show's brief, which only you know. If every story must touch AI, this segment doesn't meet that bar as written.
+**Does the script overpromise?**
+- The First Principles Thinker and the OpenAI review say "شغلكم بيقدر يكمّل، إذا جهّزتوا على تلات مراحل" and "هيك بتضلّوا تخدموا زباينكم" imply guaranteed continuity.
+- Others didn't raise it. It is a fair catch and easy to fix.
+
+**Is the hook good?**
+- DeepSeek calls it clear. The rest call it ungrounded.
+- Both are right. The question is fine. What's missing is the line after it.
+
+**Discard the OpenAI review's "AI-dependent operations" angle.** The script never mentions AI, and adding it would be invention.
 
 ## Blind Spots the Council Caught
 
-These came from the peer reviews. None of the advisors raised them.
+These came from the peer reviews, not the advisors:
 
-- **Generator safety.** During a crisis, recommending generators with no caveat skips real hazards: carbon monoxide from indoor running, and fuel storage. One short line of caution would cover it.
-- **A second provider may not be independent.** Two ISPs can share the same underlying infrastructure, so "شركة تانية" may not protect against a wide outage. Check this before promising it.
-- **The gap before the generator starts.** No one mentioned battery backup (UPS) to bridge it.
-- **Cloud backups need internet to restore.** That clashes with the premise of step 3 during an internet outage. "بمكان بعيد" is also undefined: far from what risk? The Outsider raised the same question.
-- **Backup security.** Encryption and data-residency rules for copies kept elsewhere were raised as concerns for Gulf firms. Verify this rather than assert it.
-- **Visuals vs. tone.** The closing "Gulf waterfront towers under pink clouds" is a soft, pretty shot sitting on a war line. The opening brass power switch has no clear link to the advice.
-- **Sensitivity.** The prayer implies the named countries are affected by the war without ever stating what has happened. If you name them, the facts behind that need to be sourced.
-- **Dialect.** The script is Levantine ("تلات", "تالت") for an audience that includes the Gulf. This is your voice and may be fine, but it is worth a conscious decision.
+- **Dialect and audience fit.** The spoken Arabic is Levantine ("شو", "هيك", "بيضلّ"), while the prayer addresses the UAE, the Gulf and Jordan. Nobody checked whether this register suits Gulf viewers. This is the presenter's call, but it should be a deliberate one.
+- **The WhatsApp problem gets no solution.** "كيف بتحكوا مع بعض إذا وقف الواتساب" raises the issue but never tells the viewer to agree on an alternative channel.
+- **Testing comes too late and is vague.** "وجرّبوها" only appears in the year stage and doesn't say what a successful test looks like. A backup that is never restored hasn't been proven to work.
+- **The generator line raises questions it doesn't answer.** The Outsider asked why the generator should be "برّا المبنى". Peer reviewers noted the script offers no safety caution at all. This doesn't mean adding technical claims. It means not leaving a bare instruction that invites questions.
+- **The visuals don't match the audience.** The headset sits on the decision-maker line. The LED-lit cold aisle looks like a data centre, not an ordinary company. The calm evening dhows sit under a line about a "فظيعة" war.
+- **Running time.** The piece is short. Every addition (context, recap, clarifications) has to earn its seconds, or the clean structure gets buried.
+- **Affordability.** Nobody asked whether a second operating site within a year is realistic for the smaller businesses this seems aimed at. Consider softening it to "ابدأوا بالتخطيط".
 
 ## The Recommendation
 
-Restructure; don't rewrite. The checklist is sound and easy to follow. It just lacks its reason for existing.
+Keep the three-stage structure and the sincere closing. Fix the logic around them:
 
-1. **Open with the trigger.** After the hook question, add one sourced sentence on why outages are a live risk now in the region. If you have no sourced event, say plainly that this is practical continuity advice given the current situation. Don't imply more than you can support.
-2. **Cut "الخبر الحلو: برأيي، ... بسيطة".** Go straight to "تلات خطوات."
-3. **Step 1: put the reason first.** The Executor's order works, for example: "الأرقام محفوظة عالنظام اللي ممكن يوقف، فاطبعوها واتفقوا تحكوا بالتلفون."
-4. **Step 2: say which fix covers which failure.** For example: "المولّد للكهربا، والخط التاني للإنترنت إذا وقف المزوّد الأساسي." Also check whether a second provider truly gives an independent route, and consider a safety caveat on generators.
-5. **Step 3: talk about restoring, not just keeping.** Make clear the test is whether you can get the files back and work from them.
-6. **The drill: make it cover all three steps, and make the wording unambiguous.** Either add it visibly to the on-screen list or fold it into the close. Source or soften the "one hour."
-7. **Keep the prayer last, with a short bridge.** Don't turn it into a call to action. Reconsider the pink-cloud skyline under it.
+1. **Resolve the war reference one way or the other.**
+   - **Option A:** Add one bridging line after the hook that names the situation only in terms you can source. Something as general as "مع اللي عم يصير بالمنطقة، هالسؤال صار جدّي" works. If you state anything specific, it needs a source.
+   - **Option B:** Drop "من هالحرب الفظيعة" and keep a general prayer.
+   - Don't keep it as it stands.
+2. **Label the backup line:** "وكمان هالأسبوع: انسخوا أهم ملفاتكم بمكان بعيد."
+3. **Give the WhatsApp point an answer.** Tell viewers to agree now on a second way to reach each other.
+4. **Soften the guarantee.**
+   - Change "شغلكم بيقدر يكمّل" to something like "بتقدروا تخففوا الضرر وتكمّلوا".
+   - Adjust "هيك بتضلّوا تخدموا زباينكم" the same way.
+5. **Make "جرّبوها" concrete.** Say what the test proves, for example that the team can actually work from the other place.
+6. **Replace at least one "هيك" payoff** with a real reason, starting with "ما حدا بيضلّ يستنّى".
+7. **Add the recap before the sign-off:** "أسبوع، شهر، سنة." Then go to "التحضير علينا، والباقي على الله" and the prayer. No CTA.
+8. **Swap the mismatched visuals:**
+   - Replace the headset with a team or phone image.
+   - Replace the data-centre aisle with something closer to an ordinary office.
+   - Reconsider the calm dhows under the war line.
+9. **Decide deliberately on dialect** for the audience you're addressing.
 
 ## The One Thing to Do First
 
-Write the opening sentence that says, with sources, why this segment is running now. That single line resolves the missing "what happened" and gives "الخبر الحلو" something to contrast with, or lets you cut it cleanly. It also moves the regional lens to the top and turns the closing prayer from a surprise into a natural ending. If you can't source that sentence, decide now to frame the segment openly as practical advice, and adjust the ending to match.
+**Decide whether this piece mentions the war.** If it does, put one sourced, restrained line right after the hook so the question has a reason and the prayer has a referent. If it doesn't, remove "من هالحرب الفظيعة" from the closing. Every other fix depends on this choice.
 
 **Not run:**
 - gemini: not run: HTTP 402 (402: Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with highe)
 
 <details><summary>The Contrarian: response C</summary>
 
-**Hook:** "شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟" gives no reason to ask it now. There is no news event, no trigger. The show is a news episode, yet this segment has no "what happened." The only hint comes in the last line, "هالحرب الفظيعة", which appears as if the viewer already knew. A viewer who joined here would not know what war, or why outages are likely.
+**Contrarian review: logic and narrative flow**
 
-**Structure:** The three beats are missing. "What happened" is absent. "Why it matters" is only implied by the opening question. The regional lens is replaced by a prayer. The final line does not conclude the argument. It is the first and only mention of the crisis, so the segment ends on its premise.
+1. **The hook has no anchor.** "شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟" is a generic hypothetical. The script never says what happened this week. The format needs three beats (what happened, why it matters, regional lens), and only the advice beat exists. A viewer will ask why they are being told this now.
 
-**Logic gaps:**
-- "الخبر الحلو" promises good news after a question, not after bad news. Nothing bad has been stated, so "good" has nothing to contrast with.
-- "برأيي" weakens the advice. It is not clear whose opinion it is or on what basis, and the show needs claims that trace to sources.
-- "لأنه القائمة عادةً محفوظة عالنظام اللي وقف": the reasoning is sound, but "عادةً" makes it vague. The line also comes after the instruction, so the viewer hears "print the numbers" before knowing why.
-- Step one says "بدون إنترنت، لا واتساب ولا إيميل", yet the outage question also covers power loss. Step two's "مولّد" fixes power only, while the second line fixes internet only. The steps do not map cleanly to the two failures in the hook.
-- Step three, offsite backup, addresses data loss, not the outage in the hook. The connection is not explained.
-- "جرّبوا البديل ساعة وحدة": it is unclear which "البديل" is meant (generator, second line, or both), and the tone is casual for decision-makers.
+2. **The closing is the first mention of the cause.** "من هالحرب الفظيعة" is the only hint of a real event, and it arrives in the sign-off. Nothing earlier mentions a war, an outage, or any threat, so the advice reads as random IT hygiene and the ending feels like a tonal lurch. If the war is the reason for the piece, the hook has to say so. If it is not, the closing comes out of nowhere.
 
-**Flow:** "تاني… تالت…" is followed and the list is easy to track, but the list slides into generic IT advice that could run in any year. Nothing makes it specific to this week or the region, apart from the closing country names.
+3. **Broken structure in the weekly stage.** The headset visual and "هالأسبوع" carry the decision-maker and WhatsApp advice. Then "وانسخوا أهم ملفاتكم بمكان بعيد" follows under a hard-drive visual with no "this week" or "this month" label. A viewer who missed one sentence cannot tell which stage backups belong to. It also breaks the tidy pattern of one action per stage.
 
-**Tone risk:** Listing "الإمارات والخليج والأردن" in a prayer, after practical tips, could sound like a sudden change of register. It also implies these countries are under attack without ever saying so.
+4. **Weak transitions and a dropped stage claim.** The opening promises "تلات مراحل" and the list shows them. But the script never recaps or says "المرحلة الثانية". The shift to "هالشهر" and "هالسنة" relies on the viewer tracking the on-screen list alone.
+
+5. **Non-sequiturs in the "هيك" payoffs.** "هيك ما حدا بيضلّ يستنّى" explains nothing about why WhatsApp outage is the scenario. "هيك بتضلّوا تخدموا زباينكم" is fine, but the three "هيك" lines read as formula, not reasoning.
+
+6. **Ungrounded regional lens.** The Gulf appears only as a prayer. There is no regional reason why a generator or a second ISP matters here.
+
+7. **Unsourced premise.** Nothing traces to a source, and the script never states any fact to trace.
 
 </details>
 
 <details><summary>The First Principles Thinker: response G</summary>
 
-**The core problem: the script answers a question the show doesn't ask.**
+**First-principles read:** The job here is to get a decision-maker to act on resilience. The script is a checklist, not a news story, and it never says why this is the week to do it. The show's contract is what happened, why it matters, and the regional lens. Only the last one is implied, and only in the closing line.
 
-This is a weekly AI-news episode. The format promises three beats per story: what happened, why it matters, the regional lens. This segment has no "what happened" and no AI. It opens with a hypothetical, "شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟", and never says what triggered it. The closing line, "من هالحرب الفظيعة", is the first and only hint of an event. A viewer has to wait until the last sentence to learn why the host is talking about outages at all, and even then the war is never connected to any outage. The hook asks "what if?", and the payoff is a prayer instead of an answer about the situation.
+**The hook asks the question but doesn't ground it.** "شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟" is generic. Nothing tells the viewer what triggered the episode. The only clue is the final line, "من هالحرب الفظيعة", and that is the first mention of any war. A viewer needs it in the first ten seconds. Otherwise the opening reads like an IT-vendor ad, and the ending feels like it belongs to a different video. Whatever happened has to be stated as fact, and I see no source for it here.
 
-**Order and flow.** The hook promises a consequence ("شو بيصير"), but the script jumps straight to "الخبر الحلو", good news, before any bad news has been established. The viewer hasn't been told what the problem is, so "good news" has nothing to relieve.
+**The order is clean, but the logic has gaps.**
+- "شغلكم بيقدر يكمّل، إذا جهّزتوا على تلات مراحل" is a promise the script can't support. Three steps don't guarantee continuity.
+- "وانسخوا أهم ملفاتكم بمكان بعيد" sits under "هالأسبوع" but is a separate action. It is also arguably the most important one, and it is buried between the week and month beats.
+- The week item mixes two ideas, decision authority and a WhatsApp-down fallback. The fallback is stated as a problem but never given a solution, so the viewer is left without an answer.
+- "جهّزوا خط إنترنت من شركة تانية" is clear, but the "هيك" closing each item is repetitive filler, not reasoning.
 
-**Logic gaps.**
-- "برأيي" signals opinion, yet the steps are delivered as settled advice with no source, so they don't trace to anything.
-- Step two says "مولّد للكهربا، وخط إنترنت من شركة تانية", which is two measures under one heading. Step three is labelled "نسخة" but the visual list says "النسخة الثانية", a mismatch that can lose a viewer.
-- A backup file copy doesn't help "keep working" during a power cut by itself. It's a different problem from steps one and two, and the script doesn't explain that.
-- "وجرّبوا البديل ساعة وحدة" is a fourth step appearing after "three steps".
+**Transitions are fine** because the week, month, and year labels carry the viewer. Someone who missed a sentence can still follow.
 
-**The regional lens is inverted.** It appears only as a closing blessing, not as analysis of why this matters to Gulf decision-makers.
+**The ending is the wrong register.** "التحضير علينا، والباقي على الله" is a sign-off, not a takeaway. It replaces the "why it matters" beat the episode never delivered. Praying for the end of the war is sincere, but it arrives where the viewer should get a single sentence restating the priority action.
 
-**What to do:** Open with the actual event and its link to outages, state why it matters to a company, then offer the steps as the response. Without that, this is a generic continuity checklist, not a news story.
+**Fix:** Open with what happened, state the stakes in one line, then give the checklist, and close on the first step to take today.
 
 </details>
 
 <details><summary>The Expansionist: response A</summary>
 
-**The Expansionist: the upside left on the table**
+**The Expansionist: what the script leaves on the table**
 
-The script has a useful spine (communication, backup, offsite copy), but it gives away its best material and ends on its weakest beat.
+The structure is the script's best asset, and it's underused. "ثلاث مراحل | هذا الأسبوع | هذا الشهر | هذه السنة" is a shareable checklist. But the delivery is flat. Each phase ends on a weak payoff ("هيك ما حدا بيضلّ يستنّى"), and nothing tells a viewer why to start this week rather than next year.
 
-**1. The hook promises stakes, then never delivers them.** "شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟" is a good question, but no answer follows. The next line, "الخبر الحلو", sounds like relief for a problem we never felt. One concrete consequence would make the three steps land as rescue. Without one, a viewer has no reason to stay.
+**The hook is a missed opportunity.** "شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟" is generic. The closing line mentions "هالحرب الفظيعة", the only hint of real stakes, yet it's saved for the sign-off. Moving that context to the top would turn a generic IT tip into a reason to watch now. The viewer should know within five seconds why this is on the show today.
 
-**2. The regional lens is missing, and it is the show's whole promise.** The Gulf audience appears only in the final line, as a prayer. "والله يحمي الإمارات والخليج والأردن... من هالحرب" is the only hint of why this matters now, and it is placed as a sign-off instead of the reason for the segment. Moving that context to the top ("in a region living through this war, here is what keeps you running") would turn generic IT advice into something a decision-maker in Amman or Dubai would forward to their COO. The regional framing is the shareable moment, and it is buried.
+**The regional lens is nearly absent.** The show's promise is what happened, why it matters, and the regional lens. Here there's no "what happened" at all. The Gulf appears only in the final prayer: "الله يحمي الإمارات والخليج والأردن". That's the emotional peak, but it arrives after the advice, as a blessing instead of a lens. A decision-maker in Abu Dhabi or Amman should hear early that this checklist is for them specifically, not for any company anywhere.
 
-**3. The "what happened" beat is absent.** No news event anchors this. It is a checklist with no story. The segment needs one sentence saying what prompted it, or it reads as evergreen filler inside a news show.
+**The ending wastes the share moment.** "التحضير علينا، والباقي على الله" is a strong, quotable line, and the dhow visual is the best image in the piece. But it's followed at once by a long prayer, so the line gets buried. End on it, or add a single call to action: send this to whoever runs your operations. Right now there's no subscribe or share prompt.
 
-**4. The strongest line is undersold.** "وجرّبوا البديل ساعة وحدة" is the most actionable and memorable idea. It should be the closing call to action, not a trailing aside. "Test it for one hour this week" is what viewers will screenshot.
+**Transitions are thin.** "وانسخوا أهم ملفاتكم" slips in under "هالأسبوع" without saying so, which blurs the week/month boundary and breaks the tidy three-part frame.
 
-**5. The ending wastes the subscribe moment.** A prayer is sincere, but it leaves viewers with nothing to do. Close on the one-hour test, then the prayer.
-
-**6. Flow note:** The printed-numbers reasoning ("لأنه القائمة عادةً محفوظة عالنظام اللي وقف") is the sharpest insight in the script. Give it a beat of emphasis, because it is the line that proves the host understands the problem.
+**Fix:** open with the stakes, name the region in the first line, keep the three phases, and land on "التحضير علينا" as the closing beat.
 
 </details>
 
 <details><summary>The Outsider: response D</summary>
 
-I'm coming in cold, and here is where I got lost.
+**Where I got lost**
 
-**The hook promises a scenario, then drops it.** "شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟" is a fine question. But nothing tells me why I'm hearing it now. There is no news event and no "what happened." Then the last line says "من هالحرب الفظيعة" (from this terrible war). That is the first and only mention of any war. I had no idea one was the reason for this segment. The closing reads like it belongs to a different script. Either the war must be set up in the opening, or the closing has to go. As it stands, a viewer who missed nothing still can't connect the advice to the prayer.
+1. **The hook has no cause.** "شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟" is a fine question, but I never learn why I should ask it now. There is no event, no story, and no "what happened" beat. The only hint is the closing line, "من هالحرب الفظيعة". That is the first and only mention of a war. Everything before it reads like a generic IT checklist, and the reason for the urgency arrives after the advice is over.
 
-**"الخبر الحلو" (the good news) has no bad news before it.** The question is hypothetical, so "good news" has nothing to answer. It also says "برأيي" (in my opinion), which makes the steps sound like the host's view rather than anything sourced.
+2. **The closing prayer carries the whole context.** "الله يحمي الإمارات والخليج والأردن" names places I had no reason to connect with outages. Which war? Who is affected? Was the power or internet actually cut somewhere? Without that, the regional lens is a blessing rather than an explanation.
 
-**Step two jumps.** "مولّد للكهربا، وخط إنترنت من شركة تانية" is really two backups, but the script counts it as one step. Step three, "نسخة من ملفاتكم بمكان بعيد," never says what "far" means. Far from what risk?
+3. **Unexplained jumps in logic.**
+   - "وانسخوا أهم ملفاتكم بمكان بعيد" sits under "هالأسبوع", but it follows a line about WhatsApp and decision-making. It feels like a fourth item tacked on. Is it part of this week's task or not?
+   - "مولّد برّا المبنى": why outside the building? Never said.
+   - "جهّزوا أنظمتكم تشتغل من مكان تاني": what systems, and what place? "Another place" is vague for a decision-maker.
+   - "وجرّبوها": test how, and how often?
 
-**The test line is confusing.** "وجرّبوا البديل ساعة وحدة" comes after three steps, so it is effectively a fourth, yet the opening promised three. "وإنتو مرتاحين" (while you're comfortable) is unclear to me. Does it mean before a crisis, when you are calm?
+4. **Structure is clear, but pacing is flat.** The three-phase list is easy to follow. Yet each phase ends with "هيك…", which becomes repetitive, and the phases never tie back to the opening question.
 
-**Missing beats.** There is no "why it matters" and no regional lens beyond the closing blessing. I can't tell why this is news for Gulf decision-makers, or what "Jordan" has to do with anything. The closing names Jordan but nothing earlier does.
+5. **Tone whiplash.** The ending moves from practical checklist to "التحضير علينا، والباقي على الله" and a prayer. The sentiment is sincere, but it arrives abruptly, with no bridge from advice to the war.
 
-**Small point:** "لأنه القائمة عادةً محفوظة عالنظام اللي وقف" is clear, but "عادةً" (usually) is a soft claim with no source.
+**Fix:** state the event in the first lines, so the question has a reason and the prayer has a referent.
 
 </details>
 
 <details><summary>The Executor: response B</summary>
 
-**Executor's cuts and rewrites, in order of impact:**
+**Verdict: the structure is clean, but six lines need changes before recording.**
 
-1. **The hook has no "what happened."** "شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟" is a hypothetical, and nothing in the script says why this week. The closing line, "هالحرب الفظيعة", is the only hint of a trigger, and it arrives after the advice. Move that context to the top, in one sentence, and say what the war has actually done to power or connectivity. Use only what your sources support. If you have no sourced event, the segment has no news beat and should be cut or reframed.
+1. **Cut or move the hard-drive line.** "وانسخوا أهم ملفاتكم بمكان بعيد، عشان ما تضيع." sits inside the "هالأسبوع" block, but the on-screen list puts it under no stage. The viewer hears "هالأسبوع: اتفقوا مين بياخد القرار…" and then an unlabeled action. Rewrite it as "هالأسبوع كمان: انسخوا…" or move it to the start of "هالشهر". Otherwise it reads as either a fourth stage or a stray tip.
 
-2. **Delete "الخبر الحلو: برأيي، في تلات خطوات بسيطة".** "Good news" after an unexplained threat is a jarring transition. "برأيي" weakens the advice, and "بسيطة" oversells it. Replace it with "ثلاث خطوات" and go straight to the first one.
+2. **Fix the opening hook.** "شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟" is a fine question, but the next line answers it vaguely: "شغلكم بيقدر يكمّل، إذا جهّزتوا على تلات مراحل." Add a one-beat bridge to the stakes, for example "وما في وقت تجهّزوا بعدها". Use only what the script already implies, with no invented figures.
 
-3. **Step 1 has a broken logic link.** "لأنه القائمة عادةً محفوظة عالنظام اللي وقف" comes after the instruction, so the viewer has to work backwards. Flip the order: "الأرقام محفوظة عالنظام اللي ممكن يوقف، فاطبعوها واتفقوا تحكوا بالتلفون." Also, "عادةً" is a hedge on a claim with no source. Cut it.
+3. **Fix the dialect inconsistency.** "ثلاث" appears in the header and list, but you say "تلات" in the spoken line. Keep the on-screen text as written and the spoken line as "تلات". The same goes for "هذا الأسبوع" on screen versus "هالأسبوع" in speech. That is acceptable, but decide it deliberately.
 
-4. **Step 2 bundles two things.** "مولّد للكهربا، وخط إنترنت من شركة تانية" is one sentence with two separate fixes. Split it, or the viewer who misses half of it loses a step. "بتكمّلوا عالتاني" is also vague, so say what keeps running.
+4. **Tie the conclusion to the three stages.** "هيك إذا وقف مكان، بتكمّلوا من غيره." is the strongest close, yet the next line moves straight to prayer. Add a one-line recap before the sign-off: "أسبوع، شهر، سنة." The viewer who missed a line can then still follow.
 
-5. **The drill line is an orphan.** "وجرّبوا البديل ساعة وحدة" sits outside the "three steps" frame and is not on the on-screen list. Either make it the visible fourth item or fold it into step 2. "وإنتو مرتاحين" is filler, so cut it.
+5. **Fix the abrupt shift at the sign-off.** "التحضير علينا، والباقي على الله." is a good hinge, but "من هالحرب الفظيعة" introduces the war for the first time, with no lead-in. The whole piece never mentions it. Either add a short setup line at the top ("في ظروف المنطقة اليوم…") or cut the war reference and keep only the prayer.
 
-6. **The regional lens comes only as a prayer.** The closing line names the UAE, the Gulf and Jordan but says nothing about why it matters for their businesses. Make it a one-line "why it matters here" before the sign-off, and keep the sympathy line short and last.
+6. **Fix the visual mismatch.** The headset image sits on the decision-maker line, and the dhows sit on a prayer about war. Match the visuals to the lines before recording.
 
 </details>
 
 <details><summary>openai (outside model): response E</summary>
 
-**Overall:** The three-step structure is easy to follow, but the segment lacks a clear news trigger and leaves a gap between business continuity and the closing regional message.
+The three-stage structure is clear and memorable, but the segment needs a stronger news peg and a more coherent connection to its regional audience.
 
-### Ranked by impact
+**1. High impact — Establish why this matters now.**  
+“شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟” is an effective hook, but the script jumps straight into advice without establishing what happened. The first reference to the current situation, “من هالحرب الفظيعة”, comes in the closing prayer. Move the regional context immediately after the hook, using a verified, sourced development. Explain the connection to AI-dependent business operations or explicitly position this as a business-continuity sidebar.
 
-1. **Establish why this story belongs in this week’s episode.**  
-   “شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟” is a strong, practical hook. However, nothing establishes what happened this week or connects the advice to AI. Add a sourced news trigger immediately after the question, explaining its relevance to regional businesses. Otherwise, frame this explicitly as a standalone business-continuity tip.
+**2. High impact — Avoid promising uninterrupted operations.**  
+“شغلكم بيقدر يكمل، إذا جهزتوا على تلات مراحل” and “هيك بتضلوا تخدموا زباينكم” imply that these measures are sufficient. Rewrite both as risk-reduction claims. The proposed measures can improve resilience, but the script has not established that they guarantee continuity.
 
-2. **Bring the regional context forward.**  
-   “والله يحمي الإمارات والخليج والأردن” introduces the regional stakes only at the end. The reference to “هالحرب الفظيعة” feels abrupt after a technical checklist. Move the factual regional context into the introduction, while retaining the personal closing sentiment.
+**3. Medium impact — Strengthen the progression between stages.**  
+“هالأسبوع”، “هالشهر”، and “وهالسنة” provide excellent navigation, but the deadlines appear arbitrary. Explain the progression: immediate coordination and backups, infrastructure redundancy, then tested recovery. Rewrite “وجربوها” to clarify what a successful recovery test should demonstrate.
 
-3. **Clarify what the third step accomplishes.**  
-   “إذا تعطل المكان الأول، ملفاتكم بتضل عندكم” establishes file preservation, not continued operations. Rewrite this line to distinguish having a backup from being able to restore and use it.
-
-4. **Make the final test cover all three steps.**  
-   “وجربوا البديل ساعة وحدة” sounds like a test of step two alone. Rewrite it to include the phone contact plan and file recovery. Source or qualify the one-hour recommendation.
-
-5. **Tighten the transition into the checklist.**  
-   Cut “الخبر الحلو: برأيي”. Moving directly to “في تلات خطوات بسيطة” preserves momentum and makes the numbered structure easier to follow.
+**4. Medium impact — Smooth the emotional transition.**  
+“التحضير علينا، والباقي على الله” is a natural bridge, but the subsequent prayer introduces war abruptly. Once the regional context is established earlier, retain the prayer as a human closing rather than making it carry the story’s missing context.
 
 </details>
 
 <details><summary>deepseek (outside model): response F</summary>
 
-Overall, the hook is strong: “شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟” It creates a concrete risk and flows into the three steps.
+The opening hook and phase structure are clear: “شو بيصير لو انقطعت الكهربا أو الإنترنت عن شركتكم؟” sets the stakes, and the list “ثلاث مراحل | هذا الأسبوع | هذا الشهر | هذه السنة” gives the viewer a logical week/month/year order.
 
-Ranked issues by impact:
+Main narrative problems, ranked by impact:
 
-1. The closing prayer is an abrupt tonal break: “والله يحمي الإمارات والخليج والأردن… من هالحرب الفظيعة.” Nothing earlier mentions war, so the viewer cannot follow why a business-continuity segment ends with conflict. **Cut it, or move it to a separate sign-off with a bridge like “قبل ما نختم، بهالظروف الصعبة…”**
+1. **The closing war/prayer line is disconnected.** After “هيك إذا وقف مكان، بتكملوا من غيره,” the script jumps to “الله يحمي الإمارات والخليج والأردن... من هالحرب الفظيعة.” No earlier line mentions war, so it feels like a separate sign-off. Cut or move it to a dedicated closing; if kept, add a bridging sentence.
 
-2. “الخبر الحلو” mislabels the segment. There is no news event here, only advice. Rewrite to “نصيحة عملية” or “ثلاث خطوات عملية” to match the show’s fact-based format.
+2. **The regional lens is missing from the three phases.** Lines like “هالشهر: جهزوا خط إنترنت من شركة تانية...” are generic. The only regional reference is the closing prayer, so the Gulf perspective is not integrated into the advice.
 
-3. Step 2 is logically ambiguous: “مولد للكهربا، وخط إنترنت من شركة تانية. إذا وقف الأساسي، بتكملوا عالتاني.” The word “الأساسي” could mean electricity or internet, so the second sentence does not follow clearly. Rewrite: “المولّد يغطي الكهرباء إذا انقطعت، وخط الإنترنت الثاني يغطي إذا توقف المزوّد الأساسي.”
+3. **The transition to the final visual is abrupt.** “Visual: stock wooden dhows...” follows directly after “وجربوها,” with no linking sentence. A viewer who missed the last spoken thought could lose the connection.
 
-4. “وجربوا البديل ساعة وحدة” is ambiguous: “ساعة وحدة” may mean one hour or one time. Rewrite to “جربوا البديل مرة كل شهر” or “جربوا البديل لمدة ساعة كاملة” depending on intent.
+4. **The “this week” step has two actions but the second is not clearly anchored:** “هيك ما حدا بيضل يستنى. وانسخوا أهم ملفاتكم بمكان بعيد.” Rewrite as “وكمان هالأسبوع: انسخوا...” or give it its own bullet.
 
-The transitions between steps are otherwise clear; each step gives a specific action, but these fixes would preserve the flow for a viewer who missed one sentence.
+5. **The payoff “هيك ما حدا بيضل يستنى” is a slight leap.** It would follow more directly if linked to tested communication: “هيك ما بيضيع وقت.”
 
 </details>
 
 <details><summary>Peer review 1</summary>
 
-1. **Strongest: Response B.** It is concrete and actionable: it gives rewrites, orders the fixes by impact, and ties the missing news beat to sourcing ("use only what your sources support, else cut"). It catches the reversed logic in step 1 (the reason comes after the instruction), the two fixes bundled in step 2, and the orphaned drill line. Response G is a close second for noticing the "النسخة الثانية" mismatch.
+1. **Strongest: Response B.** It is the most actionable, with concrete line-level rewrites. It flags the unlabeled backup line and the abrupt war mention, and it suggests bridging fixes that avoid invented facts. Response C is a close second for its logic analysis.
 
-2. **Biggest blind spot: Response F.** It calls the hook strong and treats the prayer as a tonal break to cut. It never asks why the segment lacks a news trigger, and it misses the show's format. Its fix for step 2 is good, but it wants to remove the only regional and war context. Response A is also weak: it asks for more hype ("forward to their COO", "subscribe moment") and invents a subscribe CTA. Response E hallucinates an "AI" requirement.
+2. **Biggest blind spot: Response A.** It pushes a "Gulf-specific" framing and a subscribe/share call to action, and it treats the war mention as an asset to move to the top. It never asks whether the script can or should state war context without a source. It also wrongly says the dhow visual follows "التحضير علينا" as the best image and misses the visual-content issues. Response E is also weak, as it imports an "AI-dependent operations" angle that the script never mentions.
 
-3. **What all missed:**
-- **Safety and appropriateness.** A prayer during an active war, with generator advice, could be read as exploiting a crisis. Nobody considered that generators carry carbon monoxide and fuel-storage risks, or that the advice may be unsuitable for a region under attack.
-- **Accuracy of "a second ISP."** Providers often share the same physical infrastructure, so the advice needs to say "a different route or mobile/satellite backup."
-- **Missing UPS.** A generator takes time to start, so servers need battery backup to avoid a hard crash.
-- **Backups vs. ransomware and war-related physical risk.** "Far away" should mean another country or the cloud, and the script should say backups must be tested.
-- **Audience mismatch.** Dialect mixing (Levantine "تلات"/"تالت") and the "stock" visuals (a server switch, a Gulf skyline) don't match the content.
-- **"Printed numbers"** should also cover who calls whom.
+3. **Missed by all:**
+- The closing prayer names the UAE, the Gulf, and Jordan, but the script is in a Levantine/Jordanian-style dialect ("شو", "هيك", "بيصير"). Nobody questioned whether the dialect fits a Gulf audience.
+- Everyone treats the war as a missing news peg. Nobody considered that the script may deliberately stay low-key, or that the prayer is a sensitive editorial choice needing a sourcing or tone decision.
+- Nobody noted that the advice is thin for a real crisis: no cybersecurity, staff safety, or cloud guidance.
+- The dhow visual (a calm evening bay) sits against "war" and may clash in tone.
+- No one flagged that "الله يحمي..." on a news-style show may carry a religious-tone or neutrality risk.
 
 </details>
 
 <details><summary>Peer review 2</summary>
 
-1. **Strongest: Response B.** It is the most actionable and it is careful about sourcing. It flags the missing "what happened" beat and the late war context. It also says to cut the segment or reframe it if no sourced event exists, rather than inventing a trigger. It fixes the reversed logic in step 1, the two fixes bundled in step 2, and the orphan drill line, and it gives concrete rewrites. Response G diagnoses the show-format problem well but offers fewer fixes.
+1. **Strongest: Response D.** It reads the script as a confused viewer would. It sees that the war appears only in the closing, so the hook has no cause. It also points out the real logic gaps: why the generator goes outside the building, what "another place" means, and how to test. It makes no claims about the show format that the script doesn't support. B is a close second because its line-level fixes are concrete and usable (the unlabeled backup line, the missing war setup).
 
-2. **Biggest blind spot: Response F.** It praises the hook as strong and calls the prayer an abrupt break. It misses that the segment has no news trigger and that the regional context sits in the wrong place. Its fix, cutting the prayer, would remove the only real trigger. Response A is also weak. It urges adding a hook, a "what happened" and emotional stakes without any sourcing discipline. It also treats the sign-off as a "subscribe moment," which is tone-deaf for a war-related prayer.
+**2. Biggest blind spot: Response A.** It pushes to move the war to the top and use it as the hook, and to add a subscribe or share call to action. That risks exploiting a tragedy for engagement, and it relies on an assumed show format. It also treats the closing prayer as an "emotional peak" to be rearranged, not as a sincere, sensitive sign-off. Response F is also weak: it calls the hook clear and misses that the hook lacks any grounding.
 
-3. **What all responses missed:**
-- Nobody noticed the "الخبر الحلو" / "برأيي" pairing. It is a host-opinion register, which suggests an emotionally sensitive segment during a war. The script may be intended as safety guidance, not a news beat.
-- Nobody considered that real safety risks matter during a war. Generators carry fuel and carbon monoxide hazards, and there are rules about fuel storage, so recommending generators without caveats could be irresponsible.
-- Nobody flagged that "a far place" for backup may raise jurisdiction, data-residency or cloud-region concerns in the Gulf.
-- Nobody tested the claim that a second ISP protects against regional outages. Both lines often share the same infrastructure.
-- Nobody noted that the script's visuals (pink-cloud towers) clash with the war tone.
-- Nobody addressed the mixed Gulf and Levantine dialect for a regional audience.
+3. **Missed by all:**
+- The script is Levantine/Gulf colloquial Arabic for spoken delivery, but no one checked whether phrasing like "هيك ما حدا بيضلّ يستنّى" works for a Gulf audience.
+- No one noted the visual mismatches in detail, such as decorative server-room LED imagery for a message to ordinary businesses. Only B touches on visuals.
+- The advice assumes a physical or kinetic threat, such as a generator or a second ISP. Nobody asked whether the script should acknowledge that the war might cause cyberattacks or infrastructure strikes.
+- No one suggested a single concrete first action for tomorrow.
+- The dhow visual paired with a war prayer could feel tonally off or politically sensitive, and no one flagged it.
 
 </details>
 
 <details><summary>Peer review 3</summary>
 
-1. **Strongest: Response B.** It is the most actionable. It flags the missing "what happened" and the late war context, and says to use only sourced facts or cut the segment. It also gives concrete rewrites: flip the printed-numbers logic, split step 2, and fix the orphan drill line. It avoids inventing claims.
+1. **Strongest: Response B.** It gives concrete, line-level fixes: the unlabeled backup line under "هالأسبوع", a bridge after the hook, a recap before the sign-off, and the abrupt war mention. It also stays disciplined, for example "no invented figures". Response D is a close second for pinpointing the unexplained jumps.
 
-2. **Biggest blind spot: Response F.** It calls the hook strong and says the war is "nothing earlier mentions," yet it suggests cutting the closing prayer, which is the only regional and context element. It also misses the missing news trigger, beyond noting "الخبر الحلو" isn't news. Response A is close behind: it wants to invent regional framing and a "subscribe moment" with no sourced basis, and it praises the weak hook.
+2. **Biggest blind spot: Response A.** It pushes the war to the top and adds subscribe/share calls to action, and it treats the show's "what happened" framing as missing content to invent. It never asks whether a prayer-ending piece should carry a sales-style CTA. It also misses that the dhow visual was chosen for the prayer. Response F is the weakest on substance: it calls the hook clear and offers minor rewrites. Response E's "AI-dependent operations" is an invented tangent.
 
-3. **What all responses missed:**
-- The war context is likely real and the reason for the segment. The script probably should state plainly that outages are a risk now, but only with sourced facts.
-- The advice has safety and practicality issues. Running a generator indoors risks carbon monoxide, and a second ISP may share the same physical infrastructure or upstream failure. Nobody noted that.
-- "Far away" backup may mean a different country, which raises data-residency and legal concerns for Gulf firms. Cloud backups also need internet to restore.
-- The script ignores mobile data or hotspot as a cheap fallback, and UPS for the gap before the generator starts.
-- The audience is never specified (SMEs vs. large firms).
-- The closing prayer may be appropriate sympathy, so the fix is to bridge it rather than cut it.
-- The drill is said to be one hour, but an hour may not reveal failure modes.
+3. **Missed by all:**
+- The script's practical gaps. Generators and backups matter for safety and data privacy. A generator "outside the building" invites fuel, ventilation, and fire-safety questions. Offsite backups raise data-protection and residency concerns in the UAE and Jordan.
+- Tone and sensitivity. A war-related piece for a Gulf audience needs care about naming the war, implying that disruption is imminent, and possibly legal or editorial constraints on regional coverage.
+- Spoken-dialect fit. The script mixes Levantine with Gulf-facing addressees, and nobody checked whether the Jordanian-style dialect suits UAE viewers.
+- Running time. The piece is very short, so adding recaps, context, and CTAs risks bloating it.
+- Visuals. Several are generic stock shots, such as the LED-lit cold aisle, that don't match the advice.
 
 </details>
 
 <details><summary>Peer review 4</summary>
 
-1. **Strongest: Response B.** It is concrete and ordered by impact, and it gives actual rewrites, such as flipping the phone-list logic. It also handles sourcing carefully: "use only what your sources support, otherwise cut or reframe." It catches the bundled step 2, the orphan drill line, and the hedge words. Response G is a close second, because it spots the "النسخة الثانية" vs "نسخة" mismatch and the format problem.
+1. **Strongest: B.** It gives concrete, line-level fixes that can be recorded: "هالأسبوع كمان" for the unlabeled backup line, a bridge after the hook, and a one-line recap. It also notices the visual mismatches and the war line that appears out of nowhere. D and C diagnose well but prescribe less.
 
-2. **Biggest blind spot: Response A.** It treats the missing news beat as a gap to fill, and it invites the host to invent stakes and framing ("forward to their COO", "subscribe moment"). It never flags that the war claims would need sourcing. Response F is also weak. It praises the hook, calls the prayer the main flaw, and suggests cutting it, missing the missing news trigger. Its "مرة كل شهر" rewrite also adds an unsourced recommendation.
+2. **Biggest blind spot: A.** It pushes for opening with the war, a CTA, and more regional framing, which treats the script as a news segment needing a peg. It never questions whether the script's tone fits. It also wrongly says the closing line is buried, when the prayer is the emotional close. Its "no subscribe prompt" note is format-driven rather than script-driven. E's "AI-dependent operations" tangent and G's "unsourced" point are also off.
 
-3. **What all responses missed:**
-- The script's main content is generic continuity advice that likely has little to do with AI, and only E hints at this.
-- The advice assumes a power cut at a company, but a generator and a second ISP are expensive and not simple for small firms. "بسيطة" oversells this, and only B touches it.
-- Safety: running generators indoors is a carbon monoxide and fuel-storage risk. Nobody mentioned it.
-- The prayer names the UAE, the Gulf and Jordan as if they were under attack, a sensitive claim. Only C flags this.
-- The offsite backup step ignores data security and privacy, such as encryption and data-residency rules for a backup kept elsewhere in the region.
-- The visuals don't match the content: the waterfront towers under pink clouds at the end feel out of tone, and a "guarded brass power switch" opens the script with no link to the advice.
+3. **Missed by all:**
+- The war is a sensitive, real event, and the script deliberately ends with a prayer. Most responses want the war moved up front, which risks exploiting it for urgency. Nobody considered that the restraint may be intentional and appropriate.
+- Nobody flagged the practical-safety angle. A generator "outside the building" is a fuel and carbon-monoxide consideration, and the script gives no caution.
+- Nobody checked whether the advice suits a wartime threat model. In a war, risks include physical damage, data-center location and cyberattacks, not just outages.
+- Nobody asked whether a small-business audience can afford a second-site failover in a year.
+- The dialect mix (Levantine speech, Gulf places) went mostly unexamined.
+- Nobody noted that the visuals (server racks, LED haze) feel like data-center stock, not typical SME offices.
 
 </details>
 
 <details><summary>Peer review 5</summary>
 
-1. **Strongest: Response B.** It is the most actionable. It gives concrete rewrites: flip the printed-numbers logic, split step 2, and fold or make visible the drill line. It also adds the constraint "use only what your sources support; if none, cut or reframe," which is the right editorial discipline. G is a close second for its diagnosis of the format mismatch.
+1. **Strongest: Response B.** It gives concrete line-level fixes and catches the unlabeled backup line under "هالأسبوع". It also flags the abrupt war mention and suggests "no invented figures". Response D is a close second for pinpointing vague steps (why the generator is outside, what "test" means).
 
-**2. Biggest blind spot: Response F.** It calls the hook strong and treats the war line as a tone glitch to cut. It never notices the missing "what happened" or the regional lens, so it would remove the only context the segment has. Its "الخبر الحلو" fix is sound, and its step 2 ambiguity catch is good. A is also weak: it urges "test for one hour" as the closing CTA and a "subscribe moment," and it invents a grand regional framing without sourcing.
+2. **Biggest blind spot: Response A.** It pushes to move the war to the top and add subscribe/share calls, and it treats "الحرب" as a hook asset. That risks exploiting a war for engagement. It also misses that the script states no war facts, so nothing is sourced. Response F is weaker too: it calls the hook clear and misses the missing news peg. Response E invents an "AI-dependent" angle the script never mentions.
 
-**3. Missed by all:**
-- **Safety and sensitivity.** The script is told to run during an active war. Advice like "get a generator" and a prayer naming specific countries needs a check. Telling viewers to buy generators or backup lines may be unrealistic or unsafe, because fuel storage is a hazard. No one flagged that.
-- **Security of offsite backups:** the script never mentions encryption or data-residency, which matters in the Gulf.
-- **Offsite is "بمكان بعيد"**, but a cloud backup still needs internet to restore. That undermines the premise during an outage.
-- **Dialect mixing:** the script mixes Levantine with Gulf audiences, and "الكهربا" is also not Gulf usage. Nobody checked it.
-- **Visuals:** the server power-switch and rack stock images don't match SMB audiences, and the printer shot is the only one tied to a step.
+3. **Missed by all:**
+- The script reads as a voiced video, yet the prayer names specific countries (UAE, Gulf, Jordan) while the advice targets an unspecified audience. Nobody asked whether the prayer is appropriate or whether it excludes viewers elsewhere in the region.
+- Practical safety gaps: a generator "outside the building" carries carbon monoxide and fuel-storage risks, and saying "for essentials" without a safety caveat is a liability. Nobody noted this.
+- Nobody noted that the backup advice ("a far place") ignores data-security and encryption, or that a backup is pointless if never restored, while the "test" only appears in year three.
+- Nobody considered whether the script respects any sensitivities around war-time coverage, such as not implying that infrastructure is being targeted.
+- The visuals are stock server imagery, with a dhow for a war prayer. Only B noted the mismatch, and only briefly.
 
 </details>

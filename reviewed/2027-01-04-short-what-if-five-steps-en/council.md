@@ -6,133 +6,138 @@ Advisory: the presenter decides what changes. Nothing here edits the script.
 
 ## Where the Council Agrees
 
-**1. The war arrives too late.** Every advisor and both outside reviews flag this. "This terrible war" appears for the first time in the last line. Before that, the script reads as a generic IT checklist. The hook, "What happens if your company loses electricity or internet?", gives no reason to care today. Whether the war is the reason for the segment or not, the viewer can't tell until the sign-off.
+**The reason for this segment arrives last.** Every reviewer flagged it. "What happens if your company loses electricity or internet?" gives no reason to ask *now*. The first mention of "this terrible war" comes in the final sentence and reframes everything before it. The Outsider put it plainly: "Was the risk a war, an outage, or a cyberattack?"
 
-**2. Cut "in my opinion."** Everyone agrees it weakens the only promise the segment makes. The steps are practical advice, so state them plainly. "The good news:" also floats, because no bad news comes before it.
+**The three-stage spine works.** "This week / This month / This year" is clear and easy to remember. Nobody wants to lose it.
 
-**3. "Backup" means two different things.** The on-screen list reads "Staying in touch | A backup | A second copy." Step two's "backup" is a generator plus a second line. Step three is the actual file copy. So when you say "Then test the backup for one hour," nobody knows which backup you mean.
+**The files line is stranded.** "And copy your most important files somewhere far away, so they aren't lost" reads as a fourth, undated item or an afterthought. The "And" makes it sound like part of the communication plan. It also breaks the "That way…" pattern.
 
-**4. The test reads as a fourth step.** You promise "three simple steps," then add "Then test..." after step three.
+**Key terms are too vague to act on:**
+- "how you'll talk if WhatsApp is down" names no fallback.
+- "somewhere far away" is undefined.
+- "for the essentials" doesn't say which.
+- "a second place" could mean another office or the cloud.
 
-**5. There's no close.** The script never returns to the opening question or recaps the steps before the prayer.
+**The jump into the prayer is abrupt.** The tone goes from "you carry on from the other" straight to "We do our part, and leave the rest to God" with no bridge.
+
+**The "That way" payoffs are loose.** "That way, you keep serving your customers" covers both the internet line and the generator, which solve different failures. "That way, nobody is left waiting" doesn't clearly follow from a WhatsApp outage.
 
 ## Where the Council Clashes
 
-**The prayer: cut, move, or keep.** DeepSeek says move or cut it. The Executor says tie it in or cut it. OpenAI says keep it and add a bridge. All five peer reviews push back on cutting it: it may be deliberate, culturally appropriate, and the emotional anchor of the piece.
+**Cut the prayer, or keep it?**
+- One outside review says cut it, because nothing sets up the war.
+- Every peer review rejected this. The prayer is probably the segment's reason for existing and a culturally appropriate sign-off.
+- **My ruling: keep it.** The fix is to establish the context earlier, not to delete the human note.
 
-*My ruling: keep it.* It's your call, and it's the most human line in the script. The problem isn't the prayer. It's that nothing earlier prepares for it. Fix the opening and the prayer stops feeling bolted on.
+**Is the "That way" refrain an asset or filler?**
+- The Expansionist wants it on every step.
+- The Contrarian calls it mechanical and obvious.
+- **My ruling: keep the device, but make each payoff specific to its action.** A repeated rhythm is fine. Repeated vagueness is not.
 
-**"One hour": cut or keep.** DeepSeek and OpenAI call the figure unsourced. The Expansionist calls the test the best actionable line in the script.
+**Keep or rewrite the hook?**
+- One outside review calls it clear.
+- Everyone else calls it generic.
+- **My ruling: the hook is fine as a question. It just can't stand alone without a "why now" right after it.**
 
-*My ruling: keep it.* It's a suggested drill, not a factual claim. Make it clearly your suggestion, and make it cover all three steps.
+**Is "what happened" really missing?**
+- Most reviewers judged the segment as standalone.
+- Several peer reviews noted the "[Section: …]" header. The war context may already be set up in a neighbouring section. If it is, the biggest criticism shrinks to a linking problem.
 
-**Is the hook clear?** DeepSeek says yes. Everyone else says it's generic. Both are right: it's clear but stakeless. It becomes strong once it's tied to why now.
-
-**The show-format critique.** Several advisors judged the script against a "what happened, why it matters, regional lens" format and an AI-news premise. The reviewers correctly note that none of this is in the script itself. Only you know two things:
-- whether that format applies to this segment;
-- whether an earlier part of the episode already sets up the news peg.
-
-If it does, you need a one-line bridge, not a new beat. If it doesn't, frame this explicitly as a practical sidebar.
-
-**Call to action.** The Expansionist wants "run the test this week and tell us what was missing." That's fine, but putting a comments prompt directly before a wartime prayer risks a tonal clash. If you use it, put it before the recap, not next to the prayer.
+**A shareable slogan ("Decide. Connect. Duplicate.")?**
+- The Expansionist suggested one.
+- Peer reviewers called it marketing polish that is tone-deaf during a war.
+- **My ruling: I agree with the peer reviewers. Skip it.**
 
 ## Blind Spots the Council Caught
 
-**The hook and step three don't match** (Outsider). The hook asks about losing power or internet. Step three is about losing data ("If the first place has a problem"), and that problem is never defined.
+**Overpromising.** Only one outside review spotted this, and every peer review ranked it as the sharpest point. "Your work can carry on" and "you keep serving your customers" imply guaranteed continuity. That is a credibility risk, especially if a viewer follows the advice and still goes down.
 
-**Step two overpromises** (Contrarian, OpenAI, DeepSeek). "If the main one stops, you carry on with the second" has two issues:
-- "The main one" could mean power or internet.
-- It's stated as a guarantee. The Contrarian notes that a second provider may not help if both rely on the same upstream failure.
+**This is one section of a longer piece.** Check the surrounding sections before restructuring anything.
 
-**Step one has a fragile fallback** (DeepSeek, Review 5). Phone calls are the fallback, but phones can also be affected in a wider outage. You don't need to solve this. Just avoid sounding absolute.
+**Safety comes before continuity.** In an active conflict, telling businesses to keep operating without a word about staff safety sits awkwardly. Specific gaps:
+- Generator advice may need a caveat on fuel and ventilation.
+- Nobody suggested pointing viewers to official civil-defence or government guidance.
 
-**Generators have limits** (Review 1). A generator only works if it has fuel. One word of caution covers this.
+**Feasibility and regulation.**
+- A generator within a month, and a second site within a year, may be unrealistic for small firms.
+- Sending files "far away" may run into data-residency rules. That is worth checking, not asserting.
 
-**"Somewhere far away" is vague** (Contrarian, Expansionist). It doesn't say why far. For Gulf firms it may also raise questions about where data is allowed to sit. Don't wade into legal claims. Just give the reason for distance.
+**Order of actions.** Backups are cheap and arguably the most urgent step.
 
-**"Usually" is an unsupported claim** (Contrarian). You can keep the insight without the generalization.
+**Spoken delivery.** No one checked how the lines sound read aloud.
 
-**Visuals** (reviewers):
-- The printer shot should land on "keep the numbers printed," not on the WhatsApp/email line.
-- The network-cables shot only covers half of step two. Nothing shows a generator.
-- The "Gulf waterfront towers under pink clouds, palms and boats" shot sits under a prayer about a terrible war. A postcard image there may feel tonally off. Consider something calmer or more neutral.
+**Visual fit:**
+- A call-centre headset doesn't say "decision-makers."
+- A half-pulled drive suggests physically removing hardware, which muddles "copy somewhere far away."
+- All the footage is generic server-room stock until the dhows.
 
-**Tone** (Review 3). Practical business tips beside a live-conflict prayer can read as opportunistic if the link is left implicit. Stating the link plainly at the top is what prevents that.
+**The threat model itself.** If the risk is war-related, cyberattacks and insurance steps may matter as much as power and internet.
 
 ## The Recommendation
 
-Keep the three steps and the prayer. Rebuild the frame around them.
+Keep the structure and the prayer. Fix the framing, the promises, and the vague nouns. Specifically:
 
-**Opening.** Name the context, conditionally, without inventing specifics. For example: "With the war affecting our region, what happens if your company loses electricity or internet?" If an earlier segment covers the news, bridge from it in one line.
+1. **Open with context.** Check whether an earlier section establishes the war.
+   - If it does, add one linking line after the hook.
+   - If it doesn't, add one sourced sentence on what happened and why Gulf businesses should act now.
+   - Don't add facts you can't source.
 
-**Cut the hedges.** Replace "The good news: in my opinion, three simple steps..." with "Three simple steps can help you keep working."
+2. **Soften the promises.**
+   - Change "Your work can carry on, if you prepare in three stages" to something like "You can reduce disruption by preparing in three stages."
+   - Tie the "This month" payoff to what the backups actually protect, not to blanket customer service.
 
-**Step one.** Lead with the irony the Expansionist and Executor both flagged: "If your contact list is saved on the system that just stopped, you can't reach anyone. So print the numbers, and agree to use normal phone calls." This also drops "usually."
+3. **Give the files line its own label.** For example: "Also this week: back up your most important files to a secure location away from your office." Consider swapping the visual.
 
-**Step two.**
-- Relabel it on screen as "Second power and internet" (or similar) so it stops clashing with "A second copy."
-- Narrate it cleanly: "If the power goes, switch to the generator. If the internet goes, switch to the second provider."
-- Drop the guarantee tone.
+4. **Name one fallback channel** for when WhatsApp is down, and make that payoff concrete. One outside review's "so decisions aren't blocked" is tighter than "nobody is left waiting."
 
-**Step three.**
-- Label it "A copy of your files far away."
-- Give the reason: "so one problem in one place can't take out both copies."
+5. **Make "This year" distinct from backups.** For example: "This year, go beyond backing up files. Test whether your team can run essential services from a second location."
 
-**The test.** Make it cover everything and make it yours: "Then test all three, for example for one hour, while things are calm, to find what's missing."
+6. **Bridge into the prayer with a people-first line.** The outside review's version is a good model: "These plans can help protect livelihoods. Our first concern is everyone's safety." Consider adding a pointer to official guidance.
 
-**Close.** Add a one-line recap ("Phones, a second source, a second copy, and test them"), then the prayer. Consider replacing the celebratory skyline shot under the prayer.
+7. **Read the whole thing aloud** and cut anything that trips.
 
 ## The One Thing to Do First
 
-Rewrite the opening line so it says why this matters now. That means naming the war, or bridging from the news that precedes this segment.
-
-This single change is the one every advisor and outside review landed on:
-- It gives the hook stakes.
-- It turns a generic checklist into regional guidance.
-- It lets the prayer at the end land as a closing thought instead of a non sequitur.
-
-Everything else is tightening.
+Check what comes before this section, then make sure the war context reaches the viewer before the checklist does, not in the last line. Whether you add a sourced opening sentence or just a one-line link depends on what that check finds. Every other fix assumes this is settled.
 
 **Not run:**
 - gemini: not run: HTTP 402 (402: Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with highe)
 
 <details><summary>The Contrarian: response B</summary>
 
-**Opening hook:** "What happens if your company loses electricity or internet?" is a generic question with no reason to ask it now. The viewer has no stakes. The war only appears in the last line, so the hook and the payoff come from different episodes.
+**The Contrarian's review**
 
-**Flow problem:** The closing prayer, "from this terrible war," is the first and only mention of the context that explains the whole segment. Everything before it reads like an IT pamphlet. Either the war is the reason for the advice, in which case it belongs at the top, or it is not, in which case the prayer sounds bolted on. As written, a viewer cannot tell why they are hearing this today.
+**The hook doesn't land.** "What happens if your company loses electricity or internet?" is generic. Nothing tells the viewer why they should care this week. The war only appears in the last line, so the script never says what prompted a continuity segment. A decision-maker will wonder why they are hearing this now.
 
-**Missing beats:** The show's format is what happened, why it matters, and the regional lens. There is no "what happened" at all. There is no sourced event, and "why it matters" is implied, not stated. The regional lens is a single stock image and a prayer.
+**The "what happened / why it matters / regional lens" structure is missing.** There is no event and no stakes. The script jumps from a question to a checklist. The closing prayer is the only regional element, and it arrives as an emotional sign-off rather than context that explains the advice.
 
-**Logic gaps:**
-- "Three simple steps" is the host's opinion ("in my opinion"), which weakens authority on a show that requires sourced claims. The advice is also not clearly sourced.
-- The on-screen list, "Staying in touch | A backup | A second copy", uses "a backup" as step two, but then step three is also a backup (a copy of files). Two different things share the word, which confuses a viewer who misses a sentence.
-- Step two bundles generator and second internet line under "a backup," yet the heading says "a backup" singular. Next, "Then test the backup for one hour" is ambiguous: which backup? The generator, the line, or the files?
-- "Somewhere far away" is vague. How far? Given the war framing, is it in another country? That raises unaddressed legal and data-location issues for Gulf firms.
-- "Keep the numbers printed, because the list is usually saved on the system that just stopped" is a good line, but "usually" is an unsupported claim.
-- A "second provider" does not help if both share the same upstream failure. The script presents this as a guarantee: "you carry on with the second."
+**The logic has gaps.**
+- "Agree who makes the decisions, and how you'll talk if WhatsApp is down." The script never says what the fallback channel is. A viewer is told to plan for an outage but given no example.
+- "Copy your most important files somewhere far away." The line sits under "This week," yet "far away" is undefined, and the visual (a drive half pulled out) suggests physical removal, which muddles the meaning.
+- "A generator outside the building for the essentials" is filed under "This month," but the script never says what counts as essential. A generator isn't a month-scale task for many firms.
+- "Get your systems ready to run from a second place" is vague. What are "systems"? Who does this?
 
-**Ending:** A prayer is an abrupt, off-format close with no recap and no takeaway line. The viewer leaves with no call to action.
+**The "That way" refrains feel mechanical.** "That way, nobody is left waiting" and "That way, you keep serving your customers" are identical in rhythm and state the obvious. They fill space where a concrete consequence should be.
+
+**The ending undercuts credibility.** "We do our part, and leave the rest to God" shifts tone abruptly from a practical checklist to a prayer. Naming "the UAE, the Gulf and Jordan" while calling it "this terrible war" without any earlier reference means a viewer who missed context learns the war exists only at the last second. It also reads as if the advice is a response to an attack, which risks alarm or feeling opportunistic.
+
+**Visuals are mismatched.** A call centre headset for "decision-makers" and "WhatsApp" is a weak fit. The dhow image has no connection to the advice.
 
 </details>
 
 <details><summary>The First Principles Thinker: response A</summary>
 
-**The core problem: the script answers "how do I prepare?" for a show whose job is "what happened, why it matters, and the regional lens."**
+**The core problem: this is a continuity checklist, not an AI-news story.** The show promises three beats per story: what happened, why it matters, the regional lens. This segment gives only advice. Nothing in it says what happened, so the viewer never learns why they are being told this now.
 
-This is a weekly AI-news episode, yet there is no news story here. No event, no source, no reason this week. The hook, "What happens if your company loses electricity or internet?", is generic and never says why a decision-maker should worry now. The only hint is the closing line, "this terrible war", which appears for the first time in the last sentence. If the war is the reason for the episode, it should be the opening, not the sign-off. Right now the prayer feels detached from everything before it.
+**The hook asks a question and never answers it.** "What happens if your company loses electricity or internet?" is generic. There is no event, no trigger, and no link to AI. A decision-maker watching an AI-news show will ask "why is this here?" and the script gives no answer. The closing line, "this terrible war," is the only hint of context, and it arrives in the last sentence. The real reason for the segment is hidden until the end, so the order is backwards. If the war is the reason, it belongs in the opening. If it can't be sourced or stated, the segment has no footing.
 
-**Structure and logic problems:**
+**The logic of "three stages" is sound but thinly justified.** "This week / this month / this year" is a clear structure. However, the first stage bundles two unrelated actions (decision-makers and communication, then file backup), and the backup line, "And copy your most important files somewhere far away," breaks the stage rhythm. It has no "That way..." payoff and reads as an afterthought.
 
-- **Missing beats.** "What happened" and "why it matters" are absent. The regional lens is reduced to a stock Gulf skyline and a prayer.
-- **Hedged opener.** "in my opinion, three simple steps" weakens the promise and implies the advice is personal taste, not sourced guidance. The show needs claims that trace to sources.
-- **Label mismatch.** The on-screen list reads "Staying in touch | A backup | A second copy", but the spoken steps overlap. Step two, "a backup", is a generator and a second internet line, which is redundancy, while step three is the actual data backup. Calling both "backup" confuses a viewer who missed one sentence.
-- **Incomplete step one.** The phone-calls step is clear, but the leap to "keep the numbers printed, because the list is usually saved on the system that just stopped" is asserted without support.
-- **Step three is underdeveloped.** "Somewhere far away" never says why far, so the logic "if the first place has a problem" is thin.
-- **Out-of-order test.** "Then test the backup for one hour" comes after the three steps and applies only to some of them. Which backup? The generator, the line, or the files?
-- **No AI connection.** Nothing ties this to AI news, which is the show's premise.
+**The causal links are weak.** "That way, nobody is left waiting" follows from decisions but not clearly from a WhatsApp outage. "That way, you keep serving your customers" is the payoff for both the second internet line and the generator, when those solve different failures.
 
-**Recommendation:** Open with the triggering event, state why it matters to regional operators, then give the steps as the regional lens. Rename step two "a second source of power and internet," and close with a clear action.
+**Regional lens is absent until the prayer.** Nothing tells a Gulf executive which risks are specific to the region. The dhow visual and the prayer carry the emotion, yet they arrive without any setup, and the tonal shift from checklist to prayer is abrupt.
+
+**Fix:** open with the actual event and its source, state why it matters to operations in the Gulf, then offer the three stages, and close on the prayer only after that grounding.
 
 </details>
 
@@ -140,78 +145,72 @@ This is a weekly AI-news episode, yet there is no news story here. No event, no 
 
 **The Expansionist: the upside left on the table**
 
-The script has a useful idea and then wastes it. The strongest moment is "the list is usually saved on the system that just stopped." It is the one line a viewer would repeat to a colleague, yet it is buried mid-paragraph in step one. Build the hook around that irony. "What happens if your company loses electricity or internet?" is generic. Opening on the printed phone list that nobody can open would be sharper and more shareable.
+This script has a strong practical spine, but it opens weakly and closes with the best material buried.
 
-The regional lens is almost absent. This is a Gulf-and-Jordan audience, but the only regional beat is the closing prayer, which is disconnected from the three steps. The script never says why this matters now for these viewers. "This terrible war" appears for the first time in the last line, so the viewer has no idea it was the reason for the advice. Moving that context to the top would turn a generic IT checklist into urgent regional guidance and give the sign-off real weight. Tying "a copy of your files somewhere far away" to the Gulf, where decision-makers weigh where data sits, is also an unused angle, provided it stays free of invented figures.
+**1. The hook is generic.** "What happens if your company loses electricity or internet?" could open any continuity webinar. The closing line, "this terrible war," is the only hint of why this matters now, and it arrives in the last sentence. Move that urgency to the top. A decision-maker who hears the stakes in the first five seconds stays; one who hears a generic question scrolls.
 
-The show's three-beat structure is missing. There is the "what" (three steps) but no "what happened" and no "why it matters."
+**2. The regional lens is thin and comes too late.** The show's format requires what happened, why it matters, and the regional lens. Here there is no "what happened" at all. The Gulf and Jordan appear only in the prayer. The dhow visual is lovely, but the script never uses the place to make the advice land. One line tying "if WhatsApp is down" to how Gulf businesses actually coordinate would make this feel made for this audience rather than translated from elsewhere.
 
-"In my opinion" weakens the authority of the advice. Cut it or own it.
+**3. The shareable moment is missing.** "This week / This month / This year" is a natural checklist. Viewers forward checklists. Give it a closing recap line, such as "Decide. Connect. Duplicate.", that a manager can paste into a team chat. Right now the ending dissolves into the prayer and leaves nothing to take away.
 
-There is no subscribe moment and no payoff. The one-hour test is the best actionable line, and it sits just before the prayer. End on it with a call to action such as "run the test this week and tell us what was missing." That invites comments and shares.
+**4. The repeated "That way..." structure is an asset.** "That way, nobody is left waiting." "That way, you keep serving your customers." It ties each action to an outcome. Use it on every step. The file-copying beat ("so they aren't lost") drops the pattern, and it also sits under "This week" without a clear label, so a viewer who missed a sentence could place it in the wrong stage.
 
-Finally, "a backup" in step two is confusing. It is really redundancy, while step three is the actual backup. The labels on screen clash with the narration, and a viewer who misses one sentence will lose the thread.
+**5. The sign-off is the emotional peak, so set it up.** The prayer is sincere, but it turns abruptly from practical to devotional. One bridging sentence ("Preparation is a form of care for your people") would make it feel earned and make the video more memorable and shareable.
 
 </details>
 
 <details><summary>The Outsider: response E</summary>
 
-**Where I got lost**
+As someone with no context, I got lost in several places.
 
-1. **The hook asks a question, but the answer never matches it.** "What happens if your company loses electricity or internet?" The steps then cover phones, generators, and file copies. The file copy (step three) is not about losing power or internet at all. It says "If the first place has a problem," and that "problem" is never defined. Is it a fire? A hack? The logic slips from outage to data loss without saying so.
+**The hook vs. the ending.** The opening asks, "What happens if your company loses electricity or internet?" Nothing in the script explains why I should be asking this now. Then the last line says "this terrible war." That is the first mention of any war, so the whole piece suddenly reframes. Was the risk a war, an outage, or a cyberattack? Without a stated cause, the opening feels generic and the closing feels like it belongs to another script.
 
-2. **The list labels don't match the spoken steps.** The on-screen list says "Staying in touch | A backup | A second copy." Then the script calls step two "a backup" (generator plus second internet line) and step three "a copy of your files." So "backup" means two different things. A viewer who glances at the list will be confused about which "backup" is being tested at the end: "test the backup for one hour." Which one? The generator, the line, or the files?
+**No what-happened beat.** This is a news show, yet I never learn what event prompted the advice. "Why it matters" and "the regional lens" are also missing until the prayer, which is the only regional signal. A viewer who tunes in at the start gets tips without a reason.
 
-3. **"The good news"** implies bad news came before. Nothing did, apart from the question. It floats.
+**Unexplained or jumping terms.**
+- "agree who makes the decisions": decisions about what? Who is this "you"? An owner, an IT team?
+- "how you'll talk if WhatsApp is down": this suggests WhatsApp is the normal channel, but the script never says so or says why it might fail.
+- "copy your most important files somewhere far away": this sits under "This week," but it is a separate action from the decision and communication one. It reads as a tacked-on line, and "far away" is vague.
+- "a generator outside the building for the essentials": which essentials?
+- "get your systems ready to run from a second place": what are "systems," and what is the "second place"? Another office? The cloud? I can't tell.
 
-4. **"In my opinion"** undercuts the advice. It's unclear whether this is the host's view or a sourced recommendation. No source appears anywhere.
+**Flow.** The three-stage structure is clear, and "That way..." gives a rhythm. But the "That way" after the files line is missing, so the pattern breaks. The "This month" and "This year" steps also both describe redundancy, so the difference between them blurs.
 
-5. **The ending is a total jump.** "This terrible war" appears out of nowhere. No earlier line mentions war, conflict, or why outages would be likely. A viewer who joined here would not know what war, or why Jordan is named. The prayer is a separate subject from the checklist, with no transition. Also, if war is the reason for this segment, the hook should say so. Right now, it feels like an unrelated sign-off.
-
-6. **Missing beats.** There is no "what happened" (what triggered this segment?), no "why it matters," and no regional lens until the last line. It reads as a generic tip list.
-
-7. **Smaller point:** "keep the numbers printed, because the list is usually saved on the system that just stopped." This is clear and good, but "the system" was never introduced.
+**Ending.** The prayer comes after the last tip with no transition. It jumps from operational steps to religious and emotional language, and "We do our part, and leave the rest to God" is the only link. There is no recap or takeaway first.
 
 </details>
 
 <details><summary>The Executor: response G</summary>
 
-**Executor's cuts, in order of impact:**
+**Executor's cuts and rewrites, in order of impact:**
 
-1. **Rewrite the hook (line 1).** "What happens if your company loses electricity or internet?" is a generic question with no stakes and no reason to watch today. The script has no news event, so nothing here is "what happened." Rewrite it to state a concrete situation the viewer is in. Without a sourced event, the episode has no beat one.
+1. **Rewrite the hook: "What happens if your company loses electricity or internet?"** It asks the question but gives no reason to ask it now. It also never links to the closing line, "this terrible war." The war appears for the first time in the last sentence, so the viewer has no idea why they were told to prepare. Add one sentence after the hook that names the situation, using only what the script already implies. Otherwise move the closing context up front.
 
-2. **Cut "in my opinion."** In "in my opinion, three simple steps can help you keep working," the phrase weakens the only promise the video makes. It also signals that no source stands behind the advice. State the steps plainly.
+2. **Move "And copy your most important files somewhere far away, so they aren't lost."** It sits under "This week" but follows the headset visual and reads as a stray line. A viewer who missed "This week" will think it is a fourth, undated item. Rewrite it as "This week, also: copy your most important files somewhere far away." The visual (hard drive) fits the line, but the label must repeat.
 
-3. **Fix the list on screen.** The visual reads "Staying in touch | A backup | A second copy," but the spoken step two is "a backup: a generator for power, and an internet line." Step two is really two things, power and internet, and it shares the label "backup" with step three's "copy of your files." Rename step two "A second power and internet source" so a viewer who missed one sentence can still tell the steps apart.
+3. **Fix the "This month" line: "get an internet line from another provider, and a generator outside the building for the essentials."** Two actions and one payoff. Split the beats, or lead with "Internet and power" so the link to the opening question (electricity or internet) is explicit. The hook asked about two failures, and this is the only place both are answered.
 
-4. **Move the printed-numbers line.** The logic "because the list is usually saved on the system that just stopped" is the strongest sentence in the script. It should open step one, before the WhatsApp line. Lead with the problem, then give the fix.
+4. **Rewrite "This year: get your systems ready to run from a second place, and test them."** "A second place" is vague, and "that way, if one place stops" then echoes it. Cut "that way, if one place stops, you carry on from the other" to "so you carry on if one place stops." Shorter, with no repeated noun.
 
-5. **Fix the order of steps.** "Then test the backup for one hour" appears after "Three," so it reads as a fourth step, contradicting "three simple steps." Fold it into step three, or change the promise. Also say which backup is being tested, since two were named.
+5. **Cut "Your work can carry on, if you prepare in three stages."** The list visual already says "Three stages." Replace it with "Three stages: this week, this month, this year," so the viewer hears the roadmap once.
 
-6. **Rewrite the ending.** The closing prayer mentions "this terrible war," but nothing earlier connects to a war. It appears from nowhere and makes the regional lens look tacked on. Either tie it in with one line before step one, saying why continuity matters now, or cut it. There is also no why-it-matters beat and no regional lens in the body. The only regional content is the prayer.
+6. **Add a transition before "We do our part, and leave the rest to God."** Go from action to prayer with a short line such as "That is the plan." Right now the tone jumps from checklist to supplication in one cut.
 
-7. **Add a close.** The script ends on the prayer and never returns to the opening question. Restate the three steps in one line before it.
+7. **The script is missing the "regional lens" and "why it matters" beats.** Only one line, the closing prayer, touches the region. If this segment stands alone, add one sentence tying the steps to the Gulf and Jordan, drawn from the prayer's own wording.
 
 </details>
 
 <details><summary>openai (outside model): response C</summary>
 
-### Logic and narrative flow — ranked by impact
+The three-stage structure is clear and memorable, but the section needs a stronger link to the news that prompted it.
 
-**1. The opening lacks a news peg and regional context.**  
-“What happens if your company loses electricity or internet?” is a clear hook, but the segment never establishes what happened, why this advice is timely, or how it connects to the AI-news episode. The regional context arrives only in the closing prayer. **Rewrite** the opening to connect the question to a verified development introduced earlier in the episode. If none exists, introduce this explicitly as a practical business-continuity sidebar.
+1. **High impact — Establish why this matters now.** “What happens if your company loses electricity or internet?” is a practical hook, but viewers only learn about “this terrible war” in the closing prayer. Move the regional context to the opening. Add a sourced sentence explaining what happened and why Gulf businesses should review their continuity plans now. If this follows a related news story, make that connection explicit.
 
-**2. The second step overpromises continuity.**  
-“If the main one stops, you carry on with the second” assumes the backup works and leaves “the main one” ambiguous between electricity and internet. **Rewrite:** “If your main internet connection fails, switch to the second provider. If the power goes out, use the generator.”
+2. **High impact — Avoid promising uninterrupted operations.** “Your work can carry on” and “That way, you keep serving your customers” suggest the measures guarantee continuity. Rewrite the first as “You can reduce disruption by preparing in three stages.” Cut the second or explain which services the backup arrangements are intended to maintain.
 
-**3. The three-step structure becomes inconsistent.**  
-“Then test the backup for one hour” sounds like a fourth step, and the specific duration has no stated basis. **Rewrite** as a concluding check covering all three steps: “Finally, test all three arrangements while things are calm, so you can spot what’s missing.” Cut “for one hour” unless sourced or clearly framed as a recommendation.
+3. **Medium impact — Make the progression clearer.** “And copy your most important files somewhere far away” and “get your systems ready to run from a second place” may sound like the same precaution. Rewrite the latter: “This year, go beyond backing up files. Test whether your team can run essential services from a second location.”
 
-**4. The closing changes tone abruptly.**  
-“May God protect the UAE, the Gulf and Jordan” follows an operational checklist without a transition. **Keep** the prayer, but add a bridge acknowledging the human stakes: “And beyond keeping our businesses running, our first concern is everyone’s safety.”
-
-**5. The preview is unnecessarily hesitant.**  
-“The good news: in my opinion” weakens an otherwise direct introduction. **Cut** both phrases and begin: “Three simple steps can help you keep working.”
+4. **Medium impact — Bridge the closing change in tone.** The jump from “you carry on from the other” to “We do our part, and leave the rest to God” is abrupt. Retain the prayer, but introduce it with a line connecting business preparedness to the wider human stakes: “These plans can help protect livelihoods. Our first concern is everyone’s safety.”
 
 </details>
 
@@ -219,92 +218,89 @@ Finally, "a backup" in step two is confusing. It is really redundancy, while ste
 
 Ranked by impact:
 
-1. Cut or rewrite **“Then test the backup for one hour, to find what’s missing while things are calm.”** The figure “one hour” is unsourced and the instruction is vague: which backup—power, internet, or files? Replace with “Schedule a full backup test before a crisis.”
+1. **Cut or move the final prayer:** “We do our part, and leave the rest to God. May God protect the UAE, the Gulf and Jordan, and everyone there, from this terrible war. We pray it ends soon.” Nothing earlier in the script sets up a war, so this line shatters the business-continuity flow. Move it only if the episode has already established that context; otherwise cut.
 
-2. Rewrite **“Two, a backup: a generator for power, and an internet line from another provider. If the main one stops, you carry on with the second.”** The antecedents are unclear; “the main one” could mean power or internet. Say “If power fails, the generator carries you; if the internet line fails, the second provider carries you.”
+2. **Rewrite “That way, nobody is left waiting.”** After “This week: agree who makes the decisions, and how you’ll talk if WhatsApp is down,” the result is unclear. Better: “so decisions are not blocked” or “so you can still act.”
 
-3. Move or cut **“May God protect the UAE, the Gulf and Jordan, and everyone there, from this terrible war. We pray it ends soon.”** It jumps from business continuity to war with no transition and assumes viewers share the context. Move it to a separate sign-off or add a bridging line.
+3. **Rewrite “And copy your most important files somewhere far away, so they aren’t lost.”** The “And” makes backup sound like a sub-point of the communication plan. Start it as a separate “This week” action: “Also this week, back up your most important files offsite.”
 
-4. Cut **“in my opinion”**: the steps are practical advice, not opinion, and hedging weakens authority.
+4. **Keep the opening hook:** “What happens if your company loses electricity or internet?” into “Your work can carry on, if you prepare in three stages” is clear, and the visual list of “Three stages | This week | This month | This year” supports it.
 
-5. Clarify **“One, staying in touch... normal phone calls...”** because phones can also fail during power cuts. Add “as long as mobile networks still have power.”
-
-6. Clarify **“If the first place has a problem”** to “if your primary site fails.”
-
-The opening hook **“What happens if your company loses electricity or internet?”** is clear; tighten the middle and add a transition before the regional blessing.
+5. **Good causal chains:** “This month: get an internet line from another provider, and a generator outside the building for the essentials. That way, you keep serving your customers” and the “This year” line are logical. Only tighten “if one place stops” to “if one site fails.”
 
 </details>
 
 <details><summary>Peer review 1</summary>
 
-1. **Strongest: Response E.** It finds the most real logic problems in the script itself. The hook asks about outages, but step three drifts into data loss. "The good news" implies bad news that never came. The "backup" label is used twice with different meanings. "The system" is never introduced. The war appears from nowhere. Response B is a close second because it also catches the shared-upstream flaw with second providers.
+1. **Strongest: C.** It is prioritized, and it spots a real risk the others skip: "Your work can carry on" and "you keep serving your customers" overpromise continuity. It also offers concrete rewrites, including a bridge into the prayer that keeps the tone respectful. It correctly flags that the war context appears too late. Runner-up: G, which is thorough and actionable but buries its priorities under minor line edits.
 
-2. **Biggest blind spot: Response F.** It treats the script as a standalone tip list. It never notices the missing news peg or the show's format. It also says "move or cut" the prayer, which may be a deliberate, required sign-off. It suggests "schedule a full backup test" but never notices the "one hour" duplication across labels. Response C also misses the structural gap, though it partly catches it. Response D drifts into asking for a subscribe call to action, which the script never called for.
+2. **Biggest blind spot: F.** It recommends cutting the prayer and calls the war reference a flow-breaker. That ignores the likely purpose of the segment, which is to respond to a real regional crisis, and the culturally expected sign-off. It also says "keep the opening hook," missing the missing "what happened" context. D is a close second. It praises the repetitive "That way" structure and pushes shareability, which is marketing polish for a segment whose core problem is missing context.
 
 3. **What all missed:**
-- The visual/narration mismatches. The opening visual is a guarded power switch, not an outage. The printer visual appears at the mention of WhatsApp and email. The network cables sit under the "backup" step. The drive image is fine, but the visuals are all generic stock and there is no shot that shows the risk.
-- The prayer may be intentional and sensitive. It is a human, culturally appropriate framing, and it may be required. Several responses recommend cutting it or relocating it without weighing that.
-- A war context implies physical risk, not just outages: staff safety, and the fact that a generator needs fuel.
-- Nobody noted that the hook's "electricity or internet" never gets a separate treatment of each failure.
-- The script is short, so some "missing beats" may sit elsewhere in the episode. Several responses assume a missing news peg when this is only one section.
+- Nobody questioned whether the advice fits the actual threat. If the threat is war-related, such as strikes on infrastructure or cyberattacks, the advice omits staff safety, cyber resilience, and legal or insurance steps.
+- The "WhatsApp" example assumes a specific platform and never names a fallback.
+- No one considered that the segment may be one section of a longer episode, where the context was already given. In that case, the reviewers' "missing what happened" critique may be overstated.
+- Audio-only clarity and timing were not checked.
+- Sensitivity around naming countries and a war without sourcing was barely touched beyond C.
 
 </details>
 
 <details><summary>Peer review 2</summary>
 
-1. **Strongest: Response E.** It follows the script's logic closely. It catches the outage-versus-data-loss slip in step three, the "backup" label clash with the ambiguous "test the backup," the floating "good news," the unsourced "in my opinion," and the war prayer appearing with no setup. It also catches that "the system" was never introduced. Response B is a close second because it notes that a second provider can share the same upstream failure.
+1. **Strongest: Response C.** It is the only one that sees a risk in the claims. "Your work can carry on" and "you keep serving your customers" overpromise, and it offers a concrete rewrite. It also gives prioritized, actionable fixes and handles the prayer sensitively by keeping it and bridging into it. It flags the missing news link without demanding a full restructure. Response A is a close second for its clear diagnosis.
 
-2. **Biggest blind spot: Response F.** It treats the prayer as a tone problem and suggests moving or cutting it. It misses that the script has no news peg or regional framing. It also never flags the "backup" label clash between the on-screen list and the narration. It adds its own unsourced caveat ("as long as mobile networks still have power") and calls the hook clear, though the hook is generic. Response C is also weak: it is polished but assumes a larger episode exists, and its added line about "our first concern is everyone's safety" invents content.
+2. **Biggest blind spot: Response F.** It recommends cutting the prayer and calls the causal chains "good." It treats the war line as an intrusion, when the prayer is plainly the script's real context and likely required for this audience. It also misses that the opening lacks any trigger. Response D is also weak: it praises the "That way" refrain and suggests a shareable slogan, which pushes toward marketing tone during a war.
 
-3. **What all missed:**
-- The script's war context may be deliberate, and a prayer may be appropriate in a regional show. Every response treats the prayer as a flaw to fix rather than weighing tone, sensitivity, and any platform or editorial rules around war commentary.
-- Nobody checked the visuals against the narration. The opener shows a power switch, the "printer" image is for phone numbers, and the "hard drive" image is for a far-away copy. Several stock visuals, such as the guarded brass switch and the waterfront towers, may be mismatched or may imply things the script does not say.
-- Nobody noted that the script is short and spoken, so some "missing beats" may simply be out of scope for a tight clip.
-- Nobody noted that "far away" could raise data-residency issues. Only B touched on this.
+3. **Missed by all:**
+- Tone and safety. With an active war, the script frames a continuity checklist as war-related advice but never says so. Nobody suggests deciding whether the segment should name the conflict explicitly or stay neutral.
+- Practical risk. The advice could be read as war-preparedness guidance, yet it gives no authority or official guidance to follow. No one flagged the need to point viewers to official civil-defense channels.
+- Spoken delivery. Nobody checked how the script sounds read aloud, or its length.
+- The "far away" backup advice may clash with data-residency and regulatory rules in the UAE and Jordan.
+- Offsite backups and a generator may be unrealistic for small firms.
+- Nobody noted that the visuals are all server-room stock, with no regional imagery until the dhows.
 
 </details>
 
 <details><summary>Peer review 3</summary>
 
-1. **Strongest: Response E.** It quotes the script precisely and finds real logic gaps others skip: the hook asks about outages but step three covers data loss, "the good news" implies earlier bad news, and "the system" is never introduced. It also catches the label clash ("backup" used twice), the ambiguous "test the backup," the unsourced advice, and the abrupt war mention. G is a close second for its actionable, ordered fixes.
+1. **Strongest: Response C.** It is the only one that flags overpromising ("Your work can carry on," "you keep serving your customers") as a credibility and accuracy risk. It also ranks fixes by impact, gives concrete rewrites, and handles the prayer by keeping it and adding a bridge instead of cutting it. A and E diagnose well, but C is more actionable and better judged.
 
-2. **Biggest blind spot: Response F.** It praises the hook as clear and never notices the missing news peg or the absent war context, and it calls the war line only a transition problem. It also tells the writer to "cut or move" the prayer and says nothing about the show's format. C has a similar gap: it suggests adding a safety line, which pads the ending rather than fixing structure.
+2. **Biggest blind spot: Response F.** It recommends cutting the prayer and keeping the hook as "clear." That misses that the prayer is plausibly the segment's reason for existing and a deliberate, culturally appropriate sign-off. It also treats the missing "why now" as a non-problem, so it never addresses the absent context. Its other edits are mostly cosmetic.
 
 3. **What all missed:**
-- The script may be deliberately a short segment, so "missing what happened" may be a format mismatch. Every response assumes the three-beat structure applies, and none checks that assumption.
-- The advice assumes war-related outages. None notes that phone calls and printed lists depend on cellular networks, so the fallback is also fragile (F touched on this only briefly).
-- Safety and sensitivity: a business-continuity tip framed alongside a war prayer could read as opportunistic. The tone of mixing practical tips with a prayer about a live conflict deserves editorial review.
-- The visuals: the server-room stock shots don't match the content, for example a printer for the phone list and network cables for the generator and second provider. Only the list was checked against the narration.
-- Step one's logic: "no WhatsApp" is asserted, but WhatsApp needs internet, so the claim is fine. The script never mentions mobile data as a fallback.
+   - This is a segment within a larger show ("[Section: 3 Stages…]"). The context about the war and what happened may already have been set up in the preceding section. Every response judged it as standalone, so "missing what happened" may be a false flaw. The council should check the neighbouring sections before treating it as a defect.
+   - The script is spoken and visual, so the prayer's sensitivity should be weighed against audience tone, not just structure.
+   - Nobody questioned whether the advice order is sensible. Backup is cheap and belongs first, and a generator in a month is optimistic.
+   - No one noted that the visuals are generic stock footage, so the script, not the images, must carry the meaning.
 
 </details>
 
 <details><summary>Peer review 4</summary>
 
-1. **Strongest: Response E.** It is the most accurate read of the script's logic. It catches the hook/answer mismatch (step three is about data loss, not outage), the "backup" label clash, the ambiguous "test the backup," the floating "the good news," the unsourced "in my opinion," and the war appearing from nowhere. It also avoids inventing requirements. G is a close second for actionable, ordered fixes.
+1. **Strongest: Response C.** It is ranked by impact and gives concrete rewrites. It is the only one to flag overpromising ("Your work can carry on," "you keep serving your customers") as a risk. It also separates the files line from the "second place" line, and it offers a bridge into the prayer that keeps the prayer and puts safety first. A and G also diagnose well, but C is the most actionable and the most careful about claims.
 
-2. **Biggest blind spot: Response F.** It never notices the missing news peg or the regional context. It treats the script as a standalone tip list and says the hook is fine. It also suggests "as long as mobile networks still have power," which adds content. Response C is also weak here: it softens the war problem into a "bridge" line and keeps the prayer.
+2. **Biggest blind spot: Response F.** It would cut or move the prayer and keep the hook. It does not ask why the segment exists, and it treats the war context as a problem to delete rather than to establish. It also misses that the hook is generic. D's praise of the "That way" refrain as an asset is a lesser blind spot, because it ignores how mechanical the refrain is.
 
-3. **What all missed:**
-- The script appears to be a deliberately short, sensitive segment written during an active regional conflict. The prayer may be the intentional emotional anchor, so the fix may be tone and placement rather than cutting it.
-- Nobody weighed the safety or sensitivity of advising Gulf viewers in wartime, such as avoiding speculation or alarm.
-- The visuals were barely checked. A "guarded brass power switch" and a printer image don't clearly match the narration. The waterfront stock shot over the prayer may feel incongruous.
-- Several reviewers asserted that the show has a required "what happened, why it matters, regional lens" format and that an "AI-news" premise exists. That is not in the script, so those critiques are assumptions.
-- Generator advice carries fuel and safety caveats, and the "second provider" may share upstream infrastructure. Only B noted the shared-upstream point.
+3. **Missed by all:** The script is probably one section of a larger episode, so the "what happened" beat may already sit in a neighbouring section. The reviewers mostly assume it stands alone. None of them considered:
+- **Safety and sensitivity.** Generator advice (fuel storage, ventilation, "outside the building") may need a safety caveat. In an active conflict, telling businesses to keep operating may sit awkwardly with staff safety.
+- **Small businesses.** Cost and feasibility go unmentioned, as does the fact that a year-long plan is not realistic for them.
+- **Spoken delivery.** Nobody checked the script for pacing or read-aloud quality.
+- **Visual fit.** The visuals are stock and generic, and they match the lines only loosely (the dhow most of all).
+- **Where the prayer belongs.** It may be a fixed sign-off for the show, not a flaw in this section.
 
 </details>
 
 <details><summary>Peer review 5</summary>
 
-1. **Strongest: Response E.** It is the most specific about the logic. It finds the outage-versus-data-loss slip in step three, the "backup" label clash that makes the final test ambiguous, the floating "good news," and the unsourced "in my opinion." It also notes that the war appears from nowhere and that "the system" is never introduced. Response G is a close second because its fixes are actionable, such as moving the printed-numbers line to the top of step one.
+1. **Strongest: Response C.** It is the only one that names a substantive risk, which is overpromising. "Your work can carry on" and "you keep serving your customers" imply guaranteed continuity. It also gives concrete rewrites, ranks fixes by impact, and keeps the prayer with a bridge line rather than cutting it. Response G is a close second for its line-by-line specificity.
 
-2. **Biggest blind spot: Response F.** It calls the hook "clear" and treats the war prayer as just a transition problem. It misses the missing news peg and the show-format beats, and it never flags the "backup" label collision. Its step-5 point that phones fail too is useful, but it is minor. Response C has a similar gap, since it keeps the prayer with only a bridge added.
+2. **Biggest blind spot: Response F.** It recommends cutting the prayer and rates the causal chains as good. It treats the war line as a flaw rather than as the segment's probable reason for existing, and it misses the missing context and regional beat. Response D is also weak because it calls the repeated "That way" structure an asset and suggests a cute slogan, which is tone-deaf given the war context.
 
 3. **What all missed:**
-- Step 1 contradicts itself. It says there is no WhatsApp, then recommends phone calls, yet mobile networks can depend on power and internet. Only F touches this.
-- The script never says who the audience is, such as SMEs or IT staff, or what decision they are being asked to make.
-- The closing prayer is sensitive. The council never considered whether naming specific countries in a wartime script needs editorial or legal review. The script also gives no reason to pair war with outages.
-- Nobody noted that the stock visuals are mismatched. The "guarded brass switch" and printer images do not clearly illustrate the points being made.
-- A second provider may share the same upstream failure. Only B noted this.
+- This is a section of a larger script (the header says "Section"), so the news context may already be established earlier. Most responses judged it as standalone.
+- The piece is spoken, so it needs short, easy-to-say lines; none checked the wording for the ear.
+- Safety wording: none asked whether advice given during an active conflict, such as generator use or fuel storage, needs safety caveats. Most also ignored the sensitivity of a prayer naming specific countries.
+- The visuals are mostly generic data-centre stock, and none noted that they miss SMEs, who are probably the real audience.
+- Nobody considered that the prayer may be an intentional, culturally appropriate sign-off that should stay.
 
 </details>
