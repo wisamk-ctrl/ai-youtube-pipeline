@@ -2,14 +2,14 @@
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (17 with views; median 31 views in the first two days)
+## Shorts (16 with views; median 28 views in the first two days)
 
 Drew the most:
 - Sam Altman Wants AI Regulator (103)
 - Neel Nanda Quits Google DeepMind (99)
 - Anthropic Blocks AI Research (94)
-- Google Launches Gemini Titanium (89)
 - ChatGPT app sent users' code despite privacy opt-outs (52)
+- Microsoft Warns of Windows Flaw (52)
 
 Drew the least:
 - أبوظبي: تطبيق «تم» يضيف GovIQ (17)
@@ -23,15 +23,14 @@ Watched furthest (average share viewed):
 - OpenAI Puts App Previews on iPhone (60%)
 - Neel Nanda Quits Google DeepMind (55%)
 
-## Episodes (8 with retention data)
+## Episodes (7 with retention data)
 
 - Why Anthropic Is Delaying Its Next AI Model: 263 views, 23% viewed on average, +1 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 146 views, 24% viewed on average, +1 subscribers
 - لماذا أجّلت أنثروبيك نموذجها القادم؟: 127 views, 15% viewed on average, +0 subscribers
-- AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 87 views, 35% viewed on average, +0 subscribers
-- قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق: 84 views, 23% viewed on average, +1 subscribers
+- AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 89 views, 35% viewed on average, +0 subscribers
+- قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق: 85 views, 23% viewed on average, +1 subscribers
 - AI Data Centers Explained: The Gulf's Gigawatt Build-Out: 77 views, 24% viewed on average, +1 subscribers
-- What Is Sovereign AI? Why the Gulf Wants Its Own: 35 views, 12% viewed on average, +0 subscribers
 - US Chip Tracking Law Passes 331-0; HUMAIN Campus Set for 2027: 20 views, 2% viewed on average, +0 subscribers
 
 ## Where views come from (28 days)
