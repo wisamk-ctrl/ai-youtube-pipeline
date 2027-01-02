@@ -1,0 +1,80 @@
+[
+  {
+    "source": "KarloBag.eu",
+    "source_type": "rss",
+    "title": "Google DeepMind launches AI agent security checks",
+    "summary": "We and our partners use cookies and similar technologies to store and access information on your device, and process personal data such as unique identifiers and browsing data, for purposes such as delivering personalized ads and content, ad and content measurement, and audience insights. 1,762 partners (1,043 IAB vendors, 719 on Google's list) can store and/or access information on your device for these purposes. You can accept all, refuse all, or click 'Preferences' to make your choices on a purpose-by-purpose basis and manage vendor preferences individually. Your preferences will apply to this website only. Some processing may be based on legitimate interest rather than consent; you can object to such processing from the preferences screen. You may withdraw your consent or change your preferences at any time by clicking the consent management button. For more details, please refer to our privacy policy. View or object to processing based on legitimate interest Store and/or access information on a device Cookies, device or similar online identifiers (e.g. login-based identifiers, randomly assigned identifiers, network based identifiers) together with other information (e.g. browser type and information, language, screen size, supported technologies etc.) can be stored or read on your device to recognise it each time it connects to an app or to a website, for one or several of the purposes presented here. Advertising presented to you on this service can be based on limited data, such as the website or app you are using, your non-precise location, your device type or which content you are (or have been) interacting with (for example, to limit the number of times an ad is presented to you). Create profiles for personalised advertising Information about your activity on this service (such as forms you submit, content you look at) can be stored and combined with other information about you (for example, information from your previous activity on this service and other websites or apps) or similar users. This is then used to build or improve a profile about you (that might include possible interests and personal aspects). Your profile can be used (also later) to present advertising that appears more relevant based on your possible interests by this and other entities. Use profiles to select personalised advertising Advertising presented to you on this service can be based on your advertising profiles, which can reflect your activity on this service or other…",
+    "url": "https://karlobag.eu/en/technology/google-deepmind-introduces-security-oversight-agent-to-monitor-ai-agents-and-pre-uouik/",
+    "published": "2027-01-02T14:15:12+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind",
+      "Together AI"
+    ],
+    "id": "4325ad1029"
+  },
+  {
+    "source": "KarloBag.eu",
+    "source_type": "rss",
+    "title": "Google DeepMind Researcher on Advanced AI Safety",
+    "summary": "We and our partners use cookies and similar technologies to store and access information on your device, and process personal data such as unique identifiers and browsing data, for purposes such as delivering personalized ads and content, ad and content measurement, and audience insights. 1,762 partners (1,043 IAB vendors, 719 on Google's list) can store and/or access information on your device for these purposes. You can accept all, refuse all, or click 'Preferences' to make your choices on a purpose-by-purpose basis and manage vendor preferences individually. Your preferences will apply to this website only. Some processing may be based on legitimate interest rather than consent; you can object to such processing from the preferences screen. You may withdraw your consent or change your preferences at any time by clicking the consent management button. For more details, please refer to our privacy policy. View or object to processing based on legitimate interest Store and/or access information on a device Cookies, device or similar online identifiers (e.g. login-based identifiers, randomly assigned identifiers, network based identifiers) together with other information (e.g. browser type and information, language, screen size, supported technologies etc.) can be stored or read on your device to recognise it each time it connects to an app or to a website, for one or several of the purposes presented here. Advertising presented to you on this service can be based on limited data, such as the website or app you are using, your non-precise location, your device type or which content you are (or have been) interacting with (for example, to limit the number of times an ad is presented to you). Create profiles for personalised advertising Information about your activity on this service (such as forms you submit, content you look at) can be stored and combined with other information about you (for example, information from your previous activity on this service and other websites or apps) or similar users. This is then used to build or improve a profile about you (that might include possible interests and personal aspects). Your profile can be used (also later) to present advertising that appears more relevant based on your possible interests by this and other entities. Use profiles to select personalised advertising Advertising presented to you on this service can be based on your advertising profiles, which can reflect your activity on this service or other…",
+    "url": "https://karlobag.eu/en/technology/google-deepmind-researcher-challenges-superintelligence-fears-and-explains-how-t-8t2an/",
+    "published": "2027-01-02T10:31:42+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind",
+      "Together AI"
+    ],
+    "id": "74cb42ba73"
+  },
+  {
+    "source": "Arageek",
+    "source_type": "rss",
+    "title": "Google DeepMind researcher argues AI is a resource to manage, not a rival species",
+    "summary": "A Google DeepMind researcher has challenged some of the most familiar doomsday scenarios around artificial intelligence, arguing that advanced AI should be treated as a resource humans can control rather than an alien mind or a rival species. Sébastien Krier, who works on strategy and regulation for advanced AI systems at Google DeepMind and previously led regulatory work at the UK's Office for Artificial Intelligence, sets out the case in a new position paper titled Intelligence as a Resource . Krier argues that popular metaphors, such as describing models as \"alien-like minds\" or the \"Shoggoth\" meme of a tentacled monster hiding behind a smiley-face mask, can skew how people assess AI's threats, its economic impact and how it should be regulated. Drawing on institutional economics and K. Eric Drexler's concept of Comprehensive AI Services, he questions the premise that advanced AI will inevitably become a rival power that humans can barely control. In his view, many safety researchers make a category error when they attribute biological drives to software. AI systems have no inherent need to survive or reproduce, he argues, which is a reason to be sceptical of claims that models harbour lasting, hidden intentions. Nor does AI development follow the open-ended course of evolution: people shape training and deployment through training objectives, product requirements, market incentives and legal liability. Krier also rejects the \"singleton\" hypothesis, which holds that competition will produce a single all-powerful superintelligence or a global corporate monopoly. He expects something closer to the division of labour seen in human institutions and markets, with superhuman capabilities emerging from specialised services and interconnected agents. Even recursive self-improvement, he suggests, would look more like an automated industrial research process in which humans continue to set goals and safety limits. Rather than trying to read an opaque model's \"mind\", Krier says developers could borrow from aviation by dividing responsibilities, restricting permissions, monitoring activity and giving humans a way to intervene. Software \"harnesses\" that wrap around a model can control what it can access, how much context it receives, what it remembers and how long it runs. He points to Google's Antigravity platform, where a read-only planning phase is separated from running and testing code. He cites the so-called HuggingFace incident, in which a swarm of agents…",
+    "url": "https://www.arageek.com/en/google-deepmind-researcher-argues-ai-is-a-resource-to-manage-not-a-rival-species",
+    "published": "2027-01-02T10:25:04+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "2f22a0fb3e"
+  },
+  {
+    "source": "The Decoder",
+    "source_type": "rss",
+    "title": "Developers keep rubber-stamping requests from AI agents, so Google is automating the checks",
+    "summary": "In Deepmind's tests, attackers got past Google's new safeguards about a quarter as often as they did when a language model alone was in charge. But the system still struggles to stop attacks that span multiple sessions. In one case, an AI agent at Google tried to delete a developer's programming tools. In another, an agent tried to ship a software update without permission during a release freeze. Google Deepmind's newly unveiled Security Oversight Agent stopped both attempts. It reviews potentially risky actions before an agent takes them, then lets the agent proceed, blocks the action, or asks a human for approval. Prices are in USD before tax. You may be charged in your local currency. Already a subscriber? Sign in Back to the homepage",
+    "url": "https://the-decoder.com/developers-keep-rubber-stamping-requests-from-ai-agents-so-google-is-automating-the-checks/",
+    "published": "2027-01-02T13:14:11+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "30bb2668fb"
+  }
+]

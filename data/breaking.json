@@ -1192,6 +1192,12 @@
    "at": "2027-01-02T08:49+00:00",
    "title": "US, Israel attack Iran's Fordow nuclear site; atomic energy watchdog seeks safety & security info",
    "skipped": true
+  },
+  "google deepmind launches ai agent security checks": {
+   "at": "2027-01-02T14:48+00:00",
+   "title": "Google DeepMind launches AI agent security checks",
+   "week": "2027-01-02-brk-google-agent-security-checks-en",
+   "twin": "2027-01-02-brk-google-agent-security-checks-ar"
   }
  }
 }
