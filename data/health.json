@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01T03:18:47Z",
+ "checked": "2027-01-02T03:16:31Z",
  "identities": {
   "LinkedIn": [
    "Wissam Kishek"
@@ -21,8 +21,9 @@
   ]
  },
  "problems": [
-  "HeyGen wallet: HeyGen's API wallet holds $4.45, under the $15 floor: top it up at app.heygen.com (API)",
-  "People posts: People posts: 46 followed accounts went quiet (the Mac task may be skipping them; names folded below)",
+  "HeyGen wallet: HeyGen's API wallet holds $4.14, under the $15 floor: top it up at app.heygen.com (API)",
+  "LinkedIn sign-in: The LinkedIn sign-in expires 2027-01-16 (in 14 days). Re-connect: Actions → connect → links, click LinkedIn on the Connect accounts issue, then connect → linkedin with the address",
+  "People posts: People posts: 48 followed accounts went quiet (the Mac task may be skipping them; names folded below)",
   "Posting queue: 2026-12-11-gitex-wrap-en#3 on facebook: approved and due since 2026-12-24T15:00:00Z, still waiting",
   "Posting queue: 2026-12-11-gitex-wrap-en#3 on instagram: approved and due since 2026-12-24T15:00:00Z, still waiting",
   "Posting queue: 2026-12-11-gitex-wrap-en#3 on tiktok: approved and due since 2026-12-24T15:00:00Z, still waiting",
@@ -43,13 +44,13 @@
   "Posting queue: 2026-12-29-brk-indian-bank-cyber-incidents-en#1 on facebook: approved and due since 2026-12-29T05:07:23Z, still waiting",
   "Posting queue: 2026-12-29-brk-indian-bank-cyber-incidents-en#1 on linkedin: approved and due since 2026-12-29T05:07:23Z, still waiting",
   "Posting queue: 2026-12-29-brk-indian-bank-cyber-incidents-en#1 on youtube: approved and due since 2026-12-29T05:07:23Z, still waiting",
-  "Posting queue: 2026-12-30-brk-anthropic-spacex-claude-en#1 on facebook: approved and due since 2026-12-30T20:56:10Z, still waiting",
-  "Posting queue: 2026-12-30-brk-anthropic-spacex-claude-en#1 on instagram: approved and due since 2026-12-30T20:56:10Z, still waiting",
   "Posting queue: 2026-12-31-brk-oracle-openai-jalapeno-chips-ar#1 on linkedin: approved and due since 2026-12-31T12:55:07Z, still waiting",
   "Posting queue: 2026-12-31-brk-oracle-openai-jalapeno-chips-ar#1 on youtube: approved and due since 2026-12-31T12:55:07Z, still waiting",
   "Posting queue: 2026-12-31-brk-oracle-openai-jalapeno-chips-en#1 on facebook: approved and due since 2026-12-31T10:55:49Z, still waiting",
   "Posting queue: 2026-12-31-brk-oracle-openai-jalapeno-chips-en#1 on linkedin: approved and due since 2026-12-31T10:55:49Z, still waiting",
-  "Posting queue: 2026-12-31-brk-oracle-openai-jalapeno-chips-en#1 on tiktok: approved and due since 2026-12-31T10:55:49Z, still waiting",
-  "Posting queue: 2026-12-31-brk-oracle-openai-jalapeno-chips-en#1 on youtube: approved and due since 2026-12-31T10:55:49Z, still waiting"
+  "Posting queue: 2026-12-31-brk-oracle-openai-jalapeno-chips-en#1 on youtube: approved and due since 2026-12-31T10:55:49Z, still waiting",
+  "Posting queue: 2027-01-01-brk-chatgpt-desktop-code-bug-en#1 on facebook: approved and due since 2027-01-01T04:56:33Z, still waiting",
+  "Posting queue: 2027-01-01-brk-chatgpt-desktop-code-bug-en#1 on tiktok: approved and due since 2027-01-01T04:56:33Z, still waiting",
+  "Posting queue: 2027-01-01-brk-iran-threatens-gulf-ai-en#1 on linkedin: approved and due since 2027-01-01T01:06:42Z, still waiting"
  ]
 }
