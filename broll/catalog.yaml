@@ -4756,3 +4756,98 @@ clips:
   - blue-black soft workshop
   luma: 83.8
   loop_score: 1.16
+- slug: layered-hardware-stack
+  key: layered technology stack of chips and circuit boards
+  says: 'Every AI system is a stack of layers: power and cooling, chips, memory, and a frame that holds them together.'
+  topics:
+  - the AI stack, layer by layer
+  - AI hardware and infrastructure
+  - processors, memory, power and cooling
+  - how computer systems are put together
+  - hardware and system integration
+  also:
+  - technology stack layers
+  - layers of hardware in an AI system
+  avoid: A named product or maker shown as if this were its hardware (it is invented); a line about software, models or
+    apps being visible (only hardware is seen); a line that calls this a data centre, a server or a rack; a line about a
+    person building or repairing (nobody is seen); a line about a finished or sealed product (the stack never closes fully);
+    a count of layers in a real AI system, a size or a speed figure.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/layered-hardware-stack.mp4
+  colours:
+  - machined aluminium and worn dark steel
+  - aged copper (tubes and bars)
+  - deep green and slate circuit boards
+  - gold (one row of blade contacts only)
+  - blue-black soft workshop
+  luma: 51.1
+  loop_score: 1.04
+- slug: linked-chips-gold-wire
+  key: computer chips linked by fine gold wires
+  says: Separate chips, wired together so that they work as one.
+  topics:
+  - many AI chips working as one
+  - chip interconnect and clusters
+  - chip packaging and multi-chip modules
+  - semiconductors
+  - computer hardware
+  - how AI hardware is put together
+  also:
+  - AI chips linked together
+  - chips connected together on one board
+  avoid: A named chip or device maker shown as if this were its product (the hardware is invented); a line about light,
+    lasers, optical links or data glowing (only a lamp passes over plain gold wire); a line about a graphics card, server,
+    rack or data centre (none is seen); a line about a person or a robot assembling chips (the tool behind stands still);
+    a count of chips, a speed or a size figure.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/linked-chips-gold-wire.mp4
+  colours:
+  - gold (the bonding wires only)
+  - silicon grey
+  - green-brown and copper tints on the dies
+  - dark ceramic
+  - blue-black soft background
+  luma: 70.9
+  loop_score: 0.86
+- slug: open-model-library
+  key: open library of AI models on shelves
+  says: 'Open-weight models are like a library: many different models on the shelves, and anyone can take one and use it.'
+  topics:
+  - open-weight models
+  - open source AI
+  - choosing between AI models
+  - model releases and model hubs
+  - running AI models yourself
+  also:
+  - open model library, glowing data cubes
+  - open source model library
+  - library of AI models
+  avoid: A named model, company or model website shown as if this were its product; a line about closed or secret models,
+    locks or access rules; a line about deleting, stealing or leaking models; a count of models or parameters; a line that
+    calls the blocks chips, drives or servers (they are glass blocks with wire models inside); a line about a shop or prices.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/open-model-library.mp4
+  colours:
+  - tarnished dark steel
+  - brown oak
+  - smoked and clear glass
+  - dark green machine paint
+  - brass (the wire model in the hero block only)
+  - blue-grey daylight
+  luma: 59.1
+  loop_score: 3.06
