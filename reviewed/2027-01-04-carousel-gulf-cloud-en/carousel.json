@@ -1,6 +1,7 @@
 {
  "lang": "en",
  "approved": "founder, 2027-01-01 (slides and caption; English first for this one test)",
+ "hold": "founder, 2027-01-02: not this week, it mentions the strikes on AWS. Remove this line only on the founder's word.",
  "sources": [
   "https://www.theregister.com/off-prem/2026/03/02/aws-says-drones-hit-two-of-its-datacenters-in-uae/4663049",
   "https://www.datacenterdynamics.com/en/news/aws-unable-to-restore-access-to-data-centers-hit-by-iran-strikes/",

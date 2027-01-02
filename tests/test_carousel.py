@@ -134,7 +134,7 @@ def test_instagram_carousel_posts_each_slide_then_the_carousel():
 GULF = "2027-01-04-carousel-gulf-cloud-en"
 
 
-def _standalone(monkeypatch, tmp_path, action, week=GULF, comment="c9"):
+def _standalone(monkeypatch, tmp_path, action, week=GULF, comment="c9", hold=""):
     """Runs scripts/carousel.py on a copy of the approved file, with a fake Instagram; returns what was sent."""
     import importlib.util
     spec = importlib.util.spec_from_file_location("carousel_script", ROOT / "scripts" / "carousel.py")
@@ -143,8 +143,8 @@ def _standalone(monkeypatch, tmp_path, action, week=GULF, comment="c9"):
     for d in ("config", "data", f"reviewed/{week}"):
         (tmp_path / d).mkdir(parents=True, exist_ok=True)
     (tmp_path / "config/settings.yaml").write_text("social: {}", encoding="utf-8")
-    (tmp_path / f"reviewed/{week}/carousel.json").write_text(
-        (ROOT / "reviewed" / week / "carousel.json").read_text(encoding="utf-8"), encoding="utf-8")
+    words = json.loads((ROOT / "reviewed" / week / "carousel.json").read_text(encoding="utf-8")) | {"hold": hold}
+    (tmp_path / f"reviewed/{week}/carousel.json").write_text(json.dumps(words), encoding="utf-8")
     sent = []
 
     class Ig:
@@ -177,6 +177,14 @@ def test_a_standalone_carousel_posts_its_own_words_once(monkeypatch, tmp_path):
     assert sent[0][2] == data["caption"] and sent[1][2] == data["first_comment"]
     assert json.loads((tmp_path / "data/announced.json").read_text())[GULF]["instagram_carousel"] == "https://instagram.com/p/x"
     assert _standalone(monkeypatch, tmp_path, "instagram") == []
+
+
+def test_a_carousel_on_hold_is_not_posted(monkeypatch, tmp_path):
+    import pytest
+    with pytest.raises(SystemExit, match="on hold, nothing posted: founder"):
+        _standalone(monkeypatch, tmp_path, "instagram", hold="founder")
+    assert not (tmp_path / "data/announced.json").exists()
+    assert _standalone(monkeypatch, tmp_path, "render", hold="founder") == []
 
 
 def test_render_never_posts_and_linkedin_is_refused(monkeypatch, tmp_path, capsys):

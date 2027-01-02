@@ -85,6 +85,8 @@ def standalone(action: str, week: str, pdf: Path, cfg: dict, lang: str) -> None:
     if action not in ("render", "instagram"):
         sys.exit(f"{week} is a stand-alone Instagram carousel: use render or instagram, not {action}")
     data = json.loads((ROOT / "reviewed" / week / "carousel.json").read_text(encoding="utf-8"))
+    if data.get("hold") and action == "instagram":
+        sys.exit(f"{week} is on hold, nothing posted: {data['hold']}")
     if not 2 <= len(data["slides"]) <= 10:
         sys.exit(f"an Instagram carousel takes 2 to 10 slides, not {len(data['slides'])}")
     carousel.render_pdf(data, lang, pdf)
