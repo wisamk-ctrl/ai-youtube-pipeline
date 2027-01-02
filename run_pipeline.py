@@ -682,6 +682,8 @@ def _timing_from_style(cfg: dict, style: dict) -> None:
         vf["face_words_max"] = float(style.pop("face_words_max"))
     if "lift" in style:             # {chunk id: dB}: a line that fades next to its neighbour (founder 2027-01-02, W53's goodbye)
         vf["lift"] = {str(k): float(v) for k, v in (style.pop("lift") or {}).items()}
+    if "hush" in style:             # {chunk id: [from, to]}: seconds of its recording to silence (founder 2027-01-02, a laugh)
+        vf["hush"] = {str(k): [float(x) for x in v] for k, v in (style.pop("hush") or {}).items()}
     if "music_fade_in" in style:
         cfg.setdefault("post", {}).setdefault("audio", {})["music_fade_in"] = float(style.pop("music_fade_in"))
 

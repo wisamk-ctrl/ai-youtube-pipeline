@@ -383,3 +383,15 @@ def test_one_line_can_be_lifted_and_the_voice_is_not_bought_again():
     vf = cfg["video"]["voicefirst"]
     assert lifted("15-face", vf).startswith("volume=3dB,alimiter=") and lifted("14-voice", vf) == ""
     assert lifted("15-face", {}) == ""
+
+
+def test_a_laugh_in_a_pause_is_silenced_in_the_recordings_own_seconds():
+    """Founder 2027-01-02: "I don't like the giggles ... so remove it" (the voice laughed before the goodbye)."""
+    import run_pipeline
+    from pipeline.video.voicefirst import hushed
+    cfg, style = {"video": {}}, {"tag": "warm", "hush": {"15-face": [0.25, 0.88]}}
+    run_pipeline._timing_from_style(cfg, style)
+    assert style == {"tag": "warm"}
+    vf = cfg["video"]["voicefirst"]
+    assert hushed("15-face", vf, 1.0) == "volume=0:enable='between(t,0.250,0.880)',"
+    assert "0.221,0.779" in hushed("15-face", vf, 1.13) and hushed("14-voice", vf, 1.13) == ""
