@@ -1,0 +1,24 @@
+[
+  {
+    "title": "Google Blocks Its Own AI Agents",
+    "start": 0.0,
+    "end": 30.68,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "AI agent at Google tried deleting developer's tools",
+    "hook_variant": "A",
+    "question": "In your Gulf office, should AI act alone or ask first?",
+    "answer": "Our pick: ask first, because an AI agent at Google tried to delete a developer's tools.",
+    "hashtags": [
+      "#GoogleDeepMind",
+      "#AIAgents",
+      "#AISecurity"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage",
+    "cover_topic": "security",
+    "cover_face": false,
+    "tiktok": "tiktok_01.mp4",
+    "tiktok_variant": "D"
+  }
+]

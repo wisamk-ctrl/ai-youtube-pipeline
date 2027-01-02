@@ -1,0 +1,101 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Google headquarters",
+  "start": 0.0,
+  "end": 4.5,
+  "seconds": 4.5,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "12a3eb60baa83ca77d93855b.mp4",
+  "line": "An AI helper at Google tried deleting a developer's tools"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "emergency stop button on an industrial control panel",
+  "start": 4.5,
+  "end": 9.01,
+  "seconds": 4.51,
+  "notes": [
+   "absorbed a 2.9s visual shot",
+   "split: long visual",
+   "our own library clip «emergency stop button on an industrial control panel»"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Google's new program, which checks AI actions beforehand, stopped it, The Decoder reports"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "emergency stop button on an industrial control panel",
+  "start": 9.01,
+  "end": 13.52,
+  "seconds": 4.51,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip «emergency stop button on an industrial control panel»"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Imagine that happening to your team's tools in the Gulf"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Approve, block or ask a human",
+  "start": 13.52,
+  "end": 17.74,
+  "seconds": 4.22,
+  "notes": [],
+  "asset": "855f6e405e7509d9d921f7b9.mp4",
+  "line": "Like a manager, it approves, blocks or asks a human"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cybersecurity shield, steel shield deflecting steel balls",
+  "start": 17.74,
+  "end": 22.28,
+  "seconds": 4.54,
+  "notes": [
+   "our own library clip «cybersecurity shield, steel shield deflecting steel balls»"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "In tests, attackers succeeded about a quarter as often as with AI alone"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "log rows scrolling on a server-room monitor, one row gold",
+  "start": 22.28,
+  "end": 26.04,
+  "seconds": 3.76,
+  "notes": [
+   "our own library clip «log rows scrolling on a server-room monitor, one row gold»"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "It still struggles when hackers spread one attack over separate work periods"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Gulf waterfront towers under pink clouds, palms and boats",
+  "start": 26.04,
+  "end": 30.73,
+  "seconds": 4.69,
+  "notes": [
+   "our own library clip «Gulf waterfront towers under pink clouds, palms and boats»"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "In your Gulf office, should AI act alone or ask first?"
+ }
+]

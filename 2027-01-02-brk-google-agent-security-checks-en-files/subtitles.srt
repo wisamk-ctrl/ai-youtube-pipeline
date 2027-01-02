@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:04,450
+An AI helper at Google tried deleting a developer's tools
+
+2
+00:00:04,500 --> 00:00:07,050
+Google's new program, which checks AI actions
+
+3
+00:00:07,100 --> 00:00:10,550
+beforehand, stopped it, The Decoder reports
+
+4
+00:00:10,600 --> 00:00:12,430
+Imagine that happening to your team's tools
+
+5
+00:00:12,480 --> 00:00:13,470
+in the Gulf
+
+6
+00:00:13,520 --> 00:00:17,690
+Like a manager, it approves, blocks or asks a human
+
+7
+00:00:17,740 --> 00:00:20,150
+In tests, attackers succeeded about a quarter
+
+8
+00:00:20,200 --> 00:00:22,230
+as often as with AI alone
+
+9
+00:00:22,280 --> 00:00:24,330
+It still struggles when hackers spread one
+
+10
+00:00:24,380 --> 00:00:25,990
+attack over separate work periods
+
+11
+00:00:26,040 --> 00:00:30,350
+In your Gulf office, should AI act alone or ask first?
