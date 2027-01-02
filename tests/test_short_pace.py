@@ -29,3 +29,18 @@ def test_a_short_can_end_on_its_own_last_words():
     assert outro_for({"outro": "/repo/none"}, {"language": "en"}) is None      # run_pipeline puts the repo's path before it
     assert outro_for({"outro": "none"}, {"language": "en"}) is None
     assert outro_for({}, {"language": "en"}) is not None
+
+
+def test_a_card_can_hold_its_whole_line_on_tiktok():
+    from pathlib import Path
+
+    from pipeline.post import tiktok_cut as t
+    from pipeline.post.visuals import Shot
+    shots = [Shot("visual", "stock", "switch", 0, 4), Shot("visual", "stock", "printer", 4, 8),
+             Shot("visual", "title", "A generator", 8, 14), Shot("visual", "stock", "cables", 14, 18)]
+    clips = {n: Path(f"c{n}.mp4") for n in range(4)}
+    usual, held = t.plan(shots, clips, 18.0), t.plan(shots, clips, 18.0, card_long=8.0)
+    assert [e["how"] for e in usual] == ["fill", "fill", "card", "fill", "fill"]
+    assert [e["how"] for e in held] == ["fill", "fill", "card", "fill"]
+    assert held[2]["b"] - held[2]["a"] == 6
+    assert t.card_hold("no-such-week") == t.LONG

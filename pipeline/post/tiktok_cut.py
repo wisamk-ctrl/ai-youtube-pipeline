@@ -220,12 +220,14 @@ PLACE = re.compile(r"\b(gulf|dubai|abu dhabi|uae|emirat\w*|saudi|riyadh|qatar|do
 LONG, CARD_LONG = 4.6, 3.6       # seconds: a longer shot is cut in two, a longer card gives way to footage
 
 
-def plan(shots: list, clips: dict[int, Path], total: float, name_of=lambda payload: "") -> list[dict[str, Any]]:
+def plan(shots: list, clips: dict[int, Path], total: float, name_of=lambda payload: "",
+         card_long: float = LONG) -> list[dict[str, Any]]:
     """One entry a shot, joined end to end over 0..total: {a, b, how, src, text}. how: fill (footage), photo (from
     the original), card (words over the nearest footage), whole (shown complete over its own blur), edit (cropped
     from the edit itself, where a shot has no clip of its own). A photo shot that got no photo is a name card in the
     usual Short; three in a row opened the first trial on 20 s of still purple, so here it is the story's own footage,
-    unlabelled (the captions say the name). `name_of` gives the name for a card when the story has no footage at all."""
+    unlabelled (the captions say the name). `name_of` gives the name for a card when the story has no footage at all.
+    `card_long`: a card up to this many seconds keeps its whole line (see card_hold)."""
     out: list[dict[str, Any]] = []
     for n, s in enumerate(shots):
         a, b = max(0.0, s.start), min(total, s.end)
@@ -255,10 +257,10 @@ def plan(shots: list, clips: dict[int, Path], total: float, name_of=lambda paylo
         e["b"] = out[k + 1]["a"] if k + 1 < len(out) else total
         if k + 1 < len(out):
             e["b"] = max(e["b"], e["a"] + 0.05)
-    return _pace(out)
+    return _pace(out, card_long)
 
 
-def _pace(plan_: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _pace(plan_: list[dict[str, Any]], card_long: float = LONG) -> list[dict[str, Any]]:
     """Footage under every card and name, and no shot longer than LONG: footage and photos continue closer in, a card
     gives way to footage. Borrowed footage is the story's own: the clip used least so far, never the one just shown
     nor the one that comes next."""
@@ -279,7 +281,7 @@ def _pace(plan_: list[dict[str, Any]]) -> list[dict[str, Any]]:
         long = e["b"] - e["a"]
         cut = min(CARD_LONG, long / 2 + 0.6) if e["how"] == "card" else long / 2
         parts = [e]
-        if long > LONG and e["how"] != "whole" and (e["how"] != "card" or pool):
+        if long > (card_long if e["how"] == "card" else LONG) and e["how"] != "whole" and (e["how"] != "card" or pool):
             mid = round(e["a"] + cut, 3)
             parts = [dict(e, b=mid), dict(e, a=mid)]
         for n, part in enumerate(parts):
@@ -328,7 +330,7 @@ def make(edited: Path, srt: Path, shots: list, clips: dict[int, Path], hook: str
     total = round(min(spoken, last) + TAIL, 3)
     said = (out_dir / "script.md").read_text(encoding="utf-8") if (out_dir / "script.md").exists() else ""
     hook_t = hook_end(text, said)
-    shots_ = plan(shots, clips, total, _names(cfg, out_dir))
+    shots_ = plan(shots, clips, total, _names(cfg, out_dir), card_hold(out_dir.name))
     if not shots_:
         raise ValueError("no shots")
     if face:
@@ -427,6 +429,16 @@ def presenter(week: str) -> dict[str, Any]:
     clip = REVIEWED / week / str(d.get("presenter_clip") or "-")
     return {"ok": d.get("presenter_ok") is True, "clip": clip if clip.is_file() else None,
             "seconds": float(d.get("presenter_seconds") or 0)}
+
+
+def card_hold(week: str) -> float:
+    """How long a card may stay before footage takes over: `card_seconds` in reviewed/<week>/shorts.yaml, else LONG.
+    For a story whose footage does not fit the card's line (2027-01-02: a printer under the generator's line)."""
+    import yaml
+
+    from pipeline.post.shorts import REVIEWED
+    f = REVIEWED / week / "shorts.yaml"
+    return float(((yaml.safe_load(f.read_text(encoding="utf-8")) or {}) if f.exists() else {}).get("card_seconds") or LONG)
 
 
 def presenter_ok(week: str) -> bool:
