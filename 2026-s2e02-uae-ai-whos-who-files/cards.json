@@ -1,0 +1,79 @@
+[
+  {
+    "kind": "onscreen",
+    "text": "من وراء الذكاء الاصطناعي في الإمارات؟",
+    "at": 0.0,
+    "seconds": 6.0,
+    "png": "card_01_onscreen.png"
+  },
+  {
+    "kind": "disclosure",
+    "text": "توأم رقمي لوسام — بموافقة وسام",
+    "at": 18.72,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "topic",
+    "text": "جي فورتي تو، عائلة شركات",
+    "at": 272.56,
+    "seconds": 336.41999999999996,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "المال والعقول",
+    "at": 609.78,
+    "seconds": 370.85999999999996,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "MGX | أُعلنت في 11 آذار 2024 | المؤسّسان: مبادلة + G42",
+    "at": 619.18,
+    "seconds": 6.0,
+    "png": "card_09_onscreen.png"
+  },
+  {
+    "kind": "question",
+    "text": "طيب، كيف كل هاد بيشتغل مع بعضه؟",
+    "at": 924.59,
+    "seconds": 4.230769230769231,
+    "png": "question_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "دور دبي",
+    "at": 981.44,
+    "seconds": 134.99999999999994,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "مركز دبي للذكاء الاصطناعي | حزيران 2023",
+    "at": 988.04,
+    "seconds": 6.0,
+    "png": "card_14_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "الشراكة مع أمريكا",
+    "at": 1117.24,
+    "seconds": 330.5800000000001,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "مجمّع الذكاء الاصطناعي الإماراتي الأمريكي | 5 غيغاواط | Stargate UAE 1 غيغاواط",
+    "at": 1242.01,
+    "seconds": 6.0,
+    "png": "card_19_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "الخلاصة",
+    "at": 1448.62,
+    "seconds": 72.97999999999998,
+    "png": "topic_05.png"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "title": "جي فورتي تو، عائلة شركات",
+    "start": 271.89,
+    "end": 298.55,
+    "file": "short_01.mp4",
+    "episode_start": 276.89,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "المال والعقول",
+    "start": 609.17,
+    "end": 633.21,
+    "file": "short_02.mp4",
+    "episode_start": 614.17,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "دور دبي",
+    "start": 980.65,
+    "end": 1006.87,
+    "file": "short_03.mp4",
+    "episode_start": 985.65,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
+  }
+]
