@@ -1,0 +1,35 @@
+[
+  {
+    "title": "السماح لشركة G42",
+    "start": 32.69,
+    "end": 63.73,
+    "file": "short_01.mp4",
+    "episode_start": 32.69,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "قواعد مركز دبي المالي",
+    "start": 118.18,
+    "end": 147.25,
+    "file": "short_02.mp4",
+    "episode_start": 123.18,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "سرقة شيفرة جيميناي",
+    "start": 207.3,
+    "end": 234.56,
+    "file": "short_03.mp4",
+    "episode_start": 212.3,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
+  }
+]
