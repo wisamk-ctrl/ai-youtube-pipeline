@@ -1,0 +1,154 @@
+[
+  {
+    "source": "Yahoo Finance",
+    "source_type": "rss",
+    "title": "Why Anthropic wants AI regulation — and how California's plan could help its $2 trillion stock: Chart of the Day",
+    "summary": "Asking for a speed limit is an odd way to win a race — unless you're already winning it. Anthropic wants one for AI, and the biggest winner could be Google ( GOOG ). Anthropic ( ANT ) is worth nearly $2 trillion after the best start of any giant US IPO since 1999 . Companies on that kind of roll don't usually ask for tougher rules. But on Wednesday, CEO Dario Amodei backed the idea of a law that would tie AI research computing to security standards. Some rules are already here. New York's AI safety law took effect Friday, but it's mostly about disclosure, like publishing safety plans and reporting serious incidents. California wants an actual speed limit. A proposed law would cap the share of computing power big AI companies can spend building new models. Running the ones they already sell wouldn't count against it. Amodei hasn't endorsed the plan, but it's a similar idea. The cap would be a percentage, so the more computing a company uses to serve customers, the more it's allowed to spend on research. Picture an upstart with big ideas and few customers. California hasn't filled in its number, but four states suing AI companies want 10%. For every chip doing AI research, a 10% cap would require nine doing something else, such as serving paying customers. California's plan would only cover companies spending more than $1 billion a year. Anthropic already has the customers. About 11,900 businesses were paying it more than $100,000 a year in the third quarter, up from roughly 1,600 at the end of 2025, according to Barclays. Under a cap, their business would give Anthropic more room for research, while an upstart would have to find the customers first. Critics call this regulatory capture — when rules end up protecting the companies they're supposed to police. \"If all this capture takes place ... nobody's going to do better than Anthropic on this,\" Daniel Newman, CEO of tech research firm Futurum, said on Deirdre Bosa Live . Anthropic puts about three-quarters of its computing power into building new AI, Morgan Stanley estimates . At Google, it's 40%, so a cap wouldn't cut as deep. Size helps too. Morgan Stanley expects Google, owned by Alphabet ( GOOG , GOOGL ), to have nearly twice as much computing power as Anthropic by the end of 2027. Under the same cap, that's nearly twice the research. Investors may not love a slower race. Anthropic's stock dropped Thursday , the day after Amodei said security would come first, \"even if it slows down model…",
+    "url": "https://finance.yahoo.com/markets/article/why-anthropic-wants-ai-regulation--and-how-californias-plan-could-help-its-2-trillion-stock-chart-of-the-day-140000306.html",
+    "published": "2027-01-02T14:00:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic"
+    ],
+    "id": "4ab7737b2e"
+  },
+  {
+    "source": "The Globe and Mail",
+    "source_type": "rss",
+    "title": "Broadcom's AI Business Is Growing at a 245% Pace. Is the Stock Still a Buy for 2027?",
+    "summary": "Broadcom's AI Business Is Growing at a 245% Pace. Is the Stock Still a Buy for 2027? The Globe and Mail",
+    "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOUFdEZVh2TnRpM181TnZFd2tkakstWjlzRW0yVXVWdjdvS0hUSWN2SlV5UngxT3FuVTl5bTd1bVlubDExRVlWRWhFQzhmczJrazR5Qko5Y3NPcFpPOVIzWVBLN1BBOUhqZXR2cEktM2N3cThLRHNXLUgzanNuTDU3RG5ZVTliejVFRmhUN2F1X2NiMWJoNGtUNzBkcGlqLXpkbmdURTJWQk1RX1Bpc01pVWQzN1MwNG5kUGlpbU5FNzR6enE1NC1BQ1IwWjF5MllHWnFoMUtDdWpya2ZmUnNCM01BSjZ6NS1kZWt1ekItYUxKaEpvVWRvanVjOA?oc=5",
+    "published": "2027-01-02T10:52:13+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "Broadcom"
+    ],
+    "id": "cfc12b63d2"
+  },
+  {
+    "source": "BigGo Finance",
+    "source_type": "rss",
+    "title": "Broadcom Lifts AI Revenue Target to $125 Billion for 2027, Widening Gap With Rivals",
+    "summary": "Broadcom Lifts AI Revenue Target to $125 Billion for 2027, Widening Gap With Rivals BigGo Finance",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1STWF3QktaMmo5OFgzdU1lVUk1M1M0UU9KQWJKVzg3Zm1uLS10SU1EMmtnZXREU3dMSEg1RGwyZWhxN1JYeC1CU1hMZmVVNEFaS3pQbHhqcERrX0d4czI1QUtrTERfbGwzaHhKQl9ETE85dXlFbGc?oc=5",
+    "published": "2027-01-02T16:55:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "Broadcom"
+    ],
+    "id": "2f0c190b9d"
+  },
+  {
+    "source": "24/7 Wall St.",
+    "source_type": "rss",
+    "title": "Prediction: Broadcom Could Be One of the Biggest AI Winners of the Decade",
+    "summary": "Prediction: Broadcom Could Be One of the Biggest AI Winners of the Decade 24/7 Wall St.",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaWlJU1BuY2N3R0lsZnpmRGtxbHJrREphdndoYzExWGF5TjBpWWZsanUtS0JIX01lWXBZaEdRSm1VRC1ISktjd0xUTERrVVBnX2plUnQwbFpDd0w3ZS13YUN4aVBDTm1IWlF0S05RNUYtMHUwQlNaVDNfTzJzU1lzWTV2bjl5dzBvVVdKZEgwN2hRV1V3M3lQMnpid0lkZ3pjQmhsRmh4Q0dmcUFpOWtSb2d2UzZGUVE?oc=5",
+    "published": "2027-01-02T16:03:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "Broadcom"
+    ],
+    "id": "137d2a23ed"
+  },
+  {
+    "source": "News18",
+    "source_type": "rss",
+    "title": "AI In 2027: 7 Things That Could Change How We Use Our Gadgets",
+    "summary": "AI In 2027: 7 Things That Could Change How We Use Our Gadgets News18",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRmlkdDJ2U1pIcXVpX3o5YWhRdkdwQTlKQzNsbTRhTV95X1JZeTV2emR5ZDczX1lmMHdVVC1JOEJZaERENzVubFc5aXNjNHJJVFN5Ulp1RUp3SUZXN0FUUk5MNThGY3NwN1p5d1pfd0xYaGZNM2Mza2xabGlYcnlwUzRiWVNwSXVVMFlTN3otTEhjWHlQaHY1Y1NONGYyVUIwWGJRSdIBqgFBVV95cUxNVDJfb003eWNjcVlVNnFqZF96SlFTamtHVE1EUV9VN1kzc1g1MjdCV3pYbTY1MElSVllGZktHNm94bUVOV3FUYkRGTkxDbGE0UW9sSldpemZpZV93eFphS2JpVXJZeENUVFZ4NHlxSjNBUjBPMzVDYXlxQXNNamlwaWo4WVJCamRrZkM4ZUFQcHhyOWdhM3poWElaa3dJa1FfOVpyQTZsc3VUQQ?oc=5",
+    "published": "2027-01-01T04:00:10+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "agents",
+    "region": "products",
+    "entities": [
+      "Gemini Agent"
+    ],
+    "id": "2c087d8b67"
+  },
+  {
+    "source": "Nasdaq",
+    "source_type": "rss",
+    "title": "Where Broadcom Stock Could Be by the End of 2027",
+    "summary": "Where Broadcom Stock Could Be by the End of 2027 Nasdaq",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1GQXNObHh5NlRScHhnVkZhMkdhY3FPMi1KMXZGdFBxOWZZYXBoQ3h3Qk53UVQ1WmZPZ250akJzVUxTUE9uYnNMVjRKNGtZVk1lMWdROS05ZmF2NUlWYUsyLW1iNDVzVkZfVmprbUJnY0FCOE9qM3Q4eTlB?oc=5",
+    "published": "2027-01-02T17:08:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "Broadcom"
+    ],
+    "id": "bf594b2271"
+  },
+  {
+    "source": "BGR",
+    "source_type": "rss",
+    "title": "These iPhones Could Stop Getting Updates In 2027",
+    "summary": "These iPhones Could Stop Getting Updates In 2027 BGR",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4zeWlTUTNYVGRBQjJoTU9jT2NxenM3YVVxUWJ0UERRaWd5N1ZBWTdvY3J0RW45VXNtd1BIMzQxdUFuVy1YaXpVWExaQkxiWUlid1NUNkQwSXpjdjA2TEpRRFc1TWVkUGtMQlhna0ZJYUI1Mng0THkzcFBnc0hEQQ?oc=5",
+    "published": "2027-01-02T17:47:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Apple Intelligence"
+    ],
+    "id": "205dfda5fe"
+  },
+  {
+    "source": "Moomoo",
+    "source_type": "rss",
+    "title": "Why Alphabet could rebound strongly in 2027 ?",
+    "summary": "Why Alphabet could rebound strongly in 2027 ? Moomoo",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVGhpV2FUUGtual9DT3AtaDRWR1pxRFR3V25Ua200OUJRcHhuOUJFbmNUSHNXSXdQTjExbndvVUV0blU1aDA0c1llUXFxY3lLa3RmZGRmcGhkMWtsYV9Bd0sxQXg2YkU5MGVMc0J5S3FoczJIOVV1ODRXaWxlcnltS3pJakJNLUVpdTYxR0djZmhGamg3RWZKQ0VOdWktdw?oc=5",
+    "published": "2027-01-01T14:01:53+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "hyperscalers",
+    "entities": [
+      "Google TPU"
+    ],
+    "id": "e6249aec30"
+  }
+]
