@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "shot": 62,
+    "start": 389.8,
+    "end": 393.5,
+    "kind": "motion",
+    "payload": "house animation",
+    "why": "house shot",
+    "result": "house network animation"
+  }
+]

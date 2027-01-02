@@ -5,19 +5,9 @@
   {
    "area": "sound",
    "severity": "minor",
-   "problem": "A 1.6 s pause in the voice.",
-   "fix": "Shorten it unless it is a planned [Pause] before a reveal.",
-   "at": 726.04,
-   "kind": "fix now",
-   "gate": false,
-   "where": ""
-  },
-  {
-   "area": "sound",
-   "severity": "minor",
-   "problem": "join after chunk 14-voice: 1.6 s of silence where two voice chunks meet.",
-   "fix": "Trim the chunk's trailing silence (voice.yaml) or lower voicefirst.gap_seconds.",
-   "at": 726.24,
+   "problem": "join after chunk 10-voice: the voice jumps +4.0 dB from one chunk to the next.",
+   "fix": "Level the two chunks (the master's loudnorm does not even out a jump inside the voice).",
+   "at": 771.23,
    "kind": "fix now",
    "gate": false,
    "where": ""
@@ -75,7 +65,7 @@
   {
    "area": "picture",
    "severity": "minor",
-   "problem": "One background for about 12 s.",
+   "problem": "One background for about 10 s.",
    "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
    "at": 290.0,
    "kind": "fix now",
@@ -95,7 +85,7 @@
   {
    "area": "picture",
    "severity": "minor",
-   "problem": "One background for about 32 s: 4 shots change only what is written on it.",
+   "problem": "One background for about 35 s: 5 shots change only what is written on it.",
    "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
    "at": 377.5,
    "kind": "fix now",
@@ -105,7 +95,17 @@
   {
    "area": "picture",
    "severity": "minor",
-   "problem": "One background for about 18 s: 2 shots change only what is written on it.",
+   "problem": "One background for about 12 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 415.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 18 s: 3 shots change only what is written on it.",
    "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
    "at": 430.0,
    "kind": "fix now",
@@ -117,6 +117,16 @@
    "severity": "minor",
    "problem": "One background for about 10 s.",
    "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 457.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
    "at": 507.5,
    "kind": "fix now",
    "gate": false,
@@ -125,9 +135,9 @@
   {
    "area": "picture",
    "severity": "minor",
-   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "problem": "One background for about 32 s: 5 shots change only what is written on it.",
    "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
-   "at": 670.0,
+   "at": 557.5,
    "kind": "fix now",
    "gate": false,
    "where": ""
@@ -135,9 +145,19 @@
   {
    "area": "picture",
    "severity": "minor",
-   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "problem": "One background for about 45 s: 6 shots change only what is written on it.",
    "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
-   "at": 695.0,
+   "at": 697.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 802.5,
    "kind": "fix now",
    "gate": false,
    "where": ""
@@ -147,7 +167,27 @@
    "severity": "minor",
    "problem": "Shot 25, a number card, is on screen 4.0 s for 9 words: about 4.5 s is needed to read it.",
    "fix": "Shorten the card's words or let it hold longer.",
-   "at": 152.48,
+   "at": 152.52,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 89, a title card, is on screen 3.5 s for 8 words: about 4.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 567.88,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 116, a title card, is on screen 4.8 s for 10 words: about 4.8 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 755.64,
    "kind": "fix now",
    "gate": false,
    "where": ""
@@ -155,7 +195,7 @@
   {
    "area": "words",
    "severity": "minor",
-   "problem": "«Opening» drags: 127 words a minute against the episode's 174 (37 s).",
+   "problem": "«Opening» drags: 127 words a minute against the episode's 175 (37 s).",
    "fix": "Look for long pauses, a slow chunk or a section that says one thing twice; cut there.",
    "at": 0.0,
    "kind": "fix now",
@@ -168,32 +208,32 @@
    "name": "final_subtitled.mp4",
    "width": 3840,
    "height": 2160,
-   "duration": 744.433333,
+   "duration": 884.1,
    "video": true,
    "audio": true
   },
   "sound": {
    "loudness": {
-    "lufs": -14.1,
+    "lufs": -14.0,
     "lra": 2.6,
-    "true_peak": -2.0
+    "true_peak": -1.8
    },
    "dead_air": [],
    "pauses": {
-    "count": 251,
+    "count": 308,
     "median_s": 0.54,
-    "longest_s": 1.64
+    "longest_s": 1.04
    },
-   "music_bed_db": -17.7
+   "music_bed_db": -18.2
   },
   "picture": {
-   "frames": 298,
+   "frames": 354,
    "every_s": 2.5,
-   "same_background_s": 172.5
+   "same_background_s": 262.5
   },
   "words": {
    "captions_match": 1.0,
-   "heard_match": 0.99,
+   "heard_match": 0.991,
    "pace": [
     {
      "title": "Opening",
@@ -221,63 +261,70 @@
      "start": 227.12,
      "seconds": 85.4,
      "words": 253,
-     "wpm": 177.8
+     "wpm": 177.7
     },
     {
      "title": "AI First in Saudi Arabia",
-     "start": 312.52,
-     "seconds": 65.8,
+     "start": 312.54,
+     "seconds": 65.9,
      "words": 191,
-     "wpm": 174.1
+     "wpm": 174.0
     },
     {
      "title": "Cybersecurity in the UAE",
-     "start": 378.36,
-     "seconds": 56.2,
-     "words": 148,
-     "wpm": 158.1
+     "start": 378.4,
+     "seconds": 57.5,
+     "words": 151,
+     "wpm": 157.5
     },
     {
      "title": "SpaceX and Claude",
-     "start": 434.54,
+     "start": 435.94,
      "seconds": 66.8,
      "words": 200,
-     "wpm": 179.6
+     "wpm": 179.7
     },
     {
      "title": "Anthropic's Test",
-     "start": 501.36,
-     "seconds": 55.2,
-     "words": 157,
-     "wpm": 170.7
+     "start": 502.7,
+     "seconds": 89.1,
+     "words": 251,
+     "wpm": 168.9
     },
     {
      "title": "Wissam's Take",
-     "start": 556.56,
+     "start": 591.84,
      "seconds": 45.4,
      "words": 134,
-     "wpm": 177.2
+     "wpm": 177.1
     },
     {
      "title": "The Radar",
-     "start": 601.92,
-     "seconds": 61.1,
+     "start": 637.24,
+     "seconds": 60.7,
      "words": 167,
-     "wpm": 164.1
+     "wpm": 165.0
+    },
+    {
+     "title": "What If?",
+     "start": 697.98,
+     "seconds": 97.1,
+     "words": 286,
+     "wpm": 176.7
     },
     {
      "title": "The Week in Short",
-     "start": 662.98,
-     "seconds": 54.9,
-     "words": 155,
-     "wpm": 169.3
+     "start": 795.12,
+     "seconds": 53.0,
+     "words": 148,
+     "wpm": 167.4
     },
     {
      "title": "Closing",
-     "start": 717.92,
-     "seconds": 11.5,
-     "words": 37,
-     "wpm": 192.9
+     "start": 848.16,
+     "seconds": 20.9,
+     "words": 63,
+     "wpm": 180.5
     }
    ]
   }

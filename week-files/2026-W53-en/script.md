@@ -273,8 +273,10 @@ So for anyone who didn't have a copy somewhere else, even Amazon can't bring tha
 In my opinion, there are five steps any company can start on now.
 [Visual: stock customer service headset on a call centre desk]
 Step one, people: agree how you'll reach each other if WhatsApp is down, and print the phone numbers on paper.
-[Visual: title Electricity: how many hours will the battery last?]
-Step two, electricity: know how many hours your batteries will last. And if you have a generator, test it now.
+[Visual: title Electricity: a generator for the essentials, and a fuel supplier]
+Step two, electricity: have a generator that can run the essentials, and agree now on who'll supply the fuel.
+[Visual: title Solar power: does it work when the grid is down?]
+And if you have solar power, ask whether it keeps working when the grid goes down.
 [Visual: stock network cables plugged into a server rack]
 Step three, internet: have a second line, from a different provider, that doesn't follow the same route as the first.
 [Visual: title A second copy, far from the first]
@@ -310,5 +312,6 @@ And the date we'll keep watching: April 6, 2027. That's the day the US approval 
 [Visual: title If your AI service stopped tomorrow, do you have a backup?]
 If you found this episode useful, give it a like, subscribe to the channel, and tell us in the comments: if your AI service stopped tomorrow, do you have a backup?
 [Face]
+Before we go: may God protect the UAE, the Gulf and Jordan from this terrible attack, and everyone living there. We pray that it ends soon.
 [Pause]
 Thanks for watching, and take care.

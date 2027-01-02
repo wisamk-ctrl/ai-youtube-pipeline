@@ -18,35 +18,39 @@
     },
     {
       "title": "AI First in Saudi Arabia",
-      "start": 312.52
+      "start": 312.54
     },
     {
       "title": "Cybersecurity in the UAE",
-      "start": 378.36
+      "start": 378.4
     },
     {
       "title": "SpaceX and Claude",
-      "start": 434.54
+      "start": 435.94
     },
     {
       "title": "Anthropic's Test",
-      "start": 501.36
+      "start": 502.7
     },
     {
       "title": "Wissam's Take",
-      "start": 556.56
+      "start": 591.84
     },
     {
       "title": "The Radar",
-      "start": 601.92
+      "start": 637.24
+    },
+    {
+      "title": "What If?",
+      "start": 697.98
     },
     {
       "title": "The Week in Short",
-      "start": 662.98
+      "start": 795.12
     },
     {
       "title": "Closing",
-      "start": 717.92
+      "start": 848.16
     }
   ],
   "sting": {
@@ -54,8 +58,8 @@
     "seconds": 5.0
   },
   "end_card": {
-    "start": 729.43,
+    "start": 869.1,
     "seconds": 15.0
   },
-  "duration": 744.43
+  "duration": 884.1
 }

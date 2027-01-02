@@ -3612,3 +3612,11 @@ a5de3dd00671e56886e6:
   voice_sig: heygen:629e19b7e047
   week: 2026-W53-en
   at: '2027-01-02T04:42:31Z'
+142d20aa3c4158de42cf:
+  video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/face-43d8dcf31547a89ee9b1.mp4
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-142d20aa3c4158de42cf.wav
+  duration: 14.012
+  text_sha: 0b8aa67ee5fb71a8
+  voice_sig: heygen:629e19b7e047
+  week: 2026-W53-en
+  at: '2027-01-02T15:51:19Z'
