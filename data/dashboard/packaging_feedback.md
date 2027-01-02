@@ -2,7 +2,7 @@
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (20 with views; median 36 views in the first two days)
+## Shorts (19 with views; median 37 views in the first two days)
 
 Drew the most:
 - Anthropic Finds Encryption Flaws (118)
@@ -18,22 +18,22 @@ Drew the least:
 - Abu Dhabi's TAMM Gets GovIQ (8)
 - OpenAI Puts App Previews on iPhone (4)
 
-Names in the title (in 3+ Shorts), by median views against 36 overall:
+Names in the title (in 3+ Shorts), by median views against 37 overall:
 - Anthropic: 94 over 3 Shorts
 
 Watched furthest (average share viewed):
 - Meta AI Chief Says He's Sorry (98%)
-- Meta Outage Hits WhatsApp in UAE (75%)
 - OpenAI Puts App Previews on iPhone (60%)
+- Neel Nanda Quits Google DeepMind (55%)
 
 ## Episodes (8 with retention data)
 
 - Why Anthropic Is Delaying Its Next AI Model: 263 views, 23% viewed on average, +1 subscribers
 - Sovereign AI: لماذا يريد الخليج ذكاءً اصطناعيًا سياديًا؟: 145 views, 24% viewed on average, +1 subscribers
 - لماذا أجّلت أنثروبيك نموذجها القادم؟: 127 views, 15% viewed on average, +0 subscribers
-- قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق: 84 views, 22% viewed on average, +1 subscribers
-- AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 84 views, 35% viewed on average, +0 subscribers
-- AI Data Centers Explained: The Gulf's Gigawatt Build-Out: 77 views, 23% viewed on average, +1 subscribers
+- AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج: 86 views, 35% viewed on average, +0 subscribers
+- قانون أمريكي لتتبع رقائق الذكاء الاصطناعي، وهيوماين تقترب من الإطلاق: 84 views, 23% viewed on average, +1 subscribers
+- AI Data Centers Explained: The Gulf's Gigawatt Build-Out: 77 views, 24% viewed on average, +1 subscribers
 - What Is Sovereign AI? Why the Gulf Wants Its Own: 35 views, 12% viewed on average, +0 subscribers
 - US Chip Tracking Law Passes 331-0; HUMAIN Campus Set for 2027: 20 views, 2% viewed on average, +0 subscribers
 
