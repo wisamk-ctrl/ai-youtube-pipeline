@@ -1,5 +1,4 @@
 kind,item,since,link,latest,latest_at,number
-Approve,Review: موافقة رقائق G42 تنتهي في أبريل 2027، وسرقة شيفرة من Gemini (2026-W53),2027-01-01,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/615,Edit ready — final_subtitled.mp4 is in the week's artifact; run the preview workflow for a,2027-01-01,615
 Fix,"Run failed: render job (workflow_dispatch, phase=publish, 2026-s2e02-uae-ai-whos-who-en)",2026-12-31,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/606,,,606
 Approve,Review: episode (2026-s2e06-ai-rules-in-the-gulf-en),2026-12-31,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/596,,,596
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s1e04-open-vs-closed-models)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/317,,,317
@@ -7,4 +6,4 @@ Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s3e01-qu
 Your call,Breaking Short 2027-01-01-exp-ai-tools-file-access-en: post it or let it expire,2027-01-01,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/37,,,
 Your call,Breaking Short 2027-01-01-exp-difc-ai-roles-explained-en: post it or let it expire,2027-01-01,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/37,,,
 Your call,Breaking Short 2027-01-01-exp-g42-chip-approval-expiry-en: post it or let it expire,2027-01-01,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/37,,,
-Renew,LinkedIn token expires in 15 days,2027-01-01,https://www.linkedin.com/developers/tools/oauth/token-generator,,,
+Renew,LinkedIn token expires in 14 days,2027-01-02,https://www.linkedin.com/developers/tools/oauth/token-generator,,,

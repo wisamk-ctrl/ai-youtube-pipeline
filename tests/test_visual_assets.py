@@ -169,3 +169,15 @@ def test_stock_search_uses_every_provider_with_a_key_in_order(monkeypatch):
     monkeypatch.setenv("PEXELS_API_KEY", "b")
     name, search = va.stock_search({})
     assert name == "pixabay+pexels" and [h["id"] for h in search("x")] == ["pixabay_1", "pexels_9"]
+
+
+def test_an_english_card_names_an_arabic_feed_in_english():
+    """W53-en, 2027-01-01: the Saudi Press Agency's name was in Arabic on an English source card."""
+    from datetime import datetime
+    from pipeline.models import NewsItem
+    from pipeline.post.visual_assets import source_html
+    item = NewsItem(title="CST Issues AI Services Report", url="https://www.spa.gov.sa/en/N1", summary="",
+                    source="وكالة الأنباء السعودية", source_type="rss", published=datetime(2026, 12, 28))
+    en = source_html(item, 1280, 720)
+    assert en.count("Saudi Press Agency") == 2 and "وكالة" not in en
+    assert source_html(item, 1280, 720, lang="ar").count("وكالة الأنباء السعودية") == 2

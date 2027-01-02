@@ -99,7 +99,7 @@ So, why does a story like this matter to a company in our region?
 [Pause]
 [Visual: stock engineer's checks on servers in a data center, open server and tools]
 Because the same thing could happen to any company that makes software: it protects the main system well, and forgets the copy it uses for testing.
-[Visual: title The test copy is the forgotten door]
+[Visual: title Who protects the test copy?]
 It's like someone who puts the best lock on the front door, and leaves the kitchen door open.
 [Visual: stock cybersecurity shield, steel shield deflecting steel balls]
 And if your company uses Gemini, Google says its services are running normally.
@@ -151,7 +151,7 @@ During the Formula 1 race days in Abu Dhabi, attempts reached up to 250,000 a da
 So, what does this mean for someone working at an ordinary company?
 [Pause]
 [Visual: stock confidential document folders in a filing cabinet drawer]
-It means the danger isn't only from outside. The AI tool the company brought in to save time might open files it isn't supposed to see. Salaries, for example, or customer contracts.
+It means being ready isn't only about attacks from outside. It's also about what's inside the company. The AI tool the company brought in to save time might open files it isn't supposed to see. Salaries, for example, or customer contracts.
 [Visual: title Which files can our tools open?]
 So the question is: which files can our tools open today, and who approved it?
 
@@ -205,7 +205,9 @@ An employee with their personal account open on a work computer could have been 
 [Face]
 What comes next is my personal opinion, not news.
 [On-Screen Text: Wissam's take]
-In my opinion, the company that makes the tool is the one that should tell you what it collects about you. It shouldn't take an outside researcher to discover it.
+In my opinion, the company that makes the tool is the one that should tell you what it collects about you.
+[Visual: title The tool's maker should say what it collects]
+It shouldn't take an outside researcher to discover it.
 [Pause]
 [Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
 And I understand the other side. If they explain every detail, the fraudster learns how to get around it. That's true.
@@ -257,13 +259,14 @@ Second point: big promises about AI aren't enough anymore. The DIFC wants a cert
 [Pause]
 [Visual: stock data center security door with access control]
 [On-Screen Text: Who can see your data?]
-And the third point: your data might be seen by someone you never thought of. Through a forgotten test environment, or a tool that opens more files than it should, or software that collects and doesn't tell you.
+And the third point: your data might be seen by someone you never thought of. Through a test environment someone broke into, or a tool that opens more files than it should, or software that collects and doesn't tell you.
 [Face]
 And the date we'll keep watching: April 6, 2027. That's the day the US approval for G42 ends, unless it's renewed.
 [Pause 2s]
 
 [Section: Closing]
-[Face]
+[Visual: title If your AI service stopped tomorrow, do you have a backup?]
 If you found this episode useful, give it a like, subscribe to the channel, and tell us in the comments: if your AI service stopped tomorrow, do you have a backup?
+[Face]
 [Pause]
 Thanks for watching, and take care.

@@ -2710,6 +2710,21 @@ does not see an article's date.
 - **Fix:** `use_light_tree = False` with `sample_clamp_direct = 400`. With the clamp at 8 the metal went flat. It was also faster: 132 s a 1080p frame, not 173 s.
 - **Lesson:** in a scene with many small changing lamps, switch the light tree off from the start. Before calling a flagged frame noise, render it and its
   neighbours again at final quality: these steps stayed, while two glints that blinked in the same clip's 16-sample preview were steady.
+
+## 2027-01-01: every Arabic breaking Short ran long
+- **Measured on the posted files:** seven Arabic Shorts of 14 to 31 December ran 46 to 61 s (54 typical), the English ones about 38. Muse, Instagram's
+  assistant, had noticed two of them. `post.shorts.max_seconds` applies only to clips cut from an episode, never to a breaking Short.
+- **Cause:** the twin translated every English line, and clear Arabic needs more words: 98 spoken words typical, 121 at most, against 78.
+- **Fix (founder):** `breaking.arabic_twin.max_words: 65`. `breaking_ar.shorten` leaves out supporting lines before the translation; what stays is
+  said in full, because clipped Arabic could not be followed by ear (2026-12-11). A twin that is still long gets one more try, then goes to the founder.
+- **Open:** compare the next five on watch time and views with those seven. Longer Arabic Reels had been out-viewing the English ones on Instagram.
+
+## 2027-01-01: blurred shelf edges came back as the fat bars the founder had rejected
+- **What happened:** the first still of `open-model-library` had long shelf edges running away from the lens in the dark behind the block. Out of focus they
+  spread into pale diagonal bars, the look turned down before. Nothing in the scene was a bar: the blur made it.
+- **Fix:** one standing rack across the aisle, facing the lens, with file boxes on it, and a door frame.
+- **Lesson:** judge the background after the blur, not in the model. Long bright edges that run towards or away from the lens turn into bars; use things that
+  face it and break into short, uneven shapes.
 - **2027-01-01, S2 ep 2: a changed line beside old sentences stopped on HeyGen's dead link.** A single-sentence line had
   its copy on the release, but sentences joined into a longer line stayed on HeyGen's link, which lasts a week. Now each
   joined sentence is copied to the release (`tts.keep_sentences`), and one whose link is already dead is voiced again

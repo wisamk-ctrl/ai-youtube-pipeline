@@ -1,0 +1,9 @@
+# How the presenter moves in a face clip (pipeline/video/faces.py motion_notes): chunk id -> HeyGen motion prompt.
+# Both lines have a number ("25 years", "April 6, 2027"), and the avatar cannot count (founder 2026-12-26).
+# 02: the shared intro clip opened a hand on "25 years"; the founder approved a new one (2027-01-02).
+02-face: >-
+  Calm, natural delivery to camera. Both hands stay together at waist height with small, relaxed movements.
+  No raised hand, no open palm to camera, no finger counting, no pointing.
+13-face: >-
+  Calm, natural delivery to camera. Both hands stay together at waist height with small, relaxed movements.
+  No raised hand, no open palm to camera, no finger counting, no pointing.

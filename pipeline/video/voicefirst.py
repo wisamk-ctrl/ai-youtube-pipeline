@@ -588,6 +588,25 @@ def level_gains(measured: list[tuple[float, float] | None], most: float = 8.0, l
     return out
 
 
+def hushed(chunk: str, vf: dict[str, Any], tempo: float) -> str:
+    """The filter that silences one stretch of one chunk, `hush: {id: [from, to]}` in seconds of its own recording
+    (speech.yaml); "" without one. For a laugh or a sound the voice added in a pause (2027-01-02: W53's English goodbye).
+    The length stays, so a face clip still fits its voice."""
+    span = (vf.get("hush") or {}).get(chunk)
+    if not span:
+        return ""
+    return f"volume=0:enable='between(t,{span[0] / tempo:.3f},{span[1] / tempo:.3f})',"
+
+
+def lifted(chunk: str, vf: dict[str, Any]) -> str:
+    """The filter that raises one chunk by its `lift` dB (speech.yaml), its peaks held by a limiter; "" without one.
+    For a line whose average matches its neighbours but whose words fade (2027-01-02: W53's English goodbye; one loud
+    syllable hides it from level_gains, and the peak ceiling would refuse a plain gain). Timing is unchanged, so the
+    lips still fit."""
+    g = float((vf.get("lift") or {}).get(chunk, 0) or 0)
+    return f"volume={g:g}dB,alimiter=limit=0.84:attack=2:release=60:level=disabled," if g else ""
+
+
 def _last_takes(entries: list[dict[str, Any]], out_dir: Path, lead: float, lead_out: float = 0.0) -> dict[str, tuple[float, float]]:
     """Chunk id -> (start, end) in the last render's narration.wav, for the chunks it took from the same audio link.
     The last chunk ends where the closing silence (`lead_out`) starts (2026-12-29: it was left out, and S2 ep 3 stopped
@@ -721,7 +740,7 @@ def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, 
     gains = level_gains([_loudness(p) for p in wavs]) if vf.get("level_chunks", True) else [0.0] * len(wavs)
     if any(gains):
         log.info("Voice chunks levelled: %s", ", ".join(f"{e['id']} {g:+.1f} dB" for e, g in zip(entries, gains) if g))
-    pads = "".join(f"[{n}:a]{f'volume={gains[n]}dB,' if gains[n] else ''}{delay if n == 0 else ''}"
+    pads = "".join(f"[{n}:a]{f'volume={gains[n]}dB,' if gains[n] else ''}{hushed(entries[n]['id'], vf, tempo)}{lifted(entries[n]['id'], vf)}{delay if n == 0 else ''}"
                    f"apad=pad_dur={gap if n < len(wavs) - 1 else lead_out}[a{n}];" for n in range(len(wavs)))
     _run(*[x for p in wavs for x in ("-i", str(p))], "-filter_complex",
          pads + "".join(f"[a{n}]" for n in range(len(wavs))) + f"concat=n={len(wavs)}:v=0:a=1[a]",

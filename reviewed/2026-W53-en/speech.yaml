@@ -9,3 +9,8 @@ tones:
 
 # Founder 2026-12-13: "speed up the narration by 1.2": the English tempo (0.94) x 1.2, pitch kept (voice-first tempo)
 tempo: 1.13
+
+# Founder 2027-01-02: "adjust the slightly quieter voice at the end": the goodbye, in dB
+lift: {15-face: 3}
+# Founder 2027-01-02: "I don't like the giggles": the laugh in the pause before "Thanks for watching"
+hush: {15-face: [0.25, 0.88]}
