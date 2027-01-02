@@ -1,0 +1,283 @@
+{
+ "stage": "final",
+ "week": "2026-W53",
+ "findings": [
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 10.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 18 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 55.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 12 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 137.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 12 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 190.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 240.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 272.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 12 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 292.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 12 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 315.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 30 s: 3 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 352.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 18 s: 3 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 400.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 427.5,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 475.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "One background for about 10 s: 2 shots change only what is written on it.",
+   "fix": "Put a different or moving picture inside this stretch: cards on one plate read as one long card.",
+   "at": 650.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "picture",
+   "severity": "minor",
+   "problem": "Shot 32, a title card, is on screen 3.8 s for 8 words: about 4.2 s is needed to read it.",
+   "fix": "Shorten the card's words or let it hold longer.",
+   "at": 212.7,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  },
+  {
+   "area": "words",
+   "severity": "minor",
+   "problem": "«الافتتاحية» drags: 101 words a minute against the episode's 129 (38 s).",
+   "fix": "Look for long pauses, a slow chunk or a section that says one thing twice; cut there.",
+   "at": 0.0,
+   "kind": "fix now",
+   "gate": false,
+   "where": ""
+  }
+ ],
+ "measures": {
+  "file": {
+   "name": "final_subtitled.mp4",
+   "width": 3840,
+   "height": 2160,
+   "duration": 697.9,
+   "video": true,
+   "audio": true
+  },
+  "sound": {
+   "loudness": {
+    "lufs": -14.1,
+    "lra": 2.7,
+    "true_peak": -1.7
+   },
+   "dead_air": [],
+   "pauses": {
+    "count": 169,
+    "median_s": 0.46,
+    "longest_s": 0.96
+   },
+   "music_bed_db": -12.1
+  },
+  "picture": {
+   "frames": 279,
+   "every_s": 2.5,
+   "same_background_s": 175.0
+  },
+  "words": {
+   "captions_match": 1.0,
+   "heard_match": 0.005,
+   "pace": [
+    {
+     "title": "الافتتاحية",
+     "start": 0.0,
+     "seconds": 38.0,
+     "words": 64,
+     "wpm": 101.0
+    },
+    {
+     "title": "السماح لشركة G42",
+     "start": 38.02,
+     "seconds": 85.4,
+     "words": 191,
+     "wpm": 134.2
+    },
+    {
+     "title": "قواعد مركز دبي المالي",
+     "start": 123.42,
+     "seconds": 89.3,
+     "words": 194,
+     "wpm": 130.4
+    },
+    {
+     "title": "سرقة شيفرة جيميناي",
+     "start": 212.7,
+     "seconds": 80.4,
+     "words": 182,
+     "wpm": 135.9
+    },
+    {
+     "title": "الذكاء الاصطناعي أولاً بالسعودية",
+     "start": 293.07,
+     "seconds": 60.3,
+     "words": 125,
+     "wpm": 124.4
+    },
+    {
+     "title": "الأمن السيبراني بالإمارات",
+     "start": 353.35,
+     "seconds": 52.2,
+     "words": 108,
+     "wpm": 124.2
+    },
+    {
+     "title": "سبيس إكس وكلود",
+     "start": 405.52,
+     "seconds": 64.3,
+     "words": 151,
+     "wpm": 140.9
+    },
+    {
+     "title": "اختبار أنثروبيك",
+     "start": 469.8,
+     "seconds": 53.1,
+     "words": 115,
+     "wpm": 130.0
+    },
+    {
+     "title": "رأي وسام",
+     "start": 522.89,
+     "seconds": 41.3,
+     "words": 89,
+     "wpm": 129.4
+    },
+    {
+     "title": "الرادار",
+     "start": 564.16,
+     "seconds": 57.1,
+     "words": 118,
+     "wpm": 124.1
+    },
+    {
+     "title": "خلاصة الأسبوع",
+     "start": 621.21,
+     "seconds": 51.8,
+     "words": 105,
+     "wpm": 121.6
+    },
+    {
+     "title": "الختام",
+     "start": 673.03,
+     "seconds": 9.9,
+     "words": 21,
+     "wpm": 127.7
+    }
+   ]
+  }
+ },
+ "notes": [
+  "Packaging check: # Packaging check\n\nTitles and thumbnails against the channel's packaging lessons. A warning only: nothing is held back.\n\n## 2026-W53 (Arabic)\n\n- Title: من يتحكّم في أدوات الذكاء الاصطناعي التي تعمل بها؟\n- Thumbnail A words: الأدوات التي تعمل بها: من يتحكّم فيها؟ · image: reviewed/2026-W53/thumbnail.jpg\n- Thumbnail B words: (none) · image: (none)\n\n- **FAIL** `thumbnail_b_image`: no thumbnail_b.jpg/png in reviewed/2026-W53/ or the folder (YouTube's Test & Compare needs a second picture; phase post makes only a text card without a picture behind the words)\n- **CONSIDER** `title_options`: 0 title "
+ ],
+ "ran": true,
+ "gate": {
+  "ok": true,
+  "message": "x10 gate: no clear-cut fault"
+ }
+}

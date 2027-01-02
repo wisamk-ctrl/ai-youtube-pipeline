@@ -724,5 +724,157 @@
       }
     ],
     "stable": true
+  },
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 10,
+      "pacing": 9,
+      "flow": 10,
+      "arabic": 10,
+      "value": 7
+    },
+    "minimum": 7,
+    "verdict": "Strong, clear and well signposted, but the closing \"what if\" segment hands viewers a list of orders, so turn those steps into questions before recording.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story",
+        "quote": "واليوم كمان: سرقة شيفرة من جيميناي، واختبار ما حدا خبّر"
+      },
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts instead of continuing",
+        "quote": "أمريكا سمحت لشركتين بالإمارات يستلموا شرائح متقدّمة، بس لتاريخ محدّد"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "وبواشنطن، قانون الشرائح اللي حكينا عنه الأسبوع الماضي"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "برأيي، أي شركة بتقدر تبلّش من هلّأ بخمس خطوات"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "Segment with no [Pause] across more than 60 words",
+        "quote": "وبعدها طلع موضوع تاني، غير الاختبار"
+      },
+      {
+        "axis": "arabic",
+        "severity": "major",
+        "rule": "Term rendered two different ways in one episode",
+        "quote": "بخمسة وعشرين كانون الأول، مجلس الأمن السيبراني"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "خدوها من الجهات الرسمية ببلدكم"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "اتفقوا كيف بتوصلوا لبعض إذا وقف الواتساب، واطبعوا أرقام التلفونات"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "اعرفوا كم ساعة بتكفّيكم البطارية. وإذا عندكم مولّد، جرّبوه"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "خلّوا عندكم خط تاني، من شركة تانية"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "احتفظوا بنسخة تانية، بعيدة عن الأولى"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "اسألوا الجهة المسؤولة عنكم قبل ما تنقلوها"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "اكتبوا كيف بتدفعوا الرواتب وبتخدموا الزباين ليومين"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Imperative or recommendation outside a quotation",
+        "quote": "وبعدها، جرّبوا البديل ساعة وحدة، بيوم هادي"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "وإذا شركتك شغلها ماشي على موديل واحد، من شركة واحدة"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "لأنه أي شركة بتعمل برامج ممكن يصير معها نفس الإشي"
+      },
+      {
+        "axis": "value",
+        "severity": "minor",
+        "rule": "Regional implication generic, no named sector or buyer",
+        "quote": "موظف فاتح حسابه الشخصي على كمبيوتر الشغل"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "أول خطوة، الناس: اتفقوا كيف",
+        "problem": "The host turns into an adviser giving orders for five steps, which breaks the channel's no-recommendation rule and sounds like a safety bulletin.",
+        "fix": "Rewrite the five steps as questions a company can ask itself: «برأيي، في خمس أسئلة بتقدر أي شركة تسألها. أول سؤال، الناس: كيف بنوصل لبعض إذا وقف الواتساب، وهل أرقام التلفونات مطبوعة على ورق؟ [Pause] تاني سؤال، الكهربا: كم ساعة بتكفّينا البطارية، وإمتى آخر مرة جرّبنا المولّد؟ تالت سؤال، الإنترنت: هل عنّا خط تاني من شركة تانية، ما بيمشي بنفس طريق الأول؟ [Pause] رابع سؤال، البيانات: وين النسخة التانية، وهل القانون بيسمح ننقلها؟ وخامس سؤال، الشغل اليومي: كيف بندفع الرواتب وبنخدم الزباين ليومين بدون كمبيوتر؟ [Pause] وفي شركات بتجرّب البديل ساعة وحدة، بيوم هادي.» Also replace «والأخبار وتعليمات السلامة، خدوها من الجهات الرسمية ببلدكم» with «والأخبار وتعليمات السلامة مصدرها الجهات الرسمية ببلدكم.»"
+      },
+      {
+        "where": "الخبر الأول: أمريكا سمحت لشركتين",
+        "problem": "The listener hears the hook again word for word and feels the episode has not moved on.",
+        "fix": "Replace the numbered line with: «الخبر الأول: مين بيقرّر إذا موافقة جي فورتي تو بتتجدّد، ومين كمان معها عالقائمة.» and keep the rest of the story as is."
+      },
+      {
+        "where": "بس العنوان لحاله بيحكي كتير",
+        "problem": "Over sixty words run with no breath, so the second Anthropic issue blurs into the test story and is lost.",
+        "fix": "Insert [Pause] after «بعتت كمان موقع المستخدم.» and another [Pause] after «يعني هون، نوع الحساب ما فرق.»; likewise in the radar, put [Pause] before «والصين هدّدت ترد.»"
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 9,
+        "flow": 10,
+        "arabic": 10,
+        "value": 8
+      },
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 9,
+        "flow": 10,
+        "arabic": 10,
+        "value": 7
+      }
+    ],
+    "stable": true
   }
 ]

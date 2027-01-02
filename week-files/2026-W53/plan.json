@@ -1,5 +1,5 @@
 {
-  "episode_title_ar": "موافقة رقائق G42 تنتهي في أبريل 2027، وسرقة شيفرة من Gemini",
+  "episode_title_ar": "من يتحكّم في أدوات الذكاء الاصطناعي التي تعمل بها؟",
   "cold_open_hook_en": "One date sits in a US government rulebook: 6 April 2027. That day, the authorization that lets G42 and Core42 in the UAE receive advanced American AI chips expires automatically, unless Washington gives notice otherwise. So the question for managers in the region this week is less which model is smartest, and more who controls your access and who you can trust with your data. Also coming: new AI rules in Dubai's DIFC, and Google's confirmation that an attacker copied code from two Gemini models.",
   "segments": [
     {
@@ -169,5 +169,31 @@
     "46701037f5",
     "ec94e7312a"
   ],
-  "thumbnail_text_ar": "موافقة تنتهي 6 أبريل"
+  "thumbnail_text_ar": "الأدوات التي تعمل بها: من يتحكّم فيها؟",
+  "release_at": "2027-01-03T14:00:00Z",
+  "hashtags": [
+    "#الذكاء_الاصطناعي",
+    "#رقائق_الذكاء_الاصطناعي",
+    "#الخليج",
+    "#ذكاء_اصطناعي",
+    "#جيميناي",
+    "#كلود",
+    "#السعودية",
+    "#الامارات",
+    "#تكنولوجيا",
+    "#تقنية"
+  ],
+  "hashtag_limit": 10,
+  "linkedin_post_ar": "موافقة أمريكا على تسليم شركة G42 الإماراتية رقائق الذكاء الاصطناعي المتقدمة تنتهي تلقائياً في 6 أبريل 2027، ما لم تجدّدها واشنطن.\n\nحلقة هذا الأسبوع من «أسبوع الذكاء الاصطناعي»: ماذا يعني هذا التاريخ لمن يعتمد على خدمات سحابية في منطقتنا، وقواعد الذكاء الاصطناعي الجديدة في مركز دبي المالي العالمي، وسرقة شيفرة نموذجين من Gemini، وسياسة «الذكاء الاصطناعي أولاً» في السعودية، واختبار أجرته أنثروبيك داخل تطبيق Claude دون إبلاغ المستخدمين.\n\nالسؤال الذي يجمع الحلقة: من يتحكّم في الأدوات التي تعمل بها، ومن يرى بياناتك؟\n\nالحلقة على يوتيوب: {url}\n\nيقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.\n\n#الذكاء_الاصطناعي #رقائق_الذكاء_الاصطناعي #الخليج",
+  "hashtags_en": [
+    "#AI",
+    "#AIChips",
+    "#Gulf",
+    "#G42",
+    "#Gemini",
+    "#Claude",
+    "#Anthropic",
+    "#AINews",
+    "#DIFC"
+  ]
 }

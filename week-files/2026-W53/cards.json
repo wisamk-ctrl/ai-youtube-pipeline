@@ -15,7 +15,7 @@
   },
   {
     "kind": "topic",
-    "text": "موافقة الشرائح",
+    "text": "السماح لشركة G42",
     "at": 33.42,
     "seconds": 84.60000000000001,
     "png": "topic_01.png"
@@ -52,77 +52,77 @@
     "kind": "topic",
     "text": "الأمن السيبراني بالإمارات",
     "at": 348.75,
-    "seconds": 48.80999999999996,
+    "seconds": 51.36999999999996,
     "png": "topic_05.png"
   },
   {
     "kind": "topic",
     "text": "سبيس إكس وكلود",
-    "at": 398.36,
+    "at": 400.92,
     "seconds": 63.48000000000003,
     "png": "topic_06.png"
   },
   {
     "kind": "topic",
     "text": "اختبار أنثروبيك",
-    "at": 462.64,
-    "seconds": 52.290000000000035,
+    "at": 465.2,
+    "seconds": 52.28999999999998,
     "png": "topic_07.png"
   },
   {
     "kind": "topic",
     "text": "رأي وسام",
-    "at": 515.73,
+    "at": 518.29,
     "seconds": 40.469999999999985,
     "png": "topic_08.png"
   },
   {
     "kind": "onscreen",
     "text": "رأي وسام",
-    "at": 518.49,
+    "at": 521.05,
     "seconds": 6.0,
     "png": "card_03_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "الرادار",
-    "at": 557.0,
-    "seconds": 56.24999999999996,
+    "at": 559.56,
+    "seconds": 56.25000000000007,
     "png": "topic_09.png"
   },
   {
     "kind": "topic",
     "text": "خلاصة الأسبوع",
-    "at": 614.05,
-    "seconds": 50.300000000000026,
+    "at": 616.61,
+    "seconds": 51.01999999999994,
     "png": "topic_10.png"
   },
   {
     "kind": "onscreen",
     "text": "مين بيتحكّم فيها؟",
-    "at": 621.02,
+    "at": 623.58,
     "seconds": 6.0,
     "png": "card_05_onscreen.png"
   },
   {
     "kind": "onscreen",
     "text": "شو الإثبات؟",
-    "at": 631.62,
+    "at": 634.18,
     "seconds": 6.0,
     "png": "card_06_onscreen.png"
   },
   {
     "kind": "onscreen",
     "text": "مين شايف بياناتك؟",
-    "at": 643.66,
+    "at": 646.22,
     "seconds": 6.0,
     "png": "card_07_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "الختام",
-    "at": 665.15,
-    "seconds": 9.116000000000053,
+    "at": 668.43,
+    "seconds": 9.122000000000025,
     "png": "topic_11.png"
   }
 ]

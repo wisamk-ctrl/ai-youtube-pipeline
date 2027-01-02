@@ -1421,8 +1421,8 @@
   text_sha: 9283885212adc060
   voice_sig: elevenlabs:32e43972178b
 04-voice:
-  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-04-voice-5e43e133.mp3
-  duration: 178.64
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-04-voice-9b5a7523.mp3
+  duration: 182.96
   words:
   - word: صار
     start: 0.0
@@ -2306,287 +2306,314 @@
   - word: جاهزيتها.
     start: 133.64
     end: 134.52
-  - word: مجلس
+  - word: بخمس
     start: 134.56
     end: 134.88
-  - word: الأمن
-    start: 134.96
-    end: 135.2
-  - word: السيبراني
-    start: 135.28
-    end: 135.92
-  - word: طلب
-    start: 136.0
-    end: 136.24
-  - word: من
-    start: 136.32
+  - word: وعشرين
+    start: 135.0
+    end: 135.36
+  - word: كانون
+    start: 135.44
+    end: 135.76
+  - word: الأول،
+    start: 135.88
     end: 136.4
-  - word: قطاعات
-    start: 136.48
-    end: 136.88
-  - word: الطاقة
-    start: 136.96
-    end: 137.68
-  - word: والمال
-    start: 137.72
+  - word: مجلس
+    start: 136.6
+    end: 136.8
+  - word: الأمن
+    start: 136.88
+    end: 137.04
+  - word: السيبراني
+    start: 137.12
+    end: 137.84
+  - word: طلب
+    start: 138.0
+    end: 138.16
+  - word: من
+    start: 138.24
     end: 138.32
-  - word: والصحة
-    start: 138.4
-    end: 139.04
-  - word: والنقل
-    start: 139.12
-    end: 139.68
-  - word: ترفع
-    start: 139.76
+  - word: قطاعات
+    start: 138.48
+    end: 138.8
+  - word: الطاقة
+    start: 138.88
+    end: 139.52
+  - word: والمال
+    start: 139.56
     end: 140.16
+  - word: والصحة
+    start: 140.28
+    end: 140.8
+  - word: والنقل
+    start: 140.92
+    end: 141.36
+  - word: ترفع
+    start: 141.44
+    end: 141.84
   - word: درجة
-    start: 140.32
-    end: 140.48
+    start: 142.04
+    end: 142.24
   - word: التأهّب.
-    start: 140.56
-    end: 141.28
+    start: 142.32
+    end: 143.04
   - word: وطلب
-    start: 141.4
-    end: 141.72
-  - word: من
-    start: 141.8
-    end: 141.88
-  - word: الكل،
-    start: 141.96
-    end: 142.56
-  - word: حكومة
-    start: 142.6
-    end: 143.08
-  - word: وشركات،
     start: 143.16
-    end: 143.96
-  - word: يبلّغوا
-    start: 144.04
-    end: 144.48
-  - word: عن
-    start: 144.52
-    end: 144.68
-  - word: أي
-    start: 144.76
-    end: 144.92
-  - word: هجوم
-    start: 145.0
-    end: 145.48
-  - word: أو
-    start: 145.56
-    end: 145.68
-  - word: محاولة
-    start: 145.72
-    end: 146.36
-  - word: بدون
-    start: 146.44
-    end: 146.68
-  - word: تأخير.
-    start: 146.76
-    end: 147.64
-  - word: وبأيام
-    start: 147.76
-    end: 148.32
-  - word: سباق
-    start: 148.44
-    end: 148.64
-  - word: الفورمولا
-    start: 148.72
-    end: 149.2
-  - word: بأبوظبي،
-    start: 149.28
-    end: 150.107
-  - word: وصلت
-    start: 150.213
-    end: 150.4
-  - word: المحاولات
-    start: 150.44
-    end: 151.12
-  - word: لميتين
-    start: 151.2
-    end: 151.68
-  - word: وخمسين
-    start: 151.76
-    end: 152.4
-  - word: ألف
-    start: 152.48
-    end: 152.72
-  - word: باليوم،
-    start: 152.8
-    end: 153.44
-  - word: بحسب
-    start: 153.52
-    end: 153.76
-  - word: ذا
-    start: 153.8
-    end: 153.84
-  - word: ناشونال.
-    start: 153.92
-    end: 154.72
-  - word: هدول
-    start: 154.76
-    end: 155.08
-  - word: محاولات،
-    start: 155.24
-    end: 156.04
-  - word: يعني
-    start: 156.12
-    end: 156.28
-  - word: حدا
-    start: 156.36
-    end: 156.6
-  - word: عم
-    start: 156.68
-    end: 156.76
-  - word: يدقّ
-    start: 156.88
-    end: 157.053
-  - word: عالباب،
-    start: 157.08
-    end: 157.72
-  - word: مش
-    start: 157.84
-    end: 157.96
-  - word: حدا
-    start: 158.04
-    end: 158.2
-  - word: دخل.
-    start: 158.4
-    end: 158.84
-  - word: طيب،
-    start: 158.96
-    end: 159.52
-  - word: شو
-    start: 159.6
-    end: 159.68
-  - word: يعني
-    start: 159.76
-    end: 159.92
-  - word: لواحد
-    start: 160.0
-    end: 160.4
-  - word: بيشتغل
-    start: 160.48
-    end: 160.88
-  - word: بشركة
-    start: 161.04
-    end: 161.28
-  - word: عادية؟
-    start: 161.36
-    end: 162.0
-  - word: إنه
-    start: 162.12
-    end: 162.28
-  - word: الخطر
-    start: 162.36
-    end: 162.84
-  - word: مش
-    start: 162.92
-    end: 163.16
-  - word: بس
-    start: 163.28
-    end: 163.4
+    end: 143.48
   - word: من
-    start: 163.48
-    end: 163.56
-  - word: برّا.
-    start: 163.64
-    end: 164.2
-  - word: أداة
-    start: 164.24
-    end: 164.56
-  - word: الذكاء
-    start: 164.6
-    end: 164.96
-  - word: الاصطناعي
-    start: 165.0
-    end: 165.68
-  - word: اللي
-    start: 165.76
-    end: 165.92
-  - word: الشركة
-    start: 165.96
-    end: 166.32
-  - word: جابتها
-    start: 166.48
-    end: 166.8
-  - word: عشان
-    start: 166.88
-    end: 167.12
-  - word: توفّر
-    start: 167.2
-    end: 167.6
-  - word: وقت،
-    start: 167.72
-    end: 168.08
-  - word: ممكن
-    start: 168.16
-    end: 168.4
-  - word: تفتح
-    start: 168.48
-    end: 168.8
-  - word: ملفات
-    start: 168.96
-    end: 169.44
-  - word: ما
-    start: 169.52
-    end: 169.6
-  - word: المفروض
-    start: 169.72
-    end: 170.08
-  - word: تشوفها.
-    start: 170.16
-    end: 170.8
-  - word: زي
-    start: 170.92
-    end: 171.16
-  - word: الرواتب
-    start: 171.2
-    end: 171.72
-  - word: مثلا،
-    start: 171.8
-    end: 172.28
-  - word: أو
-    start: 172.32
-    end: 172.52
-  - word: عقود
-    start: 172.6
-    end: 172.92
-  - word: الزباين.
-    start: 173.0
-    end: 173.8
-  - word: 'فالسؤال:'
-    start: 173.92
-    end: 174.88
+    start: 143.56
+    end: 143.64
+  - word: الكل،
+    start: 143.72
+    end: 144.32
+  - word: حكومة
+    start: 144.36
+    end: 144.84
+  - word: وشركات،
+    start: 144.92
+    end: 145.72
+  - word: يبلّغوا
+    start: 145.8
+    end: 146.24
+  - word: عن
+    start: 146.28
+    end: 146.44
   - word: أي
-    start: 174.92
-    end: 175.04
+    start: 146.52
+    end: 146.68
+  - word: هجوم
+    start: 146.76
+    end: 147.24
+  - word: أو
+    start: 147.32
+    end: 147.44
+  - word: محاولة
+    start: 147.48
+    end: 148.12
+  - word: بدون
+    start: 148.2
+    end: 148.44
+  - word: تأخير.
+    start: 148.52
+    end: 149.4
+  - word: وبأيام
+    start: 149.52
+    end: 150.08
+  - word: سباق
+    start: 150.2
+    end: 150.4
+  - word: الفورمولا
+    start: 150.48
+    end: 150.96
+  - word: بأبوظبي،
+    start: 151.04
+    end: 151.867
+  - word: وصلت
+    start: 151.973
+    end: 152.16
+  - word: المحاولات
+    start: 152.2
+    end: 152.88
+  - word: لميتين
+    start: 152.96
+    end: 153.44
+  - word: وخمسين
+    start: 153.52
+    end: 154.16
+  - word: ألف
+    start: 154.24
+    end: 154.48
+  - word: باليوم،
+    start: 154.56
+    end: 155.2
+  - word: بحسب
+    start: 155.28
+    end: 155.52
+  - word: ذا
+    start: 155.56
+    end: 155.6
+  - word: ناشونال.
+    start: 155.68
+    end: 156.48
+  - word: هدول
+    start: 156.52
+    end: 156.84
+  - word: محاولات،
+    start: 157.0
+    end: 157.8
+  - word: يعني
+    start: 157.88
+    end: 158.04
+  - word: حدا
+    start: 158.12
+    end: 158.36
+  - word: عم
+    start: 158.44
+    end: 158.52
+  - word: يدقّ
+    start: 158.64
+    end: 158.813
+  - word: عالباب،
+    start: 158.84
+    end: 159.48
+  - word: مش
+    start: 159.6
+    end: 159.72
+  - word: حدا
+    start: 159.8
+    end: 159.96
+  - word: دخل.
+    start: 160.16
+    end: 160.6
+  - word: طيب،
+    start: 160.72
+    end: 161.28
+  - word: شو
+    start: 161.36
+    end: 161.44
+  - word: يعني
+    start: 161.52
+    end: 161.68
+  - word: لواحد
+    start: 161.76
+    end: 162.16
+  - word: بيشتغل
+    start: 162.24
+    end: 162.64
+  - word: بشركة
+    start: 162.8
+    end: 163.04
+  - word: عادية؟
+    start: 163.12
+    end: 163.76
+  - word: إنه
+    start: 163.88
+    end: 164.04
+  - word: الجاهزية
+    start: 164.08
+    end: 164.76
+  - word: مش
+    start: 164.84
+    end: 165.0
+  - word: بس
+    start: 165.12
+    end: 165.24
+  - word: للهجمات
+    start: 165.28
+    end: 165.8
+  - word: من
+    start: 165.88
+    end: 165.96
+  - word: برّا،
+    start: 166.04
+    end: 166.6
+  - word: كمان
+    start: 166.68
+    end: 167.08
+  - word: للي
+    start: 167.16
+    end: 167.4
+  - word: جُوّا
+    start: 167.48
+    end: 167.693
+  - word: الشركة.
+    start: 167.72
+    end: 168.52
+  - word: أداة
+    start: 168.56
+    end: 168.88
+  - word: الذكاء
+    start: 168.92
+    end: 169.28
+  - word: الاصطناعي
+    start: 169.32
+    end: 170.0
+  - word: اللي
+    start: 170.08
+    end: 170.24
+  - word: الشركة
+    start: 170.28
+    end: 170.64
+  - word: جابتها
+    start: 170.8
+    end: 171.12
+  - word: عشان
+    start: 171.2
+    end: 171.44
+  - word: توفّر
+    start: 171.52
+    end: 171.92
+  - word: وقت،
+    start: 172.04
+    end: 172.4
+  - word: ممكن
+    start: 172.48
+    end: 172.72
+  - word: تفتح
+    start: 172.8
+    end: 173.12
   - word: ملفات
-    start: 175.2
-    end: 175.6
-  - word: بتقدر
-    start: 175.72
-    end: 176.08
-  - word: أدواتنا
-    start: 176.28
-    end: 176.56
-  - word: تفتحها
-    start: 176.68
-    end: 177.04
-  - word: اليوم،
-    start: 177.16
-    end: 177.68
-  - word: ومين
-    start: 177.76
-    end: 178.0
-  - word: وافق؟
+    start: 173.28
+    end: 173.76
+  - word: ما
+    start: 173.84
+    end: 173.92
+  - word: المفروض
+    start: 174.04
+    end: 174.4
+  - word: تشوفها.
+    start: 174.48
+    end: 175.12
+  - word: زي
+    start: 175.24
+    end: 175.48
+  - word: الرواتب
+    start: 175.52
+    end: 176.04
+  - word: مثلا،
+    start: 176.12
+    end: 176.6
+  - word: أو
+    start: 176.64
+    end: 176.84
+  - word: عقود
+    start: 176.92
+    end: 177.24
+  - word: الزباين.
+    start: 177.32
+    end: 178.12
+  - word: 'فالسؤال:'
     start: 178.24
-    end: 178.64
-  text_sha: 55b5178b9ba8ab97
+    end: 179.2
+  - word: أي
+    start: 179.24
+    end: 179.36
+  - word: ملفات
+    start: 179.52
+    end: 179.92
+  - word: بتقدر
+    start: 180.04
+    end: 180.4
+  - word: أدواتنا
+    start: 180.6
+    end: 180.88
+  - word: تفتحها
+    start: 181.0
+    end: 181.36
+  - word: اليوم،
+    start: 181.48
+    end: 182.0
+  - word: ومين
+    start: 182.08
+    end: 182.32
+  - word: وافق؟
+    start: 182.56
+    end: 182.96
+  text_sha: 08243631cd90cc52
   voice_sig: elevenlabs:32e43972178b
 05-voice:
-  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-05-voice-808dc4bf.mp3
-  duration: 117.32
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-05-voice-601ead58.mp3
+  duration: 150.12
   words:
   - word: '...'
     start: 0.027
@@ -3359,7 +3386,202 @@
   - word: بيفرق.
     start: 116.76
     end: 117.4
-  text_sha: 520354c5d8ba8e1b
+  - word: وبعدها
+    start: 117.44
+    end: 118.08
+  - word: طلع
+    start: 118.2
+    end: 118.32
+  - word: موضوع
+    start: 118.4
+    end: 118.8
+  - word: تاني،
+    start: 118.84
+    end: 119.32
+  - word: غير
+    start: 119.36
+    end: 119.52
+  - word: الاختبار.
+    start: 119.56
+    end: 120.64
+  - word: Anthropic
+    start: 120.68
+    end: 121.32
+  - word: اعترفت
+    start: 121.4
+    end: 121.96
+  - word: إنها
+    start: 122.04
+    end: 122.2
+  - word: كانت
+    start: 122.28
+    end: 122.6
+  - word: تبعت،
+    start: 122.72
+    end: 123.16
+  - word: بالغلط،
+    start: 123.24
+    end: 123.8
+  - word: عناوين
+    start: 123.88
+    end: 124.28
+  - word: محادثات
+    start: 124.36
+    end: 125.0
+  - word: لشركة
+    start: 125.08
+    end: 125.64
+  - word: برّا
+    start: 125.72
+    end: 126.04
+  - word: بتساعدها
+    start: 126.12
+    end: 126.68
+  - word: تكشف
+    start: 126.76
+    end: 127.0
+  - word: الاحتيال.
+    start: 127.08
+    end: 127.8
+  - word: وبحالات
+    start: 127.84
+    end: 128.4
+  - word: قليلة،
+    start: 128.48
+    end: 129.12
+  - word: بعتت
+    start: 129.16
+    end: 129.52
+  - word: كمان
+    start: 129.6
+    end: 129.92
+  - word: موقع
+    start: 130.0
+    end: 130.32
+  - word: المستخدم.
+    start: 130.44
+    end: 131.36
+  - word: وهاد
+    start: 131.48
+    end: 131.8
+  - word: ضلّ
+    start: 131.88
+    end: 132.12
+  - word: أكتر
+    start: 132.2
+    end: 132.52
+  - word: من
+    start: 132.6
+    end: 132.68
+  - word: سنتين،
+    start: 132.76
+    end: 133.32
+  - word: وعلى
+    start: 133.44
+    end: 133.72
+  - word: كل
+    start: 133.84
+    end: 133.96
+  - word: أنواع
+    start: 134.04
+    end: 134.36
+  - word: الاشتراكات.
+    start: 134.4
+    end: 135.32
+  - word: يعني
+    start: 135.44
+    end: 135.76
+  - word: هون،
+    start: 135.84
+    end: 136.4
+  - word: نوع
+    start: 136.44
+    end: 136.64
+  - word: الحساب
+    start: 136.72
+    end: 137.2
+  - word: ما
+    start: 137.28
+    end: 137.36
+  - word: فرق.
+    start: 137.44
+    end: 138.0
+  - word: الشركة
+    start: 138.12
+    end: 138.52
+  - word: بتقول
+    start: 138.6
+    end: 139.16
+  - word: إنه
+    start: 139.2
+    end: 139.32
+  - word: المحادثات
+    start: 139.36
+    end: 140.12
+  - word: نفسها
+    start: 140.28
+    end: 140.6
+  - word: ما
+    start: 140.68
+    end: 140.76
+  - word: انبعتت،
+    start: 140.88
+    end: 141.48
+  - word: وإنها
+    start: 141.52
+    end: 141.8
+  - word: عم
+    start: 141.88
+    end: 141.96
+  - word: تشتغل
+    start: 142.08
+    end: 142.44
+  - word: على
+    start: 142.52
+    end: 142.68
+  - word: محي
+    start: 142.76
+    end: 143.0
+  - word: اللي
+    start: 143.04
+    end: 143.16
+  - word: انبعت.
+    start: 143.28
+    end: 143.96
+  - word: بس
+    start: 144.08
+    end: 144.24
+  - word: العنوان
+    start: 144.32
+    end: 144.72
+  - word: لحاله
+    start: 144.8
+    end: 145.36
+  - word: بيحكي
+    start: 145.44
+    end: 145.76
+  - word: كتير.
+    start: 145.88
+    end: 146.4
+  - word: تخيّلوا
+    start: 146.52
+    end: 147.0
+  - word: عنوان
+    start: 147.08
+    end: 147.4
+  - word: 'زي:'
+    start: 147.48
+    end: 148.04
+  - word: «استقالة
+    start: 148.147
+    end: 148.76
+  - word: مدير
+    start: 148.84
+    end: 149.16
+  - word: المبيعات».
+    start: 149.28
+    end: 150.2
+  text_sha: eec090eb11b87840
   voice_sig: elevenlabs:32e43972178b
 06-face:
   audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-06-face-575f784b.mp3
@@ -3591,8 +3813,8 @@
   video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/face-eb96512f0005aa2b64da.mp4
   video_at: '2027-01-01T18:44:16Z'
 09-voice:
-  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-09-voice-20d5e3b6.mp3
-  duration: 65.16
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-09-voice-b2e84994.mp3
+  duration: 157.48
   words:
   - word: وعشان
     start: 0.0
@@ -3993,7 +4215,586 @@
   - word: رسمي.
     start: 64.68
     end: 65.24
-  text_sha: 9af17681a4861c5e
+  - word: '...'
+    start: 65.307
+    end: 65.333
+  - word: بأول
+    start: 65.48
+    end: 65.8
+  - word: خبر
+    start: 65.88
+    end: 66.2
+  - word: 'سألنا:'
+    start: 66.36
+    end: 66.92
+  - word: إذا
+    start: 66.96
+    end: 67.08
+  - word: وقفت
+    start: 67.28
+    end: 67.56
+  - word: الخدمة،
+    start: 67.6
+    end: 68.2
+  - word: شو
+    start: 68.28
+    end: 68.36
+  - word: بنعمل
+    start: 68.44
+    end: 68.76
+  - word: بكرا
+    start: 68.84
+    end: 69.0
+  - word: الصبح؟
+    start: 69.08
+    end: 69.8
+  - word: خلّينا
+    start: 69.92
+    end: 70.32
+  - word: نجاوب.
+    start: 70.4
+    end: 71.04
+  - word: وهاد
+    start: 71.16
+    end: 71.64
+  - word: مش
+    start: 71.72
+    end: 71.88
+  - word: خبر،
+    start: 72.08
+    end: 72.44
+  - word: ومش
+    start: 72.56
+    end: 72.72
+  - word: توقّع.
+    start: 72.76
+    end: 73.4
+  - word: هو
+    start: 73.52
+    end: 73.76
+  - word: بس
+    start: 73.88
+    end: 74.0
+  - word: 'سؤال:'
+    start: 74.24
+    end: 74.8
+  - word: شو
+    start: 74.92
+    end: 75.04
+  - word: لو؟
+    start: 75.2
+    end: 75.76
+  - word: والأخبار
+    start: 75.88
+    end: 76.52
+  - word: وتعليمات
+    start: 76.6
+    end: 77.08
+  - word: السلامة،
+    start: 77.16
+    end: 77.84
+  - word: خدوها
+    start: 77.88
+    end: 78.28
+  - word: من
+    start: 78.32
+    end: 78.36
+  - word: الجهات
+    start: 78.44
+    end: 78.84
+  - word: الرسمية
+    start: 78.92
+    end: 79.48
+  - word: ببلدكم.
+    start: 79.56
+    end: 80.36
+  - word: شو
+    start: 80.4
+    end: 80.56
+  - word: لو
+    start: 80.64
+    end: 80.72
+  - word: انقطعت
+    start: 80.8
+    end: 81.2
+  - word: الكهربا
+    start: 81.28
+    end: 81.76
+  - word: كم
+    start: 81.88
+    end: 82.0
+  - word: يوم؟
+    start: 82.12
+    end: 82.48
+  - word: أو
+    start: 82.6
+    end: 82.72
+  - word: الإنترنت؟
+    start: 82.76
+    end: 83.72
+  - word: أو
+    start: 83.84
+    end: 84.0
+  - word: وقف
+    start: 84.16
+    end: 84.32
+  - word: الكلاود،
+    start: 84.4
+    end: 85.04
+  - word: يعني
+    start: 85.12
+    end: 85.28
+  - word: الكمبيوترات
+    start: 85.36
+    end: 85.92
+  - word: البعيدة
+    start: 86.0
+    end: 86.56
+  - word: اللي
+    start: 86.64
+    end: 86.8
+  - word: شغلكم
+    start: 86.88
+    end: 87.24
+  - word: محفوظ
+    start: 87.28
+    end: 87.64
+  - word: عليها؟
+    start: 87.68
+    end: 88.4
+  - word: بأيلول
+    start: 88.44
+    end: 88.92
+  - word: الماضي،
+    start: 89.0
+    end: 89.68
+  - word: AWS،
+    start: 89.72
+    end: 90.72
+  - word: شركة
+    start: 90.76
+    end: 91.08
+  - word: الكلاود
+    start: 91.16
+    end: 91.56
+  - word: تبعت
+    start: 91.64
+    end: 91.88
+  - word: Amazon،
+    start: 91.96
+    end: 92.52
+  - word: قالت
+    start: 92.6
+    end: 92.88
+  - word: إنها
+    start: 92.92
+    end: 93.16
+  - word: ما
+    start: 93.24
+    end: 93.32
+  - word: بتقدر
+    start: 93.4
+    end: 93.8
+  - word: ترجّع
+    start: 93.92
+    end: 94.2
+  - word: بيانات
+    start: 94.28
+    end: 94.84
+  - word: كانت
+    start: 94.88
+    end: 95.16
+  - word: محفوظة
+    start: 95.24
+    end: 95.8
+  - word: بس
+    start: 95.92
+    end: 96.04
+  - word: بالبحرين،
+    start: 96.12
+    end: 96.8
+  - word: أو
+    start: 96.84
+    end: 97.0
+  - word: بس
+    start: 97.12
+    end: 97.24
+  - word: بموقع
+    start: 97.32
+    end: 97.72
+  - word: واحد
+    start: 97.8
+    end: 98.12
+  - word: إلها
+    start: 98.2
+    end: 98.44
+  - word: بالإمارات.
+    start: 98.52
+    end: 99.32
+  - word: يعني
+    start: 99.36
+    end: 99.6
+  - word: اللي
+    start: 99.64
+    end: 99.76
+  - word: ما
+    start: 99.84
+    end: 99.92
+  - word: كان
+    start: 100.0
+    end: 100.16
+  - word: عنده
+    start: 100.24
+    end: 100.4
+  - word: نسخة
+    start: 100.52
+    end: 100.72
+  - word: بمكان
+    start: 100.8
+    end: 101.2
+  - word: تاني،
+    start: 101.28
+    end: 101.947
+  - word: حتى
+    start: 102.053
+    end: 102.24
+  - word: Amazon
+    start: 102.32
+    end: 102.8
+  - word: ما
+    start: 102.88
+    end: 103.04
+  - word: بتقدر
+    start: 103.12
+    end: 103.44
+  - word: ترجّعله
+    start: 103.56
+    end: 103.92
+  - word: بياناته.
+    start: 104.08
+    end: 104.8
+  - word: برأيي،
+    start: 104.84
+    end: 105.56
+  - word: أي
+    start: 105.6
+    end: 105.72
+  - word: شركة
+    start: 105.88
+    end: 106.28
+  - word: بتقدر
+    start: 106.36
+    end: 106.68
+  - word: تبلّش
+    start: 106.72
+    end: 107.08
+  - word: من
+    start: 107.16
+    end: 107.24
+  - word: هلّأ
+    start: 107.36
+    end: 107.64
+  - word: بخمس
+    start: 107.72
+    end: 108.12
+  - word: خطوات.
+    start: 108.2
+    end: 109.0
+  - word: أول
+    start: 109.12
+    end: 109.44
+  - word: خطوة،
+    start: 109.56
+    end: 110.08
+  - word: 'الناس:'
+    start: 110.16
+    end: 110.88
+  - word: اتفقوا
+    start: 111.08
+    end: 111.52
+  - word: كيف
+    start: 111.64
+    end: 111.76
+  - word: بتوصلوا
+    start: 111.8
+    end: 112.213
+  - word: لبعض
+    start: 112.267
+    end: 112.64
+  - word: إذا
+    start: 112.72
+    end: 112.88
+  - word: وقف
+    start: 113.04
+    end: 113.2
+  - word: الواتساب،
+    start: 113.24
+    end: 113.92
+  - word: واطبعوا
+    start: 114.0
+    end: 114.36
+  - word: أرقام
+    start: 114.4
+    end: 114.72
+  - word: التلفونات
+    start: 114.84
+    end: 115.44
+  - word: على
+    start: 115.52
+    end: 115.68
+  - word: ورق.
+    start: 115.76
+    end: 116.32
+  - word: تاني
+    start: 116.44
+    end: 116.68
+  - word: خطوة،
+    start: 116.76
+    end: 117.36
+  - word: 'الكهربا:'
+    start: 117.4
+    end: 118.173
+  - word: اعرفوا
+    start: 118.227
+    end: 118.6
+  - word: كم
+    start: 118.72
+    end: 118.84
+  - word: ساعة
+    start: 118.92
+    end: 119.16
+  - word: بتكفّيكم
+    start: 119.24
+    end: 119.8
+  - word: البطارية.
+    start: 119.88
+    end: 120.76
+  - word: وإذا
+    start: 120.8
+    end: 121.04
+  - word: عندكم
+    start: 121.08
+    end: 121.44
+  - word: مولّد،
+    start: 121.6
+    end: 122.24
+  - word: جرّبوه
+    start: 122.32
+    end: 122.693
+  - word: من
+    start: 122.747
+    end: 122.8
+  - word: هلّأ.
+    start: 122.92
+    end: 123.36
+  - word: تالت
+    start: 123.48
+    end: 123.8
+  - word: خطوة،
+    start: 123.92
+    end: 124.44
+  - word: 'الإنترنت:'
+    start: 124.52
+    end: 125.4
+  - word: خلّوا
+    start: 125.48
+    end: 125.68
+  - word: عندكم
+    start: 125.72
+    end: 126.12
+  - word: خط
+    start: 126.24
+    end: 126.36
+  - word: تاني،
+    start: 126.44
+    end: 126.92
+  - word: من
+    start: 127.0
+    end: 127.08
+  - word: شركة
+    start: 127.28
+    end: 127.48
+  - word: تانية،
+    start: 127.52
+    end: 127.96
+  - word: وما
+    start: 128.08
+    end: 128.28
+  - word: بيمشي
+    start: 128.36
+    end: 128.68
+  - word: بنفس
+    start: 128.8
+    end: 129.0
+  - word: طريق
+    start: 129.08
+    end: 129.32
+  - word: الأول.
+    start: 129.44
+    end: 130.12
+  - word: رابع
+    start: 130.24
+    end: 130.56
+  - word: خطوة،
+    start: 130.64
+    end: 131.2
+  - word: 'البيانات:'
+    start: 131.28
+    end: 132.08
+  - word: احتفظوا
+    start: 132.16
+    end: 132.56
+  - word: بنسخة
+    start: 132.68
+    end: 133.04
+  - word: تانية،
+    start: 133.12
+    end: 133.6
+  - word: بعيدة
+    start: 133.68
+    end: 134.0
+  - word: عن
+    start: 134.08
+    end: 134.16
+  - word: الأولى.
+    start: 134.24
+    end: 134.8
+  - word: وإذا
+    start: 134.84
+    end: 135.08
+  - word: في
+    start: 135.16
+    end: 135.24
+  - word: قانون
+    start: 135.32
+    end: 135.64
+  - word: بيحدّد
+    start: 135.72
+    end: 136.24
+  - word: وين
+    start: 136.28
+    end: 136.44
+  - word: بتنحفظ،
+    start: 136.52
+    end: 137.32
+  - word: اسألوا
+    start: 137.44
+    end: 137.72
+  - word: الجهة
+    start: 137.76
+    end: 137.987
+  - word: المسؤولة
+    start: 138.013
+    end: 138.44
+  - word: عنكم
+    start: 138.52
+    end: 139.0
+  - word: قبل
+    start: 139.08
+    end: 139.24
+  - word: ما
+    start: 139.32
+    end: 139.4
+  - word: تنقلوها.
+    start: 139.48
+    end: 140.28
+  - word: وخامس
+    start: 140.32
+    end: 140.72
+  - word: خطوة،
+    start: 140.8
+    end: 141.413
+  - word: الشغل
+    start: 141.467
+    end: 141.76
+  - word: 'اليومي:'
+    start: 141.84
+    end: 142.427
+  - word: اكتبوا
+    start: 142.453
+    end: 142.8
+  - word: كيف
+    start: 142.88
+    end: 143.04
+  - word: بتدفعوا
+    start: 143.12
+    end: 143.52
+  - word: الرواتب
+    start: 143.56
+    end: 144.2
+  - word: وبتخدموا
+    start: 144.24
+    end: 144.72
+  - word: الزباين
+    start: 144.8
+    end: 145.28
+  - word: ليومين،
+    start: 145.36
+    end: 146.12
+  - word: بدون
+    start: 146.16
+    end: 146.4
+  - word: كمبيوتر.
+    start: 146.48
+    end: 147.36
+  - word: وبعدها،
+    start: 147.4
+    end: 148.24
+  - word: جرّبوا
+    start: 148.28
+    end: 148.573
+  - word: البديل
+    start: 148.627
+    end: 149.08
+  - word: ساعة
+    start: 149.16
+    end: 149.48
+  - word: وحدة،
+    start: 149.72
+    end: 150.0
+  - word: بيوم
+    start: 150.04
+    end: 150.28
+  - word: هادي.
+    start: 150.36
+    end: 151.08
+  - word: والفكرة
+    start: 151.12
+    end: 151.68
+  - word: مش
+    start: 151.84
+    end: 152.0
+  - word: إنّا
+    start: 152.08
+    end: 152.24
+  - word: نخاف.
+    start: 152.28
+    end: 153.04
+  - word: زي
+    start: 153.16
+    end: 153.32
+  - word: طفّاية
+    start: 153.44
+    end: 153.8
+  - word: الحريق
+    start: 153.84
+    end: 154.2
+  - word: 'بالمكتب:'
+    start: 154.24
+    end: 155.0
+  - word: موجودة،
+    start: 155.04
+    end: 155.8
+  - word: وبنتمنّى
+    start: 155.92
+    end: 156.52
+  - word: ما
+    start: 156.6
+    end: 156.68
+  - word: نحتاجها.
+    start: 156.72
+    end: 157.56
+  text_sha: 4afd3a026b013516
   voice_sig: elevenlabs:32e43972178b
 10-face:
   audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-10-face-0c2dde5b.mp3
@@ -4046,8 +4847,8 @@
   video: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/face-03888c6379dde1d47443.mp4
   video_at: '2027-01-01T18:44:16Z'
 11-voice:
-  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-11-voice-e03d486a.mp3
-  duration: 33.24
+  audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-11-voice-85d0d2a0.mp3
+  duration: 31.4
   words:
   - word: أول
     start: 0.0
@@ -4217,46 +5018,34 @@
   - word: عبالك.
     start: 26.0
     end: 26.64
-  - word: بيئة
+  - word: أداة
     start: 26.76
     end: 27.08
-  - word: اختبار
-    start: 27.32
-    end: 27.56
-  - word: منسية،
-    start: 27.68
-    end: 28.36
-  - word: أو
-    start: 28.4
-    end: 28.52
-  - word: أداة
-    start: 28.56
-    end: 29.0
   - word: بتفتح
-    start: 29.08
-    end: 29.48
+    start: 27.16
+    end: 27.56
   - word: ملفات
-    start: 29.6
-    end: 29.96
+    start: 27.64
+    end: 28.12
   - word: زيادة،
-    start: 30.12
-    end: 30.6
+    start: 28.2
+    end: 28.84
   - word: أو
-    start: 30.64
-    end: 30.76
+    start: 28.88
+    end: 28.96
   - word: برنامج
-    start: 31.08
-    end: 31.4
+    start: 29.0
+    end: 29.64
   - word: بيجمع
-    start: 31.48
-    end: 32.12
+    start: 29.8
+    end: 30.28
   - word: وما
-    start: 32.2
-    end: 32.4
+    start: 30.36
+    end: 30.56
   - word: بيخبّرك.
-    start: 32.44
-    end: 33.32
-  text_sha: 9b96c0ccebefde93
+    start: 30.6
+    end: 31.48
+  text_sha: 8655253eb78ce2d4
   voice_sig: elevenlabs:32e43972178b
 12-face:
   audio: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53/2026-W53-12-face-b1696715.mp3
