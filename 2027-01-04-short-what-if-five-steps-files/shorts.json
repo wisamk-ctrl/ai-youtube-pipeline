@@ -1,13 +1,12 @@
 [
   {
-    "title": "ماذا لو توقّفت الكهرباء أو الإنترنت؟",
+    "title": "ثلاث خطوات لتبقى شركتكم تعمل",
     "start": 0.0,
-    "end": 33.02,
+    "end": 50.55,
     "file": "short_01.mp4",
     "episode_start": 0.0,
-    "hook": "شو لو انقطعت الكهربا أو الإنترنت؟",
+    "hook": "شو بيصير لو انقطعت الكهربا أو الإنترنت؟",
     "hook_variant": "A",
-    "question": "هل لدى شركتكم بديل جاهز؟",
     "cover": "short_01_cover.png",
     "cover_style": "scene",
     "tiktok": "tiktok_01.mp4",
