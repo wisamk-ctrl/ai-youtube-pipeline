@@ -1,0 +1,65 @@
+{
+  "sections": [
+    {
+      "title": "Opening",
+      "start": 0.0
+    },
+    {
+      "title": "US Approval for G42",
+      "start": 37.34
+    },
+    {
+      "title": "The DIFC Rules",
+      "start": 127.1
+    },
+    {
+      "title": "The Gemini Code Theft",
+      "start": 227.12
+    },
+    {
+      "title": "AI First in Saudi Arabia",
+      "start": 312.54
+    },
+    {
+      "title": "Cybersecurity in the UAE",
+      "start": 378.4
+    },
+    {
+      "title": "SpaceX and Claude",
+      "start": 435.94
+    },
+    {
+      "title": "Anthropic's Test",
+      "start": 502.7
+    },
+    {
+      "title": "Wissam's Take",
+      "start": 591.84
+    },
+    {
+      "title": "The Radar",
+      "start": 637.24
+    },
+    {
+      "title": "What If?",
+      "start": 697.98
+    },
+    {
+      "title": "The Week in Short",
+      "start": 795.12
+    },
+    {
+      "title": "Closing",
+      "start": 848.16
+    }
+  ],
+  "sting": {
+    "at": 32.14,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 869.1,
+    "seconds": 15.0
+  },
+  "duration": 884.1
+}

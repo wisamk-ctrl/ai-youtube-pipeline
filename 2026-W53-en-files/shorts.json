@@ -1,0 +1,47 @@
+[
+  {
+    "title": "US Approval for G42",
+    "start": 32.14,
+    "end": 58.03,
+    "file": "short_01.mp4",
+    "episode_start": 37.14,
+    "hook": "",
+    "hook_variant": "A",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "The DIFC Rules",
+    "start": 127.91,
+    "end": 155.05,
+    "file": "short_02.mp4",
+    "episode_start": 132.91,
+    "hook": "DIFC AI systems face audit by 2028",
+    "hook_variant": "A",
+    "hashtags": [
+      "#DIFC",
+      "#Dubai",
+      "#AIRegulation"
+    ],
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "The Gemini Code Theft",
+    "start": 226.33,
+    "end": 257.71,
+    "file": "short_03.mp4",
+    "episode_start": 231.33,
+    "hook": "Attacker copied code of two Gemini models",
+    "hook_variant": "A",
+    "question": "Test environment: locked down or open to many staff at your company?",
+    "answer": "Our pick: locked down, because the attacker got in through a test environment.",
+    "hashtags": [
+      "#Gemini",
+      "#Google",
+      "#Cybersecurity"
+    ],
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
+  }
+]

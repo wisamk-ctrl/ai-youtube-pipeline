@@ -1,0 +1,389 @@
+[
+  {
+    "scores": {
+      "hook": 9,
+      "clarity": 9,
+      "pacing": 8,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    },
+    "minimum": 8,
+    "verdict": "Solid, well-sourced episode, but it needs pauses in four dense blocks, a trimmed single-story hook and an ordinary-user line in the Gemini and Anthropic stories before we record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook exceeds 45 words (opening check: 62 words)",
+        "quote": "G42, a company in the UAE, has US approval"
+      },
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story",
+        "quote": "Also today: code stolen from Gemini, and a test"
+      },
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts",
+        "quote": "the US has allowed two companies in the UAE to receive advanced chips"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Story never says what it means for ordinary people",
+        "quote": "And if your company uses Gemini, Google says its services are running normally."
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Story never says what it means for ordinary people",
+        "quote": "So it makes a difference which account the employee is working on."
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "meaning it works them out by itself, that system will need an audit"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "because data sovereignty, meaning keeping control over your own data, is one"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "Google says it has shut off the attacker's access, and that there's"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "If your company is in Amman or Riyadh and it sells a system"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "The US has rules for selling its advanced chips abroad."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "But the rule doesn't say what happens to chips that have already arrived"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "The update came out on December 22, and it changes"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "It's like someone who puts the best lock on the front door"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "And in Washington, there's the chip law we talked about last week."
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "Transition reads as translated",
+        "quote": "And now the radar: one story from Riyadh"
+      },
+      {
+        "axis": "arabic",
+        "severity": "major",
+        "rule": "Word-for-word translation, odd from a native speaker",
+        "quote": "And its list has two UAE companies that are allowed to receive them"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Story with no regional-lens beat",
+        "quote": "And if your company's work runs on one model, from one company"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "And in Washington, there's the chip law",
+        "problem": "About 100 words of export law, tracking, China and rare earths arrive with no breath, so listeners lose the thread.",
+        "fix": "Insert [Pause] after 'So the law goes ahead without his signature.' and another after 'the US wants to know where it went.' Then keep the China beat as its own short block: 'China has threatened to respond. According to Reuters, it's considering tighter limits on exports of rare earths, the metals factories need to make chips. It hasn't made an official decision yet.'"
+      },
+      {
+        "where": "G42, a company in the UAE",
+        "problem": "The cold open runs 62 words and teases three stories, so the single hook gets diluted. The first story then repeats the same fact back to the listener.",
+        "fix": "Cold open: 'G42, one of the UAE's biggest AI companies, can receive advanced US chips. But that approval ends on April 6, unless Washington renews it. [Pause] Who really controls the tools your work depends on?' Drop the 'Also today' line. Open story 1 with: 'Our first story starts with a quiet line in a US rule.' Then move straight to BIS."
+      },
+      {
+        "where": "Google says its services are running",
+        "problem": "The Gemini story ends on companies and never tells an ordinary Gemini user whether their own chats or data are at risk.",
+        "fix": "Add before the question line: 'And if you use Gemini yourself, on your phone or at home: Google says no user data was reached. So for now, nothing changes in how you use it.'"
+      }
+    ],
+    "samples": [
+      {
+        "hook": 9,
+        "clarity": 9,
+        "pacing": 8,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      }
+    ],
+    "stable": true,
+    "language": "en"
+  },
+  {
+    "scores": {
+      "hook": 9,
+      "clarity": 9,
+      "pacing": 9,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    },
+    "minimum": 9,
+    "verdict": "Solid, well-sourced and clear episode. Before recording, fix the overloaded cold open that the first story then repeats, add a Gulf angle to the SpaceX story and an everyday-user line to the Anthropic test story, and put a [Pause] into the four long runs of speech.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story, number or question",
+        "quote": "Also today: code stolen from Gemini, and a test nobody told users about."
+      },
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook exceeds 45 words (opening check: 62 words)",
+        "quote": "G42, a company in the UAE, has US approval to receive advanced AI chips."
+      },
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts instead of carrying on",
+        "quote": "the US has allowed two companies in the UAE to receive advanced chips, but only until a set date."
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Story never says what it means for an ordinary person",
+        "quote": "So it makes a difference which account the employee is working on."
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "If a company in the center has a system that infers things about people"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "But the rule doesn't say what happens to chips that have already arrived"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "If your company is in Amman or Riyadh and it sells a system"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Think of it like a residence permit with an expiry date."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "And the impact can reach beyond Dubai."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Because the same thing could happen to any company that makes software"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "And I understand the other side."
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Story with no regional-lens beat for the Gulf and region",
+        "quote": "And that can happen at any company."
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "G42, a company in the UAE",
+        "problem": "The cold open runs 62 words across three stories, then the first story repeats the G42 fact the listener just heard, so the opening feels padded.",
+        "fix": "Cut the cold open to one story: 'G42, one of the UAE's biggest AI companies, can import advanced US chips — but that approval runs out on its own on April 6, unless Washington renews it. [Pause] So who really controls the tools your work depends on?' Then, after the introduction, open Story 1 with new information instead of a recap: 'Our first story starts with a government office most people have never heard of: the Bureau of Industry and Security, or BIS, which sets the rules for selling US chips abroad.'"
+      },
+      {
+        "where": "In my opinion, it doesn't matter",
+        "problem": "The SpaceX–Anthropic story never says what it means for the Gulf or the wider region, so it plays as US gossip to a regional audience.",
+        "fix": "Before 'Wissam's take', add: 'For the region, this matters because many Gulf companies and government bodies build their services on one American model, reached through one contract. If that access gets cut over a dispute far away, the service here stops too, and there's no local supplier to switch to overnight.' Then change the view's last line to: 'And that can happen at any company in our region.'"
+      },
+      {
+        "where": "which account the employee is working",
+        "problem": "Story 7 talks only about companies, so the ordinary listener with a personal Claude account never hears what it means for them.",
+        "fix": "After the company line, add: 'And if you use Claude on your own computer with a personal account, you may have been in this test without knowing. Anthropic says it didn't read your chats or files, and it's deleting what it collected, but you were never asked.' Then add a [Pause]."
+      }
+    ],
+    "samples": [
+      {
+        "hook": 9,
+        "clarity": 9,
+        "pacing": 9,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      }
+    ],
+    "stable": true,
+    "language": "en"
+  },
+  {
+    "scores": {
+      "hook": 9,
+      "clarity": 9,
+      "pacing": 9,
+      "flow": 10,
+      "arabic": 10,
+      "value": 9
+    },
+    "minimum": 9,
+    "verdict": "Clean, well-sourced English that sounds native. Before recording, tighten the cold open, add pauses to the three long runs, label the What If advice as Wissam's view, and give the SpaceX story a Gulf angle.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook carries more than one story or question",
+        "quote": "Also today: code stolen from Gemini, and a test nobody told users about."
+      },
+      {
+        "axis": "hook",
+        "severity": "minor",
+        "rule": "Hook exceeds 45 words (62 spoken words)",
+        "quote": "G42, a company in the UAE, has US approval to receive advanced AI chips."
+      },
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts instead of continuing",
+        "quote": "the US has allowed two companies in the UAE to receive advanced chips, but only until a set date."
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "If a company in the center has a system that infers things about people"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "If your company is in Amman or Riyadh and it sells a system"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "because data sovereignty, meaning keeping control over your own data, is one of the policy's five principles"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "Google says it has shut off the attacker's access, and that there's no evidence"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Story never says what it means for an ordinary person",
+        "quote": "But China hasn't announced an official decision yet."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Because the same thing could happen to any company that makes software"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Then something else came out, separate from the test."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "In my opinion, there are five steps any company can start on now."
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "Transition reads as translated",
+        "quote": "And now the radar: one story from Riyadh, and one from Washington."
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Story has no regional-lens beat for the Gulf",
+        "quote": "And that can happen at any company."
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Personal view not labelled on screen as Wissam's view",
+        "quote": "In my opinion, there are five steps any company can start on now."
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "Then something else came out",
+        "problem": "Over 90 words of new facts (chat titles, location, two years, deletion, example) pour out with no breath, so listeners lose the second revelation.",
+        "fix": "Insert [Pause] after 'to an outside company that helps it catch fraud.' and another after 'So here, the type of account made no difference.' so the chat-title leak, its scope, and the company's response land as three separate beats."
+      },
+      {
+        "where": "In my opinion, there are five steps",
+        "problem": "The host switches into personal recommendation inside the What If segment with no on-screen label, and then runs five long steps without a single pause.",
+        "fix": "Add [Visual: title Wissam's take] before the line, or rephrase to 'Here are five steps many continuity plans start with.' Add [Pause] after step two and after step four."
+      },
+      {
+        "where": "Our first story: the US",
+        "problem": "The listener just heard the G42 approval and its end date, then hears it again, while the cold open itself runs 62 words and teases two other stories.",
+        "fix": "Cut the cold open to: 'G42, a company in the UAE, has US approval to receive advanced AI chips. That approval ends on its own on April 6, unless Washington renews it. So who really controls the tools your work depends on?' Then open story 1 with: 'Our first story picks up there: the rules are set by a government office called the Bureau of Industry and Security, or BIS.'"
+      }
+    ],
+    "samples": [
+      {
+        "hook": 9,
+        "clarity": 9,
+        "pacing": 9,
+        "flow": 10,
+        "arabic": 10,
+        "value": 9
+      }
+    ],
+    "stable": true,
+    "language": "en"
+  }
+]
