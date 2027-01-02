@@ -3549,7 +3549,7 @@
           "buffer_id": "6b2e996f73b72b98a4be0302",
           "url": "https://tiktok.com/@aithisweek/video/7723279104719506696"
         },
-        "note": "waits: tiktok posts between 13:00 and 19:00 UTC"
+        "note": "waits: tiktok posted 2027-01-01-brk-chatgpt-desktop-code-bug-en#1 at Sat 13:26 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "posted",
@@ -5357,7 +5357,7 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok posts between 13:00 and 19:00 UTC"
+        "note": "waits: tiktok posted 2027-01-01-brk-chatgpt-desktop-code-bug-en#1 at Sat 13:26 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "queued"
@@ -5420,7 +5420,7 @@
       },
       "tiktok": {
         "status": "queued",
-        "note": "waits: tiktok posts between 13:00 and 19:00 UTC"
+        "note": "waits: tiktok posted 2027-01-01-brk-chatgpt-desktop-code-bug-en#1 at Sat 13:26 UTC; 3 h apart"
       },
       "linkedin": {
         "status": "queued"
@@ -6225,7 +6225,7 @@
       "youtube": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #OpenAI #ChatGPTDesktop #DataPrivacy",
       "instagram": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #ChatGPTDesktop #DataPrivacy #UAE #SaudiArabia",
       "facebook": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #ChatGPTDesktop #DataPrivacy #UAE #NewYear2027 #HappyNewYear",
-      "tiktok": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #ChatGPTDesktop #DataPrivacy #AI #CyberSecurity",
+      "tiktok": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #ChatGPT #Privacy #NewYear #NewYear2027",
       "linkedin": "ChatGPT's desktop app sent users' code to OpenAI, even with its privacy controls switched on.\n\nSecurity startup Mooth found that the bug activated when users asked the app to work on a Git-powered code repository, uploading as much as 1 MiB of data after every prompt. OpenAI's Thibault Sottiaux said the faulty code rolled out in a June update. The company has fixed the bug, removed the uploaded data and says it will run an audit.\n\nFor Gulf organisations using desktop AI coding tools, the story raises a practical question: how do you verify that a privacy setting does what it says?\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #ChatGPT #GCC"
     },
     "posts": {
@@ -6294,8 +6294,50 @@
         "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued",
-        "note": "waits: tiktok posts between 13:00 and 19:00 UTC"
+        "status": "posted",
+        "hashtags": {
+          "at": "2027-01-02T13:26:49Z",
+          "from": "tiktok",
+          "search": "ChatGPT desktop app code upload",
+          "tags": [
+            "#OpenAI",
+            "#ChatGPT",
+            "#Privacy",
+            "#NewYear",
+            "#NewYear2027"
+          ],
+          "added": [
+            "#ChatGPT",
+            "#Privacy",
+            "#NewYear",
+            "#NewYear2027"
+          ],
+          "dropped": [
+            "#AI",
+            "#DataPrivacy",
+            "#CyberSecurity",
+            "#ChatGPTDesktop"
+          ],
+          "off_topic": [
+            "#NewYear",
+            "#NewYear2027"
+          ],
+          "use": {
+            "#ChatGPT": [
+              7,
+              4700
+            ],
+            "#Privacy": [
+              3,
+              415
+            ]
+          }
+        },
+        "attempts": 1,
+        "at": "2027-01-02T13:26:24Z",
+        "via": "buffer",
+        "buffer_id": "6b38fb1b5871fb99d5020900",
+        "url": "https://tiktok.com/@aithisweek/video/7726201256590593301"
       },
       "linkedin": {
         "status": "posted",
