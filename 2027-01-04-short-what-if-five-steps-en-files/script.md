@@ -1,6 +1,6 @@
 [Section: What If the Power or Internet Stopped?]
 
-[Visual: stock office team working at computers]
+[Visual: stock guarded brass power switch on the back of a server]
 What if your company lost electricity or internet for days?
 
 [Visual: list Five steps | People | Electricity | Internet | Data | Salaries]

@@ -3,12 +3,12 @@
   "n": 1,
   "mode": "visual",
   "kind": "stock",
-  "payload": "office team working at computers",
+  "payload": "guarded brass power switch on the back of a server",
   "start": 0.0,
-  "end": 4.84,
-  "seconds": 4.84,
+  "end": 4.06,
+  "seconds": 4.06,
   "notes": [
-   "pinned pixabay_137248"
+   "our own library clip «guarded brass power switch on the back of a server»"
   ],
   "asset": "shot_000_stock.mp4",
   "line": "What if your company lost electricity or internet for days?"
@@ -18,82 +18,95 @@
   "mode": "visual",
   "kind": "list",
   "payload": "Five steps | People | Electricity | Internet | Data | Salaries",
-  "start": 4.84,
-  "end": 14.18,
-  "seconds": 9.34,
+  "start": 4.06,
+  "end": 10.06,
+  "seconds": 6.0,
   "notes": [
-   "absorbed a 3.0s visual shot",
    "list «Five steps» (5 items)"
   ],
   "asset": "3bd69ff40f0a1ce452b3d7bc.mp4",
-  "line": "It's a question, not a prediction In my opinion, five steps help One: print your staff's phone numbers on paper"
+  "line": "It's a question, not a prediction In my opinion, five steps help"
  },
  {
   "n": 3,
   "mode": "visual",
+  "kind": "stock",
+  "payload": "printer printing paper in an office",
+  "start": 10.06,
+  "end": 12.7,
+  "seconds": 2.64,
+  "notes": [
+   "pinned pixabay_3496"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "One: print your staff's phone numbers on paper"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
   "kind": "title",
   "payload": "A generator for the essentials, and a fuel supplier",
-  "start": 14.18,
-  "end": 18.54,
-  "seconds": 4.36,
+  "start": 12.7,
+  "end": 16.64,
+  "seconds": 3.94,
   "notes": [],
   "asset": "4c3d91b097db18bf59c39dfd.mp4",
   "line": "Two: have a generator, and agree who'll supply the fuel"
  },
  {
-  "n": 4,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "network cables plugged into a server rack",
-  "start": 18.54,
-  "end": 22.76,
-  "seconds": 4.22,
-  "notes": [
-   "our own library clip «network cables plugged into a server rack»"
-  ],
-  "asset": "shot_003_stock.mp4",
-  "line": "Three: get a second internet line, from another provider"
- },
- {
   "n": 5,
   "mode": "visual",
   "kind": "stock",
-  "payload": "hard drive pulled half out of a storage server full of drives",
-  "start": 22.76,
-  "end": 26.46,
-  "seconds": 3.7,
+  "payload": "network cables plugged into a server rack",
+  "start": 16.64,
+  "end": 20.5,
+  "seconds": 3.86,
   "notes": [
-   "our own library clip «hard drive pulled half out of a storage server full of drives»"
+   "our own library clip «network cables plugged into a server rack»"
   ],
   "asset": "shot_004_stock.mp4",
-  "line": "Four: keep a second copy of your data, far away"
+  "line": "Three: get a second internet line, from another provider"
  },
  {
   "n": 6,
   "mode": "visual",
   "kind": "stock",
-  "payload": "risk assessment checklist on a clipboard, audit",
-  "start": 26.46,
-  "end": 31.58,
-  "seconds": 5.12,
+  "payload": "hard drive pulled half out of a storage server full of drives",
+  "start": 20.5,
+  "end": 24.34,
+  "seconds": 3.84,
   "notes": [
-   "our own library clip «risk assessment checklist on a clipboard, audit»"
+   "our own library clip «hard drive pulled half out of a storage server full of drives»"
   ],
   "asset": "shot_005_stock.mp4",
-  "line": "Five: write down how you'd pay salaries without computers"
+  "line": "Four: keep a second copy of your data, far away"
  },
  {
   "n": 7,
   "mode": "visual",
   "kind": "stock",
-  "payload": "clock with a moving second hand",
-  "start": 31.58,
-  "end": 36.28,
-  "seconds": 4.7,
+  "payload": "risk assessment checklist on a clipboard, audit",
+  "start": 24.34,
+  "end": 28.1,
+  "seconds": 3.76,
   "notes": [
-   "pinned pixabay_43295"
+   "our own library clip «risk assessment checklist on a clipboard, audit»"
   ],
   "asset": "shot_006_stock.mp4",
+  "line": "Five: write down how you'd pay salaries without computers"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "clock with a moving second hand",
+  "start": 28.1,
+  "end": 32.8,
+  "seconds": 4.7,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "d55a48123254accb4ced9777.mp4",
   "line": "Then test the backup for one hour Is your company ready?"
  }
 ]
