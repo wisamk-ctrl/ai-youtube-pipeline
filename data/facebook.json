@@ -113,8 +113,10 @@
   "url": "https://www.facebook.com/4709883112664190"
  },
  "story:2026-12-31-brk-oracle-openai-jalapeno-chips-en#1": {
-  "status": "sending",
+  "status": "posted",
   "attempts": 1,
-  "at": "2027-01-02T16:51:47Z"
+  "at": "2027-01-02T16:51:47Z",
+  "ref": "1967769707931787",
+  "url": "https://www.facebook.com/1967769707931787"
  }
 }
