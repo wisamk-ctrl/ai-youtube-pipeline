@@ -4726,3 +4726,33 @@ clips:
   - brass (one cable gland on the near bridge only)
   luma: 43.1
   loop_score: 1.33
+- slug: traffic-jam-gate
+  key: network traffic jammed at a narrow gateway
+  says: Far too many are waiting, and the gate lets only one through at a time.
+  topics:
+  - network congestion and overload
+  - outages and services that cannot keep up
+  - rate limits and usage caps
+  - bottlenecks and capacity
+  - queues and waiting lists
+  - gateways and access control
+  also:
+  - network traffic jamming at a gateway ring
+  avoid: A line about an attack or a breach (nothing is broken in); a line about a service that is fully down (one ball
+    still passes at each beat); a line about speed or free flow; a line about cables, servers or screens (none is seen);
+    a count, a rate or a percentage; a named company or product.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/traffic-jam-gate.mp4
+  colours:
+  - satin bearing steel
+  - turned grey steel
+  - dark green machine enamel
+  - brass (one ball only)
+  - blue-black soft workshop
+  luma: 83.8
+  loop_score: 1.16
