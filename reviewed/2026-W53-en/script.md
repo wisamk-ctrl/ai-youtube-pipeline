@@ -312,5 +312,6 @@ And the date we'll keep watching: April 6, 2027. That's the day the US approval 
 [Visual: title If your AI service stopped tomorrow, do you have a backup?]
 If you found this episode useful, give it a like, subscribe to the channel, and tell us in the comments: if your AI service stopped tomorrow, do you have a backup?
 [Face]
+Before we go: may God protect the UAE, the Gulf and Jordan from this terrible attack, and everyone living there. We pray that it ends soon.
 [Pause]
 Thanks for watching, and take care.

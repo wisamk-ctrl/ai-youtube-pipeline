@@ -10,7 +10,5 @@ tones:
 # Founder 2026-12-13: "speed up the narration by 1.2": the English tempo (0.94) x 1.2, pitch kept (voice-first tempo)
 tempo: 1.13
 
-# Founder 2027-01-02: "adjust the slightly quieter voice at the end": the goodbye, in dB
-lift: {16-face: 3}
-# Founder 2027-01-02: "I don't like the giggles": the laugh in the pause before "Thanks for watching"
-hush: {16-face: [0.25, 0.88]}
+# The goodbye is recorded again with the prayer before it (2027-01-02), so the old lift and hush no longer fit: check its
+# loudness and its pauses for a laugh on the new recording.
