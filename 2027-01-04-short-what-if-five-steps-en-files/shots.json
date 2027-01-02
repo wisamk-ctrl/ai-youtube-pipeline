@@ -5,108 +5,140 @@
   "kind": "stock",
   "payload": "guarded brass power switch on the back of a server",
   "start": 0.0,
-  "end": 4.06,
-  "seconds": 4.06,
+  "end": 7.02,
+  "seconds": 7.02,
   "notes": [
    "our own library clip «guarded brass power switch on the back of a server»"
   ],
   "asset": "shot_000_stock.mp4",
-  "line": "What if your company lost electricity or internet for days?"
+  "line": "What happens if your company loses electricity or internet? WhatsApp, email and your systems stop"
  },
  {
   "n": 2,
   "mode": "visual",
   "kind": "list",
-  "payload": "Five steps | People | Electricity | Internet | Data | Salaries",
-  "start": 4.06,
-  "end": 10.06,
+  "payload": "Three steps | Printed numbers | Second power and internet | Files copied far away",
+  "start": 7.02,
+  "end": 13.02,
   "seconds": 6.0,
   "notes": [
-   "list «Five steps» (5 items)"
+   "list «Three steps» (3 items)"
   ],
-  "asset": "3bd69ff40f0a1ce452b3d7bc.mp4",
-  "line": "It's a question, not a prediction In my opinion, five steps help"
+  "asset": "17af0f44c5a1f544ddf14774.mp4",
+  "line": "But your work can carry on, with three steps One: your staff's numbers are saved on the system"
  },
  {
   "n": 3,
   "mode": "visual",
   "kind": "stock",
   "payload": "printer printing paper in an office",
-  "start": 10.06,
-  "end": 12.7,
-  "seconds": 2.64,
+  "start": 13.02,
+  "end": 15.52,
+  "seconds": 2.5,
   "notes": [
-   "pinned pixabay_3496"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_002_stock.mp4",
-  "line": "One: print your staff's phone numbers on paper"
+  "asset": "1359f10b6590db8fc92d5849.mp4",
+  "line": "If it stops, you can't reach them"
  },
  {
   "n": 4,
   "mode": "visual",
-  "kind": "title",
-  "payload": "A generator for the essentials, and a fuel supplier",
-  "start": 12.7,
-  "end": 16.64,
-  "seconds": 3.94,
-  "notes": [],
-  "asset": "4c3d91b097db18bf59c39dfd.mp4",
-  "line": "Two: have a generator, and agree who'll supply the fuel"
+  "kind": "stock",
+  "payload": "printer printing paper in an office",
+  "start": 15.52,
+  "end": 20.24,
+  "seconds": 4.72,
+  "notes": [
+   "split: part 2 of a long visual",
+   "pinned pixabay_3496"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "So print them, and use normal phone calls"
  },
  {
   "n": 5,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "network cables plugged into a server rack",
-  "start": 16.64,
-  "end": 20.5,
-  "seconds": 3.86,
-  "notes": [
-   "our own library clip «network cables plugged into a server rack»"
-  ],
-  "asset": "shot_004_stock.mp4",
-  "line": "Three: get a second internet line, from another provider"
+  "kind": "title",
+  "payload": "A generator outside, for the essentials",
+  "start": 20.24,
+  "end": 25.38,
+  "seconds": 5.14,
+  "notes": [],
+  "asset": "78b53ff00d3744808c44d773.mp4",
+  "line": "Two: if the power goes, a generator outside the building runs the essentials"
  },
  {
   "n": 6,
   "mode": "visual",
   "kind": "stock",
-  "payload": "hard drive pulled half out of a storage server full of drives",
-  "start": 20.5,
-  "end": 24.34,
-  "seconds": 3.84,
+  "payload": "network cables plugged into a server rack",
+  "start": 25.38,
+  "end": 30.72,
+  "seconds": 5.34,
   "notes": [
-   "our own library clip «hard drive pulled half out of a storage server full of drives»"
+   "our own library clip «network cables plugged into a server rack»"
   ],
   "asset": "shot_005_stock.mp4",
-  "line": "Four: keep a second copy of your data, far away"
+  "line": "If the internet goes, you switch to a line from another provider, on a different route"
  },
  {
   "n": 7,
   "mode": "visual",
   "kind": "stock",
-  "payload": "risk assessment checklist on a clipboard, audit",
-  "start": 24.34,
-  "end": 28.1,
-  "seconds": 3.76,
+  "payload": "hard drive pulled half out of a storage server full of drives",
+  "start": 30.72,
+  "end": 36.76,
+  "seconds": 6.04,
   "notes": [
-   "our own library clip «risk assessment checklist on a clipboard, audit»"
+   "our own library clip «hard drive pulled half out of a storage server full of drives»"
   ],
   "asset": "shot_006_stock.mp4",
-  "line": "Five: write down how you'd pay salaries without computers"
+  "line": "Three: keep a copy of your files far away so one problem in one place can't take both copies"
  },
  {
   "n": 8,
   "mode": "visual",
   "kind": "stock",
   "payload": "clock with a moving second hand",
-  "start": 28.1,
-  "end": 32.8,
-  "seconds": 4.7,
+  "start": 36.76,
+  "end": 41.66,
+  "seconds": 4.9,
   "notes": [
    "reused from the last render"
   ],
   "asset": "d55a48123254accb4ced9777.mp4",
-  "line": "Then test the backup for one hour Is your company ready?"
+  "line": "Then try all three for one hour, on a quiet day, to find what's missing"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "wooden dhows at their moorings, city lights across the evening bay",
+  "start": 41.66,
+  "end": 47.05,
+  "seconds": 5.39,
+  "notes": [
+   "split: long visual",
+   "our own library clip «wooden dhows at their moorings, city lights across the evening bay»"
+  ],
+  "asset": "shot_008_stock.mp4",
+  "line": "We do our part, and leave the rest to God May God protect the UAE, the Gulf and Jordan"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "wooden dhows at their moorings, city lights across the evening bay",
+  "start": 47.05,
+  "end": 52.43,
+  "seconds": 5.39,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own library clip, continued from the part before"
+  ],
+  "asset": "shot_009_stock.mp4",
+  "line": "and everyone there, from this terrible war We pray it ends soon"
  }
 ]

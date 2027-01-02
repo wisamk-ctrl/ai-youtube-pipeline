@@ -1,25 +1,25 @@
-[Section: What If the Power or Internet Stopped?]
+[Section: 3 Steps to Keep Your Business Running]
 
 [Visual: stock guarded brass power switch on the back of a server]
-What if your company lost electricity or internet for days?
+What happens if your company loses electricity or internet? WhatsApp, email and your systems stop.
 
-[Visual: list Five steps | People | Electricity | Internet | Data | Salaries]
-It's a question, not a prediction. In my opinion, five steps help.
+[Visual: list Three steps | Printed numbers | Second power and internet | Files copied far away]
+But your work can carry on, with three steps.
 
 [Visual: stock printer printing paper in an office]
-One: print your staff's phone numbers on paper.
+One: your staff's numbers are saved on the system. If it stops, you can't reach them. So print them, and use normal phone calls.
 
-[Visual: title A generator for the essentials, and a fuel supplier]
-Two: have a generator, and agree who'll supply the fuel.
+[Visual: title A generator outside, for the essentials]
+Two: if the power goes, a generator outside the building runs the essentials.
 
 [Visual: stock network cables plugged into a server rack]
-Three: get a second internet line, from another provider.
+If the internet goes, you switch to a line from another provider, on a different route.
 
 [Visual: stock hard drive pulled half out of a storage server full of drives]
-Four: keep a second copy of your data, far away.
-
-[Visual: stock risk assessment checklist on a clipboard, audit]
-Five: write down how you'd pay salaries without computers.
+Three: keep a copy of your files far away, so one problem in one place can't take both copies.
 
 [Visual: stock clock with a moving second hand]
-Then test the backup for one hour. Is your company ready?
+Then try all three for one hour, on a quiet day, to find what's missing.
+
+[Visual: stock wooden dhows at their moorings, city lights across the evening bay]
+We do our part, and leave the rest to God. May God protect the UAE, the Gulf and Jordan, and everyone there, from this terrible war. We pray it ends soon.

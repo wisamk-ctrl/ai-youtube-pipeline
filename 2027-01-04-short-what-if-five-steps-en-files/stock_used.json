@@ -1,16 +1,24 @@
 [
   {
     "shot": 2,
-    "start": 10.1,
-    "end": 12.7,
+    "start": 13.0,
+    "end": 15.5,
+    "search": "printer printing paper in an office",
+    "id": "pixabay_3496",
+    "url": "https://pixabay.com/videos/id-3496/"
+  },
+  {
+    "shot": 3,
+    "start": 15.5,
+    "end": 20.2,
     "search": "printer printing paper in an office",
     "id": "pixabay_3496",
     "url": "https://pixabay.com/videos/id-3496/"
   },
   {
     "shot": 7,
-    "start": 28.1,
-    "end": 32.8,
+    "start": 36.8,
+    "end": 41.7,
     "search": "clock with a moving second hand",
     "id": "pixabay_43295",
     "url": "https://pixabay.com/videos/id-43295/"
