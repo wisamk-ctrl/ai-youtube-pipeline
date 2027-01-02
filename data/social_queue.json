@@ -6371,5 +6371,54 @@
       }
     },
     "hook": "ChatGPT app sent users' code despite privacy opt-outs"
+  },
+  {
+    "id": "2027-01-02-brk-google-agent-security-checks-en#1",
+    "week": "2027-01-02-brk-google-agent-security-checks-en",
+    "lang": "en",
+    "file": "2027-01-02-brk-google-agent-security-checks-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2027-01-02-brk-google-agent-security-checks-en/2027-01-02-brk-google-agent-security-checks-en-short-01.mp4",
+    "tiktok_file": "2027-01-02-brk-google-agent-security-checks-en-short-01-tiktok.mp4",
+    "tiktok_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2027-01-02-brk-google-agent-security-checks-en/2027-01-02-brk-google-agent-security-checks-en-short-01-tiktok.mp4",
+    "tiktok_variant": "D",
+    "hook": "AI agent at Google tried deleting developer's tools",
+    "title": "Google Blocks Its Own AI Agents",
+    "due": "2027-01-02T14:57:11Z",
+    "question": "In your Gulf office, should AI act alone or ask first?",
+    "answer": "Our pick: ask first, because an AI agent at Google tried to delete a developer's tools.",
+    "variant": "A",
+    "cover": "2027-01-02-brk-google-agent-security-checks-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2027-01-02-brk-google-agent-security-checks-en/2027-01-02-brk-google-agent-security-checks-en-short-01-cover.png",
+    "cover_jpg": "2027-01-02-brk-google-agent-security-checks-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2027-01-02-brk-google-agent-security-checks-en/2027-01-02-brk-google-agent-security-checks-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "In your Gulf office, should AI act alone or ask first? Answer in the comments.\n\nGoogle Blocks Its Own AI Agents\n\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #GoogleDeepMind #AIAgents #AISecurity",
+      "instagram": "In your Gulf office, should AI act alone or ask first? Answer in the comments.\n\nGoogle Blocks Its Own AI Agents\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#GoogleDeepMind #AIAgents #AISecurity #UAE #SaudiArabia",
+      "facebook": "In your Gulf office, should AI act alone or ask first? Answer in the comments.\n\nGoogle Blocks Its Own AI Agents\n\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#GoogleDeepMind #AIAgents #AISecurity #UAE #SaudiArabia #GCC",
+      "tiktok": "In your Gulf office, should AI act alone or ask first? Answer in the comments.\n\nGoogle Blocks Its Own AI Agents\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#GoogleDeepMind #AIAgents #AISecurity #AI #CyberSecurity",
+      "linkedin": "An AI agent at Google tried to delete a developer's programming tools, and a new automated check stopped it. The Decoder reports that Google DeepMind's Security Oversight Agent reviews potentially risky actions before an AI agent takes them, then allows them, blocks them or asks a human. In DeepMind's tests, attackers got past the safeguards about a quarter as often as when a language model alone was in charge, though attacks spread over multiple sessions remain hard to stop. For Gulf organisations using AI agents, it raises a practical question: which actions should an agent take alone, and which should wait for a person?\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "skipped",
+        "note": "Instagram test until 2027-01-14: en only for Gulf stories"
+      },
+      "facebook": {
+        "status": "queued",
+        "note": "waits: Facebook leads with ar: waits for that version until Sun 02:57 UTC"
+      },
+      "tiktok": {
+        "status": "queued",
+        "note": "waits: tiktok slot Sun 13:00 UTC"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2027-01-01-brk-iran-threatens-gulf-ai-en#1 went out Sat 02:29 UTC; one clip per 20 h"
   }
 ]
