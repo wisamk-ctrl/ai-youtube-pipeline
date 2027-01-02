@@ -418,15 +418,19 @@ Its computing is reserved for US hyperscalers, the giant cloud providers, and ap
 Under the agreement behind the campus, the White House says, the UAE made a commitment. It will back US data centres "at least as large and as powerful" as those in the UAE. [Pause]
 
 [Visual: source b33ba03bcd]
-Inside the campus sits Stargate UAE, announced in May 2025 as a 1-gigawatt cluster. The plan then: Khazna builds it, OpenAI and Oracle operate it, and NVIDIA supplies the chips.
-[Visual: source 42a45bfa29]
+Inside the campus sits Stargate UAE, announced in May 2025 as a 1-gigawatt cluster.
+[Visual: list The May 2025 plan | Khazna: builds | OpenAI and Oracle: operate | NVIDIA: chips]
+The plan then: Khazna builds it, OpenAI and Oracle operate it, and NVIDIA supplies the chips.
+[Visual: source c18f3d8891]
 [Pause] In December 2026, G42 said the commercial model had changed, and the campus is designed to serve several of those giant cloud providers. [Pause]
 [Visual: title The first "OpenAI for Countries" partnership]
 OpenAI calls it its first "OpenAI for Countries" partnership, and says the UAE will be the first country to enable ChatGPT nationwide. [Pause]
 [Visual: number 30 billion dollars | Stargate UAE first phase, per Reuters]
 Reuters puts the first phase at 30 billion dollars. [Pause]
 [Visual: stock construction cranes site]
-OpenAI expected its first 200 megawatts to go live in 2026. [Pause] In December, Khazna said the two buildings were finished, and testing before launch had started. [Pause] As of the first of January 2027, we found no official announcement that they are live. [Pause]
+OpenAI expected its first 200 megawatts to go live in 2026. [Pause] In December, Khazna said the two buildings were finished, and testing before launch had started.
+[Visual: title As of 1 January 2027: no official launch announcement]
+[Pause] As of the first of January 2027, we found no official announcement that they are live. [Pause]
 
 [Visual: timeline what_they_did_next]
 Two newer steps. [Pause] In July 2026, the US Commerce Department moved the UAE into a closer export-control group.
