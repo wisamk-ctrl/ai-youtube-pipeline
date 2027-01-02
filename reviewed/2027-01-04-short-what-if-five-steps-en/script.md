@@ -1,25 +1,22 @@
-[Section: What If the Power or Internet Stopped?]
+[Section: 3 Steps to Keep Your Business Running]
 
 [Visual: stock guarded brass power switch on the back of a server]
-What if your company lost electricity or internet for days?
+What happens if your company loses electricity or internet?
 
-[Visual: list Five steps | People | Electricity | Internet | Data | Salaries]
-It's a question, not a prediction. In my opinion, five steps help.
+[Visual: list Three steps | Staying in touch | A backup | A second copy]
+The good news: in my opinion, three simple steps can help you keep working.
 
 [Visual: stock printer printing paper in an office]
-One: print your staff's phone numbers on paper.
-
-[Visual: title A generator for the essentials, and a fuel supplier]
-Two: have a generator, and agree who'll supply the fuel.
+One, staying in touch. Without internet, there's no WhatsApp and no email. So agree to use normal phone calls, and keep the numbers printed, because the list is usually saved on the system that just stopped.
 
 [Visual: stock network cables plugged into a server rack]
-Three: get a second internet line, from another provider.
+Two, a backup: a generator for power, and an internet line from another provider. If the main one stops, you carry on with the second.
 
 [Visual: stock hard drive pulled half out of a storage server full of drives]
-Four: keep a second copy of your data, far away.
-
-[Visual: stock risk assessment checklist on a clipboard, audit]
-Five: write down how you'd pay salaries without computers.
+Three, a copy of your files somewhere far away. If the first place has a problem, you still have your files.
 
 [Visual: stock clock with a moving second hand]
-Then test the backup for one hour. Is your company ready?
+Then test the backup for one hour, to find what's missing while things are calm.
+
+[Visual: stock Gulf waterfront towers under pink clouds, palms and boats]
+May God protect the UAE, the Gulf and Jordan, and everyone there, from this terrible war. We pray it ends soon.
