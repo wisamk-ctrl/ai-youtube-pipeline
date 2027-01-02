@@ -205,7 +205,9 @@ An employee with their personal account open on a work computer could have been 
 [Face]
 What comes next is my personal opinion, not news.
 [On-Screen Text: Wissam's take]
-In my opinion, the company that makes the tool is the one that should tell you what it collects about you. It shouldn't take an outside researcher to discover it.
+In my opinion, the company that makes the tool is the one that should tell you what it collects about you.
+[Visual: title The tool's maker should say what it collects]
+It shouldn't take an outside researcher to discover it.
 [Pause]
 [Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
 And I understand the other side. If they explain every detail, the fraudster learns how to get around it. That's true.
@@ -263,7 +265,8 @@ And the date we'll keep watching: April 6, 2027. That's the day the US approval 
 [Pause 2s]
 
 [Section: Closing]
-[Face]
+[Visual: title If your AI service stopped tomorrow, do you have a backup?]
 If you found this episode useful, give it a like, subscribe to the channel, and tell us in the comments: if your AI service stopped tomorrow, do you have a backup?
+[Face]
 [Pause]
 Thanks for watching, and take care.
