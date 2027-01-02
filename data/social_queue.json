@@ -3474,7 +3474,7 @@
     "approved": true,
     "captions": {
       "youtube": "Should a government app reach out before you ask? Answer in the comments.\n\nAbu Dhabi's TAMM Gets GovIQ\n\nLatest full episode: https://youtu.be/-JWxjh1YUh8\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#Shorts #GITEX2026 #AIAgents #UAE",
-      "instagram": "Should a government app reach out before you ask? Answer in the comments.\n\nAbu Dhabi's TAMM Gets GovIQ\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE #GITEX #Dubai",
+      "instagram": "Should a government app reach out before you ask? Answer in the comments.\n\nAbu Dhabi's TAMM Gets GovIQ\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE #Dubai #NewYear2027",
       "facebook": "Should a government app reach out before you ask? Answer in the comments.\n\nAbu Dhabi's TAMM Gets GovIQ\n\nLatest full episode: https://youtu.be/-JWxjh1YUh8\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE",
       "tiktok": "Should a government app reach out before you ask? Answer in the comments.\n\nAbu Dhabi's TAMM Gets GovIQ\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE #GITEX #Dubai",
       "linkedin": "Should a government app reach out before you ask? Answer in the comments.\n\nAbu Dhabi's TAMM Gets GovIQ\n\nLatest full episode: https://youtu.be/-JWxjh1YUh8\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE"
@@ -3497,13 +3497,41 @@
         "first_comment": "UgznAqpoUIJqmZ7HSGx4AaABAg"
       },
       "instagram": {
-        "status": "queued",
+        "status": "posted",
         "first_post": {
           "at": "2026-12-27T20:26:30Z",
           "media_id": "18122616821005138",
           "url": "https://www.instagram.com/reel/DhdyHiHMgi3/"
         },
-        "note": "waits: instagram posts between 5:00 and 19:00 UTC"
+        "hashtags": {
+          "at": "2027-01-02T05:27:50Z",
+          "from": "instagram + youtube",
+          "search": "TAMM Abu Dhabi GovIQ",
+          "tags": [
+            "#GITEX2026",
+            "#AIAgents",
+            "#UAE",
+            "#Dubai",
+            "#NewYear2027"
+          ],
+          "added": [
+            "#NewYear2027"
+          ],
+          "dropped": [
+            "#GITEX"
+          ],
+          "off_topic": [
+            "#NewYear2027"
+          ]
+        },
+        "attempts": 1,
+        "at": "2027-01-02T05:26:26Z",
+        "media_id": "18135229627881311",
+        "url": "https://www.instagram.com/reel/DhroCmxtDkc/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18133688551888924"
       },
       "facebook": {
         "status": "queued",
@@ -3512,7 +3540,7 @@
           "video_id": "2323490178597845",
           "url": "https://www.facebook.com/reel/2323490178597845"
         },
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: facebook posted 2027-01-01-brk-chatgpt-desktop-code-bug-en#1 at Sat 05:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "queued",
@@ -5205,7 +5233,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: facebook posted 2027-01-01-brk-chatgpt-desktop-code-bug-en#1 at Sat 05:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -5265,7 +5293,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: facebook posted 2027-01-01-brk-chatgpt-desktop-code-bug-en#1 at Sat 05:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -5325,7 +5353,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: facebook posted 2027-01-01-brk-chatgpt-desktop-code-bug-en#1 at Sat 05:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "queued",
@@ -5770,7 +5798,7 @@
       },
       "facebook": {
         "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "note": "waits: facebook posted 2027-01-01-brk-chatgpt-desktop-code-bug-en#1 at Sat 05:26 UTC; 10 h apart"
       },
       "tiktok": {
         "status": "posted",
@@ -6002,7 +6030,7 @@
       "instagram": "Cloud or on-premises: where would your company keep its critical data? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#G42 #AWS #UAE #NewYear2027 #NewYearsEve",
       "facebook": "Cloud or on-premises: where would your company keep its critical data? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#G42 #AWS #DataCentres #UAE #NewYear2027 #NewYearsEve",
       "tiktok": "Cloud or on-premises: where would your company keep its critical data? Answer in the comments.\n\nIran Threatens Gulf AI Sites\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#G42 #AWS #DataCenters #NewYearsEve #NewYear2027",
-      "linkedin": "Iran has threatened US-linked AI and cloud sites across the Gulf.\n\nThe IRGC has identified facilities linked to Google, Microsoft, Oracle, Meta, Apple and Emirati AI company G42 as potential targets if the US renews military action, according to Al Jazeera. Iranian drones struck AWS data centres in the UAE in March 2026. By mid-September, AWS reported it was still unable to restore access to certain resources and data in its UAE and Bahrain cloud regions.\n\nFor Gulf organisations, the physical location of critical data is now part of the business continuity conversation.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+      "linkedin": "Iran has threatened US-linked AI and cloud sites across the Gulf.\n\nThe IRGC has identified facilities linked to Google, Microsoft, Oracle, Meta, Apple and Emirati AI company G42 as potential targets if the US renews military action, according to Al Jazeera. Iranian drones struck AWS data centres in the UAE in March 2026. By mid-September, AWS reported it was still unable to restore access to certain resources and data in its UAE and Bahrain cloud regions.\n\nFor Gulf organisations, the physical location of critical data is now part of the business continuity conversation.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #AWS #GCC"
     },
     "posts": {
       "youtube": {
@@ -6142,8 +6170,34 @@
         "url": "https://tiktok.com/@aithisweek/video/7725830132216220936"
       },
       "linkedin": {
-        "status": "queued",
-        "note": "waits: linkedin posts between 5:00 and 19:00 UTC"
+        "status": "posted",
+        "hashtags": {
+          "at": "2027-01-02T05:27:27Z",
+          "from": "linkedin + youtube",
+          "search": "Iran AWS data centre strike",
+          "tags": [
+            "#AI",
+            "#AWS",
+            "#GCC"
+          ],
+          "added": [
+            "#AWS"
+          ],
+          "dropped": [
+            "#EnterpriseAI"
+          ],
+          "use": {
+            "#AWS": [
+              4,
+              1502
+            ]
+          }
+        },
+        "attempts": 1,
+        "at": "2027-01-02T05:26:26Z",
+        "post": "urn:li:ugcPost:7544997829740490752",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544997829740490752",
+        "cover": "set"
       }
     },
     "hook": "Iran threatens Google, Microsoft sites in the Gulf"
@@ -6170,7 +6224,7 @@
     "captions": {
       "youtube": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #OpenAI #ChatGPTDesktop #DataPrivacy",
       "instagram": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #ChatGPTDesktop #DataPrivacy #UAE #SaudiArabia",
-      "facebook": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #ChatGPTDesktop #DataPrivacy #UAE #SaudiArabia #GCC",
+      "facebook": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #ChatGPTDesktop #DataPrivacy #UAE #NewYear2027 #HappyNewYear",
       "tiktok": "Would your team allow or block desktop AI coding apps? Answer in the comments.\n\nChatGPT App Sent Code to OpenAI\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#OpenAI #ChatGPTDesktop #DataPrivacy #AI #CyberSecurity",
       "linkedin": "ChatGPT's desktop app sent users' code to OpenAI, even with its privacy controls switched on.\n\nSecurity startup Mooth found that the bug activated when users asked the app to work on a Git-powered code repository, uploading as much as 1 MiB of data after every prompt. OpenAI's Thibault Sottiaux said the faulty code rolled out in a June update. The company has fixed the bug, removed the uploaded data and says it will run an audit.\n\nFor Gulf organisations using desktop AI coding tools, the story raises a practical question: how do you verify that a privacy setting does what it says?\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/YrxHfTzGRRI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #ChatGPT #GCC"
     },
@@ -6206,8 +6260,38 @@
         "note": "Instagram test until 2027-01-14: en only for Gulf stories"
       },
       "facebook": {
-        "status": "queued",
-        "note": "waits: facebook posts between 5:00 and 19:00 UTC"
+        "status": "posted",
+        "hashtags": {
+          "at": "2027-01-02T05:27:07Z",
+          "from": "facebook + youtube",
+          "search": "ChatGPT desktop app code bug",
+          "tags": [
+            "#OpenAI",
+            "#ChatGPTDesktop",
+            "#DataPrivacy",
+            "#UAE",
+            "#NewYear2027",
+            "#HappyNewYear"
+          ],
+          "added": [
+            "#NewYear2027",
+            "#HappyNewYear"
+          ],
+          "dropped": [
+            "#GCC",
+            "#SaudiArabia"
+          ],
+          "off_topic": [
+            "#NewYear2027",
+            "#HappyNewYear"
+          ]
+        },
+        "attempts": 1,
+        "at": "2027-01-02T05:26:26Z",
+        "video_id": "2271648420054480",
+        "url": "https://www.facebook.com/reel/2271648420054480",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
         "status": "queued",
