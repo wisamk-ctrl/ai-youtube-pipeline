@@ -324,3 +324,27 @@ def test_a_late_twin_is_written_down_against_its_story():
     done = {"stories": {"k": {"week": "w-en", "twin_skipped": True}, "j": {"week": "x-en"}}}
     mark(done, "w-en", "w-ar")
     assert done["stories"] == {"k": {"week": "w-en", "twin": "w-ar"}, "j": {"week": "x-en"}}
+
+
+def test_no_automatic_short_on_a_paused_subject():
+    """Founder 2027-01-02: the regional conflict never becomes a Short on its own."""
+    from pipeline.breaking import paused
+    from scripts.breaking_auto import PASSED, decide
+    words = ["iran", "missile", "drone strike"]
+    assert paused("Iran threatens Gulf AI sites", words) == "iran"
+    assert paused("A drone strike hit a data centre", words) == "drone strike"
+    assert not paused("Tirana opens an AI lab", words) and not paused("Iran", None)
+    s = {"breaking": {"auto_post_until": "never", "pause_words": words}}
+    assert decide("2027-01-02-brk-x-en", PASSED, s, script="OpenAI ships a model")[0]
+    ok, why = decide("2027-01-02-brk-x-en", PASSED, s, script="After the Iran strikes, AWS said")
+    assert not ok and "iran" in why
+
+
+def test_a_paused_headline_is_never_drafted(tmp_path, monkeypatch):
+    import pipeline.breaking as br
+    now = datetime(2027, 1, 2, 12, tzinfo=timezone.utc)
+    group = [{"id": "a", "title": "Iran threatens Gulf AI sites", "source": "x", "summary": "y" * 900}]
+    monkeypatch.setattr(br, "candidates", lambda *a, **k: [group])
+    monkeypatch.setattr(br, "make", lambda *a, **k: (_ for _ in ()).throw(AssertionError("drafted")))
+    cfg = {"breaking": {"pause_words": ["iran"], "max_per_day": 1}}
+    assert br.run(cfg, {}, None, now=now, done_path=tmp_path / "d.json", root=tmp_path) is None

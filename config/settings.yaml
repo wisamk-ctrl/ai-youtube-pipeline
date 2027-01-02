@@ -1009,6 +1009,7 @@ breaking:                     # breaking-news Shorts drafted from the news watch
   other_topics_min_sources: 3 # a story on any other topic (a launch, a hire) needs this many outlets to get a Short
   outage_min_sources: 3       # an outage with no measured impact in its articles needs this many outlets to get a Short (founder 2026-11-24, the AWS alert-delay story)
   max_event_age_days: 3       # the writer states the day the event happened; older than this is not breaking (2026-11-29)
+  pause_words: [iran, iranian, irgc, israel, israeli, missile, missiles, airstrike, airstrikes, drone strike, drone strikes, hormuz, ceasefire, houthi, houthis, hezbollah, middle east war]   # founder 2027-01-02: no automatic Shorts on the regional conflict. A headline with one of these is not drafted; a finished Short whose script has one waits for `post <week>`. Empty the list to resume
   repeat_days: 4              # a story drafted in the last 4 days is not drafted again under a new headline (founder 2026-11-20)
   arabic_twin:                # founder 2026-12-06: every breaking Short also in Arabic, on the same platforms (pipeline/breaking_ar.py)
     enabled: true             # translated from the checked English draft; spoken Ammani, on-screen text and captions MSA

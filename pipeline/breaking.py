@@ -231,6 +231,13 @@ def topic(group: list[dict[str, Any]], topic_words: dict[str, list[str]]) -> str
     return next((t for t, ws in topic_words.items() if any(str(w).lower() in text for w in ws)), "")
 
 
+def paused(text: str, words: list[str] | None) -> str:
+    """The first of `breaking.pause_words` found in `text` as a whole word, or "". Founder 2027-01-02: no automatic
+    Shorts on the regional conflict."""
+    low = (text or "").lower()
+    return next((w for w in words or [] if re.search(rf"(?<!\w){re.escape(str(w).lower())}(?!\w)", low)), "")
+
+
 def candidates(state: dict[str, Any], now: datetime, done: set[str], hours: float = 8,
                recent: list[str] | None = None, topic_words: dict[str, list[str]] | None = None,
                prefer: list[str] | None = None, other_min: int = 0) -> list[list[dict[str, Any]]]:
@@ -613,6 +620,10 @@ def run(cfg: dict[str, Any], state: dict[str, Any], client, now: datetime | None
     groups = candidates(state, now, set(done["stories"]), float(b.get("hours", 8)), recent,
                         (cfg.get("social") or {}).get("topic_words") or {}, b.get("prefer_topics") or [],
                         int(b.get("other_topics_min_sources", 0)))
+    held = [g for g in groups if paused(" | ".join(d.get("title") or "" for d in g), b.get("pause_words"))]
+    for g in held:
+        log.info("Breaking: %s is on a paused subject (breaking.pause_words): no Short", g[0]["title"][:80])
+    groups = [g for g in groups if not any(g is h for h in held)]
     limit = daily_limit(b, now)
     if len(today) >= limit:
         # 2026-11-23: three small stories used the day's limit and "Jensen Huang returns as CEO" (covered by many
