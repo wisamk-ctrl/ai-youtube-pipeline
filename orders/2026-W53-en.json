@@ -1,64 +1,17 @@
 {
  "week": "2026-W53-en",
- "at": "2027-01-02T04:42:31Z",
- "open": false,
- "approved": 57,
+ "at": "2027-01-02T15:51:20Z",
+ "open": true,
+ "approved": 18,
  "clips": [
   {
-   "key": "063d6046d36d920f7e84",
-   "chunk": "02-face",
+   "key": "43d8dcf31547a89ee9b1",
+   "chunk": "16-face",
    "image": "https://raw.githubusercontent.com/wisamk-ctrl/ai-youtube-pipeline/main/assets/brand/presenter/look_d_navy_blazer_rest_v4.png",
-   "audio": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-shared/voice-6a332a1c01b7ca6f8f1e.wav",
+   "audio": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-16-face-0b8aa67e.wav",
    "engine": "heygen-avatar-6",
    "size": "2k",
-   "seconds": 11.928,
-   "motion": "Calm, natural delivery to camera. Both hands stay together at waist height with small, relaxed movements. No raised hand, no open palm to camera, no finger counting, no pointing."
-  },
-  {
-   "key": "e18cd2c79f1ea9d39500",
-   "chunk": "07-face",
-   "image": "https://raw.githubusercontent.com/wisamk-ctrl/ai-youtube-pipeline/main/assets/brand/presenter/look_d_navy_blazer_rest_v4.png",
-   "audio": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-07-face-ba8b6ee7.wav",
-   "engine": "heygen-avatar-6",
-   "size": "2k",
-   "seconds": 10.273
-  },
-  {
-   "key": "a07650ed1e5cdd4a2fc2",
-   "chunk": "09-face",
-   "image": "https://raw.githubusercontent.com/wisamk-ctrl/ai-youtube-pipeline/main/assets/brand/presenter/look_d_navy_blazer_rest_v4.png",
-   "audio": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-09-face-ec591fb5.wav",
-   "engine": "heygen-avatar-6",
-   "size": "2k",
-   "seconds": 10.83
-  },
-  {
-   "key": "5d1d723baeb118cfdd63",
-   "chunk": "11-face",
-   "image": "https://raw.githubusercontent.com/wisamk-ctrl/ai-youtube-pipeline/main/assets/brand/presenter/look_d_navy_blazer_rest_v4.png",
-   "audio": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-11-face-06ed5135.wav",
-   "engine": "heygen-avatar-6",
-   "size": "2k",
-   "seconds": 7.636
-  },
-  {
-   "key": "d3bb6b9b6b4306bcfa8b",
-   "chunk": "13-face",
-   "image": "https://raw.githubusercontent.com/wisamk-ctrl/ai-youtube-pipeline/main/assets/brand/presenter/look_d_navy_blazer_rest_v4.png",
-   "audio": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-13-face-e284eabe.wav",
-   "engine": "heygen-avatar-6",
-   "size": "2k",
-   "seconds": 10.406,
-   "motion": "Calm, natural delivery to camera. Both hands stay together at waist height with small, relaxed movements. No raised hand, no open palm to camera, no finger counting, no pointing."
-  },
-  {
-   "key": "93ad68b3876c904bb1b6",
-   "chunk": "15-face",
-   "image": "https://raw.githubusercontent.com/wisamk-ctrl/ai-youtube-pipeline/main/assets/brand/presenter/look_d_navy_blazer_rest_v4.png",
-   "audio": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/voice-2026-W53-en/2026-W53-en-15-face-f4c119cb.wav",
-   "engine": "heygen-avatar-6",
-   "size": "2k",
-   "seconds": 3.457
+   "seconds": 14.012
   }
  ]
 }
