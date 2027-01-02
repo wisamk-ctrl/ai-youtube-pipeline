@@ -418,7 +418,9 @@ Its computing is reserved for US hyperscalers, the giant cloud providers, and ap
 Under the agreement behind the campus, the White House says, the UAE made a commitment. It will back US data centres "at least as large and as powerful" as those in the UAE. [Pause]
 
 [Visual: source b33ba03bcd]
-Inside the campus sits Stargate UAE, announced in May 2025 as a 1-gigawatt cluster. The plan then: Khazna builds it, OpenAI and Oracle operate it, and NVIDIA supplies the chips. [Pause] In December 2026, G42 said the commercial model had changed, and the campus is designed to serve several of those giant cloud providers. [Pause]
+Inside the campus sits Stargate UAE, announced in May 2025 as a 1-gigawatt cluster. The plan then: Khazna builds it, OpenAI and Oracle operate it, and NVIDIA supplies the chips.
+[Visual: source 42a45bfa29]
+[Pause] In December 2026, G42 said the commercial model had changed, and the campus is designed to serve several of those giant cloud providers. [Pause]
 [Visual: title The first "OpenAI for Countries" partnership]
 OpenAI calls it its first "OpenAI for Countries" partnership, and says the UAE will be the first country to enable ChatGPT nationwide. [Pause]
 [Visual: number 30 billion dollars | Stargate UAE first phase, per Reuters]
