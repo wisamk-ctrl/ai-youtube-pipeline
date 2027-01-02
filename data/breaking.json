@@ -1176,6 +1176,17 @@
    "title": "ChatGPT Desktop bug sent users’ code to OpenAI servers",
    "week": "2027-01-01-brk-chatgpt-desktop-code-bug-en",
    "twin_skipped": true
+  },
+  "microsoft azure host agent bug triggered by security scan  no evidence of global": {
+   "at": "2027-01-02T02:48+00:00",
+   "title": "Microsoft Azure Host Agent Bug Triggered by Security Scan; No Evidence of Global Internet Blackout",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "google has begun limiting the capabilities of artificial intelligence   reuters": {
+   "at": "2027-01-02T02:48+00:00",
+   "title": "Google Has Begun Limiting the Capabilities of Artificial Intelligence — Reuters",
+   "skipped": true
   }
  }
 }
