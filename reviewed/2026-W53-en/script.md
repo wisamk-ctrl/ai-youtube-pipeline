@@ -273,8 +273,10 @@ So for anyone who didn't have a copy somewhere else, even Amazon can't bring tha
 In my opinion, there are five steps any company can start on now.
 [Visual: stock customer service headset on a call centre desk]
 Step one, people: agree how you'll reach each other if WhatsApp is down, and print the phone numbers on paper.
-[Visual: title Electricity: how many hours will the battery last?]
-Step two, electricity: know how many hours your batteries will last. And if you have a generator, test it now.
+[Visual: title Electricity: a generator for the essentials, and a fuel supplier]
+Step two, electricity: have a generator that can run the essentials, and agree now on who'll supply the fuel.
+[Visual: title Solar power: does it work when the grid is down?]
+And if you have solar power, ask whether it keeps working when the grid goes down.
 [Visual: stock network cables plugged into a server rack]
 Step three, internet: have a second line, from a different provider, that doesn't follow the same route as the first.
 [Visual: title A second copy, far from the first]
